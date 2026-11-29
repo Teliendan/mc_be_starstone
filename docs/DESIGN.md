@@ -130,10 +130,12 @@ listed at the end of this section.
 
 - Full block with a working face set at placement (like a dispenser); a network device like the
   generator. Recipe: a trident plus other materials (to be decided).
-- **Reach:** the spikes extend into the front cell when it is air, water, or a block for which
-  `canBeDestroyedByLiquidSpread(water)` is true (flowers, grass, torches, crops, other add-ons'
-  plants that declare it). Such blocks pop with their drops, as water would wash them away, so a
-  trap can harvest crops. Any other block stops the spikes: no animation, no damage. Water flows
+- **Reach:** the spikes extend into the front cell when it is air, water, or a block that
+  `canBeDestroyedByLiquidSpread(water)`, or that water can flow into (`!isLiquidBlocking(water)`)
+  without holding it (`!canContainLiquid(water)`). No block list, so other add-ons' plants work
+  (Lothlorien flowers popped in the probe). Such blocks pop with their drops
+  (`setblock <x y z> air destroy`), so a trap can harvest crops. `canBeDestroyedByLiquidSpread`
+  alone is false for flowers (probe v1, 2026-11-29). Any other block stops the spikes: no animation, no damage. Water flows
   through the front cell freely (nothing is placed there).
 - **Hit:** on the strike tick, mobs and players inside the front cell are reported to the damage
   step. Several traps may face one cell (U-shape) without interfering.
@@ -160,17 +162,20 @@ listed at the end of this section.
   `I` iron ingot, `T` trident, `B` chiseled stone bricks (the Conduit's casing material), `S`
   Crystal. Two per trident, so a U-shape costs two tridents, not three.
 
-### Open checks before building (one probe build)
+### Probe results (owner in game, 2026-11-29, Bedrock 1.26.65; scratch `temp/spike-probe/`)
 
-1. XP and looting from `applyDamage` naming a player (the grenade verified the attacker in game,
-   1.26.52, `mods/grenade/docs/BLAST.md`; XP was not recorded).
-2. Hurt cooldown length for scripted damage: do two hits 10 ticks apart both land?
-3. Display entity: transient removal on chunk unload; whether it blocks players' clicks on blocks
-   behind it.
-4. Popping a block with its normal drops: API 2.11 has no break-with-drops call, so the route is
-   `setblock <x y z> air destroy`; check drops and particles for a flower, a crop, a torch.
-5. Whether `onPlayerInteract` reaches the block in every case needed (empty hand, holding a block).
-6. Whether a damaged or enchanted trident matches the recipe.
+- Display entity: spikes come out of the right face on walls, floors and ceilings; the playAnimation
+  strike reads well; it does not block clicks; visible from far away (owner fine). Transient removal on
+  chunk unload was not run: check it in the real build.
+- `applyDamage` naming the player gives XP, player-kill drops, looting and retaliation.
+- Separate same-tick hits from several traps do not stack (a six-trap chamber took 3-4 rounds); the
+  combined hit works. Whether two hits 10 ticks apart both land (magenta/yellow at quick) is unchecked:
+  check it in the real build before fixing the quick period.
+- Popping with the rule above works, Lothlorien flowers included. Interaction fires while holding a
+  block; sneaking places blocks against the trap (wanted). The recipe with a trident behaves as vanilla.
+- Working-face sockets must come from the same spike table as the entity model (the probe's first
+  face did not match). Probe mapping, (a, b) on the face to texel (u, v): sides (a, 16-b), up (a, 16-b),
+  down (a, b); owner confirmed the holes match on wall, floor and ceiling (2026-11-29).
 
 ## Crystal refining (owner decision 2026-10-21)
 
