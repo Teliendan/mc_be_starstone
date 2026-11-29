@@ -150,7 +150,8 @@
       "sliceBudget.test.mjs"
     ],
     "spike-trap": [
-      "spikeTrap.test.mjs"
+      "spikeTrap.test.mjs",
+      "spikeTrapRuntime.test.mjs"
     ]
   },
   "support_files": {

@@ -8,7 +8,7 @@
       "evidence": [
         {
           "path": "docs/DESIGN.md",
-          "sha256": "cca95e47f45d7ddaa434d9f0f0a55b38a00ac555e07c684caa008a462e7ea659"
+          "sha256": "4a46ca1e75487ede9cbd2057bd0bd34c17a45056217b243a52d859456e287dd3"
         },
         {
           "path": "docs/SURVIVAL.md",
@@ -168,7 +168,7 @@
       "evidence": [
         {
           "path": "docs/DESIGN.md",
-          "sha256": "cca95e47f45d7ddaa434d9f0f0a55b38a00ac555e07c684caa008a462e7ea659"
+          "sha256": "4a46ca1e75487ede9cbd2057bd0bd34c17a45056217b243a52d859456e287dd3"
         },
         {
           "path": "docs/SURVIVAL.md",
@@ -214,7 +214,7 @@
       "evidence": [
         {
           "path": "docs/DESIGN.md",
-          "sha256": "cca95e47f45d7ddaa434d9f0f0a55b38a00ac555e07c684caa008a462e7ea659"
+          "sha256": "4a46ca1e75487ede9cbd2057bd0bd34c17a45056217b243a52d859456e287dd3"
         },
         {
           "path": "docs/SURVIVAL.md",
@@ -260,7 +260,7 @@
       "evidence": [
         {
           "path": "docs/DESIGN.md",
-          "sha256": "cca95e47f45d7ddaa434d9f0f0a55b38a00ac555e07c684caa008a462e7ea659"
+          "sha256": "4a46ca1e75487ede9cbd2057bd0bd34c17a45056217b243a52d859456e287dd3"
         },
         {
           "path": "docs/SURVIVAL.md",
@@ -302,7 +302,7 @@
       "evidence": [
         {
           "path": "docs/DESIGN.md",
-          "sha256": "cca95e47f45d7ddaa434d9f0f0a55b38a00ac555e07c684caa008a462e7ea659"
+          "sha256": "4a46ca1e75487ede9cbd2057bd0bd34c17a45056217b243a52d859456e287dd3"
         },
         {
           "path": "docs/SURVIVAL.md",
@@ -344,7 +344,7 @@
       "evidence": [
         {
           "path": "docs/DESIGN.md",
-          "sha256": "cca95e47f45d7ddaa434d9f0f0a55b38a00ac555e07c684caa008a462e7ea659"
+          "sha256": "4a46ca1e75487ede9cbd2057bd0bd34c17a45056217b243a52d859456e287dd3"
         },
         {
           "path": "docs/SURVIVAL.md",
@@ -431,7 +431,7 @@
       "evidence": [
         {
           "path": "docs/DESIGN.md",
-          "sha256": "cca95e47f45d7ddaa434d9f0f0a55b38a00ac555e07c684caa008a462e7ea659"
+          "sha256": "4a46ca1e75487ede9cbd2057bd0bd34c17a45056217b243a52d859456e287dd3"
         },
         {
           "path": "docs/SURVIVAL.md",
@@ -472,7 +472,7 @@
       "evidence": [
         {
           "path": "docs/DESIGN.md",
-          "sha256": "cca95e47f45d7ddaa434d9f0f0a55b38a00ac555e07c684caa008a462e7ea659"
+          "sha256": "4a46ca1e75487ede9cbd2057bd0bd34c17a45056217b243a52d859456e287dd3"
         },
         {
           "path": "docs/SURVIVAL.md",
@@ -513,7 +513,7 @@
       "evidence": [
         {
           "path": "docs/DESIGN.md",
-          "sha256": "cca95e47f45d7ddaa434d9f0f0a55b38a00ac555e07c684caa008a462e7ea659"
+          "sha256": "4a46ca1e75487ede9cbd2057bd0bd34c17a45056217b243a52d859456e287dd3"
         },
         {
           "path": "docs/SURVIVAL.md",
@@ -521,11 +521,11 @@
         },
         {
           "path": "starstone_bp/blocks/spike_trap.json",
-          "sha256": "0b71cc5f6ecbf1d202030f7910d0395fb47aefaab69a5dc718c29086097f0058"
+          "sha256": "a10aa711b4b9e3f0547e7e061bd5c5e99f386cd699db46fc6f71f80d6a0a3941"
         },
         {
           "path": "starstone_bp/scripts/timedDevices.js",
-          "sha256": "619ab0d939a023fa15d79dd943999ee8da211bf823716aeedcd43dbef266fafc"
+          "sha256": "44efa7e8f23e811551fb94b1ad75f77c5ed9fa6f746351c7ba0458cb44605495"
         },
         {
           "path": "starstone_bp/scripts/damageStep.js",

@@ -59,6 +59,9 @@ def block():
         'components': {
             'minecraft:tick': {'interval_range': [20, 20], 'looping': True},
             'minecraft:light_emission': 1,
+            # A permutation's custom components REPLACE the base list (documented; owner 2026-11-29: settings
+            # could not be changed while powered), so the base component is repeated here.
+            'starstone:spike_trap': {},
             'starstone:spike_trap_armed': {},
         },
     })

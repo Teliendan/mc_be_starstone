@@ -172,7 +172,9 @@ a 17x9x17 seed volume; connected loaded components can extend beyond it.
     on your weapon applies; you yourself are hurt without being named.
 28. Front cell: water stays and spikes go through; flowers (Lothlorien too), grass, torches, crops pop with
     drops; stone, fences and glass stop the spikes.
-29. Spikes vanish at once when the trap is broken or blown up; switching the generator off leaves no
+29. Two traps aimed at one space: each shows its own spikes, both strike, no spike starts before it has
+    retracted. The first strike after power-on shows spikes (not only the sound). Settings change while powered.
+    Spikes vanish at once when the trap is broken or blown up; switching the generator off leaves no
     spikes behind. Fly about 200 blocks away and back with an armed trap: one set of spikes, still striking
     (`/testfor @e[type=starstone:spike_trap_display]` counts them). Leave and re-enter: still works.
 30. A piston does not move the trap. No Content Log warnings while traps run.

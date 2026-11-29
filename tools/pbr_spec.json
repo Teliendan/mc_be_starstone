@@ -61,15 +61,6 @@
    "#ad49a4",
    "#8a7419",
    "#b39728"
-  ],
-  "SPIKE_IRON": [
-   "#a8a8a8",
-   "#bdbdbd",
-   "#c9c9c9",
-   "#dcdcdc",
-   "#707074",
-   "#969696",
-   "#dedede"
   ]
  },
  "textures": {
@@ -855,58 +846,13 @@
    ]
   },
   "blocks/starstone_spike_trap_face_side": {
-   "regions": [
-    {
-     "select": {
-      "palette": "METAL"
-     },
-     "like": "blocks/redstone_lamp_off",
-     "like_select": "mers:M>0",
-     "glow": 0.6
-    },
-    {
-     "select": {
-      "palette": "SPIKE_IRON"
-     },
-     "like": "blocks/iron_block"
-    }
-   ]
+   "like": "blocks/iron_block"
   },
   "blocks/starstone_spike_trap_face_up": {
-   "regions": [
-    {
-     "select": {
-      "palette": "METAL"
-     },
-     "like": "blocks/redstone_lamp_off",
-     "like_select": "mers:M>0",
-     "glow": 0.6
-    },
-    {
-     "select": {
-      "palette": "SPIKE_IRON"
-     },
-     "like": "blocks/iron_block"
-    }
-   ]
+   "like": "blocks/iron_block"
   },
   "blocks/starstone_spike_trap_face_down": {
-   "regions": [
-    {
-     "select": {
-      "palette": "METAL"
-     },
-     "like": "blocks/redstone_lamp_off",
-     "like_select": "mers:M>0",
-     "glow": 0.6
-    },
-    {
-     "select": {
-      "palette": "SPIKE_IRON"
-     },
-     "like": "blocks/iron_block"
-    }
-   ]
+   "like": "blocks/iron_block"
   },
   "entity/spike_trap": {
    "like": "blocks/iron_block"

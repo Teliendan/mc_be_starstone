@@ -113,7 +113,10 @@ component), `damageStep.js`, `killCredit.js`; pack content from `tools/make_spik
   the armed permutation keeps an armed device registered (the Lothlorien button pattern); one shared
   1-tick script interval fires the strikes on the beat and runs only while at least one device is
   registered. A trap that is gone, unpowered or unloaded at its own strike is dropped and its display
-  removed. The native tick alone cannot align to the world beat (it counts from arming). The beat
+  removed. The armed permutation lists both custom components (`starstone:spike_trap` for placement and
+  interaction, `starstone:spike_trap_armed` for `onTick`, next to its `minecraft:tick`): a permutation's
+  custom components replace the base list, and with only the tick component the settings could not be
+  changed while powered (owner, 2026-11-29). The native tick alone cannot align to the world beat (it counts from arming). The beat
   uses `system.currentTick`: all traps share it, so their relative timing holds.
 - **One damage step for all devices.** A device never damages directly; it reports
   (entity, amount, attacker). After the beat's hits are collected each entity receives one combined
@@ -152,7 +155,10 @@ component), `damageStep.js`, `killCredit.js`; pack content from `tools/make_spik
 - **Animation:** one display entity per armed trap carries the spike model and plays a multi-stage
   out/hold/back animation per strike (`playAnimation`, one message per strike), with sound. No
   collision, physics, pushing or attack (`minecraft:cannot_be_attacked`); `minecraft:transient`
-  so it is never saved; spawned on arming, removed on disarming. Block states were rejected:
+  so it is never saved; spawned on arming (not at the first strike: spawned and animated in one tick it
+  showed nothing, owner 2026-11-29) and the trap strikes only `SETTLE_TICKS` (10) after a spawn; removed on
+  disarming. Each display is tagged with its trap's position and a trap adopts only its own leftover, so
+  traps aimed at one space never share spikes (a shared display restarted its animation mid-way). Block states were rejected:
   every state write remeshes the client chunk section, per trap per beat (tablet cost), and block
   geometry cannot reach a full block. The trap block shows only the spike holes.
 - **Indicators:** on the four corners of every face except the working face (cables leave corners
@@ -162,9 +168,9 @@ component), `damageStep.js`, `killCredit.js`; pack content from `tools/make_spik
   when armed. Layout per casing texture: phase lamp top-left; white pips bottom-right (slow),
   + bottom-left (normal), + top-right (quick); the lamps replace the casing's corner rivets.
 - **Look:** the casing is the shared navy machine frame of Generator and Conduit with the
-  Conduit's vented sides (same palette ramps). The working face is an iron plate (vanilla
-  iron-block greys) in that frame with five sockets of mixed size (3x3 and 2x2) at irregular
-  positions, drawn as shallow recesses (socket style B, owner pick 2026-11-29; no tip glint). The display entity's model has
+  Conduit's vented sides (same palette ramps). The working face has no frame (owner 2026-11-29: "more
+  natural"): edge-to-edge brushed iron in the manner of vanilla iron (one-texel darker rim, soft
+  horizontal bands) with five sockets of mixed size (3x3 and 2x2) at irregular positions, drawn as shallow recesses (socket style B, owner pick 2026-11-29; no tip glint). The display entity's model has
   five iron spikes from those sockets, tapered, of different lengths (about 9 to 15 px into the
   front cell), two tilted a few degrees. Strike: out fast (2-3 ticks), hold with damage at full
   extension, back by 0.7 s; fits the 20-tick quick period. Strike sound `item.trident.hit`;

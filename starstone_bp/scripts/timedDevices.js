@@ -81,23 +81,62 @@ export function overlapsCell(box, cell) {
 
 // --- Registry and beat -----------------------------------------------------------------------
 
-const armed = new Map(); // key -> { dimension, location, face, setting, displayId }
+const armed = new Map(); // key -> { dimension, location, face, setting, displayId, readyTick }
 let beatHandle;
 
+// A freshly spawned display needs a moment on the client before it can play an animation: one spawned
+// and animated in the same tick showed nothing (owner, 2026-11-29: "the first trigger only does sound").
+export const SETTLE_TICKS = 10;
+
 const keyOf = (dimension, l) => `${dimension.id}|${l.x}|${l.y}|${l.z}`;
+
+// Each display carries its trap's position, so two traps aimed at one space never share one
+// (owner, 2026-11-29: shared displays restarted each other's animation).
+export const displayTag = l => `starstone:spikes@${l.x},${l.y},${l.z}`;
 
 export function armedCount() {
     return armed.size;
 }
 
-function register(block) {
+// Called by the armed state's native tick (every 20 ticks while powered). The display is spawned
+// here, ahead of the first strike.
+export function armTrap(block) {
     const key = keyOf(block.dimension, block.location);
     const permutation = block.permutation;
-    const entry = armed.get(key) ?? { dimension: block.dimension, location: { ...block.location } };
+    let entry = armed.get(key);
+    if (!entry) {
+        entry = { dimension: block.dimension, location: { ...block.location }, readyTick: 0 };
+        armed.set(key, entry);
+    }
     entry.face = permutation.getState(STATE_BLOCK_FACE);
     entry.setting = Number(permutation.getState(STATE_SETTING)) || 0;
-    armed.set(key, entry);
-    if (beatHandle === undefined) beatHandle = system.runInterval(beat, 1);
+    if (!liveDisplay(entry)) ensureDisplay(entry);
+    if (beatHandle === undefined) beatHandle = system.runInterval(() => beatAt(system.currentTick), 1);
+}
+
+function liveDisplay(entry) {
+    const display = entry.displayId ? world.getEntity(entry.displayId) : undefined;
+    return display?.isValid ? display : undefined;
+}
+
+// Adopt this trap's own display (left over from before a chunk reload) or spawn one. Returns false
+// while the front cell is not loaded.
+function ensureDisplay(entry) {
+    const front = frontOf(entry.location, entry.face);
+    if (!front || !entry.dimension.isChunkLoaded(front)) return false;
+    const spot = { x: front.x + 0.5, y: front.y, z: front.z + 0.5 };
+    const tag = displayTag(entry.location);
+    const own = entry.dimension.getEntities({ type: SPIKE_DISPLAY_ID, tags: [tag], location: spot, maxDistance: 1 });
+    let display = own.shift();
+    for (const extra of own) extra.remove();
+    if (!display) {
+        display = entry.dimension.spawnEntity(SPIKE_DISPLAY_ID, spot, { initialRotation: YAW[entry.face] });
+        display.setProperty("starstone:vertical", VERTICAL[entry.face] ?? 0);
+        display.addTag(tag);
+        entry.readyTick = system.currentTick + SETTLE_TICKS;
+    }
+    entry.displayId = display.id;
+    return true;
 }
 
 function removeDisplay(entry) {
@@ -125,22 +164,6 @@ function cellCenter(cell) {
     return { x: cell.x + 0.5, y: cell.y + 0.5, z: cell.z + 0.5 };
 }
 
-// One display per armed trap. A display left over from before a chunk reload is reused.
-function displayFor(entry, front) {
-    const existing = entry.displayId ? world.getEntity(entry.displayId) : undefined;
-    if (existing?.isValid) return existing;
-    const spot = { x: front.x + 0.5, y: front.y, z: front.z + 0.5 };
-    const found = entry.dimension.getEntities({ type: SPIKE_DISPLAY_ID, location: spot, maxDistance: 0.6 });
-    let display = found.shift();
-    for (const extra of found) extra.remove();
-    if (!display) {
-        display = entry.dimension.spawnEntity(SPIKE_DISPLAY_ID, spot, { initialRotation: YAW[entry.face] });
-        display.setProperty("starstone:vertical", VERTICAL[entry.face] ?? 0);
-    }
-    entry.displayId = display.id;
-    return display;
-}
-
 function frontFlags(block) {
     const flags = { air: block.isAir, liquid: block.isLiquid };
     if (flags.air || flags.liquid) return flags;
@@ -152,7 +175,7 @@ function frontFlags(block) {
 }
 
 // One trap's strike. Returns the front cell when the spikes came out, else undefined.
-function strike(key, entry) {
+function strike(key, entry, tick) {
     const { dimension, location } = entry;
     if (!dimension.isChunkLoaded(location)) { unregister(key); return undefined; }
     const block = dimension.getBlock(location);
@@ -167,8 +190,11 @@ function strike(key, entry) {
     if (!frontBlock) return undefined;
     const rule = frontRule(frontFlags(frontBlock));
     if (rule === "blocked") return undefined;
+    // No visible spikes, no strike: a display (re)spawned now strikes from a later beat on.
+    let display = liveDisplay(entry);
+    if (!display && ensureDisplay(entry)) display = liveDisplay(entry);
+    if (!display || tick < entry.readyTick) return undefined;
     if (rule === "pop") dimension.runCommand(`setblock ${front.x} ${front.y} ${front.z} air destroy`);
-    const display = displayFor(entry, front);
     display.playAnimation(ANIMATION[entry.face] ?? ANIMATION_HORIZONTAL,
         { controller: "starstone.spike_strike", stopExpression: "query.all_animations_finished" });
     dimension.playSound(STRIKE_SOUND, cellCenter(front), { volume: 0.5 });
@@ -190,13 +216,12 @@ function hitStruck(struck) {
     flushHits();
 }
 
-function beat() {
-    const tick = system.currentTick;
+export function beatAt(tick) {
     let struck;
     for (const [key, entry] of armed) {
         if (!strikesAt(tick, entry.setting)) continue;
         try {
-            const front = strike(key, entry);
+            const front = strike(key, entry, tick);
             if (front) (struck ??= []).push({ dimension: entry.dimension, location: entry.location, front });
         } catch (err) {
             console.warn(`${TAG} Spike Trap strike failed: ${err.message}`);
@@ -227,7 +252,7 @@ export function registerTimedDevices() {
         // Only on the powered states, next to their minecraft:tick (onTick needs it on every state it is on).
         event.blockComponentRegistry.registerCustomComponent(SPIKE_ARMED_COMPONENT, {
             onTick({ block }) {
-                try { register(block); } catch (err) { console.warn(`${TAG} Could not arm Spike Trap: ${err.message}`); }
+                try { armTrap(block); } catch (err) { console.warn(`${TAG} Could not arm Spike Trap: ${err.message}`); }
             }
         });
     });

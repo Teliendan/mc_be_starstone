@@ -373,10 +373,14 @@ LAMP = {
 CORNERS = {'top_left': (1, 1), 'top_right': (13, 1), 'bottom_left': (1, 13), 'bottom_right': (13, 13)}
 SPEED_PIPS = [['bottom_right', 'bottom_left', 'top_right'], ['bottom_right', 'bottom_left'], ['bottom_right']]
 SPIKE_LAYOUT = json.loads((MOD / 'tools' / 'spike_layout.json').read_text(encoding='utf-8'))
-# Vanilla iron-block greys, light from the top; socket style B (owner pick 2026-11-29): a shallow recess with
-# a shadowed top/left inner edge and a lit lip below/right, no tip glint.
-IRON = hexes('#a8a8a8', '#bdbdbd', '#c9c9c9', '#dcdcdc')
-SOCKET, SOCKET_SHADOW, SOCKET_LIGHT = hexes('#707074', '#969696', '#dedede')
+# Working face (owner 2026-11-29: no frame, "more natural"): an edge-to-edge iron surface in the manner of
+# vanilla iron: a one-texel darker rim and soft horizontal brushed bands (light row, mid row, darker row,
+# shade breaks along each band). Socket style B (owner pick 2026-11-29): a shallow recess with a shadowed
+# top/left inner edge and a lit lip below/right, no tip glint; tones raised for the brighter plate.
+IRON_RIM = hexes('#b1b1b1', '#b9b9b9', '#c1c1c1', '#d1d1d1')
+IRON_BAND = [hexes('#f2f2f2', '#ececec', '#e6e6e6'), hexes('#e6e6e6', '#e6e6e6', '#e6e6e6'),
+             hexes('#dcdcdc', '#e0e0e0', '#d6d6d6')]
+SOCKET, SOCKET_SHADOW, SOCKET_LIGHT = hexes('#8a8a8e', '#b0b0b0', '#f8f8f8')
 
 
 def indicator_lamp(c, corner, colour, powered):
@@ -408,12 +412,27 @@ def face_uv(family, a, b):
     return tuple(eval(expr, {}, {'a': a, 'b': b}) for expr in rule)  # trusted local data: "a", "16-b", "b"
 
 
+def iron_surface():
+    """Edge-to-edge brushed iron (deterministic): rim texels, then 3-row bands whose two shade breaks move per band."""
+    c = Canvas()
+    breaks = [(6, 11), (5, 10), (7, 12), (4, 9), (6, 10)]
+    for y in range(16):
+        band, row = divmod(y - 1, 3)
+        b1, b2 = breaks[band % len(breaks)]
+        for x in range(16):
+            tones = IRON_BAND[row]
+            c[x, y] = tones[0] if x < b1 else tones[1] if x < b2 else tones[2]
+    for i in range(16):
+        c[i, 0] = IRON_RIM[3] if i % 5 else IRON_RIM[2]
+        c[i, 15] = IRON_RIM[2] if i < 8 else IRON_RIM[1]
+        c[0, i] = IRON_RIM[0] if i % 3 == 0 else IRON_RIM[2]
+        c[15, i] = IRON_RIM[0] if i % 3 == 0 else IRON_RIM[1]
+    return c
+
+
 def spike_trap_face(family):
-    """Working face: the machine frame's outer rim around an iron plate with the spike sockets."""
-    c = machine_frame()
-    for y in range(2, 14):
-        for x in range(2, 14):
-            c[x, y] = IRON[3] if y == 2 else IRON[0] if y == 13 else IRON[1 + (x * 7 + y * 3) % 3 // 2]
+    """Working face: brushed iron with the spike sockets (positions from tools/spike_layout.json)."""
+    c = iron_surface()
     for spike in SPIKE_LAYOUT['spikes']:
         u, v = face_uv(family, spike['a'], spike['b'])
         size = spike['size']
@@ -425,13 +444,12 @@ def spike_trap_face(family):
         for y in range(y0, y1 + 1):
             c[x0, y] = SOCKET_SHADOW
         for x in range(x0, x1 + 2):
-            if 2 <= x <= 13 and y1 + 1 <= 13:
+            if 1 <= x <= 14 and y1 + 1 <= 14:
                 c[x, y1 + 1] = SOCKET_LIGHT
         for y in range(y0, y1 + 2):
-            if x1 + 1 <= 13 and 2 <= y <= 13:
+            if x1 + 1 <= 14 and 1 <= y <= 14:
                 c[x1 + 1, y] = SOCKET_LIGHT
     return c
-
 
 TEXTURES = {
     'starstone_ore': ore,
