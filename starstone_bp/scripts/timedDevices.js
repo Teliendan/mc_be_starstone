@@ -26,6 +26,7 @@ export const PERIODS = [20, 40, 80];          // quick, normal, slow (ticks)
 export const SETTING_COUNT = 6;
 export const HIT_DELAY = 2;                   // strike start -> full extension (animation 0.1 s)
 export const SPIKE_DAMAGE = 4;                // per trap and strike (owner, 2026-11-29)
+const SPIKE_ARMED_COMPONENT = "starstone:spike_trap_armed";
 const STRIKE_SOUND = "item.trident.hit";
 const SETTING_SOUND = "random.click";
 const DIRS = {
@@ -210,9 +211,6 @@ export function registerTimedDevices() {
     system.beforeEvents.startup.subscribe((event) => {
         event.blockComponentRegistry.registerCustomComponent(SPIKE_TRAP_ID, {
             onPlace({ block }) { schedulePlaced(block); },
-            onTick({ block }) {
-                try { register(block); } catch (err) { console.warn(`${TAG} Could not arm Spike Trap: ${err.message}`); }
-            },
             onPlayerInteract({ block, dimension, face }) {
                 try {
                     if (!changesSetting(face, block.permutation.getState(STATE_BLOCK_FACE))) return;
@@ -224,6 +222,12 @@ export function registerTimedDevices() {
                 } catch (err) {
                     console.warn(`${TAG} Could not change Spike Trap setting: ${err.message}`);
                 }
+            }
+        });
+        // Only on the powered states, next to their minecraft:tick (onTick needs it on every state it is on).
+        event.blockComponentRegistry.registerCustomComponent(SPIKE_ARMED_COMPONENT, {
+            onTick({ block }) {
+                try { register(block); } catch (err) { console.warn(`${TAG} Could not arm Spike Trap: ${err.message}`); }
             }
         });
     });

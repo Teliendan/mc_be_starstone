@@ -52,11 +52,14 @@ def block():
                     }},
                 })
     # Armed: a looping native tick registers the trap with the beat (no script work while unpowered).
+    # The onTick component lives here with minecraft:tick: a component subscribed to onTick on a state
+    # without minecraft:tick is a Content Log error (owner report 2026-11-29).
     permutations.append({
         'condition': "query.block_state('starstone:powered') == true",
         'components': {
             'minecraft:tick': {'interval_range': [20, 20], 'looping': True},
             'minecraft:light_emission': 1,
+            'starstone:spike_trap_armed': {},
         },
     })
     return {

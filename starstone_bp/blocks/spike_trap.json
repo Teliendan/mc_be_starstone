@@ -1306,7 +1306,8 @@
             ],
             "looping": true
           },
-          "minecraft:light_emission": 1
+          "minecraft:light_emission": 1,
+          "starstone:spike_trap_armed": {}
         }
       }
     ]

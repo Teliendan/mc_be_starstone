@@ -491,11 +491,11 @@
       },
       {
         "path": "starstone_bp/blocks/spike_trap.json",
-        "sha256": "95bb3cb020a2891974d3978fcc945ff7fca11df62ea9d442a59f305fcd189655"
+        "sha256": "0b71cc5f6ecbf1d202030f7910d0395fb47aefaab69a5dc718c29086097f0058"
       },
       {
         "path": "starstone_bp/scripts/timedDevices.js",
-        "sha256": "0618592f2a583e6851b23cf445f780bbb40b7040ed67f58376cc60cedec7a2a5"
+        "sha256": "619ab0d939a023fa15d79dd943999ee8da211bf823716aeedcd43dbef266fafc"
       },
       {
         "path": "starstone_bp/scripts/damageStep.js",
@@ -522,11 +522,11 @@
       },
       {
         "path": "starstone_bp/blocks/spike_trap.json",
-        "sha256": "95bb3cb020a2891974d3978fcc945ff7fca11df62ea9d442a59f305fcd189655"
+        "sha256": "0b71cc5f6ecbf1d202030f7910d0395fb47aefaab69a5dc718c29086097f0058"
       },
       {
         "path": "starstone_bp/scripts/timedDevices.js",
-        "sha256": "0618592f2a583e6851b23cf445f780bbb40b7040ed67f58376cc60cedec7a2a5"
+        "sha256": "619ab0d939a023fa15d79dd943999ee8da211bf823716aeedcd43dbef266fafc"
       },
       {
         "path": "starstone_bp/scripts/damageStep.js",
@@ -553,11 +553,11 @@
       },
       {
         "path": "starstone_bp/blocks/spike_trap.json",
-        "sha256": "95bb3cb020a2891974d3978fcc945ff7fca11df62ea9d442a59f305fcd189655"
+        "sha256": "0b71cc5f6ecbf1d202030f7910d0395fb47aefaab69a5dc718c29086097f0058"
       },
       {
         "path": "starstone_bp/scripts/timedDevices.js",
-        "sha256": "0618592f2a583e6851b23cf445f780bbb40b7040ed67f58376cc60cedec7a2a5"
+        "sha256": "619ab0d939a023fa15d79dd943999ee8da211bf823716aeedcd43dbef266fafc"
       },
       {
         "path": "starstone_bp/scripts/damageStep.js",
@@ -584,11 +584,11 @@
       },
       {
         "path": "starstone_bp/blocks/spike_trap.json",
-        "sha256": "95bb3cb020a2891974d3978fcc945ff7fca11df62ea9d442a59f305fcd189655"
+        "sha256": "0b71cc5f6ecbf1d202030f7910d0395fb47aefaab69a5dc718c29086097f0058"
       },
       {
         "path": "starstone_bp/scripts/timedDevices.js",
-        "sha256": "0618592f2a583e6851b23cf445f780bbb40b7040ed67f58376cc60cedec7a2a5"
+        "sha256": "619ab0d939a023fa15d79dd943999ee8da211bf823716aeedcd43dbef266fafc"
       },
       {
         "path": "starstone_bp/scripts/damageStep.js",
