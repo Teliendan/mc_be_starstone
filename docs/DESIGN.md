@@ -88,6 +88,90 @@ blocks and items use their normal IDs (`starstone:generator`, `starstone:dust`).
   no unsolicited chat; player-facing text uses resource-pack localization; startup logs one
   informational line.
 
+## Timed devices and the Spike Trap (owner decisions 2026-11-29, not built)
+
+Design only; nothing is implemented. Game version at the time: Bedrock 1.26.65. Open checks are
+listed at the end of this section.
+
+### Rules for every timed device (spikes first; more trap types planned)
+
+- **Power arms, the device keeps its own rhythm.** There is no clock block and no periodic
+  signal on the network: a network power change rewrites every node's visual state and light,
+  so a clocked network would cost writes in proportion to cable length on every beat. A network
+  stays steady (on = armed, off = stopped). A redstone clock into a Redstone Input remains the
+  player's own, rarer route to a pulsed network.
+- **One shared beat.** A device strikes when `world tick % period` equals its phase offset, not
+  relative to when it was powered, so equal settings stay in sync across networks, reloads and
+  power-on times. Settings are block states, cycled by interacting with any face except the
+  working face (no menu); one cycle of six:
+  quick-magenta -> normal-magenta -> slow-magenta -> quick-yellow -> normal-yellow -> slow-yellow.
+  Quick 20 ticks, normal 40, slow 80 (starting values). Magenta strikes at offset 0, yellow at
+  half the period, so the two phases alternate.
+- **No script and no entity while unpowered.** A native `minecraft:tick` only in the armed
+  permutation keeps an armed device registered (the Lothlorien button pattern); one shared
+  script timer fires the strikes on the beat and runs only while at least one device is armed.
+  The native tick alone cannot align to the world beat (it counts from arming).
+- **One damage step for all devices.** A device never damages directly; it reports
+  (entity, amount, tick). At the end of the tick each entity receives one combined hit (summed
+  to start; tune in play), so every trap type combines with every other on the same tick.
+  Non-damage effects (fire, slowness) are applied separately. Reason: the hurt cooldown
+  (about 10 ticks, unverified) would otherwise drop all but one same-tick hit; magenta and
+  yellow hits stay separate hits (10 ticks apart at quick).
+- **Kill credit, the trident way.** Every hit names the credited player as attacker
+  (`applyDamage(..., { damagingEntity })`), so XP, player-kill drops, looting (from that
+  player's held weapon, engine-defined) and retaliation work as for a thrown trident; other
+  players are hit under the PvP rules. The credited player caught in their own network's trap
+  is hit with no attacker (as the grenade treats its thrower). The credited player is whoever
+  last switched on a generator that is still on in that network (placing one counts, it starts
+  enabled), and must be online. A network powered only through a Redstone Input credits nobody:
+  drops, no XP. This gives the generator its own role.
+
+### Spike Trap
+
+- Full block with a working face set at placement (like a dispenser); a network device like the
+  generator. Recipe: a trident plus other materials (to be decided).
+- **Reach:** the spikes extend into the front cell when it is air, water, or a block for which
+  `canBeDestroyedByLiquidSpread(water)` is true (flowers, grass, torches, crops, other add-ons'
+  plants that declare it). Such blocks pop with their drops, as water would wash them away, so a
+  trap can harvest crops. Any other block stops the spikes: no animation, no damage. Water flows
+  through the front cell freely (nothing is placed there).
+- **Hit:** on the strike tick, mobs and players inside the front cell are reported to the damage
+  step. Several traps may face one cell (U-shape) without interfering.
+- **Animation:** one display entity per armed trap carries the spike model and plays a multi-stage
+  out/hold/back animation per strike (`playAnimation`, one message per strike), with sound. No
+  collision, physics, pushing or attack (`minecraft:cannot_be_attacked`); `minecraft:transient`
+  so it is never saved; spawned on arming, removed on disarming. Block states were rejected:
+  every state write remeshes the client chunk section, per trap per beat (tablet cost), and block
+  geometry cannot reach a full block. The trap block shows only the spike holes.
+- **Indicators:** on the four corners of every face except the working face (cables leave corners
+  free). Speed: 1 (slow), 2 (normal) or 3 (quick) lit White corners. Phase: the fourth corner,
+  Magenta or Yellow (vanilla dye names, localized officially; red, green, blue and cyan avoided:
+  they mean redstone and Starstone energy). Dim while unpowered (settable before wiring), bright
+  when armed. The phase corner keeps one position relative to the working face.
+- **Look:** the casing is the shared navy machine frame of Generator and Conduit with the
+  Conduit's vented sides (same palette ramps). The working face is an iron plate (vanilla
+  iron-block greys) in that frame with five sockets of mixed size (3x3 and 2x2) at irregular
+  positions, each dark with a one-texel glint of the retracted tip. The display entity's model has
+  five iron spikes from those sockets, tapered, of different lengths (about 9 to 15 px into the
+  front cell), two tilted a few degrees. Strike: out fast (2-3 ticks), hold with damage at full
+  extension (4-6 ticks), back slower (6-8 ticks); fits the 20-tick quick period. Art follows the
+  GRAPHICS.md generators and gets owner variant picks before it is final.
+- **Recipe (proposed, shaped, piston-like layout):** `III` / `BTB` / `BSB` gives 2 Spike Traps;
+  `I` iron ingot, `T` trident, `B` chiseled stone bricks (the Conduit's casing material), `S`
+  Crystal. Two per trident, so a U-shape costs two tridents, not three.
+
+### Open checks before building (one probe build)
+
+1. XP and looting from `applyDamage` naming a player (the grenade verified the attacker in game,
+   1.26.52, `mods/grenade/docs/BLAST.md`; XP was not recorded).
+2. Hurt cooldown length for scripted damage: do two hits 10 ticks apart both land?
+3. Display entity: transient removal on chunk unload; whether it blocks players' clicks on blocks
+   behind it.
+4. Popping a block with its normal drops: API 2.11 has no break-with-drops call, so the route is
+   `setblock <x y z> air destroy`; check drops and particles for a flower, a crop, a torch.
+5. Whether `onPlayerInteract` reaches the block in every case needed (empty hand, holding a block).
+6. Whether a damaged or enchanted trident matches the recipe.
+
 ## Crystal refining (owner decision 2026-10-21)
 
 The route is four Dust plus one copper ingot into one Compressed Dust at a crafting table,
