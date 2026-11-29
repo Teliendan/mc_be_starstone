@@ -3,7 +3,7 @@
     "evidence": [
       {
         "path": "docs/DESIGN.md",
-        "sha256": "4a46ca1e75487ede9cbd2057bd0bd34c17a45056217b243a52d859456e287dd3"
+        "sha256": "e2c3d2e42817f436a32a48c0da21f8bacfd589e72a73e8bbb7c6c9d964004afb"
       },
       {
         "path": "docs/SURVIVAL.md",
@@ -87,7 +87,7 @@
     "evidence": [
       {
         "path": "docs/DESIGN.md",
-        "sha256": "4a46ca1e75487ede9cbd2057bd0bd34c17a45056217b243a52d859456e287dd3"
+        "sha256": "e2c3d2e42817f436a32a48c0da21f8bacfd589e72a73e8bbb7c6c9d964004afb"
       },
       {
         "path": "docs/SURVIVAL.md",
@@ -114,7 +114,7 @@
     "evidence": [
       {
         "path": "docs/DESIGN.md",
-        "sha256": "4a46ca1e75487ede9cbd2057bd0bd34c17a45056217b243a52d859456e287dd3"
+        "sha256": "e2c3d2e42817f436a32a48c0da21f8bacfd589e72a73e8bbb7c6c9d964004afb"
       },
       {
         "path": "docs/SURVIVAL.md",
@@ -137,7 +137,7 @@
     "evidence": [
       {
         "path": "docs/DESIGN.md",
-        "sha256": "4a46ca1e75487ede9cbd2057bd0bd34c17a45056217b243a52d859456e287dd3"
+        "sha256": "e2c3d2e42817f436a32a48c0da21f8bacfd589e72a73e8bbb7c6c9d964004afb"
       },
       {
         "path": "docs/SURVIVAL.md",
@@ -168,7 +168,7 @@
     "evidence": [
       {
         "path": "docs/DESIGN.md",
-        "sha256": "4a46ca1e75487ede9cbd2057bd0bd34c17a45056217b243a52d859456e287dd3"
+        "sha256": "e2c3d2e42817f436a32a48c0da21f8bacfd589e72a73e8bbb7c6c9d964004afb"
       },
       {
         "path": "docs/SURVIVAL.md",
@@ -199,7 +199,7 @@
     "evidence": [
       {
         "path": "docs/DESIGN.md",
-        "sha256": "4a46ca1e75487ede9cbd2057bd0bd34c17a45056217b243a52d859456e287dd3"
+        "sha256": "e2c3d2e42817f436a32a48c0da21f8bacfd589e72a73e8bbb7c6c9d964004afb"
       },
       {
         "path": "docs/SURVIVAL.md",
@@ -241,7 +241,7 @@
     "evidence": [
       {
         "path": "docs/DESIGN.md",
-        "sha256": "4a46ca1e75487ede9cbd2057bd0bd34c17a45056217b243a52d859456e287dd3"
+        "sha256": "e2c3d2e42817f436a32a48c0da21f8bacfd589e72a73e8bbb7c6c9d964004afb"
       },
       {
         "path": "docs/SURVIVAL.md",
@@ -268,7 +268,7 @@
     "evidence": [
       {
         "path": "docs/DESIGN.md",
-        "sha256": "4a46ca1e75487ede9cbd2057bd0bd34c17a45056217b243a52d859456e287dd3"
+        "sha256": "e2c3d2e42817f436a32a48c0da21f8bacfd589e72a73e8bbb7c6c9d964004afb"
       },
       {
         "path": "docs/SURVIVAL.md",
@@ -483,7 +483,7 @@
     "evidence": [
       {
         "path": "docs/DESIGN.md",
-        "sha256": "4a46ca1e75487ede9cbd2057bd0bd34c17a45056217b243a52d859456e287dd3"
+        "sha256": "e2c3d2e42817f436a32a48c0da21f8bacfd589e72a73e8bbb7c6c9d964004afb"
       },
       {
         "path": "docs/SURVIVAL.md",
@@ -514,7 +514,7 @@
     "evidence": [
       {
         "path": "docs/DESIGN.md",
-        "sha256": "4a46ca1e75487ede9cbd2057bd0bd34c17a45056217b243a52d859456e287dd3"
+        "sha256": "e2c3d2e42817f436a32a48c0da21f8bacfd589e72a73e8bbb7c6c9d964004afb"
       },
       {
         "path": "docs/SURVIVAL.md",
@@ -539,13 +539,13 @@
     ],
     "featureId": "starstone:spike_trap",
     "id": "starstone:spike_trap/settings",
-    "text": "Use any face of the trap except the spike face to change its setting. It has three speeds, one strike every {{starstone:spike_trap/quick}}, {{starstone:spike_trap/normal}} or {{starstone:spike_trap/slow}} seconds, in two timings, magenta and yellow: traps with the same timing strike together, and yellow traps strike halfway between magenta ones. The corner lights show the setting: one, two or three white lights for slow, normal or quick, and the fourth light magenta or yellow. Each use moves on one step: quick, normal and slow magenta, then quick, normal and slow yellow. Sneak to place blocks against the trap instead."
+    "text": "Use any face of the trap except the spike face to change its setting. It has three speeds, one strike every {{starstone:spike_trap/quick}}, {{starstone:spike_trap/normal}} or {{starstone:spike_trap/slow}} seconds, in two timings, magenta and yellow: traps with the same timing strike together, and yellow traps strike halfway between magenta ones. The corner lights show the setting: one corner lights magenta or yellow, and going clockwise from it one, two or three white lights mean slow, normal or quick. Each use moves on one step: quick, normal and slow magenta, then quick, normal and slow yellow. Sneak to place blocks against the trap instead."
   },
   {
     "evidence": [
       {
         "path": "docs/DESIGN.md",
-        "sha256": "4a46ca1e75487ede9cbd2057bd0bd34c17a45056217b243a52d859456e287dd3"
+        "sha256": "e2c3d2e42817f436a32a48c0da21f8bacfd589e72a73e8bbb7c6c9d964004afb"
       },
       {
         "path": "docs/SURVIVAL.md",
@@ -576,7 +576,7 @@
     "evidence": [
       {
         "path": "docs/DESIGN.md",
-        "sha256": "4a46ca1e75487ede9cbd2057bd0bd34c17a45056217b243a52d859456e287dd3"
+        "sha256": "e2c3d2e42817f436a32a48c0da21f8bacfd589e72a73e8bbb7c6c9d964004afb"
       },
       {
         "path": "docs/SURVIVAL.md",

@@ -363,15 +363,17 @@ def lamp(powered):
 # ---------------------------------------------------------------- spike trap
 
 # Indicator lamps in the casing's rivet corners (docs/DESIGN.md, Spike Trap "Indicators"): the phase lamp
-# top-left (Magenta / Yellow, vanilla dye names), white speed pips bottom-right (slow), + bottom-left
-# (normal), + top-right (quick). Each lamp is (lower, upper) texel rows; dim unpowered, bright armed.
+# top-left (Magenta / Yellow, vanilla dye names); white speed pips fill clockwise from the next corner
+# (owner 2026-11-29): top-right (slow), + bottom-right (normal), + bottom-left (quick). Every face of the
+# trap shows its texture unmirrored (top and bottom only turned), so the fill reads clockwise on all of them.
+# Each lamp is (lower, upper) texel rows; dim unpowered, bright armed.
 LAMP = {
     ('white', False): hexes('#7c869e', '#a3adc4'), ('white', True): hexes('#c8d2e6', '#ffffff'),
     ('magenta', False): hexes('#86307f', '#ad49a4'), ('magenta', True): hexes('#c23cb8', '#ff7bf2'),
     ('yellow', False): hexes('#8a7419', '#b39728'), ('yellow', True): hexes('#e0b417', '#ffe866'),
 }
 CORNERS = {'top_left': (1, 1), 'top_right': (13, 1), 'bottom_left': (1, 13), 'bottom_right': (13, 13)}
-SPEED_PIPS = [['bottom_right', 'bottom_left', 'top_right'], ['bottom_right', 'bottom_left'], ['bottom_right']]
+SPEED_PIPS = [['top_right', 'bottom_right', 'bottom_left'], ['top_right', 'bottom_right'], ['top_right']]  # quick, normal, slow
 SPIKE_LAYOUT = json.loads((MOD / 'tools' / 'spike_layout.json').read_text(encoding='utf-8'))
 # Working face (owner 2026-11-29: no frame, "more natural"): an edge-to-edge iron surface in the manner of
 # vanilla iron: a one-texel darker rim and soft horizontal brushed bands (light row, mid row, darker row,

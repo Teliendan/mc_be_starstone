@@ -163,7 +163,7 @@ a 17x9x17 seed volume; connected loaded components can extend beyond it.
 25. Craft (2 per trident). Place on a wall, floor and ceiling: the clicked face is the spike face and its
     holes match the spikes. Power through a side, top or back face: it strikes; a cable or lamp in front
     of / on the spike face does not connect. Corner lights: dim unpowered, bright powered; using a casing face steps (the spike face does nothing)
-    quick/normal/slow magenta, then yellow (one, two, three white lights; fourth light magenta/yellow).
+    quick/normal/slow magenta, then yellow (one, two, three white lights filling clockwise after the magenta/yellow corner, also on top and bottom faces).
 26. Rhythm: same-setting traps strike together; yellow strikes halfway between magenta. Quick magenta
     plus quick yellow on one zombie: do both hits land (10 ticks apart)? If the second never hurts,
     report it (quick then becomes 24 ticks).

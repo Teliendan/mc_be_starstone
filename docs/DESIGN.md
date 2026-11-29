@@ -165,8 +165,10 @@ component), `damageStep.js`, `killCredit.js`; pack content from `tools/make_spik
   free). Speed: 1 (slow), 2 (normal) or 3 (quick) lit White corners. Phase: the fourth corner,
   Magenta or Yellow (vanilla dye names, localized officially; red, green, blue and cyan avoided:
   they mean redstone and Starstone energy). Dim while unpowered (settable before wiring), bright
-  when armed. Layout per casing texture: phase lamp top-left; white pips bottom-right (slow),
-  + bottom-left (normal), + top-right (quick); the lamps replace the casing's corner rivets.
+  when armed. Layout per casing texture: phase lamp top-left; white pips fill clockwise from the next
+  corner (owner 2026-11-29): top-right (slow), + bottom-right (normal), + bottom-left (quick); the lamps
+  replace the casing's corner rivets. Every trap face shows its texture unmirrored (derived from the hole
+  mapping confirmed in game; top and bottom are only turned), so the fill reads clockwise on all faces.
 - **Look:** the casing is the shared navy machine frame of Generator and Conduit with the
   Conduit's vented sides (same palette ramps). The working face has no frame (owner 2026-11-29: "more
   natural"): edge-to-edge brushed iron in the manner of vanilla iron (one-texel darker rim, soft
