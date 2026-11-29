@@ -105,9 +105,9 @@ component), `damageStep.js`, `killCredit.js`; pack content from `tools/make_spik
 - **One shared beat.** A device strikes when `world tick % period` equals its phase offset, not
   relative to when it was powered, so equal settings stay in sync across networks, reloads and
   power-on times. Settings are block states, cycled by interacting with any face except the
-  working face (no menu); one cycle of six:
+  working face (no menu; the spike face does nothing, owner 2026-11-29); one cycle of six:
   quick-magenta -> normal-magenta -> slow-magenta -> quick-yellow -> normal-yellow -> slow-yellow.
-  Quick 20 ticks, normal 40, slow 80 (`PERIODS`). Interaction on any face, the working face included. Magenta strikes at offset 0, yellow at
+  Quick 20 ticks, normal 40, slow 80 (`PERIODS`). Magenta strikes at offset 0, yellow at
   half the period, so the two phases alternate.
 - **No script and no entity while unpowered.** A native looping `minecraft:tick` (20 ticks) only in
   the armed permutation keeps an armed device registered (the Lothlorien button pattern); one shared
@@ -117,7 +117,8 @@ component), `damageStep.js`, `killCredit.js`; pack content from `tools/make_spik
   uses `system.currentTick`: all traps share it, so their relative timing holds.
 - **One damage step for all devices.** A device never damages directly; it reports
   (entity, amount, attacker). After the beat's hits are collected each entity receives one combined
-  hit (summed; 3 damage per Spike Trap, owner-tested in the probe), so every trap type combines with
+  hit (summed; 4 damage per Spike Trap and strike, owner 2026-11-29: one trap kills a zombie in about
+  six strikes, a six-trap chamber in one), so every trap type combines with
   every other on the same tick. A credited hit uses cause `entityAttack`; an uncredited one `contact`.
   Non-damage effects (fire, slowness) are applied separately. Reason: the hurt cooldown
   (about 10 ticks, unverified) would otherwise drop all but one same-tick hit; magenta and

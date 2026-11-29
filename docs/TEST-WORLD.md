@@ -162,12 +162,12 @@ a 17x9x17 seed volume; connected loaded components can extend beyond it.
 
 25. Craft (2 per trident). Place on a wall, floor and ceiling: the clicked face is the spike face and its
     holes match the spikes. Power through a side, top or back face: it strikes; a cable or lamp in front
-    of / on the spike face does not connect. Corner lights: dim unpowered, bright powered; each use steps
+    of / on the spike face does not connect. Corner lights: dim unpowered, bright powered; using a casing face steps (the spike face does nothing)
     quick/normal/slow magenta, then yellow (one, two, three white lights; fourth light magenta/yellow).
 26. Rhythm: same-setting traps strike together; yellow strikes halfway between magenta. Quick magenta
     plus quick yellow on one zombie: do both hits land (10 ticks apart)? If the second never hurts,
     report it (quick then becomes 24 ticks).
-27. Chamber of 4-6 traps on one space: one combined hit per beat (zombie dies in about two beats at quick).
+27. Chamber of 4-6 traps on one space: one combined hit per beat (six traps kill a zombie in one beat; one trap takes about six strikes).
     XP and player-kill drops with a generator you switched on; none via a Redstone Input only; looting
     on your weapon applies; you yourself are hurt without being named.
 28. Front cell: water stays and spikes go through; flowers (Lothlorien too), grass, torches, crops pop with

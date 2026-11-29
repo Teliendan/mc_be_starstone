@@ -2,7 +2,7 @@
 // (docs/DESIGN.md "Timed devices and the Spike Trap").
 import assert from 'node:assert/strict';
 import { fixture, drain } from './runtimeFixture.mjs';
-const { beatOf, strikesAt, nextSetting, frontOf, frontRule, overlapsCell, PERIODS } =
+const { beatOf, strikesAt, nextSetting, changesSetting, frontOf, frontRule, overlapsCell, PERIODS, SPIKE_DAMAGE } =
     await import('../starstone_bp/scripts/timedDevices.js');
 const { queueHit, flushHits, hitOptions, queuedHitCount } = await import('../starstone_bp/scripts/damageStep.js');
 const { newestCredit } = await import('../starstone_bp/scripts/killCredit.js');
@@ -23,6 +23,9 @@ assert.deepEqual(strikeTicks(4), [20, 60, 100, 140], 'yellow normal: half a peri
 for (const t of strikeTicks(2)) assert.ok(strikesAt(t, 0) && strikesAt(t, 1), 'equal phase: slow beats coincide with faster ones');
 for (const t of strikeTicks(3)) assert.ok(!strikesAt(t, 0), 'magenta and yellow quick never coincide');
 assert.deepEqual([0, 1, 2, 3, 4, 5].map(nextSetting), [1, 2, 3, 4, 5, 0], 'one cycle of six');
+assert.equal(changesSetting('North', 'east'), true, 'a casing face changes the setting (engine Direction is capitalised)');
+assert.equal(changesSetting('East', 'east'), false, 'the spike face does not');
+assert.equal(SPIKE_DAMAGE, 4, 'owner 2026-11-29');
 
 // --- Front cell ----------------------------------------------------------------------------------
 assert.deepEqual(frontOf({ x: 1, y: 2, z: 3 }, 'north'), { x: 1, y: 2, z: 2 });

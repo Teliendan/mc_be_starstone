@@ -25,7 +25,7 @@ const TAG = "[Starstone]";
 export const PERIODS = [20, 40, 80];          // quick, normal, slow (ticks)
 export const SETTING_COUNT = 6;
 export const HIT_DELAY = 2;                   // strike start -> full extension (animation 0.1 s)
-export const SPIKE_DAMAGE = 3;                // per trap; owner-tested combined, 2026-11-29
+export const SPIKE_DAMAGE = 4;                // per trap and strike (owner, 2026-11-29)
 const STRIKE_SOUND = "item.trident.hit";
 const SETTING_SOUND = "random.click";
 const DIRS = {
@@ -53,6 +53,9 @@ export function strikesAt(tick, setting) {
 }
 
 export const nextSetting = setting => (setting + 1) % SETTING_COUNT;
+
+// Only the casing faces (where the lights are) change the setting; the spike face does not (owner, 2026-11-29).
+export const changesSetting = (clickedFace, workFace) => clickedFace?.toLowerCase() !== workFace;
 
 export function frontOf(location, face) {
     const d = DIRS[face];
@@ -210,8 +213,9 @@ export function registerTimedDevices() {
             onTick({ block }) {
                 try { register(block); } catch (err) { console.warn(`${TAG} Could not arm Spike Trap: ${err.message}`); }
             },
-            onPlayerInteract({ block, dimension }) {
+            onPlayerInteract({ block, dimension, face }) {
                 try {
+                    if (!changesSetting(face, block.permutation.getState(STATE_BLOCK_FACE))) return;
                     const setting = nextSetting(Number(block.permutation.getState(STATE_SETTING)) || 0);
                     block.setPermutation(block.permutation.withState(STATE_SETTING, setting));
                     const entry = armed.get(keyOf(dimension, block.location));
