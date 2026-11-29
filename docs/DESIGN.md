@@ -93,7 +93,8 @@ blocks and items use their normal IDs (`starstone:generator`, `starstone:dust`).
 Built 2026-11-29 (Bedrock 1.26.65): `scripts/timedDevices.js` (beat, strike, display entity, trap
 component), `damageStep.js`, `killCredit.js`; pack content from `tools/make_spike_trap.py` and
 `tools/make_block_art.py`, spike positions in `tools/spike_layout.json`; tests `tests/spikeTrap.test.mjs`
-(suite `spike-trap`). In-game acceptance is pending (TEST-WORLD.md, Spike Trap).
+(suite `spike-trap`). Owner accepted the block in game on 2026-11-29 (Bedrock 1.26.65; TEST-WORLD.md owner
+results); final commits `ab8724f`..`ba5d502`.
 
 ### Rules for every timed device (spikes first; more trap types planned)
 
@@ -124,8 +125,8 @@ component), `damageStep.js`, `killCredit.js`; pack content from `tools/make_spik
   six strikes, a six-trap chamber in one), so every trap type combines with
   every other on the same tick. A credited hit uses cause `entityAttack`; an uncredited one `contact`.
   Non-damage effects (fire, slowness) are applied separately. Reason: the hurt cooldown
-  (about 10 ticks, unverified) would otherwise drop all but one same-tick hit; magenta and
-  yellow hits stay separate hits (10 ticks apart at quick).
+  (about 10 ticks) would otherwise drop all but one same-tick hit; magenta and yellow hits stay
+  separate hits, and both land 10 ticks apart at quick (owner in game, 2026-11-29).
 - **Kill credit, the trident way.** Every hit names the credited player as attacker
   (`applyDamage(..., { damagingEntity })`), so XP, player-kill drops, looting (from that
   player's held weapon, engine-defined) and retaliation work as for a thrown trident; other
@@ -181,15 +182,15 @@ component), `damageStep.js`, `killCredit.js`; pack content from `tools/make_spik
   `I` iron ingot, `T` trident, `B` chiseled stone bricks (the Conduit's casing material), `S`
   Crystal. Two per trident, so a U-shape costs two tridents, not three.
 
-### Probe results (owner in game, 2026-11-29, Bedrock 1.26.65; scratch `temp/spike-probe/`)
+### Probe results (owner in game, 2026-11-29, Bedrock 1.26.65; the probe scratch was deleted on acceptance)
 
 - Display entity: spikes come out of the right face on walls, floors and ceilings; the playAnimation
   strike reads well; it does not block clicks; visible from far away (owner fine). Transient removal on
   chunk unload was not run: check it in the real build.
 - `applyDamage` naming the player gives XP, player-kill drops, looting and retaliation.
 - Separate same-tick hits from several traps do not stack (a six-trap chamber took 3-4 rounds); the
-  combined hit works. Whether two hits 10 ticks apart both land (magenta/yellow at quick) is unchecked:
-  check it in the real build; if the second is swallowed, quick becomes 24 ticks.
+  combined hit works. In the real build, hits 10 ticks apart (magenta and yellow at quick) both land, so quick
+  stays 20 ticks (owner, 2026-11-29).
 - Popping with the rule above works, Lothlorien flowers included. Interaction fires while holding a
   block; sneaking places blocks against the trap (wanted). The recipe with a trident behaves as vanilla.
 - Working-face sockets must come from the same spike table as the entity model (the probe's first
