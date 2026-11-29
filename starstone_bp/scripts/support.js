@@ -1,11 +1,11 @@
 import { LiquidType, system } from "@minecraft/server";
 import { supportOffset } from "./surfaceFrame.js";
 import { SUPPORT_SHAPE, supportMountAllowed } from "./supportPolicy.js";
-import { GENERATOR_ID, CONDUIT_ID, CABLE_ID, INNER_CORNER_ID, BRIDGE_ID, LAMP_ID, REDSTONE_INPUT_ID, REDSTONE_OUTPUT_ID } from "./constants.js";
+import { GENERATOR_ID, CONDUIT_ID, CABLE_ID, INNER_CORNER_ID, BRIDGE_ID, LAMP_ID, REDSTONE_INPUT_ID, REDSTONE_OUTPUT_ID, SPIKE_TRAP_ID } from "./constants.js";
 import { innerSupports, pairFromPermutation, stateOfFaces } from "./innerCorner.js";
 
 const TAG = "[Starstone]";
-const FULL_STARSTONE = new Set([GENERATOR_ID, CONDUIT_ID]);
+const FULL_STARSTONE = new Set([GENERATOR_ID, CONDUIT_ID, SPIKE_TRAP_ID]);
 const THIN_STARSTONE = new Set([CABLE_ID, INNER_CORNER_ID, BRIDGE_ID, LAMP_ID, REDSTONE_INPUT_ID, REDSTONE_OUTPUT_ID]);
 
 export function mountFace(block) {

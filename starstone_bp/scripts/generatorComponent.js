@@ -11,13 +11,14 @@
 // the power writes only on a real change. Repeated toggles therefore cost no
 // topology traversal.
 
-import { system } from "@minecraft/server";
+import { system, world } from "@minecraft/server";
 import runtime from "./networkRuntime.js";
 import { scheduleNetworkRefresh } from "./networkController.js";
-import { STATE_ENABLED } from "./constants.js";
+import { STATE_ENABLED, GENERATOR_ID } from "./constants.js";
 import { nodeRef } from "./blockKeys.js";
 import { sourceChanged } from "./networkEvents.js";
 import { schedulePlaced } from "./cableComponent.js";
+import { creditGenerator, clearGenerator } from "./killCredit.js";
 
 const TAG = "[Starstone]";
 
@@ -52,10 +53,13 @@ export function registerGeneratorController() {
     system.beforeEvents.startup.subscribe((event) => {
         event.blockComponentRegistry.registerCustomComponent("starstone:generator", {
             onPlace({ block }) { schedulePlaced(block); },
-            onPlayerInteract({ block }) {
+            onPlayerInteract({ block, player }) {
                 try {
                     const enabled = Boolean(block.permutation.getState(STATE_ENABLED));
                     block.setPermutation(block.permutation.withState(STATE_ENABLED, !enabled));
+                    // Kill credit for the network's traps: whoever switched it on (killCredit.js).
+                    if (enabled) clearGenerator(block.dimension, block.location);
+                    else creditGenerator(block.dimension, block.location, player);
                     const { x, y, z } = block.location;
                     reactToGeneratorToggle(block.dimension, x, y, z);
                 } catch (err) {
@@ -64,5 +68,10 @@ export function registerGeneratorController() {
             }
         });
     });
+    // A placed generator starts enabled, so placing one credits the player; removing one clears it.
+    world.afterEvents.playerPlaceBlock.subscribe(e => creditGenerator(e.dimension, e.block.location, e.player),
+        { blockTypes: [GENERATOR_ID] });
+    world.afterEvents.playerBreakBlock.subscribe(e => clearGenerator(e.dimension, e.block.location),
+        { blockTypes: [GENERATOR_ID] });
 }
 

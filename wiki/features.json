@@ -8,15 +8,15 @@
       "evidence": [
         {
           "path": "docs/DESIGN.md",
-          "sha256": "f4cffc87ceb3791806ad91e742ec72f485b968079940e3f486cf4cf641e399b1"
+          "sha256": "fc999888e39aee34869db6aa9a9de27b65e339ae45225a26c7c5d7456b3ec7c4"
         },
         {
           "path": "docs/SURVIVAL.md",
-          "sha256": "28a044d1b44fd8742322ad2a90495fd885a7f27e77dfa1875a1d33470c407d56"
+          "sha256": "edd2b214b78be487c5844eaf8634bc14d9f4422d6ccbca04ffe275312febac2c"
         },
         {
           "path": "docs/VANILLA_PARITY.md",
-          "sha256": "35610ea9fe68be0be667c3d84d9fe9a1629e49f0af314a653db19019d52a583a"
+          "sha256": "ccc52b73fee87b36306feffd3e90ad8ecc59115e515839adf9ccb039ec5fd4bb"
         },
         {
           "path": "starstone_bp/blocks/cable.json",
@@ -54,11 +54,11 @@
       "evidence": [
         {
           "path": "docs/SURVIVAL.md",
-          "sha256": "28a044d1b44fd8742322ad2a90495fd885a7f27e77dfa1875a1d33470c407d56"
+          "sha256": "edd2b214b78be487c5844eaf8634bc14d9f4422d6ccbca04ffe275312febac2c"
         },
         {
           "path": "docs/VANILLA_PARITY.md",
-          "sha256": "35610ea9fe68be0be667c3d84d9fe9a1629e49f0af314a653db19019d52a583a"
+          "sha256": "ccc52b73fee87b36306feffd3e90ad8ecc59115e515839adf9ccb039ec5fd4bb"
         },
         {
           "path": "starstone_bp/items/compressed_dust.json",
@@ -87,11 +87,11 @@
       "evidence": [
         {
           "path": "docs/SURVIVAL.md",
-          "sha256": "28a044d1b44fd8742322ad2a90495fd885a7f27e77dfa1875a1d33470c407d56"
+          "sha256": "edd2b214b78be487c5844eaf8634bc14d9f4422d6ccbca04ffe275312febac2c"
         },
         {
           "path": "docs/VANILLA_PARITY.md",
-          "sha256": "35610ea9fe68be0be667c3d84d9fe9a1629e49f0af314a653db19019d52a583a"
+          "sha256": "ccc52b73fee87b36306feffd3e90ad8ecc59115e515839adf9ccb039ec5fd4bb"
         },
         {
           "path": "starstone_bp/items/crystal.json",
@@ -120,11 +120,11 @@
       "evidence": [
         {
           "path": "docs/SURVIVAL.md",
-          "sha256": "28a044d1b44fd8742322ad2a90495fd885a7f27e77dfa1875a1d33470c407d56"
+          "sha256": "edd2b214b78be487c5844eaf8634bc14d9f4422d6ccbca04ffe275312febac2c"
         },
         {
           "path": "docs/VANILLA_PARITY.md",
-          "sha256": "35610ea9fe68be0be667c3d84d9fe9a1629e49f0af314a653db19019d52a583a"
+          "sha256": "ccc52b73fee87b36306feffd3e90ad8ecc59115e515839adf9ccb039ec5fd4bb"
         },
         {
           "path": "starstone_bp/items/dust.json",
@@ -168,15 +168,15 @@
       "evidence": [
         {
           "path": "docs/DESIGN.md",
-          "sha256": "f4cffc87ceb3791806ad91e742ec72f485b968079940e3f486cf4cf641e399b1"
+          "sha256": "fc999888e39aee34869db6aa9a9de27b65e339ae45225a26c7c5d7456b3ec7c4"
         },
         {
           "path": "docs/SURVIVAL.md",
-          "sha256": "28a044d1b44fd8742322ad2a90495fd885a7f27e77dfa1875a1d33470c407d56"
+          "sha256": "edd2b214b78be487c5844eaf8634bc14d9f4422d6ccbca04ffe275312febac2c"
         },
         {
           "path": "docs/VANILLA_PARITY.md",
-          "sha256": "35610ea9fe68be0be667c3d84d9fe9a1629e49f0af314a653db19019d52a583a"
+          "sha256": "ccc52b73fee87b36306feffd3e90ad8ecc59115e515839adf9ccb039ec5fd4bb"
         },
         {
           "path": "starstone_bp/blocks/inner_corner.json",
@@ -214,15 +214,15 @@
       "evidence": [
         {
           "path": "docs/DESIGN.md",
-          "sha256": "f4cffc87ceb3791806ad91e742ec72f485b968079940e3f486cf4cf641e399b1"
+          "sha256": "fc999888e39aee34869db6aa9a9de27b65e339ae45225a26c7c5d7456b3ec7c4"
         },
         {
           "path": "docs/SURVIVAL.md",
-          "sha256": "28a044d1b44fd8742322ad2a90495fd885a7f27e77dfa1875a1d33470c407d56"
+          "sha256": "edd2b214b78be487c5844eaf8634bc14d9f4422d6ccbca04ffe275312febac2c"
         },
         {
           "path": "docs/VANILLA_PARITY.md",
-          "sha256": "35610ea9fe68be0be667c3d84d9fe9a1629e49f0af314a653db19019d52a583a"
+          "sha256": "ccc52b73fee87b36306feffd3e90ad8ecc59115e515839adf9ccb039ec5fd4bb"
         },
         {
           "path": "starstone_bp/blocks/bridge.json",
@@ -260,15 +260,15 @@
       "evidence": [
         {
           "path": "docs/DESIGN.md",
-          "sha256": "f4cffc87ceb3791806ad91e742ec72f485b968079940e3f486cf4cf641e399b1"
+          "sha256": "fc999888e39aee34869db6aa9a9de27b65e339ae45225a26c7c5d7456b3ec7c4"
         },
         {
           "path": "docs/SURVIVAL.md",
-          "sha256": "28a044d1b44fd8742322ad2a90495fd885a7f27e77dfa1875a1d33470c407d56"
+          "sha256": "edd2b214b78be487c5844eaf8634bc14d9f4422d6ccbca04ffe275312febac2c"
         },
         {
           "path": "docs/VANILLA_PARITY.md",
-          "sha256": "35610ea9fe68be0be667c3d84d9fe9a1629e49f0af314a653db19019d52a583a"
+          "sha256": "ccc52b73fee87b36306feffd3e90ad8ecc59115e515839adf9ccb039ec5fd4bb"
         },
         {
           "path": "starstone_bp/blocks/conduit.json",
@@ -302,15 +302,15 @@
       "evidence": [
         {
           "path": "docs/DESIGN.md",
-          "sha256": "f4cffc87ceb3791806ad91e742ec72f485b968079940e3f486cf4cf641e399b1"
+          "sha256": "fc999888e39aee34869db6aa9a9de27b65e339ae45225a26c7c5d7456b3ec7c4"
         },
         {
           "path": "docs/SURVIVAL.md",
-          "sha256": "28a044d1b44fd8742322ad2a90495fd885a7f27e77dfa1875a1d33470c407d56"
+          "sha256": "edd2b214b78be487c5844eaf8634bc14d9f4422d6ccbca04ffe275312febac2c"
         },
         {
           "path": "docs/VANILLA_PARITY.md",
-          "sha256": "35610ea9fe68be0be667c3d84d9fe9a1629e49f0af314a653db19019d52a583a"
+          "sha256": "ccc52b73fee87b36306feffd3e90ad8ecc59115e515839adf9ccb039ec5fd4bb"
         },
         {
           "path": "starstone_bp/blocks/generator.json",
@@ -344,15 +344,15 @@
       "evidence": [
         {
           "path": "docs/DESIGN.md",
-          "sha256": "f4cffc87ceb3791806ad91e742ec72f485b968079940e3f486cf4cf641e399b1"
+          "sha256": "fc999888e39aee34869db6aa9a9de27b65e339ae45225a26c7c5d7456b3ec7c4"
         },
         {
           "path": "docs/SURVIVAL.md",
-          "sha256": "28a044d1b44fd8742322ad2a90495fd885a7f27e77dfa1875a1d33470c407d56"
+          "sha256": "edd2b214b78be487c5844eaf8634bc14d9f4422d6ccbca04ffe275312febac2c"
         },
         {
           "path": "docs/VANILLA_PARITY.md",
-          "sha256": "35610ea9fe68be0be667c3d84d9fe9a1629e49f0af314a653db19019d52a583a"
+          "sha256": "ccc52b73fee87b36306feffd3e90ad8ecc59115e515839adf9ccb039ec5fd4bb"
         },
         {
           "path": "starstone_bp/blocks/lamp.json",
@@ -390,11 +390,11 @@
       "evidence": [
         {
           "path": "docs/SURVIVAL.md",
-          "sha256": "28a044d1b44fd8742322ad2a90495fd885a7f27e77dfa1875a1d33470c407d56"
+          "sha256": "edd2b214b78be487c5844eaf8634bc14d9f4422d6ccbca04ffe275312febac2c"
         },
         {
           "path": "docs/VANILLA_PARITY.md",
-          "sha256": "35610ea9fe68be0be667c3d84d9fe9a1629e49f0af314a653db19019d52a583a"
+          "sha256": "ccc52b73fee87b36306feffd3e90ad8ecc59115e515839adf9ccb039ec5fd4bb"
         },
         {
           "path": "starstone_bp/blocks/ore.json",
@@ -431,15 +431,15 @@
       "evidence": [
         {
           "path": "docs/DESIGN.md",
-          "sha256": "f4cffc87ceb3791806ad91e742ec72f485b968079940e3f486cf4cf641e399b1"
+          "sha256": "fc999888e39aee34869db6aa9a9de27b65e339ae45225a26c7c5d7456b3ec7c4"
         },
         {
           "path": "docs/SURVIVAL.md",
-          "sha256": "28a044d1b44fd8742322ad2a90495fd885a7f27e77dfa1875a1d33470c407d56"
+          "sha256": "edd2b214b78be487c5844eaf8634bc14d9f4422d6ccbca04ffe275312febac2c"
         },
         {
           "path": "docs/VANILLA_PARITY.md",
-          "sha256": "35610ea9fe68be0be667c3d84d9fe9a1629e49f0af314a653db19019d52a583a"
+          "sha256": "ccc52b73fee87b36306feffd3e90ad8ecc59115e515839adf9ccb039ec5fd4bb"
         },
         {
           "path": "starstone_bp/blocks/redstone_input.json",
@@ -472,15 +472,15 @@
       "evidence": [
         {
           "path": "docs/DESIGN.md",
-          "sha256": "f4cffc87ceb3791806ad91e742ec72f485b968079940e3f486cf4cf641e399b1"
+          "sha256": "fc999888e39aee34869db6aa9a9de27b65e339ae45225a26c7c5d7456b3ec7c4"
         },
         {
           "path": "docs/SURVIVAL.md",
-          "sha256": "28a044d1b44fd8742322ad2a90495fd885a7f27e77dfa1875a1d33470c407d56"
+          "sha256": "edd2b214b78be487c5844eaf8634bc14d9f4422d6ccbca04ffe275312febac2c"
         },
         {
           "path": "docs/VANILLA_PARITY.md",
-          "sha256": "35610ea9fe68be0be667c3d84d9fe9a1629e49f0af314a653db19019d52a583a"
+          "sha256": "ccc52b73fee87b36306feffd3e90ad8ecc59115e515839adf9ccb039ec5fd4bb"
         },
         {
           "path": "starstone_bp/blocks/redstone_output.json",
@@ -512,6 +512,57 @@
       "aliases": [],
       "evidence": [
         {
+          "path": "docs/DESIGN.md",
+          "sha256": "fc999888e39aee34869db6aa9a9de27b65e339ae45225a26c7c5d7456b3ec7c4"
+        },
+        {
+          "path": "docs/SURVIVAL.md",
+          "sha256": "edd2b214b78be487c5844eaf8634bc14d9f4422d6ccbca04ffe275312febac2c"
+        },
+        {
+          "path": "starstone_bp/blocks/spike_trap.json",
+          "sha256": "95bb3cb020a2891974d3978fcc945ff7fca11df62ea9d442a59f305fcd189655"
+        },
+        {
+          "path": "starstone_bp/scripts/timedDevices.js",
+          "sha256": "75a940685daa1b95c1d3490ff9bcdabf43e6cec84b18e2641c4c78323980585b"
+        },
+        {
+          "path": "starstone_bp/scripts/damageStep.js",
+          "sha256": "d2983730d0f5601421058890762843da3fa7ba4441520fd93d5c19550f65b3a7"
+        },
+        {
+          "path": "starstone_bp/scripts/killCredit.js",
+          "sha256": "eb63000104392cc3310eaaf8182bf4c4327556b6ac9a75a9e68795918314dcb5"
+        }
+      ],
+      "id": "starstone:spike_trap",
+      "kind": "block",
+      "name": "Starstone Spike Trap",
+      "nativeIds": [
+        "starstone:spike_trap",
+        "starstone:spike_trap_display"
+      ],
+      "obtaining": [
+        {
+          "id": "starstone:spike_trap/obtain",
+          "kind": "crafting",
+          "related": [],
+          "text": "Craft it at a crafting table from a trident, iron ingots, chiseled stone bricks and a Starstone Crystal; one craft makes two traps. The recipe is below."
+        }
+      ],
+      "relations": [
+        {
+          "kind": "used-in",
+          "target": "starstone:network"
+        }
+      ],
+      "slug": "spike_trap"
+    },
+    {
+      "aliases": [],
+      "evidence": [
+        {
           "path": "starstone_bp/scripts/blockKeys.js",
           "sha256": "dad73d035e6ea2f4773a3a144383f71e8d494bc69c1f56b35f25a2d36b9d34f2"
         },
@@ -529,15 +580,15 @@
         },
         {
           "path": "starstone_bp/scripts/chunkIndex.js",
-          "sha256": "83d690b93524fa36ba77b36d56585b51c0304b70c181069b335491699be53ff2"
+          "sha256": "f2d80657f85b70e7da25e3b1b0981b71c51a75db13b761da78ec17967b07bd18"
         },
         {
           "path": "starstone_bp/scripts/constants.js",
-          "sha256": "5b07e5bc1e592eb32b748dc9bca4b6c59b816ef1e4316149dff68c75f46a8c95"
+          "sha256": "f79f9066861f0d9ab865fc4fbbc5767f8c5b3bdd4634a1b2976e9bf16d9c8c12"
         },
         {
           "path": "starstone_bp/scripts/cornerTopology.js",
-          "sha256": "1d6e1469882da27f6b549a6272bbd4387eaa31979dc35c96ea76a2c95c48d52a"
+          "sha256": "ea7e34d0effe8866b76a9f76309eb40cf7e0e9bdb150080aefa46cb78120fa8b"
         },
         {
           "path": "starstone_bp/scripts/diagnostics.js",
@@ -545,11 +596,11 @@
         },
         {
           "path": "starstone_bp/scripts/electricalBlocks.js",
-          "sha256": "759575cd7a0628f076f6338bb18247e8db67fdab25d27f2df007a04c448bd9c1"
+          "sha256": "f3a91db2fabda21d8b622c4b5d75f380429f954fb4bb6c8da5a1932bd4bb9715"
         },
         {
           "path": "starstone_bp/scripts/generatorComponent.js",
-          "sha256": "07e1e5031b2dbea1a165fdfc3985f705268afd956312159e1f93f966f32f9001"
+          "sha256": "0b218ed44d4801f694bf9bb3d100f45416a8fe42b68fccadeb180df0d3c9b380"
         },
         {
           "path": "starstone_bp/scripts/harvestGate.js",
@@ -561,11 +612,11 @@
         },
         {
           "path": "starstone_bp/scripts/innerCorner.js",
-          "sha256": "01fd9f9274d770e0f9e2abbe4b1e762daeb72f114bac1cc5537b77ee6a1f99db"
+          "sha256": "7dab85f72a89b466f96157bb1878f802930bc8b417cc6328c7715381de4604f0"
         },
         {
           "path": "starstone_bp/scripts/main.js",
-          "sha256": "afa5d78c57e05507b07bef9852568fb977ebbab79447e4c54858b1e429a4fec1"
+          "sha256": "38e209d7f2600b048c1080c4ee47e30fdbdaad38bb5cd1b4c56288e09b557c07"
         },
         {
           "path": "starstone_bp/scripts/messages.js",
@@ -585,7 +636,7 @@
         },
         {
           "path": "starstone_bp/scripts/networkGraph.js",
-          "sha256": "e78d9323f36eccf7c20081495ef2a45065a9dd2a8dc0214ef9969595fa76104c"
+          "sha256": "ef85273bf2104d21a0b95c347649874641460fcfed5a337db100892f1cc68a45"
         },
         {
           "path": "starstone_bp/scripts/networkRuntime.js",
@@ -609,7 +660,7 @@
         },
         {
           "path": "starstone_bp/scripts/powerPropagation.js",
-          "sha256": "cbe4885fa00a9b43e5adcb02388667e2ab77b95e4a705a0aeeff02cac53e5973"
+          "sha256": "70bbee008e50db7a6c1f58d8e578782262357e16af784d152724f8cc7d57d911"
         },
         {
           "path": "starstone_bp/scripts/redstoneAdapters.js",
@@ -625,7 +676,7 @@
         },
         {
           "path": "starstone_bp/scripts/support.js",
-          "sha256": "d497ad99b1bc838b78c694c7736c1cb9355e411b173c7e03676428fb826ba3cd"
+          "sha256": "b674b000e2063287b6a1c3d3c95c41809eb8a4fd559cf7d394733c6a0ac8d648"
         },
         {
           "path": "starstone_bp/scripts/supportPolicy.js",

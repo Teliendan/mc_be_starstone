@@ -57,6 +57,7 @@ craftable Dust shortcut.
 | 1 `starstone:lamp` | `.C.` / `.S.` / `.G.` | `S` Crystal, `G` glass, `C` copper ingot | Crafting table |
 | 1 `starstone:redstone_input` | `.C.` / `RXD` / `.S.` | `S` Crystal, `D` Dust, `C` copper ingot, `R` redstone, `X` comparator | Crafting table |
 | 1 `starstone:redstone_output` | `.C.` / `DXR` / `.S.` | `S` Crystal, `D` Dust, `C` copper ingot, `R` redstone, `X` repeater | Crafting table |
+| 2 `starstone:spike_trap` | `III` / `BTB` / `BSB` | `I` iron ingot, `T` trident, `B` chiseled stone bricks, `S` Crystal | Crafting table |
 
 A Generator therefore consumes at least eight mined Dust through its two Crystals, two
 copper ingots in the precursors, six more copper ingots and one gold ingot in the generator

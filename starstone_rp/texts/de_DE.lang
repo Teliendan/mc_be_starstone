@@ -38,3 +38,5 @@ starstone.message.cable.state=[Starstone] Kabel=(%s,%s,%s) Fläche=%s Maske=%s A
 starstone.message.corner.support=[Starstone] Die Starstone-Innenecke braucht Halt an zwei festen Blockseiten, die im rechten Winkel zueinander stehen.
 pack.name=Starstone — Ressourcenpaket
 pack.description=v0.5.0 · Ressourcenpaket für Starstone: Texturen, Modelle und Texte.
+tile.starstone:spike_trap.name=Starstone-Stachelfalle
+entity.starstone:spike_trap_display.name=Stacheln

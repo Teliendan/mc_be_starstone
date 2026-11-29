@@ -8,13 +8,14 @@ window, and make_block_models.py maps the faces onto them. Parts that turn with 
 face (cable arms, hubs, adapter arms) are shaded symmetrically so no rotation looks wrong.
 """
 import argparse
+import json
 import math
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from starstone_art import (CLEAR, CRYSTAL, ENERGY_OFF, ENERGY_ON, METAL, RED_OFF, RED_ON, RP, STONE,  # noqa: E402
-                           Canvas)
+from starstone_art import (CLEAR, CRYSTAL, ENERGY_OFF, ENERGY_ON, METAL, MOD, RED_OFF, RED_ON, RP, STONE,  # noqa: E402
+                           Canvas, hexes)
 
 OUT = RP / 'textures' / 'blocks'
 
@@ -359,6 +360,79 @@ def lamp(powered):
     return c
 
 
+# ---------------------------------------------------------------- spike trap
+
+# Indicator lamps in the casing's rivet corners (docs/DESIGN.md, Spike Trap "Indicators"): the phase lamp
+# top-left (Magenta / Yellow, vanilla dye names), white speed pips bottom-right (slow), + bottom-left
+# (normal), + top-right (quick). Each lamp is (lower, upper) texel rows; dim unpowered, bright armed.
+LAMP = {
+    ('white', False): hexes('#7c869e', '#a3adc4'), ('white', True): hexes('#c8d2e6', '#ffffff'),
+    ('magenta', False): hexes('#86307f', '#ad49a4'), ('magenta', True): hexes('#c23cb8', '#ff7bf2'),
+    ('yellow', False): hexes('#8a7419', '#b39728'), ('yellow', True): hexes('#e0b417', '#ffe866'),
+}
+CORNERS = {'top_left': (1, 1), 'top_right': (13, 1), 'bottom_left': (1, 13), 'bottom_right': (13, 13)}
+SPEED_PIPS = [['bottom_right', 'bottom_left', 'top_right'], ['bottom_right', 'bottom_left'], ['bottom_right']]
+SPIKE_LAYOUT = json.loads((MOD / 'tools' / 'spike_layout.json').read_text(encoding='utf-8'))
+# Vanilla iron-block greys, light from the top; socket style B (owner pick 2026-11-29): a shallow recess with
+# a shadowed top/left inner edge and a lit lip below/right, no tip glint.
+IRON = hexes('#a8a8a8', '#bdbdbd', '#c9c9c9', '#dcdcdc')
+SOCKET, SOCKET_SHADOW, SOCKET_LIGHT = hexes('#707074', '#969696', '#dedede')
+
+
+def indicator_lamp(c, corner, colour, powered):
+    x, y = CORNERS[corner]
+    lower, upper = LAMP[(colour, powered)]
+    c[x, y], c[x + 1, y], c[x, y + 1], c[x + 1, y + 1] = upper, upper, lower, lower
+
+
+def empty_indicator(c, corner):
+    x, y = CORNERS[corner]
+    c[x, y], c[x + 1, y], c[x, y + 1], c[x + 1, y + 1] = METAL[0], METAL[0], METAL[1], METAL[1]
+
+
+def spike_trap_casing(setting, powered):
+    """setting 0-2 magenta quick/normal/slow, 3-5 yellow quick/normal/slow (scripts/timedDevices.js)."""
+    c = casing()
+    indicator_lamp(c, 'top_left', 'magenta' if setting < 3 else 'yellow', powered)
+    lit = SPEED_PIPS[setting % 3]
+    for corner in ('top_right', 'bottom_left', 'bottom_right'):
+        if corner in lit:
+            indicator_lamp(c, corner, 'white', powered)
+        else:
+            empty_indicator(c, corner)
+    return c
+
+
+def face_uv(family, a, b):
+    rule = SPIKE_LAYOUT['face_uv'][family]
+    return tuple(eval(expr, {}, {'a': a, 'b': b}) for expr in rule)  # trusted local data: "a", "16-b", "b"
+
+
+def spike_trap_face(family):
+    """Working face: the machine frame's outer rim around an iron plate with the spike sockets."""
+    c = machine_frame()
+    for y in range(2, 14):
+        for x in range(2, 14):
+            c[x, y] = IRON[3] if y == 2 else IRON[0] if y == 13 else IRON[1 + (x * 7 + y * 3) % 3 // 2]
+    for spike in SPIKE_LAYOUT['spikes']:
+        u, v = face_uv(family, spike['a'], spike['b'])
+        size = spike['size']
+        x0, y0 = round(u - size / 2), round(v - size / 2)
+        x1, y1 = x0 + size - 1, y0 + size - 1
+        c.rect(x0, y0, x1, y1, SOCKET)
+        for x in range(x0, x1 + 1):
+            c[x, y0] = SOCKET_SHADOW
+        for y in range(y0, y1 + 1):
+            c[x0, y] = SOCKET_SHADOW
+        for x in range(x0, x1 + 2):
+            if 2 <= x <= 13 and y1 + 1 <= 13:
+                c[x, y1 + 1] = SOCKET_LIGHT
+        for y in range(y0, y1 + 2):
+            if x1 + 1 <= 13 and 2 <= y <= 13:
+                c[x1 + 1, y] = SOCKET_LIGHT
+    return c
+
+
 TEXTURES = {
     'starstone_ore': ore,
     'starstone_casing': casing,
@@ -377,6 +451,9 @@ TEXTURES = {
     'starstone_redstone_output': lambda: adapter('output'),
     'starstone_lamp_on': lambda: lamp(True),
     'starstone_lamp_off': lambda: lamp(False),
+    **{f'starstone_spike_trap_casing_{n}_{"on" if p else "off"}': (lambda n=n, p=p: spike_trap_casing(n, p))
+       for n in range(6) for p in (False, True)},
+    **{f'starstone_spike_trap_face_{f}': (lambda f=f: spike_trap_face(f)) for f in ('side', 'up', 'down')},
 }
 
 

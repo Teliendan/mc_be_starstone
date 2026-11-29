@@ -1,0 +1,27 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "starstone:spike_trap_display",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/spike_trap"
+      },
+      "geometry": {
+        "horizontal": "geometry.starstone.spike_trap_horizontal",
+        "up": "geometry.starstone.spike_trap_up",
+        "down": "geometry.starstone.spike_trap_down"
+      },
+      "animations": {
+        "strike_horizontal": "animation.starstone.spike_trap.strike_horizontal",
+        "strike_up": "animation.starstone.spike_trap.strike_up",
+        "strike_down": "animation.starstone.spike_trap.strike_down"
+      },
+      "render_controllers": [
+        "controller.render.starstone.spike_trap"
+      ]
+    }
+  }
+}

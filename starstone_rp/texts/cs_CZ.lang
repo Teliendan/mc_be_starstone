@@ -38,3 +38,5 @@ starstone.message.cable.state=[Starstone] kabel=(%s,%s,%s) plocha=%s maska=%s ra
 starstone.message.corner.support=[Starstone] Vnitřní roh musí přiléhat ke dvěma pevným plochám, které jsou na sebe kolmé.
 pack.name=Starstone — Balíček zdrojů
 pack.description=v0.5.0 · Balíček zdrojů Starstone: textury, modely a texty.
+tile.starstone:spike_trap.name=Starstonová bodcová past
+entity.starstone:spike_trap_display.name=Bodce

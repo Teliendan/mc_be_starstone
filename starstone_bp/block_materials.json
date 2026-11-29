@@ -102,7 +102,9 @@
       "property_checks": {
         "minecraft:instrument_sound": {
           "counterpart": "minecraft:redstone_ore",
-          "expected": { "up": "note.bd" },
+          "expected": {
+            "up": "note.bd"
+          },
           "source": "https://wiki.ronlab.site/content/minecraftwiki_en_all_maxi_2025-11/Redstone_Ore; https://learn.microsoft.com/en-us/minecraft/creator/reference/content/blockreference/examples/blockcomponents/minecraftblock_instrument_sound"
         },
         "RP:sound": {
@@ -139,6 +141,25 @@
           "counterpart": "minecraft:unpowered_repeater",
           "expected": "wood",
           "source": "reference/vanilla/current/resource_packs/vanilla/blocks.json"
+        }
+      }
+    },
+    "starstone:spike_trap": {
+      "profile": "redstone_block",
+      "harvest": "Same as the Generator (owner decision 2026-10-10 for full Starstone machines): any tool or hand collects the native self-drop; pickaxe effectiveness changes breaking speed only.",
+      "property_checks": {
+        "RP:sound": {
+          "counterpart": "minecraft:redstone_block",
+          "expected": "stone",
+          "source": "reference/vanilla/current/resource_packs/vanilla/blocks.json"
+        }
+      },
+      "loot_checks": {
+        "loot_tables/blocks/spike_trap.json": {
+          "counterpart": "minecraft:redstone_block",
+          "source": "https://learn.microsoft.com/en-us/minecraft/creator/documents/lootandtradetablefunctions?view=minecraft-bedrock-stable; mods/starstone/docs/VANILLA_PARITY.md",
+          "reason": "Native loot is sole item owner for any-tool/hand mining and environmental destruction, with per-item blast decay.",
+          "explosion_decay": true
         }
       }
     }

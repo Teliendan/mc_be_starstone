@@ -1,0 +1,25 @@
+{
+  "format_version": "1.8.0",
+  "render_controllers": {
+    "controller.render.starstone.spike_trap": {
+      "arrays": {
+        "geometries": {
+          "Array.geo": [
+            "Geometry.horizontal",
+            "Geometry.up",
+            "Geometry.down"
+          ]
+        }
+      },
+      "geometry": "Array.geo[query.property('starstone:vertical')]",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Texture.default"
+      ]
+    }
+  }
+}

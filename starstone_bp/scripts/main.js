@@ -15,6 +15,7 @@ import { registerRedstoneAdapters } from "./redstoneAdapters.js";
 import { registerHarvestGate } from "./harvestGate.js";
 import { registerOreExperience } from "./oreExperience.js";
 import { registerPistonController } from "./pistonController.js";
+import { registerTimedDevices } from "./timedDevices.js";
 
 const TAG = "[Starstone]";
 // Engine-side event filters; the handlers keep their own type checks.
@@ -77,3 +78,6 @@ registerMutationController();
 registerChunkController();
 registerRedstoneAdapters();
 registerPistonController();
+
+// Spike Trap: shared beat, display entity, damage step and kill credit (docs/DESIGN.md).
+registerTimedDevices();

@@ -52,6 +52,51 @@
         },
         "starstone:redstone_arm_on": {
             "textures": "textures/blocks/starstone_redstone_arm_on"
+        },
+        "starstone:spike_trap_casing_0_off": {
+            "textures": "textures/blocks/starstone_spike_trap_casing_0_off"
+        },
+        "starstone:spike_trap_casing_0_on": {
+            "textures": "textures/blocks/starstone_spike_trap_casing_0_on"
+        },
+        "starstone:spike_trap_casing_1_off": {
+            "textures": "textures/blocks/starstone_spike_trap_casing_1_off"
+        },
+        "starstone:spike_trap_casing_1_on": {
+            "textures": "textures/blocks/starstone_spike_trap_casing_1_on"
+        },
+        "starstone:spike_trap_casing_2_off": {
+            "textures": "textures/blocks/starstone_spike_trap_casing_2_off"
+        },
+        "starstone:spike_trap_casing_2_on": {
+            "textures": "textures/blocks/starstone_spike_trap_casing_2_on"
+        },
+        "starstone:spike_trap_casing_3_off": {
+            "textures": "textures/blocks/starstone_spike_trap_casing_3_off"
+        },
+        "starstone:spike_trap_casing_3_on": {
+            "textures": "textures/blocks/starstone_spike_trap_casing_3_on"
+        },
+        "starstone:spike_trap_casing_4_off": {
+            "textures": "textures/blocks/starstone_spike_trap_casing_4_off"
+        },
+        "starstone:spike_trap_casing_4_on": {
+            "textures": "textures/blocks/starstone_spike_trap_casing_4_on"
+        },
+        "starstone:spike_trap_casing_5_off": {
+            "textures": "textures/blocks/starstone_spike_trap_casing_5_off"
+        },
+        "starstone:spike_trap_casing_5_on": {
+            "textures": "textures/blocks/starstone_spike_trap_casing_5_on"
+        },
+        "starstone:spike_trap_face_side": {
+            "textures": "textures/blocks/starstone_spike_trap_face_side"
+        },
+        "starstone:spike_trap_face_up": {
+            "textures": "textures/blocks/starstone_spike_trap_face_up"
+        },
+        "starstone:spike_trap_face_down": {
+            "textures": "textures/blocks/starstone_spike_trap_face_down"
         }
     }
 }

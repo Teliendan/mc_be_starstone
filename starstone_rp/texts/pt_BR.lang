@@ -38,3 +38,5 @@ starstone.message.cable.state=[Starstone] cabo=(%s,%s,%s) face=%s máscara=%s br
 starstone.message.corner.support=[Starstone] O Canto Interno precisa de duas faces de apoio sólidas e perpendiculares.
 pack.name=Starstone — Pacote de recursos
 pack.description=v0.5.0 · Pacote de recursos de Starstone: texturas, modelos e textos.
+tile.starstone:spike_trap.name=Armadilha de espinhos de Starstone
+entity.starstone:spike_trap_display.name=Espinhos

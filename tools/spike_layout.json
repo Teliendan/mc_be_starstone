@@ -1,0 +1,16 @@
+{
+  "comment": "Spike Trap spikes, shared by the working-face art (make_block_art.py) and the display entity model (make_spike_trap.py). a, b: socket centre on the working face in px (a across, b up, 0..16; size 3 centres on .5, size 2 on whole numbers). size: base square in px. length: reach into the front cell in px. tilt: degrees about the two face axes. Owner accepted this layout and the socket style in the probe, 2026-11-29.",
+  "spikes": [
+    {"a": 3.5, "b": 11.5, "size": 3, "length": 13, "tilt": [0, 0]},
+    {"a": 12.0, "b": 13.0, "size": 2, "length": 10, "tilt": [4, -3]},
+    {"a": 7.5, "b": 6.5, "size": 3, "length": 15, "tilt": [0, 0]},
+    {"a": 13.0, "b": 5.0, "size": 2, "length": 12, "tilt": [-2, 0]},
+    {"a": 3.0, "b": 3.0, "size": 2, "length": 9, "tilt": [-3, 4]}
+  ],
+  "face_uv": {
+    "comment": "(a, b) -> texel (u, v) per working-face family; confirmed in game 2026-11-29 (probe).",
+    "side": ["a", "16-b"],
+    "up": ["a", "16-b"],
+    "down": ["a", "b"]
+  }
+}

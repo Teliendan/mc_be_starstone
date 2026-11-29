@@ -22,6 +22,7 @@ import { innerNeighborAllowed } from "./innerCorner.js";
 import {
     KIND_SOURCE,
     KIND_CONSUMER,
+    KIND_MACHINE,
     KIND_ADAPTER_IN,
     KIND_ADAPTER_OUT
 } from "./constants.js";
@@ -95,7 +96,8 @@ function classifyNode(descriptor) {
     if (
         descriptor.kind === KIND_CONSUMER ||
         descriptor.kind === KIND_ADAPTER_IN ||
-        descriptor.kind === KIND_ADAPTER_OUT
+        descriptor.kind === KIND_ADAPTER_OUT ||
+        descriptor.kind === KIND_MACHINE
     ) {
         return "consumer";
     }

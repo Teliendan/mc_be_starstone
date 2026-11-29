@@ -25,8 +25,10 @@ export function outerCornerContact(from, to, delta, fromPort, toPort) {
     return vecEquals(fromPort, b) && vecEquals(toPort, a);
 }
 
-// A full-cube generator: a source with no mount face.
-const isGenerator = descriptor => descriptor?.kind === "source" && !descriptor.mountFace;
+// A full cube that wraps every edge: the generator (a source with no mount face) and the
+// Spike Trap (a machine). The trap wraps at its working face's edges too: a cable along the wall
+// it is set in joins it there.
+const isGenerator = descriptor => (descriptor?.kind === "source" || descriptor?.kind === "machine") && !descriptor.mountFace;
 
 // The surfaces a conductor can carry around an outside edge. A generator meets
 // a one-face device at every edge of its cube, as a lamp in its cell would

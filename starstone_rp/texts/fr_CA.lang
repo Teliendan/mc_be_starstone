@@ -39,3 +39,5 @@ starstone.message.cable.state=[Starstone] câble=(%s,%s,%s) face=%s masque=%s br
 starstone.message.corner.support=[Starstone] L’angle intérieur doit s’appuyer sur deux faces solides perpendiculaires.
 pack.name=Starstone — Pack de ressources
 pack.description=v0.5.0 · Pack de ressources de Starstone : textures, modèles et textes.
+tile.starstone:spike_trap.name=Piège à pointes de Starstone
+entity.starstone:spike_trap_display.name=Pointes

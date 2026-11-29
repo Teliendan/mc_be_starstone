@@ -38,3 +38,5 @@ starstone.message.cable.state=[Starstone] cable=(%s,%s,%s) cara=%s máscara=%s b
 starstone.message.corner.support=[Starstone] La esquina interior debe apoyarse en dos caras sólidas perpendiculares.
 pack.name=Starstone — Pack de recursos
 pack.description=v0.5.0 · Pack de recursos de Starstone: texturas, modelos y textos.
+tile.starstone:spike_trap.name=Trampa de pinchos de Starstone
+entity.starstone:spike_trap_display.name=Pinchos

@@ -39,3 +39,5 @@ starstone.message.cable.state=[Starstone] cable=(%s,%s,%s) face=%s mask=%s arms=
 starstone.message.corner.support=[Starstone] Inner Corner needs two perpendicular solid support faces.
 pack.name=Starstone — Resource Pack
 pack.description=v0.5.0 · Starstone resource pack: textures, models and text.
+tile.starstone:spike_trap.name=Starstone Spike Trap
+entity.starstone:spike_trap_display.name=Spikes

@@ -2524,6 +2524,114 @@
               "status": "ai-draft"
             }
           }
+        },
+        "tile.starstone:spike_trap.name": {
+          "source": "Starstone Spike Trap",
+          "context": {
+            "meaning": "Starstone Spike Trap. Named Starstone device: a full block that, while its Starstone network is powered, shoots iron spikes out of one face on a timed beat and damages mobs and players in the block in front of it. Crafted with a trident. Starstone is the mod/material brand.",
+            "location": "starstone_rp: inventory/block tooltip, entity name or spawn egg",
+            "trigger": "Viewed in inventory, Creative inventory, block targeting or entity UI, as appropriate to this key.",
+            "tone": "Clear Minecraft UI",
+            "grammar": "Standalone noun phrase, no sentence punctuation.",
+            "constraints": "Preserve namespace IDs, commands, coordinates, color codes, placeholder order and lore proper names. Action-bar labels must stay short; no assumed player gender."
+          },
+          "placeholders": [],
+          "translations": {
+            "cs_CZ": {
+              "text": "Starstonová bodcová past",
+              "based_on": "14d34c418d13a5456e5ce9556e83d9de002688bee7ee685d533d75b4222cb7ed",
+              "status": "ai-draft"
+            },
+            "es_ES": {
+              "text": "Trampa de pinchos de Starstone",
+              "based_on": "14d34c418d13a5456e5ce9556e83d9de002688bee7ee685d533d75b4222cb7ed",
+              "status": "ai-draft"
+            },
+            "es_MX": {
+              "text": "Trampa de pinchos de Starstone",
+              "based_on": "14d34c418d13a5456e5ce9556e83d9de002688bee7ee685d533d75b4222cb7ed",
+              "status": "ai-draft"
+            },
+            "pt_PT": {
+              "text": "Armadilha de espigões de Starstone",
+              "based_on": "14d34c418d13a5456e5ce9556e83d9de002688bee7ee685d533d75b4222cb7ed",
+              "status": "ai-draft"
+            },
+            "pt_BR": {
+              "text": "Armadilha de espinhos de Starstone",
+              "based_on": "14d34c418d13a5456e5ce9556e83d9de002688bee7ee685d533d75b4222cb7ed",
+              "status": "ai-draft"
+            },
+            "de_DE": {
+              "text": "Starstone-Stachelfalle",
+              "based_on": "14d34c418d13a5456e5ce9556e83d9de002688bee7ee685d533d75b4222cb7ed",
+              "status": "ai-draft"
+            },
+            "fr_FR": {
+              "text": "Piège à pointes de Starstone",
+              "based_on": "14d34c418d13a5456e5ce9556e83d9de002688bee7ee685d533d75b4222cb7ed",
+              "status": "ai-draft"
+            },
+            "pl_PL": {
+              "text": "Pułapka z kolcami Starstone",
+              "based_on": "14d34c418d13a5456e5ce9556e83d9de002688bee7ee685d533d75b4222cb7ed",
+              "status": "ai-draft"
+            }
+          }
+        },
+        "entity.starstone:spike_trap_display.name": {
+          "source": "Spikes",
+          "context": {
+            "meaning": "The iron spikes a Starstone Spike Trap shoots out: an invisible helper entity that only shows the spikes. Its name appears only in commands and debug views.",
+            "location": "starstone_rp: entity name of the Spike Trap display entity",
+            "trigger": "Viewed in inventory, Creative inventory, block targeting or entity UI, as appropriate to this key.",
+            "tone": "Clear Minecraft UI",
+            "grammar": "Standalone noun phrase, no sentence punctuation.",
+            "constraints": "Preserve namespace IDs, commands, coordinates, color codes, placeholder order and lore proper names. Action-bar labels must stay short; no assumed player gender."
+          },
+          "placeholders": [],
+          "translations": {
+            "cs_CZ": {
+              "text": "Bodce",
+              "based_on": "5200422e3f8879e3496ce9ce63583ca560560c7a3caddb544ebbf3cbf9c3b37f",
+              "status": "ai-draft"
+            },
+            "es_ES": {
+              "text": "Pinchos",
+              "based_on": "5200422e3f8879e3496ce9ce63583ca560560c7a3caddb544ebbf3cbf9c3b37f",
+              "status": "ai-draft"
+            },
+            "es_MX": {
+              "text": "Pinchos",
+              "based_on": "5200422e3f8879e3496ce9ce63583ca560560c7a3caddb544ebbf3cbf9c3b37f",
+              "status": "ai-draft"
+            },
+            "pt_PT": {
+              "text": "Espigões",
+              "based_on": "5200422e3f8879e3496ce9ce63583ca560560c7a3caddb544ebbf3cbf9c3b37f",
+              "status": "ai-draft"
+            },
+            "pt_BR": {
+              "text": "Espinhos",
+              "based_on": "5200422e3f8879e3496ce9ce63583ca560560c7a3caddb544ebbf3cbf9c3b37f",
+              "status": "ai-draft"
+            },
+            "de_DE": {
+              "text": "Stacheln",
+              "based_on": "5200422e3f8879e3496ce9ce63583ca560560c7a3caddb544ebbf3cbf9c3b37f",
+              "status": "ai-draft"
+            },
+            "fr_FR": {
+              "text": "Pointes",
+              "based_on": "5200422e3f8879e3496ce9ce63583ca560560c7a3caddb544ebbf3cbf9c3b37f",
+              "status": "ai-draft"
+            },
+            "pl_PL": {
+              "text": "Kolce",
+              "based_on": "5200422e3f8879e3496ce9ce63583ca560560c7a3caddb544ebbf3cbf9c3b37f",
+              "status": "ai-draft"
+            }
+          }
         }
       }
     }

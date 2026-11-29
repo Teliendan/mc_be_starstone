@@ -148,6 +148,9 @@
     ],
     "slice-budget": [
       "sliceBudget.test.mjs"
+    ],
+    "spike-trap": [
+      "spikeTrap.test.mjs"
     ]
   },
   "support_files": {

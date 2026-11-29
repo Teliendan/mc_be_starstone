@@ -18,7 +18,7 @@ export const CHUNK_PAGE_BYTES = 24000;
 export const CHUNK_MAX_PAGES = 4096;
 const DIMENSION = /^[a-z0-9_.-]+:[a-z0-9_./-]+$/;
 const INTEGER = /^(?:0|[1-9]\d*|-[1-9]\d*)$/;
-const KINDS = new Set(["cable", "inner-corner", "bridge", "conduit", "source", "consumer", "adapter-in", "adapter-out"]);
+const KINDS = new Set(["cable", "inner-corner", "bridge", "conduit", "source", "consumer", "adapter-in", "adapter-out", "machine"]);
 const FACES = new Set(["up", "down", "north", "south", "east", "west"]);
 
 export function parseSegmentNodeRef(ref) {
@@ -74,7 +74,7 @@ function allowedContact(a, b, dir) {
     // full block. Tangent surface contacts still use the ordinary rules.
     for (const [surface, other, towardOther] of [[a, b, dir], [b, a, negate(dir)]]) {
         if (surface.mountFace && vecEquals(worldDirOfPort(surface.mountFace, "back"), towardOther) &&
-            (other.mountFace || (other.kind !== "conduit" && other.kind !== "source"))) return false;
+            (other.mountFace || (other.kind !== "conduit" && other.kind !== "source" && other.kind !== "machine"))) return false;
     }
     return true;
 }
@@ -140,7 +140,7 @@ export function* buildChunkSegmentsSteps(dimensionId, cx, cz, entries) {
                 if (!sources.includes(item.ref)) sources.push(item.ref);
                 activeSources.push(item.ref);
             }
-            if (item.descriptor.kind === "consumer" || item.descriptor.kind === "adapter-out") consumers.push(item.ref);
+            if (item.descriptor.kind === "consumer" || item.descriptor.kind === "adapter-out" || item.descriptor.kind === "machine") consumers.push(item.ref);
             for (const boundary of item.boundaries) boundaries.push(boundary);
             for (const neighbor of item.neighbors) if (!visited.has(neighbor)) {
                 visited.add(neighbor);

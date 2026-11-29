@@ -77,3 +77,7 @@ starstone.message.corner.support=[Starstone] Inner Corner needs two perpendicula
 pack.name=Starstone — Resource Pack
 ## Context: Pack title or description for starstone_rp. BP means behavior pack; RP means resource pack. Keep mod brands unchanged.
 pack.description=v0.5.0 · Starstone resource pack: textures, models and text.
+## Context: Starstone Spike Trap. Named Starstone device: a full block that, while its Starstone network is powered, shoots iron spikes out of one face on a timed beat and damages mobs and players in the block in front of it. Crafted with a trident. Starstone is the mod/material brand.
+tile.starstone:spike_trap.name=Starstone Spike Trap
+## Context: The iron spikes a Starstone Spike Trap shoots out: an invisible helper entity that only shows the spikes. Its name appears only in commands and debug views.
+entity.starstone:spike_trap_display.name=Spikes

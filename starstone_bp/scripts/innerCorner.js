@@ -42,7 +42,7 @@ export function innerRoutes(pair) {
         .map(other=>({direction:faceNormal(other),neighborFace:face})));
 }
 // Full blocks without a mount face meet any face's arm that points at them.
-const FULL_KINDS=new Set(["source","conduit"]);
+const FULL_KINDS=new Set(["source","conduit","machine"]);
 export function innerNeighborAllowed(corner,other,dir) {
     if (corner?.kind!=="inner-corner" || !other) return false;
     const neighborFaces=other.kind==="inner-corner" ? facesOfPair(other.facePair) :

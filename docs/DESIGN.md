@@ -88,10 +88,12 @@ blocks and items use their normal IDs (`starstone:generator`, `starstone:dust`).
   no unsolicited chat; player-facing text uses resource-pack localization; startup logs one
   informational line.
 
-## Timed devices and the Spike Trap (owner decisions 2026-11-29, not built)
+## Timed devices and the Spike Trap (owner decisions 2026-11-29)
 
-Design only; nothing is implemented. Game version at the time: Bedrock 1.26.65. Open checks are
-listed at the end of this section.
+Built 2026-11-29 (Bedrock 1.26.65): `scripts/timedDevices.js` (beat, strike, display entity, trap
+component), `damageStep.js`, `killCredit.js`; pack content from `tools/make_spike_trap.py` and
+`tools/make_block_art.py`, spike positions in `tools/spike_layout.json`; tests `tests/spikeTrap.test.mjs`
+(suite `spike-trap`). In-game acceptance is pending (TEST-WORLD.md, Spike Trap).
 
 ### Rules for every timed device (spikes first; more trap types planned)
 
@@ -105,15 +107,18 @@ listed at the end of this section.
   power-on times. Settings are block states, cycled by interacting with any face except the
   working face (no menu); one cycle of six:
   quick-magenta -> normal-magenta -> slow-magenta -> quick-yellow -> normal-yellow -> slow-yellow.
-  Quick 20 ticks, normal 40, slow 80 (starting values). Magenta strikes at offset 0, yellow at
+  Quick 20 ticks, normal 40, slow 80 (`PERIODS`). Interaction on any face, the working face included. Magenta strikes at offset 0, yellow at
   half the period, so the two phases alternate.
-- **No script and no entity while unpowered.** A native `minecraft:tick` only in the armed
-  permutation keeps an armed device registered (the Lothlorien button pattern); one shared
-  script timer fires the strikes on the beat and runs only while at least one device is armed.
-  The native tick alone cannot align to the world beat (it counts from arming).
+- **No script and no entity while unpowered.** A native looping `minecraft:tick` (20 ticks) only in
+  the armed permutation keeps an armed device registered (the Lothlorien button pattern); one shared
+  1-tick script interval fires the strikes on the beat and runs only while at least one device is
+  registered. A trap that is gone, unpowered or unloaded at its own strike is dropped and its display
+  removed. The native tick alone cannot align to the world beat (it counts from arming). The beat
+  uses `system.currentTick`: all traps share it, so their relative timing holds.
 - **One damage step for all devices.** A device never damages directly; it reports
-  (entity, amount, tick). At the end of the tick each entity receives one combined hit (summed
-  to start; tune in play), so every trap type combines with every other on the same tick.
+  (entity, amount, attacker). After the beat's hits are collected each entity receives one combined
+  hit (summed; 3 damage per Spike Trap, owner-tested in the probe), so every trap type combines with
+  every other on the same tick. A credited hit uses cause `entityAttack`; an uncredited one `contact`.
   Non-damage effects (fire, slowness) are applied separately. Reason: the hurt cooldown
   (about 10 ticks, unverified) would otherwise drop all but one same-tick hit; magenta and
   yellow hits stay separate hits (10 ticks apart at quick).
@@ -128,8 +133,12 @@ listed at the end of this section.
 
 ### Spike Trap
 
-- Full block with a working face set at placement (like a dispenser); a network device like the
-  generator. Recipe: a trident plus other materials (to be decided).
+- Full block; the working face is the clicked face (`minecraft:block_face`, placement_position trait).
+  Network kind `machine`: a full-cube consumer with contacts on the five other faces and edge wraps
+  on all six, like the generator (a cable along the wall the trap is set in joins it at the edge).
+  No direct contact through the working face and no back contact for a device mounted on it.
+- Immovable by pistons (owner-visible decision 2026-11-29): the display entity and the working face
+  would part company. Mining, blast resistance, sound and drops are the Generator's.
 - **Reach:** the spikes extend into the front cell when it is air, water, or a block that
   `canBeDestroyedByLiquidSpread(water)`, or that water can flow into (`!isLiquidBlocking(water)`)
   without holding it (`!canContainLiquid(water)`). No block list, so other add-ons' plants work
@@ -149,16 +158,17 @@ listed at the end of this section.
   free). Speed: 1 (slow), 2 (normal) or 3 (quick) lit White corners. Phase: the fourth corner,
   Magenta or Yellow (vanilla dye names, localized officially; red, green, blue and cyan avoided:
   they mean redstone and Starstone energy). Dim while unpowered (settable before wiring), bright
-  when armed. The phase corner keeps one position relative to the working face.
+  when armed. Layout per casing texture: phase lamp top-left; white pips bottom-right (slow),
+  + bottom-left (normal), + top-right (quick); the lamps replace the casing's corner rivets.
 - **Look:** the casing is the shared navy machine frame of Generator and Conduit with the
   Conduit's vented sides (same palette ramps). The working face is an iron plate (vanilla
   iron-block greys) in that frame with five sockets of mixed size (3x3 and 2x2) at irregular
-  positions, each dark with a one-texel glint of the retracted tip. The display entity's model has
+  positions, drawn as shallow recesses (socket style B, owner pick 2026-11-29; no tip glint). The display entity's model has
   five iron spikes from those sockets, tapered, of different lengths (about 9 to 15 px into the
   front cell), two tilted a few degrees. Strike: out fast (2-3 ticks), hold with damage at full
-  extension (4-6 ticks), back slower (6-8 ticks); fits the 20-tick quick period. Art follows the
-  GRAPHICS.md generators and gets owner variant picks before it is final.
-- **Recipe (proposed, shaped, piston-like layout):** `III` / `BTB` / `BSB` gives 2 Spike Traps;
+  extension, back by 0.7 s; fits the 20-tick quick period. Strike sound `item.trident.hit`;
+  each setting change clicks (`random.click`). Art: GRAPHICS.md generators.
+- **Recipe (shaped, piston-like layout):** `III` / `BTB` / `BSB` gives 2 Spike Traps;
   `I` iron ingot, `T` trident, `B` chiseled stone bricks (the Conduit's casing material), `S`
   Crystal. Two per trident, so a U-shape costs two tridents, not three.
 
@@ -170,7 +180,7 @@ listed at the end of this section.
 - `applyDamage` naming the player gives XP, player-kill drops, looting and retaliation.
 - Separate same-tick hits from several traps do not stack (a six-trap chamber took 3-4 rounds); the
   combined hit works. Whether two hits 10 ticks apart both land (magenta/yellow at quick) is unchecked:
-  check it in the real build before fixing the quick period.
+  check it in the real build; if the second is swallowed, quick becomes 24 ticks.
 - Popping with the rule above works, Lothlorien flowers included. Interaction fires while holding a
   block; sneaking places blocks against the trap (wanted). The recipe with a trident behaves as vanilla.
 - Working-face sockets must come from the same spike table as the entity model (the probe's first

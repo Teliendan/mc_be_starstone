@@ -26,5 +26,8 @@
     },
     "starstone:inner_corner": {
         "sound": "wood"
+    },
+    "starstone:spike_trap": {
+        "sound": "stone"
     }
 }

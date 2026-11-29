@@ -38,6 +38,10 @@ study, probe notes): git `08a2e65` and earlier. Counterparts: redstone ore, lamp
 - 2026-10-21: keep four-Dust + copper precursor, furnace Crystal route, constant light 3,
   existing worldgen; casing conduction of conduit accepted.
 - 2026-10-23: probe pack removed; XP value is checked with vanilla `/summon`.
+- 2026-11-29 (Spike Trap, DESIGN.md): trap kills credit the player who last switched on a generator still on
+  in the network (XP, player-kill drops, looting, retaliation, like a thrown trident); redstone-only networks
+  credit nobody. Same-tick hits from several traps combine into one hit (vanilla would swallow all but one).
+  Spikes pop blocks water would wash away or flow into (with drops). The trap is immovable by pistons.
 
 ## Known limits
 
@@ -164,7 +168,7 @@ Inspected all block permutations: 0 tag-component overrides. Other components st
 
 | Entity | Base families | Group overrides / decision |
 | --- | --- | --- |
-| None | - | No custom entities |
+| `starstone:spike_trap_display` | `starstone_spike_display`, `inanimate` | Spike Trap display helper: transient, no collision or physics, `cannot_be_attacked`, damage sensor off; not a mob, no spawn rule or egg |
 
 ### Related explicit item tags
 

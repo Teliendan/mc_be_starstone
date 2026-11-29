@@ -16,6 +16,8 @@ export const GENERATOR_ID = "starstone:generator";
 export const LAMP_ID = "starstone:lamp";
 export const REDSTONE_INPUT_ID = "starstone:redstone_input";
 export const REDSTONE_OUTPUT_ID = "starstone:redstone_output";
+export const SPIKE_TRAP_ID = "starstone:spike_trap";
+export const SPIKE_DISPLAY_ID = "starstone:spike_trap_display";
 
 // Block kinds in the descriptor contract (plan section 5.4).
 export const KIND_CABLE = "cable";
@@ -26,6 +28,8 @@ export const KIND_SOURCE = "source";
 export const KIND_CONSUMER = "consumer";
 export const KIND_ADAPTER_IN = "adapter-in";
 export const KIND_ADAPTER_OUT = "adapter-out";
+// A full-cube consumer (Spike Trap): no mount face, contacts on every face but its working face.
+export const KIND_MACHINE = "machine";
 
 // Map a block id to its descriptor kind.
 export const KIND_BY_ID = {
@@ -36,7 +40,8 @@ export const KIND_BY_ID = {
     [GENERATOR_ID]: KIND_SOURCE,
     [LAMP_ID]: KIND_CONSUMER,
     [REDSTONE_INPUT_ID]: KIND_ADAPTER_IN,
-    [REDSTONE_OUTPUT_ID]: KIND_ADAPTER_OUT
+    [REDSTONE_OUTPUT_ID]: KIND_ADAPTER_OUT,
+    [SPIKE_TRAP_ID]: KIND_MACHINE
 };
 
 // Electrical node lanes (plan section 5.1). A bridge contributes two; every
@@ -84,6 +89,7 @@ export const STATE_POWERED_NS = "starstone:powered_ns";
 export const STATE_POWERED_EW = "starstone:powered_ew";
 export const STATE_AXIS = "starstone:axis";
 export const STATE_ENABLED = "starstone:enabled";
+export const STATE_SETTING = "starstone:setting";
 
 // Conduit axis values. A surface element only gains a back contact when its
 // support is a conduit whose axis points along the element's support normal.

@@ -158,6 +158,25 @@ a 17x9x17 seed volume; connected loaded components can extend beyond it.
     bright and dark conditions. Both packs should show the new crystal-circuit
     icon. All messages and item names must resolve.
 
+## Spike Trap (built 2026-11-29, Bedrock 1.26.65; DESIGN.md "Timed devices and the Spike Trap")
+
+25. Craft (2 per trident). Place on a wall, floor and ceiling: the clicked face is the spike face and its
+    holes match the spikes. Power through a side, top or back face: it strikes; a cable or lamp in front
+    of / on the spike face does not connect. Corner lights: dim unpowered, bright powered; each use steps
+    quick/normal/slow magenta, then yellow (one, two, three white lights; fourth light magenta/yellow).
+26. Rhythm: same-setting traps strike together; yellow strikes halfway between magenta. Quick magenta
+    plus quick yellow on one zombie: do both hits land (10 ticks apart)? If the second never hurts,
+    report it (quick then becomes 24 ticks).
+27. Chamber of 4-6 traps on one space: one combined hit per beat (zombie dies in about two beats at quick).
+    XP and player-kill drops with a generator you switched on; none via a Redstone Input only; looting
+    on your weapon applies; you yourself are hurt without being named.
+28. Front cell: water stays and spikes go through; flowers (Lothlorien too), grass, torches, crops pop with
+    drops; stone, fences and glass stop the spikes.
+29. Spikes vanish at once when the trap is broken or blown up; switching the generator off leaves no
+    spikes behind. Fly about 200 blocks away and back with an armed trap: one set of spikes, still striking
+    (`/testfor @e[type=starstone:spike_trap_display]` counts them). Leave and re-enter: still works.
+30. A piston does not move the trap. No Content Log warnings while traps run.
+
 ## Owner results
 
 Bedrock 1.26.52 unless noted. Everything not listed here is unrun.

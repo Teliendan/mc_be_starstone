@@ -33,6 +33,10 @@
       "pattern": "starstone_bp/scripts/cornerTopology.js"
     },
     {
+      "featureId": "starstone:spike_trap",
+      "pattern": "starstone_bp/scripts/damageStep.js"
+    },
+    {
       "featureId": "starstone:network",
       "pattern": "starstone_bp/scripts/diagnostics.js"
     },
@@ -61,16 +65,20 @@
       "pattern": "starstone_bp/scripts/jobs.js"
     },
     {
+      "featureId": "starstone:spike_trap",
+      "pattern": "starstone_bp/scripts/killCredit.js"
+    },
+    {
       "featureId": "starstone:network",
       "pattern": "starstone_bp/scripts/main.js"
     },
     {
       "featureId": "starstone:network",
-      "pattern": "starstone_bp/scripts/messages.js"
+      "pattern": "starstone_bp/scripts/message_helper.js"
     },
     {
       "featureId": "starstone:network",
-      "pattern": "starstone_bp/scripts/message_helper.js"
+      "pattern": "starstone_bp/scripts/messages.js"
     },
     {
       "featureId": "starstone:network",
@@ -147,6 +155,10 @@
     {
       "featureId": "starstone:network",
       "pattern": "starstone_bp/scripts/surfaceFrame.js"
+    },
+    {
+      "featureId": "starstone:spike_trap",
+      "pattern": "starstone_bp/scripts/timedDevices.js"
     }
   ],
   "id": "starstone",
@@ -187,6 +199,44 @@
       "label": "Powered light level",
       "pointer": "/minecraft:block/permutations/6/components/minecraft:light_emission",
       "unit": "light levels"
+    },
+    {
+      "file": "starstone_bp/scripts/timedDevices.js",
+      "id": "starstone:spike_trap/damage",
+      "constant": "SPIKE_DAMAGE",
+      "label": "Damage per trap and strike",
+      "unit": "damage",
+      "featureId": "starstone:spike_trap"
+    },
+    {
+      "file": "starstone_bp/scripts/timedDevices.js",
+      "id": "starstone:spike_trap/quick",
+      "constant": "PERIODS",
+      "member": "/0",
+      "scale": 0.05,
+      "label": "Quick: time between strikes",
+      "unit": "seconds",
+      "featureId": "starstone:spike_trap"
+    },
+    {
+      "file": "starstone_bp/scripts/timedDevices.js",
+      "id": "starstone:spike_trap/normal",
+      "constant": "PERIODS",
+      "member": "/1",
+      "scale": 0.05,
+      "label": "Normal: time between strikes",
+      "unit": "seconds",
+      "featureId": "starstone:spike_trap"
+    },
+    {
+      "file": "starstone_bp/scripts/timedDevices.js",
+      "id": "starstone:spike_trap/slow",
+      "constant": "PERIODS",
+      "member": "/2",
+      "scale": 0.05,
+      "label": "Slow: time between strikes",
+      "unit": "seconds",
+      "featureId": "starstone:spike_trap"
     }
   ],
   "schemaVersion": 2

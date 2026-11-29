@@ -18,7 +18,7 @@ import {
     STATE_BLOCK_FACE, STATE_CONNECTIONS, STATE_POWERED,
     STATE_POWERED_NS, STATE_POWERED_EW, STATE_AXIS, STATE_ENABLED,
     KIND_CABLE, KIND_INNER_CORNER, KIND_BRIDGE, KIND_CONDUIT, KIND_SOURCE, KIND_CONSUMER, KIND_ADAPTER_IN, KIND_ADAPTER_OUT,
-    GENERATOR_ID, BRIDGE_ID
+    KIND_MACHINE, GENERATOR_ID, BRIDGE_ID, SPIKE_TRAP_ID
 } from "./constants.js";
 
 import { worldOffset, supportOffset } from "./surfaceFrame.js";
@@ -102,6 +102,17 @@ export function generatorDescriptor({ sourceOn = true } = {}) {
         mountFace: undefined,
         lanes: [makeLane(LANE_MAIN, [WORLD_UP, WORLD_DOWN, WORLD_NORTH, WORLD_SOUTH, WORLD_EAST, WORLD_WEST], sourceOn, sourceOn)]
     };
+}
+
+// A full-cube consumer (Spike Trap) occupies its whole block like the generator, but its working
+// face (where the spikes come out) carries no contact: a cable in front of it never joins it.
+const WORLD_PORT_OF_FACE = {
+    up: WORLD_UP, down: WORLD_DOWN, north: WORLD_NORTH, south: WORLD_SOUTH, east: WORLD_EAST, west: WORLD_WEST
+};
+export function machineDescriptor({ workFace, powered = false }) {
+    const ports = [WORLD_UP, WORLD_DOWN, WORLD_NORTH, WORLD_SOUTH, WORLD_EAST, WORLD_WEST]
+        .filter(port => port !== WORLD_PORT_OF_FACE[workFace]);
+    return { kind: KIND_MACHINE, mountFace: undefined, workFace, lanes: [makeLane(LANE_MAIN, ports, false, powered)] };
 }
 
 // A flat consumer (lamp, both adapters) exposes four joined tangent world ports
@@ -206,15 +217,27 @@ function supportIsGenerator(support) {
     }
 }
 
-// Apply a back-contact port when the support is a matching conduit or a full
-// generator, otherwise return the descriptor unchanged. The support is read once.
+// True when a Spike Trap backs the element through a face other than its working face.
+// mountFace is the support face the element sits on (support -> element direction).
+function supportIsMachineContact(support, mountFace) {
+    try {
+        return Boolean(support) && support.isValid && support.type && support.type.id === SPIKE_TRAP_ID &&
+            support.permutation.getState(STATE_BLOCK_FACE) !== mountFace;
+    } catch {
+        return false;
+    }
+}
+
+// Apply a back-contact port when the support is a matching conduit, a full
+// generator or a Spike Trap's contact face, otherwise return the descriptor unchanged.
+// The support is read once.
 function withBackContact(descriptor, block, mountFace) {
     const support = supportBlock(block, mountFace);
     const axis = supportAxis(support);
     if (axis !== undefined && matchingConduitAxis(mountFace, axis)) {
         return addBackContact(descriptor);
     }
-    if (supportIsGenerator(support)) {
+    if (supportIsGenerator(support) || supportIsMachineContact(support, mountFace)) {
         return addBackContact(descriptor);
     }
     return descriptor;
@@ -276,6 +299,9 @@ export function descriptorForBlock(block) {
                 powered,
                 sourceOn: false
             }), block, mountFace);
+
+        case KIND_MACHINE:
+            return machineDescriptor({ workFace: mountFace, powered });
 
         case KIND_BRIDGE:
             return bridgeDescriptor({
