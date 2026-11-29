@@ -38,7 +38,7 @@
           "id": "starstone:cable_item/obtain",
           "kind": "crafting",
           "related": [],
-          "text": "Craft it at a crafting table; the recipe is below."
+          "text": "Craft it at a crafting table from 2 Copper Ingots and 1 Starstone Dust."
         }
       ],
       "relations": [
@@ -76,7 +76,7 @@
           "id": "starstone:compressed_dust/obtain",
           "kind": "crafting",
           "related": [],
-          "text": "Craft it from Starstone Dust and a copper ingot at a crafting table; the recipe is below."
+          "text": "Craft it at a crafting table from 4 Starstone Dust and a Copper Ingot."
         }
       ],
       "relations": [],
@@ -198,7 +198,7 @@
           "id": "starstone:inner_corner_item/obtain",
           "kind": "crafting",
           "related": [],
-          "text": "Craft it from two Starstone Cables at a crafting table; the recipe is below."
+          "text": "Craft it at a crafting table from 2 Starstone Cables."
         }
       ],
       "relations": [
@@ -244,7 +244,7 @@
           "id": "starstone:bridge/obtain",
           "kind": "crafting",
           "related": [],
-          "text": "Craft it at a crafting table; the recipe is below."
+          "text": "Craft it at a crafting table from 4 Starstone Cables and an Iron Ingot; one craft makes 4 bridges."
         }
       ],
       "relations": [
@@ -286,7 +286,7 @@
           "id": "starstone:conduit/obtain",
           "kind": "crafting",
           "related": [],
-          "text": "Craft it at a crafting table; the recipe is below."
+          "text": "Craft it at a crafting table from 2 Copper Ingots, 2 Starstone Dust and 1 Chiseled Stone Bricks; one craft makes 2 conduits."
         }
       ],
       "relations": [
@@ -328,7 +328,7 @@
           "id": "starstone:generator/obtain",
           "kind": "crafting",
           "related": [],
-          "text": "Craft it at a crafting table; the recipe is below."
+          "text": "Craft it at a crafting table from 6 Copper Ingots, 2 Starstone Crystals and a Gold Ingot. Smelt Compressed Starstone Dust in a furnace for the crystals."
         }
       ],
       "relations": [
@@ -374,7 +374,7 @@
           "id": "starstone:lamp/obtain",
           "kind": "crafting",
           "related": [],
-          "text": "Craft it at a crafting table; the recipe is below."
+          "text": "Craft it at a crafting table from a Starstone Crystal, a Copper Ingot and 1 Glass. Smelt Compressed Starstone Dust in a furnace for the crystal."
         }
       ],
       "relations": [
@@ -461,7 +461,7 @@
           "id": "starstone:redstone_input/obtain",
           "kind": "crafting",
           "related": [],
-          "text": "Craft it at a crafting table; the recipe is below."
+          "text": "Craft it at a crafting table around a Comparator, with a Starstone Crystal, a Copper Ingot, 1 Starstone Dust and 1 Redstone Dust. Smelt Compressed Starstone Dust in a furnace for the crystal."
         }
       ],
       "relations": [],
@@ -502,7 +502,7 @@
           "id": "starstone:redstone_output/obtain",
           "kind": "crafting",
           "related": [],
-          "text": "Craft it at a crafting table; the recipe is below."
+          "text": "Craft it at a crafting table around a Redstone Repeater, with a Starstone Crystal, a Copper Ingot, 1 Starstone Dust and 1 Redstone Dust. Smelt Compressed Starstone Dust in a furnace for the crystal."
         }
       ],
       "relations": [],
@@ -548,7 +548,7 @@
           "id": "starstone:spike_trap/obtain",
           "kind": "crafting",
           "related": [],
-          "text": "Craft it at a crafting table from a trident, iron ingots, chiseled stone bricks and a Starstone Crystal; one craft makes two traps. The recipe is below."
+          "text": "Craft it at a crafting table from a Trident, 3 Iron Ingots, 4 Chiseled Stone Bricks and a Starstone Crystal; one craft makes 2 traps. Smelt Compressed Starstone Dust in a furnace for the crystal."
         }
       ],
       "relations": [
