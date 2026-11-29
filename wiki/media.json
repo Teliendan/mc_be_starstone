@@ -62,8 +62,23 @@
     "kind": "texture",
     "alt": "Starstone Lamp",
     "render": {
-      "adapter": "surface-device",
-      "blockId": "starstone:lamp"
+      "blockId": "starstone:lamp",
+      "variants": {
+        "placed": {
+          "label": "Unpowered lamp",
+          "states": {
+            "minecraft:block_face": "up",
+            "starstone:powered": false
+          }
+        },
+        "powered": {
+          "label": "Powered lamp",
+          "states": {
+            "minecraft:block_face": "up",
+            "starstone:powered": true
+          }
+        }
+      }
     }
   },
   {
