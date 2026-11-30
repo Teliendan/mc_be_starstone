@@ -26,6 +26,7 @@ from PIL import Image, ImageFilter
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / '.claude/skills/bedrock-art/scripts'))
 import soft3d  # noqa: E402
+from bedrock_model import model_faces as core_faces, uv_rect  # noqa: E402  (tools/render, put on sys.path by soft3d)
 
 SHEET = Path(__file__).resolve().parents[3] / 'temp/starstone-art/pack_sheet.png'
 MOD = ROOT / 'mods/starstone'
@@ -119,26 +120,17 @@ class Scene:
 
 
 def model_faces(geo, bones, mats, cell, rotation, group):
-    bmap = {b['name']: b for b in geo['bones']}
-    R = soft3d.world_rot(rotation)
-    centre = np.array([0, 8, 0], float)
-    off = np.array([cell[0] * 16 + 8, cell[1] * 16, cell[2] * 16 + 8], float)
+    """Faces of the listed bones from the shared model core (tools/render/bedrock_model.py: x mirror, uv_rotation,
+    the block transformation about [0, 8, 0]), in the listed bone order, moved to the cell."""
+    visible = {b['name']: b['name'] in bones for b in geo['bones']}
+    materials = {key: {'asset': name, 'renderMethod': 'alpha_test'} for key, name in mats.items()}
+    faces = core_faces(geo, materials, offset=(cell[0] * 16 + 8, cell[1] * 16, cell[2] * 16 + 8),
+                       transform={'rotation': list(rotation)}, bone_visibility=visible, strict=False)
+    faces.sort(key=lambda face: bones.index(face.box[0]))
     out = []
-    for name in bones:
-        for c in bmap[name].get('cubes', []):
-            o, s = np.array(c['origin'], float), np.array(c['size'], float)
-            x0, x1 = -(o[0] + s[0]), -o[0]            # Blockbench x = -geo x
-            q = soft3d.quads(x0, o[1], o[2], x1, o[1] + s[1], o[2] + s[2])
-            for face, f in c['uv'].items():
-                tname = mats.get(f.get('material_instance', '*'), mats['*'])
-                A, B, C = (np.array(p, float) for p in q[face])
-                rot_ = f.get('uv_rotation', 0) % 360
-                for _ in range(rot_ // 90):           # texture (s,t) = (t, 1-s) per 90 deg, as block_render.py
-                    D = B + C - A
-                    A, B, C = B, D, A
-                pts = [(p - centre) @ R.T + centre + off for p in (A, B, C)]
-                (u, v), (us, vs) = f['uv'], f['uv_size']
-                out.append((pts, face, (u, v, us, vs), NAMES.index(tname), True, group))
+    for face in faces:
+        picked, rect = uv_rect(face)
+        out.append(([np.array(face.points[i], float) for i in picked], face.name, rect, NAMES.index(face.asset), True, group))
     return out
 
 
