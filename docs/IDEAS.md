@@ -85,7 +85,66 @@ Open decisions:
 Probe first: does a sorter checking every few ticks catch every item passing through the hopper above
 (hopper transfer timing in Bedrock), and the cost of 30 armed sorters on the tablet.
 
-## Maybe
+### Elytra Launch Pad (owner, 2026-11-30)
+
+A powered pad that throws whatever stands on it upward: an elytra takeoff without a firework or a tower,
+a jump pad, a mob or item launcher. Takeoff only, no boost in flight; fireworks still pay for distance.
+
+Owner decisions 2026-11-30 (simplified; **no complicated scripts**: no tracking of launched players, no
+per-tick checks):
+
+- **Launches everybody** on the pad: players, mobs, maybe items (players by `applyKnockback`, other
+  entities by impulse).
+- **Trigger, one of two (pick at design time):**
+  - A. **On activation**: interact with the pad's top face to launch. Nothing runs between clicks.
+    Setting: **three heights** (jump pad, high, very high for an elytra), cycled by interacting with a
+    side face (the top face launches; the Spike Trap uses the same split between working face and
+    setting faces).
+  - B. **On the beat**, like the traps: the shared timed-device rules with the same speed and phase
+    settings (quick/normal/slow, magenta/yellow) and fixed height. Reuses the existing timed-device code;
+    suits automatic mob and item launchers.
+  - Settable height goes with A; with B the settings are the frequency.
+- **Safe landing by a landing property, not by tracking.** Preferred: a block (the pad and/or a Landing
+  Mat to lay around it) that removes fall damage like water or slime, without the bounce. Bedrock has no
+  block component that reduces fall damage, so the smallest route is two event handlers and no polling:
+  the block's `onEntityFallOn` (`minecraft:entity_fall_on`) marks the entity, and the `entityHurt`
+  before-event cancels that entity's fall damage on the same tick. Worst case: the pad is waterloggable
+  and players land in water around it.
+
+Open decisions: A or B; block shape (full block or slab-height pad); whether items are launched.
+
+Probe: height reached per strength (vertical knockback may be capped) and the three heights; knockback on
+the tablet in multiplayer (server-driven movement can rubber-band); the elytra opens after the launch;
+`onEntityFallOn` fires before the fall damage on the same tick (else the landing route needs another
+approach); whether landing on a waterlogged pad counts as landing in water.
+
+### Fill Gauge (owner idea and go-ahead, 2026-11-30)
+
+A strip mounted on a container's face that shows how full it is while powered. Chests, barrels, shulker
+boxes, hoppers: anything with an inventory. A display, not a redstone copy: it outputs nothing.
+
+- Reading: the comparator formula, sum of (amount / max stack) over all slots, divided by the slot count.
+  Script reads it from the container (`BlockInventoryComponent`; an empty container is answered by
+  `emptySlotsCount` without reading slots).
+- No event fires when a hopper or a player changes a container's contents, so it polls. It only matters
+  when someone can see it: a gauge updates only while powered **and** a player is within about 24 blocks,
+  every 1-2 s, under a per-tick budget (a double chest is 54 slot reads). A block state write happens
+  only when the shown level changes.
+- Display: discrete steps in a block state, colour graded green, yellow, orange, red; "full" pulses with an
+  animated (flipbook) texture and emits light, which costs no script. Smooth percentages are not possible
+  with block states; 8 steps (2 px each on a 16 px strip) look nearly smooth. Any item shows at least
+  one step, like a comparator.
+
+Open decisions:
+
+- Step count: 8 or 15 (comparator parity). Each step multiplies the block's permutations (face, level,
+  powered, contacts): check against the permutation budget (`f3d3847`).
+- Vertical or horizontal strip.
+- Later, maybe: a mode that powers the network when the container is full ("chest full" alarm). This
+  overlaps the comparator, so check it against the no-copies rule.
+
+Probe: mounting on a chest side (the chest model is inset, and partial-block support is unvalidated;
+barrels are full cubes); a double chest reports all 54 slots; polling cost of 20 gauges on the tablet.
 
 ### Hologram Pedestal
 
@@ -104,8 +163,20 @@ enchantments or names, and keeping it in the entity means the entity must never 
 Honest note: a vanilla glow item frame covers much of this. The pedestal's extra value is floating,
 spinning, switchable with power, and showing blocks in 3D.
 
+Owner accepted 2026-11-30: ghost display, real item colours, hologram look from the beam below.
+
+**Look:** the item shows in full colour, because the engine draws the real
+item. Tinting the item itself holographic blue is probably not possible: render-controller colour
+overlays tint the entity's own geometry, and whether they reach a held item is unverified (probe; do not
+count on it). The hologram feel comes from the entity's own geometry instead: a translucent, glowing blue
+beam or cone rising from the pedestal to the item, scan-line rings, a flicker, and a slow bob and spin
+of the item.
+
 Probe: held-item size and orientation for blocks, items and tools; items from other add-ons; enchantment
-glint; how bright it renders in the dark; cost of 30 pedestals on the tablet.
+glint; how bright it renders in the dark; whether an overlay colour tints the held item; cost of 30
+pedestals on the tablet.
+
+## Maybe
 
 ### Keycard Reader
 
@@ -128,7 +199,7 @@ Known issue: the destination may be in an unloaded chunk, so pads need a saved p
 ## Not discussed yet (check against the no-redstone-copies rule)
 
 - Lift Pads: jump up, sneak down to the next pad in the column; only players on pads are checked.
-- Launch and speed pads.
+- Speed pads (the launch pad moved to Build).
 - Item Link: sender on a container, receivers on the same network, a few items per beat, filtered;
   long-distance item transport over the network.
 - Fan: pushes mobs and items in front, every few ticks.
