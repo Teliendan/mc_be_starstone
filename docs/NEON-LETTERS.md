@@ -34,6 +34,7 @@ Built from the decisions below; the probe (`tools/neon_probe/`) stays until the 
   body and sides 0). Owner 2026-11-30: the old edge `37324f` was too dim next to the other colours; violet+ picked
   over violet++ (`8478c8`, leaned to the rejected bright purple) and steel greys after a side-by-side DIAG build.
   Item sprites and pack icon: the placed glyph's texels and tones in lit Starstone blue, icons with a dark outline.
+  Art commit: 47b52b0.
 - **Recipe (owner 2026-11-30):** braille cell in columns 2-3 (Dust = dot, glass pane = flat), Starstone Crystal
   bottom left, **4 per craft**. Column 1 is the prefix, the right half of the braille prefix cell (owner's layout):
   Dust top = `@` (dot 4), middle = `+` (dot 5), top and middle = digits (number sign 3456, its bottom slot is the
