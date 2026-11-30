@@ -81,8 +81,33 @@
               "face_dimming": false,
               "ambient_occlusion": 0
             },
+            "north": {
+              "texture": "starstone:flame_jet_casing_0_v_off",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "south": {
+              "texture": "starstone:flame_jet_casing_0_v_off",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "west": {
+              "texture": "starstone:flame_jet_casing_0_v_off",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "east": {
+              "texture": "starstone:flame_jet_casing_0_v_off",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
             "down": {
               "texture": "starstone:flame_jet_face",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "up": {
+              "texture": "starstone:flame_jet_back_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             }
@@ -98,8 +123,33 @@
               "face_dimming": false,
               "ambient_occlusion": 0
             },
+            "north": {
+              "texture": "starstone:flame_jet_casing_0_v_on",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "south": {
+              "texture": "starstone:flame_jet_casing_0_v_on",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "west": {
+              "texture": "starstone:flame_jet_casing_0_v_on",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "east": {
+              "texture": "starstone:flame_jet_casing_0_v_on",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
             "down": {
               "texture": "starstone:flame_jet_face",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "up": {
+              "texture": "starstone:flame_jet_back_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             }
@@ -115,8 +165,33 @@
               "face_dimming": false,
               "ambient_occlusion": 0
             },
+            "north": {
+              "texture": "starstone:flame_jet_casing_1_v_off",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "south": {
+              "texture": "starstone:flame_jet_casing_1_v_off",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "west": {
+              "texture": "starstone:flame_jet_casing_1_v_off",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "east": {
+              "texture": "starstone:flame_jet_casing_1_v_off",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
             "down": {
               "texture": "starstone:flame_jet_face",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "up": {
+              "texture": "starstone:flame_jet_back_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             }
@@ -132,8 +207,33 @@
               "face_dimming": false,
               "ambient_occlusion": 0
             },
+            "north": {
+              "texture": "starstone:flame_jet_casing_1_v_on",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "south": {
+              "texture": "starstone:flame_jet_casing_1_v_on",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "west": {
+              "texture": "starstone:flame_jet_casing_1_v_on",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "east": {
+              "texture": "starstone:flame_jet_casing_1_v_on",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
             "down": {
               "texture": "starstone:flame_jet_face",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "up": {
+              "texture": "starstone:flame_jet_back_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             }
@@ -149,8 +249,33 @@
               "face_dimming": false,
               "ambient_occlusion": 0
             },
+            "north": {
+              "texture": "starstone:flame_jet_casing_2_v_off",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "south": {
+              "texture": "starstone:flame_jet_casing_2_v_off",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "west": {
+              "texture": "starstone:flame_jet_casing_2_v_off",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "east": {
+              "texture": "starstone:flame_jet_casing_2_v_off",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
             "down": {
               "texture": "starstone:flame_jet_face",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "up": {
+              "texture": "starstone:flame_jet_back_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             }
@@ -166,8 +291,33 @@
               "face_dimming": false,
               "ambient_occlusion": 0
             },
+            "north": {
+              "texture": "starstone:flame_jet_casing_2_v_on",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "south": {
+              "texture": "starstone:flame_jet_casing_2_v_on",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "west": {
+              "texture": "starstone:flame_jet_casing_2_v_on",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "east": {
+              "texture": "starstone:flame_jet_casing_2_v_on",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
             "down": {
               "texture": "starstone:flame_jet_face",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "up": {
+              "texture": "starstone:flame_jet_back_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             }
@@ -183,8 +333,33 @@
               "face_dimming": false,
               "ambient_occlusion": 0
             },
+            "north": {
+              "texture": "starstone:flame_jet_casing_3_v_off",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "south": {
+              "texture": "starstone:flame_jet_casing_3_v_off",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "west": {
+              "texture": "starstone:flame_jet_casing_3_v_off",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "east": {
+              "texture": "starstone:flame_jet_casing_3_v_off",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
             "down": {
               "texture": "starstone:flame_jet_face",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "up": {
+              "texture": "starstone:flame_jet_back_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             }
@@ -200,8 +375,33 @@
               "face_dimming": false,
               "ambient_occlusion": 0
             },
+            "north": {
+              "texture": "starstone:flame_jet_casing_3_v_on",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "south": {
+              "texture": "starstone:flame_jet_casing_3_v_on",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "west": {
+              "texture": "starstone:flame_jet_casing_3_v_on",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "east": {
+              "texture": "starstone:flame_jet_casing_3_v_on",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
             "down": {
               "texture": "starstone:flame_jet_face",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "up": {
+              "texture": "starstone:flame_jet_back_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             }
@@ -217,8 +417,33 @@
               "face_dimming": false,
               "ambient_occlusion": 0
             },
+            "north": {
+              "texture": "starstone:flame_jet_casing_4_v_off",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "south": {
+              "texture": "starstone:flame_jet_casing_4_v_off",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "west": {
+              "texture": "starstone:flame_jet_casing_4_v_off",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "east": {
+              "texture": "starstone:flame_jet_casing_4_v_off",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
             "down": {
               "texture": "starstone:flame_jet_face",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "up": {
+              "texture": "starstone:flame_jet_back_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             }
@@ -234,8 +459,33 @@
               "face_dimming": false,
               "ambient_occlusion": 0
             },
+            "north": {
+              "texture": "starstone:flame_jet_casing_4_v_on",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "south": {
+              "texture": "starstone:flame_jet_casing_4_v_on",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "west": {
+              "texture": "starstone:flame_jet_casing_4_v_on",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "east": {
+              "texture": "starstone:flame_jet_casing_4_v_on",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
             "down": {
               "texture": "starstone:flame_jet_face",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "up": {
+              "texture": "starstone:flame_jet_back_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             }
@@ -251,8 +501,33 @@
               "face_dimming": false,
               "ambient_occlusion": 0
             },
+            "north": {
+              "texture": "starstone:flame_jet_casing_5_v_off",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "south": {
+              "texture": "starstone:flame_jet_casing_5_v_off",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "west": {
+              "texture": "starstone:flame_jet_casing_5_v_off",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "east": {
+              "texture": "starstone:flame_jet_casing_5_v_off",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
             "down": {
               "texture": "starstone:flame_jet_face",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "up": {
+              "texture": "starstone:flame_jet_back_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             }
@@ -268,8 +543,33 @@
               "face_dimming": false,
               "ambient_occlusion": 0
             },
+            "north": {
+              "texture": "starstone:flame_jet_casing_5_v_on",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "south": {
+              "texture": "starstone:flame_jet_casing_5_v_on",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "west": {
+              "texture": "starstone:flame_jet_casing_5_v_on",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "east": {
+              "texture": "starstone:flame_jet_casing_5_v_on",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
             "down": {
               "texture": "starstone:flame_jet_face",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "up": {
+              "texture": "starstone:flame_jet_back_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             }
@@ -285,8 +585,33 @@
               "face_dimming": false,
               "ambient_occlusion": 0
             },
+            "north": {
+              "texture": "starstone:flame_jet_casing_0_v_off",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "south": {
+              "texture": "starstone:flame_jet_casing_0_v_off",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "west": {
+              "texture": "starstone:flame_jet_casing_0_v_off",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "east": {
+              "texture": "starstone:flame_jet_casing_0_v_off",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
             "up": {
               "texture": "starstone:flame_jet_face",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "down": {
+              "texture": "starstone:flame_jet_back_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             }
@@ -302,8 +627,33 @@
               "face_dimming": false,
               "ambient_occlusion": 0
             },
+            "north": {
+              "texture": "starstone:flame_jet_casing_0_v_on",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "south": {
+              "texture": "starstone:flame_jet_casing_0_v_on",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "west": {
+              "texture": "starstone:flame_jet_casing_0_v_on",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "east": {
+              "texture": "starstone:flame_jet_casing_0_v_on",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
             "up": {
               "texture": "starstone:flame_jet_face",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "down": {
+              "texture": "starstone:flame_jet_back_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             }
@@ -319,8 +669,33 @@
               "face_dimming": false,
               "ambient_occlusion": 0
             },
+            "north": {
+              "texture": "starstone:flame_jet_casing_1_v_off",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "south": {
+              "texture": "starstone:flame_jet_casing_1_v_off",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "west": {
+              "texture": "starstone:flame_jet_casing_1_v_off",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "east": {
+              "texture": "starstone:flame_jet_casing_1_v_off",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
             "up": {
               "texture": "starstone:flame_jet_face",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "down": {
+              "texture": "starstone:flame_jet_back_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             }
@@ -336,8 +711,33 @@
               "face_dimming": false,
               "ambient_occlusion": 0
             },
+            "north": {
+              "texture": "starstone:flame_jet_casing_1_v_on",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "south": {
+              "texture": "starstone:flame_jet_casing_1_v_on",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "west": {
+              "texture": "starstone:flame_jet_casing_1_v_on",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "east": {
+              "texture": "starstone:flame_jet_casing_1_v_on",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
             "up": {
               "texture": "starstone:flame_jet_face",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "down": {
+              "texture": "starstone:flame_jet_back_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             }
@@ -353,8 +753,33 @@
               "face_dimming": false,
               "ambient_occlusion": 0
             },
+            "north": {
+              "texture": "starstone:flame_jet_casing_2_v_off",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "south": {
+              "texture": "starstone:flame_jet_casing_2_v_off",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "west": {
+              "texture": "starstone:flame_jet_casing_2_v_off",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "east": {
+              "texture": "starstone:flame_jet_casing_2_v_off",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
             "up": {
               "texture": "starstone:flame_jet_face",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "down": {
+              "texture": "starstone:flame_jet_back_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             }
@@ -370,8 +795,33 @@
               "face_dimming": false,
               "ambient_occlusion": 0
             },
+            "north": {
+              "texture": "starstone:flame_jet_casing_2_v_on",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "south": {
+              "texture": "starstone:flame_jet_casing_2_v_on",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "west": {
+              "texture": "starstone:flame_jet_casing_2_v_on",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "east": {
+              "texture": "starstone:flame_jet_casing_2_v_on",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
             "up": {
               "texture": "starstone:flame_jet_face",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "down": {
+              "texture": "starstone:flame_jet_back_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             }
@@ -387,8 +837,33 @@
               "face_dimming": false,
               "ambient_occlusion": 0
             },
+            "north": {
+              "texture": "starstone:flame_jet_casing_3_v_off",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "south": {
+              "texture": "starstone:flame_jet_casing_3_v_off",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "west": {
+              "texture": "starstone:flame_jet_casing_3_v_off",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "east": {
+              "texture": "starstone:flame_jet_casing_3_v_off",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
             "up": {
               "texture": "starstone:flame_jet_face",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "down": {
+              "texture": "starstone:flame_jet_back_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             }
@@ -404,8 +879,33 @@
               "face_dimming": false,
               "ambient_occlusion": 0
             },
+            "north": {
+              "texture": "starstone:flame_jet_casing_3_v_on",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "south": {
+              "texture": "starstone:flame_jet_casing_3_v_on",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "west": {
+              "texture": "starstone:flame_jet_casing_3_v_on",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "east": {
+              "texture": "starstone:flame_jet_casing_3_v_on",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
             "up": {
               "texture": "starstone:flame_jet_face",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "down": {
+              "texture": "starstone:flame_jet_back_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             }
@@ -421,8 +921,33 @@
               "face_dimming": false,
               "ambient_occlusion": 0
             },
+            "north": {
+              "texture": "starstone:flame_jet_casing_4_v_off",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "south": {
+              "texture": "starstone:flame_jet_casing_4_v_off",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "west": {
+              "texture": "starstone:flame_jet_casing_4_v_off",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "east": {
+              "texture": "starstone:flame_jet_casing_4_v_off",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
             "up": {
               "texture": "starstone:flame_jet_face",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "down": {
+              "texture": "starstone:flame_jet_back_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             }
@@ -438,8 +963,33 @@
               "face_dimming": false,
               "ambient_occlusion": 0
             },
+            "north": {
+              "texture": "starstone:flame_jet_casing_4_v_on",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "south": {
+              "texture": "starstone:flame_jet_casing_4_v_on",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "west": {
+              "texture": "starstone:flame_jet_casing_4_v_on",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "east": {
+              "texture": "starstone:flame_jet_casing_4_v_on",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
             "up": {
               "texture": "starstone:flame_jet_face",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "down": {
+              "texture": "starstone:flame_jet_back_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             }
@@ -455,8 +1005,33 @@
               "face_dimming": false,
               "ambient_occlusion": 0
             },
+            "north": {
+              "texture": "starstone:flame_jet_casing_5_v_off",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "south": {
+              "texture": "starstone:flame_jet_casing_5_v_off",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "west": {
+              "texture": "starstone:flame_jet_casing_5_v_off",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "east": {
+              "texture": "starstone:flame_jet_casing_5_v_off",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
             "up": {
               "texture": "starstone:flame_jet_face",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "down": {
+              "texture": "starstone:flame_jet_back_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             }
@@ -472,8 +1047,33 @@
               "face_dimming": false,
               "ambient_occlusion": 0
             },
+            "north": {
+              "texture": "starstone:flame_jet_casing_5_v_on",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "south": {
+              "texture": "starstone:flame_jet_casing_5_v_on",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "west": {
+              "texture": "starstone:flame_jet_casing_5_v_on",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "east": {
+              "texture": "starstone:flame_jet_casing_5_v_on",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
             "up": {
               "texture": "starstone:flame_jet_face",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "down": {
+              "texture": "starstone:flame_jet_back_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             }
@@ -489,8 +1089,33 @@
               "face_dimming": false,
               "ambient_occlusion": 0
             },
+            "down": {
+              "texture": "starstone:flame_jet_casing_0_v_off",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "up": {
+              "texture": "starstone:flame_jet_casing_0_v_off",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "west": {
+              "texture": "starstone:flame_jet_casing_0_off",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "east": {
+              "texture": "starstone:flame_jet_casing_0_off",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
             "north": {
               "texture": "starstone:flame_jet_face",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "south": {
+              "texture": "starstone:flame_jet_back_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             }
@@ -506,8 +1131,33 @@
               "face_dimming": false,
               "ambient_occlusion": 0
             },
+            "down": {
+              "texture": "starstone:flame_jet_casing_0_v_on",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "up": {
+              "texture": "starstone:flame_jet_casing_0_v_on",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "west": {
+              "texture": "starstone:flame_jet_casing_0_on",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "east": {
+              "texture": "starstone:flame_jet_casing_0_on",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
             "north": {
               "texture": "starstone:flame_jet_face",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "south": {
+              "texture": "starstone:flame_jet_back_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             }
@@ -523,8 +1173,33 @@
               "face_dimming": false,
               "ambient_occlusion": 0
             },
+            "down": {
+              "texture": "starstone:flame_jet_casing_1_v_off",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "up": {
+              "texture": "starstone:flame_jet_casing_1_v_off",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "west": {
+              "texture": "starstone:flame_jet_casing_1_off",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "east": {
+              "texture": "starstone:flame_jet_casing_1_off",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
             "north": {
               "texture": "starstone:flame_jet_face",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "south": {
+              "texture": "starstone:flame_jet_back_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             }
@@ -540,8 +1215,33 @@
               "face_dimming": false,
               "ambient_occlusion": 0
             },
+            "down": {
+              "texture": "starstone:flame_jet_casing_1_v_on",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "up": {
+              "texture": "starstone:flame_jet_casing_1_v_on",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "west": {
+              "texture": "starstone:flame_jet_casing_1_on",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "east": {
+              "texture": "starstone:flame_jet_casing_1_on",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
             "north": {
               "texture": "starstone:flame_jet_face",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "south": {
+              "texture": "starstone:flame_jet_back_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             }
@@ -557,8 +1257,33 @@
               "face_dimming": false,
               "ambient_occlusion": 0
             },
+            "down": {
+              "texture": "starstone:flame_jet_casing_2_v_off",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "up": {
+              "texture": "starstone:flame_jet_casing_2_v_off",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "west": {
+              "texture": "starstone:flame_jet_casing_2_off",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "east": {
+              "texture": "starstone:flame_jet_casing_2_off",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
             "north": {
               "texture": "starstone:flame_jet_face",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "south": {
+              "texture": "starstone:flame_jet_back_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             }
@@ -574,8 +1299,33 @@
               "face_dimming": false,
               "ambient_occlusion": 0
             },
+            "down": {
+              "texture": "starstone:flame_jet_casing_2_v_on",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "up": {
+              "texture": "starstone:flame_jet_casing_2_v_on",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "west": {
+              "texture": "starstone:flame_jet_casing_2_on",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "east": {
+              "texture": "starstone:flame_jet_casing_2_on",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
             "north": {
               "texture": "starstone:flame_jet_face",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "south": {
+              "texture": "starstone:flame_jet_back_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             }
@@ -591,8 +1341,33 @@
               "face_dimming": false,
               "ambient_occlusion": 0
             },
+            "down": {
+              "texture": "starstone:flame_jet_casing_3_v_off",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "up": {
+              "texture": "starstone:flame_jet_casing_3_v_off",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "west": {
+              "texture": "starstone:flame_jet_casing_3_off",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "east": {
+              "texture": "starstone:flame_jet_casing_3_off",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
             "north": {
               "texture": "starstone:flame_jet_face",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "south": {
+              "texture": "starstone:flame_jet_back_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             }
@@ -608,8 +1383,33 @@
               "face_dimming": false,
               "ambient_occlusion": 0
             },
+            "down": {
+              "texture": "starstone:flame_jet_casing_3_v_on",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "up": {
+              "texture": "starstone:flame_jet_casing_3_v_on",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "west": {
+              "texture": "starstone:flame_jet_casing_3_on",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "east": {
+              "texture": "starstone:flame_jet_casing_3_on",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
             "north": {
               "texture": "starstone:flame_jet_face",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "south": {
+              "texture": "starstone:flame_jet_back_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             }
@@ -625,8 +1425,33 @@
               "face_dimming": false,
               "ambient_occlusion": 0
             },
+            "down": {
+              "texture": "starstone:flame_jet_casing_4_v_off",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "up": {
+              "texture": "starstone:flame_jet_casing_4_v_off",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "west": {
+              "texture": "starstone:flame_jet_casing_4_off",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "east": {
+              "texture": "starstone:flame_jet_casing_4_off",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
             "north": {
               "texture": "starstone:flame_jet_face",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "south": {
+              "texture": "starstone:flame_jet_back_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             }
@@ -642,8 +1467,33 @@
               "face_dimming": false,
               "ambient_occlusion": 0
             },
+            "down": {
+              "texture": "starstone:flame_jet_casing_4_v_on",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "up": {
+              "texture": "starstone:flame_jet_casing_4_v_on",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "west": {
+              "texture": "starstone:flame_jet_casing_4_on",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "east": {
+              "texture": "starstone:flame_jet_casing_4_on",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
             "north": {
               "texture": "starstone:flame_jet_face",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "south": {
+              "texture": "starstone:flame_jet_back_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             }
@@ -659,8 +1509,33 @@
               "face_dimming": false,
               "ambient_occlusion": 0
             },
+            "down": {
+              "texture": "starstone:flame_jet_casing_5_v_off",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "up": {
+              "texture": "starstone:flame_jet_casing_5_v_off",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "west": {
+              "texture": "starstone:flame_jet_casing_5_off",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "east": {
+              "texture": "starstone:flame_jet_casing_5_off",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
             "north": {
               "texture": "starstone:flame_jet_face",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "south": {
+              "texture": "starstone:flame_jet_back_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             }
@@ -676,8 +1551,33 @@
               "face_dimming": false,
               "ambient_occlusion": 0
             },
+            "down": {
+              "texture": "starstone:flame_jet_casing_5_v_on",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "up": {
+              "texture": "starstone:flame_jet_casing_5_v_on",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "west": {
+              "texture": "starstone:flame_jet_casing_5_on",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "east": {
+              "texture": "starstone:flame_jet_casing_5_on",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
             "north": {
               "texture": "starstone:flame_jet_face",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "south": {
+              "texture": "starstone:flame_jet_back_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             }
@@ -693,8 +1593,33 @@
               "face_dimming": false,
               "ambient_occlusion": 0
             },
+            "down": {
+              "texture": "starstone:flame_jet_casing_0_v_off",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "up": {
+              "texture": "starstone:flame_jet_casing_0_v_off",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "west": {
+              "texture": "starstone:flame_jet_casing_0_off",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "east": {
+              "texture": "starstone:flame_jet_casing_0_off",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
             "south": {
               "texture": "starstone:flame_jet_face",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "north": {
+              "texture": "starstone:flame_jet_back_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             }
@@ -710,8 +1635,33 @@
               "face_dimming": false,
               "ambient_occlusion": 0
             },
+            "down": {
+              "texture": "starstone:flame_jet_casing_0_v_on",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "up": {
+              "texture": "starstone:flame_jet_casing_0_v_on",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "west": {
+              "texture": "starstone:flame_jet_casing_0_on",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "east": {
+              "texture": "starstone:flame_jet_casing_0_on",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
             "south": {
               "texture": "starstone:flame_jet_face",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "north": {
+              "texture": "starstone:flame_jet_back_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             }
@@ -727,8 +1677,33 @@
               "face_dimming": false,
               "ambient_occlusion": 0
             },
+            "down": {
+              "texture": "starstone:flame_jet_casing_1_v_off",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "up": {
+              "texture": "starstone:flame_jet_casing_1_v_off",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "west": {
+              "texture": "starstone:flame_jet_casing_1_off",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "east": {
+              "texture": "starstone:flame_jet_casing_1_off",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
             "south": {
               "texture": "starstone:flame_jet_face",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "north": {
+              "texture": "starstone:flame_jet_back_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             }
@@ -744,8 +1719,33 @@
               "face_dimming": false,
               "ambient_occlusion": 0
             },
+            "down": {
+              "texture": "starstone:flame_jet_casing_1_v_on",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "up": {
+              "texture": "starstone:flame_jet_casing_1_v_on",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "west": {
+              "texture": "starstone:flame_jet_casing_1_on",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "east": {
+              "texture": "starstone:flame_jet_casing_1_on",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
             "south": {
               "texture": "starstone:flame_jet_face",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "north": {
+              "texture": "starstone:flame_jet_back_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             }
@@ -761,8 +1761,33 @@
               "face_dimming": false,
               "ambient_occlusion": 0
             },
+            "down": {
+              "texture": "starstone:flame_jet_casing_2_v_off",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "up": {
+              "texture": "starstone:flame_jet_casing_2_v_off",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "west": {
+              "texture": "starstone:flame_jet_casing_2_off",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "east": {
+              "texture": "starstone:flame_jet_casing_2_off",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
             "south": {
               "texture": "starstone:flame_jet_face",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "north": {
+              "texture": "starstone:flame_jet_back_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             }
@@ -778,8 +1803,33 @@
               "face_dimming": false,
               "ambient_occlusion": 0
             },
+            "down": {
+              "texture": "starstone:flame_jet_casing_2_v_on",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "up": {
+              "texture": "starstone:flame_jet_casing_2_v_on",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "west": {
+              "texture": "starstone:flame_jet_casing_2_on",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "east": {
+              "texture": "starstone:flame_jet_casing_2_on",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
             "south": {
               "texture": "starstone:flame_jet_face",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "north": {
+              "texture": "starstone:flame_jet_back_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             }
@@ -795,8 +1845,33 @@
               "face_dimming": false,
               "ambient_occlusion": 0
             },
+            "down": {
+              "texture": "starstone:flame_jet_casing_3_v_off",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "up": {
+              "texture": "starstone:flame_jet_casing_3_v_off",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "west": {
+              "texture": "starstone:flame_jet_casing_3_off",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "east": {
+              "texture": "starstone:flame_jet_casing_3_off",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
             "south": {
               "texture": "starstone:flame_jet_face",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "north": {
+              "texture": "starstone:flame_jet_back_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             }
@@ -812,8 +1887,33 @@
               "face_dimming": false,
               "ambient_occlusion": 0
             },
+            "down": {
+              "texture": "starstone:flame_jet_casing_3_v_on",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "up": {
+              "texture": "starstone:flame_jet_casing_3_v_on",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "west": {
+              "texture": "starstone:flame_jet_casing_3_on",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "east": {
+              "texture": "starstone:flame_jet_casing_3_on",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
             "south": {
               "texture": "starstone:flame_jet_face",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "north": {
+              "texture": "starstone:flame_jet_back_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             }
@@ -829,8 +1929,33 @@
               "face_dimming": false,
               "ambient_occlusion": 0
             },
+            "down": {
+              "texture": "starstone:flame_jet_casing_4_v_off",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "up": {
+              "texture": "starstone:flame_jet_casing_4_v_off",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "west": {
+              "texture": "starstone:flame_jet_casing_4_off",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "east": {
+              "texture": "starstone:flame_jet_casing_4_off",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
             "south": {
               "texture": "starstone:flame_jet_face",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "north": {
+              "texture": "starstone:flame_jet_back_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             }
@@ -846,8 +1971,33 @@
               "face_dimming": false,
               "ambient_occlusion": 0
             },
+            "down": {
+              "texture": "starstone:flame_jet_casing_4_v_on",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "up": {
+              "texture": "starstone:flame_jet_casing_4_v_on",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "west": {
+              "texture": "starstone:flame_jet_casing_4_on",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "east": {
+              "texture": "starstone:flame_jet_casing_4_on",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
             "south": {
               "texture": "starstone:flame_jet_face",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "north": {
+              "texture": "starstone:flame_jet_back_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             }
@@ -863,8 +2013,33 @@
               "face_dimming": false,
               "ambient_occlusion": 0
             },
+            "down": {
+              "texture": "starstone:flame_jet_casing_5_v_off",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "up": {
+              "texture": "starstone:flame_jet_casing_5_v_off",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "west": {
+              "texture": "starstone:flame_jet_casing_5_off",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "east": {
+              "texture": "starstone:flame_jet_casing_5_off",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
             "south": {
               "texture": "starstone:flame_jet_face",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "north": {
+              "texture": "starstone:flame_jet_back_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             }
@@ -880,8 +2055,33 @@
               "face_dimming": false,
               "ambient_occlusion": 0
             },
+            "down": {
+              "texture": "starstone:flame_jet_casing_5_v_on",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "up": {
+              "texture": "starstone:flame_jet_casing_5_v_on",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "west": {
+              "texture": "starstone:flame_jet_casing_5_on",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "east": {
+              "texture": "starstone:flame_jet_casing_5_on",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
             "south": {
               "texture": "starstone:flame_jet_face",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "north": {
+              "texture": "starstone:flame_jet_back_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             }
@@ -897,8 +2097,33 @@
               "face_dimming": false,
               "ambient_occlusion": 0
             },
+            "down": {
+              "texture": "starstone:flame_jet_casing_0_off",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "up": {
+              "texture": "starstone:flame_jet_casing_0_off",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "north": {
+              "texture": "starstone:flame_jet_casing_0_off",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "south": {
+              "texture": "starstone:flame_jet_casing_0_off",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
             "west": {
               "texture": "starstone:flame_jet_face",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "east": {
+              "texture": "starstone:flame_jet_back_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             }
@@ -914,8 +2139,33 @@
               "face_dimming": false,
               "ambient_occlusion": 0
             },
+            "down": {
+              "texture": "starstone:flame_jet_casing_0_on",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "up": {
+              "texture": "starstone:flame_jet_casing_0_on",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "north": {
+              "texture": "starstone:flame_jet_casing_0_on",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "south": {
+              "texture": "starstone:flame_jet_casing_0_on",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
             "west": {
               "texture": "starstone:flame_jet_face",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "east": {
+              "texture": "starstone:flame_jet_back_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             }
@@ -931,8 +2181,33 @@
               "face_dimming": false,
               "ambient_occlusion": 0
             },
+            "down": {
+              "texture": "starstone:flame_jet_casing_1_off",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "up": {
+              "texture": "starstone:flame_jet_casing_1_off",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "north": {
+              "texture": "starstone:flame_jet_casing_1_off",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "south": {
+              "texture": "starstone:flame_jet_casing_1_off",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
             "west": {
               "texture": "starstone:flame_jet_face",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "east": {
+              "texture": "starstone:flame_jet_back_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             }
@@ -948,8 +2223,33 @@
               "face_dimming": false,
               "ambient_occlusion": 0
             },
+            "down": {
+              "texture": "starstone:flame_jet_casing_1_on",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "up": {
+              "texture": "starstone:flame_jet_casing_1_on",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "north": {
+              "texture": "starstone:flame_jet_casing_1_on",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "south": {
+              "texture": "starstone:flame_jet_casing_1_on",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
             "west": {
               "texture": "starstone:flame_jet_face",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "east": {
+              "texture": "starstone:flame_jet_back_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             }
@@ -965,8 +2265,33 @@
               "face_dimming": false,
               "ambient_occlusion": 0
             },
+            "down": {
+              "texture": "starstone:flame_jet_casing_2_off",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "up": {
+              "texture": "starstone:flame_jet_casing_2_off",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "north": {
+              "texture": "starstone:flame_jet_casing_2_off",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "south": {
+              "texture": "starstone:flame_jet_casing_2_off",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
             "west": {
               "texture": "starstone:flame_jet_face",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "east": {
+              "texture": "starstone:flame_jet_back_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             }
@@ -982,8 +2307,33 @@
               "face_dimming": false,
               "ambient_occlusion": 0
             },
+            "down": {
+              "texture": "starstone:flame_jet_casing_2_on",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "up": {
+              "texture": "starstone:flame_jet_casing_2_on",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "north": {
+              "texture": "starstone:flame_jet_casing_2_on",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "south": {
+              "texture": "starstone:flame_jet_casing_2_on",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
             "west": {
               "texture": "starstone:flame_jet_face",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "east": {
+              "texture": "starstone:flame_jet_back_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             }
@@ -999,8 +2349,33 @@
               "face_dimming": false,
               "ambient_occlusion": 0
             },
+            "down": {
+              "texture": "starstone:flame_jet_casing_3_off",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "up": {
+              "texture": "starstone:flame_jet_casing_3_off",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "north": {
+              "texture": "starstone:flame_jet_casing_3_off",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "south": {
+              "texture": "starstone:flame_jet_casing_3_off",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
             "west": {
               "texture": "starstone:flame_jet_face",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "east": {
+              "texture": "starstone:flame_jet_back_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             }
@@ -1016,8 +2391,33 @@
               "face_dimming": false,
               "ambient_occlusion": 0
             },
+            "down": {
+              "texture": "starstone:flame_jet_casing_3_on",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "up": {
+              "texture": "starstone:flame_jet_casing_3_on",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "north": {
+              "texture": "starstone:flame_jet_casing_3_on",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "south": {
+              "texture": "starstone:flame_jet_casing_3_on",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
             "west": {
               "texture": "starstone:flame_jet_face",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "east": {
+              "texture": "starstone:flame_jet_back_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             }
@@ -1033,8 +2433,33 @@
               "face_dimming": false,
               "ambient_occlusion": 0
             },
+            "down": {
+              "texture": "starstone:flame_jet_casing_4_off",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "up": {
+              "texture": "starstone:flame_jet_casing_4_off",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "north": {
+              "texture": "starstone:flame_jet_casing_4_off",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "south": {
+              "texture": "starstone:flame_jet_casing_4_off",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
             "west": {
               "texture": "starstone:flame_jet_face",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "east": {
+              "texture": "starstone:flame_jet_back_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             }
@@ -1050,8 +2475,33 @@
               "face_dimming": false,
               "ambient_occlusion": 0
             },
+            "down": {
+              "texture": "starstone:flame_jet_casing_4_on",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "up": {
+              "texture": "starstone:flame_jet_casing_4_on",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "north": {
+              "texture": "starstone:flame_jet_casing_4_on",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "south": {
+              "texture": "starstone:flame_jet_casing_4_on",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
             "west": {
               "texture": "starstone:flame_jet_face",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "east": {
+              "texture": "starstone:flame_jet_back_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             }
@@ -1067,8 +2517,33 @@
               "face_dimming": false,
               "ambient_occlusion": 0
             },
+            "down": {
+              "texture": "starstone:flame_jet_casing_5_off",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "up": {
+              "texture": "starstone:flame_jet_casing_5_off",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "north": {
+              "texture": "starstone:flame_jet_casing_5_off",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "south": {
+              "texture": "starstone:flame_jet_casing_5_off",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
             "west": {
               "texture": "starstone:flame_jet_face",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "east": {
+              "texture": "starstone:flame_jet_back_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             }
@@ -1084,8 +2559,33 @@
               "face_dimming": false,
               "ambient_occlusion": 0
             },
+            "down": {
+              "texture": "starstone:flame_jet_casing_5_on",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "up": {
+              "texture": "starstone:flame_jet_casing_5_on",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "north": {
+              "texture": "starstone:flame_jet_casing_5_on",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "south": {
+              "texture": "starstone:flame_jet_casing_5_on",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
             "west": {
               "texture": "starstone:flame_jet_face",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "east": {
+              "texture": "starstone:flame_jet_back_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             }
@@ -1101,8 +2601,33 @@
               "face_dimming": false,
               "ambient_occlusion": 0
             },
+            "down": {
+              "texture": "starstone:flame_jet_casing_0_off",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "up": {
+              "texture": "starstone:flame_jet_casing_0_off",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "north": {
+              "texture": "starstone:flame_jet_casing_0_off",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "south": {
+              "texture": "starstone:flame_jet_casing_0_off",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
             "east": {
               "texture": "starstone:flame_jet_face",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "west": {
+              "texture": "starstone:flame_jet_back_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             }
@@ -1118,8 +2643,33 @@
               "face_dimming": false,
               "ambient_occlusion": 0
             },
+            "down": {
+              "texture": "starstone:flame_jet_casing_0_on",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "up": {
+              "texture": "starstone:flame_jet_casing_0_on",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "north": {
+              "texture": "starstone:flame_jet_casing_0_on",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "south": {
+              "texture": "starstone:flame_jet_casing_0_on",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
             "east": {
               "texture": "starstone:flame_jet_face",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "west": {
+              "texture": "starstone:flame_jet_back_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             }
@@ -1135,8 +2685,33 @@
               "face_dimming": false,
               "ambient_occlusion": 0
             },
+            "down": {
+              "texture": "starstone:flame_jet_casing_1_off",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "up": {
+              "texture": "starstone:flame_jet_casing_1_off",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "north": {
+              "texture": "starstone:flame_jet_casing_1_off",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "south": {
+              "texture": "starstone:flame_jet_casing_1_off",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
             "east": {
               "texture": "starstone:flame_jet_face",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "west": {
+              "texture": "starstone:flame_jet_back_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             }
@@ -1152,8 +2727,33 @@
               "face_dimming": false,
               "ambient_occlusion": 0
             },
+            "down": {
+              "texture": "starstone:flame_jet_casing_1_on",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "up": {
+              "texture": "starstone:flame_jet_casing_1_on",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "north": {
+              "texture": "starstone:flame_jet_casing_1_on",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "south": {
+              "texture": "starstone:flame_jet_casing_1_on",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
             "east": {
               "texture": "starstone:flame_jet_face",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "west": {
+              "texture": "starstone:flame_jet_back_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             }
@@ -1169,8 +2769,33 @@
               "face_dimming": false,
               "ambient_occlusion": 0
             },
+            "down": {
+              "texture": "starstone:flame_jet_casing_2_off",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "up": {
+              "texture": "starstone:flame_jet_casing_2_off",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "north": {
+              "texture": "starstone:flame_jet_casing_2_off",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "south": {
+              "texture": "starstone:flame_jet_casing_2_off",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
             "east": {
               "texture": "starstone:flame_jet_face",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "west": {
+              "texture": "starstone:flame_jet_back_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             }
@@ -1186,8 +2811,33 @@
               "face_dimming": false,
               "ambient_occlusion": 0
             },
+            "down": {
+              "texture": "starstone:flame_jet_casing_2_on",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "up": {
+              "texture": "starstone:flame_jet_casing_2_on",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "north": {
+              "texture": "starstone:flame_jet_casing_2_on",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "south": {
+              "texture": "starstone:flame_jet_casing_2_on",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
             "east": {
               "texture": "starstone:flame_jet_face",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "west": {
+              "texture": "starstone:flame_jet_back_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             }
@@ -1203,8 +2853,33 @@
               "face_dimming": false,
               "ambient_occlusion": 0
             },
+            "down": {
+              "texture": "starstone:flame_jet_casing_3_off",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "up": {
+              "texture": "starstone:flame_jet_casing_3_off",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "north": {
+              "texture": "starstone:flame_jet_casing_3_off",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "south": {
+              "texture": "starstone:flame_jet_casing_3_off",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
             "east": {
               "texture": "starstone:flame_jet_face",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "west": {
+              "texture": "starstone:flame_jet_back_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             }
@@ -1220,8 +2895,33 @@
               "face_dimming": false,
               "ambient_occlusion": 0
             },
+            "down": {
+              "texture": "starstone:flame_jet_casing_3_on",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "up": {
+              "texture": "starstone:flame_jet_casing_3_on",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "north": {
+              "texture": "starstone:flame_jet_casing_3_on",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "south": {
+              "texture": "starstone:flame_jet_casing_3_on",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
             "east": {
               "texture": "starstone:flame_jet_face",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "west": {
+              "texture": "starstone:flame_jet_back_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             }
@@ -1237,8 +2937,33 @@
               "face_dimming": false,
               "ambient_occlusion": 0
             },
+            "down": {
+              "texture": "starstone:flame_jet_casing_4_off",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "up": {
+              "texture": "starstone:flame_jet_casing_4_off",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "north": {
+              "texture": "starstone:flame_jet_casing_4_off",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "south": {
+              "texture": "starstone:flame_jet_casing_4_off",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
             "east": {
               "texture": "starstone:flame_jet_face",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "west": {
+              "texture": "starstone:flame_jet_back_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             }
@@ -1254,8 +2979,33 @@
               "face_dimming": false,
               "ambient_occlusion": 0
             },
+            "down": {
+              "texture": "starstone:flame_jet_casing_4_on",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "up": {
+              "texture": "starstone:flame_jet_casing_4_on",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "north": {
+              "texture": "starstone:flame_jet_casing_4_on",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "south": {
+              "texture": "starstone:flame_jet_casing_4_on",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
             "east": {
               "texture": "starstone:flame_jet_face",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "west": {
+              "texture": "starstone:flame_jet_back_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             }
@@ -1271,8 +3021,33 @@
               "face_dimming": false,
               "ambient_occlusion": 0
             },
+            "down": {
+              "texture": "starstone:flame_jet_casing_5_off",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "up": {
+              "texture": "starstone:flame_jet_casing_5_off",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "north": {
+              "texture": "starstone:flame_jet_casing_5_off",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "south": {
+              "texture": "starstone:flame_jet_casing_5_off",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
             "east": {
               "texture": "starstone:flame_jet_face",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "west": {
+              "texture": "starstone:flame_jet_back_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             }
@@ -1288,8 +3063,33 @@
               "face_dimming": false,
               "ambient_occlusion": 0
             },
+            "down": {
+              "texture": "starstone:flame_jet_casing_5_on",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "up": {
+              "texture": "starstone:flame_jet_casing_5_on",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "north": {
+              "texture": "starstone:flame_jet_casing_5_on",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "south": {
+              "texture": "starstone:flame_jet_casing_5_on",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
             "east": {
               "texture": "starstone:flame_jet_face",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "west": {
+              "texture": "starstone:flame_jet_back_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             }

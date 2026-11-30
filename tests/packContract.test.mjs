@@ -72,7 +72,8 @@ for (const pack of [bp,rp]) {
     assert.equal(icon.readUInt32BE(20),256);
 }
 for (const [on,off] of [['starstone_generator.png','starstone_generator_off.png'],
-    ['starstone_conduit_end.png','starstone_conduit_end_off.png']]) {
+    ['starstone_conduit_end.png','starstone_conduit_end_off.png'],
+    ['starstone_conduit_side.png','starstone_conduit_side_off.png']]) {
     const onBytes=fs.readFileSync(`${rp}/textures/blocks/${on}`);
     const offBytes=fs.readFileSync(`${rp}/textures/blocks/${off}`);
     assert.equal(offBytes.readUInt32BE(16),16);
@@ -99,16 +100,39 @@ for (const enabled of [false, true]) {
         enabled ? 'starstone:generator' : 'starstone:generator_off');
     assert.equal(components['minecraft:light_emission'],enabled ? 1 : 0);
 }
+// Vent lines run along the device's axis on every casing face (owner 2026-11-30). A full block shows each face's
+// texture upright on the four sides; up and down lay texture rows along X. "_v" textures have vertical slots.
+const AXIS = { east:'x', west:'x', up:'y', down:'y', north:'z', south:'z' };
+const OPPOSITE = { east:'west', west:'east', up:'down', down:'up', north:'south', south:'north' };
+const ventVertical = (face, axis) => AXIS[face] === 'y' ? axis === 'z' : axis === 'y';
+const resolved = (block, states) => {
+    let components = { ...block.components };
+    for (const p of block.permutations) if (evaluate(p.condition,states)) components = { ...components,...p.components };
+    return components;
+};
 const conduit = read(`${bp}/blocks/conduit.json`)['minecraft:block'];
 for (const ends of [['east','west'],['up','down'],['north','south']]) for (const facing of ends) {
     for (const powered of [false,true]) {
-        const states = { 'minecraft:facing_direction':facing, 'starstone:powered':powered };
-        let components = { ...conduit.components };
-        for (const p of conduit.permutations) if (evaluate(p.condition,states)) components = { ...components,...p.components };
+        const components = resolved(conduit, { 'minecraft:facing_direction':facing, 'starstone:powered':powered });
         const mats = components['minecraft:material_instances'];
+        const off = powered ? '' : '_off';
         for (const face of Object.keys(uv)) assert.equal((mats[face] || mats['*']).texture,
-            ends.includes(face) ? (powered ? 'starstone:conduit_end' : 'starstone:conduit_end_off') : 'starstone:casing');
+            ends.includes(face) ? `starstone:conduit_end${off}`
+                : `starstone:conduit_side${ventVertical(face, AXIS[facing]) ? '_v' : ''}${off}`, `conduit ${facing} ${face}`);
         assert.equal(components['minecraft:light_emission'],powered ? 1 : 0);
+    }
+}
+// Traps: working face opposite the facing state, the port-style back on the facing side, casings in between.
+for (const id of ['spike_trap','flame_jet']) {
+    const trap = read(`${bp}/blocks/${id}.json`)['minecraft:block'];
+    for (const facing of Object.keys(AXIS)) for (const setting of [0,5]) for (const powered of [false,true]) {
+        const mats = resolved(trap, { 'minecraft:facing_direction':facing, 'starstone:setting':setting,
+            'starstone:powered':powered })['minecraft:material_instances'];
+        const s = powered ? 'on' : 'off';
+        assert.match(mats[OPPOSITE[facing]].texture, new RegExp(`^starstone:${id}_face`), `${id} ${facing}: working face`);
+        assert.equal(mats[facing].texture, `starstone:${id}_back_${s}`, `${id} ${facing}: back`);
+        for (const face of Object.keys(AXIS)) if (AXIS[face] !== AXIS[facing]) assert.equal(mats[face].texture,
+            `starstone:${id}_casing_${setting}${ventVertical(face, AXIS[facing]) ? '_v' : ''}_${s}`, `${id} ${facing} ${face}`);
     }
 }
 // Creative inventory: the ore sits with the vanilla ores (Nature tab, Ores group; owner 2026-11-17).

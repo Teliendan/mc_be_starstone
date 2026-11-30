@@ -44,7 +44,7 @@
   {
     "id": "starstone:conduit/icon",
     "featureId": "starstone:conduit",
-    "source": "starstone_rp/textures/blocks/starstone_casing.png",
+    "source": "starstone_rp/textures/blocks/starstone_conduit_side.png",
     "kind": "texture",
     "alt": "Starstone Conduit"
   },

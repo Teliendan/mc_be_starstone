@@ -2,7 +2,7 @@
 
     python -B mods/starstone/tools/make_block_art.py [--sheet DIR]
 
-Full cubes (ore, casing, conduit ends, generator) are painted as whole tiles. The thin models
+Full cubes (ore, conduit sides and ends, generator) are painted as whole tiles. The thin models
 (cable, inner corner, bridge, adapters, lamp) sample small windows; LAYOUT below names every
 window, and make_block_models.py maps the faces onto them. Parts that turn with their support
 face (cable arms, hubs, adapter arms) are shaded symmetrically so no rotation looks wrong.
@@ -85,19 +85,53 @@ def machine_frame():
     return c
 
 
-def casing():
+VENT_ROWS = (6, 9)
+
+
+def vent_texels(vertical):
+    """(slot, lip, along) per vent texel: the dark slot, the lit lip beside it, the position along the slot (5-10).
+    Horizontal slots lie in rows 6 and 9 with the lip below; vertical ones in columns 6 and 9 with the lip right."""
+    for k in VENT_ROWS:
+        for t in range(5, 11):
+            yield ((k, t), (k + 1, t), t) if vertical else ((t, k), (t, k + 1), t)
+
+
+def casing(vertical=False):
+    """vertical: the vent slots run up the texture. Every face of a full block shows its texture the same way, so
+    the devices pick the variant per face to keep the lines along their axis (owner 2026-11-30)."""
     c = machine_frame()
     # Two vent slots in the field so a whole wall of casing is not a flat navy plane.
-    for y in (6, 9):
-        for x in range(5, 11):
-            c[x, y] = METAL[0]
-            c[x, y + 1] = METAL[3]
+    for slot, lip, _ in vent_texels(vertical):
+        c[slot], c[lip] = METAL[0], METAL[3]
     return c
 
 
+def fill_vents(c, edge, mid, core, vertical=False):
+    """Colour the casing's two vent slots: core in the middle, mid next, edge at the ends. Symmetric left-right,
+    so the Conduit's mirrored model X shows it unchanged. The device's own colour on its sides tells the
+    vented devices apart (owner 2026-11-30): Flame Jet embers, Spike Trap steel, Conduit starstone."""
+    for slot, _, t in vent_texels(vertical):
+        c[slot] = core if 7 <= t <= 8 else mid if t in (6, 9) else edge
+    return c
+
+
+# Conduit sides: starstone-blue vents, dim unpowered (ENERGY_OFF), glowing powered (ENERGY_ON, as the end's core).
+CONDUIT_VENT = {False: ENERGY_OFF[1:4], True: ENERGY_ON[1:4]}
+
+
+def conduit_side(powered, vertical=False):
+    return fill_vents(casing(vertical), *CONDUIT_VENT[powered], vertical)
+
+
 def conduit_end(powered):
+    return port(ENERGY_ON if powered else ENERGY_OFF, powered)
+
+
+def port(glow, powered, notches=True):
+    """Round port in the machine frame. glow: 5 tones (powered) or 4 tones (unpowered), dark -> light.
+    The Conduit's ends in starstone blue with frame notches (the axis end is a socket); the traps' backs in their
+    own colour without notches (owner 2026-11-30: no frame holes on the backs)."""
     c = machine_frame()
-    glow = ENERGY_ON if powered else ENERGY_OFF
     # Round port: a 8x8 metal ring (lit lower-right lip, shadowed upper-left) around a 4x4 core.
     ring = [
         '..1111..',
@@ -126,10 +160,11 @@ def conduit_end(powered):
     # Glow leaking into the ring on the powered end.
     if powered:
         for x, y in ((7, 5), (8, 5), (5, 7), (5, 8), (10, 7), (10, 8), (7, 10), (8, 10)):
-            c[x, y] = ENERGY_ON[0]
+            c[x, y] = glow[0]
     # Port notches in the frame, top/bottom/left/right, so the axis end reads as a socket.
     for x, y in ((7, 1), (8, 1), (7, 14), (8, 14), (1, 7), (1, 8), (14, 7), (14, 8)):
-        c[x, y] = glow[1] if powered else METAL[0]
+        if notches:
+            c[x, y] = glow[1] if powered else METAL[0]
     return c
 
 
@@ -396,9 +431,18 @@ def empty_indicator(c, corner):
     c[x, y], c[x + 1, y], c[x, y + 1], c[x + 1, y + 1] = METAL[0], METAL[0], METAL[1], METAL[1]
 
 
-def spike_trap_casing(setting, powered):
-    """setting 0-2 magenta quick/normal/slow, 3-5 yellow quick/normal/slow (scripts/timedDevices.js)."""
-    c = casing()
+# Spike Trap vents: steel, like the spikes inside; dark unpowered, silver-white glow armed (owner 2026-11-30).
+STEEL_VENT = {False: hexes('#3d4148', '#575c66', '#6d737e'), True: hexes('#8f9aab', '#c3ccd9', '#eef2f8')}
+# Back face of both traps: the Conduit's round port in the trap's colour, no vents, no lamps (owner 2026-11-30:
+# "same as conduit but with respective color"); ramps for port(): 4 tones unpowered, 5 armed.
+STEEL_PORT = {False: hexes('#2c2f35', '#3d4148', '#575c66', '#6d737e'),
+              True: hexes('#6f7a8c', '#8f9aab', '#c3ccd9', '#eef2f8', '#ffffff')}
+
+
+def timed_casing(setting, powered, vertical=False):
+    """Casing with the indicator lamps (shared by the timed devices; each fills its own vents).
+    setting 0-2 magenta quick/normal/slow, 3-5 yellow quick/normal/slow (scripts/timedDevices.js)."""
+    c = casing(vertical)
     indicator_lamp(c, 'top_left', 'magenta' if setting < 3 else 'yellow', powered)
     lit = SPEED_PIPS[setting % 3]
     for corner in ('top_right', 'bottom_left', 'bottom_right'):
@@ -407,6 +451,10 @@ def spike_trap_casing(setting, powered):
         else:
             empty_indicator(c, corner)
     return c
+
+
+def spike_trap_casing(setting, powered, vertical=False):
+    return fill_vents(timed_casing(setting, powered, vertical), *STEEL_VENT[powered], vertical)
 
 
 def face_uv(family, a, b):
@@ -464,13 +512,12 @@ NOZZLE_RING_DARK, NOZZLE_RING_LIGHT = hexes('#8f8f94', '#f4f4f4')
 NOZZLE = hexes('#55555b', '#3a3a40', '#1d1d21')  # bore corners, bore, throat
 
 
-def flame_jet_casing(setting, powered):
-    c = spike_trap_casing(setting, powered)
-    edge, mid, core = EMBER[powered]
-    for y in (6, 9):
-        for x in range(5, 11):
-            c[x, y] = core if 7 <= x <= 8 else mid if x in (6, 9) else edge
-    return c
+EMBER_PORT = {False: hexes('#2a110b', '#3a1810', '#5a2414', '#6e2c16'),
+              True: hexes('#a8361a', '#c2481a', '#f07a24', '#ffb547', '#fff0b0')}
+
+
+def flame_jet_casing(setting, powered, vertical=False):
+    return fill_vents(timed_casing(setting, powered, vertical), *EMBER[powered], vertical)
 
 
 def flame_jet_face():
@@ -489,7 +536,10 @@ def flame_jet_face():
 
 TEXTURES = {
     'starstone_ore': ore,
-    'starstone_casing': casing,
+    'starstone_conduit_side': lambda: conduit_side(True),
+    'starstone_conduit_side_off': lambda: conduit_side(False),
+    'starstone_conduit_side_v': lambda: conduit_side(True, True),
+    'starstone_conduit_side_v_off': lambda: conduit_side(False, True),
     'starstone_conduit_end': lambda: conduit_end(True),
     'starstone_conduit_end_off': lambda: conduit_end(False),
     'starstone_generator': lambda: generator(True),
@@ -505,12 +555,15 @@ TEXTURES = {
     'starstone_redstone_output': lambda: adapter('output'),
     'starstone_lamp_on': lambda: lamp(True),
     'starstone_lamp_off': lambda: lamp(False),
-    **{f'starstone_spike_trap_casing_{n}_{"on" if p else "off"}': (lambda n=n, p=p: spike_trap_casing(n, p))
-       for n in range(6) for p in (False, True)},
+    # Casing names: starstone_<device>_casing_<setting>[_v]_<on|off>; _v = vertical vent slots.
+    **{f'starstone_spike_trap_casing_{n}{"_v" if v else ""}_{"on" if p else "off"}':
+       (lambda n=n, p=p, v=v: spike_trap_casing(n, p, v)) for n in range(6) for p in (False, True) for v in (False, True)},
     **{f'starstone_spike_trap_face_{f}': (lambda f=f: spike_trap_face(f)) for f in ('side', 'up', 'down')},
-    **{f'starstone_flame_jet_casing_{n}_{"on" if p else "off"}': (lambda n=n, p=p: flame_jet_casing(n, p))
-       for n in range(6) for p in (False, True)},
+    **{f'starstone_spike_trap_back_{"on" if p else "off"}': (lambda p=p: port(STEEL_PORT[p], p, notches=False)) for p in (False, True)},
+    **{f'starstone_flame_jet_casing_{n}{"_v" if v else ""}_{"on" if p else "off"}':
+       (lambda n=n, p=p, v=v: flame_jet_casing(n, p, v)) for n in range(6) for p in (False, True) for v in (False, True)},
     'starstone_flame_jet_face': flame_jet_face,
+    **{f'starstone_flame_jet_back_{"on" if p else "off"}': (lambda p=p: port(EMBER_PORT[p], p, notches=False)) for p in (False, True)},
 }
 
 

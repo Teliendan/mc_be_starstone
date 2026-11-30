@@ -38,20 +38,34 @@ def material(texture):
     return {'texture': texture, 'face_dimming': False, 'ambient_occlusion': 0}
 
 
-def trap_block(block_id, casing, face_texture):
-    """casing(setting, powered) and face_texture(face) name terrain textures."""
+AXIS = {'down': 'y', 'up': 'y', 'north': 'z', 'south': 'z', 'west': 'x', 'east': 'x'}
+
+
+def vertical_vents(face, axis):
+    """Whether `face` needs the casing with vertical vent slots for the lines to run along `axis` (owner 2026-11-30:
+    all sides alike, along the device's axis). Side faces show texture rows horizontally and columns upright; up
+    and down faces lay rows along X and columns along Z. Shared with the Conduit's block JSON (packContract test)."""
+    return axis == 'y' if AXIS[face] != 'y' else axis == 'z'
+
+
+def trap_block(block_id, casing, face_texture, back):
+    """casing(setting, powered, vertical), face_texture(face) and back(powered) name terrain textures.
+    The back face (opposite the working face, toward the placing player's side) shows back()."""
     permutations = []
     for face in FACES:
         for setting in SETTINGS:
             for powered in (False, True):
+                materials = {'*': material(casing(setting, powered, False))}
+                for side in FACES:
+                    if AXIS[side] != AXIS[face]:
+                        materials[side] = material(casing(setting, powered, vertical_vents(side, AXIS[face])))
+                materials[face] = material(face_texture(face))
+                materials[OPPOSITE[face]] = material(back(powered))
                 permutations.append({
                     'condition': f"query.block_state('minecraft:facing_direction') == '{OPPOSITE[face]}' && "
                                  f"query.block_state('starstone:setting') == {setting} && "
                                  f"query.block_state('starstone:powered') == {'true' if powered else 'false'}",
-                    'components': {'minecraft:material_instances': {
-                        '*': material(casing(setting, powered)),
-                        face: material(face_texture(face)),
-                    }},
+                    'components': {'minecraft:material_instances': materials},
                 })
     # Armed: a looping native tick registers the trap with the beat (no script work while unpowered).
     # The onTick component lives here with minecraft:tick: a component subscribed to onTick on a state
@@ -87,7 +101,7 @@ def trap_block(block_id, casing, face_texture):
                 'minecraft:loot': f'loot_tables/blocks/{block_id.split(":")[1]}.json',
                 'minecraft:geometry': 'minecraft:geometry.full_block',
                 'minecraft:redstone_conductivity': {'redstone_conductor': True},
-                'minecraft:material_instances': {'*': material(casing(0, False))},
+                'minecraft:material_instances': {'*': material(casing(0, False, False))},
                 # Immovable: the spike display entity and the working face would part company on a push;
                 # the Flame Jet follows the Spike Trap so the two behave alike.
                 'minecraft:movable': {'movement_type': 'immovable'},
@@ -100,16 +114,21 @@ def trap_block(block_id, casing, face_texture):
 
 
 def spike_trap():
-    return trap_block('starstone:spike_trap',
-                      lambda n, p: f'starstone:spike_trap_casing_{n}_{"on" if p else "off"}',
-                      lambda face: f'starstone:spike_trap_face_{FAMILY[face]}')
+    return trap_block('starstone:spike_trap', casing_texture('spike_trap'),
+                      lambda face: f'starstone:spike_trap_face_{FAMILY[face]}',
+                      lambda p: f'starstone:spike_trap_back_{"on" if p else "off"}')
+
+
+def casing_texture(device):
+    """Terrain texture names from make_block_art.py: starstone:<device>_casing_<setting>[_v]_<on|off>."""
+    return lambda n, p, v: f'starstone:{device}_casing_{n}{"_v" if v else ""}_{"on" if p else "off"}'
 
 
 def flame_jet():
     # One round nozzle in the middle reads the same in every orientation: one face texture.
-    return trap_block('starstone:flame_jet',
-                      lambda n, p: f'starstone:flame_jet_casing_{n}_{"on" if p else "off"}',
-                      lambda face: 'starstone:flame_jet_face')
+    return trap_block('starstone:flame_jet', casing_texture('flame_jet'),
+                      lambda face: 'starstone:flame_jet_face',
+                      lambda p: f'starstone:flame_jet_back_{"on" if p else "off"}')
 
 
 def display_entity():
@@ -165,28 +184,35 @@ def render_controller():
 
 # Tapered spike: (end fraction of the length, size factor, uv) per segment; the tip uses the light texture half.
 SEGMENTS = [(0.55, 1.0, [0, 0]), (0.85, 0.6, [0, 0]), (1.0, 0.3, [0, 16])]
+# Retracted, every spike must sit wholly inside the trap cell (owner 2026-11-30: bases showed 2 px out of the back
+# face with a 2 px base and a 16 px retract). BASE_DEPTH: how far a base reaches behind the working face; tilts are
+# at most 4 degrees, so a 3 px base edge dips about 0.1 px and 0.5 hides any gap. RETRACT: the strike distance and the
+# rest offset; the longest spike (15) rests 0.3 px under the working face, every base 0.2 px inside the back face.
+BASE_DEPTH = 0.5
+RETRACT = 15.3
+assert max(s['length'] for s in SPIKES) < RETRACT < 16 - BASE_DEPTH
 
 
 def spike_bones(orient):
     """Model space: the entity faces -z (yaw turns it); the default pose is RETRACTED inside the trap cell and the
-    strike animation moves bone 'spikes' 16 px out. The entity stands at the front cell's bottom centre."""
+    strike animation moves bone 'spikes' RETRACT px out. The entity stands at the front cell's bottom centre."""
     bones = [{'name': 'root', 'pivot': [0, 0, 0]}, {'name': 'spikes', 'parent': 'root', 'pivot': [0, 0, 0]}]
     for i, s in enumerate(SPIKES):
         a, b, size, length, tilt = s['a'], s['b'], s['size'], s['length'], s['tilt']
-        cubes, start = [], -2.0  # 2 px behind the face so tilted bases show no gap
+        cubes, start = [], -BASE_DEPTH  # behind the face so tilted bases show no gap
         for end_frac, factor, uv in SEGMENTS:
             end = length * end_frac
             w = max(0.5, size * factor)
             lo, hi = start, end
-            if orient == 'horizontal':  # face plane z=+8, out toward -z, retracted +16
-                origin, dims = [a - 8 - w / 2, b - w / 2, 8 - hi + 16], [w, w, hi - lo]
-            elif orient == 'up':        # face plane y=0, out toward +y, retracted -16
-                origin, dims = [a - 8 - w / 2, lo - 16, b - 8 - w / 2], [w, hi - lo, w]
-            else:                       # down: face plane y=16, out toward -y, retracted +16
-                origin, dims = [a - 8 - w / 2, 32 - hi, b - 8 - w / 2], [w, hi - lo, w]
+            if orient == 'horizontal':  # face plane z=+8, out toward -z, retracted +RETRACT
+                origin, dims = [a - 8 - w / 2, b - w / 2, 8 - hi + RETRACT], [w, w, hi - lo]
+            elif orient == 'up':        # face plane y=0, out toward +y, retracted -RETRACT
+                origin, dims = [a - 8 - w / 2, lo - RETRACT, b - 8 - w / 2], [w, hi - lo, w]
+            else:                       # down: face plane y=16, out toward -y, retracted +RETRACT
+                origin, dims = [a - 8 - w / 2, 16 + RETRACT - hi, b - 8 - w / 2], [w, hi - lo, w]
             cubes.append({'origin': [round(v, 3) for v in origin], 'size': [round(v, 3) for v in dims], 'uv': uv})
             start = end
-        pivot = {'horizontal': [a - 8, b, 24], 'up': [a - 8, -16, b - 8], 'down': [a - 8, 32, b - 8]}[orient]
+        pivot = {'horizontal': [a - 8, b, 8 + RETRACT], 'up': [a - 8, -RETRACT, b - 8], 'down': [a - 8, 16 + RETRACT, b - 8]}[orient]
         rotation = [tilt[0], tilt[1], 0] if orient == 'horizontal' else [tilt[0], 0, tilt[1]]
         bones.append({'name': f'spike{i}', 'parent': 'spikes', 'pivot': pivot, 'rotation': rotation, 'cubes': cubes})
     return bones
@@ -206,7 +232,7 @@ def geometry():
 
 # Strike: out in 0.1 s (2 ticks; damage lands then), hold to 0.35 s, back by 0.7 s.
 STRIKE_SECONDS = 0.7
-OUT_MOVE = {'horizontal': [0, 0, -16], 'up': [0, 16, 0], 'down': [0, -16, 0]}
+OUT_MOVE = {'horizontal': [0, 0, -RETRACT], 'up': [0, RETRACT, 0], 'down': [0, -RETRACT, 0]}
 
 
 def animations():

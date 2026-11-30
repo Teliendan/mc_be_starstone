@@ -20,8 +20,11 @@
         "starstone:lamp_on": {
             "textures": "textures/blocks/starstone_lamp_on"
         },
-        "starstone:casing": {
-            "textures": "textures/blocks/starstone_casing"
+        "starstone:conduit_side": {
+            "textures": "textures/blocks/starstone_conduit_side"
+        },
+        "starstone:conduit_side_off": {
+            "textures": "textures/blocks/starstone_conduit_side_off"
         },
         "starstone:conduit_end": {
             "textures": "textures/blocks/starstone_conduit_end"
@@ -136,6 +139,96 @@
         },
         "starstone:flame_jet_face": {
             "textures": "textures/blocks/starstone_flame_jet_face"
+        },
+        "starstone:conduit_side_v": {
+            "textures": "textures/blocks/starstone_conduit_side_v"
+        },
+        "starstone:conduit_side_v_off": {
+            "textures": "textures/blocks/starstone_conduit_side_v_off"
+        },
+        "starstone:spike_trap_back_off": {
+            "textures": "textures/blocks/starstone_spike_trap_back_off"
+        },
+        "starstone:spike_trap_back_on": {
+            "textures": "textures/blocks/starstone_spike_trap_back_on"
+        },
+        "starstone:flame_jet_back_off": {
+            "textures": "textures/blocks/starstone_flame_jet_back_off"
+        },
+        "starstone:flame_jet_back_on": {
+            "textures": "textures/blocks/starstone_flame_jet_back_on"
+        },
+        "starstone:spike_trap_casing_0_v_off": {
+            "textures": "textures/blocks/starstone_spike_trap_casing_0_v_off"
+        },
+        "starstone:spike_trap_casing_0_v_on": {
+            "textures": "textures/blocks/starstone_spike_trap_casing_0_v_on"
+        },
+        "starstone:spike_trap_casing_1_v_off": {
+            "textures": "textures/blocks/starstone_spike_trap_casing_1_v_off"
+        },
+        "starstone:spike_trap_casing_1_v_on": {
+            "textures": "textures/blocks/starstone_spike_trap_casing_1_v_on"
+        },
+        "starstone:spike_trap_casing_2_v_off": {
+            "textures": "textures/blocks/starstone_spike_trap_casing_2_v_off"
+        },
+        "starstone:spike_trap_casing_2_v_on": {
+            "textures": "textures/blocks/starstone_spike_trap_casing_2_v_on"
+        },
+        "starstone:spike_trap_casing_3_v_off": {
+            "textures": "textures/blocks/starstone_spike_trap_casing_3_v_off"
+        },
+        "starstone:spike_trap_casing_3_v_on": {
+            "textures": "textures/blocks/starstone_spike_trap_casing_3_v_on"
+        },
+        "starstone:spike_trap_casing_4_v_off": {
+            "textures": "textures/blocks/starstone_spike_trap_casing_4_v_off"
+        },
+        "starstone:spike_trap_casing_4_v_on": {
+            "textures": "textures/blocks/starstone_spike_trap_casing_4_v_on"
+        },
+        "starstone:spike_trap_casing_5_v_off": {
+            "textures": "textures/blocks/starstone_spike_trap_casing_5_v_off"
+        },
+        "starstone:spike_trap_casing_5_v_on": {
+            "textures": "textures/blocks/starstone_spike_trap_casing_5_v_on"
+        },
+        "starstone:flame_jet_casing_0_v_off": {
+            "textures": "textures/blocks/starstone_flame_jet_casing_0_v_off"
+        },
+        "starstone:flame_jet_casing_0_v_on": {
+            "textures": "textures/blocks/starstone_flame_jet_casing_0_v_on"
+        },
+        "starstone:flame_jet_casing_1_v_off": {
+            "textures": "textures/blocks/starstone_flame_jet_casing_1_v_off"
+        },
+        "starstone:flame_jet_casing_1_v_on": {
+            "textures": "textures/blocks/starstone_flame_jet_casing_1_v_on"
+        },
+        "starstone:flame_jet_casing_2_v_off": {
+            "textures": "textures/blocks/starstone_flame_jet_casing_2_v_off"
+        },
+        "starstone:flame_jet_casing_2_v_on": {
+            "textures": "textures/blocks/starstone_flame_jet_casing_2_v_on"
+        },
+        "starstone:flame_jet_casing_3_v_off": {
+            "textures": "textures/blocks/starstone_flame_jet_casing_3_v_off"
+        },
+        "starstone:flame_jet_casing_3_v_on": {
+            "textures": "textures/blocks/starstone_flame_jet_casing_3_v_on"
+        },
+        "starstone:flame_jet_casing_4_v_off": {
+            "textures": "textures/blocks/starstone_flame_jet_casing_4_v_off"
+        },
+        "starstone:flame_jet_casing_4_v_on": {
+            "textures": "textures/blocks/starstone_flame_jet_casing_4_v_on"
+        },
+        "starstone:flame_jet_casing_5_v_off": {
+            "textures": "textures/blocks/starstone_flame_jet_casing_5_v_off"
+        },
+        "starstone:flame_jet_casing_5_v_on": {
+            "textures": "textures/blocks/starstone_flame_jet_casing_5_v_on"
         },
         "starstone:neon_starstone_off": {
             "textures": "textures/blocks/neon/neon_starstone_off"

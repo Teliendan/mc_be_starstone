@@ -3,7 +3,7 @@
     "evidence": [
       {
         "path": "docs/DESIGN.md",
-        "sha256": "0047f1b6040faa1533351e3d37dda877f9554690d053246a9431b80f1d657001"
+        "sha256": "9262c1fea4ca037f8b7279440af404bff68928d0fb6976e6ec375415a35a36d0"
       },
       {
         "path": "docs/SURVIVAL.md",
@@ -87,7 +87,7 @@
     "evidence": [
       {
         "path": "docs/DESIGN.md",
-        "sha256": "0047f1b6040faa1533351e3d37dda877f9554690d053246a9431b80f1d657001"
+        "sha256": "9262c1fea4ca037f8b7279440af404bff68928d0fb6976e6ec375415a35a36d0"
       },
       {
         "path": "docs/SURVIVAL.md",
@@ -114,7 +114,7 @@
     "evidence": [
       {
         "path": "docs/DESIGN.md",
-        "sha256": "0047f1b6040faa1533351e3d37dda877f9554690d053246a9431b80f1d657001"
+        "sha256": "9262c1fea4ca037f8b7279440af404bff68928d0fb6976e6ec375415a35a36d0"
       },
       {
         "path": "docs/SURVIVAL.md",
@@ -137,7 +137,7 @@
     "evidence": [
       {
         "path": "docs/DESIGN.md",
-        "sha256": "0047f1b6040faa1533351e3d37dda877f9554690d053246a9431b80f1d657001"
+        "sha256": "9262c1fea4ca037f8b7279440af404bff68928d0fb6976e6ec375415a35a36d0"
       },
       {
         "path": "docs/SURVIVAL.md",
@@ -149,7 +149,7 @@
       },
       {
         "path": "starstone_bp/blocks/conduit.json",
-        "sha256": "6875d2ddb99902caf7b461225fe086d30b0bd11d8f0a3e252e389e55b6495b44"
+        "sha256": "5603df021fc8973cc757686690385f4133a75c08bb5dea11d2d1e48ad1eff397"
       },
       {
         "path": "starstone_bp/scripts/cableTopology.js",
@@ -168,7 +168,7 @@
     "evidence": [
       {
         "path": "docs/DESIGN.md",
-        "sha256": "0047f1b6040faa1533351e3d37dda877f9554690d053246a9431b80f1d657001"
+        "sha256": "9262c1fea4ca037f8b7279440af404bff68928d0fb6976e6ec375415a35a36d0"
       },
       {
         "path": "docs/SURVIVAL.md",
@@ -199,7 +199,7 @@
     "evidence": [
       {
         "path": "docs/DESIGN.md",
-        "sha256": "0047f1b6040faa1533351e3d37dda877f9554690d053246a9431b80f1d657001"
+        "sha256": "9262c1fea4ca037f8b7279440af404bff68928d0fb6976e6ec375415a35a36d0"
       },
       {
         "path": "docs/SURVIVAL.md",
@@ -241,7 +241,7 @@
     "evidence": [
       {
         "path": "docs/DESIGN.md",
-        "sha256": "0047f1b6040faa1533351e3d37dda877f9554690d053246a9431b80f1d657001"
+        "sha256": "9262c1fea4ca037f8b7279440af404bff68928d0fb6976e6ec375415a35a36d0"
       },
       {
         "path": "docs/SURVIVAL.md",
@@ -268,7 +268,7 @@
     "evidence": [
       {
         "path": "docs/DESIGN.md",
-        "sha256": "0047f1b6040faa1533351e3d37dda877f9554690d053246a9431b80f1d657001"
+        "sha256": "9262c1fea4ca037f8b7279440af404bff68928d0fb6976e6ec375415a35a36d0"
       },
       {
         "path": "docs/SURVIVAL.md",
@@ -483,7 +483,7 @@
     "evidence": [
       {
         "path": "docs/DESIGN.md",
-        "sha256": "0047f1b6040faa1533351e3d37dda877f9554690d053246a9431b80f1d657001"
+        "sha256": "9262c1fea4ca037f8b7279440af404bff68928d0fb6976e6ec375415a35a36d0"
       },
       {
         "path": "docs/SURVIVAL.md",
@@ -491,7 +491,7 @@
       },
       {
         "path": "starstone_bp/blocks/spike_trap.json",
-        "sha256": "c80dc69e3939924ff30d65c26154996315e833f6015b5798e2f44a50a44740bb"
+        "sha256": "57630574711d51c8ef3a481111d5697fa432d559f9c1acd22f14c3a9db28a281"
       },
       {
         "path": "starstone_bp/scripts/timedDevices.js",
@@ -508,13 +508,13 @@
     ],
     "featureId": "starstone:spike_trap",
     "id": "starstone:spike_trap/use",
-    "text": "A trap block that shoots iron spikes out of one face into the block in front of it. Like a piston, the spike face points toward you when you place it, upward if you stand right above it and downward if you stand right below it. It needs no block behind it. Connect power to any of its other faces: while its network has power it strikes on a steady beat, and it stops when the power goes off. Each strike deals {{starstone:spike_trap/damage}} damage to every mob and player in front of it, including you, other players, pets and villagers. Several traps aimed at the same space hit together as one stronger blow, so a chamber walled with traps kills much faster than a single trap."
+    "text": "A trap block that shoots iron spikes out of one face into the block in front of it. Like a piston, the spike face points toward you when you place it, upward if you stand right above it and downward if you stand right below it. Its back, opposite the spikes, shows a round port, so you can tell which way it points. It needs no block behind it. Connect power to any of its other faces: while its network has power it strikes on a steady beat, and it stops when the power goes off. Each strike deals {{starstone:spike_trap/damage}} damage to every mob and player in front of it, including you, other players, pets and villagers. Several traps aimed at the same space hit together as one stronger blow, so a chamber walled with traps kills much faster than a single trap."
   },
   {
     "evidence": [
       {
         "path": "docs/DESIGN.md",
-        "sha256": "0047f1b6040faa1533351e3d37dda877f9554690d053246a9431b80f1d657001"
+        "sha256": "9262c1fea4ca037f8b7279440af404bff68928d0fb6976e6ec375415a35a36d0"
       },
       {
         "path": "docs/SURVIVAL.md",
@@ -522,7 +522,7 @@
       },
       {
         "path": "starstone_bp/blocks/spike_trap.json",
-        "sha256": "c80dc69e3939924ff30d65c26154996315e833f6015b5798e2f44a50a44740bb"
+        "sha256": "57630574711d51c8ef3a481111d5697fa432d559f9c1acd22f14c3a9db28a281"
       },
       {
         "path": "starstone_bp/scripts/timedDevices.js",
@@ -545,7 +545,7 @@
     "evidence": [
       {
         "path": "docs/DESIGN.md",
-        "sha256": "0047f1b6040faa1533351e3d37dda877f9554690d053246a9431b80f1d657001"
+        "sha256": "9262c1fea4ca037f8b7279440af404bff68928d0fb6976e6ec375415a35a36d0"
       },
       {
         "path": "docs/SURVIVAL.md",
@@ -553,7 +553,7 @@
       },
       {
         "path": "starstone_bp/blocks/spike_trap.json",
-        "sha256": "c80dc69e3939924ff30d65c26154996315e833f6015b5798e2f44a50a44740bb"
+        "sha256": "57630574711d51c8ef3a481111d5697fa432d559f9c1acd22f14c3a9db28a281"
       },
       {
         "path": "starstone_bp/scripts/timedDevices.js",
@@ -576,7 +576,7 @@
     "evidence": [
       {
         "path": "docs/DESIGN.md",
-        "sha256": "0047f1b6040faa1533351e3d37dda877f9554690d053246a9431b80f1d657001"
+        "sha256": "9262c1fea4ca037f8b7279440af404bff68928d0fb6976e6ec375415a35a36d0"
       },
       {
         "path": "docs/SURVIVAL.md",
@@ -584,7 +584,7 @@
       },
       {
         "path": "starstone_bp/blocks/spike_trap.json",
-        "sha256": "c80dc69e3939924ff30d65c26154996315e833f6015b5798e2f44a50a44740bb"
+        "sha256": "57630574711d51c8ef3a481111d5697fa432d559f9c1acd22f14c3a9db28a281"
       },
       {
         "path": "starstone_bp/scripts/timedDevices.js",
@@ -607,7 +607,7 @@
     "evidence": [
       {
         "path": "docs/DESIGN.md",
-        "sha256": "0047f1b6040faa1533351e3d37dda877f9554690d053246a9431b80f1d657001"
+        "sha256": "9262c1fea4ca037f8b7279440af404bff68928d0fb6976e6ec375415a35a36d0"
       },
       {
         "path": "docs/SURVIVAL.md",
@@ -615,7 +615,7 @@
       },
       {
         "path": "starstone_bp/blocks/flame_jet.json",
-        "sha256": "dc41cba10af3fca366fc5255d6373c72346cff0f6a6098c51c5ee5d7c3a2e4dd"
+        "sha256": "19b5d8b73b7124d0a8fd9c28ca70e30351754ae451382c48a7142d8975cd6a4a"
       },
       {
         "path": "starstone_bp/recipes/flame_jet.json",
@@ -636,13 +636,13 @@
     ],
     "featureId": "starstone:flame_jet",
     "id": "starstone:flame_jet/use",
-    "text": "A trap block that shoots a jet of fire up to two blocks out of one face. Like a piston, the nozzle face points toward you when you place it, upward if you stand right above it and downward if you stand right below it. It needs no block behind it. Connect power to any of its other faces: while its network has power it fires on a steady beat, and it stops when the power goes off. Each burst deals {{starstone:flame_jet/damage}} damage and sets on fire for {{starstone:flame_jet/fire}} seconds every mob and player in the flame, including you, other players, pets and villagers. Mobs that cannot burn, such as blazes and striders, and anyone with Fire Resistance take no harm. Flame Jets and Spike Traps aimed at the same space hit together as one stronger blow."
+    "text": "A trap block that shoots a jet of fire up to two blocks out of one face. Like a piston, the nozzle face points toward you when you place it, upward if you stand right above it and downward if you stand right below it. Its back, opposite the nozzle, shows a round port, so you can tell which way it points. It needs no block behind it. Connect power to any of its other faces: while its network has power it fires on a steady beat, and it stops when the power goes off. Each burst deals {{starstone:flame_jet/damage}} damage and sets on fire for {{starstone:flame_jet/fire}} seconds every mob and player in the flame, including you, other players, pets and villagers. Mobs that cannot burn, such as blazes and striders, and anyone with Fire Resistance take no harm. Flame Jets and Spike Traps aimed at the same space hit together as one stronger blow."
   },
   {
     "evidence": [
       {
         "path": "docs/DESIGN.md",
-        "sha256": "0047f1b6040faa1533351e3d37dda877f9554690d053246a9431b80f1d657001"
+        "sha256": "9262c1fea4ca037f8b7279440af404bff68928d0fb6976e6ec375415a35a36d0"
       },
       {
         "path": "docs/SURVIVAL.md",
@@ -650,7 +650,7 @@
       },
       {
         "path": "starstone_bp/blocks/flame_jet.json",
-        "sha256": "dc41cba10af3fca366fc5255d6373c72346cff0f6a6098c51c5ee5d7c3a2e4dd"
+        "sha256": "19b5d8b73b7124d0a8fd9c28ca70e30351754ae451382c48a7142d8975cd6a4a"
       },
       {
         "path": "starstone_bp/recipes/flame_jet.json",
@@ -677,7 +677,7 @@
     "evidence": [
       {
         "path": "docs/DESIGN.md",
-        "sha256": "0047f1b6040faa1533351e3d37dda877f9554690d053246a9431b80f1d657001"
+        "sha256": "9262c1fea4ca037f8b7279440af404bff68928d0fb6976e6ec375415a35a36d0"
       },
       {
         "path": "docs/SURVIVAL.md",
@@ -685,7 +685,7 @@
       },
       {
         "path": "starstone_bp/blocks/flame_jet.json",
-        "sha256": "dc41cba10af3fca366fc5255d6373c72346cff0f6a6098c51c5ee5d7c3a2e4dd"
+        "sha256": "19b5d8b73b7124d0a8fd9c28ca70e30351754ae451382c48a7142d8975cd6a4a"
       },
       {
         "path": "starstone_bp/recipes/flame_jet.json",
@@ -712,7 +712,7 @@
     "evidence": [
       {
         "path": "docs/DESIGN.md",
-        "sha256": "0047f1b6040faa1533351e3d37dda877f9554690d053246a9431b80f1d657001"
+        "sha256": "9262c1fea4ca037f8b7279440af404bff68928d0fb6976e6ec375415a35a36d0"
       },
       {
         "path": "docs/SURVIVAL.md",
@@ -720,7 +720,7 @@
       },
       {
         "path": "starstone_bp/blocks/flame_jet.json",
-        "sha256": "dc41cba10af3fca366fc5255d6373c72346cff0f6a6098c51c5ee5d7c3a2e4dd"
+        "sha256": "19b5d8b73b7124d0a8fd9c28ca70e30351754ae451382c48a7142d8975cd6a4a"
       },
       {
         "path": "starstone_bp/recipes/flame_jet.json",

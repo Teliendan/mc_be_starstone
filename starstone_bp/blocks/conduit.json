@@ -57,7 +57,7 @@
             },
             "minecraft:material_instances": {
                 "*": {
-                    "texture": "starstone:casing",
+                    "texture": "starstone:conduit_side_off",
                     "face_dimming": false,
                     "ambient_occlusion": 0
                 }
@@ -73,16 +73,36 @@
                 "components": {
                     "minecraft:material_instances": {
                         "*": {
-                            "texture": "starstone:casing",
+                            "texture": "starstone:conduit_side_off",
                             "face_dimming": false,
                             "ambient_occlusion": 0
                         },
-                        "east": {
-                            "texture": "starstone:conduit_end_off",
+                        "down": {
+                            "texture": "starstone:conduit_side_off",
+                            "face_dimming": false,
+                            "ambient_occlusion": 0
+                        },
+                        "up": {
+                            "texture": "starstone:conduit_side_off",
+                            "face_dimming": false,
+                            "ambient_occlusion": 0
+                        },
+                        "north": {
+                            "texture": "starstone:conduit_side_off",
+                            "face_dimming": false,
+                            "ambient_occlusion": 0
+                        },
+                        "south": {
+                            "texture": "starstone:conduit_side_off",
                             "face_dimming": false,
                             "ambient_occlusion": 0
                         },
                         "west": {
+                            "texture": "starstone:conduit_end_off",
+                            "face_dimming": false,
+                            "ambient_occlusion": 0
+                        },
+                        "east": {
                             "texture": "starstone:conduit_end_off",
                             "face_dimming": false,
                             "ambient_occlusion": 0
@@ -96,16 +116,36 @@
                 "components": {
                     "minecraft:material_instances": {
                         "*": {
-                            "texture": "starstone:casing",
+                            "texture": "starstone:conduit_side",
                             "face_dimming": false,
                             "ambient_occlusion": 0
                         },
-                        "east": {
-                            "texture": "starstone:conduit_end",
+                        "down": {
+                            "texture": "starstone:conduit_side",
+                            "face_dimming": false,
+                            "ambient_occlusion": 0
+                        },
+                        "up": {
+                            "texture": "starstone:conduit_side",
+                            "face_dimming": false,
+                            "ambient_occlusion": 0
+                        },
+                        "north": {
+                            "texture": "starstone:conduit_side",
+                            "face_dimming": false,
+                            "ambient_occlusion": 0
+                        },
+                        "south": {
+                            "texture": "starstone:conduit_side",
                             "face_dimming": false,
                             "ambient_occlusion": 0
                         },
                         "west": {
+                            "texture": "starstone:conduit_end",
+                            "face_dimming": false,
+                            "ambient_occlusion": 0
+                        },
+                        "east": {
                             "texture": "starstone:conduit_end",
                             "face_dimming": false,
                             "ambient_occlusion": 0
@@ -119,7 +159,12 @@
                 "components": {
                     "minecraft:material_instances": {
                         "*": {
-                            "texture": "starstone:casing",
+                            "texture": "starstone:conduit_side_off",
+                            "face_dimming": false,
+                            "ambient_occlusion": 0
+                        },
+                        "down": {
+                            "texture": "starstone:conduit_end_off",
                             "face_dimming": false,
                             "ambient_occlusion": 0
                         },
@@ -128,8 +173,23 @@
                             "face_dimming": false,
                             "ambient_occlusion": 0
                         },
-                        "down": {
-                            "texture": "starstone:conduit_end_off",
+                        "north": {
+                            "texture": "starstone:conduit_side_v_off",
+                            "face_dimming": false,
+                            "ambient_occlusion": 0
+                        },
+                        "south": {
+                            "texture": "starstone:conduit_side_v_off",
+                            "face_dimming": false,
+                            "ambient_occlusion": 0
+                        },
+                        "west": {
+                            "texture": "starstone:conduit_side_v_off",
+                            "face_dimming": false,
+                            "ambient_occlusion": 0
+                        },
+                        "east": {
+                            "texture": "starstone:conduit_side_v_off",
                             "face_dimming": false,
                             "ambient_occlusion": 0
                         }
@@ -142,7 +202,12 @@
                 "components": {
                     "minecraft:material_instances": {
                         "*": {
-                            "texture": "starstone:casing",
+                            "texture": "starstone:conduit_side",
+                            "face_dimming": false,
+                            "ambient_occlusion": 0
+                        },
+                        "down": {
+                            "texture": "starstone:conduit_end",
                             "face_dimming": false,
                             "ambient_occlusion": 0
                         },
@@ -151,8 +216,23 @@
                             "face_dimming": false,
                             "ambient_occlusion": 0
                         },
-                        "down": {
-                            "texture": "starstone:conduit_end",
+                        "north": {
+                            "texture": "starstone:conduit_side_v",
+                            "face_dimming": false,
+                            "ambient_occlusion": 0
+                        },
+                        "south": {
+                            "texture": "starstone:conduit_side_v",
+                            "face_dimming": false,
+                            "ambient_occlusion": 0
+                        },
+                        "west": {
+                            "texture": "starstone:conduit_side_v",
+                            "face_dimming": false,
+                            "ambient_occlusion": 0
+                        },
+                        "east": {
+                            "texture": "starstone:conduit_side_v",
                             "face_dimming": false,
                             "ambient_occlusion": 0
                         }
@@ -165,7 +245,17 @@
                 "components": {
                     "minecraft:material_instances": {
                         "*": {
-                            "texture": "starstone:casing",
+                            "texture": "starstone:conduit_side_off",
+                            "face_dimming": false,
+                            "ambient_occlusion": 0
+                        },
+                        "down": {
+                            "texture": "starstone:conduit_side_v_off",
+                            "face_dimming": false,
+                            "ambient_occlusion": 0
+                        },
+                        "up": {
+                            "texture": "starstone:conduit_side_v_off",
                             "face_dimming": false,
                             "ambient_occlusion": 0
                         },
@@ -176,6 +266,16 @@
                         },
                         "south": {
                             "texture": "starstone:conduit_end_off",
+                            "face_dimming": false,
+                            "ambient_occlusion": 0
+                        },
+                        "west": {
+                            "texture": "starstone:conduit_side_off",
+                            "face_dimming": false,
+                            "ambient_occlusion": 0
+                        },
+                        "east": {
+                            "texture": "starstone:conduit_side_off",
                             "face_dimming": false,
                             "ambient_occlusion": 0
                         }
@@ -188,7 +288,17 @@
                 "components": {
                     "minecraft:material_instances": {
                         "*": {
-                            "texture": "starstone:casing",
+                            "texture": "starstone:conduit_side",
+                            "face_dimming": false,
+                            "ambient_occlusion": 0
+                        },
+                        "down": {
+                            "texture": "starstone:conduit_side_v",
+                            "face_dimming": false,
+                            "ambient_occlusion": 0
+                        },
+                        "up": {
+                            "texture": "starstone:conduit_side_v",
                             "face_dimming": false,
                             "ambient_occlusion": 0
                         },
@@ -199,6 +309,16 @@
                         },
                         "south": {
                             "texture": "starstone:conduit_end",
+                            "face_dimming": false,
+                            "ambient_occlusion": 0
+                        },
+                        "west": {
+                            "texture": "starstone:conduit_side",
+                            "face_dimming": false,
+                            "ambient_occlusion": 0
+                        },
+                        "east": {
+                            "texture": "starstone:conduit_side",
                             "face_dimming": false,
                             "ambient_occlusion": 0
                         }

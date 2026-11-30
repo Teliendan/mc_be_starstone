@@ -195,11 +195,18 @@ results); final commits `ab8724f`..`ba5d502`.
   replace the casing's corner rivets. Every trap face shows its texture unmirrored (derived from the hole
   mapping confirmed in game; top and bottom are only turned), so the fill reads clockwise on all faces.
 - **Look:** the casing is the shared navy machine frame of Generator and Conduit with the
-  Conduit's vented sides (same palette ramps). The working face has no frame (owner 2026-11-29: "more
+  Conduit's vented sides (same palette ramps); the vents are steel, dark unpowered and silver-white armed
+  (owner 2026-11-30: each vented device shows its own colour, Flame Jet embers, Conduit starstone blue).
+  The vent lines run along the trap's axis on all four casing faces, as on the Conduit (owner 2026-11-30;
+  `vertical_vents` in `make_timed_devices.py` picks the `_v` casing per face). The back face (opposite the working
+  face) is the Conduit's round port in the trap's colour, no vents or lamps (owner: "same as conduit but with
+  respective color"), without the Conduit's frame notches (owner: no frame holes), so the back reads as the power inlet; the setting is changed on any face but the working face. The working face has no frame (owner 2026-11-29: "more
   natural"): edge-to-edge brushed iron in the manner of vanilla iron (one-texel darker rim, soft
   horizontal bands) with five sockets of mixed size (3x3 and 2x2) at irregular positions, drawn as shallow recesses (socket style B, owner pick 2026-11-29; no tip glint). The display entity's model has
   five iron spikes from those sockets, tapered, of different lengths (about 9 to 15 px into the
-  front cell), two tilted a few degrees. Strike: out fast (2-3 ticks), hold with damage at full
+  front cell), two tilted a few degrees. At rest they sit wholly inside the trap cell (owner 2026-11-30: the bases
+  showed 2 px out of the back face): bases 0.5 px behind the working face, retract and strike 15.3 px
+  (`BASE_DEPTH`, `RETRACT` in `make_timed_devices.py`; checked in `spikeTrap.test.mjs`). Strike: out fast (2-3 ticks), hold with damage at full
   extension, back by 0.7 s; fits the 20-tick quick period. Strike sound `item.trident.hit`;
   each setting change clicks (`random.click`). Art: GRAPHICS.md generators.
 - **Recipe (shaped, piston-like layout):** `III` / `BTB` / `BSB` gives 2 Spike Traps;
@@ -214,7 +221,7 @@ settings, indicators, interaction, immovability, mining and drops applies unchan
 
 - **Working face:** brushed iron with one round nozzle in the middle (owner: "only one central hole"); symmetric,
   so one texture `starstone:flame_jet_face` serves every orientation. **Casing:** the Spike Trap casing and lamps
-  with warm vents (owner pick): the two vent slots hold embers, dim unpowered, glowing armed.
+  with warm vents (owner pick): the two vent slots hold embers, dim unpowered, glowing armed; back face an ember port.
 - **Reach: two cells** (owner). Per cell `flameRule`: air passes; water, lava or a waterlogged block quenches the
   flame there (a fizz when it is the first cell); the spikes' pop class (plants, crops, torches, anything water would
   wash away or flow into) **burns without drops** (owner pick "burn plants, no drops"; `setType(air)`, never

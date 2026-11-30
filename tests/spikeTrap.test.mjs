@@ -121,4 +121,31 @@ const boundary = snapshot.segments.flatMap(s => s.boundaries).filter(p => p.ref.
 assert.ok(boundary.some(p => p.direction[0] === 1 && p.kind === 'machine'), 'a trap at the chunk edge exports its east contact');
 assert.ok(snapshot.segments.some(s => s.consumers.includes(`${f.dim.id}|1|1|0#main`)), 'trap listed as consumer');
 
+// --- Retracted spikes stay inside the trap cell (owner 2026-11-30: bases showed 2 px out of the back face) ---------
+// Model space per orientation (tools/make_timed_devices.py): the trap cell along its axis, the rest pose is retracted.
+{
+    const { readFileSync } = await import('node:fs');
+    const geo = JSON.parse(readFileSync('starstone_rp/models/entity/spike_trap.geo.json', 'utf8'))['minecraft:geometry'];
+    const cell = { horizontal: [2, 8, 24], up: [1, -16, 0], down: [1, 16, 32] };  // [axis index, min, max]
+    const rad = d => d * Math.PI / 180;
+    const turn = (p, pivot, [rx, ry, rz]) => {  // small tilts: either rotation order and sign stays well inside
+        let [x, y, z] = p.map((v, i) => v - pivot[i]);
+        [y, z] = [y * Math.cos(rad(rx)) - z * Math.sin(rad(rx)), y * Math.sin(rad(rx)) + z * Math.cos(rad(rx))];
+        [x, z] = [x * Math.cos(rad(ry)) + z * Math.sin(rad(ry)), -x * Math.sin(rad(ry)) + z * Math.cos(rad(ry))];
+        [x, y] = [x * Math.cos(rad(rz)) - y * Math.sin(rad(rz)), x * Math.sin(rad(rz)) + y * Math.cos(rad(rz))];
+        return [x + pivot[0], y + pivot[1], z + pivot[2]];
+    };
+    for (const g of geo) {
+        const orient = g.description.identifier.split('_').pop();
+        const [axis, lo, hi] = cell[orient];
+        for (const bone of g.bones) for (const cube of bone.cubes || []) {
+            for (const corner of [0, 1, 2, 3, 4, 5, 6, 7]) {
+                const p = cube.origin.map((o, i) => o + ((corner >> i) & 1 ? cube.size[i] : 0));
+                const v = turn(p, bone.pivot, bone.rotation || [0, 0, 0])[axis];
+                assert.ok(v > lo + 0.05 && v < hi - 0.05, `${orient} ${bone.name}: retracted corner at ${v.toFixed(2)} outside ${lo}..${hi}`);
+            }
+        }
+    }
+}
+
 console.log('spike trap: ok');
