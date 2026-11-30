@@ -12,6 +12,7 @@ tile.starstone:conduit.name=Starstone Conduit
 tile.starstone:redstone_input.name=Starstone Redstone Input
 tile.starstone:redstone_output.name=Starstone Redstone Output
 tile.starstone:ore.name=Starstone Ore
+tile.starstone:starstone_block.name=Block of Starstone
 item.starstone:dust=Starstone Dust
 item.starstone:crystal=Starstone Crystal
 item.starstone:compressed_dust=Compressed Starstone Dust

@@ -152,6 +152,39 @@
         }
       }
     },
+    "starstone:starstone_block": {
+      "profile": "redstone_block",
+      "harvest": "Storage block of nine Dust, counterpart Block of Redstone. Owner standard 2026-10-10: any tool or hand collects the native self-drop; pickaxe effectiveness changes breaking speed only.",
+      "property_checks": {
+        "minecraft:light_emission": {
+          "counterpart": "minecraft:redstone_block",
+          "expected": 6,
+          "reason": "Owner 2026-11-30: pure Starstone glows, more than the ore (3) and far less than the Lamp (15). Vanilla Block of Redstone emits 0.",
+          "source": "mods/starstone/docs/GRAPHICS.md; mods/starstone/docs/IDEAS.md"
+        },
+        "minecraft:redstone_conductivity": {
+          "counterpart": "minecraft:gold_block",
+          "expected": {
+            "redstone_conductor": true
+          },
+          "reason": "Not a power source (no copy of the Block of Redstone's output), so it behaves as an ordinary opaque storage block such as gold or lapis.",
+          "source": "references/light-redstone-movement.md ordinary opaque conductor."
+        },
+        "RP:sound": {
+          "counterpart": "minecraft:redstone_block",
+          "expected": "stone",
+          "source": "reference/vanilla/current/resource_packs/vanilla/blocks.json"
+        }
+      },
+      "loot_checks": {
+        "loot_tables/blocks/starstone_block.json": {
+          "counterpart": "minecraft:redstone_block",
+          "source": "https://learn.microsoft.com/en-us/minecraft/creator/documents/lootandtradetablefunctions?view=minecraft-bedrock-stable; mods/starstone/docs/VANILLA_PARITY.md",
+          "reason": "Native loot is sole item owner for any-tool/hand mining and environmental destruction, with per-item blast decay.",
+          "explosion_decay": true
+        }
+      }
+    },
     "starstone:redstone_input": {
       "profile": "redstone_device",
       "harvest": "Existing block/item loot; tool effectiveness does not impose a new harvest gate.",

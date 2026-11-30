@@ -11,6 +11,7 @@ tile.starstone:conduit.name=Przewód Starstone
 tile.starstone:redstone_input.name=Wejście czerwienitu Starstone
 tile.starstone:redstone_output.name=Wyjście czerwienitu Starstone
 tile.starstone:ore.name=Ruda Starstone
+tile.starstone:starstone_block.name=Blok Starstone
 item.starstone:dust=Pył Starstone
 item.starstone:crystal=Kryształ Starstone
 item.starstone:compressed_dust=Sprasowany pył Starstone

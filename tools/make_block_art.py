@@ -249,6 +249,50 @@ def ore():
     return c
 
 
+# ---------------------------------------------------------------- storage block
+
+def grain_field(x, y):
+    """Tiling grain over 16 texels for packed dust: short crossing waves (periods 16/3..16/5), no direction."""
+    return (math.cos(2 * math.pi * (3 * x + 2 * y) / 16 + 0.7)
+            + math.cos(2 * math.pi * (2 * x - 5 * y) / 16 + 2.1)
+            + 0.9 * math.cos(2 * math.pi * (5 * x + y) / 16 + 4.0)
+            + 0.6 * math.cos(2 * math.pi * (x + 4 * y) / 16 + 1.2))
+
+
+# Packed dust: the powered-energy hues (ENERGY_ON blue -> cyan -> white) in close steps, so the field shades smoothly.
+PACKED = hexes('#1b58d6', '#2484ee', '#2aa6ff', '#45c2ff', '#5fdcff', '#9eedff', '#ffffff')
+
+
+def starstone_block():
+    """Block of Starstone (owner accepted in game 2026-11-30): nine Dust packed in the layout of the vanilla redstone
+    block (a frame around a grainy field), but lit from inside: brightest in the middle, darker to a one-texel
+    dark frame; three white sparks. A light frame broke the light-inside look (docs/IDEAS.md)."""
+    c = Canvas()
+
+    def value(x, y):
+        d = max(abs(x - 7.5), abs(y - 7.5)) / 7.5            # 0 middle -> 1 at the frame
+        return 0.5 * grain_field(x, y) + 3.0 * (1 - d) - 0.5 * (x + y) / 15  # bright middle, lighter top-left
+    field = [(x, y) for y in range(1, 15) for x in range(1, 15)]
+    vals = sorted(value(x, y) for x, y in field)
+    cuts = [vals[int(len(vals) * q)] for q in (0.12, 0.32, 0.56, 0.82)]
+    for x, y in field:
+        c[x, y] = PACKED[sum(value(x, y) > k for k in cuts)]
+    # Bright grains: the top-left texel of each top-tone clump steps up once more, as on the ore.
+    base = {(x, y): PACKED.index(c[x, y]) for x, y in field}
+    for x, y in field:
+        if base[x, y] == 4 and base.get((x, y - 1), 0) < 4 and base.get((x - 1, y), 0) < 4:
+            c[x, y] = PACKED[5]
+    # Dark frame, one texel: top/left one step lighter than bottom/right.
+    for i in range(16):
+        c[i, 0], c[0, i] = PACKED[1], PACKED[1]
+        c[i, 15], c[15, i] = PACKED[0], PACKED[0]
+    c[15, 0] = c[0, 15] = PACKED[0]
+    # Sparks: three white grains in the field, apart from each other.
+    for x, y in ((4, 3), (11, 6), (5, 11)):
+        c[x, y] = PACKED[6]
+    return c
+
+
 # ---------------------------------------------------------------- thin parts (windows, see LAYOUT)
 
 def strip(c, x0, y0, pattern, ramp, end):
@@ -536,6 +580,7 @@ def flame_jet_face():
 
 TEXTURES = {
     'starstone_ore': ore,
+    'starstone_block': starstone_block,
     'starstone_conduit_side': lambda: conduit_side(True),
     'starstone_conduit_side_off': lambda: conduit_side(False),
     'starstone_conduit_side_v': lambda: conduit_side(True, True),

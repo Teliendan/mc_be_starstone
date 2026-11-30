@@ -295,6 +295,13 @@
       "unit": "light levels"
     },
     {
+      "file": "starstone_bp/blocks/starstone_block.json",
+      "id": "starstone:starstone_block/light",
+      "label": "Light level",
+      "pointer": "/minecraft:block/components/minecraft:light_emission",
+      "unit": "light levels"
+    },
+    {
       "file": "starstone_bp/scripts/timedDevices.js",
       "id": "starstone:spike_trap/damage",
       "constant": "SPIKE_DAMAGE",

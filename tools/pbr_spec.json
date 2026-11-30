@@ -105,6 +105,15 @@
    "#f07a24",
    "#ffb547",
    "#fff0b0"
+  ],
+  "PACKED": [
+   "#1b58d6",
+   "#2484ee",
+   "#2aa6ff",
+   "#45c2ff",
+   "#5fdcff",
+   "#9eedff",
+   "#ffffff"
   ]
  },
  "textures": {
@@ -478,6 +487,74 @@
       }
      },
      "glow": 0.6
+    }
+   ]
+  },
+  "blocks/starstone_block": {
+   "light": 6,
+   "regions": [
+    {
+     "select": {
+      "colors": [
+       "#1b58d6"
+      ]
+     },
+     "like": "blocks/redstone_block",
+     "E": 0
+    },
+    {
+     "select": {
+      "colors": [
+       "#2484ee"
+      ]
+     },
+     "like": "blocks/redstone_block",
+     "E": 6
+    },
+    {
+     "select": {
+      "colors": [
+       "#2aa6ff"
+      ]
+     },
+     "like": "blocks/redstone_block",
+     "E": 10
+    },
+    {
+     "select": {
+      "colors": [
+       "#45c2ff"
+      ]
+     },
+     "like": "blocks/redstone_block",
+     "E": 14
+    },
+    {
+     "select": {
+      "colors": [
+       "#5fdcff"
+      ]
+     },
+     "like": "blocks/redstone_block",
+     "E": 18
+    },
+    {
+     "select": {
+      "colors": [
+       "#9eedff"
+      ]
+     },
+     "like": "blocks/redstone_block",
+     "E": 22
+    },
+    {
+     "select": {
+      "colors": [
+       "#ffffff"
+      ]
+     },
+     "like": "blocks/redstone_block",
+     "E": 26
     }
    ]
   },

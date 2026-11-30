@@ -11,6 +11,7 @@ tile.starstone:conduit.name=Starstonový vodič
 tile.starstone:redstone_input.name=Starstonový ruditový vstup
 tile.starstone:redstone_output.name=Starstonový ruditový výstup
 tile.starstone:ore.name=Starstonová ruda
+tile.starstone:starstone_block.name=Starstonový blok
 item.starstone:dust=Starstonový prášek
 item.starstone:crystal=Starstonový krystal
 item.starstone:compressed_dust=Lisovaný starstonový prášek

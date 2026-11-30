@@ -1,0 +1,38 @@
+{
+    "format_version": "1.26.50",
+    "minecraft:block": {
+        "description": {
+            "identifier": "starstone:starstone_block",
+            "menu_category": {
+                "category": "items"
+            }
+        },
+        "components": {
+            "minecraft:tags": ["minecraft:is_pickaxe_item_destructible"],
+            "minecraft:flammable": false,
+            "minecraft:destructible_by_explosion": {"explosion_resistance": 6},
+            "minecraft:destructible_by_mining": {
+                "seconds_to_destroy": 5
+            },
+            "minecraft:liquid_detection": {"detection_rules": [{"liquid_type": "water", "can_contain_liquid": false, "on_liquid_touches": "blocking"}]},
+            "minecraft:movable": { "movement_type": "push_pull" },
+            "minecraft:map_color": [
+                24,
+                60,
+                171
+            ],
+            "minecraft:loot": "loot_tables/blocks/starstone_block.json",
+            "minecraft:geometry": "minecraft:geometry.full_block",
+            "minecraft:redstone_conductivity": { "redstone_conductor": true },
+            "minecraft:material_instances": {
+                "*": {
+                    "texture": "starstone:starstone_block",
+                    "render_method": "opaque",
+                    "face_dimming": false,
+                    "ambient_occlusion": 0
+                }
+            },
+            "minecraft:light_emission": 6
+        }
+    }
+}

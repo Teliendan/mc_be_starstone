@@ -1,0 +1,13 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": { "identifier": "starstone:starstone_block_recipe" },
+    "tags": ["crafting_table"],
+    "unlock": [{ "item": "starstone:dust" }],
+    "pattern": ["SSS", "SSS", "SSS"],
+    "key": {
+      "S": { "item": "starstone:dust" }
+    },
+    "result": { "item": "starstone:starstone_block", "count": 1 }
+  }
+}

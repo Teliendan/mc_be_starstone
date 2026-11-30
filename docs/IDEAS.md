@@ -1,7 +1,7 @@
 # Starstone idea list
 
-Non-trap uses for Starstone networks. Owner triage 2026-11-30 (Bedrock 1.26.65); nothing here is built.
-Traps and timed-device rules: [DESIGN.md](DESIGN.md).
+Non-trap uses for Starstone networks. Owner triage 2026-11-30 (Bedrock 1.26.65); nothing here is built
+except the Block of Starstone (accepted). Traps and timed-device rules: [DESIGN.md](DESIGN.md).
 
 ## Ground rules (owner, 2026-11-30)
 
@@ -175,6 +175,44 @@ of the item.
 Probe: held-item size and orientation for blocks, items and tools; items from other add-ons; enchantment
 glint; how bright it renders in the dark; whether an overlay colour tints the held item; cost of 30
 pedestals on the tablet.
+
+### Block of Starstone (owner idea, 2026-11-30) - built, accepted in game 2026-11-30 (Bedrock 1.26.65)
+
+Storage block of pure Starstone, the counterpart of the Block of Redstone: 9 Starstone Dust craft one block,
+one block crafts back into 9 dust. It stores and decorates.
+
+- **Light 6** (owner): between the ore (3, faint) and the Lamp (15, shines); never a cheaper light than the Lamp.
+- **Not a power source** (owner confirmed): a powering block would copy the Generator. It conducts ordinary
+  redstone like a gold block.
+- Material as the Block of Redstone (`redstone_block` profile, any tool collects it); pistons push and pull it;
+  Items tab, where vanilla keeps the Block of Redstone.
+- Look (owner pick from variant sheets): powered-energy colours, **lit from inside** (brightest middle), a
+  one-texel dark frame, three white sparks (`make_block_art.py` `starstone_block`). Rejected: a darker blue
+  with a light vanilla frame (too dark; a light frame breaks the light-inside look), no frame (blocks merge),
+  the palest ramp (reads as ice).
+- Vibrant Visuals: graded glow on every tone but the dark frame (`pbr_spec.json`). Glow on the bright middle
+  only left the mid cyan grey-teal at night, "like lichen" (owner in game).
+
+### In-game manual (owner idea, 2026-11-22 and 2026-11-30)
+
+A guide book item, "like all the cool mods have", that explains what a player cannot discover alone:
+power networks, wiring rules (wall placement, inner corners, conduits through walls, bridges for crossings,
+redstone adapters) and **recipe unlocks** (a recipe appears when its material is first picked up, so a new
+player sees no Starstone recipes until they find Dust). Also in [TODO.md](TODO.md), "Later".
+
+Route: a custom item that opens `@minecraft/server-ui` forms on use (a contents page of buttons, one
+`ActionFormData` page per topic with back navigation). Click-driven, nothing runs in the background.
+Not researched yet: whether an add-on can hand out a pre-written vanilla book instead; check before
+designing.
+
+Open decisions:
+
+- How the player gets it: craft it (book + Starstone Dust, unlocked by picking up Dust, so it appears
+  together with the first recipes) or given once on the first Dust pickup (needs a per-player flag).
+- Text only, or with pictures: forms can show an icon per button (item and block textures), not
+  free-standing diagrams; a wiring diagram would need custom images in the RP.
+- Content length: every page goes through the nine-locale catalog, so short pages with the website's
+  long guide linked as the deep reference.
 
 ## Maybe
 

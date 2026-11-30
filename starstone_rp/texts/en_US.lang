@@ -23,6 +23,8 @@ tile.starstone:redstone_input.name=Starstone Redstone Input
 tile.starstone:redstone_output.name=Starstone Redstone Output
 ## Context: Starstone Ore. Named Starstone electrical component; Starstone is the mod/material brand.
 tile.starstone:ore.name=Starstone Ore
+## Context: Block of Starstone: storage block crafted from nine Starstone Dust, glows faintly. Named like the vanilla Block of Redstone; Starstone is the mod/material brand.
+tile.starstone:starstone_block.name=Block of Starstone
 ## Context: Starstone Dust. Named Starstone electrical component; Starstone is the mod/material brand.
 item.starstone:dust=Starstone Dust
 ## Context: Starstone Crystal. Named Starstone electrical component; Starstone is the mod/material brand.

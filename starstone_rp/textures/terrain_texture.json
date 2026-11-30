@@ -44,6 +44,9 @@
         "starstone:ore": {
             "textures": "textures/blocks/starstone_ore"
         },
+        "starstone:starstone_block": {
+            "textures": "textures/blocks/starstone_block"
+        },
         "starstone:cable_arm_off": {
             "textures": "textures/blocks/starstone_cable_arm_off"
         },

@@ -24,6 +24,9 @@
     "starstone:ore": {
         "sound": "stone"
     },
+    "starstone:starstone_block": {
+        "sound": "stone"
+    },
     "starstone:inner_corner": {
         "sound": "wood"
     },

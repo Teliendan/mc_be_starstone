@@ -12,6 +12,7 @@ tile.starstone:conduit.name=Conduit de Starstone
 tile.starstone:redstone_input.name=Entrée redstone de Starstone
 tile.starstone:redstone_output.name=Sortie redstone de Starstone
 tile.starstone:ore.name=Minerai de Starstone
+tile.starstone:starstone_block.name=Bloc de Starstone
 item.starstone:dust=Poudre de Starstone
 item.starstone:crystal=Cristal de Starstone
 item.starstone:compressed_dust=Poudre de Starstone compressée

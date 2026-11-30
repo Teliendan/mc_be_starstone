@@ -240,6 +240,17 @@
   {
     "evidence": [
       {
+        "path": "starstone_bp/blocks/starstone_block.json",
+        "sha256": "da38b99e3a043b576dde0bef83aa4c0abeb19af9ac9acaba5ebf53095fc49605"
+      }
+    ],
+    "featureId": "starstone:starstone_block",
+    "id": "starstone:starstone_block/use",
+    "text": "Compact storage for Starstone Dust, and a building block of pure Starstone. It glows softly at light level {{starstone:starstone_block/light}}: brighter than the ore, far dimmer than a Starstone Lamp. It is not a power source and does not carry Starstone power."
+  },
+  {
+    "evidence": [
+      {
         "path": "docs/DESIGN.md",
         "sha256": "0ab1b5ab6266b12512c29f1eb08e588073a4da0bd082a979ba6ea3090544d460"
       },

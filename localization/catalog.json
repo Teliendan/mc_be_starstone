@@ -777,6 +777,60 @@
             }
           }
         },
+        "tile.starstone:starstone_block.name": {
+          "source": "Block of Starstone",
+          "context": {
+            "meaning": "Block of Starstone: storage block crafted from nine Starstone Dust, glows faintly. Named like the vanilla Block of Redstone; Starstone is the mod/material brand.",
+            "location": "starstone_rp: inventory/block tooltip, entity name or spawn egg",
+            "trigger": "Viewed in inventory, Creative inventory, block targeting or entity UI, as appropriate to this key.",
+            "tone": "Clear Minecraft UI",
+            "grammar": "Standalone noun phrase, no sentence punctuation.",
+            "constraints": "Preserve namespace IDs, commands, coordinates, color codes, placeholder order and lore proper names. Action-bar labels must stay short; no assumed player gender."
+          },
+          "placeholders": [],
+          "translations": {
+            "cs_CZ": {
+              "text": "Starstonový blok",
+              "based_on": "7edfe9f56fdf3bfffda054d50137dc5a5206b43a611123bab2ae400e49b270df",
+              "status": "ai-draft"
+            },
+            "es_ES": {
+              "text": "Bloque de Starstone",
+              "based_on": "7edfe9f56fdf3bfffda054d50137dc5a5206b43a611123bab2ae400e49b270df",
+              "status": "ai-draft"
+            },
+            "es_MX": {
+              "text": "Bloque de Starstone",
+              "based_on": "7edfe9f56fdf3bfffda054d50137dc5a5206b43a611123bab2ae400e49b270df",
+              "status": "ai-draft"
+            },
+            "pt_PT": {
+              "text": "Bloco de Starstone",
+              "based_on": "7edfe9f56fdf3bfffda054d50137dc5a5206b43a611123bab2ae400e49b270df",
+              "status": "ai-draft"
+            },
+            "pt_BR": {
+              "text": "Bloco de Starstone",
+              "based_on": "7edfe9f56fdf3bfffda054d50137dc5a5206b43a611123bab2ae400e49b270df",
+              "status": "ai-draft"
+            },
+            "de_DE": {
+              "text": "Starstone-Block",
+              "based_on": "7edfe9f56fdf3bfffda054d50137dc5a5206b43a611123bab2ae400e49b270df",
+              "status": "ai-draft"
+            },
+            "fr_FR": {
+              "text": "Bloc de Starstone",
+              "based_on": "7edfe9f56fdf3bfffda054d50137dc5a5206b43a611123bab2ae400e49b270df",
+              "status": "ai-draft"
+            },
+            "pl_PL": {
+              "text": "Blok Starstone",
+              "based_on": "7edfe9f56fdf3bfffda054d50137dc5a5206b43a611123bab2ae400e49b270df",
+              "status": "ai-draft"
+            }
+          }
+        },
         "item.starstone:dust": {
           "source": "Starstone Dust",
           "context": {

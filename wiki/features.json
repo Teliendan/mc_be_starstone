@@ -431,6 +431,44 @@
       "aliases": [],
       "evidence": [
         {
+          "path": "starstone_bp/blocks/starstone_block.json",
+          "sha256": "da38b99e3a043b576dde0bef83aa4c0abeb19af9ac9acaba5ebf53095fc49605"
+        },
+        {
+          "path": "starstone_bp/recipes/starstone_block.json",
+          "sha256": "a36687f238f71d6e687d9d2d84910ad331223624fe888df8962dddbdd77bb704"
+        },
+        {
+          "path": "starstone_bp/recipes/starstone_block_to_dust.json",
+          "sha256": "8655dcbc030b0431456fec88e8860134514c96a8a98b870ec7db7f618e9cdbdc"
+        }
+      ],
+      "id": "starstone:starstone_block",
+      "kind": "block",
+      "name": "Block of Starstone",
+      "nativeIds": [
+        "starstone:starstone_block"
+      ],
+      "obtaining": [
+        {
+          "id": "starstone:starstone_block/obtain",
+          "kind": "crafting",
+          "related": [],
+          "text": "Craft it at a crafting table from 9 Starstone Dust. Put the block back in a crafting table to get the 9 dust back."
+        }
+      ],
+      "relations": [
+        {
+          "kind": "obtained-from",
+          "target": "starstone:dust"
+        }
+      ],
+      "slug": "starstone_block"
+    },
+    {
+      "aliases": [],
+      "evidence": [
+        {
           "path": "docs/DESIGN.md",
           "sha256": "0ab1b5ab6266b12512c29f1eb08e588073a4da0bd082a979ba6ea3090544d460"
         },
