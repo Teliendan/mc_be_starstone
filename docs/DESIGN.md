@@ -74,7 +74,14 @@ blocks and items use their normal IDs (`starstone:generator`, `starstone:dust`).
   opposite ends. A device mounted on an end, or any arm beside an end pointing into it,
   connects there; its sides never connect. Break and replace it to change the axis. A matching
   conduit or full generator supplies a back contact.
-- **Generator**: starts enabled, interaction toggles it. Any active source powers its whole
+- **Generator**: starts enabled, interaction toggles it. Redstone toggles it like a copper bulb
+  (owner request 2026-11-30): native `redstone_consumer` (`propagates_power: true`, matching its
+  conductor casing) and `onRedstoneUpdate`; each rising edge (0 -> any power) flips `starstone:enabled`,
+  holding or losing power does nothing. The last seen power is the block state
+  `starstone:redstone_powered`, so it survives reloads and pistons and repeats are no edge. Placement
+  adopts the power it finds (`getRedstonePower()` in `onPlace`) instead of flipping, so a placed
+  generator stays enabled. A redstone flip clears that generator's kill credit (redstone carries no
+  player). Any active source powers its whole
   connected component. Besides its six faces it wraps every outside edge of its cube to a
   one-face device or inner-corner face, exactly as a lamp in its cell would (a generator on a
   block meets a cable on that block's side); two diagonal generators do not join (owner report

@@ -111,7 +111,7 @@ export function fixture() {
         };
     }
     function put(id,x,y,z,states = {}) {
-        const defaults = id === 'starstone:generator' ? { 'starstone:enabled': true } :
+        const defaults = id === 'starstone:generator' ? { 'starstone:enabled': true, 'starstone:redstone_powered': false } :
             cornerDefaults[id] ? cornerDefaults[id] :
             id === 'starstone:bridge' ? { 'minecraft:block_face': 'up', 'starstone:powered_ns': false, 'starstone:powered_ew': false } :
             id === 'starstone:conduit' ? { 'starstone:axis': 'y', 'starstone:powered': false } :

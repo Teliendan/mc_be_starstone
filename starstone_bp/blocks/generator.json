@@ -10,6 +10,10 @@
                 "starstone:enabled": [
                     true,
                     false
+                ],
+                "starstone:redstone_powered": [
+                    false,
+                    true
                 ]
             }
         },
@@ -30,6 +34,7 @@
             "minecraft:loot": "loot_tables/blocks/generator.json",
             "minecraft:geometry": "minecraft:geometry.full_block",
             "minecraft:redstone_conductivity": { "redstone_conductor": true },
+            "minecraft:redstone_consumer": { "min_power": 0, "propagates_power": true },
             "minecraft:material_instances": {
                 "*": {
                     "texture": "starstone:generator_off",

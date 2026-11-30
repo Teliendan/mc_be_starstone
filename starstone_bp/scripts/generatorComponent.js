@@ -14,7 +14,7 @@
 import { system, world } from "@minecraft/server";
 import runtime from "./networkRuntime.js";
 import { scheduleNetworkRefresh } from "./networkController.js";
-import { STATE_ENABLED, GENERATOR_ID } from "./constants.js";
+import { STATE_ENABLED, STATE_REDSTONE_POWERED, GENERATOR_ID } from "./constants.js";
 import { nodeRef } from "./blockKeys.js";
 import { sourceChanged } from "./networkEvents.js";
 import { schedulePlaced } from "./cableComponent.js";
@@ -47,12 +47,50 @@ export function reactToGeneratorToggle(dimension, x, y, z) {
     return { id, scheduled: true };
 }
 
-// Interaction changes the state and immediately updates the existing network.
+// Redstone works like a copper bulb: each rising edge (no power -> any power) toggles the
+// generator; power staying on or going off does not. The last seen power is a block state, so it
+// survives reloads and moves with a piston, and a repeated callback at the same power does nothing.
+// A redstone switch carries no player, so it clears this generator's kill credit either way.
+export function reactToGeneratorRedstone(block, powerLevel) {
+    const powered = powerLevel > 0;
+    const permutation = block.permutation;
+    if (Boolean(permutation.getState(STATE_REDSTONE_POWERED)) === powered) return false;
+    if (!powered) {
+        block.setPermutation(permutation.withState(STATE_REDSTONE_POWERED, false));
+        return false;
+    }
+    const enabled = Boolean(permutation.getState(STATE_ENABLED));
+    block.setPermutation(permutation.withState(STATE_REDSTONE_POWERED, true).withState(STATE_ENABLED, !enabled));
+    clearGenerator(block.dimension, block.location);
+    const { x, y, z } = block.location;
+    reactToGeneratorToggle(block.dimension, x, y, z);
+    return true;
+}
+
+// Placing a generator into power does not toggle it (it starts enabled, DESIGN.md): the stored
+// redstone state takes the power it finds, so only a later rising edge switches it.
+function adoptPlacedRedstone(block) {
+    const powered = (block.getRedstonePower() ?? 0) > 0;
+    if (Boolean(block.permutation.getState(STATE_REDSTONE_POWERED)) !== powered) {
+        block.setPermutation(block.permutation.withState(STATE_REDSTONE_POWERED, powered));
+    }
+}
+
+// Interaction and redstone change the state and immediately update the existing network.
 // Other scripts changing STATE_ENABLED must call reactToGeneratorToggle too.
 export function registerGeneratorController() {
     system.beforeEvents.startup.subscribe((event) => {
         event.blockComponentRegistry.registerCustomComponent("starstone:generator", {
-            onPlace({ block }) { schedulePlaced(block); },
+            onPlace({ block }) {
+                try { adoptPlacedRedstone(block); }
+                catch (err) { console.warn(`${TAG} Could not read generator redstone: ${err.message}`); }
+                schedulePlaced(block);
+            },
+            // Needs minecraft:redstone_consumer on the block (generator.json).
+            onRedstoneUpdate({ block, powerLevel }) {
+                try { reactToGeneratorRedstone(block, powerLevel); }
+                catch (err) { console.warn(`${TAG} Could not switch generator by redstone: ${err.message}`); }
+            },
             onPlayerInteract({ block, player }) {
                 try {
                     const enabled = Boolean(block.permutation.getState(STATE_ENABLED));

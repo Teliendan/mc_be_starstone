@@ -108,6 +108,8 @@ export const STATE_POWERED_NS = "starstone:powered_ns";
 export const STATE_POWERED_EW = "starstone:powered_ew";
 export const STATE_AXIS = "starstone:axis";
 export const STATE_ENABLED = "starstone:enabled";
+// Generator: the redstone power it last saw, so only a rising edge toggles it (the copper bulb rule).
+export const STATE_REDSTONE_POWERED = "starstone:redstone_powered";
 export const STATE_SETTING = "starstone:setting";
 // Neon letters: one 12-value mount instead of block_face x cardinal_direction (24): a wall face, or up_/down_ plus
 // the direction the player faced (floor and ceiling letters turn to the reader).

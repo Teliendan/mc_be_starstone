@@ -13,10 +13,11 @@ import assert from 'node:assert/strict';
 import { mc, fixture, drain } from './runtimeFixture.mjs';
 
 const runtime = (await import('../starstone_bp/scripts/networkRuntime.js')).default;
-const { reactToGeneratorToggle, registerGeneratorController } = await import('../starstone_bp/scripts/generatorComponent.js');
+const { reactToGeneratorToggle, reactToGeneratorRedstone, registerGeneratorController } = await import('../starstone_bp/scripts/generatorComponent.js');
 
 const STATE_POWERED = 'starstone:powered';
 const STATE_ENABLED = 'starstone:enabled';
+const STATE_REDSTONE = 'starstone:redstone_powered';
 const ref = (f, x) => `${f.dim.id}|${x}|0|0#main`;
 
 // A generator + cable + cable + lamp line with the generator as the only source.
@@ -106,6 +107,64 @@ console.log('generator registration and interaction use the supported startup co
     assert.equal(runtime.networkOf(owner).powered, true, 'second interaction restores power');
     assert.equal(runtime.networkIdOf(ref(f, 0)), owner, 'interaction preserves network topology');
     assert.equal(owner, network.id, 'the registered record is the one toggled');
+}
+
+console.log('redstone toggles the generator on each rising edge only (copper bulb rule)');
+{
+    let startup, component;
+    mc.system.beforeEvents = { startup: { subscribe(cb) { startup = cb; } } };
+    registerGeneratorController();
+    startup({ blockComponentRegistry: { registerCustomComponent(id, definition) { component = definition; } } });
+    assert.equal(typeof component.onRedstoneUpdate, 'function', 'the component handles native redstone updates');
+    const { f, generator, network } = line(true);
+    reactToGeneratorToggle(f.dim, 0, 0, 0);
+    await drain();
+    const owner = runtime.networkIdOf(ref(f, 0));
+    const pulse = async power => { component.onRedstoneUpdate({ block: generator, powerLevel: power }); await drain(); };
+    const enabled = () => generator.permutation.getState(STATE_ENABLED);
+
+    await pulse(15);
+    assert.equal(enabled(), false, 'a rising edge switches an enabled generator off');
+    assert.equal(network.powered, false, 'and powers its network off');
+    await pulse(8);
+    assert.equal(enabled(), false, 'power that stays on (another level) does not toggle again');
+    await pulse(0);
+    assert.equal(enabled(), false, 'losing power does not toggle');
+    assert.equal(generator.permutation.getState(STATE_REDSTONE), false, 'the falling edge is remembered');
+    await pulse(1);
+    assert.equal(enabled(), true, 'the next rising edge switches it back on');
+    assert.equal(network.powered, true, 'and powers the network again');
+    const writes = generator.writes;
+    await pulse(1);
+    assert.equal(generator.writes, writes, 'a repeated update at the same power writes nothing');
+    assert.equal(runtime.networkIdOf(ref(f, 0)), owner, 'redstone toggles preserve network topology');
+
+    // A button pressed then released: on, then off, then a second press toggles again.
+    await pulse(0); await pulse(15); await pulse(0);
+    assert.equal(enabled(), false, 'one button press is one toggle');
+    // Interaction still works alongside redstone and does not disturb the remembered power.
+    component.onPlayerInteract({ block: generator });
+    await drain();
+    assert.equal(enabled(), true, 'interaction still toggles');
+    assert.equal(generator.permutation.getState(STATE_REDSTONE), false, 'interaction leaves the redstone memory alone');
+}
+
+console.log('placing a generator into power adopts that power without toggling');
+{
+    let startup, component;
+    mc.system.beforeEvents = { startup: { subscribe(cb) { startup = cb; } } };
+    registerGeneratorController();
+    startup({ blockComponentRegistry: { registerCustomComponent(id, definition) { component = definition; } } });
+    runtime.clearNetworks();
+    const f = fixture();
+    const generator = f.put('starstone:generator', 5, 0, 0);
+    generator.redstonePower = 15;
+    component.onPlace({ block: generator });
+    assert.equal(generator.permutation.getState(STATE_REDSTONE), true, 'placement records the power it finds');
+    assert.equal(generator.permutation.getState(STATE_ENABLED), true, 'a placed generator stays enabled');
+    assert.equal(reactToGeneratorRedstone(generator, 15), false, 'the engine update for that same power is no edge');
+    assert.equal(generator.permutation.getState(STATE_ENABLED), true, 'still enabled');
+    await drain();
 }
 
 console.log('generatorToggle: all checks passed');

@@ -19,6 +19,11 @@ study, probe notes): git `08a2e65` and earlier. Counterparts: redstone ore, lamp
   first callback) gets one deferred `block.getRedstonePower()` read.
 - **100-tick pass** (32 inputs per deferred run): visuals only (red contact mask, blue
   connections). It never reads power. Timer stops when no inputs are tracked.
+- **Generator** (2026-11-30, owner request): `redstone_consumer {min_power:0, propagates_power:true}` beside its
+  existing conductor casing; rising edges toggle it, the copper bulb rule (DESIGN.md "Generator"). Deliberate
+  difference: a bulb placed into power flips; a generator placed into power adopts it and stays enabled.
+  Owner checks open: button, lever, observer pulse, placement beside a lit lever, piston move into power, and
+  that dust is still powered through the casing (consumer `propagates_power: true`).
 - **Output**: `redstone_producer` 0/15, all six connected faces, strong face down
   (`transform_relative`).
 - **Ore**: iron/diamond/netherite pickaxes, custom 2-4 Dust (capped Fortune), Silk Touch
