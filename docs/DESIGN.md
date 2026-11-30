@@ -70,7 +70,8 @@ blocks and items use their normal IDs (`starstone:generator`, `starstone:dust`).
   lamp on top of a block meets a cable on its side. An Inner Corner (crafted from two
   Cables) fills an empty inside-corner cell with two perpendicular support faces and joins
   both runs.
-- **Conduit**: axis X/Y/Z comes from the placement face; it conducts only between its
+- **Conduit**: axis X/Y/Z is set piston-style toward the placing player (`pistonFacing.js`, owner
+  2026-11-30; before that the clicked face, still used without a player); it conducts only between its
   opposite ends. A device mounted on an end, or any arm beside an end pointing into it,
   connects there; its sides never connect. Break and replace it to change the axis. A matching
   conduit or full generator supplies a back contact.
@@ -149,7 +150,13 @@ results); final commits `ab8724f`..`ba5d502`.
 
 ### Spike Trap
 
-- Full block; the working face is the clicked face (`minecraft:block_face`, placement_position trait).
+- Full block; the working face is stored in `minecraft:block_face` (placement_position trait), but a player
+  placement sets it piston-style in `beforeOnPlayerPlace`: the face points at the player (`pistonFacing.js`,
+  owner 2026-11-30; shared with the Flame Jet and the Conduit's axis; without a player the clicked face stays).
+  Rule: within 2 blocks horizontally of the block centre, eyes more than 2 above its base give up, eyes below
+  its base give down; otherwise the face turns against the horizontal look direction. Modelled on the classic
+  piston rule; the box is centred (no negative-coordinate off-by-one). Not yet compared with a real Bedrock
+  piston in game.
   It stands on its own: the clicked block is no support, and breaking it leaves the trap (owner 2026-11-30;
   `describePistonBlock` skips `MACHINE_IDS`, regression in `piston.test.mjs`).
   Network kind `machine`: a full-cube consumer with contacts on the five other faces and edge wraps

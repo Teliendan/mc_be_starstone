@@ -156,6 +156,9 @@
       "spikeTrap.test.mjs",
       "spikeTrapRuntime.test.mjs",
       "flameJet.test.mjs"
+    ],
+    "piston-facing": [
+      "pistonFacing.test.mjs"
     ]
   },
   "support_files": {

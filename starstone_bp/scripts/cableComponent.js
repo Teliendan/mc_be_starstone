@@ -16,6 +16,7 @@ import { queueMutation } from "./mutationController.js";
 import { pistonSupport } from "./pistonController.js";
 import { topologyChanged } from "./networkEvents.js";
 import { readBlock, chunkOf, NEIGHBOR_OFFSETS_18 } from "./blockKeys.js";
+import { placementFacing, AXIS_OF_FACING } from "./pistonFacing.js";
 
 const pending = new Map();
 const discoveries = new Map();
@@ -341,10 +342,10 @@ export function registerCableComponent() {
         init.blockComponentRegistry.registerCustomComponent("starstone:conduit", {
             onPlace({ block }) { schedulePlaced(block); },
             beforeOnPlayerPlace(event) {
-                const face = String(event.face).toLowerCase();
-                const axis = face === "up" || face === "down" ? "y" :
-                    face === "east" || face === "west" ? "x" : "z";
-                event.permutationToPlace = event.permutationToPlace.withState("starstone:axis", axis);
+                // Piston-style: the axis points at the player (pistonFacing.js); the clicked face only
+                // when there is no player.
+                const face = placementFacing(event) || String(event.face).toLowerCase();
+                event.permutationToPlace = event.permutationToPlace.withState("starstone:axis", AXIS_OF_FACING[face] || "z");
             }
         });
     });

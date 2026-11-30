@@ -3,7 +3,7 @@
     "evidence": [
       {
         "path": "docs/DESIGN.md",
-        "sha256": "374b63e65628f762019fb953c6aa99f4931dbd96212fa47db05b2a1979f5d880"
+        "sha256": "c86f24d8f36b0445e99daf674ca2dc25cd14facf98b0624763fdf2a885c54c84"
       },
       {
         "path": "docs/SURVIVAL.md",
@@ -87,7 +87,7 @@
     "evidence": [
       {
         "path": "docs/DESIGN.md",
-        "sha256": "374b63e65628f762019fb953c6aa99f4931dbd96212fa47db05b2a1979f5d880"
+        "sha256": "c86f24d8f36b0445e99daf674ca2dc25cd14facf98b0624763fdf2a885c54c84"
       },
       {
         "path": "docs/SURVIVAL.md",
@@ -114,7 +114,7 @@
     "evidence": [
       {
         "path": "docs/DESIGN.md",
-        "sha256": "374b63e65628f762019fb953c6aa99f4931dbd96212fa47db05b2a1979f5d880"
+        "sha256": "c86f24d8f36b0445e99daf674ca2dc25cd14facf98b0624763fdf2a885c54c84"
       },
       {
         "path": "docs/SURVIVAL.md",
@@ -137,7 +137,7 @@
     "evidence": [
       {
         "path": "docs/DESIGN.md",
-        "sha256": "374b63e65628f762019fb953c6aa99f4931dbd96212fa47db05b2a1979f5d880"
+        "sha256": "c86f24d8f36b0445e99daf674ca2dc25cd14facf98b0624763fdf2a885c54c84"
       },
       {
         "path": "docs/SURVIVAL.md",
@@ -162,13 +162,13 @@
     ],
     "featureId": "starstone:conduit",
     "id": "starstone:conduit/use",
-    "text": "A solid block that carries power straight through, so a line can pass through a wall, floor or ceiling. It runs straight out from the face you click when you place it, and only its two ends connect: mount a part on an end, or run a cable into it. Its sides never connect. To change its direction, break it and place it again."
+    "text": "A solid block that carries power straight through, so a line can pass through a wall, floor or ceiling. Like a piston, it points toward you when you place it: stand beside it at the same height to lay it flat toward you, or stand right above or below it to make it upright. Only its two ends connect: mount a part on an end, or run a cable into it. Its sides never connect. To change its direction, break it and place it again."
   },
   {
     "evidence": [
       {
         "path": "docs/DESIGN.md",
-        "sha256": "374b63e65628f762019fb953c6aa99f4931dbd96212fa47db05b2a1979f5d880"
+        "sha256": "c86f24d8f36b0445e99daf674ca2dc25cd14facf98b0624763fdf2a885c54c84"
       },
       {
         "path": "docs/SURVIVAL.md",
@@ -199,7 +199,7 @@
     "evidence": [
       {
         "path": "docs/DESIGN.md",
-        "sha256": "374b63e65628f762019fb953c6aa99f4931dbd96212fa47db05b2a1979f5d880"
+        "sha256": "c86f24d8f36b0445e99daf674ca2dc25cd14facf98b0624763fdf2a885c54c84"
       },
       {
         "path": "docs/SURVIVAL.md",
@@ -241,7 +241,7 @@
     "evidence": [
       {
         "path": "docs/DESIGN.md",
-        "sha256": "374b63e65628f762019fb953c6aa99f4931dbd96212fa47db05b2a1979f5d880"
+        "sha256": "c86f24d8f36b0445e99daf674ca2dc25cd14facf98b0624763fdf2a885c54c84"
       },
       {
         "path": "docs/SURVIVAL.md",
@@ -268,7 +268,7 @@
     "evidence": [
       {
         "path": "docs/DESIGN.md",
-        "sha256": "374b63e65628f762019fb953c6aa99f4931dbd96212fa47db05b2a1979f5d880"
+        "sha256": "c86f24d8f36b0445e99daf674ca2dc25cd14facf98b0624763fdf2a885c54c84"
       },
       {
         "path": "docs/SURVIVAL.md",
@@ -342,7 +342,7 @@
     ],
     "featureId": "starstone:network",
     "id": "starstone:network/check-connections",
-    "text": "If a lamp stays dark, first check that a generator is on or a Starstone Redstone Input is getting a redstone signal. Then follow the line from the source: each part needs the block behind it and must meet the next part on the same surface, around an outside edge or through a Starstone Inner Corner. A Starstone Conduit connects only at its two ends, not its sides: run the cable into an end, or break the conduit and place it again from the right face. A Starstone Bridge keeps its two lines apart, so follow the powered line straight across."
+    "text": "If a lamp stays dark, first check that a generator is on or a Starstone Redstone Input is getting a redstone signal. Then follow the line from the source: each part needs the block behind it and must meet the next part on the same surface, around an outside edge or through a Starstone Inner Corner. A Starstone Conduit connects only at its two ends, not its sides: run the cable into an end, or break the conduit and place it again from where its end should point. A Starstone Bridge keeps its two lines apart, so follow the powered line straight across."
   },
   {
     "evidence": [
@@ -352,7 +352,7 @@
       },
       {
         "path": "starstone_bp/scripts/cableComponent.js",
-        "sha256": "a8a46c11056c5770389806b52d6624c31fb00d589232ff0c890ebbb9cf9daa1c"
+        "sha256": "fce2e4c6e12c85414c05c3e54a3dadcccfa6aebaa6fac02a3242a7e76ea08915"
       },
       {
         "path": "starstone_bp/scripts/cableTopology.js",
@@ -436,7 +436,7 @@
       },
       {
         "path": "starstone_bp/scripts/pistonController.js",
-        "sha256": "c633a9cafabaef075c8f2e67ec8c20960aedbf88b1b1e13c72fac3384943c659"
+        "sha256": "4b4741cdbb052de8eaeacf9116407b89746b975b93f77e026fd4cabed51c6dd9"
       },
       {
         "path": "starstone_bp/scripts/portDirections.js",
@@ -483,7 +483,7 @@
     "evidence": [
       {
         "path": "docs/DESIGN.md",
-        "sha256": "374b63e65628f762019fb953c6aa99f4931dbd96212fa47db05b2a1979f5d880"
+        "sha256": "c86f24d8f36b0445e99daf674ca2dc25cd14facf98b0624763fdf2a885c54c84"
       },
       {
         "path": "docs/SURVIVAL.md",
@@ -495,7 +495,7 @@
       },
       {
         "path": "starstone_bp/scripts/timedDevices.js",
-        "sha256": "966e085f6bb3cebac9e84330ce36a3e440e2fcb05eb86efc2e9a5d6d84cc1f19"
+        "sha256": "10c55384fd376d41f4a92efb75beea9f1bdc84f81d94f84b9a2eb164f7b8da7d"
       },
       {
         "path": "starstone_bp/scripts/damageStep.js",
@@ -508,13 +508,13 @@
     ],
     "featureId": "starstone:spike_trap",
     "id": "starstone:spike_trap/use",
-    "text": "A trap block that shoots iron spikes out of one face into the block in front of it. The spike face is the face you click when you place it. Connect power to any of its other faces: while its network has power it strikes on a steady beat, and it stops when the power goes off. Each strike deals {{starstone:spike_trap/damage}} damage to every mob and player in front of it, including you, other players, pets and villagers. Several traps aimed at the same space hit together as one stronger blow, so a chamber walled with traps kills much faster than a single trap."
+    "text": "A trap block that shoots iron spikes out of one face into the block in front of it. Like a piston, the spike face points toward you when you place it, upward if you stand right above it and downward if you stand right below it. It needs no block behind it. Connect power to any of its other faces: while its network has power it strikes on a steady beat, and it stops when the power goes off. Each strike deals {{starstone:spike_trap/damage}} damage to every mob and player in front of it, including you, other players, pets and villagers. Several traps aimed at the same space hit together as one stronger blow, so a chamber walled with traps kills much faster than a single trap."
   },
   {
     "evidence": [
       {
         "path": "docs/DESIGN.md",
-        "sha256": "374b63e65628f762019fb953c6aa99f4931dbd96212fa47db05b2a1979f5d880"
+        "sha256": "c86f24d8f36b0445e99daf674ca2dc25cd14facf98b0624763fdf2a885c54c84"
       },
       {
         "path": "docs/SURVIVAL.md",
@@ -526,7 +526,7 @@
       },
       {
         "path": "starstone_bp/scripts/timedDevices.js",
-        "sha256": "966e085f6bb3cebac9e84330ce36a3e440e2fcb05eb86efc2e9a5d6d84cc1f19"
+        "sha256": "10c55384fd376d41f4a92efb75beea9f1bdc84f81d94f84b9a2eb164f7b8da7d"
       },
       {
         "path": "starstone_bp/scripts/damageStep.js",
@@ -545,7 +545,7 @@
     "evidence": [
       {
         "path": "docs/DESIGN.md",
-        "sha256": "374b63e65628f762019fb953c6aa99f4931dbd96212fa47db05b2a1979f5d880"
+        "sha256": "c86f24d8f36b0445e99daf674ca2dc25cd14facf98b0624763fdf2a885c54c84"
       },
       {
         "path": "docs/SURVIVAL.md",
@@ -557,7 +557,7 @@
       },
       {
         "path": "starstone_bp/scripts/timedDevices.js",
-        "sha256": "966e085f6bb3cebac9e84330ce36a3e440e2fcb05eb86efc2e9a5d6d84cc1f19"
+        "sha256": "10c55384fd376d41f4a92efb75beea9f1bdc84f81d94f84b9a2eb164f7b8da7d"
       },
       {
         "path": "starstone_bp/scripts/damageStep.js",
@@ -576,7 +576,7 @@
     "evidence": [
       {
         "path": "docs/DESIGN.md",
-        "sha256": "374b63e65628f762019fb953c6aa99f4931dbd96212fa47db05b2a1979f5d880"
+        "sha256": "c86f24d8f36b0445e99daf674ca2dc25cd14facf98b0624763fdf2a885c54c84"
       },
       {
         "path": "docs/SURVIVAL.md",
@@ -588,7 +588,7 @@
       },
       {
         "path": "starstone_bp/scripts/timedDevices.js",
-        "sha256": "966e085f6bb3cebac9e84330ce36a3e440e2fcb05eb86efc2e9a5d6d84cc1f19"
+        "sha256": "10c55384fd376d41f4a92efb75beea9f1bdc84f81d94f84b9a2eb164f7b8da7d"
       },
       {
         "path": "starstone_bp/scripts/damageStep.js",
@@ -607,7 +607,7 @@
     "evidence": [
       {
         "path": "docs/DESIGN.md",
-        "sha256": "374b63e65628f762019fb953c6aa99f4931dbd96212fa47db05b2a1979f5d880"
+        "sha256": "c86f24d8f36b0445e99daf674ca2dc25cd14facf98b0624763fdf2a885c54c84"
       },
       {
         "path": "docs/SURVIVAL.md",
@@ -623,7 +623,7 @@
       },
       {
         "path": "starstone_bp/scripts/timedDevices.js",
-        "sha256": "966e085f6bb3cebac9e84330ce36a3e440e2fcb05eb86efc2e9a5d6d84cc1f19"
+        "sha256": "10c55384fd376d41f4a92efb75beea9f1bdc84f81d94f84b9a2eb164f7b8da7d"
       },
       {
         "path": "starstone_bp/scripts/damageStep.js",
@@ -636,13 +636,13 @@
     ],
     "featureId": "starstone:flame_jet",
     "id": "starstone:flame_jet/use",
-    "text": "A trap block that shoots a jet of fire up to two blocks out of one face. The nozzle face is the face you click when you place it. Connect power to any of its other faces: while its network has power it fires on a steady beat, and it stops when the power goes off. Each burst deals {{starstone:flame_jet/damage}} damage and sets on fire for {{starstone:flame_jet/fire}} seconds every mob and player in the flame, including you, other players, pets and villagers. Mobs that cannot burn, such as blazes and striders, and anyone with Fire Resistance take no harm. Flame Jets and Spike Traps aimed at the same space hit together as one stronger blow."
+    "text": "A trap block that shoots a jet of fire up to two blocks out of one face. Like a piston, the nozzle face points toward you when you place it, upward if you stand right above it and downward if you stand right below it. It needs no block behind it. Connect power to any of its other faces: while its network has power it fires on a steady beat, and it stops when the power goes off. Each burst deals {{starstone:flame_jet/damage}} damage and sets on fire for {{starstone:flame_jet/fire}} seconds every mob and player in the flame, including you, other players, pets and villagers. Mobs that cannot burn, such as blazes and striders, and anyone with Fire Resistance take no harm. Flame Jets and Spike Traps aimed at the same space hit together as one stronger blow."
   },
   {
     "evidence": [
       {
         "path": "docs/DESIGN.md",
-        "sha256": "374b63e65628f762019fb953c6aa99f4931dbd96212fa47db05b2a1979f5d880"
+        "sha256": "c86f24d8f36b0445e99daf674ca2dc25cd14facf98b0624763fdf2a885c54c84"
       },
       {
         "path": "docs/SURVIVAL.md",
@@ -658,7 +658,7 @@
       },
       {
         "path": "starstone_bp/scripts/timedDevices.js",
-        "sha256": "966e085f6bb3cebac9e84330ce36a3e440e2fcb05eb86efc2e9a5d6d84cc1f19"
+        "sha256": "10c55384fd376d41f4a92efb75beea9f1bdc84f81d94f84b9a2eb164f7b8da7d"
       },
       {
         "path": "starstone_bp/scripts/damageStep.js",
@@ -677,7 +677,7 @@
     "evidence": [
       {
         "path": "docs/DESIGN.md",
-        "sha256": "374b63e65628f762019fb953c6aa99f4931dbd96212fa47db05b2a1979f5d880"
+        "sha256": "c86f24d8f36b0445e99daf674ca2dc25cd14facf98b0624763fdf2a885c54c84"
       },
       {
         "path": "docs/SURVIVAL.md",
@@ -693,7 +693,7 @@
       },
       {
         "path": "starstone_bp/scripts/timedDevices.js",
-        "sha256": "966e085f6bb3cebac9e84330ce36a3e440e2fcb05eb86efc2e9a5d6d84cc1f19"
+        "sha256": "10c55384fd376d41f4a92efb75beea9f1bdc84f81d94f84b9a2eb164f7b8da7d"
       },
       {
         "path": "starstone_bp/scripts/damageStep.js",
@@ -712,7 +712,7 @@
     "evidence": [
       {
         "path": "docs/DESIGN.md",
-        "sha256": "374b63e65628f762019fb953c6aa99f4931dbd96212fa47db05b2a1979f5d880"
+        "sha256": "c86f24d8f36b0445e99daf674ca2dc25cd14facf98b0624763fdf2a885c54c84"
       },
       {
         "path": "docs/SURVIVAL.md",
@@ -728,7 +728,7 @@
       },
       {
         "path": "starstone_bp/scripts/timedDevices.js",
-        "sha256": "966e085f6bb3cebac9e84330ce36a3e440e2fcb05eb86efc2e9a5d6d84cc1f19"
+        "sha256": "10c55384fd376d41f4a92efb75beea9f1bdc84f81d94f84b9a2eb164f7b8da7d"
       },
       {
         "path": "starstone_bp/scripts/damageStep.js",

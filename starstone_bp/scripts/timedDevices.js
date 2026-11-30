@@ -22,6 +22,7 @@ import {
 import { queueHit, flushHits } from "./damageStep.js";
 import { creditedPlayer } from "./killCredit.js";
 import { schedulePlaced } from "./cableComponent.js";
+import { placementFacing } from "./pistonFacing.js";
 
 const TAG = "[Starstone]";
 export const PERIODS = [20, 40, 80];          // quick, normal, slow (ticks)
@@ -316,6 +317,11 @@ export function beatAt(tick) {
 
 function interactComponent(name) {
     return {
+        // The working face points at the player, as a piston's head does (not the clicked face).
+        beforeOnPlayerPlace(event) {
+            const facing = placementFacing(event);
+            if (facing) event.permutationToPlace = event.permutationToPlace.withState(STATE_BLOCK_FACE, facing);
+        },
         onPlace({ block }) { schedulePlaced(block); },
         onPlayerInteract({ block, dimension, face }) {
             try {

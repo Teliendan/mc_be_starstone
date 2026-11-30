@@ -15,7 +15,7 @@
       },
       {
         "path": "starstone_bp/scripts/cableComponent.js",
-        "sha256": "a8a46c11056c5770389806b52d6624c31fb00d589232ff0c890ebbb9cf9daa1c"
+        "sha256": "fce2e4c6e12c85414c05c3e54a3dadcccfa6aebaa6fac02a3242a7e76ea08915"
       },
       {
         "path": "starstone_bp/scripts/cableTopology.js",
@@ -99,7 +99,7 @@
       },
       {
         "path": "starstone_bp/scripts/pistonController.js",
-        "sha256": "c633a9cafabaef075c8f2e67ec8c20960aedbf88b1b1e13c72fac3384943c659"
+        "sha256": "4b4741cdbb052de8eaeacf9116407b89746b975b93f77e026fd4cabed51c6dd9"
       },
       {
         "path": "starstone_bp/scripts/portDirections.js",
