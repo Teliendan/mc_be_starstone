@@ -94,7 +94,8 @@ blocks and items use their normal IDs (`starstone:generator`, `starstone:dust`).
 ## Timed devices and the Spike Trap (owner decisions 2026-11-29)
 
 Built 2026-11-29 (Bedrock 1.26.65): `scripts/timedDevices.js` (beat, strike, display entity, trap
-component), `damageStep.js`, `killCredit.js`; pack content from `tools/make_spike_trap.py` and
+component), `damageStep.js`, `killCredit.js`; pack content from `tools/make_timed_devices.py` (was
+`make_spike_trap.py` until the Flame Jet, 2026-11-30) and
 `tools/make_block_art.py`, spike positions in `tools/spike_layout.json`; tests `tests/spikeTrap.test.mjs`
 (suite `spike-trap`). Owner accepted the block in game on 2026-11-29 (Bedrock 1.26.65; TEST-WORLD.md owner
 results); final commits `ab8724f`..`ba5d502`.
@@ -184,6 +185,36 @@ results); final commits `ab8724f`..`ba5d502`.
 - **Recipe (shaped, piston-like layout):** `III` / `BTB` / `BSB` gives 2 Spike Traps;
   `I` iron ingot, `T` trident, `B` chiseled stone bricks (the Conduit's casing material), `S`
   Crystal. Two per trident, so a U-shape costs two tridents, not three.
+
+### Flame Jet (owner decisions 2026-11-30, Bedrock 1.26.65; built, owner check in game pending)
+
+The second timed device. Everything in "Rules for every timed device" and the Spike Trap's block, power,
+settings, indicators, interaction, immovability, mining and drops applies unchanged (one generator,
+`trap_block()` in `tools/make_timed_devices.py`; one script path, `DEVICES` in `timedDevices.js`). Differences:
+
+- **Working face:** brushed iron with one round nozzle in the middle (owner: "only one central hole"); symmetric,
+  so one texture `starstone:flame_jet_face` serves every orientation. **Casing:** the Spike Trap casing and lamps
+  with warm vents (owner pick): the two vent slots hold embers, dim unpowered, glowing armed.
+- **Reach: two cells** (owner). Per cell `flameRule`: air passes; water, lava or a waterlogged block quenches the
+  flame there (a fizz when it is the first cell); the spikes' pop class (plants, crops, torches, anything water would
+  wash away or flow into) **burns without drops** (owner pick "burn plants, no drops"; `setType(air)`, never
+  `setblock ... destroy`) and the flame goes on; any other block stops it. No fire block is ever placed.
+- **Hit:** every mob and player in a reached cell, once per jet even across both cells: set on fire for
+  `FLAME_FIRE_SECONDS` = 4 s (Fire Aspect I; vanilla burning deals 1 damage per second; owner asked how long
+  normal fire lasts and accepted 4 s as a single constant) and `FLAME_DAMAGE` = 2 through the shared damage step
+  (owner: less than the spikes' 4). Fire immune mobs (`minecraft:fire_immune`: blaze, strider, magma cube, wither
+  skeleton...) and Fire Resistance take neither. In rain or water the burn does not stick (engine rule of
+  `setOnFire`), the hit still lands. Dropped items are not targets, so drops survive; burning mobs drop cooked
+  meat as in vanilla.
+- **Look:** no entity. One `spawnParticle("starstone:flame_jet")` per strike at the nozzle with
+  `variable.direction` (unit vector) and `variable.reach` (cells); the particle (`starstone_rp/particles/flame_jet.json`,
+  4-frame 8x32 flipbook `textures/particle/starstone_flame.png`, both generated) flies at 10 blocks/s for
+  `reach / 10` s, so it ends where the flame ends. No settle wait (that was a display-entity need). Sound
+  `mob.blaze.shoot`; quenched `random.fizz`. The flame gives no light.
+- **Recipe:** `III` / `BRB` / `BSB` gives 2, `R` blaze rod (owner), otherwise the Spike Trap's.
+- **Open checks (owner, in game):** particle direction on all six faces and its length at reach 1 and 2; burn and
+  hit timing against the 2-tick hit delay; kill credit with burning deaths (the final burn tick has no attacker:
+  vanilla awards XP for a recent player hit, unverified here); a flower burnt in cell 1 lets the flame on.
 
 ### Probe results (owner in game, 2026-11-29, Bedrock 1.26.65; the probe scratch was deleted on acceptance)
 

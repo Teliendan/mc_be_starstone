@@ -55,6 +55,25 @@
         }
       }
     },
+    "starstone:flame_jet": {
+      "profile": "redstone_block",
+      "harvest": "Same as the Generator (owner decision 2026-10-10 for full Starstone machines): any tool or hand collects the native self-drop; pickaxe effectiveness changes breaking speed only.",
+      "property_checks": {
+        "RP:sound": {
+          "counterpart": "minecraft:redstone_block",
+          "expected": "stone",
+          "source": "reference/vanilla/current/resource_packs/vanilla/blocks.json"
+        }
+      },
+      "loot_checks": {
+        "loot_tables/blocks/flame_jet.json": {
+          "counterpart": "minecraft:redstone_block",
+          "source": "https://learn.microsoft.com/en-us/minecraft/creator/documents/lootandtradetablefunctions?view=minecraft-bedrock-stable; mods/starstone/docs/VANILLA_PARITY.md",
+          "reason": "Native loot is sole item owner for any-tool/hand mining and environmental destruction, with per-item blast decay.",
+          "explosion_decay": true
+        }
+      }
+    },
     "starstone:generator": {
       "profile": "redstone_block",
       "harvest": "Owner 2026-10-10: any tool or hand collects the native self-drop; pickaxe effectiveness changes breaking speed without imposing a collection gate.",

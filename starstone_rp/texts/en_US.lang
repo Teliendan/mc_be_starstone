@@ -81,6 +81,8 @@ pack.name=Starstone — Resource Pack
 pack.description=v0.5.0 · Starstone resource pack: textures, models and text.
 ## Context: Starstone Spike Trap. Named Starstone device: a full block that, while its Starstone network is powered, shoots iron spikes out of one face on a timed beat and damages mobs and players in the block in front of it. Crafted with a trident. Starstone is the mod/material brand.
 tile.starstone:spike_trap.name=Starstone Spike Trap
+## Context: Starstone Flame Jet. Named Starstone device: a full block that, while its Starstone network is powered, shoots a two-block jet of fire out of one face on a timed beat, hurting mobs and players in front of it and setting them on fire. Crafted with a blaze rod; a sibling of the Starstone Spike Trap. Starstone is the mod/material brand.
+tile.starstone:flame_jet.name=Starstone Flame Jet
 ## Context: The iron spikes a Starstone Spike Trap shoots out: an invisible helper entity that only shows the spikes. Its name appears only in commands and debug views.
 entity.starstone:spike_trap_display.name=Spikes
 ## Context: Neon sign block showing the capital letter 'A'. A thin glowing tube shape that lights up when its Starstone network has power. Placeable block item.

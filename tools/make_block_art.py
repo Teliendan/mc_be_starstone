@@ -453,6 +453,40 @@ def spike_trap_face(family):
                 c[x1 + 1, y] = SOCKET_LIGHT
     return c
 
+# ---------------------------------------------------------------- flame jet
+
+# Flame Jet (docs/DESIGN.md "Flame Jet"): the Spike Trap casing and lamps with warm vents, so a placed jet reads
+# as fire from the side (owner pick 2026-11-30): the two vent slots hold embers, dim unpowered, glowing armed.
+# Working face: the same brushed iron with one round nozzle in the middle (owner 2026-11-30: "only one central
+# hole"); symmetric, so one texture serves every orientation.
+EMBER = {False: hexes('#3a1810', '#5a2414', '#6e2c16'), True: hexes('#c2481a', '#f07a24', '#ffb547')}
+NOZZLE_RING_DARK, NOZZLE_RING_LIGHT = hexes('#8f8f94', '#f4f4f4')
+NOZZLE = hexes('#55555b', '#3a3a40', '#1d1d21')  # bore corners, bore, throat
+
+
+def flame_jet_casing(setting, powered):
+    c = spike_trap_casing(setting, powered)
+    edge, mid, core = EMBER[powered]
+    for y in (6, 9):
+        for x in range(5, 11):
+            c[x, y] = core if 7 <= x <= 8 else mid if x in (6, 9) else edge
+    return c
+
+
+def flame_jet_face():
+    """Brushed iron with one round nozzle (6x6, corners cut) centred on the face: lit rim below/right,
+    shadowed rim above/left, dark bore with a black throat."""
+    c = iron_surface()
+    for i in range(6, 10):
+        c[i, 5] = c[5, i] = NOZZLE_RING_DARK
+        c[i, 10] = c[10, i] = NOZZLE_RING_LIGHT
+    c.rect(6, 6, 9, 9, NOZZLE[1])
+    for x, y in ((6, 6), (9, 6), (6, 9), (9, 9)):
+        c[x, y] = NOZZLE[0]
+    c.rect(7, 7, 8, 8, NOZZLE[2])
+    return c
+
+
 TEXTURES = {
     'starstone_ore': ore,
     'starstone_casing': casing,
@@ -474,6 +508,9 @@ TEXTURES = {
     **{f'starstone_spike_trap_casing_{n}_{"on" if p else "off"}': (lambda n=n, p=p: spike_trap_casing(n, p))
        for n in range(6) for p in (False, True)},
     **{f'starstone_spike_trap_face_{f}': (lambda f=f: spike_trap_face(f)) for f in ('side', 'up', 'down')},
+    **{f'starstone_flame_jet_casing_{n}_{"on" if p else "off"}': (lambda n=n, p=p: flame_jet_casing(n, p))
+       for n in range(6) for p in (False, True)},
+    'starstone_flame_jet_face': flame_jet_face,
 }
 
 

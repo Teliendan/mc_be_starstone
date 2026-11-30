@@ -331,6 +331,30 @@
       "label": "Slow: time between strikes",
       "unit": "seconds",
       "featureId": "starstone:spike_trap"
+    },
+    {
+      "file": "starstone_bp/scripts/timedDevices.js",
+      "id": "starstone:flame_jet/damage",
+      "constant": "FLAME_DAMAGE",
+      "label": "Damage per jet and burst",
+      "unit": "damage",
+      "featureId": "starstone:flame_jet"
+    },
+    {
+      "file": "starstone_bp/scripts/timedDevices.js",
+      "id": "starstone:flame_jet/fire",
+      "constant": "FLAME_FIRE_SECONDS",
+      "label": "Burn time per burst",
+      "unit": "seconds",
+      "featureId": "starstone:flame_jet"
+    },
+    {
+      "file": "starstone_bp/scripts/timedDevices.js",
+      "id": "starstone:flame_jet/reach",
+      "constant": "FLAME_REACH",
+      "label": "Flame length",
+      "unit": "blocks",
+      "featureId": "starstone:flame_jet"
     }
   ],
   "schemaVersion": 2,

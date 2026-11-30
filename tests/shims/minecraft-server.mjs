@@ -71,6 +71,12 @@ export class BlockVolume {
     constructor(from, to) { this.from = from; this.to = to; }
 }
 export class LiquidType {}
+// Records what a script sets, for particle assertions.
+export class MolangVariableMap {
+    constructor() { this.values = {}; }
+    setFloat(name, value) { this.values[name] = value; }
+    setVector3(name, value) { this.values[name] = { ...value }; }
+}
 // Registered block types: a test sets globalThis.__mcBlockTypes (Set of ids); default = none of the optional
 // neon letters, as in a world without the letters pack.
 export const BlockTypes = { get: id => (globalThis.__mcBlockTypes?.has(id) ? { id } : undefined) };

@@ -1,21 +1,23 @@
 // timedDevices.js
 //
-// Timed devices and the Spike Trap (docs/DESIGN.md "Timed devices and the Spike Trap").
+// Timed devices: the Spike Trap and the Flame Jet (docs/DESIGN.md "Timed devices and the Spike Trap",
+// "Flame Jet").
 //
 // - Power arms a device; it keeps its own rhythm. The network never carries a periodic signal.
 // - One shared beat: a device strikes when `tick % period == offset`, so equal settings stay in
 //   sync whatever powered them and when. Six settings, cycled by interaction:
 //   0-2 magenta quick/normal/slow (offset 0), 3-5 yellow quick/normal/slow (offset period/2).
 // - No script and no entity while unpowered: a native looping tick exists only in the armed
-//   permutation and (re)registers the trap here; the beat interval runs only while at least one
-//   trap is registered and drops traps that are gone or unpowered at their own strike.
+//   permutation and (re)registers the device here; the beat interval runs only while at least one
+//   device is registered and drops devices that are gone or unpowered at their own strike.
 // - Hits go through the shared damage step (damageStep.js), credited by killCredit.js.
 // - The spikes are a display entity (one per armed trap, transient, never saved) that plays the
-//   strike animation; block states would remesh the chunk section on every beat.
+//   strike animation; block states would remesh the chunk section on every beat. The flame is a
+//   particle effect (one spawnParticle per strike), no entity.
 
-import { world, system, LiquidType } from "@minecraft/server";
+import { world, system, LiquidType, MolangVariableMap } from "@minecraft/server";
 import {
-    SPIKE_TRAP_ID, SPIKE_DISPLAY_ID, STATE_SETTING, STATE_POWERED, STATE_BLOCK_FACE
+    SPIKE_TRAP_ID, SPIKE_DISPLAY_ID, FLAME_JET_ID, STATE_SETTING, STATE_POWERED, STATE_BLOCK_FACE
 } from "./constants.js";
 import { queueHit, flushHits } from "./damageStep.js";
 import { creditedPlayer } from "./killCredit.js";
@@ -26,8 +28,15 @@ export const PERIODS = [20, 40, 80];          // quick, normal, slow (ticks)
 export const SETTING_COUNT = 6;
 export const HIT_DELAY = 2;                   // strike start -> full extension (animation 0.1 s)
 export const SPIKE_DAMAGE = 4;                // per trap and strike (owner, 2026-11-29)
+export const FLAME_DAMAGE = 2;                // per jet and strike, below the spikes (owner, 2026-11-30)
+export const FLAME_FIRE_SECONDS = 4;          // burn time per strike, Fire Aspect I (owner, 2026-11-30)
+export const FLAME_REACH = 2;                 // cells (owner, 2026-11-30)
 const SPIKE_ARMED_COMPONENT = "starstone:spike_trap_armed";
+const FLAME_ARMED_COMPONENT = "starstone:flame_jet_armed";
+const FLAME_PARTICLE = "starstone:flame_jet";
 const STRIKE_SOUND = "item.trident.hit";
+const FLAME_SOUND = "mob.blaze.shoot";
+const FIZZ_SOUND = "random.fizz";
 const SETTING_SOUND = "random.click";
 const DIRS = {
     down: [0, -1, 0], up: [0, 1, 0], north: [0, 0, -1], south: [0, 0, 1], west: [-1, 0, 0], east: [1, 0, 0]
@@ -55,7 +64,7 @@ export function strikesAt(tick, setting) {
 
 export const nextSetting = setting => (setting + 1) % SETTING_COUNT;
 
-// Only the casing faces (where the lights are) change the setting; the spike face does not (owner, 2026-11-29).
+// Only the casing faces (where the lights are) change the setting; the working face does not (owner, 2026-11-29).
 export const changesSetting = (clickedFace, workFace) => clickedFace?.toLowerCase() !== workFace;
 
 export function frontOf(location, face) {
@@ -72,6 +81,16 @@ export function frontRule(flags) {
     return "blocked";
 }
 
+// What the flame does with one cell of its reach: "open" (air), "quench" (water, lava or a
+// waterlogged block: the flame stops there), "burn" (the spikes' pop class, removed without drops,
+// owner 2026-11-30) or "blocked". flags as frontRule plus { waterlogged }.
+export function flameRule(flags) {
+    if (flags.air) return "open";
+    if (flags.liquid || flags.waterlogged) return "quench";
+    const spikes = frontRule(flags);
+    return spikes === "pop" ? "burn" : "blocked";
+}
+
 // Axis-aligned overlap of an entity box ({center, extent}) with the unit cell at `cell`.
 export function overlapsCell(box, cell) {
     const { center: c, extent: e } = box;
@@ -81,7 +100,7 @@ export function overlapsCell(box, cell) {
 
 // --- Registry and beat -----------------------------------------------------------------------
 
-const armed = new Map(); // key -> { dimension, location, face, setting, displayId, readyTick }
+const armed = new Map(); // key -> { typeId, dimension, location, face, setting, displayId, readyTick }
 let beatHandle;
 
 // A freshly spawned display needs a moment on the client before it can play an animation: one spawned
@@ -98,19 +117,19 @@ export function armedCount() {
     return armed.size;
 }
 
-// Called by the armed state's native tick (every 20 ticks while powered). The display is spawned
-// here, ahead of the first strike.
+// Called by the armed state's native tick (every 20 ticks while powered). The spike display is
+// spawned here, ahead of the first strike.
 export function armTrap(block) {
     const key = keyOf(block.dimension, block.location);
     const permutation = block.permutation;
     let entry = armed.get(key);
     if (!entry) {
-        entry = { dimension: block.dimension, location: { ...block.location }, readyTick: 0 };
+        entry = { typeId: block.typeId, dimension: block.dimension, location: { ...block.location }, readyTick: 0 };
         armed.set(key, entry);
     }
     entry.face = permutation.getState(STATE_BLOCK_FACE);
     entry.setting = Number(permutation.getState(STATE_SETTING)) || 0;
-    if (!liveDisplay(entry)) ensureDisplay(entry);
+    if (entry.typeId === SPIKE_TRAP_ID && !liveDisplay(entry)) ensureDisplay(entry);
     if (beatHandle === undefined) beatHandle = system.runInterval(() => beatAt(system.currentTick), 1);
 }
 
@@ -164,31 +183,25 @@ function cellCenter(cell) {
     return { x: cell.x + 0.5, y: cell.y + 0.5, z: cell.z + 0.5 };
 }
 
-function frontFlags(block) {
+function cellFlags(block) {
     const flags = { air: block.isAir, liquid: block.isLiquid };
     if (flags.air || flags.liquid) return flags;
     const ask = name => { try { return block[name](LiquidType.Water); } catch { return undefined; } };
     flags.washable = ask("canBeDestroyedByLiquidSpread") === true;
     flags.liquidBlocking = ask("isLiquidBlocking") !== false;
     flags.holdsLiquid = ask("canContainLiquid") === true;
+    try { flags.waterlogged = block.isWaterlogged === true; } catch { flags.waterlogged = false; }
     return flags;
 }
 
-// One trap's strike. Returns the front cell when the spikes came out, else undefined.
-function strike(key, entry, tick) {
+// Spike Trap strike: returns the hit (cells and damage) when the spikes came out, else undefined.
+function spikeStrike(entry, tick) {
     const { dimension, location } = entry;
-    if (!dimension.isChunkLoaded(location)) { unregister(key); return undefined; }
-    const block = dimension.getBlock(location);
-    if (block?.typeId !== SPIKE_TRAP_ID || !block.permutation.getState(STATE_POWERED)) {
-        unregister(key);
-        return undefined;
-    }
-    entry.face = block.permutation.getState(STATE_BLOCK_FACE);
     const front = frontOf(location, entry.face);
     if (!front || !dimension.isChunkLoaded(front)) return undefined;
     const frontBlock = dimension.getBlock(front);
     if (!frontBlock) return undefined;
-    const rule = frontRule(frontFlags(frontBlock));
+    const rule = frontRule(cellFlags(frontBlock));
     if (rule === "blocked") return undefined;
     // No visible spikes, no strike: a display (re)spawned now strikes from a later beat on.
     let display = liveDisplay(entry);
@@ -198,19 +211,88 @@ function strike(key, entry, tick) {
     display.playAnimation(ANIMATION[entry.face] ?? ANIMATION_HORIZONTAL,
         { controller: "starstone.spike_strike", stopExpression: "query.all_animations_finished" });
     dimension.playSound(STRIKE_SOUND, cellCenter(front), { volume: 0.5 });
-    return front;
+    return { cells: [front], damage: SPIKE_DAMAGE };
 }
 
-// The spikes reach full extension HIT_DELAY ticks after the strike; everything struck in this
-// beat then goes to the damage step together.
+// Flame Jet strike: the flame runs up to FLAME_REACH cells and stops at the first cell it cannot
+// enter; plants in its way burn without drops. Returns the hit when at least one cell is reached.
+function flameStrike(entry) {
+    const { dimension, location, face } = entry;
+    const cells = [];
+    let cell = location;
+    for (let i = 0; i < FLAME_REACH; i++) {
+        cell = frontOf(cell, face);
+        if (!cell || !dimension.isChunkLoaded(cell)) break;
+        const block = dimension.getBlock(cell);
+        if (!block) break;
+        const rule = flameRule(cellFlags(block));
+        if (rule === "blocked") break;
+        if (rule === "quench") {
+            if (i === 0) dimension.playSound(FIZZ_SOUND, cellCenter(cell), { volume: 0.4 });
+            break;
+        }
+        if (rule === "burn") block.setType("minecraft:air");
+        cells.push(cell);
+    }
+    if (!cells.length) return undefined;
+    const d = DIRS[face];
+    const nozzle = { x: location.x + 0.5 + d[0] * 0.55, y: location.y + 0.5 + d[1] * 0.55, z: location.z + 0.5 + d[2] * 0.55 };
+    const variables = new MolangVariableMap();
+    variables.setVector3("variable.direction", { x: d[0], y: d[1], z: d[2] });
+    variables.setFloat("variable.reach", cells.length);
+    try { dimension.spawnParticle(FLAME_PARTICLE, nozzle, variables); } catch { /* cosmetic only */ }
+    dimension.playSound(FLAME_SOUND, cellCenter(cells[0]), { volume: 0.5 });
+    return { cells, damage: FLAME_DAMAGE, fireSeconds: FLAME_FIRE_SECONDS };
+}
+
+const DEVICES = {
+    [SPIKE_TRAP_ID]: { name: "Spike Trap", strike: spikeStrike },
+    [FLAME_JET_ID]: { name: "Flame Jet", strike: flameStrike }
+};
+export const TIMED_DEVICE_IDS = Object.keys(DEVICES);
+
+// One device's strike. Returns its hit ({ cells, damage, fireSeconds? }) or undefined.
+function strike(key, entry, tick) {
+    const { dimension, location } = entry;
+    if (!dimension.isChunkLoaded(location)) { unregister(key); return undefined; }
+    const block = dimension.getBlock(location);
+    if (block?.typeId !== entry.typeId || !block.permutation.getState(STATE_POWERED)) {
+        unregister(key);
+        return undefined;
+    }
+    entry.face = block.permutation.getState(STATE_BLOCK_FACE);
+    return DEVICES[entry.typeId].strike(entry, tick);
+}
+
+// Fire immune mobs (blaze, strider, magma cube, wither skeleton...) and Fire Resistance take nothing
+// from a flame: neither the burn nor its hit.
+function fireProof(target) {
+    try {
+        return Boolean(target.getComponent("minecraft:fire_immune")) || Boolean(target.getEffect("fire_resistance"));
+    } catch {
+        return false;
+    }
+}
+
+// The spikes reach full extension (the flame its end) HIT_DELAY ticks after the strike; everything
+// struck in this beat then goes to the damage step together. A target in two cells of one device
+// is hit once by it.
 function hitStruck(struck) {
-    for (const { dimension, location, front } of struck) {
-        if (!dimension.isChunkLoaded(front)) continue;
+    for (const { dimension, location, cells, damage, fireSeconds } of struck) {
+        if (!cells.every(cell => dimension.isChunkLoaded(cell))) continue;
         const attacker = creditedPlayer(dimension, location);
-        for (const target of dimension.getEntities({ location: cellCenter(front), maxDistance: 3 })) {
-            if (NOT_TARGETS.has(target.typeId) || !target.getComponent("minecraft:health")) continue;
-            if (!overlapsCell(target.getAABB(), front)) continue;
-            queueHit(target, SPIKE_DAMAGE, attacker);
+        const seen = new Set();
+        for (const cell of cells) {
+            for (const target of dimension.getEntities({ location: cellCenter(cell), maxDistance: 3 })) {
+                if (seen.has(target.id) || NOT_TARGETS.has(target.typeId) || !target.getComponent("minecraft:health")) continue;
+                if (!overlapsCell(target.getAABB(), cell)) continue;
+                seen.add(target.id);
+                if (fireSeconds) {
+                    if (fireProof(target)) continue;
+                    target.setOnFire(fireSeconds, true);
+                }
+                queueHit(target, damage, attacker);
+            }
         }
     }
     flushHits();
@@ -221,45 +303,56 @@ export function beatAt(tick) {
     for (const [key, entry] of armed) {
         if (!strikesAt(tick, entry.setting)) continue;
         try {
-            const front = strike(key, entry, tick);
-            if (front) (struck ??= []).push({ dimension: entry.dimension, location: entry.location, front });
+            const hit = strike(key, entry, tick);
+            if (hit) (struck ??= []).push({ dimension: entry.dimension, location: entry.location, ...hit });
         } catch (err) {
-            console.warn(`${TAG} Spike Trap strike failed: ${err.message}`);
+            console.warn(`${TAG} ${DEVICES[entry.typeId]?.name ?? "Timed device"} strike failed: ${err.message}`);
         }
     }
     if (struck) system.runTimeout(() => hitStruck(struck), HIT_DELAY);
 }
 
-// --- Block component -------------------------------------------------------------------------
+// --- Block components ------------------------------------------------------------------------
+
+function interactComponent(name) {
+    return {
+        onPlace({ block }) { schedulePlaced(block); },
+        onPlayerInteract({ block, dimension, face }) {
+            try {
+                if (!changesSetting(face, block.permutation.getState(STATE_BLOCK_FACE))) return;
+                const setting = nextSetting(Number(block.permutation.getState(STATE_SETTING)) || 0);
+                block.setPermutation(block.permutation.withState(STATE_SETTING, setting));
+                const entry = armed.get(keyOf(dimension, block.location));
+                if (entry) entry.setting = setting;
+                dimension.playSound(SETTING_SOUND, cellCenter(block.location), { volume: 0.6 });
+            } catch (err) {
+                console.warn(`${TAG} Could not change ${name} setting: ${err.message}`);
+            }
+        }
+    };
+}
+
+// Only on the powered states, next to their minecraft:tick (onTick needs it on every state it is on).
+function armedComponent(name) {
+    return {
+        onTick({ block }) {
+            try { armTrap(block); } catch (err) { console.warn(`${TAG} Could not arm ${name}: ${err.message}`); }
+        }
+    };
+}
 
 export function registerTimedDevices() {
-    system.beforeEvents.startup.subscribe((event) => {
-        event.blockComponentRegistry.registerCustomComponent(SPIKE_TRAP_ID, {
-            onPlace({ block }) { schedulePlaced(block); },
-            onPlayerInteract({ block, dimension, face }) {
-                try {
-                    if (!changesSetting(face, block.permutation.getState(STATE_BLOCK_FACE))) return;
-                    const setting = nextSetting(Number(block.permutation.getState(STATE_SETTING)) || 0);
-                    block.setPermutation(block.permutation.withState(STATE_SETTING, setting));
-                    const entry = armed.get(keyOf(dimension, block.location));
-                    if (entry) entry.setting = setting;
-                    dimension.playSound(SETTING_SOUND, cellCenter(block.location), { volume: 0.6 });
-                } catch (err) {
-                    console.warn(`${TAG} Could not change Spike Trap setting: ${err.message}`);
-                }
-            }
-        });
-        // Only on the powered states, next to their minecraft:tick (onTick needs it on every state it is on).
-        event.blockComponentRegistry.registerCustomComponent(SPIKE_ARMED_COMPONENT, {
-            onTick({ block }) {
-                try { armTrap(block); } catch (err) { console.warn(`${TAG} Could not arm Spike Trap: ${err.message}`); }
-            }
-        });
+    // Literal ids, one call each: the pack verifier resolves registrations statically.
+    system.beforeEvents.startup.subscribe(({ blockComponentRegistry: registry }) => {
+        registry.registerCustomComponent(SPIKE_TRAP_ID, interactComponent("Spike Trap"));
+        registry.registerCustomComponent(SPIKE_ARMED_COMPONENT, armedComponent("Spike Trap"));
+        registry.registerCustomComponent(FLAME_JET_ID, interactComponent("Flame Jet"));
+        registry.registerCustomComponent(FLAME_ARMED_COMPONENT, armedComponent("Flame Jet"));
     });
     // A broken or blown-up trap takes its spikes with it at once (retracted spikes would show).
     world.afterEvents.playerBreakBlock.subscribe(e => disarmAt(e.dimension, e.block.location),
-        { blockTypes: [SPIKE_TRAP_ID] });
+        { blockTypes: TIMED_DEVICE_IDS });
     world.afterEvents.blockExplode.subscribe(e => {
-        if (e.explodedBlockPermutation.type.id === SPIKE_TRAP_ID) disarmAt(e.dimension, e.block.location);
+        if (DEVICES[e.explodedBlockPermutation.type.id]) disarmAt(e.dimension, e.block.location);
     });
 }

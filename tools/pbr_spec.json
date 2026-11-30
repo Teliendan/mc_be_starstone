@@ -61,6 +61,16 @@
    "#ad49a4",
    "#8a7419",
    "#b39728"
+  ],
+  "FLAME_VENT_OFF": [
+   "#3a1810",
+   "#5a2414",
+   "#6e2c16"
+  ],
+  "FLAME_VENT_ON": [
+   "#c2481a",
+   "#f07a24",
+   "#ffb547"
   ]
  },
  "textures": {
@@ -601,6 +611,34 @@
     }
    ]
   },
+  "blocks/starstone_flame_jet_casing_0_off": {
+   "regions": [
+    {
+     "select": {
+      "palette": "METAL"
+     },
+     "like": "blocks/redstone_lamp_off",
+     "like_select": "mers:M>0",
+     "glow": 0.6
+    },
+    {
+     "select": {
+      "palette": "SPIKE_LAMP_OFF"
+     },
+     "like": "blocks/redstone_lamp_off",
+     "like_select": "mers:M==0",
+     "glow": 0.6
+    },
+    {
+     "select": {
+      "palette": "FLAME_VENT_OFF"
+     },
+     "like": "blocks/redstone_lamp_off",
+     "like_select": "mers:M==0",
+     "glow": 0.6
+    }
+   ]
+  },
   "blocks/starstone_spike_trap_casing_0_on": {
    "light": 1,
    "regions": [
@@ -625,6 +663,41 @@
     }
    ]
   },
+  "blocks/starstone_flame_jet_casing_0_on": {
+   "light": 1,
+   "regions": [
+    {
+     "select": {
+      "palette": "METAL"
+     },
+     "like": "blocks/redstone_lamp_off",
+     "like_select": "mers:M>0",
+     "glow": 0.6
+    },
+    {
+     "select": {
+      "palette": "SPIKE_LAMP_ON"
+     },
+     "like": "blocks/redstone_block",
+     "emissive": {
+      "like": "blocks/redstone_torch_on",
+      "like_select": "mers:E>0"
+     },
+     "glow": 0.6
+    },
+    {
+     "select": {
+      "palette": "FLAME_VENT_ON"
+     },
+     "like": "blocks/magma",
+     "emissive": {
+      "like": "blocks/redstone_torch_on",
+      "like_select": "mers:E>0"
+     },
+     "glow": 0.6
+    }
+   ]
+  },
   "blocks/starstone_spike_trap_casing_1_off": {
    "regions": [
     {
@@ -638,6 +711,34 @@
     {
      "select": {
       "palette": "SPIKE_LAMP_OFF"
+     },
+     "like": "blocks/redstone_lamp_off",
+     "like_select": "mers:M==0",
+     "glow": 0.6
+    }
+   ]
+  },
+  "blocks/starstone_flame_jet_casing_1_off": {
+   "regions": [
+    {
+     "select": {
+      "palette": "METAL"
+     },
+     "like": "blocks/redstone_lamp_off",
+     "like_select": "mers:M>0",
+     "glow": 0.6
+    },
+    {
+     "select": {
+      "palette": "SPIKE_LAMP_OFF"
+     },
+     "like": "blocks/redstone_lamp_off",
+     "like_select": "mers:M==0",
+     "glow": 0.6
+    },
+    {
+     "select": {
+      "palette": "FLAME_VENT_OFF"
      },
      "like": "blocks/redstone_lamp_off",
      "like_select": "mers:M==0",
@@ -669,6 +770,41 @@
     }
    ]
   },
+  "blocks/starstone_flame_jet_casing_1_on": {
+   "light": 1,
+   "regions": [
+    {
+     "select": {
+      "palette": "METAL"
+     },
+     "like": "blocks/redstone_lamp_off",
+     "like_select": "mers:M>0",
+     "glow": 0.6
+    },
+    {
+     "select": {
+      "palette": "SPIKE_LAMP_ON"
+     },
+     "like": "blocks/redstone_block",
+     "emissive": {
+      "like": "blocks/redstone_torch_on",
+      "like_select": "mers:E>0"
+     },
+     "glow": 0.6
+    },
+    {
+     "select": {
+      "palette": "FLAME_VENT_ON"
+     },
+     "like": "blocks/magma",
+     "emissive": {
+      "like": "blocks/redstone_torch_on",
+      "like_select": "mers:E>0"
+     },
+     "glow": 0.6
+    }
+   ]
+  },
   "blocks/starstone_spike_trap_casing_2_off": {
    "regions": [
     {
@@ -682,6 +818,34 @@
     {
      "select": {
       "palette": "SPIKE_LAMP_OFF"
+     },
+     "like": "blocks/redstone_lamp_off",
+     "like_select": "mers:M==0",
+     "glow": 0.6
+    }
+   ]
+  },
+  "blocks/starstone_flame_jet_casing_2_off": {
+   "regions": [
+    {
+     "select": {
+      "palette": "METAL"
+     },
+     "like": "blocks/redstone_lamp_off",
+     "like_select": "mers:M>0",
+     "glow": 0.6
+    },
+    {
+     "select": {
+      "palette": "SPIKE_LAMP_OFF"
+     },
+     "like": "blocks/redstone_lamp_off",
+     "like_select": "mers:M==0",
+     "glow": 0.6
+    },
+    {
+     "select": {
+      "palette": "FLAME_VENT_OFF"
      },
      "like": "blocks/redstone_lamp_off",
      "like_select": "mers:M==0",
@@ -713,6 +877,41 @@
     }
    ]
   },
+  "blocks/starstone_flame_jet_casing_2_on": {
+   "light": 1,
+   "regions": [
+    {
+     "select": {
+      "palette": "METAL"
+     },
+     "like": "blocks/redstone_lamp_off",
+     "like_select": "mers:M>0",
+     "glow": 0.6
+    },
+    {
+     "select": {
+      "palette": "SPIKE_LAMP_ON"
+     },
+     "like": "blocks/redstone_block",
+     "emissive": {
+      "like": "blocks/redstone_torch_on",
+      "like_select": "mers:E>0"
+     },
+     "glow": 0.6
+    },
+    {
+     "select": {
+      "palette": "FLAME_VENT_ON"
+     },
+     "like": "blocks/magma",
+     "emissive": {
+      "like": "blocks/redstone_torch_on",
+      "like_select": "mers:E>0"
+     },
+     "glow": 0.6
+    }
+   ]
+  },
   "blocks/starstone_spike_trap_casing_3_off": {
    "regions": [
     {
@@ -726,6 +925,34 @@
     {
      "select": {
       "palette": "SPIKE_LAMP_OFF"
+     },
+     "like": "blocks/redstone_lamp_off",
+     "like_select": "mers:M==0",
+     "glow": 0.6
+    }
+   ]
+  },
+  "blocks/starstone_flame_jet_casing_3_off": {
+   "regions": [
+    {
+     "select": {
+      "palette": "METAL"
+     },
+     "like": "blocks/redstone_lamp_off",
+     "like_select": "mers:M>0",
+     "glow": 0.6
+    },
+    {
+     "select": {
+      "palette": "SPIKE_LAMP_OFF"
+     },
+     "like": "blocks/redstone_lamp_off",
+     "like_select": "mers:M==0",
+     "glow": 0.6
+    },
+    {
+     "select": {
+      "palette": "FLAME_VENT_OFF"
      },
      "like": "blocks/redstone_lamp_off",
      "like_select": "mers:M==0",
@@ -757,6 +984,41 @@
     }
    ]
   },
+  "blocks/starstone_flame_jet_casing_3_on": {
+   "light": 1,
+   "regions": [
+    {
+     "select": {
+      "palette": "METAL"
+     },
+     "like": "blocks/redstone_lamp_off",
+     "like_select": "mers:M>0",
+     "glow": 0.6
+    },
+    {
+     "select": {
+      "palette": "SPIKE_LAMP_ON"
+     },
+     "like": "blocks/redstone_block",
+     "emissive": {
+      "like": "blocks/redstone_torch_on",
+      "like_select": "mers:E>0"
+     },
+     "glow": 0.6
+    },
+    {
+     "select": {
+      "palette": "FLAME_VENT_ON"
+     },
+     "like": "blocks/magma",
+     "emissive": {
+      "like": "blocks/redstone_torch_on",
+      "like_select": "mers:E>0"
+     },
+     "glow": 0.6
+    }
+   ]
+  },
   "blocks/starstone_spike_trap_casing_4_off": {
    "regions": [
     {
@@ -770,6 +1032,34 @@
     {
      "select": {
       "palette": "SPIKE_LAMP_OFF"
+     },
+     "like": "blocks/redstone_lamp_off",
+     "like_select": "mers:M==0",
+     "glow": 0.6
+    }
+   ]
+  },
+  "blocks/starstone_flame_jet_casing_4_off": {
+   "regions": [
+    {
+     "select": {
+      "palette": "METAL"
+     },
+     "like": "blocks/redstone_lamp_off",
+     "like_select": "mers:M>0",
+     "glow": 0.6
+    },
+    {
+     "select": {
+      "palette": "SPIKE_LAMP_OFF"
+     },
+     "like": "blocks/redstone_lamp_off",
+     "like_select": "mers:M==0",
+     "glow": 0.6
+    },
+    {
+     "select": {
+      "palette": "FLAME_VENT_OFF"
      },
      "like": "blocks/redstone_lamp_off",
      "like_select": "mers:M==0",
@@ -801,6 +1091,41 @@
     }
    ]
   },
+  "blocks/starstone_flame_jet_casing_4_on": {
+   "light": 1,
+   "regions": [
+    {
+     "select": {
+      "palette": "METAL"
+     },
+     "like": "blocks/redstone_lamp_off",
+     "like_select": "mers:M>0",
+     "glow": 0.6
+    },
+    {
+     "select": {
+      "palette": "SPIKE_LAMP_ON"
+     },
+     "like": "blocks/redstone_block",
+     "emissive": {
+      "like": "blocks/redstone_torch_on",
+      "like_select": "mers:E>0"
+     },
+     "glow": 0.6
+    },
+    {
+     "select": {
+      "palette": "FLAME_VENT_ON"
+     },
+     "like": "blocks/magma",
+     "emissive": {
+      "like": "blocks/redstone_torch_on",
+      "like_select": "mers:E>0"
+     },
+     "glow": 0.6
+    }
+   ]
+  },
   "blocks/starstone_spike_trap_casing_5_off": {
    "regions": [
     {
@@ -814,6 +1139,34 @@
     {
      "select": {
       "palette": "SPIKE_LAMP_OFF"
+     },
+     "like": "blocks/redstone_lamp_off",
+     "like_select": "mers:M==0",
+     "glow": 0.6
+    }
+   ]
+  },
+  "blocks/starstone_flame_jet_casing_5_off": {
+   "regions": [
+    {
+     "select": {
+      "palette": "METAL"
+     },
+     "like": "blocks/redstone_lamp_off",
+     "like_select": "mers:M>0",
+     "glow": 0.6
+    },
+    {
+     "select": {
+      "palette": "SPIKE_LAMP_OFF"
+     },
+     "like": "blocks/redstone_lamp_off",
+     "like_select": "mers:M==0",
+     "glow": 0.6
+    },
+    {
+     "select": {
+      "palette": "FLAME_VENT_OFF"
      },
      "like": "blocks/redstone_lamp_off",
      "like_select": "mers:M==0",
@@ -845,6 +1198,41 @@
     }
    ]
   },
+  "blocks/starstone_flame_jet_casing_5_on": {
+   "light": 1,
+   "regions": [
+    {
+     "select": {
+      "palette": "METAL"
+     },
+     "like": "blocks/redstone_lamp_off",
+     "like_select": "mers:M>0",
+     "glow": 0.6
+    },
+    {
+     "select": {
+      "palette": "SPIKE_LAMP_ON"
+     },
+     "like": "blocks/redstone_block",
+     "emissive": {
+      "like": "blocks/redstone_torch_on",
+      "like_select": "mers:E>0"
+     },
+     "glow": 0.6
+    },
+    {
+     "select": {
+      "palette": "FLAME_VENT_ON"
+     },
+     "like": "blocks/magma",
+     "emissive": {
+      "like": "blocks/redstone_torch_on",
+      "like_select": "mers:E>0"
+     },
+     "glow": 0.6
+    }
+   ]
+  },
   "blocks/starstone_spike_trap_face_side": {
    "like": "blocks/iron_block"
   },
@@ -854,8 +1242,14 @@
   "blocks/starstone_spike_trap_face_down": {
    "like": "blocks/iron_block"
   },
+  "blocks/starstone_flame_jet_face": {
+   "like": "blocks/iron_block"
+  },
   "entity/spike_trap": {
    "like": "blocks/iron_block"
+  },
+  "particle/starstone_flame": {
+   "like": "flame_atlas"
   }
  }
 }

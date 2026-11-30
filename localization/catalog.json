@@ -2633,6 +2633,60 @@
             }
           }
         },
+        "tile.starstone:flame_jet.name": {
+          "source": "Starstone Flame Jet",
+          "context": {
+            "meaning": "Starstone Flame Jet. Named Starstone device: a full block that, while its Starstone network is powered, shoots a two-block jet of fire out of one face on a timed beat, hurting mobs and players in front of it and setting them on fire. Crafted with a blaze rod; a sibling of the Starstone Spike Trap. Starstone is the mod/material brand.",
+            "location": "starstone_rp: inventory/block tooltip, entity name or spawn egg",
+            "trigger": "Viewed in inventory, Creative inventory, block targeting or entity UI, as appropriate to this key.",
+            "tone": "Clear Minecraft UI",
+            "grammar": "Standalone noun phrase, no sentence punctuation.",
+            "constraints": "Preserve namespace IDs, commands, coordinates, color codes, placeholder order and lore proper names. Action-bar labels must stay short; no assumed player gender."
+          },
+          "placeholders": [],
+          "translations": {
+            "cs_CZ": {
+              "text": "Starstonový plamenomet",
+              "based_on": "71eaaa4983e8f2fc2e355b58d4ff582ae12ff92826ca7198b8bbd696047c2790",
+              "status": "ai-draft"
+            },
+            "es_ES": {
+              "text": "Lanzallamas de Starstone",
+              "based_on": "71eaaa4983e8f2fc2e355b58d4ff582ae12ff92826ca7198b8bbd696047c2790",
+              "status": "ai-draft"
+            },
+            "es_MX": {
+              "text": "Lanzallamas de Starstone",
+              "based_on": "71eaaa4983e8f2fc2e355b58d4ff582ae12ff92826ca7198b8bbd696047c2790",
+              "status": "ai-draft"
+            },
+            "pt_PT": {
+              "text": "Lança-chamas de Starstone",
+              "based_on": "71eaaa4983e8f2fc2e355b58d4ff582ae12ff92826ca7198b8bbd696047c2790",
+              "status": "ai-draft"
+            },
+            "pt_BR": {
+              "text": "Lança-chamas de Starstone",
+              "based_on": "71eaaa4983e8f2fc2e355b58d4ff582ae12ff92826ca7198b8bbd696047c2790",
+              "status": "ai-draft"
+            },
+            "de_DE": {
+              "text": "Starstone-Flammenwerfer",
+              "based_on": "71eaaa4983e8f2fc2e355b58d4ff582ae12ff92826ca7198b8bbd696047c2790",
+              "status": "ai-draft"
+            },
+            "fr_FR": {
+              "text": "Lance-flammes de Starstone",
+              "based_on": "71eaaa4983e8f2fc2e355b58d4ff582ae12ff92826ca7198b8bbd696047c2790",
+              "status": "ai-draft"
+            },
+            "pl_PL": {
+              "text": "Miotacz ognia Starstone",
+              "based_on": "71eaaa4983e8f2fc2e355b58d4ff582ae12ff92826ca7198b8bbd696047c2790",
+              "status": "ai-draft"
+            }
+          }
+        },
         "entity.starstone:spike_trap_display.name": {
           "source": "Spikes",
           "context": {

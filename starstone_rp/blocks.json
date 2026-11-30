@@ -33,6 +33,9 @@
     "starstone:spike_trap": {
         "sound": "stone"
     },
+    "starstone:flame_jet": {
+        "sound": "stone"
+    },
     "starstone:neon_a": {
         "sound": "glass"
     },

@@ -40,6 +40,7 @@ starstone.message.corner.support=[Starstone] Die Starstone-Innenecke braucht Hal
 pack.name=Starstone — Ressourcenpaket
 pack.description=v0.5.0 · Ressourcenpaket für Starstone: Texturen, Modelle und Texte.
 tile.starstone:spike_trap.name=Starstone-Stachelfalle
+tile.starstone:flame_jet.name=Starstone-Flammenwerfer
 entity.starstone:spike_trap_display.name=Stacheln
 tile.starstone:neon_a.name=Neonbuchstabe A
 tile.starstone:neon_a_dyed.name=Neonbuchstabe A

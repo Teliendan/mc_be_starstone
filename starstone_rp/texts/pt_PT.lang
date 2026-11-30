@@ -40,6 +40,7 @@ starstone.message.corner.support=[Starstone] O Canto Interior precisa de duas fa
 pack.name=Starstone — Pack de Recursos
 pack.description=v0.5.0 · Pack de recursos do Starstone: texturas, modelos e textos.
 tile.starstone:spike_trap.name=Armadilha de espigões de Starstone
+tile.starstone:flame_jet.name=Lança-chamas de Starstone
 entity.starstone:spike_trap_display.name=Espigões
 tile.starstone:neon_a.name=Letra de néon A
 tile.starstone:neon_a_dyed.name=Letra de néon A

@@ -154,7 +154,8 @@
     ],
     "spike-trap": [
       "spikeTrap.test.mjs",
-      "spikeTrapRuntime.test.mjs"
+      "spikeTrapRuntime.test.mjs",
+      "flameJet.test.mjs"
     ]
   },
   "support_files": {

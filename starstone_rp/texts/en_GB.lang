@@ -41,6 +41,7 @@ starstone.message.corner.support=[Starstone] Inner Corner needs two perpendicula
 pack.name=Starstone — Resource Pack
 pack.description=v0.5.0 · Starstone resource pack: textures, models and text.
 tile.starstone:spike_trap.name=Starstone Spike Trap
+tile.starstone:flame_jet.name=Starstone Flame Jet
 entity.starstone:spike_trap_display.name=Spikes
 tile.starstone:neon_a.name=Neon Letter A
 tile.starstone:neon_a_dyed.name=Neon Letter A

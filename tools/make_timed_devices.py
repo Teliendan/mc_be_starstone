@@ -1,10 +1,13 @@
-"""Generate the Spike Trap pack content: the block definition (working face x setting x power permutations),
-the display entity (behaviour + client), its spike model for the three working-face orientations, the strike
-animations and the spike texture. Spike positions come from tools/spike_layout.json, which the working-face
-art in make_block_art.py also reads, so sockets and spikes cannot drift apart.
+"""Generate the timed devices' pack content. Both blocks share one definition shape (working face x setting x
+power permutations, from trap_block()).
 
-Run from the workspace root:  python -I mods/starstone/tools/make_spike_trap.py
-Design: docs/DESIGN.md "Timed devices and the Spike Trap".
+Spike Trap: the display entity (behaviour + client), its spike model for the three working-face orientations, the
+strike animations and the spike texture. Spike positions come from tools/spike_layout.json, which the working-face
+art in make_block_art.py also reads, so sockets and spikes cannot drift apart.
+Flame Jet: the flame particle effect and its 4-frame flipbook texture (no entity).
+
+Run from the workspace root:  python -I mods/starstone/tools/make_timed_devices.py
+Design: docs/DESIGN.md "Timed devices and the Spike Trap", "Flame Jet".
 """
 import json
 import random
@@ -17,7 +20,6 @@ BP, RP = MOD / 'starstone_bp', MOD / 'starstone_rp'
 LAYOUT = json.loads((MOD / 'tools' / 'spike_layout.json').read_text(encoding='utf-8'))
 SPIKES = LAYOUT['spikes']
 
-BLOCK_ID = 'starstone:spike_trap'
 DISPLAY_ID = 'starstone:spike_trap_display'
 FACES = ['down', 'up', 'north', 'south', 'west', 'east']
 FAMILY = {'down': 'down', 'up': 'up', 'north': 'side', 'south': 'side', 'west': 'side', 'east': 'side'}
@@ -33,11 +35,8 @@ def material(texture):
     return {'texture': texture, 'face_dimming': False, 'ambient_occlusion': 0}
 
 
-def casing_texture(setting, powered):
-    return f'starstone:spike_trap_casing_{setting}_{"on" if powered else "off"}'
-
-
-def block():
+def trap_block(block_id, casing, face_texture):
+    """casing(setting, powered) and face_texture(face) name terrain textures."""
     permutations = []
     for face in FACES:
         for setting in SETTINGS:
@@ -47,8 +46,8 @@ def block():
                                  f"query.block_state('starstone:setting') == {setting} && "
                                  f"query.block_state('starstone:powered') == {'true' if powered else 'false'}",
                     'components': {'minecraft:material_instances': {
-                        '*': material(casing_texture(setting, powered)),
-                        face: material(f'starstone:spike_trap_face_{FAMILY[face]}'),
+                        '*': material(casing(setting, powered)),
+                        face: material(face_texture(face)),
                     }},
                 })
     # Armed: a looping native tick registers the trap with the beat (no script work while unpowered).
@@ -61,15 +60,15 @@ def block():
             'minecraft:light_emission': 1,
             # A permutation's custom components REPLACE the base list (documented; owner 2026-11-29: settings
             # could not be changed while powered), so the base component is repeated here.
-            'starstone:spike_trap': {},
-            'starstone:spike_trap_armed': {},
+            block_id: {},
+            f'{block_id}_armed': {},
         },
     })
     return {
         'format_version': '1.26.50',
         'minecraft:block': {
             'description': {
-                'identifier': BLOCK_ID,
+                'identifier': block_id,
                 'menu_category': {'category': 'items'},
                 'traits': {'minecraft:placement_position': {'enabled_states': ['minecraft:block_face']}},
                 'states': {'starstone:setting': list(SETTINGS), 'starstone:powered': [False, True]},
@@ -82,18 +81,32 @@ def block():
                 'minecraft:liquid_detection': {'detection_rules': [
                     {'liquid_type': 'water', 'can_contain_liquid': False, 'on_liquid_touches': 'blocking'}]},
                 'minecraft:map_color': [30, 40, 60],
-                'minecraft:loot': 'loot_tables/blocks/spike_trap.json',
+                'minecraft:loot': f'loot_tables/blocks/{block_id.split(":")[1]}.json',
                 'minecraft:geometry': 'minecraft:geometry.full_block',
                 'minecraft:redstone_conductivity': {'redstone_conductor': True},
-                'minecraft:material_instances': {'*': material(casing_texture(0, False))},
-                # Immovable: the display entity and the working face would part company on a push.
+                'minecraft:material_instances': {'*': material(casing(0, False))},
+                # Immovable: the spike display entity and the working face would part company on a push;
+                # the Flame Jet follows the Spike Trap so the two behave alike.
                 'minecraft:movable': {'movement_type': 'immovable'},
                 'minecraft:light_emission': 0,
-                'starstone:spike_trap': {},
+                block_id: {},
             },
             'permutations': permutations,
         },
     }
+
+
+def spike_trap():
+    return trap_block('starstone:spike_trap',
+                      lambda n, p: f'starstone:spike_trap_casing_{n}_{"on" if p else "off"}',
+                      lambda face: f'starstone:spike_trap_face_{FAMILY[face]}')
+
+
+def flame_jet():
+    # One round nozzle in the middle reads the same in every orientation: one face texture.
+    return trap_block('starstone:flame_jet',
+                      lambda n, p: f'starstone:flame_jet_casing_{n}_{"on" if p else "off"}',
+                      lambda face: 'starstone:flame_jet_face')
 
 
 def display_entity():
@@ -218,8 +231,77 @@ def spike_texture():
     return img
 
 
+# ---------------------------------------------------------------- flame jet
+
+# The jet: particles leave the nozzle along variable.direction (set by the script, a unit vector) and live
+# long enough to cover variable.reach cells (1 or 2) at FLAME_SPEED; a little spread and growth make a cone.
+FLAME_SPEED = 10       # blocks per second
+FLAME_SECONDS = 0.3    # how long the nozzle fires per strike
+
+
+def flame_particle():
+    spread = 'Math.random(-0.1, 0.1)'
+    return {
+        'format_version': '1.10.0',
+        'particle_effect': {
+            'description': {
+                'identifier': 'starstone:flame_jet',
+                'basic_render_parameters': {'material': 'particles_blend', 'texture': 'textures/particle/starstone_flame'},
+            },
+            'components': {
+                'minecraft:emitter_rate_steady': {'spawn_rate': 70, 'max_particles': 40},
+                'minecraft:emitter_lifetime_once': {'active_time': FLAME_SECONDS},
+                'minecraft:emitter_shape_point': {'direction': [
+                    f'variable.direction.x + {spread}', f'variable.direction.y + {spread}', f'variable.direction.z + {spread}']},
+                'minecraft:particle_lifetime_expression': {
+                    'max_lifetime': f'variable.reach / {FLAME_SPEED} + Math.random(0, 0.05)'},
+                'minecraft:particle_initial_speed': FLAME_SPEED,
+                'minecraft:particle_motion_dynamic': {},
+                'minecraft:particle_appearance_billboard': {
+                    'size': ['0.12 + 0.28 * variable.particle_age / variable.particle_lifetime',
+                             '0.12 + 0.28 * variable.particle_age / variable.particle_lifetime'],
+                    'facing_camera_mode': 'lookat_xyz',
+                    'uv': {'texture_width': 8, 'texture_height': 32, 'flipbook': {
+                        'base_UV': [0, 0], 'size_UV': [8, 8], 'step_UV': [0, 8], 'max_frame': 4,
+                        'stretch_to_lifetime': True, 'loop': False}},
+                },
+                'minecraft:particle_appearance_tinting': {'color': [
+                    1, 1, 1, '1 - Math.clamp((variable.particle_age / variable.particle_lifetime - 0.75) / 0.25, 0, 1)']},
+            },
+        },
+    }
+
+
+def flame_texture():
+    """4 frames of 8x8 top to bottom: white-yellow core, orange tongue, red wisp, grey smoke puff. Round blobs
+    with a hot centre; deterministic jitter on the rim."""
+    rng = random.Random(7)
+    frames = [  # (radius, ramp from centre to rim)
+        (2.6, [(255, 250, 210), (255, 226, 120), (255, 180, 60)]),
+        (3.3, [(255, 214, 110), (255, 150, 40), (226, 90, 24)]),
+        (3.6, [(250, 130, 40), (210, 70, 24), (150, 40, 20)]),
+        (3.8, [(110, 96, 90), (84, 74, 70), (60, 54, 52)]),
+    ]
+    img = Image.new('RGBA', (8, 32))
+    for f, (radius, ramp) in enumerate(frames):
+        for y in range(8):
+            for x in range(8):
+                r = ((x - 3.5) ** 2 + (y - 3.5) ** 2) ** 0.5 + rng.uniform(-0.35, 0.35)
+                if r > radius:
+                    continue
+                band = min(len(ramp) - 1, int(r / radius * len(ramp)))
+                alpha = 255 if r < radius - 0.8 else 170
+                img.putpixel((x, f * 8 + y), (*ramp[band], alpha))
+    return img
+
+
 def main():
-    write(BP / 'blocks' / 'spike_trap.json', block())
+    write(BP / 'blocks' / 'spike_trap.json', spike_trap())
+    write(BP / 'blocks' / 'flame_jet.json', flame_jet())
+    write(RP / 'particles' / 'flame_jet.json', flame_particle())
+    flame_out = RP / 'textures' / 'particle' / 'starstone_flame.png'
+    flame_out.parent.mkdir(parents=True, exist_ok=True)
+    flame_texture().save(flame_out)
     write(BP / 'entities' / 'spike_trap_display.json', display_entity())
     write(RP / 'entity' / 'spike_trap_display.entity.json', client_entity())
     write(RP / 'render_controllers' / 'spike_trap.render_controllers.json', render_controller())
@@ -228,7 +310,8 @@ def main():
     out = RP / 'textures' / 'entity' / 'spike_trap.png'
     out.parent.mkdir(parents=True, exist_ok=True)
     spike_texture().save(out)
-    print('wrote Spike Trap block, display entity, model, animations and spike texture')
+    print('wrote Spike Trap and Flame Jet blocks, spike display entity, model, animations, spike texture, '
+          'flame particle and flame texture')
 
 
 if __name__ == '__main__':

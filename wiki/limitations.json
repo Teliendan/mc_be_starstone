@@ -3,11 +3,11 @@
     "evidence": [
       {
         "path": "docs/SURVIVAL.md",
-        "sha256": "47e123c804c77291a64b924e0a5bd10d36bebfbce4aaf59f0f7737f83725ab11"
+        "sha256": "22e378ca663f0f69231f5609c3b1b68c611d29a8a131d533aeb6e0b9a02c840c"
       },
       {
         "path": "docs/VANILLA_PARITY.md",
-        "sha256": "ccc52b73fee87b36306feffd3e90ad8ecc59115e515839adf9ccb039ec5fd4bb"
+        "sha256": "7ee01e99c8063574c02893586880bf57aa385b9d78c033d5aebac89fe24504d7"
       },
       {
         "path": "starstone_bp/scripts/blockKeys.js",
@@ -31,7 +31,7 @@
       },
       {
         "path": "starstone_bp/scripts/constants.js",
-        "sha256": "817c18186ac8f1337290f3924ee380ab6d70db9a18e5fe797bcad441b8899b8b"
+        "sha256": "3a1831077751e8fc3f74fc53ea17e9e7d9c7540788e7c9f10b628c3c2a0f00cb"
       },
       {
         "path": "starstone_bp/scripts/cornerTopology.js",
@@ -43,7 +43,7 @@
       },
       {
         "path": "starstone_bp/scripts/electricalBlocks.js",
-        "sha256": "4f15178c1ee12a3223238e4c6a2623c7726d05351958e3938b1438b556a7c60f"
+        "sha256": "88f2ebf1761250e7abfab7c4055dbb82ede97e04e3ed9853d7446f3889dcb7cc"
       },
       {
         "path": "starstone_bp/scripts/generatorComponent.js",
@@ -107,7 +107,7 @@
       },
       {
         "path": "starstone_bp/scripts/powerPropagation.js",
-        "sha256": "4709c6f72f9533ed742cd36d1a853c7e80ecba2987f0e8f72a0aa0af534525e4"
+        "sha256": "9c5044ea193ff1e9141fd9752eb8a478cea280a653a884b1dc90def37070ba8f"
       },
       {
         "path": "starstone_bp/scripts/redstoneAdapters.js",
@@ -123,7 +123,7 @@
       },
       {
         "path": "starstone_bp/scripts/support.js",
-        "sha256": "4fbd9b38f83e9d266ed8b77f5cf1e514a5c04685882bb4000e93571a6d651e3b"
+        "sha256": "47b2a57e9e58f8d8e3f6310a1ca1b13910a25558c67a43394427390d5fa80142"
       },
       {
         "path": "starstone_bp/scripts/supportPolicy.js",
@@ -146,11 +146,11 @@
     "evidence": [
       {
         "path": "docs/SURVIVAL.md",
-        "sha256": "47e123c804c77291a64b924e0a5bd10d36bebfbce4aaf59f0f7737f83725ab11"
+        "sha256": "22e378ca663f0f69231f5609c3b1b68c611d29a8a131d533aeb6e0b9a02c840c"
       },
       {
         "path": "docs/VANILLA_PARITY.md",
-        "sha256": "ccc52b73fee87b36306feffd3e90ad8ecc59115e515839adf9ccb039ec5fd4bb"
+        "sha256": "7ee01e99c8063574c02893586880bf57aa385b9d78c033d5aebac89fe24504d7"
       },
       {
         "path": "starstone_bp/blocks/ore.json",

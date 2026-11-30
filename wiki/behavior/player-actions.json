@@ -3,15 +3,15 @@
     "evidence": [
       {
         "path": "docs/DESIGN.md",
-        "sha256": "c0c562152cda3cfc713fbf35a60ce3ee26876c64de73cd1ebdfbdef6fb9e18d4"
+        "sha256": "eac59f1e1540efa3123ef84db934dcb2a520a37904dd48513cdd40ec8c70b351"
       },
       {
         "path": "docs/SURVIVAL.md",
-        "sha256": "47e123c804c77291a64b924e0a5bd10d36bebfbce4aaf59f0f7737f83725ab11"
+        "sha256": "22e378ca663f0f69231f5609c3b1b68c611d29a8a131d533aeb6e0b9a02c840c"
       },
       {
         "path": "docs/VANILLA_PARITY.md",
-        "sha256": "ccc52b73fee87b36306feffd3e90ad8ecc59115e515839adf9ccb039ec5fd4bb"
+        "sha256": "7ee01e99c8063574c02893586880bf57aa385b9d78c033d5aebac89fe24504d7"
       },
       {
         "path": "starstone_bp/blocks/cable.json",
@@ -30,11 +30,11 @@
     "evidence": [
       {
         "path": "docs/SURVIVAL.md",
-        "sha256": "47e123c804c77291a64b924e0a5bd10d36bebfbce4aaf59f0f7737f83725ab11"
+        "sha256": "22e378ca663f0f69231f5609c3b1b68c611d29a8a131d533aeb6e0b9a02c840c"
       },
       {
         "path": "docs/VANILLA_PARITY.md",
-        "sha256": "ccc52b73fee87b36306feffd3e90ad8ecc59115e515839adf9ccb039ec5fd4bb"
+        "sha256": "7ee01e99c8063574c02893586880bf57aa385b9d78c033d5aebac89fe24504d7"
       },
       {
         "path": "starstone_bp/items/compressed_dust.json",
@@ -49,11 +49,11 @@
     "evidence": [
       {
         "path": "docs/SURVIVAL.md",
-        "sha256": "47e123c804c77291a64b924e0a5bd10d36bebfbce4aaf59f0f7737f83725ab11"
+        "sha256": "22e378ca663f0f69231f5609c3b1b68c611d29a8a131d533aeb6e0b9a02c840c"
       },
       {
         "path": "docs/VANILLA_PARITY.md",
-        "sha256": "ccc52b73fee87b36306feffd3e90ad8ecc59115e515839adf9ccb039ec5fd4bb"
+        "sha256": "7ee01e99c8063574c02893586880bf57aa385b9d78c033d5aebac89fe24504d7"
       },
       {
         "path": "starstone_bp/items/crystal.json",
@@ -68,11 +68,11 @@
     "evidence": [
       {
         "path": "docs/SURVIVAL.md",
-        "sha256": "47e123c804c77291a64b924e0a5bd10d36bebfbce4aaf59f0f7737f83725ab11"
+        "sha256": "22e378ca663f0f69231f5609c3b1b68c611d29a8a131d533aeb6e0b9a02c840c"
       },
       {
         "path": "docs/VANILLA_PARITY.md",
-        "sha256": "ccc52b73fee87b36306feffd3e90ad8ecc59115e515839adf9ccb039ec5fd4bb"
+        "sha256": "7ee01e99c8063574c02893586880bf57aa385b9d78c033d5aebac89fe24504d7"
       },
       {
         "path": "starstone_bp/items/dust.json",
@@ -87,15 +87,15 @@
     "evidence": [
       {
         "path": "docs/DESIGN.md",
-        "sha256": "c0c562152cda3cfc713fbf35a60ce3ee26876c64de73cd1ebdfbdef6fb9e18d4"
+        "sha256": "eac59f1e1540efa3123ef84db934dcb2a520a37904dd48513cdd40ec8c70b351"
       },
       {
         "path": "docs/SURVIVAL.md",
-        "sha256": "47e123c804c77291a64b924e0a5bd10d36bebfbce4aaf59f0f7737f83725ab11"
+        "sha256": "22e378ca663f0f69231f5609c3b1b68c611d29a8a131d533aeb6e0b9a02c840c"
       },
       {
         "path": "docs/VANILLA_PARITY.md",
-        "sha256": "ccc52b73fee87b36306feffd3e90ad8ecc59115e515839adf9ccb039ec5fd4bb"
+        "sha256": "7ee01e99c8063574c02893586880bf57aa385b9d78c033d5aebac89fe24504d7"
       },
       {
         "path": "starstone_bp/blocks/inner_corner.json",
@@ -114,15 +114,15 @@
     "evidence": [
       {
         "path": "docs/DESIGN.md",
-        "sha256": "c0c562152cda3cfc713fbf35a60ce3ee26876c64de73cd1ebdfbdef6fb9e18d4"
+        "sha256": "eac59f1e1540efa3123ef84db934dcb2a520a37904dd48513cdd40ec8c70b351"
       },
       {
         "path": "docs/SURVIVAL.md",
-        "sha256": "47e123c804c77291a64b924e0a5bd10d36bebfbce4aaf59f0f7737f83725ab11"
+        "sha256": "22e378ca663f0f69231f5609c3b1b68c611d29a8a131d533aeb6e0b9a02c840c"
       },
       {
         "path": "docs/VANILLA_PARITY.md",
-        "sha256": "ccc52b73fee87b36306feffd3e90ad8ecc59115e515839adf9ccb039ec5fd4bb"
+        "sha256": "7ee01e99c8063574c02893586880bf57aa385b9d78c033d5aebac89fe24504d7"
       },
       {
         "path": "starstone_bp/blocks/bridge.json",
@@ -137,15 +137,15 @@
     "evidence": [
       {
         "path": "docs/DESIGN.md",
-        "sha256": "c0c562152cda3cfc713fbf35a60ce3ee26876c64de73cd1ebdfbdef6fb9e18d4"
+        "sha256": "eac59f1e1540efa3123ef84db934dcb2a520a37904dd48513cdd40ec8c70b351"
       },
       {
         "path": "docs/SURVIVAL.md",
-        "sha256": "47e123c804c77291a64b924e0a5bd10d36bebfbce4aaf59f0f7737f83725ab11"
+        "sha256": "22e378ca663f0f69231f5609c3b1b68c611d29a8a131d533aeb6e0b9a02c840c"
       },
       {
         "path": "docs/VANILLA_PARITY.md",
-        "sha256": "ccc52b73fee87b36306feffd3e90ad8ecc59115e515839adf9ccb039ec5fd4bb"
+        "sha256": "7ee01e99c8063574c02893586880bf57aa385b9d78c033d5aebac89fe24504d7"
       },
       {
         "path": "starstone_bp/blocks/conduit.json",
@@ -168,15 +168,15 @@
     "evidence": [
       {
         "path": "docs/DESIGN.md",
-        "sha256": "c0c562152cda3cfc713fbf35a60ce3ee26876c64de73cd1ebdfbdef6fb9e18d4"
+        "sha256": "eac59f1e1540efa3123ef84db934dcb2a520a37904dd48513cdd40ec8c70b351"
       },
       {
         "path": "docs/SURVIVAL.md",
-        "sha256": "47e123c804c77291a64b924e0a5bd10d36bebfbce4aaf59f0f7737f83725ab11"
+        "sha256": "22e378ca663f0f69231f5609c3b1b68c611d29a8a131d533aeb6e0b9a02c840c"
       },
       {
         "path": "docs/VANILLA_PARITY.md",
-        "sha256": "ccc52b73fee87b36306feffd3e90ad8ecc59115e515839adf9ccb039ec5fd4bb"
+        "sha256": "7ee01e99c8063574c02893586880bf57aa385b9d78c033d5aebac89fe24504d7"
       },
       {
         "path": "starstone_bp/blocks/generator.json",
@@ -199,15 +199,15 @@
     "evidence": [
       {
         "path": "docs/DESIGN.md",
-        "sha256": "c0c562152cda3cfc713fbf35a60ce3ee26876c64de73cd1ebdfbdef6fb9e18d4"
+        "sha256": "eac59f1e1540efa3123ef84db934dcb2a520a37904dd48513cdd40ec8c70b351"
       },
       {
         "path": "docs/SURVIVAL.md",
-        "sha256": "47e123c804c77291a64b924e0a5bd10d36bebfbce4aaf59f0f7737f83725ab11"
+        "sha256": "22e378ca663f0f69231f5609c3b1b68c611d29a8a131d533aeb6e0b9a02c840c"
       },
       {
         "path": "docs/VANILLA_PARITY.md",
-        "sha256": "ccc52b73fee87b36306feffd3e90ad8ecc59115e515839adf9ccb039ec5fd4bb"
+        "sha256": "7ee01e99c8063574c02893586880bf57aa385b9d78c033d5aebac89fe24504d7"
       },
       {
         "path": "starstone_bp/blocks/lamp.json",
@@ -222,11 +222,11 @@
     "evidence": [
       {
         "path": "docs/SURVIVAL.md",
-        "sha256": "47e123c804c77291a64b924e0a5bd10d36bebfbce4aaf59f0f7737f83725ab11"
+        "sha256": "22e378ca663f0f69231f5609c3b1b68c611d29a8a131d533aeb6e0b9a02c840c"
       },
       {
         "path": "docs/VANILLA_PARITY.md",
-        "sha256": "ccc52b73fee87b36306feffd3e90ad8ecc59115e515839adf9ccb039ec5fd4bb"
+        "sha256": "7ee01e99c8063574c02893586880bf57aa385b9d78c033d5aebac89fe24504d7"
       },
       {
         "path": "starstone_bp/blocks/ore.json",
@@ -241,15 +241,15 @@
     "evidence": [
       {
         "path": "docs/DESIGN.md",
-        "sha256": "c0c562152cda3cfc713fbf35a60ce3ee26876c64de73cd1ebdfbdef6fb9e18d4"
+        "sha256": "eac59f1e1540efa3123ef84db934dcb2a520a37904dd48513cdd40ec8c70b351"
       },
       {
         "path": "docs/SURVIVAL.md",
-        "sha256": "47e123c804c77291a64b924e0a5bd10d36bebfbce4aaf59f0f7737f83725ab11"
+        "sha256": "22e378ca663f0f69231f5609c3b1b68c611d29a8a131d533aeb6e0b9a02c840c"
       },
       {
         "path": "docs/VANILLA_PARITY.md",
-        "sha256": "ccc52b73fee87b36306feffd3e90ad8ecc59115e515839adf9ccb039ec5fd4bb"
+        "sha256": "7ee01e99c8063574c02893586880bf57aa385b9d78c033d5aebac89fe24504d7"
       },
       {
         "path": "starstone_bp/blocks/redstone_input.json",
@@ -268,15 +268,15 @@
     "evidence": [
       {
         "path": "docs/DESIGN.md",
-        "sha256": "c0c562152cda3cfc713fbf35a60ce3ee26876c64de73cd1ebdfbdef6fb9e18d4"
+        "sha256": "eac59f1e1540efa3123ef84db934dcb2a520a37904dd48513cdd40ec8c70b351"
       },
       {
         "path": "docs/SURVIVAL.md",
-        "sha256": "47e123c804c77291a64b924e0a5bd10d36bebfbce4aaf59f0f7737f83725ab11"
+        "sha256": "22e378ca663f0f69231f5609c3b1b68c611d29a8a131d533aeb6e0b9a02c840c"
       },
       {
         "path": "docs/VANILLA_PARITY.md",
-        "sha256": "ccc52b73fee87b36306feffd3e90ad8ecc59115e515839adf9ccb039ec5fd4bb"
+        "sha256": "7ee01e99c8063574c02893586880bf57aa385b9d78c033d5aebac89fe24504d7"
       },
       {
         "path": "starstone_bp/blocks/redstone_output.json",
@@ -295,7 +295,7 @@
     "evidence": [
       {
         "path": "starstone_bp/scripts/electricalBlocks.js",
-        "sha256": "4f15178c1ee12a3223238e4c6a2623c7726d05351958e3938b1438b556a7c60f"
+        "sha256": "88f2ebf1761250e7abfab7c4055dbb82ede97e04e3ed9853d7446f3889dcb7cc"
       },
       {
         "path": "starstone_bp/scripts/generatorComponent.js",
@@ -310,7 +310,7 @@
     "evidence": [
       {
         "path": "starstone_bp/scripts/electricalBlocks.js",
-        "sha256": "4f15178c1ee12a3223238e4c6a2623c7726d05351958e3938b1438b556a7c60f"
+        "sha256": "88f2ebf1761250e7abfab7c4055dbb82ede97e04e3ed9853d7446f3889dcb7cc"
       },
       {
         "path": "starstone_bp/scripts/cableTopology.js",
@@ -329,7 +329,7 @@
     "evidence": [
       {
         "path": "starstone_bp/scripts/electricalBlocks.js",
-        "sha256": "4f15178c1ee12a3223238e4c6a2623c7726d05351958e3938b1438b556a7c60f"
+        "sha256": "88f2ebf1761250e7abfab7c4055dbb82ede97e04e3ed9853d7446f3889dcb7cc"
       },
       {
         "path": "starstone_bp/scripts/cableTopology.js",
@@ -337,7 +337,7 @@
       },
       {
         "path": "starstone_bp/scripts/support.js",
-        "sha256": "4fbd9b38f83e9d266ed8b77f5cf1e514a5c04685882bb4000e93571a6d651e3b"
+        "sha256": "47b2a57e9e58f8d8e3f6310a1ca1b13910a25558c67a43394427390d5fa80142"
       }
     ],
     "featureId": "starstone:network",
@@ -368,7 +368,7 @@
       },
       {
         "path": "starstone_bp/scripts/constants.js",
-        "sha256": "817c18186ac8f1337290f3924ee380ab6d70db9a18e5fe797bcad441b8899b8b"
+        "sha256": "3a1831077751e8fc3f74fc53ea17e9e7d9c7540788e7c9f10b628c3c2a0f00cb"
       },
       {
         "path": "starstone_bp/scripts/cornerTopology.js",
@@ -380,7 +380,7 @@
       },
       {
         "path": "starstone_bp/scripts/electricalBlocks.js",
-        "sha256": "4f15178c1ee12a3223238e4c6a2623c7726d05351958e3938b1438b556a7c60f"
+        "sha256": "88f2ebf1761250e7abfab7c4055dbb82ede97e04e3ed9853d7446f3889dcb7cc"
       },
       {
         "path": "starstone_bp/scripts/generatorComponent.js",
@@ -444,7 +444,7 @@
       },
       {
         "path": "starstone_bp/scripts/powerPropagation.js",
-        "sha256": "4709c6f72f9533ed742cd36d1a853c7e80ecba2987f0e8f72a0aa0af534525e4"
+        "sha256": "9c5044ea193ff1e9141fd9752eb8a478cea280a653a884b1dc90def37070ba8f"
       },
       {
         "path": "starstone_bp/scripts/redstoneAdapters.js",
@@ -460,7 +460,7 @@
       },
       {
         "path": "starstone_bp/scripts/support.js",
-        "sha256": "4fbd9b38f83e9d266ed8b77f5cf1e514a5c04685882bb4000e93571a6d651e3b"
+        "sha256": "47b2a57e9e58f8d8e3f6310a1ca1b13910a25558c67a43394427390d5fa80142"
       },
       {
         "path": "starstone_bp/scripts/supportPolicy.js",
@@ -483,11 +483,11 @@
     "evidence": [
       {
         "path": "docs/DESIGN.md",
-        "sha256": "c0c562152cda3cfc713fbf35a60ce3ee26876c64de73cd1ebdfbdef6fb9e18d4"
+        "sha256": "eac59f1e1540efa3123ef84db934dcb2a520a37904dd48513cdd40ec8c70b351"
       },
       {
         "path": "docs/SURVIVAL.md",
-        "sha256": "47e123c804c77291a64b924e0a5bd10d36bebfbce4aaf59f0f7737f83725ab11"
+        "sha256": "22e378ca663f0f69231f5609c3b1b68c611d29a8a131d533aeb6e0b9a02c840c"
       },
       {
         "path": "starstone_bp/blocks/spike_trap.json",
@@ -495,7 +495,7 @@
       },
       {
         "path": "starstone_bp/scripts/timedDevices.js",
-        "sha256": "44efa7e8f23e811551fb94b1ad75f77c5ed9fa6f746351c7ba0458cb44605495"
+        "sha256": "966e085f6bb3cebac9e84330ce36a3e440e2fcb05eb86efc2e9a5d6d84cc1f19"
       },
       {
         "path": "starstone_bp/scripts/damageStep.js",
@@ -514,11 +514,11 @@
     "evidence": [
       {
         "path": "docs/DESIGN.md",
-        "sha256": "c0c562152cda3cfc713fbf35a60ce3ee26876c64de73cd1ebdfbdef6fb9e18d4"
+        "sha256": "eac59f1e1540efa3123ef84db934dcb2a520a37904dd48513cdd40ec8c70b351"
       },
       {
         "path": "docs/SURVIVAL.md",
-        "sha256": "47e123c804c77291a64b924e0a5bd10d36bebfbce4aaf59f0f7737f83725ab11"
+        "sha256": "22e378ca663f0f69231f5609c3b1b68c611d29a8a131d533aeb6e0b9a02c840c"
       },
       {
         "path": "starstone_bp/blocks/spike_trap.json",
@@ -526,7 +526,7 @@
       },
       {
         "path": "starstone_bp/scripts/timedDevices.js",
-        "sha256": "44efa7e8f23e811551fb94b1ad75f77c5ed9fa6f746351c7ba0458cb44605495"
+        "sha256": "966e085f6bb3cebac9e84330ce36a3e440e2fcb05eb86efc2e9a5d6d84cc1f19"
       },
       {
         "path": "starstone_bp/scripts/damageStep.js",
@@ -545,11 +545,11 @@
     "evidence": [
       {
         "path": "docs/DESIGN.md",
-        "sha256": "c0c562152cda3cfc713fbf35a60ce3ee26876c64de73cd1ebdfbdef6fb9e18d4"
+        "sha256": "eac59f1e1540efa3123ef84db934dcb2a520a37904dd48513cdd40ec8c70b351"
       },
       {
         "path": "docs/SURVIVAL.md",
-        "sha256": "47e123c804c77291a64b924e0a5bd10d36bebfbce4aaf59f0f7737f83725ab11"
+        "sha256": "22e378ca663f0f69231f5609c3b1b68c611d29a8a131d533aeb6e0b9a02c840c"
       },
       {
         "path": "starstone_bp/blocks/spike_trap.json",
@@ -557,7 +557,7 @@
       },
       {
         "path": "starstone_bp/scripts/timedDevices.js",
-        "sha256": "44efa7e8f23e811551fb94b1ad75f77c5ed9fa6f746351c7ba0458cb44605495"
+        "sha256": "966e085f6bb3cebac9e84330ce36a3e440e2fcb05eb86efc2e9a5d6d84cc1f19"
       },
       {
         "path": "starstone_bp/scripts/damageStep.js",
@@ -576,11 +576,11 @@
     "evidence": [
       {
         "path": "docs/DESIGN.md",
-        "sha256": "c0c562152cda3cfc713fbf35a60ce3ee26876c64de73cd1ebdfbdef6fb9e18d4"
+        "sha256": "eac59f1e1540efa3123ef84db934dcb2a520a37904dd48513cdd40ec8c70b351"
       },
       {
         "path": "docs/SURVIVAL.md",
-        "sha256": "47e123c804c77291a64b924e0a5bd10d36bebfbce4aaf59f0f7737f83725ab11"
+        "sha256": "22e378ca663f0f69231f5609c3b1b68c611d29a8a131d533aeb6e0b9a02c840c"
       },
       {
         "path": "starstone_bp/blocks/spike_trap.json",
@@ -588,7 +588,7 @@
       },
       {
         "path": "starstone_bp/scripts/timedDevices.js",
-        "sha256": "44efa7e8f23e811551fb94b1ad75f77c5ed9fa6f746351c7ba0458cb44605495"
+        "sha256": "966e085f6bb3cebac9e84330ce36a3e440e2fcb05eb86efc2e9a5d6d84cc1f19"
       },
       {
         "path": "starstone_bp/scripts/damageStep.js",
@@ -602,6 +602,146 @@
     "featureId": "starstone:spike_trap",
     "id": "starstone:spike_trap/experience",
     "text": "Mobs killed by a trap drop experience and the loot only a player kill gives when a Starstone Generator powers its network: the kill counts for the player who last switched on a generator that is still on in that network (placing one counts), while that player is online. Looting on that player's held weapon applies, and struck mobs turn on that player, as with a thrown trident. A network powered only through a Starstone Redstone Input gives drops but no experience."
+  },
+  {
+    "evidence": [
+      {
+        "path": "docs/DESIGN.md",
+        "sha256": "eac59f1e1540efa3123ef84db934dcb2a520a37904dd48513cdd40ec8c70b351"
+      },
+      {
+        "path": "docs/SURVIVAL.md",
+        "sha256": "22e378ca663f0f69231f5609c3b1b68c611d29a8a131d533aeb6e0b9a02c840c"
+      },
+      {
+        "path": "starstone_bp/blocks/flame_jet.json",
+        "sha256": "09c8f7d30e684b92b6d153bed057404e51f232488c2526f70c3391702e19dc5e"
+      },
+      {
+        "path": "starstone_bp/recipes/flame_jet.json",
+        "sha256": "c10deb0edce46fa2f8984d71296af854ca866dbe88ec330a5b25d5a315761992"
+      },
+      {
+        "path": "starstone_bp/scripts/timedDevices.js",
+        "sha256": "966e085f6bb3cebac9e84330ce36a3e440e2fcb05eb86efc2e9a5d6d84cc1f19"
+      },
+      {
+        "path": "starstone_bp/scripts/damageStep.js",
+        "sha256": "d2983730d0f5601421058890762843da3fa7ba4441520fd93d5c19550f65b3a7"
+      },
+      {
+        "path": "starstone_bp/scripts/killCredit.js",
+        "sha256": "eb63000104392cc3310eaaf8182bf4c4327556b6ac9a75a9e68795918314dcb5"
+      }
+    ],
+    "featureId": "starstone:flame_jet",
+    "id": "starstone:flame_jet/use",
+    "text": "A trap block that shoots a jet of fire up to two blocks out of one face. The nozzle face is the face you click when you place it. Connect power to any of its other faces: while its network has power it fires on a steady beat, and it stops when the power goes off. Each burst deals {{starstone:flame_jet/damage}} damage and sets on fire for {{starstone:flame_jet/fire}} seconds every mob and player in the flame, including you, other players, pets and villagers. Mobs that cannot burn, such as blazes and striders, and anyone with Fire Resistance take no harm. Flame Jets and Spike Traps aimed at the same space hit together as one stronger blow."
+  },
+  {
+    "evidence": [
+      {
+        "path": "docs/DESIGN.md",
+        "sha256": "eac59f1e1540efa3123ef84db934dcb2a520a37904dd48513cdd40ec8c70b351"
+      },
+      {
+        "path": "docs/SURVIVAL.md",
+        "sha256": "22e378ca663f0f69231f5609c3b1b68c611d29a8a131d533aeb6e0b9a02c840c"
+      },
+      {
+        "path": "starstone_bp/blocks/flame_jet.json",
+        "sha256": "09c8f7d30e684b92b6d153bed057404e51f232488c2526f70c3391702e19dc5e"
+      },
+      {
+        "path": "starstone_bp/recipes/flame_jet.json",
+        "sha256": "c10deb0edce46fa2f8984d71296af854ca866dbe88ec330a5b25d5a315761992"
+      },
+      {
+        "path": "starstone_bp/scripts/timedDevices.js",
+        "sha256": "966e085f6bb3cebac9e84330ce36a3e440e2fcb05eb86efc2e9a5d6d84cc1f19"
+      },
+      {
+        "path": "starstone_bp/scripts/damageStep.js",
+        "sha256": "d2983730d0f5601421058890762843da3fa7ba4441520fd93d5c19550f65b3a7"
+      },
+      {
+        "path": "starstone_bp/scripts/killCredit.js",
+        "sha256": "eb63000104392cc3310eaaf8182bf4c4327556b6ac9a75a9e68795918314dcb5"
+      }
+    ],
+    "featureId": "starstone:flame_jet",
+    "id": "starstone:flame_jet/settings",
+    "text": "Use any face of the jet except the nozzle face to change its setting, exactly as on the Starstone Spike Trap: three speeds, one burst every {{starstone:spike_trap/quick}}, {{starstone:spike_trap/normal}} or {{starstone:spike_trap/slow}} seconds, in two timings, magenta and yellow, shown by the same corner lights. Jets and traps with the same setting fire together. Sneak to place blocks against the jet instead."
+  },
+  {
+    "evidence": [
+      {
+        "path": "docs/DESIGN.md",
+        "sha256": "eac59f1e1540efa3123ef84db934dcb2a520a37904dd48513cdd40ec8c70b351"
+      },
+      {
+        "path": "docs/SURVIVAL.md",
+        "sha256": "22e378ca663f0f69231f5609c3b1b68c611d29a8a131d533aeb6e0b9a02c840c"
+      },
+      {
+        "path": "starstone_bp/blocks/flame_jet.json",
+        "sha256": "09c8f7d30e684b92b6d153bed057404e51f232488c2526f70c3391702e19dc5e"
+      },
+      {
+        "path": "starstone_bp/recipes/flame_jet.json",
+        "sha256": "c10deb0edce46fa2f8984d71296af854ca866dbe88ec330a5b25d5a315761992"
+      },
+      {
+        "path": "starstone_bp/scripts/timedDevices.js",
+        "sha256": "966e085f6bb3cebac9e84330ce36a3e440e2fcb05eb86efc2e9a5d6d84cc1f19"
+      },
+      {
+        "path": "starstone_bp/scripts/damageStep.js",
+        "sha256": "d2983730d0f5601421058890762843da3fa7ba4441520fd93d5c19550f65b3a7"
+      },
+      {
+        "path": "starstone_bp/scripts/killCredit.js",
+        "sha256": "eb63000104392cc3310eaaf8182bf4c4327556b6ac9a75a9e68795918314dcb5"
+      }
+    ],
+    "featureId": "starstone:flame_jet",
+    "id": "starstone:flame_jet/front",
+    "text": "The flame burns away flowers, grass, torches and crops in its path without dropping them, and goes on through. Any other block stops it, so a block right in front of the nozzle stops it completely. Water puts the flame out: it does not fire underwater. The flame never sets blocks on fire, and items on the ground are not burnt. Cables and parts in front of the nozzle face do not connect to the jet."
+  },
+  {
+    "evidence": [
+      {
+        "path": "docs/DESIGN.md",
+        "sha256": "eac59f1e1540efa3123ef84db934dcb2a520a37904dd48513cdd40ec8c70b351"
+      },
+      {
+        "path": "docs/SURVIVAL.md",
+        "sha256": "22e378ca663f0f69231f5609c3b1b68c611d29a8a131d533aeb6e0b9a02c840c"
+      },
+      {
+        "path": "starstone_bp/blocks/flame_jet.json",
+        "sha256": "09c8f7d30e684b92b6d153bed057404e51f232488c2526f70c3391702e19dc5e"
+      },
+      {
+        "path": "starstone_bp/recipes/flame_jet.json",
+        "sha256": "c10deb0edce46fa2f8984d71296af854ca866dbe88ec330a5b25d5a315761992"
+      },
+      {
+        "path": "starstone_bp/scripts/timedDevices.js",
+        "sha256": "966e085f6bb3cebac9e84330ce36a3e440e2fcb05eb86efc2e9a5d6d84cc1f19"
+      },
+      {
+        "path": "starstone_bp/scripts/damageStep.js",
+        "sha256": "d2983730d0f5601421058890762843da3fa7ba4441520fd93d5c19550f65b3a7"
+      },
+      {
+        "path": "starstone_bp/scripts/killCredit.js",
+        "sha256": "eb63000104392cc3310eaaf8182bf4c4327556b6ac9a75a9e68795918314dcb5"
+      }
+    ],
+    "featureId": "starstone:flame_jet",
+    "id": "starstone:flame_jet/experience",
+    "text": "Kills count as for the Starstone Spike Trap: when a Starstone Generator powers the network, mobs drop experience and the loot only a player kill gives, for the player who last switched on a generator that is still on in that network, while that player is online. Mobs that burn to death drop cooked meat."
   },
   {
     "evidence": [

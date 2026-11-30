@@ -18,7 +18,7 @@ import {
     STATE_BLOCK_FACE, STATE_CONNECTIONS, STATE_POWERED,
     STATE_POWERED_NS, STATE_POWERED_EW, STATE_AXIS, STATE_ENABLED,
     KIND_CABLE, KIND_INNER_CORNER, KIND_BRIDGE, KIND_CONDUIT, KIND_SOURCE, KIND_CONSUMER, KIND_ADAPTER_IN, KIND_ADAPTER_OUT,
-    KIND_MACHINE, GENERATOR_ID, BRIDGE_ID, SPIKE_TRAP_ID, mountFaceOf
+    KIND_MACHINE, GENERATOR_ID, BRIDGE_ID, MACHINE_IDS, mountFaceOf
 } from "./constants.js";
 
 import { worldOffset, supportOffset } from "./surfaceFrame.js";
@@ -217,11 +217,11 @@ function supportIsGenerator(support) {
     }
 }
 
-// True when a Spike Trap backs the element through a face other than its working face.
+// True when a timed device (Spike Trap, Flame Jet) backs the element through a face other than its working face.
 // mountFace is the support face the element sits on (support -> element direction).
 function supportIsMachineContact(support, mountFace) {
     try {
-        return Boolean(support) && support.isValid && support.type && support.type.id === SPIKE_TRAP_ID &&
+        return Boolean(support) && support.isValid && support.type && MACHINE_IDS.has(support.type.id) &&
             support.permutation.getState(STATE_BLOCK_FACE) !== mountFace;
     } catch {
         return false;

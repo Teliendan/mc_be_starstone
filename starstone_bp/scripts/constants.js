@@ -21,6 +21,9 @@ export const REDSTONE_INPUT_ID = "starstone:redstone_input";
 export const REDSTONE_OUTPUT_ID = "starstone:redstone_output";
 export const SPIKE_TRAP_ID = "starstone:spike_trap";
 export const SPIKE_DISPLAY_ID = "starstone:spike_trap_display";
+export const FLAME_JET_ID = "starstone:flame_jet";
+// Full-cube timed devices (docs/DESIGN.md "Timed devices"): kind "machine", contacts on all but the working face.
+export const MACHINE_IDS = new Set([SPIKE_TRAP_ID, FLAME_JET_ID]);
 // Neon letters (optional pack starstone_letters_bp, docs/NEON-LETTERS.md): a plain Starstone-blue block and a
 // hidden dyed block per glyph, both flat consumers like the Lamp. Their ids exist only when that pack is on, so
 // engine filters (event blockTypes, getBlocks includeTypes) must use presentIds(), never these lists directly.
@@ -39,7 +42,7 @@ export const KIND_SOURCE = "source";
 export const KIND_CONSUMER = "consumer";
 export const KIND_ADAPTER_IN = "adapter-in";
 export const KIND_ADAPTER_OUT = "adapter-out";
-// A full-cube consumer (Spike Trap): no mount face, contacts on every face but its working face.
+// A full-cube consumer (Spike Trap, Flame Jet): no mount face, contacts on every face but its working face.
 export const KIND_MACHINE = "machine";
 
 // Map a block id to its descriptor kind.
@@ -53,7 +56,8 @@ export const KIND_BY_ID = {
     [LAMP_ID]: KIND_CONSUMER,
     [REDSTONE_INPUT_ID]: KIND_ADAPTER_IN,
     [REDSTONE_OUTPUT_ID]: KIND_ADAPTER_OUT,
-    [SPIKE_TRAP_ID]: KIND_MACHINE
+    [SPIKE_TRAP_ID]: KIND_MACHINE,
+    [FLAME_JET_ID]: KIND_MACHINE
 };
 // Block ids of the core pack only: always registered, safe in engine filters.
 export const CORE_ELECTRICAL_IDS = Object.keys(KIND_BY_ID);

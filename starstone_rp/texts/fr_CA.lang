@@ -41,6 +41,7 @@ starstone.message.corner.support=[Starstone] L’angle intérieur doit s’appuy
 pack.name=Starstone — Pack de ressources
 pack.description=v0.5.0 · Pack de ressources de Starstone : textures, modèles et textes.
 tile.starstone:spike_trap.name=Piège à pointes de Starstone
+tile.starstone:flame_jet.name=Lance-flammes de Starstone
 entity.starstone:spike_trap_display.name=Pointes
 tile.starstone:neon_a.name=Lettre néon A
 tile.starstone:neon_a_dyed.name=Lettre néon A

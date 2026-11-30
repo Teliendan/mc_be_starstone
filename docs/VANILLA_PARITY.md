@@ -42,6 +42,10 @@ study, probe notes): git `08a2e65` and earlier. Counterparts: redstone ore, lamp
   in the network (XP, player-kill drops, looting, retaliation, like a thrown trident); redstone-only networks
   credit nobody. Same-tick hits from several traps combine into one hit (vanilla would swallow all but one).
   Spikes pop blocks water would wash away or flow into (with drops). The trap is immovable by pistons.
+- 2026-11-30 (Flame Jet, DESIGN.md): the same credit and combined hit. The flame burns the spikes' pop class
+  without drops (vanilla fire leaves none) but never places fire or ignites blocks; water, lava and waterlogged
+  blocks quench it. Fire immune mobs and Fire Resistance take no burn and no hit; dropped items are not burnt.
+  Immovable by pistons like the Spike Trap.
 
 ## Known limits
 

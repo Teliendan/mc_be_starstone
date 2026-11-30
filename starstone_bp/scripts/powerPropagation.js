@@ -37,7 +37,7 @@ import {
     LAMP_ID,
     REDSTONE_INPUT_ID,
     REDSTONE_OUTPUT_ID,
-    SPIKE_TRAP_ID,
+    MACHINE_IDS,
     NEON_IDS,
     LANE_NS,
     LANE_EW,
@@ -52,7 +52,7 @@ const TAG = "[Starstone]";
 // Blocks that actually own a Starstone visual power state and may be written here. The
 // generator (a source) owns `enabled`, not `powered`, so it is intentionally
 // absent and never rewritten by this module.
-const POWERED_CAPABLE = new Set([CABLE_ID, INNER_CORNER_ID, INNER_TRENCH_ID, BRIDGE_ID, CONDUIT_ID, LAMP_ID, REDSTONE_INPUT_ID, REDSTONE_OUTPUT_ID, SPIKE_TRAP_ID, ...NEON_IDS]);
+const POWERED_CAPABLE = new Set([CABLE_ID, INNER_CORNER_ID, INNER_TRENCH_ID, BRIDGE_ID, CONDUIT_ID, LAMP_ID, REDSTONE_INPUT_ID, REDSTONE_OUTPUT_ID, ...MACHINE_IDS, ...NEON_IDS]);
 
 // Pending targets, one per node and lane, in application order (consumers first):
 //   { ref, dimension, x, y, z, lane, powered, progress }
