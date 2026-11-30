@@ -72,7 +72,8 @@ blocks and items use their normal IDs (`starstone:generator`, `starstone:dust`).
   both runs.
 - **Conduit**: placed like a piston (owner 2026-11-30): the native `minecraft:placement_direction` trait stores
   `minecraft:facing_direction` and the axis X/Y/Z is that direction's axis (`conduitAxisOf`; no `starstone:axis`
-  state and no placement script, so released 0.5.0 conduits load with the default facing); it conducts only between its
+  state and no placement script, so released 0.5.0 conduits load with the default facing; accepted in game
+  2026-11-30, commit dc41da5); it conducts only between its
   opposite ends. A device mounted on an end, or any arm beside an end pointing into it,
   connects there; its sides never connect. Break and replace it to change the axis. A matching
   conduit or full generator supplies a back contact.
@@ -158,7 +159,8 @@ results); final commits `ab8724f`..`ba5d502`.
   check 2026-11-30 (1.26.65): a piston, this trait and a script rule (player position and look, removed once
   the trait was chosen) all ended the same; a comparison build that copied the trait's value in `onPlace` flickered, so nothing may
   correct the face after placement. The earlier clicked-face (`block_face`) state is gone: traps placed before
-  this change load with the default facing (unreleased, so only test worlds).
+  this change load with the default facing (unreleased, so only test worlds). Accepted in game 2026-11-30
+  (commits f925ccf native facing, 3e089fa no support).
   It stands on its own: the clicked block is no support, and breaking it leaves the trap (owner 2026-11-30;
   `describePistonBlock` skips `MACHINE_IDS`, regression in `piston.test.mjs`).
   Network kind `machine`: a full-cube consumer with contacts on the five other faces and edge wraps
