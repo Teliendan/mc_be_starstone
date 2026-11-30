@@ -333,7 +333,6 @@ def write_bp():
     policy = {k: v for k, v in read_json(CORE_BP / "block_materials.json").items() if k != "blocks"}
     lamp = read_json(CORE_BP / "block_materials.json")["blocks"]["starstone:lamp"]
     policy["blocks"] = {}
-    by_cell = {cells[0]: key for key, _, _, cells in GLYPHS if len(cells) == 1}
     seen = {}
     for key, shown, kind, cells in GLYPHS:
         plain, dyed = PREFIX + key, PREFIX + key + "_dyed"
@@ -354,18 +353,16 @@ def write_bp():
                 },
             },
         })
-        # Recipe (owner 2026-11-30): the braille cell fully filled (dot = Starstone Dust, flat = glass pane) in
-        # columns 1-2, a Starstone Crystal top right, 4 per craft. A two-cell glyph (digits, + and @) takes the
-        # prefix cell and the base glyph's block in column 3, middle row, read left to right like braille.
-        rows = cell_rows(cells[0])
+        # Recipe (owner 2026-11-30): column 1 = the prefix, columns 2-3 = the glyph's braille cell fully filled
+        # (dot = Starstone Dust, flat = glass pane); a Starstone Crystal bottom left; 4 per craft. Column 1 is the
+        # right half of the braille prefix cell: @ (dot 4) top, + (dot 5) middle, the number sign (dots 3456) top and
+        # middle (its bottom slot holds the crystal); empty for one-cell glyphs.
+        cell = cell_rows(cells[-1])
+        prefix = cells[0] if len(cells) == 2 else ""
+        rows = [("D" if "4" in prefix else " ") + cell[0], ("D" if "5" in prefix else " ") + cell[1], "C" + cell[2]]
         pattern_key = {"D": {"item": "starstone:dust"}, "g": {"item": "minecraft:glass_pane"},
                        "C": {"item": "starstone:crystal"}}
-        third = [" ", " "]
-        if len(cells) == 2:
-            third = ["L", " "]
-            pattern_key["L"] = {"item": PREFIX + by_cell[cells[1]]}
-        rows = [rows[0] + "C", rows[1] + third[0], rows[2] + third[1]]
-        shape = (tuple(rows), pattern_key.get("L", {}).get("item"))
+        shape = tuple(rows)
         assert shape not in seen, (key, seen.get(shape))
         seen[shape] = key
         write(BP / "recipes" / "neon" / f"{key}.json", {

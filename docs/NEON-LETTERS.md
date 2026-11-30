@@ -25,8 +25,10 @@ Built from the decisions below; the probe (`tools/neon_probe/`) stays until the 
   the core colour, sides in the rim colour; per colour and power one 16x16 texture with inline MERS (lit glow 115,
   light gray 60, gray 30, black 20; light level 12, 10, 7, 2). Black = look 1 with less violet (core `1a1726`, rim
   `4e4878`). Item sprites: lit blue glyph with a dark outline.
-- **Recipe (owner 2026-11-30):** braille cell in columns 1-2 (Dust = dot, glass pane = flat), Starstone Crystal
-  top right, **4 per craft**; digits, `+`, `@`: prefix cell and the base letter block in column 3, middle row.
+- **Recipe (owner 2026-11-30):** braille cell in columns 2-3 (Dust = dot, glass pane = flat), Starstone Crystal
+  bottom left, **4 per craft**. Column 1 is the prefix, the right half of the braille prefix cell (owner's layout):
+  Dust top = `@` (dot 4), middle = `+` (dot 5), top and middle = digits (number sign 3456, its bottom slot is the
+  crystal); empty for the other 32 glyphs. No recipe uses up another letter.
   `assume_symmetry: false`, unlocked by the Crystal. Names: "Neon Letter A", "Neon Digit 1", "Neon Symbol :".
 
 Owner check (fresh or test world; switch on Starstone Neon Letters beside both Starstone packs):
@@ -37,7 +39,8 @@ Owner check (fresh or test world; switch on Starstone Neon Letters beside both S
    letters lights through each other; generator off: dark. Break the block behind: the letter drops.
 4. Dye, Dust back, same dye twice (nothing used), Creative uses nothing; break a dyed letter: a blue one drops.
    Pick block on a dyed letter (Creative): note what it gives.
-5. Recipes: A, D vs F (mirror pair), digit 1 (number sign + A), `+` (dot 5 + `!`); 4 per craft.
+5. Recipes: A, D vs F (mirror pair), digit 1 (Dust top and middle of column 1 + A's cell), `+` (Dust middle + `!`'s
+   cell), `@` (Dust top + A's cell); 4 per craft.
 6. Look with Vibrant Visuals on and off, day and night: black, the greys, Starstone blue.
 
 ## The idea (owner)

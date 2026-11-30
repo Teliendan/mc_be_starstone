@@ -12,7 +12,7 @@
         },
         {
           "path": "docs/SURVIVAL.md",
-          "sha256": "55cc5c7b91a6cdb54430bbe00fb650ffa4e0f0aa3f04996876f423cfddd2b142"
+          "sha256": "47e123c804c77291a64b924e0a5bd10d36bebfbce4aaf59f0f7737f83725ab11"
         },
         {
           "path": "docs/VANILLA_PARITY.md",
@@ -54,7 +54,7 @@
       "evidence": [
         {
           "path": "docs/SURVIVAL.md",
-          "sha256": "55cc5c7b91a6cdb54430bbe00fb650ffa4e0f0aa3f04996876f423cfddd2b142"
+          "sha256": "47e123c804c77291a64b924e0a5bd10d36bebfbce4aaf59f0f7737f83725ab11"
         },
         {
           "path": "docs/VANILLA_PARITY.md",
@@ -87,7 +87,7 @@
       "evidence": [
         {
           "path": "docs/SURVIVAL.md",
-          "sha256": "55cc5c7b91a6cdb54430bbe00fb650ffa4e0f0aa3f04996876f423cfddd2b142"
+          "sha256": "47e123c804c77291a64b924e0a5bd10d36bebfbce4aaf59f0f7737f83725ab11"
         },
         {
           "path": "docs/VANILLA_PARITY.md",
@@ -120,7 +120,7 @@
       "evidence": [
         {
           "path": "docs/SURVIVAL.md",
-          "sha256": "55cc5c7b91a6cdb54430bbe00fb650ffa4e0f0aa3f04996876f423cfddd2b142"
+          "sha256": "47e123c804c77291a64b924e0a5bd10d36bebfbce4aaf59f0f7737f83725ab11"
         },
         {
           "path": "docs/VANILLA_PARITY.md",
@@ -173,7 +173,7 @@
         },
         {
           "path": "docs/SURVIVAL.md",
-          "sha256": "55cc5c7b91a6cdb54430bbe00fb650ffa4e0f0aa3f04996876f423cfddd2b142"
+          "sha256": "47e123c804c77291a64b924e0a5bd10d36bebfbce4aaf59f0f7737f83725ab11"
         },
         {
           "path": "docs/VANILLA_PARITY.md",
@@ -219,7 +219,7 @@
         },
         {
           "path": "docs/SURVIVAL.md",
-          "sha256": "55cc5c7b91a6cdb54430bbe00fb650ffa4e0f0aa3f04996876f423cfddd2b142"
+          "sha256": "47e123c804c77291a64b924e0a5bd10d36bebfbce4aaf59f0f7737f83725ab11"
         },
         {
           "path": "docs/VANILLA_PARITY.md",
@@ -265,7 +265,7 @@
         },
         {
           "path": "docs/SURVIVAL.md",
-          "sha256": "55cc5c7b91a6cdb54430bbe00fb650ffa4e0f0aa3f04996876f423cfddd2b142"
+          "sha256": "47e123c804c77291a64b924e0a5bd10d36bebfbce4aaf59f0f7737f83725ab11"
         },
         {
           "path": "docs/VANILLA_PARITY.md",
@@ -307,7 +307,7 @@
         },
         {
           "path": "docs/SURVIVAL.md",
-          "sha256": "55cc5c7b91a6cdb54430bbe00fb650ffa4e0f0aa3f04996876f423cfddd2b142"
+          "sha256": "47e123c804c77291a64b924e0a5bd10d36bebfbce4aaf59f0f7737f83725ab11"
         },
         {
           "path": "docs/VANILLA_PARITY.md",
@@ -349,7 +349,7 @@
         },
         {
           "path": "docs/SURVIVAL.md",
-          "sha256": "55cc5c7b91a6cdb54430bbe00fb650ffa4e0f0aa3f04996876f423cfddd2b142"
+          "sha256": "47e123c804c77291a64b924e0a5bd10d36bebfbce4aaf59f0f7737f83725ab11"
         },
         {
           "path": "docs/VANILLA_PARITY.md",
@@ -391,7 +391,7 @@
       "evidence": [
         {
           "path": "docs/SURVIVAL.md",
-          "sha256": "55cc5c7b91a6cdb54430bbe00fb650ffa4e0f0aa3f04996876f423cfddd2b142"
+          "sha256": "47e123c804c77291a64b924e0a5bd10d36bebfbce4aaf59f0f7737f83725ab11"
         },
         {
           "path": "docs/VANILLA_PARITY.md",
@@ -436,7 +436,7 @@
         },
         {
           "path": "docs/SURVIVAL.md",
-          "sha256": "55cc5c7b91a6cdb54430bbe00fb650ffa4e0f0aa3f04996876f423cfddd2b142"
+          "sha256": "47e123c804c77291a64b924e0a5bd10d36bebfbce4aaf59f0f7737f83725ab11"
         },
         {
           "path": "docs/VANILLA_PARITY.md",
@@ -477,7 +477,7 @@
         },
         {
           "path": "docs/SURVIVAL.md",
-          "sha256": "55cc5c7b91a6cdb54430bbe00fb650ffa4e0f0aa3f04996876f423cfddd2b142"
+          "sha256": "47e123c804c77291a64b924e0a5bd10d36bebfbce4aaf59f0f7737f83725ab11"
         },
         {
           "path": "docs/VANILLA_PARITY.md",
@@ -518,7 +518,7 @@
         },
         {
           "path": "docs/SURVIVAL.md",
-          "sha256": "55cc5c7b91a6cdb54430bbe00fb650ffa4e0f0aa3f04996876f423cfddd2b142"
+          "sha256": "47e123c804c77291a64b924e0a5bd10d36bebfbce4aaf59f0f7737f83725ab11"
         },
         {
           "path": "starstone_bp/blocks/spike_trap.json",
@@ -757,15 +757,15 @@
       "evidence": [
         {
           "path": "docs/NEON-LETTERS.md",
-          "sha256": "965598adf3e6f5a6374d43d4ddb86035a76b672135514dbda66faadab0ffa028"
+          "sha256": "50bbbaae1aa60a3e8d6825c0cf23cf4709f1fe6778ada79cf759d08890100bd2"
         },
         {
           "path": "starstone_letters_bp/recipes/neon/a.json",
-          "sha256": "b2c6f59ca55a535bb96ba20da17d8d8ccefdababf242e327833758e93c986f06"
+          "sha256": "83396bd6203eb57d758cb082f2d98b4f433c96288d6e9ed91ae3303d91959897"
         },
         {
           "path": "starstone_letters_bp/recipes/neon/1.json",
-          "sha256": "8bf4425e5f3903e819b524de5d1a82ae8034b16330b74f50b2885c6bf2074877"
+          "sha256": "f6ed4e8fd59dfc17100a3b1d747fc400b977e8d56e2cb0707675d75ac8ba2723"
         }
       ],
       "id": "starstone:neon_letters",
@@ -866,7 +866,7 @@
           "id": "starstone:neon_letters/obtain",
           "kind": "crafting",
           "related": [],
-          "text": "Craft them at a crafting table, 4 at a time. Each recipe is the character written in braille: its six-dot cell in Starstone Dust for raised dots and Glass Panes for flat ones, with a Starstone Crystal in the top-right corner. Braille writes digits, + and @ with a prefix cell, so their recipe is the prefix cell plus a neon letter on the right: A to J for 1 to 0, ! for + and A for @."
+          "text": "Craft them at a crafting table, 4 at a time. Each recipe is the character written in braille: its six-dot cell in the right two columns, Starstone Dust for raised dots and Glass Panes for flat ones, with a Starstone Crystal in the bottom-left corner. Braille marks digits, + and @ with a prefix, shown by Starstone Dust above the crystal: in the top slot for @, the middle slot for +, both for digits. Digits 1 to 0 use the cells of A to J."
         }
       ],
       "relations": [

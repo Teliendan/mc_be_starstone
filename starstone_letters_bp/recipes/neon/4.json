@@ -14,9 +14,9 @@
     ],
     "assume_symmetry": false,
     "pattern": [
-      "gDC",
-      "gDL",
-      "DD "
+      "DDD",
+      "DgD",
+      "Cgg"
     ],
     "key": {
       "D": {
@@ -27,9 +27,6 @@
       },
       "C": {
         "item": "starstone:crystal"
-      },
-      "L": {
-        "item": "starstone:neon_d"
       }
     },
     "result": {

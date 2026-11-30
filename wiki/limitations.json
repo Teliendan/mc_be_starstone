@@ -3,7 +3,7 @@
     "evidence": [
       {
         "path": "docs/SURVIVAL.md",
-        "sha256": "55cc5c7b91a6cdb54430bbe00fb650ffa4e0f0aa3f04996876f423cfddd2b142"
+        "sha256": "47e123c804c77291a64b924e0a5bd10d36bebfbce4aaf59f0f7737f83725ab11"
       },
       {
         "path": "docs/VANILLA_PARITY.md",
@@ -146,7 +146,7 @@
     "evidence": [
       {
         "path": "docs/SURVIVAL.md",
-        "sha256": "55cc5c7b91a6cdb54430bbe00fb650ffa4e0f0aa3f04996876f423cfddd2b142"
+        "sha256": "47e123c804c77291a64b924e0a5bd10d36bebfbce4aaf59f0f7737f83725ab11"
       },
       {
         "path": "docs/VANILLA_PARITY.md",

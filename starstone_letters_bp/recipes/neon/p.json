@@ -14,9 +14,9 @@
     ],
     "assume_symmetry": false,
     "pattern": [
-      "DDC",
-      "Dg ",
-      "Dg "
+      " DD",
+      " Dg",
+      "CDg"
     ],
     "key": {
       "D": {
