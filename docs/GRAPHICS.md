@@ -37,6 +37,7 @@ graphics as such is OK", and after the follow-up fixes "Fixed, I like it." Verdi
 | Asset | Verdict | Notes |
 |---|---|---|
 | Ore | final | Dark purple-grey stone, six blue shards in different directions |
+| Block of Starstone | final | Grainy packed dust in the powered-energy colours (`starstone_block`, ramp `PACKED`), lit from inside (brightest middle, darker edges), one-texel dark-blue frame, three white sparks; VV glow on every tone but the frame. Owner accepted in game 2026-11-30; rejected looks in `IDEAS.md` |
 | Generator on/off | final | Navy machine frame, cut crystal; off = dark gem |
 | Conduit ends on/off | final | Round port with glowing core |
 | Conduit sides on/off | to check | Vented casing; the two vent slots in starstone blue (`CONDUIT_VENT`), dim `ENERGY_OFF` unpowered, glowing `ENERGY_ON` powered (owner 2026-11-30: tell the vented devices apart by colour). `_v` variants have vertical slots; each side face takes the one whose lines run along the axis (block JSON permutations, checked by `packContract.test.mjs`) |
@@ -131,7 +132,8 @@ bright `starstone:generator` while enabled. The Conduit uses dark
 `starstone:conduit_end` when powered; its other faces use
 `starstone:conduit_side_off` / `starstone:conduit_side` the same way (`_v` on faces where the axis runs
 up the texture: sides of an upright Conduit, top and bottom of a north-south one). Powered Conduit and Generator emit light level 1, off 0.
-Ore emits light level 3.
+Ore emits light level 3, the Block of Starstone 6 (unprocessed material glows faintly, pure Starstone
+softly, lamps shine at 15; owner 2026-11-30).
 
 ## Pack artwork and rebuilding
 

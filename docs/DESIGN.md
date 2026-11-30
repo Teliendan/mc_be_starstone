@@ -206,7 +206,8 @@ results); final commits `ab8724f`..`ba5d502`.
   five iron spikes from those sockets, tapered, of different lengths (about 9 to 15 px into the
   front cell), two tilted a few degrees. At rest they sit wholly inside the trap cell (owner 2026-11-30: the bases
   showed 2 px out of the back face): bases 0.5 px behind the working face, retract and strike 15.3 px
-  (`BASE_DEPTH`, `RETRACT` in `make_timed_devices.py`; checked in `spikeTrap.test.mjs`). Strike: out fast (2-3 ticks), hold with damage at full
+  (`BASE_DEPTH`, `RETRACT` in `make_timed_devices.py`; checked in `spikeTrap.test.mjs`). Vents, backs and
+  spike fit accepted by the owner 2026-11-30 (commit `7e80556`). Strike: out fast (2-3 ticks), hold with damage at full
   extension, back by 0.7 s; fits the 20-tick quick period. Strike sound `item.trident.hit`;
   each setting change clicks (`random.click`). Art: GRAPHICS.md generators.
 - **Recipe (shaped, piston-like layout):** `III` / `BTB` / `BSB` gives 2 Spike Traps;
