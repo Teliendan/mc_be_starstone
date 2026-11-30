@@ -17,3 +17,5 @@
   4 per craft); owner check pending: [NEON-LETTERS.md](NEON-LETTERS.md) "Owner check". After acceptance delete
   `tools/neon_probe/` and condense the brief.
 - Later: a creative-menu group for the other Starstone items (custom groups work, neon probe 2026-11-30).
+- Non-trap device ideas, owner triage 2026-11-30: [IDEAS.md](IDEAS.md) (build: Hardlight Panel, Glow Glass,
+  Sorter; maybe: Hologram Pedestal, Keycard Reader; later: Mob Sensor, teleports).
