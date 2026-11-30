@@ -849,7 +849,7 @@
       "evidence": [
         {
           "path": "docs/NEON-LETTERS.md",
-          "sha256": "50bbbaae1aa60a3e8d6825c0cf23cf4709f1fe6778ada79cf759d08890100bd2"
+          "sha256": "3773f7cce3dfed41aeed067cd36c8aec8375e8860c1c7cfeeb84ec54764d4ab5"
         },
         {
           "path": "starstone_letters_bp/recipes/neon/a.json",

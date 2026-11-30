@@ -139,7 +139,11 @@ LIT = {
     "pink": ("ffd0e0", "ff8ab0"),
 }
 UNLIT_STARSTONE = ("24478a", "1a3263")  # ENERGY_OFF ramp of tools/starstone_art.py
-GLOW = {"light_gray": 60, "gray": 30, "black": 20}  # Vibrant Visuals emissive (MERS green); others 115 (the Lamp)
+GLOW = {"light_gray": 60, "gray": 30}  # Vibrant Visuals emissive (MERS green); others 115 (the Lamp)
+# Lit black: a black tube whose top/left edge glows violet (owner, 2026-11-30: "now" 37324f was too dim next to the
+# other colours; violet+ picked from renders). Only those edge texels are emissive, at the other colours' strength.
+EDGE_LIGHT = {"black": "5a5290"}
+EDGE_GLOW = 115
 LIGHT = {"light_gray": 10, "gray": 7, "black": 2}  # light level when lit; others 12
 
 
@@ -164,6 +168,72 @@ def texture_name(color, lit):
     return f"neon_{color}_{'on' if lit else 'off'}"
 
 
+def lum(c):
+    return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]
+
+
+def front_tones(core, rim):
+    """Tube front: (light, shade) = the core and a core-rim mix, brighter first (black's core is the darker one)."""
+    mid = tuple(round(a + (b - a) * 0.55) for a, b in zip(core, rim))
+    return tuple(sorted((core, mid), key=lum, reverse=True))
+
+
+# --- glyph shape: 2x2 texels per font pixel, smoothed diagonals, top/left light (owner pick "B smooth", 2026-11-30) ---
+GLYPH_X, GLYPH_Z = 3, 1  # texel offset of the 10x14 glyph grid in the block (x east, z south; glyph top north)
+
+
+def glyph_texels(rows):
+    """Texels (x, y) of a glyph on its 10x14 grid. A diagonal step (two font pixels touching only at a corner) gets
+    both texels beside the touching corner, so diagonals and cut corners read as one tube. Where two diagonal arms
+    meet at a pixel (V, X, Y, W, M, Q; K's junction), the joins in the notch between the arms are left out:
+    they filled it into a lump."""
+    on = {(c, r) for r, row in enumerate(rows) for c, ch in enumerate(row) if ch == "#"}
+    tex = {(2 * c + dx, 2 * r + dy) for c, r in on for dx in (0, 1) for dy in (0, 1)}
+    joins = {}  # (pixel, arm direction) -> {"up": texel, "low": texel}; arms seen from both pixels of a pair
+    for c, r in on:
+        for dc in (-1, 1):
+            if (c + dc, r + 1) in on and (c + dc, r) not in on and (c, r + 1) not in on:
+                if dc == 1:  # "\": this pixel (2c+1, 2r+1) touches (2c+2, 2r+2)
+                    pair = {"up": (2 * c + 2, 2 * r + 1), "low": (2 * c + 1, 2 * r + 2)}
+                    joins[((c, r), "LR")], joins[((c + 1, r + 1), "UL")] = pair, pair
+                else:  # "/": this pixel (2c, 2r+1) touches (2c-1, 2r+2)
+                    pair = {"up": (2 * c - 1, 2 * r + 1), "low": (2 * c, 2 * r + 2)}
+                    joins[((c, r), "LL")], joins[((c - 1, r + 1), "UR")] = pair, pair
+    drop = set()
+    for (c, r) in on:
+        arms = {d: joins[((c, r), d)] for d in ("UL", "UR", "LL", "LR") if ((c, r), d) in joins}
+        if "UL" in arms and "UR" in arms:  # V: notch above
+            drop |= {arms["UL"]["up"], arms["UR"]["up"]}
+        if "LL" in arms and "LR" in arms:  # inverted V: notch below
+            drop |= {arms["LL"]["low"], arms["LR"]["low"]}
+        if set(arms) == {"UR", "LR"}:  # "<" (K): notch to the right
+            drop |= {arms["UR"]["low"], arms["LR"]["up"]}
+        if set(arms) == {"UL", "LL"}:  # ">": notch to the left
+            drop |= {arms["UL"]["low"], arms["LL"]["up"]}
+    for pair in joins.values():
+        tex |= {t for t in pair.values() if t not in drop}
+    return tex
+
+
+def glyph_light(tex):
+    """Light from the top left: a top edge, or a left edge whose above-left texel is empty too (else the lower
+    side of a "\\" step would light up and the diagonal would zig-zag). Everything else is shade."""
+    return {(x, y) for x, y in tex if (x, y - 1) not in tex or ((x - 1, y) not in tex and (x - 1, y - 1) not in tex)}
+
+
+def cover(cells):
+    """Rectangles [x, y, w, h] covering a texel set: runs merged one way, then the other; the smaller cover wins."""
+    if not cells:
+        return []
+    w = max(x for x, _ in cells) + 1
+    h = max(y for _, y in cells) + 1
+    rows = ["".join("#" if (x, y) in cells else "." for x in range(w)) for y in range(h)]
+    cols = ["".join("#" if (x, y) in cells else "." for y in range(h)) for x in range(w)]
+    by_rows = [[c, r, rw, rh] for r, c, rw, rh in rectangles(rows)]
+    by_cols = [[x, y, xw, yh] for x, y, yh, xw in rectangles(cols)]  # a "row" here is column x, runs go down
+    return min(by_rows, by_cols, key=len)
+
+
 # --- RP: textures, item sprites, geometry, atlases, blocks.json -------------------------------------------------
 def write_rp():
     tex_dir, item_dir = RP / "textures" / "blocks" / "neon", RP / "textures" / "items" / "neon"
@@ -174,34 +244,53 @@ def write_rp():
     for color in ["starstone"] + DYES:
         for lit in (False, True):
             core, rim = tones(color, lit)
-            img = Image.new("RGBA", (16, 16), (*rim, 255))  # top-left 8x8 = tube front (core), the rest = sides
+            light, shade = front_tones(core, rim)
+            # Sides darker than the front, like every other colour: lit black's rim is its brighter tone, so its
+            # sides take a darkened shade instead (owner, 2026-11-30).
+            sides = rim if lum(rim) <= lum(shade) else scale(shade, 0.7)
+            img = Image.new("RGBA", (16, 16), (*sides, 255))  # top-left 8x8 = front (light over shade), rest = sides
             for y in range(8):
                 for x in range(8):
-                    img.putpixel((x, y), (*core, 255))
+                    img.putpixel((x, y), (*(light if y < 4 else shade), 255))
             name = texture_name(color, lit)
             tex_dir.mkdir(parents=True, exist_ok=True)
             img.save(tex_dir / f"{name}.png")
             terrain["texture_data"]["starstone:" + name] = {"textures": f"textures/blocks/neon/{name}"}
-            glow = GLOW.get(color, 115) if lit else 0
+            if lit and color in EDGE_LIGHT:
+                light = rgb(EDGE_LIGHT[color])
+                for y in range(4):
+                    for x in range(8):
+                        img.putpixel((x, y), (*light, 255))
+                img.save(tex_dir / f"{name}.png")
+                # Only the edge texels glow (MERS G); the dark body and sides stay unlit black in Vibrant Visuals.
+                mers = Image.new("RGBA", (16, 16), (0, 0, 60, 0))
+                for y in range(4):
+                    for x in range(8):
+                        mers.putpixel((x, y), (0, EDGE_GLOW, 60, 0))
+                mers.save(tex_dir / f"{name}_mers.tga")
+                pbr = name + "_mers"
+            else:
+                pbr = [0, GLOW.get(color, 115) if lit else 0, 60, 0]
             write(tex_dir / f"{name}.texture_set.json", {"format_version": "1.21.30", "minecraft:texture_set": {
-                "color": name, "metalness_emissive_roughness_subsurface": [0, glow, 60, 0]}})
+                "color": name, "metalness_emissive_roughness_subsurface": pbr}})
     write(RP / "textures" / "terrain_texture.json", terrain, indent=4)
 
-    # Item sprites: the glyph in lit Starstone blue with a dark outline, 2 texels per font pixel.
+    # Item sprites: the placed glyph's front (same texels, light and shade) in lit Starstone blue, dark outline.
     items = read_json(RP / "textures" / "item_texture.json")
     items["texture_data"] = {k: v for k, v in items["texture_data"].items() if not k.startswith("starstone_neon_")}
-    fill, edge = rgb("5fdcff"), rgb("121f43")
+    (light, shade), edge = front_tones(*tones("starstone", True)), rgb("121f43")
     for key in ORDER:
         img = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
-        on = {(3 + 2 * c + dx, 1 + 2 * r + dy) for r, row in enumerate(FONT[key]) for c, ch in enumerate(row)
-              if ch == "#" for dx in (0, 1) for dy in (0, 1)}
+        tex = glyph_texels(FONT[key])
+        lit_texels = glyph_light(tex)
+        on = {(GLYPH_X + x, GLYPH_Z + y) for x, y in tex}
         for x, y in on:
             for nx in range(x - 1, x + 2):
                 for ny in range(y - 1, y + 2):
                     if 0 <= nx < 16 and 0 <= ny < 16 and (nx, ny) not in on:
                         img.putpixel((nx, ny), (*edge, 255))
-        for x, y in on:
-            img.putpixel((x, y), (*fill, 255))
+        for x, y in tex:
+            img.putpixel((GLYPH_X + x, GLYPH_Z + y), (*(light if (x, y) in lit_texels else shade), 255))
         item_dir.mkdir(parents=True, exist_ok=True)
         img.save(item_dir / f"{key}.png")
         write(item_dir / f"{key}.texture_set.json", {"format_version": "1.21.30", "minecraft:texture_set": {
@@ -210,23 +299,35 @@ def write_rp():
     write(RP / "textures" / "item_texture.json", items, indent=4)
 
     geometries = []
-    front, side = {"uv": [1, 1], "uv_size": [6, 6]}, {"uv": [9, 9], "uv_size": [6, 6]}
+    # One cube per rectangle of light or shade front texels (a face takes one tone); sides all rim.
+    up = {True: {"uv": [1, 1], "uv_size": [2, 2]}, False: {"uv": [1, 5], "uv_size": [2, 2]}}
+    side = {"uv": [9, 9], "uv_size": [6, 6]}
     for key in ORDER:
         cubes = []
-        for r, c, w, h in rectangles(FONT[key]):
-            x0, z0 = 3 + 2 * c, 1 + 2 * r  # world texels: x east, z south; the glyph top points north
-            sx, sz = 2 * w, 2 * h
-            geo_x = -((x0 - 8) + sx)  # block geometry renders x mirrored (bedrock-block-families)
-            cubes.append({"origin": [geo_x, 0, z0 - 8], "size": [sx, 1.5, sz],
-                          "uv": {"up": front, "north": side, "south": side, "east": side, "west": side}})
+        tex = glyph_texels(FONT[key])
+        lit_texels = glyph_light(tex)
+        for is_light, cells in ((True, lit_texels), (False, tex - lit_texels)):
+            for x, y, w, h in cover(cells):
+                x0, z0 = GLYPH_X + x, GLYPH_Z + y  # world texels: x east, z south; the glyph top points north
+                geo_x = -((x0 - 8) + w)  # block geometry renders x mirrored (bedrock-block-families)
+                cubes.append({"origin": [geo_x, 0, z0 - 8], "size": [w, 1.5, h],
+                              "uv": {"up": up[is_light], "north": side, "south": side, "east": side, "west": side}})
         geometries.append({
             "description": {"identifier": f"geometry.starstone_neon_{key}", "texture_width": 16,
                             "texture_height": 16, "visible_bounds_width": 2, "visible_bounds_height": 2,
                             "visible_bounds_offset": [0, 0.5, 0]},
             "bones": [{"name": "glyph", "pivot": [0, 0, 0], "cubes": cubes}],
         })
+    # One cube per line: pretty-printed, the ~770 cubes made a 1.1 MB file.
+    parts = []
+    for geo in geometries:
+        bone = geo["bones"][0]
+        cubes = ",\n".join("        " + json.dumps(c) for c in bone["cubes"])
+        parts.append('  {"description": ' + json.dumps(geo["description"]) + ',\n   "bones": [{"name": '
+                     + json.dumps(bone["name"]) + ', "pivot": ' + json.dumps(bone["pivot"]) + ', "cubes": [\n'
+                     + cubes + "\n   ]}]}")
     write(RP / "models" / "blocks" / "starstone_neon.geo.json",
-          {"format_version": "1.21.0", "minecraft:geometry": geometries})
+          '{"format_version": "1.21.0", "minecraft:geometry": [\n' + ",\n".join(parts) + "\n]}\n")
 
     blocks = read_json(RP / "blocks.json")
     blocks = {k: v for k, v in blocks.items() if not k.startswith(PREFIX)}
@@ -391,18 +492,18 @@ def write_bp():
 
 
 def write_pack_icon():
-    """128x128: "ABC" as continuous lit Starstone-blue tubes (core inside, rim on the outline) on dark casing."""
-    bg, rim, core = rgb("121f43"), rgb("2aa6ff"), rgb("bff5ff")
+    """128x128: "ABC" in the placed glyphs' texels (3 px each, light and shade) on dark casing."""
+    bg = rgb("121f43")
+    light, shade = front_tones(*tones("starstone", True))
     img = Image.new("RGBA", (128, 128), (*bg, 255))
-    on = set()
     for i, key in enumerate("abc"):
-        for r, row in enumerate(FONT[key]):
-            for c, ch in enumerate(row):
-                if ch == "#":
-                    on |= {(7 + i * 40 + c * 6 + dx, 36 + r * 8 + dy) for dx in range(6) for dy in range(8)}
-    for x, y in on:
-        outline = any((x + dx, y + dy) not in on for dx in (-1, 0, 1) for dy in (-1, 0, 1))
-        img.putpixel((x, y), (*(rim if outline else core), 255))
+        tex = glyph_texels(FONT[key])
+        lit_texels = glyph_light(tex)
+        for x, y in tex:
+            colour = (*(light if (x, y) in lit_texels else shade), 255)
+            for dx in range(3):
+                for dy in range(3):
+                    img.putpixel((8 + i * 40 + 3 * x + dx, 43 + 3 * y + dy), colour)
     img.save(BP / "pack_icon.png")
 
 

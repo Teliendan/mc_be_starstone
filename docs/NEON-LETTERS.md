@@ -21,10 +21,19 @@ Built from the decisions below; the probe (`tools/neon_probe/`) stays until the 
   (`playerBreakBlock` blockTypes, repair `includeTypes`) get only letter ids the world registers (`presentIds`,
   `BlockTypes.get`), because the ids are missing when the pack is off; whether an unknown id there throws was not
   tested, it is avoided. Tests: suite `neon-letters`.
-- **Art:** the probe's 5x7 font as 2x2-texel tubes (16 texels per block), hyphen shortened to 3; tube fronts in
-  the core colour, sides in the rim colour; per colour and power one 16x16 texture with inline MERS (lit glow 115,
-  light gray 60, gray 30, black 20; light level 12, 10, 7, 2). Black = look 1 with less violet (core `1a1726`, rim
-  `4e4878`). Item sprites: lit blue glyph with a dark outline.
+- **Art:** the probe's 5x7 font as 2x2-texel tubes (16 texels per block), hyphen shortened to 3, in the "B smooth"
+  look (owner pick, 2026-11-30): diagonal steps joined by the two texels beside
+  the touching corner, except in the notch where two arms meet (V, X, Y, W, M, Q, K); the front shaded per texel
+  (light = top edge, or a left edge with the above-left texel clear; else shade), light = the brighter of core and a
+  core-rim mix (black's core is the darker one); one cube per light or shade rectangle. Rejected on 2026-11-30: flat
+  front (previous look), 1-texel tubes ("too thin"), a translucent wall halo, one join per step, trimmed jags.
+  Sides in the rim colour, or for lit black (whose rim is its brighter tone) the shade darkened to 70 %, so every
+  colour has sides darker than its front (owner, 2026-11-30); per colour and power one 16x16 texture with inline MERS (lit glow 115,
+  light gray 60, gray 30; light level 12, 10, 7, 2). Black = look 1 with less violet (core `1a1726`, rim
+  `4e4878`); lit black's top/left edge texels are `5a5290` ("violet+") and only they glow (MERS TGA, emissive 115;
+  body and sides 0). Owner 2026-11-30: the old edge `37324f` was too dim next to the other colours; violet+ picked
+  over violet++ (`8478c8`, leaned to the rejected bright purple) and steel greys after a side-by-side DIAG build.
+  Item sprites and pack icon: the placed glyph's texels and tones in lit Starstone blue, icons with a dark outline.
 - **Recipe (owner 2026-11-30):** braille cell in columns 2-3 (Dust = dot, glass pane = flat), Starstone Crystal
   bottom left, **4 per craft**. Column 1 is the prefix, the right half of the braille prefix cell (owner's layout):
   Dust top = `@` (dot 4), middle = `+` (dot 5), top and middle = digits (number sign 3456, its bottom slot is the
