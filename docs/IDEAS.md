@@ -176,7 +176,7 @@ Probe: held-item size and orientation for blocks, items and tools; items from ot
 glint; how bright it renders in the dark; whether an overlay colour tints the held item; cost of 30
 pedestals on the tablet.
 
-### Block of Starstone (owner idea, 2026-11-30) - built, accepted in game 2026-11-30 (Bedrock 1.26.65)
+### Block of Starstone (owner idea, 2026-11-30) - built, accepted in game 2026-11-30 (Bedrock 1.26.65), commit `4ab4bb1`
 
 Storage block of pure Starstone, the counterpart of the Block of Redstone: 9 Starstone Dust craft one block,
 one block crafts back into 9 dust. It stores and decorates.
