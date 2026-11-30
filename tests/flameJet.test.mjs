@@ -23,28 +23,21 @@ assert.equal(flameRule({ washable: false, liquidBlocking: false, holdsLiquid: fa
 assert.equal(flameRule({ washable: false, liquidBlocking: true, holdsLiquid: false }), 'blocked', 'stone');
 assert.equal(flameRule({ washable: false, liquidBlocking: false, holdsLiquid: true }), 'blocked', 'dry waterloggable fence');
 
-// --- Topology: the same machine contacts as the Spike Trap --------------------------------------------
+// --- Topology: the same back-only contact as the Spike Trap ------------------------------------------
 const t = fixture(); t.dim.id = 'test:flame-net';
-const gen = t.put('starstone:generator', 0, 1, 0);
-const jetBlock = t.put('starstone:flame_jet', 1, 1, 0, { 'minecraft:facing_direction': 'west', 'starstone:setting': 0 });
+const gen = t.put('starstone:generator', -1, 1, 0);
+t.put('starstone:conduit', 0, 1, 0, { 'minecraft:facing_direction': 'west' });   // axis x, does not wrap
+const jetBlock = t.put('starstone:flame_jet', 1, 1, 0, { 'minecraft:facing_direction': 'west', 'starstone:setting': 0 });  // back west
 t.put('starstone:lamp', 1, 1, 1, { 'minecraft:block_face': 'south' });   // on the jet's south side
+t.put('starstone:lamp', 2, 1, 0, { 'minecraft:block_face': 'east' });    // on the working face
 assert.equal(descriptorForBlock(jetBlock).kind, 'machine');
 let promise = discoverNetwork(gen);
 await drain();
 let live = await promise;
 const ref = (x, y, z) => `${t.dim.id}|${x}|${y}|${z}#main`;
-assert.ok(live.consumers.has(ref(1, 1, 0)), 'the jet is a consumer fed through a contact face');
-assert.ok(live.nodes.has(ref(1, 1, 1)), 'a lamp on a jet side joins through its back contact');
-// Alone on the working face (a lamp on a side would meet it around the edge, as for the Spike Trap).
-const w = fixture(); w.dim.id = 'test:flame-front';
-const gen2 = w.put('starstone:generator', 0, 1, 0);
-w.put('starstone:flame_jet', 1, 1, 0, { 'minecraft:facing_direction': 'west', 'starstone:setting': 0 });
-w.put('starstone:lamp', 2, 1, 0, { 'minecraft:block_face': 'east' });
-promise = discoverNetwork(gen2);
-await drain();
-live = await promise;
-assert.ok(live.nodes.has(`${w.dim.id}|1|1|0#main`));
-assert.ok(!live.nodes.has(`${w.dim.id}|2|1|0#main`), 'a lamp on the working face stays apart');
+assert.ok(live.consumers.has(ref(1, 1, 0)), 'the jet is a consumer fed through its back');
+assert.ok(!live.nodes.has(ref(1, 1, 1)), 'a lamp on a jet side does not join');
+assert.ok(!live.nodes.has(ref(2, 1, 0)), 'a lamp on the working face stays apart');
 
 // --- Runtime against a mock world ------------------------------------------------------------------
 const f = fixture(); f.dim.id = 'test:flame-runtime';

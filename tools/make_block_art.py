@@ -127,10 +127,10 @@ def conduit_end(powered):
     return port(ENERGY_ON if powered else ENERGY_OFF, powered)
 
 
-def port(glow, powered, notches=True):
+def port(glow, powered):
     """Round port in the machine frame. glow: 5 tones (powered) or 4 tones (unpowered), dark -> light.
-    The Conduit's ends in starstone blue with frame notches (the axis end is a socket); the traps' backs in their
-    own colour without notches (owner 2026-11-30: no frame holes on the backs)."""
+    The Conduit's ends in starstone blue, the traps' backs (their only power inlet) in their own colour; all with
+    frame notches, glowing when powered (owner 2026-11-30: back-only power brought the notches back)."""
     c = machine_frame()
     # Round port: a 8x8 metal ring (lit lower-right lip, shadowed upper-left) around a 4x4 core.
     ring = [
@@ -163,8 +163,7 @@ def port(glow, powered, notches=True):
             c[x, y] = glow[0]
     # Port notches in the frame, top/bottom/left/right, so the axis end reads as a socket.
     for x, y in ((7, 1), (8, 1), (7, 14), (8, 14), (1, 7), (1, 8), (14, 7), (14, 8)):
-        if notches:
-            c[x, y] = glow[1] if powered else METAL[0]
+        c[x, y] = glow[1] if powered else METAL[0]
     return c
 
 
@@ -604,11 +603,11 @@ TEXTURES = {
     **{f'starstone_spike_trap_casing_{n}{"_v" if v else ""}_{"on" if p else "off"}':
        (lambda n=n, p=p, v=v: spike_trap_casing(n, p, v)) for n in range(6) for p in (False, True) for v in (False, True)},
     **{f'starstone_spike_trap_face_{f}': (lambda f=f: spike_trap_face(f)) for f in ('side', 'up', 'down')},
-    **{f'starstone_spike_trap_back_{"on" if p else "off"}': (lambda p=p: port(STEEL_PORT[p], p, notches=False)) for p in (False, True)},
+    **{f'starstone_spike_trap_back_{"on" if p else "off"}': (lambda p=p: port(STEEL_PORT[p], p)) for p in (False, True)},
     **{f'starstone_flame_jet_casing_{n}{"_v" if v else ""}_{"on" if p else "off"}':
        (lambda n=n, p=p, v=v: flame_jet_casing(n, p, v)) for n in range(6) for p in (False, True) for v in (False, True)},
     'starstone_flame_jet_face': flame_jet_face,
-    **{f'starstone_flame_jet_back_{"on" if p else "off"}': (lambda p=p: port(EMBER_PORT[p], p, notches=False)) for p in (False, True)},
+    **{f'starstone_flame_jet_back_{"on" if p else "off"}': (lambda p=p: port(EMBER_PORT[p], p)) for p in (False, True)},
 }
 
 

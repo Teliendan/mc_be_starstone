@@ -681,7 +681,7 @@
         },
         {
           "path": "starstone_bp/scripts/cornerTopology.js",
-          "sha256": "ea7e34d0effe8866b76a9f76309eb40cf7e0e9bdb150080aefa46cb78120fa8b"
+          "sha256": "bd84890a60455bd49beace7ae9b01cb21205f191ecf7f94e4666a2dabe433fce"
         },
         {
           "path": "starstone_bp/scripts/diagnostics.js",
@@ -689,7 +689,7 @@
         },
         {
           "path": "starstone_bp/scripts/electricalBlocks.js",
-          "sha256": "87066025a85b75ed30e4c4bbf02007f4fd3fae2315f17fede1e0e8146d24db0e"
+          "sha256": "d3c07ba73f95968a7e80cb319adcd193f1daea03d43abbec35455c12e8ac6d27"
         },
         {
           "path": "starstone_bp/scripts/generatorComponent.js",

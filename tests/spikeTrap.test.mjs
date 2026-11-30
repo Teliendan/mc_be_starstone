@@ -64,16 +64,20 @@ const credits = new Map([['d|0|0|0', { p: 'old', t: 1 }], ['d|5|0|0', { p: 'new'
 assert.equal(newestCredit(['d|0|0|0#main', 'd|5|0|0#main', 'd|7|0|0#main'], credits).p, 'new');
 assert.equal(newestCredit(['d|7|0|0#main'], credits), undefined, 'redstone input only: nobody');
 
-// --- Topology: a full-cube consumer with no contact on its working face --------------------------
+// --- Topology: a full-cube consumer powered only through its back (owner 2026-11-30) ----------------
+// The back (opposite the working face) behaves like a conduit end; no other face connects, nothing wraps,
+// and with one port a trap never carries power between two neighbours.
 const d = machineDescriptor({ workFace: 'east', powered: false });
 assert.equal(d.kind, 'machine');
 assert.equal(d.mountFace, undefined);
-assert.deepEqual([...d.lanes[0].ports].sort(), ['world_down', 'world_north', 'world_south', 'world_up', 'world_west']);
-assert.deepEqual(wrapFaces(d).length, 6, 'wraps every edge like the generator');
+assert.deepEqual([...d.lanes[0].ports], ['world_west'], 'one port: the back');
+assert.deepEqual(wrapFaces(d), [], 'wraps no edge, like a conduit');
 
+// Fed through a conduit: a generator against the trap would itself wrap the trap's edges (generator rule).
 const f = fixture(); f.dim.id = 'test:spike-trap';
-const source = f.put('starstone:generator', 0, 1, 0);
-const trap = f.put('starstone:spike_trap', 1, 1, 0, { 'minecraft:facing_direction': 'west', 'starstone:setting': 0 });
+const source = f.put('starstone:generator', -1, 1, 0);
+f.put('starstone:conduit', 0, 1, 0, { 'minecraft:facing_direction': 'west' });                    // axis x
+const trap = f.put('starstone:spike_trap', 1, 1, 0, { 'minecraft:facing_direction': 'west', 'starstone:setting': 0 });  // back west
 assert.equal(descriptorForBlock(trap).kind, 'machine');
 f.put('minecraft:stone', 2, 0, 0);
 f.put('starstone:cable', 2, 1, 0, { 'minecraft:block_face': 'up', 'starstone:connections': 8 });  // floor cable in front
@@ -83,22 +87,44 @@ let promise = discoverNetwork(source);
 await drain();
 let live = await promise;
 const ref = (x, y, z) => `${f.dim.id}|${x}|${y}|${z}#main`;
-assert.ok(live.nodes.has(ref(1, 1, 0)), 'generator feeds the trap through a contact face');
+assert.ok(live.nodes.has(ref(1, 1, 0)), 'a conduit behind the trap feeds it');
 assert.ok(live.consumers.has(ref(1, 1, 0)), 'the trap is a consumer');
-assert.ok(live.nodes.has(ref(1, 2, 0)), 'a cable on the trap top joins through its back contact');
-assert.ok(live.nodes.has(ref(1, 1, 1)), 'a lamp on a trap side joins');
+assert.ok(!live.nodes.has(ref(1, 2, 0)), 'a cable on the trap top does not join');
+assert.ok(!live.nodes.has(ref(1, 1, 1)), 'a lamp on a trap side does not join');
 assert.ok(!live.nodes.has(ref(2, 1, 0)), 'a cable in front of the working face does not join');
 
-// A device mounted ON the working face gets no back contact.
-const g = fixture(); g.dim.id = 'test:spike-trap-front';
-const gen2 = g.put('starstone:generator', 0, 1, 0);
+// A device mounted ON the back joins; one on the working face stays apart.
+const g = fixture(); g.dim.id = 'test:spike-trap-mounted';
+const gen2 = g.put('starstone:generator', 0, 2, 0);
 g.put('starstone:spike_trap', 1, 1, 0, { 'minecraft:facing_direction': 'west', 'starstone:setting': 0 });
-g.put('starstone:lamp', 2, 1, 0, { 'minecraft:block_face': 'east' });
+g.put('starstone:lamp', 0, 1, 0, { 'minecraft:block_face': 'west' });   // on the back, below the generator
+g.put('starstone:lamp', 2, 1, 0, { 'minecraft:block_face': 'east' });   // on the working face
 promise = discoverNetwork(gen2);
 await drain();
 live = await promise;
-assert.ok(live.nodes.has(`${g.dim.id}|1|1|0#main`));
+assert.ok(live.nodes.has(`${g.dim.id}|0|1|0#main`), 'a lamp on the back reaches the generator');
+assert.ok(live.consumers.has(`${g.dim.id}|1|1|0#main`), 'a device mounted on the back feeds the trap');
 assert.ok(!live.nodes.has(`${g.dim.id}|2|1|0#main`), 'a lamp on the working face stays apart');
+
+// A cable arm beside the back, pointing into it, joins (the conduit-end rule).
+const b = fixture(); b.dim.id = 'test:spike-trap-beside';
+const gen4 = b.put('starstone:generator', -1, 1, 0);
+b.put('starstone:spike_trap', 1, 1, 0, { 'minecraft:facing_direction': 'west', 'starstone:setting': 0 });
+b.put('minecraft:stone', 0, 0, 0);
+b.put('starstone:cable', 0, 1, 0, { 'minecraft:block_face': 'up', 'starstone:connections': 10 });  // floor cable, arms west + east
+promise = discoverNetwork(gen4);
+await drain();
+live = await promise;
+assert.ok(live.consumers.has(`${b.dim.id}|1|1|0#main`), 'a floor cable pointing into the back feeds the trap');
+
+// A generator at the trap's side does not feed it.
+const s = fixture(); s.dim.id = 'test:spike-trap-side';
+const gen5 = s.put('starstone:generator', 1, 1, 1);
+s.put('starstone:spike_trap', 1, 1, 0, { 'minecraft:facing_direction': 'west', 'starstone:setting': 0 });
+promise = discoverNetwork(gen5);
+await drain();
+live = await promise;
+assert.ok(!live.nodes.has(`${s.dim.id}|1|1|0#main`), 'a generator at the side does not feed the trap');
 
 // The trap facing the generator takes no power from it.
 const h = fixture(); h.dim.id = 'test:spike-trap-facing';
@@ -113,12 +139,12 @@ assert.ok(!live.nodes.has(`${h.dim.id}|1|1|0#main`), 'working face toward the ge
 const entries = [
     { location: { x: 0, y: 1, z: 0 }, descriptor: descriptorForBlock(source) },
     { location: { x: 1, y: 1, z: 0 }, descriptor: descriptorForBlock(trap) },
-    { location: { x: 15, y: 1, z: 0 }, descriptor: machineDescriptor({ workFace: 'north' }) },
+    { location: { x: 15, y: 1, z: 0 }, descriptor: machineDescriptor({ workFace: 'west' }) },  // back east
 ];
 const snapshot = buildChunkSegments(f.dim.id, 0, 0, entries);
 assert.ok(validateChunkSegments(snapshot), 'segments with traps validate');
 const boundary = snapshot.segments.flatMap(s => s.boundaries).filter(p => p.ref.includes('|15|1|0'));
-assert.ok(boundary.some(p => p.direction[0] === 1 && p.kind === 'machine'), 'a trap at the chunk edge exports its east contact');
+assert.ok(boundary.some(p => p.direction[0] === 1 && p.kind === 'machine'), 'a trap at the chunk edge exports its back contact');
 assert.ok(snapshot.segments.some(s => s.consumers.includes(`${f.dim.id}|1|1|0#main`)), 'trap listed as consumer');
 
 // --- Retracted spikes stay inside the trap cell (owner 2026-11-30: bases showed 2 px out of the back face) ---------

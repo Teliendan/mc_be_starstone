@@ -18,7 +18,7 @@ import {
     STATE_CONNECTIONS, STATE_POWERED,
     STATE_POWERED_NS, STATE_POWERED_EW, STATE_ENABLED,
     KIND_CABLE, KIND_INNER_CORNER, KIND_BRIDGE, KIND_CONDUIT, KIND_SOURCE, KIND_CONSUMER, KIND_ADAPTER_IN, KIND_ADAPTER_OUT,
-    KIND_MACHINE, GENERATOR_ID, CONDUIT_ID, BRIDGE_ID, MACHINE_IDS, mountFaceOf, frontFaceOf, conduitAxisOf
+    KIND_MACHINE, GENERATOR_ID, CONDUIT_ID, BRIDGE_ID, MACHINE_IDS, OPPOSITE_FACE, mountFaceOf, frontFaceOf, conduitAxisOf
 } from "./constants.js";
 
 import { worldOffset, supportOffset } from "./surfaceFrame.js";
@@ -104,15 +104,17 @@ export function generatorDescriptor({ sourceOn = true } = {}) {
     };
 }
 
-// A full-cube consumer (Spike Trap) occupies its whole block like the generator, but its working
-// face (where the spikes come out) carries no contact: a cable in front of it never joins it.
+// A full-cube consumer (Spike Trap, Flame Jet) takes power only through its back, the face opposite the
+// working face, which behaves exactly like a conduit end (owner 2026-11-30): a device mounted on it, a
+// cable arm beside it pointing into it, or a conduit or generator behind it. One port, so a machine is a
+// terminal and never carries power between two neighbours; it does not wrap edges.
 const WORLD_PORT_OF_FACE = {
     up: WORLD_UP, down: WORLD_DOWN, north: WORLD_NORTH, south: WORLD_SOUTH, east: WORLD_EAST, west: WORLD_WEST
 };
 export function machineDescriptor({ workFace, powered = false }) {
-    const ports = [WORLD_UP, WORLD_DOWN, WORLD_NORTH, WORLD_SOUTH, WORLD_EAST, WORLD_WEST]
-        .filter(port => port !== WORLD_PORT_OF_FACE[workFace]);
-    return { kind: KIND_MACHINE, mountFace: undefined, workFace, lanes: [makeLane(LANE_MAIN, ports, false, powered)] };
+    const back = WORLD_PORT_OF_FACE[OPPOSITE_FACE[workFace]];
+    return { kind: KIND_MACHINE, mountFace: undefined, workFace,
+        lanes: [makeLane(LANE_MAIN, back ? [back] : [], false, powered)] };
 }
 
 // A flat consumer (lamp, both adapters) exposes four joined tangent world ports
@@ -215,19 +217,19 @@ function supportIsGenerator(support) {
     }
 }
 
-// True when a timed device (Spike Trap, Flame Jet) backs the element through a face other than its working face.
-// mountFace is the support face the element sits on (support -> element direction).
+// True when a timed device (Spike Trap, Flame Jet) backs the element through its back face, the one opposite
+// its working face. mountFace is the support face the element sits on (support -> element direction).
 function supportIsMachineContact(support, mountFace) {
     try {
         return Boolean(support) && support.isValid && support.type && MACHINE_IDS.has(support.type.id) &&
-            frontFaceOf(support.permutation) !== mountFace;
+            OPPOSITE_FACE[frontFaceOf(support.permutation)] === mountFace;
     } catch {
         return false;
     }
 }
 
 // Apply a back-contact port when the support is a matching conduit, a full
-// generator or a Spike Trap's contact face, otherwise return the descriptor unchanged.
+// generator or a timed device's back face, otherwise return the descriptor unchanged.
 // The support is read once.
 function withBackContact(descriptor, block, mountFace) {
     const support = supportBlock(block, mountFace);

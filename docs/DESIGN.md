@@ -163,9 +163,18 @@ results); final commits `ab8724f`..`ba5d502`.
   (commits f925ccf native facing, 3e089fa no support).
   It stands on its own: the clicked block is no support, and breaking it leaves the trap (owner 2026-11-30;
   `describePistonBlock` skips `MACHINE_IDS`, regression in `piston.test.mjs`).
-  Network kind `machine`: a full-cube consumer with contacts on the five other faces and edge wraps
-  on all six, like the generator (a cable along the wall the trap is set in joins it at the edge).
-  No direct contact through the working face and no back contact for a device mounted on it.
+  Network kind `machine`: a full-cube consumer powered **only through its back** (the face opposite the
+  working face), which behaves exactly like a Conduit end (owner decision 2026-11-30, Bedrock 1.26.65): a
+  device mounted on the back, a cable arm beside the back pointing into it, or a Conduit or Generator behind
+  it. One port (`machineDescriptor`), no edge wraps (`wrapFaces` is empty), so a trap is a terminal and never
+  carries power between neighbours. Reasons: the back art is the Conduit's port and promises the inlet;
+  five live faces merged neighbouring networks by accident and made the trap a cheaper junction than the
+  Conduit; a trap set into a wall is fed by a Conduit through the wall. Earlier (2026-11-29 to 11-30) it had
+  contacts on the five non-working faces and wrapped every edge. A Generator touching the back still wraps
+  the trap's edges as it wraps any block (generator rule), so test fixtures feed traps through a Conduit.
+  Saved test-world topology: `/scriptevent starstone:rebuild_nearby` or re-place the trap.
+  Accepted in game 2026-11-30 (1.26.65): back feed, floor cable into the back, Conduit through a wall, sides
+  and top stay dark, notches glow armed.
 - Immovable by pistons (owner-visible decision 2026-11-29): the display entity and the working face
   would part company. Mining, blast resistance, sound and drops are the Generator's.
 - **Reach:** the spikes extend into the front cell when it is air, water, or a block that
@@ -200,7 +209,8 @@ results); final commits `ab8724f`..`ba5d502`.
   The vent lines run along the trap's axis on all four casing faces, as on the Conduit (owner 2026-11-30;
   `vertical_vents` in `make_timed_devices.py` picks the `_v` casing per face). The back face (opposite the working
   face) is the Conduit's round port in the trap's colour, no vents or lamps (owner: "same as conduit but with
-  respective color"), without the Conduit's frame notches (owner: no frame holes), so the back reads as the power inlet; the setting is changed on any face but the working face. The working face has no frame (owner 2026-11-29: "more
+  respective color"), with the Conduit's frame notches, glowing in the trap's colour when powered (owner 2026-11-30:
+  removed earlier the same day, restored with back-only power), so the back reads as the power inlet; the setting is changed on any face but the working face. The working face has no frame (owner 2026-11-29: "more
   natural"): edge-to-edge brushed iron in the manner of vanilla iron (one-texel darker rim, soft
   horizontal bands) with five sockets of mixed size (3x3 and 2x2) at irregular positions, drawn as shallow recesses (socket style B, owner pick 2026-11-29; no tip glint). The display entity's model has
   five iron spikes from those sockets, tapered, of different lengths (about 9 to 15 px into the

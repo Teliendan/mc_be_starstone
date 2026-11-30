@@ -184,7 +184,7 @@
       },
       {
         "path": "starstone_bp/scripts/cornerTopology.js",
-        "sha256": "ea7e34d0effe8866b76a9f76309eb40cf7e0e9bdb150080aefa46cb78120fa8b"
+        "sha256": "bd84890a60455bd49beace7ae9b01cb21205f191ecf7f94e4666a2dabe433fce"
       },
       {
         "path": "starstone_bp/scripts/killCredit.js",
@@ -306,7 +306,7 @@
     "evidence": [
       {
         "path": "starstone_bp/scripts/electricalBlocks.js",
-        "sha256": "87066025a85b75ed30e4c4bbf02007f4fd3fae2315f17fede1e0e8146d24db0e"
+        "sha256": "d3c07ba73f95968a7e80cb319adcd193f1daea03d43abbec35455c12e8ac6d27"
       },
       {
         "path": "starstone_bp/scripts/generatorComponent.js",
@@ -321,7 +321,7 @@
     "evidence": [
       {
         "path": "starstone_bp/scripts/electricalBlocks.js",
-        "sha256": "87066025a85b75ed30e4c4bbf02007f4fd3fae2315f17fede1e0e8146d24db0e"
+        "sha256": "d3c07ba73f95968a7e80cb319adcd193f1daea03d43abbec35455c12e8ac6d27"
       },
       {
         "path": "starstone_bp/scripts/cableTopology.js",
@@ -329,7 +329,7 @@
       },
       {
         "path": "starstone_bp/scripts/cornerTopology.js",
-        "sha256": "ea7e34d0effe8866b76a9f76309eb40cf7e0e9bdb150080aefa46cb78120fa8b"
+        "sha256": "bd84890a60455bd49beace7ae9b01cb21205f191ecf7f94e4666a2dabe433fce"
       }
     ],
     "featureId": "starstone:network",
@@ -340,7 +340,7 @@
     "evidence": [
       {
         "path": "starstone_bp/scripts/electricalBlocks.js",
-        "sha256": "87066025a85b75ed30e4c4bbf02007f4fd3fae2315f17fede1e0e8146d24db0e"
+        "sha256": "d3c07ba73f95968a7e80cb319adcd193f1daea03d43abbec35455c12e8ac6d27"
       },
       {
         "path": "starstone_bp/scripts/cableTopology.js",
@@ -353,7 +353,7 @@
     ],
     "featureId": "starstone:network",
     "id": "starstone:network/check-connections",
-    "text": "If a lamp stays dark, first check that a generator is on or a Starstone Redstone Input is getting a redstone signal. Then follow the line from the source: each part needs the block behind it and must meet the next part on the same surface, around an outside edge or through a Starstone Inner Corner. A Starstone Conduit connects only at its two ends, not its sides: run the cable into an end, or break the conduit and place it again from where its end should point. A Starstone Bridge keeps its two lines apart, so follow the powered line straight across."
+    "text": "If a lamp stays dark, first check that a generator is on or a Starstone Redstone Input is getting a redstone signal. Then follow the line from the source: each part needs the block behind it and must meet the next part on the same surface, around an outside edge or through a Starstone Inner Corner. A Starstone Conduit connects only at its two ends, not its sides: run the cable into an end, or break the conduit and place it again from where its end should point. A Starstone Spike Trap or Flame Jet connects only through the round port on its back. A Starstone Bridge keeps its two lines apart, so follow the powered line straight across."
   },
   {
     "evidence": [
@@ -383,7 +383,7 @@
       },
       {
         "path": "starstone_bp/scripts/cornerTopology.js",
-        "sha256": "ea7e34d0effe8866b76a9f76309eb40cf7e0e9bdb150080aefa46cb78120fa8b"
+        "sha256": "bd84890a60455bd49beace7ae9b01cb21205f191ecf7f94e4666a2dabe433fce"
       },
       {
         "path": "starstone_bp/scripts/diagnostics.js",
@@ -391,7 +391,7 @@
       },
       {
         "path": "starstone_bp/scripts/electricalBlocks.js",
-        "sha256": "87066025a85b75ed30e4c4bbf02007f4fd3fae2315f17fede1e0e8146d24db0e"
+        "sha256": "d3c07ba73f95968a7e80cb319adcd193f1daea03d43abbec35455c12e8ac6d27"
       },
       {
         "path": "starstone_bp/scripts/generatorComponent.js",
@@ -519,7 +519,7 @@
     ],
     "featureId": "starstone:spike_trap",
     "id": "starstone:spike_trap/use",
-    "text": "A trap block that shoots iron spikes out of one face into the block in front of it. Like a piston, the spike face points toward you when you place it, upward if you stand right above it and downward if you stand right below it. Its back, opposite the spikes, shows a round port, so you can tell which way it points. It needs no block behind it. Connect power to any of its other faces: while its network has power it strikes on a steady beat, and it stops when the power goes off. Each strike deals {{starstone:spike_trap/damage}} damage to every mob and player in front of it, including you, other players, pets and villagers. Several traps aimed at the same space hit together as one stronger blow, so a chamber walled with traps kills much faster than a single trap."
+    "text": "A trap block that shoots iron spikes out of one face into the block in front of it. Like a piston, the spike face points toward you when you place it, upward if you stand right above it and downward if you stand right below it. Its back, opposite the spikes, shows a round port, so you can tell which way it points. It needs no block behind it. It takes power only through that back port, like the end of a Starstone Conduit: from a cable or part mounted on the back, a cable that runs up to the back, or a Conduit or Generator right behind it. Its other faces do not connect, and it never passes power on to other parts. While its network has power it strikes on a steady beat, and it stops when the power goes off. Each strike deals {{starstone:spike_trap/damage}} damage to every mob and player in front of it, including you, other players, pets and villagers. Several traps aimed at the same space hit together as one stronger blow, so a chamber walled with traps kills much faster than a single trap."
   },
   {
     "evidence": [
@@ -581,7 +581,7 @@
     ],
     "featureId": "starstone:spike_trap",
     "id": "starstone:spike_trap/front",
-    "text": "The spikes go through water and pop flowers, grass, torches and crops in front of them, which drop as items, so a trap can harvest a crop. Any other block in front of the spike face stops the spikes. Cables and parts in front of the spike face do not connect to the trap."
+    "text": "The spikes go through water and pop flowers, grass, torches and crops in front of them, which drop as items, so a trap can harvest a crop. Any other block in front of the spike face stops the spikes."
   },
   {
     "evidence": [
@@ -647,7 +647,7 @@
     ],
     "featureId": "starstone:flame_jet",
     "id": "starstone:flame_jet/use",
-    "text": "A trap block that shoots a jet of fire up to two blocks out of one face. Like a piston, the nozzle face points toward you when you place it, upward if you stand right above it and downward if you stand right below it. Its back, opposite the nozzle, shows a round port, so you can tell which way it points. It needs no block behind it. Connect power to any of its other faces: while its network has power it fires on a steady beat, and it stops when the power goes off. Each burst deals {{starstone:flame_jet/damage}} damage and sets on fire for {{starstone:flame_jet/fire}} seconds every mob and player in the flame, including you, other players, pets and villagers. Mobs that cannot burn, such as blazes and striders, and anyone with Fire Resistance take no harm. Flame Jets and Spike Traps aimed at the same space hit together as one stronger blow."
+    "text": "A trap block that shoots a jet of fire up to two blocks out of one face. Like a piston, the nozzle face points toward you when you place it, upward if you stand right above it and downward if you stand right below it. Its back, opposite the nozzle, shows a round port, so you can tell which way it points. It needs no block behind it. It takes power only through that back port, exactly as the Starstone Spike Trap does, and never passes power on. While its network has power it fires on a steady beat, and it stops when the power goes off. Each burst deals {{starstone:flame_jet/damage}} damage and sets on fire for {{starstone:flame_jet/fire}} seconds every mob and player in the flame, including you, other players, pets and villagers. Mobs that cannot burn, such as blazes and striders, and anyone with Fire Resistance take no harm. Flame Jets and Spike Traps aimed at the same space hit together as one stronger blow."
   },
   {
     "evidence": [
