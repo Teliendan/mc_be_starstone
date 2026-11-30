@@ -174,7 +174,7 @@ results); final commits `ab8724f`..`ba5d502`.
   the trap's edges as it wraps any block (generator rule), so test fixtures feed traps through a Conduit.
   Saved test-world topology: `/scriptevent starstone:rebuild_nearby` or re-place the trap.
   Accepted in game 2026-11-30 (1.26.65): back feed, floor cable into the back, Conduit through a wall, sides
-  and top stay dark, notches glow armed.
+  and top stay dark, notches glow armed (commit `9b9e007`).
 - Immovable by pistons (owner-visible decision 2026-11-29): the display entity and the working face
   would part company. Mining, blast resistance, sound and drops are the Generator's.
 - **Reach:** the spikes extend into the front cell when it is air, water, or a block that
