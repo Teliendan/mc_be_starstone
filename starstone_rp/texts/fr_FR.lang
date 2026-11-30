@@ -3,6 +3,7 @@ tile.starstone:cable.name=Câble de Starstone
 item.starstone:cable_item=Câble de Starstone
 item.starstone:inner_corner_item=Angle intérieur de Starstone
 tile.starstone:inner_corner.name=Angle intérieur de Starstone
+tile.starstone:inner_corner_trench.name=Angle intérieur de Starstone
 tile.starstone:bridge.name=Croisement de Starstone
 tile.starstone:generator.name=Générateur de Starstone
 tile.starstone:lamp.name=Lampe à Starstone

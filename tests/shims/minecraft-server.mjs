@@ -1,5 +1,9 @@
 // Minimal @minecraft/server fake for Node tests that exercise deferred work.
 // Tests provide the callback implementations through globalThis.
+// BlockPermutation.resolve builds a fixture permutation (runtimeFixture.mjs).
+export const BlockPermutation = {
+    resolve: (id, states) => globalThis.__mcResolvePermutation(id, states)
+};
 export const system = {
     afterEvents: { scriptEventReceive: { subscribe() {} } },
     run: (callback) => globalThis.__mcRun(callback),

@@ -1,12 +1,12 @@
 import { LiquidType, system } from "@minecraft/server";
 import { supportOffset } from "./surfaceFrame.js";
 import { SUPPORT_SHAPE, supportMountAllowed } from "./supportPolicy.js";
-import { GENERATOR_ID, CONDUIT_ID, CABLE_ID, INNER_CORNER_ID, BRIDGE_ID, LAMP_ID, REDSTONE_INPUT_ID, REDSTONE_OUTPUT_ID, SPIKE_TRAP_ID } from "./constants.js";
+import { GENERATOR_ID, CONDUIT_ID, CABLE_ID, INNER_CORNER_ID, INNER_TRENCH_ID, INNER_CORNER_IDS, BRIDGE_ID, LAMP_ID, REDSTONE_INPUT_ID, REDSTONE_OUTPUT_ID, SPIKE_TRAP_ID } from "./constants.js";
 import { innerSupports, pairFromPermutation, stateOfFaces } from "./innerCorner.js";
 
 const TAG = "[Starstone]";
 const FULL_STARSTONE = new Set([GENERATOR_ID, CONDUIT_ID, SPIKE_TRAP_ID]);
-const THIN_STARSTONE = new Set([CABLE_ID, INNER_CORNER_ID, BRIDGE_ID, LAMP_ID, REDSTONE_INPUT_ID, REDSTONE_OUTPUT_ID]);
+const THIN_STARSTONE = new Set([CABLE_ID, INNER_CORNER_ID, INNER_TRENCH_ID, BRIDGE_ID, LAMP_ID, REDSTONE_INPUT_ID, REDSTONE_OUTPUT_ID]);
 
 export function mountFace(block) {
     if (!block || !block.isValid) return undefined;
@@ -119,7 +119,7 @@ function classifySupport(support) {
 }
 
 export function isSupportValid(block) {
-    if (block?.type?.id === INNER_CORNER_ID) {
+    if (INNER_CORNER_IDS.has(block?.type?.id)) {
         const pair=pairFromPermutation(block.permutation);
         const supports=innerSupports(block.location,pair);
         if (!supports) return false;

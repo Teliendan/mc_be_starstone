@@ -1,5 +1,5 @@
 import { system } from "@minecraft/server";
-import { REDSTONE_INPUT_ID, REDSTONE_OUTPUT_ID, STATE_POWERED, STATE_CONNECTIONS } from "./constants.js";
+import { REDSTONE_INPUT_ID, REDSTONE_OUTPUT_ID, STATE_POWERED } from "./constants.js";
 import { worldOffset } from "./surfaceFrame.js";
 import { ARM_NAMES } from "./constants.js";
 import { cableConnectionMask } from "./cableTopology.js";
@@ -75,6 +75,30 @@ export function redstoneContactMask(block) {
     }
     return mask;
 }
+// Each arm edge (n, e, s, w = bits 0..3 of the masks) draws nothing, a blue arm
+// or a red arm: both arms are the same box, so a Starstone contact wins an edge
+// that also meets redstone. Two edges share one 9-value state (value = first +
+// 3 * second), which keeps the adapters at 81 arm looks instead of 256.
+export const ADAPTER_ARM_STATES = [["starstone:arms_ne", 0, 1], ["starstone:arms_sw", 2, 3]];
+export function adapterArms(permutation) {
+    let blue = 0, red = 0;
+    for (const [name, ...edges] of ADAPTER_ARM_STATES) {
+        let value = permutation.getState(name) || 0;
+        for (const edge of edges) {
+            if (value % 3 === 1) blue |= 1 << edge;
+            if (value % 3 === 2) red |= 1 << edge;
+            value = Math.floor(value / 3);
+        }
+    }
+    return { blue, red };
+}
+export function withAdapterArms(permutation, blue, red) {
+    const look = edge => blue & (1 << edge) ? 1 : red & (1 << edge) ? 2 : 0;
+    return ADAPTER_ARM_STATES.reduce((next, [name, first, second]) => {
+        const value = look(first) + 3 * look(second);
+        return next.getState(name) === value ? next : next.withState(name, value);
+    }, permutation);
+}
 export function refreshAdapterVisuals(block) {
     if (!block?.isValid || (block.typeId !== REDSTONE_INPUT_ID && block.typeId !== REDSTONE_OUTPUT_ID)) return;
     const face = block.permutation.getState("minecraft:block_face");
@@ -105,9 +129,7 @@ export function refreshAdapterVisuals(block) {
         } catch { return undefined; }
     });
     const red = redstoneContactMask(block);
-    let permutation = block.permutation;
-    if (permutation.getState(STATE_CONNECTIONS) !== blue) permutation = permutation.withState(STATE_CONNECTIONS,blue);
-    if (permutation.getState("starstone:redstone_connections") !== red) permutation = permutation.withState("starstone:redstone_connections",red);
+    const permutation = withAdapterArms(block.permutation, blue, red);
     if (permutation !== block.permutation) block.setPermutation(permutation);
 }
 

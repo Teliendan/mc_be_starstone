@@ -9,6 +9,9 @@
 // Block ids.
 export const CABLE_ID = "starstone:cable";
 export const INNER_CORNER_ID = "starstone:inner_corner";
+// The trench and tunnel face sets of the same Inner Corner (innerCorner.js CORNER_LAYOUTS).
+export const INNER_TRENCH_ID = "starstone:inner_corner_trench";
+export const INNER_CORNER_IDS = new Set([INNER_CORNER_ID, INNER_TRENCH_ID]);
 export const BRIDGE_ID = "starstone:bridge";
 export const CONDUIT_ID = "starstone:conduit";
 export const ORE_ID = "starstone:ore";
@@ -35,6 +38,7 @@ export const KIND_MACHINE = "machine";
 export const KIND_BY_ID = {
     [CABLE_ID]: KIND_CABLE,
     [INNER_CORNER_ID]: KIND_INNER_CORNER,
+    [INNER_TRENCH_ID]: KIND_INNER_CORNER,
     [BRIDGE_ID]: KIND_BRIDGE,
     [CONDUIT_ID]: KIND_CONDUIT,
     [GENERATOR_ID]: KIND_SOURCE,
@@ -60,7 +64,7 @@ export const FACE_WEST = "west";
 export const FACE_LIST = [FACE_UP, FACE_DOWN, FACE_NORTH, FACE_SOUTH, FACE_EAST, FACE_WEST];
 
 // Block ids that mount on a support face (everything with a mount face).
-export const SURFACE_IDS = new Set([CABLE_ID, INNER_CORNER_ID, BRIDGE_ID, LAMP_ID, REDSTONE_INPUT_ID, REDSTONE_OUTPUT_ID]);
+export const SURFACE_IDS = new Set([CABLE_ID, INNER_CORNER_ID, INNER_TRENCH_ID, BRIDGE_ID, LAMP_ID, REDSTONE_INPUT_ID, REDSTONE_OUTPUT_ID]);
 
 // Local cable arms and their connection bits (plan section 5.2).
 export const ARM_NAMES = ["local_n", "local_e", "local_s", "local_w"];

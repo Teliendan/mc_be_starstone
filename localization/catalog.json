@@ -345,6 +345,60 @@
             }
           }
         },
+        "tile.starstone:inner_corner_trench.name": {
+          "source": "Starstone Inner Corner",
+          "context": {
+            "meaning": "The same Inner Corner block in a trench or tunnel (two opposite walls); shown under the same name as the Inner Corner, e.g. on Creative pick-block. Requires two perpendicular solid support faces.",
+            "location": "starstone_rp: inventory/block tooltip, entity name or spawn egg",
+            "trigger": "Viewed in inventory, Creative inventory, block targeting or entity UI, as appropriate to this key.",
+            "tone": "Clear Minecraft UI",
+            "grammar": "Standalone noun phrase, no sentence punctuation.",
+            "constraints": "Preserve namespace IDs, commands, coordinates, color codes, placeholder order and lore proper names. Action-bar labels must stay short; no assumed player gender."
+          },
+          "placeholders": [],
+          "translations": {
+            "cs_CZ": {
+              "text": "Starstonový vnitřní roh",
+              "based_on": "7e58599a73382f03df5e6285f4408a3c3784843c54e65e10440f06148f4a9dd9",
+              "status": "ai-draft"
+            },
+            "es_ES": {
+              "text": "Esquina interior de Starstone",
+              "based_on": "7e58599a73382f03df5e6285f4408a3c3784843c54e65e10440f06148f4a9dd9",
+              "status": "ai-draft"
+            },
+            "es_MX": {
+              "text": "Esquina interior de Starstone",
+              "based_on": "7e58599a73382f03df5e6285f4408a3c3784843c54e65e10440f06148f4a9dd9",
+              "status": "ai-draft"
+            },
+            "pt_PT": {
+              "text": "Canto Interior de Starstone",
+              "based_on": "7e58599a73382f03df5e6285f4408a3c3784843c54e65e10440f06148f4a9dd9",
+              "status": "ai-draft"
+            },
+            "pt_BR": {
+              "text": "Canto Interno de Starstone",
+              "based_on": "7e58599a73382f03df5e6285f4408a3c3784843c54e65e10440f06148f4a9dd9",
+              "status": "ai-draft"
+            },
+            "de_DE": {
+              "text": "Starstone-Innenecke",
+              "based_on": "7e58599a73382f03df5e6285f4408a3c3784843c54e65e10440f06148f4a9dd9",
+              "status": "ai-draft"
+            },
+            "fr_FR": {
+              "text": "Angle intérieur de Starstone",
+              "based_on": "7e58599a73382f03df5e6285f4408a3c3784843c54e65e10440f06148f4a9dd9",
+              "status": "ai-draft"
+            },
+            "pl_PL": {
+              "text": "Narożnik wewnętrzny Starstone",
+              "based_on": "7e58599a73382f03df5e6285f4408a3c3784843c54e65e10440f06148f4a9dd9",
+              "status": "ai-draft"
+            }
+          }
+        },
         "tile.starstone:bridge.name": {
           "source": "Starstone Bridge",
           "context": {

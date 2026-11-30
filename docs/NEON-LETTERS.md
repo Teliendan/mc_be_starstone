@@ -147,6 +147,8 @@ permutations, so the 65,536 warning can only count add-on blocks. Starstone 42,2
 its faces are a 6-bit mask (64 values) but only 12 face pairs exist; a 12-value pair state gives 12 x 256 arms x 2
 = 6,144 and frees about 26,600. Placed corners in existing worlds would lose their faces: needs a migration plan.
 Redstone Input 6,144 and Output 3,072 are the next largest. Art is judged with Vibrant Visuals on (owner).
+Done 2026-11-30 without losing a shape: Starstone 16,537, with the letters about 34,500
+([VARIANT-CLEANUP.md](VARIANT-CLEANUP.md)).
 
 Owner, 2026-11-30: no permutation warning in the content log (probe v4, 59,573 add-on permutations). Colour model:
 **option C** (plain Starstone-blue letter + coloured block with 16 dyes). Greys "kind of work"; black still reads as

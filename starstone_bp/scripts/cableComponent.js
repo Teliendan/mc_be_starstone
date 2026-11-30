@@ -1,14 +1,14 @@
 import { message } from "./messages.js";
-import { world, system } from "@minecraft/server";
+import { world, system, BlockPermutation } from "@minecraft/server";
 import { isSupportValid, isFaceSupportValid, dropAndClear, mountFace } from "./support.js";
 import { worldOffset, supportOffset, faceNormal } from "./surfaceFrame.js";
 import { cableConnectionMask } from "./cableTopology.js";
 import { outerArmMask, innerOuterArmBits, outerContactedFaces, outerCornerOffset } from "./cornerTopology.js";
-import { innerSupports, stateOfFaces, facesOfPair, pairFromPermutation, withFacePair,
+import { innerSupports, stateOfFaces, facesOfPair, pairFromPermutation, withFacePair, faceSetStates,
     armsFromPermutation, withArms, innerArmBits, contactedFaces, externalArms } from "./innerCorner.js";
 import { descriptorForBlock, cableDescriptor } from "./electricalBlocks.js";
 import { extendFromPlacement, captureRemovedNetworks, removeAndSplitNetwork } from "./networkController.js";
-import { CABLE_ID, INNER_CORNER_ID, KIND_BY_ID, SURFACE_IDS, ARM_NAMES, ARM_BITS, FACE_LIST } from "./constants.js";
+import { CABLE_ID, INNER_CORNER_IDS, KIND_BY_ID, SURFACE_IDS, ARM_NAMES, ARM_BITS, FACE_LIST } from "./constants.js";
 import { placementIndex } from "./persistence.js";
 import { trackInput, refreshAdapterVisuals, reactToRedstoneUpdate } from "./redstoneAdapters.js";
 import { queueMutation } from "./mutationController.js";
@@ -164,15 +164,23 @@ export function computeInnerCornerState(block) {
     }
     return { pair, arms };
 }
+// `permutation` showing `pair`. A pair stored on the other corner block resolves
+// that block's permutation: same powered look, arms cleared (the bit layouts differ).
+export function cornerPermutation(permutation, pair) {
+    const { id, states } = faceSetStates(pair);
+    if (permutation.type.id === id) return withFacePair(permutation, pair);
+    return BlockPermutation.resolve(id, { ...states,
+        "starstone:powered": Boolean(permutation.getState("starstone:powered")) });
+}
 export function refreshInnerCorner(block, { notify = true } = {}) {
-    if (!block?.isValid || block.type.id !== INNER_CORNER_ID) return;
+    if (!block?.isValid || !INNER_CORNER_IDS.has(block.type.id)) return;
     if (pistonSupport.isPending(block.dimension, block.location)) return;
     const next = computeInnerCornerState(block);
     if (next === null) return;
     if (next === undefined) { removeUnsupported(block); return; }
     const oldPair = pairFromPermutation(block.permutation);
     let permutation = block.permutation;
-    if (oldPair !== next.pair) permutation = withFacePair(permutation, next.pair);
+    if (oldPair !== next.pair) permutation = cornerPermutation(permutation, next.pair);
     if (armsFromPermutation(permutation) !== next.arms) permutation = withArms(permutation, next.arms);
     if (permutation === block.permutation) return;
     block.setPermutation(permutation);
@@ -185,7 +193,7 @@ export function refreshInnerCorner(block, { notify = true } = {}) {
 }
 // Repair refreshes masks before discovering graph edges.
 export function refreshCable(block) {
-    if (block?.isValid && block.type.id === INNER_CORNER_ID) refreshInnerCorner(block);
+    if (block?.isValid && INNER_CORNER_IDS.has(block.type.id)) refreshInnerCorner(block);
     if (block?.isValid && block.type.id === CABLE_ID) {
         const mask = computeCableMask(block);
         if (block.permutation.getState("starstone:connections") !== mask) {
@@ -197,7 +205,7 @@ function refreshSurface(dim, block, x, y, z) {
     if (pistonSupport.isPending(dim, block.location)) return;
     try {
         let supports;
-        if (block.type.id===INNER_CORNER_ID) {
+        if (INNER_CORNER_IDS.has(block.type.id)) {
             supports=innerSupports(block.location,pairFromPermutation(block.permutation));
         } else {
             const [dx,dy,dz]=supportOffset(mountFace(block));
@@ -209,7 +217,7 @@ function refreshSurface(dim, block, x, y, z) {
             return !support || support.typeId === "minecraft:moving_block";
         })) return;
         if (!isSupportValid(block)) removeUnsupported(block);
-        else if (block.type.id === CABLE_ID || block.type.id === INNER_CORNER_ID) refreshCable(block);
+        else if (block.type.id === CABLE_ID || INNER_CORNER_IDS.has(block.type.id)) refreshCable(block);
         else refreshAdapterVisuals(block);
     } catch (err) { console.warn(`[Starstone] Surface refresh: ${err.message}`); }
 }
@@ -225,12 +233,12 @@ export function flushPending() {
         const [x,y,z] = key.split(",").map(Number);
         const block = readBlock(dim, { x,y,z });
         if (!block?.isValid || !SURFACE_IDS.has(block.type.id)) continue;
-        if (block.type.id === INNER_CORNER_ID) refreshSurface(dim, block, x, y, z);
+        if (INNER_CORNER_IDS.has(block.type.id)) refreshSurface(dim, block, x, y, z);
         else others.push([dim, x, y, z]);
     }
     for (const [dim, x, y, z] of others) {
         const block = readBlock(dim, { x,y,z });
-        if (block?.isValid && SURFACE_IDS.has(block.type.id) && block.type.id !== INNER_CORNER_ID) {
+        if (block?.isValid && SURFACE_IDS.has(block.type.id) && !INNER_CORNER_IDS.has(block.type.id)) {
             refreshSurface(dim, block, x, y, z);
         }
     }
@@ -292,7 +300,7 @@ export function registerCableComponent() {
                     // missing result is rechecked after placement, where the
                     // world state is authoritative.
                     if (!state) return;
-                    event.permutationToPlace=withFacePair(event.permutationToPlace,state);
+                    event.permutationToPlace=cornerPermutation(event.permutationToPlace,state);
                 } catch (err) {
                     // Some world reads are unavailable during the read-only
                     // before event. Complete placement in onPlace instead.
@@ -316,7 +324,7 @@ export function registerCableComponent() {
                         return;
                     }
                     if (pairFromPermutation(block.permutation)!==state)
-                        block.setPermutation(withFacePair(block.permutation,state));
+                        block.setPermutation(cornerPermutation(block.permutation,state));
                     // Placement discovery below rebuilds the graph once.
                     refreshInnerCorner(block,{notify:false});
                     schedulePlaced(block);

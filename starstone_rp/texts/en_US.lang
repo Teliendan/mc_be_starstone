@@ -7,6 +7,8 @@ item.starstone:cable_item=Starstone Cable
 item.starstone:inner_corner_item=Starstone Inner Corner
 ## Context: Cable component for an inside corner; requires two perpendicular solid support faces.
 tile.starstone:inner_corner.name=Starstone Inner Corner
+## Context: The same Inner Corner block in a trench or tunnel (two opposite walls); shown under the same name as the Inner Corner, e.g. on Creative pick-block. Requires two perpendicular solid support faces.
+tile.starstone:inner_corner_trench.name=Starstone Inner Corner
 ## Context: Electrical crossover component for cable networks, not a pedestrian bridge.
 tile.starstone:bridge.name=Starstone Bridge
 ## Context: Starstone Generator. Named Starstone electrical component; Starstone is the mod/material brand.

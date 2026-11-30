@@ -4,9 +4,27 @@ How the Inner Corner block works: states, geometry, contact rule and refresh.
 
 ## Model
 
-States (32,768 permutations, every array 16 values or fewer):
-`face_mask_low/high` = active faces (bit order `FACE_LIST`, unchanged so placed
-corners keep their faces), `arms_low/high` = 8 external-arm bits, `powered`.
+A corner's active faces are one of 54 face sets (any set with a perpendicular
+pair, `INNER_PAIRS`). Since 2026-11-30 they live on two blocks behind one item and
+loot table (a block's permutations are the product of its state sizes; see
+bedrock-blocks `block-permutations.md`):
+
+| Block | Face sets | States | Permutations |
+|---|---|---|---|
+| `starstone:inner_corner` | 39 with at most 6 external arms | `face_set_low/high` 8 x 5, `arms_low/high` 8 x 8, `powered` | 5,120 |
+| `starstone:inner_corner_trench` | 15 trench/tunnel sets (two opposite faces), 8 external arms | `face_set` 16, `arms_low/high` 16 x 16, `powered` | 8,192 |
+
+The face-set state holds 1 + the set's index in that block's list; 0, the default,
+means no faces chosen yet, which `onPlace` resolves (as after an unreadable
+pre-place). `CORNER_LAYOUTS` in `scripts/innerCorner.js` is the one table of
+sets, states and bit tables; `build_inner_corner.py` mirrors it. A face change
+that crosses blocks goes through `cornerPermutation` (`cableComponent.js`):
+`BlockPermutation.resolve` of the other block, powered kept, arms recomputed;
+`beforeOnPlayerPlace` places the other block the same way. Creative pick-block on
+the trench block gives its own auto block item (same name). Unverified in game:
+the swap itself, and whether it runs the new block's `onPlace` (harmless).
+Old worlds: corners placed before this layout lose their faces (owner: no
+migration, pre-release).
 
 One geometry, `geometry.starstone_inner_corner`, with a cable-sized center per
 face and a cable-sized arm per (face, tangent direction), 30 bones. Arm
@@ -14,11 +32,12 @@ face and a cable-sized arm per (face, tangent direction), 30 bones. Arm
 
 - internal (the bend) when the face whose support lies at `toward` is active -
   always visible with both faces;
-- external otherwise - visible only when its `ARM_BIT[face][toward]` bit is set.
+- external otherwise - visible only when its arm bit is set.
 
-`ARM_BIT` (in `scripts/innerCorner.js` and `build_inner_corner.py`) is a fixed
-8-colouring: for every valid face set the external arms own distinct bits, so
-the bone visibility Molang never depends on the face set.
+Each block has a fixed arm-bit table (`ARM_BIT`, a 6-colouring for the main
+block's 39 sets; `TRENCH_ARM_BIT`, an 8-colouring): for every set the block
+holds, the external arms own distinct bits, so the bone visibility Molang never
+depends on the face set's bit layout.
 
 Contact rule (`neighborContactsFace`): an external arm on face f toward t is set
 when the block at t is a cable/lamp/adapter/bridge mounted on f with a port back
@@ -56,9 +75,9 @@ Built from world-space boxes with model X = -world X. The test compares every
 center/arm against the cable's cube rotated by that face's cable rotation, so
 the corner inherits whatever the cable does in game.
 
-The builder's block, item, loot and recipe output predates later hand fixes to
-`starstone_bp/blocks/inner_corner.json` (destroy time, explosion resistance, flammability,
-light dampening): run it without `--model-only` only after porting those into it.
+`tools/build_inner_corner.py` owns both block files, the item, loot, recipe and
+geometry (the earlier hand fixes were ported in 2026-11-30); `--model-only` writes
+just the geometry.
 
 ## Still to confirm in game
 
@@ -66,5 +85,5 @@ Wall-wall and wall-floor bend sides, stacked vertical arms, arm strip direction 
 walls, growth when a cable is placed on a bare supported face.
 
 Run from `C:\mcmods`:
-`python -B mods/starstone/tools/build_inner_corner.py --model-only` (regenerates the model), then
+`python -B mods/starstone/tools/build_inner_corner.py` (regenerates both blocks and the model), then
 `python -B .claude/skills/bedrock-lookup/scripts/verify_addon.py mods/starstone/starstone_bp mods/starstone/starstone_rp --regression-tests mods/starstone/tests/run.mjs`.

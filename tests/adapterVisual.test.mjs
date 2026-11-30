@@ -3,7 +3,7 @@ import {readFileSync} from 'node:fs';
 import {fixture,drain} from './runtimeFixture.mjs';
 import {worldOffset} from '../starstone_bp/scripts/surfaceFrame.js';
 import {FACE_LIST,ARM_NAMES} from '../starstone_bp/scripts/constants.js';
-const {refreshAdapterVisuals,redstoneContactMask}=await import('../starstone_bp/scripts/redstoneAdapters.js');
+const {refreshAdapterVisuals,redstoneContactMask,adapterArms,withAdapterArms}=await import('../starstone_bp/scripts/redstoneAdapters.js');
 const {applyPower}=await import('../starstone_bp/scripts/powerPropagation.js');
 
 const geo=JSON.parse(readFileSync('starstone_rp/models/blocks/starstone_adapter.geo.json','utf8'))['minecraft:geometry'][0];
@@ -43,12 +43,26 @@ for(const id of ['redstone_input','redstone_output']) {
     assert.equal(materials.red.texture,red?'starstone:redstone_arm_on':'starstone:redstone_arm_off',`${id} blue=${blue} red=${red}`);
     assert.equal(light||0,blue?1:0,`${id} glows with the Starstone signal`);
   }
-  for(const kind of ['blue','red']) for(let mask=0;mask<16;mask++) for(let i=0;i<4;i++) {
-    const expression=visibility[`${kind}_${'nesw'[i]}`];
-    const state=kind==='blue'?'starstone:connections':'starstone:redstone_connections';
-    const selected=[...expression.matchAll(/== (\d+)/g)].map(match=>Number(match[1]));
-    assert.equal(selected.includes(mask),Boolean(mask&(1<<i)),`${id} ${kind} mask ${mask} arm ${i}`);
-    assert.ok(expression.includes(state));
+  // Per edge: no arm, blue or red (blue wins an edge that meets both); 81 looks.
+  const states=block.description.states;
+  assert.equal(Object.values(states).reduce((n,values)=>n*values.length,1)*6,id==='redstone_input'?1944:972,`${id} permutations`);
+  const compiled=Object.fromEntries(Object.entries(visibility).map(([bone,expr])=>{
+    if(expr===true) return [bone,()=>true];
+    const js=expr.replace(/query\.block_state\('([a-z_:]+)'\)/g,(_,name)=>{
+      assert.ok(name in states,`${bone} reads declared state ${name}`);
+      return `s[${JSON.stringify(name)}]`;
+    });
+    return [bone,new Function('s',`return ${js};`)];
+  }));
+  const f0=fixture();
+  for(let blue=0;blue<16;blue++) for(let red=0;red<16;red++) {
+    const perm=withAdapterArms(f0.put(`starstone:${id}`,0,0,0).permutation,blue,red);
+    assert.deepEqual(adapterArms(perm),{blue,red:red&~blue},`${id} blue ${blue} red ${red} round trip`);
+    const s=perm.getAllStates();
+    for(let i=0;i<4;i++) {
+      assert.equal(compiled[`blue_${'nesw'[i]}`](s),Boolean(blue&(1<<i)),`${id} blue ${blue} arm ${i}`);
+      assert.equal(compiled[`red_${'nesw'[i]}`](s),Boolean(red&~blue&(1<<i)),`${id} red ${red} arm ${i}`);
+    }
   }
   for(const face of FACE_LIST) for(const [i,arm] of ARM_NAMES.entries()) {
     const f=fixture();
@@ -56,16 +70,16 @@ for(const id of ['redstone_input','redstone_output']) {
     const [dx,dy,dz]=worldOffset(face,arm);
     f.put('starstone:cable',dx,10+dy,dz,{'minecraft:block_face':face});
     refreshAdapterVisuals(adapter);
-    assert.equal(adapter.permutation.getState('starstone:connections'),1<<i,`${id} ${face} blue ${arm}`);
-    assert.equal(adapter.permutation.getState('starstone:redstone_connections'),0,'blue cable is not redstone');
+    assert.equal(adapterArms(adapter.permutation).blue,1<<i,`${id} ${face} blue ${arm}`);
+    assert.equal(adapterArms(adapter.permutation).red,0,'blue cable is not redstone');
     f.put('minecraft:redstone_wire',dx,10+dy,dz);
     refreshAdapterVisuals(adapter);
-    assert.equal(adapter.permutation.getState('starstone:connections'),0,'redstone wire is not blue contact');
+    assert.equal(adapterArms(adapter.permutation).blue,0,'redstone wire is not blue contact');
     assert.equal(redstoneContactMask(adapter),1<<i,`${id} ${face} red ${arm}`);
-    assert.equal(adapter.permutation.getState('starstone:redstone_connections'),1<<i);
+    assert.equal(adapterArms(adapter.permutation).red,1<<i);
     f.store.delete(`${dx},${10+dy},${dz}`);
     refreshAdapterVisuals(adapter);
-    assert.equal(adapter.permutation.getState('starstone:redstone_connections'),0,'broken redstone retracts arm');
+    assert.equal(adapterArms(adapter.permutation).red,0,'broken redstone retracts arm');
   }
 }
 const poweredFixture=fixture();

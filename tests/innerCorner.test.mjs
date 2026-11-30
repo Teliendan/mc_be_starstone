@@ -1,11 +1,12 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { mc, fixture, drain, player } from './runtimeFixture.mjs';
-import { INNER_PAIRS, ARM_BIT, innerRoutes, stateOfFaces, facesOfPair, pairFromPermutation,
+import { INNER_PAIRS, CORNER_PAIRS, TRENCH_PAIRS, CORNER_LAYOUTS, ARM_BIT, TRENCH_ARM_BIT, cornerIdOf, faceSetStates,
+    withArms, innerRoutes, stateOfFaces, facesOfPair, pairFromPermutation,
     armsFromPermutation, externalArms, oppositeFace, tangentFaces } from '../starstone_bp/scripts/innerCorner.js';
 import { faceNormal, worldOffset } from '../starstone_bp/scripts/surfaceFrame.js';
 import { FACE_LIST, ARM_NAMES } from '../starstone_bp/scripts/constants.js';
-const { registerCableComponent, computeCableMask, computeInnerCornerState, scheduleAffected, flushPending } =
+const { registerCableComponent, computeCableMask, computeInnerCornerState, scheduleAffected, flushPending, cornerPermutation } =
     await import('../starstone_bp/scripts/cableComponent.js');
 const { isSupportValid } = await import('../starstone_bp/scripts/support.js');
 const { descriptorForBlock, innerCornerDescriptor, cableDescriptor } = await import('../starstone_bp/scripts/electricalBlocks.js');
@@ -21,58 +22,81 @@ for (const pair of INNER_PAIRS) assert.ok(innerRoutes(pair).length>=2);
 assert.equal(innerRoutes(stateOfFaces(['up','north','east'])).length,12);
 assert.equal(innerRoutes(stateOfFaces(['up','north','south','east','west'])).length,20);
 
-// --- Arm bit layout ---------------------------------------------------------
-for (const face of FACE_LIST) {
-    assert.deepEqual(Object.keys(ARM_BIT[face]).sort(),tangentFaces(face).sort(),`${face} has a bit per tangent`);
-    for (const bit of Object.values(ARM_BIT[face])) assert.ok(bit>=0&&bit<8);
+// --- Arm bit layout: two blocks hold the 54 face sets ------------------------
+assert.equal(CORNER_PAIRS.length,39); assert.equal(TRENCH_PAIRS.length,15);
+assert.deepEqual([...CORNER_PAIRS,...TRENCH_PAIRS].sort(),[...INNER_PAIRS].sort());
+for (const pair of TRENCH_PAIRS) {
+    const faces=facesOfPair(pair);
+    assert.ok(faces.some(face=>faces.includes(oppositeFace(face))),`${pair} has two opposite faces`);
 }
-for (const pair of INNER_PAIRS) {
-    const bits=externalArms(facesOfPair(pair)).map(arm=>arm.bit);
-    assert.equal(new Set(bits).size,bits.length,`${pair} external arms own distinct bits`);
+for (const [id,layout] of Object.entries(CORNER_LAYOUTS)) {
+    for (const face of FACE_LIST) {
+        assert.deepEqual(Object.keys(layout.armBit[face]).sort(),tangentFaces(face).sort(),`${id} ${face} has a bit per tangent`);
+        for (const bit of Object.values(layout.armBit[face])) assert.ok(bit>=0&&bit<2*layout.armShift);
+    }
+    for (const pair of layout.pairs) {
+        assert.equal(cornerIdOf(pair),id);
+        const bits=externalArms(facesOfPair(pair)).map(arm=>arm.bit);
+        assert.deepEqual(bits,externalArms(facesOfPair(pair)).map(arm=>layout.armBit[arm.face][arm.toward]));
+        assert.equal(new Set(bits).size,bits.length,`${pair} external arms own distinct bits`);
+    }
 }
 
 // --- Block states and bone visibility ----------------------------------------
-const block=JSON.parse(readFileSync('starstone_bp/blocks/inner_corner.json','utf8'))['minecraft:block'];
-const states=block.description.states;
-let permutations=1;
-for (const [name,values] of Object.entries(states)) {
-    assert.ok(values.length<=16,`${name} has at most 16 values`);
-    permutations*=values.length;
-}
-assert.ok(permutations<65536,`inner corner has ${permutations} permutations`);
-assert.equal(block.permutations.length,1,'only the powered material is a permutation');
-const powered=block.permutations[0].components['minecraft:material_instances'];
-assert.equal(powered['*'].texture,'starstone:cable_arm_on');
-assert.equal(powered.hub.texture,'starstone:cable_hub_on');
-assert.equal(block.components['minecraft:material_instances'].hub.texture,'starstone:cable_hub_off');
-const visibility=block.components['minecraft:geometry'].bone_visibility;
-const compiled=Object.fromEntries(Object.entries(visibility).map(([bone,expr])=>{
-    assert.match(expr,/^[\s()|&=0-9a-z_.':]+$/,`${bone} uses only state equality`);
-    const js=expr.replace(/query\.block_state\('([a-z_:]+)'\)/g,(_,name)=>{
-        assert.ok(name in states,`${bone} reads declared state ${name}`);
-        return `s[${JSON.stringify(name)}]`;
-    });
-    return [bone,new Function('s',`return ${js};`)];
+const blocks=Object.fromEntries(['inner_corner','inner_corner_trench'].map(name=>{
+    const json=JSON.parse(readFileSync(`starstone_bp/blocks/${name}.json`,'utf8'))['minecraft:block'];
+    return [json.description.identifier,json];
 }));
+assert.deepEqual(Object.keys(blocks).sort(),Object.keys(CORNER_LAYOUTS).sort());
+const compiledBy={};
+let cornerPermutations=0;
 const expectedBones=[...FACE_LIST.map(face=>`center_${face}`),
     ...FACE_LIST.flatMap(face=>tangentFaces(face).map(toward=>`arm_${face}_${toward}`))];
-assert.deepEqual(Object.keys(compiled).sort(),expectedBones.sort());
-for (const pair of INNER_PAIRS) {
-    const faces=facesOfPair(pair);
-    const mask=FACE_LIST.reduce((bits,face,i)=>bits|(faces.includes(face)?1<<i:0),0);
-    for (let arms=0;arms<256;arms++) {
-        const s={'starstone:face_mask_low':mask&15,'starstone:face_mask_high':mask>>4,
-            'starstone:arms_low':arms&15,'starstone:arms_high':arms>>4};
-        for (const face of FACE_LIST) {
-            assert.equal(compiled[`center_${face}`](s),faces.includes(face));
-            for (const toward of tangentFaces(face)) {
-                const internal=faces.includes(oppositeFace(toward));
-                const expected=faces.includes(face)&&(internal||Boolean(arms&(1<<ARM_BIT[face][toward])));
-                assert.equal(compiled[`arm_${face}_${toward}`](s),expected,`${pair} arms=${arms} arm_${face}_${toward}`);
+for (const [id,block] of Object.entries(blocks)) {
+    const states=block.description.states;
+    let permutations=1;
+    for (const [name,values] of Object.entries(states)) {
+        assert.ok(values.length<=16,`${name} has at most 16 values`);
+        permutations*=values.length;
+    }
+    cornerPermutations+=permutations;
+    assert.equal(block.permutations.length,1,'only the powered material is a permutation');
+    const powered=block.permutations[0].components['minecraft:material_instances'];
+    assert.equal(powered['*'].texture,'starstone:cable_arm_on');
+    assert.equal(powered.hub.texture,'starstone:cable_hub_on');
+    assert.equal(block.components['minecraft:material_instances'].hub.texture,'starstone:cable_hub_off');
+    assert.ok(block.components['starstone:inner_corner'] && block.components['starstone:piston_support'],`${id} runs the corner components`);
+    assert.equal(block.components['minecraft:loot'],'loot_tables/blocks/inner_corner.json',`${id} drops the Inner Corner item`);
+    const visibility=block.components['minecraft:geometry'].bone_visibility;
+    const compiled=compiledBy[id]=Object.fromEntries(Object.entries(visibility).map(([bone,expr])=>{
+        assert.match(expr,/^[\s()|&=0-9a-z_.':]+$/,`${bone} uses only state equality`);
+        const js=expr.replace(/query\.block_state\('([a-z_:]+)'\)/g,(_,name)=>{
+            assert.ok(name in states,`${bone} reads declared state ${name}`);
+            return `s[${JSON.stringify(name)}]`;
+        });
+        return [bone,new Function('s',`return ${js};`)];
+    }));
+    assert.deepEqual(Object.keys(compiled).sort(),expectedBones.sort());
+    const layout=CORNER_LAYOUTS[id];
+    for (const pair of layout.pairs) {
+        const faces=facesOfPair(pair);
+        for (let arms=0;arms<1<<(2*layout.armShift);arms++) {
+            const perm=withArms(mc.BlockPermutation.resolve(id,faceSetStates(pair).states),arms);
+            assert.equal(pairFromPermutation(perm),pair);
+            assert.equal(armsFromPermutation(perm),arms);
+            const s=perm.getAllStates();
+            for (const face of FACE_LIST) {
+                assert.equal(compiled[`center_${face}`](s),faces.includes(face));
+                for (const toward of tangentFaces(face)) {
+                    const internal=faces.includes(oppositeFace(toward));
+                    const expected=faces.includes(face)&&(internal||Boolean(arms&(1<<layout.armBit[face][toward])));
+                    assert.equal(compiled[`arm_${face}_${toward}`](s),expected,`${pair} arms=${arms} arm_${face}_${toward}`);
+                }
             }
         }
     }
 }
+assert.equal(cornerPermutations,13312,'both corner blocks together');
 
 // --- Geometry matches the ordinary cable on every face -------------------------
 // Both models are compared in world space: Bedrock renders model X mirrored and
@@ -80,7 +104,8 @@ for (const pair of INNER_PAIRS) {
 const cable=JSON.parse(readFileSync('starstone_bp/blocks/cable.json','utf8'))['minecraft:block'];
 const cableGeo=JSON.parse(readFileSync('starstone_rp/models/blocks/starstone_cable.geo.json','utf8'))['minecraft:geometry'][0];
 const cornerGeo=JSON.parse(readFileSync('starstone_rp/models/blocks/starstone_inner_corner.geo.json','utf8'))['minecraft:geometry'][0];
-assert.equal(block.components['minecraft:geometry'].identifier,cornerGeo.description.identifier);
+for (const block of Object.values(blocks))
+    assert.equal(block.components['minecraft:geometry'].identifier,cornerGeo.description.identifier);
 const cubeOf=(geo,name)=>{const bone=geo.bones.find(b=>b.name===name);assert.equal(bone.cubes.length,1,name);return bone.cubes[0];};
 function rotate(vector, angles) {
     let result=[...vector];
@@ -157,9 +182,7 @@ assert.equal(placingPlayer.rawMessages[0].translate,'starstone.message.corner.su
 assert.match(placingPlayer.messages[0],/two perpendicular solid support faces/);
 assert.equal(unsupportedFixture.store.has('0,0,0'),false,'invalid placement still removes the corner');
 function visibleBones(corner) {
-    const s={};
-    for (const name of ['starstone:face_mask_low','starstone:face_mask_high','starstone:arms_low','starstone:arms_high'])
-        s[name]=corner.permutation.getState(name);
+    const compiled=compiledBy[corner.typeId], s=corner.permutation.getAllStates();
     return Object.keys(compiled).filter(bone=>compiled[bone](s)).sort();
 }
 const bones=(...names)=>names.sort();
@@ -172,8 +195,8 @@ function place(f,x,y,z,face) {
     f.put('minecraft:air',x,y,z);
     component.beforeOnPlayerPlace(event);
     assert.equal(event.cancel,false);
-    const corner=f.put('starstone:inner_corner',x,y,z);
-    corner.permutation=event.permutationToPlace;
+    const chosen=event.permutationToPlace;
+    const corner=f.put(chosen.type.id,x,y,z,chosen.getAllStates());
     component.onPlace({block:corner});
     flushPending();
     return f.store.get(`${x},${y},${z}`);
@@ -302,6 +325,7 @@ stones(tr,[[0,-1,0],[-1,0,0],[1,0,0],[0,-1,-1],[-1,0,-1],[1,0,-1]]);
 tr.put('starstone:cable',0,0,-1,{'minecraft:block_face':'up'});
 const trench=place(tr,0,0,0,'up');
 assert.equal(pairFromPermutation(trench.permutation),'up_east_west','a floor contact alone uses both trench walls');
+assert.equal(trench.typeId,'starstone:inner_corner_trench','a trench face set is placed as the trench block');
 assert.deepEqual(visibleBones(trench),bones('center_up','center_east','center_west','arm_up_west','arm_up_east',
     'arm_east_down','arm_west_down','arm_up_north'));
 
@@ -326,6 +350,29 @@ settle(grow);
 assert.equal(gr.store.has('0,0,0'),true,'losing one of three supports keeps the corner');
 assert.equal(pairFromPermutation(grow.permutation),'up_east','and drops only that face');
 assert.equal(armsFromPermutation(grow.permutation),0);
+
+// Growth into a trench swaps to the trench block and back; the powered look is kept.
+const sw=fixture(); sw.dim.id='test:swap';
+stones(sw,[[0,-1,0],[-1,0,0]]);
+const swap=place(sw,0,0,0,'up');
+assert.equal(swap.typeId,'starstone:inner_corner');
+const lit=cornerPermutation(swap.permutation.withState('starstone:powered',true),'up_east_west');
+assert.equal(lit.type.id,'starstone:inner_corner_trench');
+assert.equal(lit.getState('starstone:powered'),true,'a block swap keeps the powered look');
+assert.equal(pairFromPermutation(lit),'up_east_west');
+stones(sw,[[1,0,0],[1,0,-1]]);
+const westCable=sw.put('starstone:cable',0,0,-1,{'minecraft:block_face':'west'});
+settle(westCable);
+const swapped=sw.store.get('0,0,0');
+assert.equal(swapped.typeId,'starstone:inner_corner_trench','growing the second wall swaps the block');
+assert.equal(pairFromPermutation(swapped.permutation),'up_east_west');
+assert.equal(armsFromPermutation(swapped.permutation),1<<TRENCH_ARM_BIT.west.north,'trench arms use the trench bits');
+assert.ok(visibleBones(swapped).includes('arm_west_north'));
+sw.store.delete('1,0,0');
+settle(swapped);
+assert.equal(swapped.typeId,'starstone:inner_corner','losing that wall swaps back');
+assert.equal(pairFromPermutation(swapped.permutation),'up_east');
+assert.equal(armsFromPermutation(swapped.permutation),0);
 
 // --- Placement selection and support rules -----------------------------------------
 const hl=fixture(); hl.dim.id='test:hole';
@@ -395,8 +442,8 @@ const multiGraph=buildSegmentGraph([multiSegments,...multiOther]);
 assert.equal(multiGraph.networks.length,1,'all five selected faces join across chunk boundaries');
 assert.equal(multiGraph.networks[0].nodes.size,6);
 const liveHub=fixture(); liveHub.dim.id='test:multi_live';
-const center=liveHub.put('starstone:inner_corner',0,0,0,
-    {'starstone:face_mask_low':13,'starstone:face_mask_high':3});
+const hubState=faceSetStates('up_north_south_east_west');
+const center=liveHub.put(hubState.id,0,0,0,hubState.states);
 for (const [p,face] of branches) liveHub.put('starstone:cable',...p,
     {'minecraft:block_face':face,'starstone:connections':15});
 const joinedPromise=discoverNetwork(center); await drain();

@@ -85,6 +85,17 @@
         }
       }
     },
+    "starstone:inner_corner_trench": {
+      "profile": "redstone_device",
+      "harvest": "Existing block/item loot; tool effectiveness does not impose a new harvest gate.",
+      "property_checks": {
+        "RP:sound": {
+          "counterpart": "minecraft:unpowered_repeater",
+          "expected": "wood",
+          "source": "reference/vanilla/current/resource_packs/vanilla/blocks.json"
+        }
+      }
+    },
     "starstone:lamp": {
       "profile": "redstone_lamp",
       "harvest": "Existing block/item loot; tool effectiveness does not impose a new harvest gate.",

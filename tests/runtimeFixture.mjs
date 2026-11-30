@@ -47,6 +47,13 @@ export async function drain() {
     }
     throw new Error('Scheduler did not finish');
 }
+// Default (first) value of every state of the two inner-corner blocks, from their JSON.
+const cornerDefaults = Object.fromEntries(['inner_corner', 'inner_corner_trench'].map(name => {
+    const block = JSON.parse(readFileSync(`starstone_bp/blocks/${name}.json`, 'utf8'))['minecraft:block'];
+    return [block.description.identifier,
+        Object.fromEntries(Object.entries(block.description.states).map(([key, values]) => [key, values[0]]))];
+}));
+globalThis.__mcResolvePermutation = (id, states = {}) => permutation(id, { ...(cornerDefaults[id] || {}), ...states });
 function permutation(id, states) {
     return {
         type: { id },
@@ -98,17 +105,18 @@ export function fixture() {
             dimension: dim, location: { x,y,z }, permutation: permutation(id, states), writes: 0,
             center() { return { x: x + 0.5, y: y + 0.5, z: z + 0.5 }; },
             getRedstonePower() { return this.redstonePower; },
-            setPermutation(perm) { this.permutation = perm; this.writes++; },
+            // A permutation of another block type changes the block, as in game.
+            setPermutation(perm) { this.permutation = perm; this.type = perm.type; this.typeId = perm.type.id; this.writes++; },
             setType(typeId) { store.set(`${x},${y},${z}`, make(typeId,x,y,z,{})); }
         };
     }
     function put(id,x,y,z,states = {}) {
         const defaults = id === 'starstone:generator' ? { 'starstone:enabled': true } :
-            id === 'starstone:inner_corner' ? { 'starstone:face_mask_low': 0, 'starstone:face_mask_high': 0, 'starstone:arms_low': 0, 'starstone:arms_high': 0, 'starstone:powered': false } :
+            cornerDefaults[id] ? cornerDefaults[id] :
             id === 'starstone:bridge' ? { 'minecraft:block_face': 'up', 'starstone:powered_ns': false, 'starstone:powered_ew': false } :
             id === 'starstone:conduit' ? { 'starstone:axis': 'y', 'starstone:powered': false } :
             id === 'starstone:redstone_input' || id === 'starstone:redstone_output' ?
-                { 'minecraft:block_face': 'up', 'starstone:powered': false, 'starstone:star_powered': false, 'starstone:connections': 0, 'starstone:redstone_connections': 0 } :
+                { 'minecraft:block_face': 'up', 'starstone:powered': false, 'starstone:star_powered': false, 'starstone:arms_ne': 0, 'starstone:arms_sw': 0 } :
             { 'minecraft:block_face': 'up', 'starstone:powered': false, 'starstone:connections': 0 };
         const block = make(id,x,y,z, { ...defaults, ...states });
         store.set(`${x},${y},${z}`, block);

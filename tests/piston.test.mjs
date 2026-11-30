@@ -10,6 +10,7 @@ const { pistonSupport, PISTON_AXES } = await import('../starstone_bp/scripts/pis
 const { placementIndex } = await import('../starstone_bp/scripts/persistence.js');
 const { discoverAllLanes } = await import('../starstone_bp/scripts/networkController.js');
 const cableController = await import('../starstone_bp/scripts/cableComponent.js');
+const { faceSetStates } = await import('../starstone_bp/scripts/innerCorner.js');
 const runtime = (await import('../starstone_bp/scripts/networkRuntime.js')).default;
 const { chunkIndex } = await import('../starstone_bp/scripts/chunkIndex.js');
 
@@ -125,7 +126,7 @@ for (const enabled of [true,false]) {
 // another pair could remain. Unknown chunk availability never supplies evidence.
 {
     const f=setup();
-    const block=f.put('starstone:inner_corner',0,0,0,{'starstone:face_mask_low':5});
+    const block=f.put('starstone:inner_corner',0,0,0,faceSetStates('up_north').states);
     f.put('minecraft:stone',0,-1,0); f.put('minecraft:stone',0,0,1);
     warm(block);
     f.put('minecraft:moving_block',0,-1,0);

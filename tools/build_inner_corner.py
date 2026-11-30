@@ -1,17 +1,25 @@
-"""Regenerate the inner-corner block, its single bone-visibility model and item.
+"""Regenerate the inner-corner blocks, their single bone-visibility model and item.
 
 One geometry holds a cable-sized center per face and an arm per face and tangent
-direction. Block states choose what is visible:
+direction. The 54 face sets (any set with a perpendicular pair) live on two
+blocks, because a block's permutations are the product of its state sizes:
 
-* starstone:face_mask_low/high - the active faces (bit order FACE_NAMES);
-* starstone:arms_low/high - external arms, one fixed bit per (face, direction)
-  from ARM_BIT (kept in sync with scripts/innerCorner.js by the tests).
+* starstone:inner_corner - the 39 sets with at most 6 external arms;
+  face_set_low/high (8 x 5) = 1 + the set's index, arms_low/high (8 x 8) = 6 arm bits;
+* starstone:inner_corner_trench - the 15 trench and tunnel sets (two opposite
+  faces), 8 external arms; face_set (16), arms_low/high (16 x 16).
 
-An arm whose direction ends in another active face's support is the internal
-bend and is visible whenever both faces are. Otherwise the arm needs its bit.
-Model X mirrors world X, as for the ordinary cable (see cableVisual tests).
+Face-set value 0, the default state, means no faces chosen yet (onPlace picks them).
+
+Each block has a fixed bit per (face, direction) arm (ARM_BIT, TRENCH_ARM_BIT,
+kept in sync with scripts/innerCorner.js by the tests). An arm whose direction
+ends in another active face's support is the internal bend and is visible
+whenever both faces are. Otherwise the arm needs its bit. Model X mirrors world
+X, as for the ordinary cable (see cableVisual tests). Writes every file it owns;
+--model-only writes just the geometry.
 """
 import json
+import math
 import sys
 from pathlib import Path
 
@@ -23,6 +31,14 @@ FACES = {'up': (0,1,0), 'down': (0,-1,0), 'north': (0,0,-1),
          'south': (0,0,1), 'east': (1,0,0), 'west': (-1,0,0)}
 FACE_NAMES = list(FACES)
 ARM_BIT = {
+    'up': {'north':0,'south':1,'east':2,'west':3},
+    'down': {'north':1,'south':0,'east':3,'west':2},
+    'north': {'up':1,'down':0,'east':4,'west':5},
+    'south': {'up':0,'down':1,'east':5,'west':4},
+    'east': {'up':3,'down':2,'north':5,'south':4},
+    'west': {'up':2,'down':3,'north':4,'south':5},
+}
+TRENCH_ARM_BIT = {
     'up': {'north':0,'south':1,'east':2,'west':3},
     'down': {'north':4,'south':5,'east':6,'west':7},
     'north': {'up':6,'down':3,'east':1,'west':5},
@@ -41,6 +57,12 @@ def opposite(face):
 
 def perpendicular(a, b):
     return sum(x*y for x,y in zip(FACES[a],FACES[b])) == 0
+
+def tangents(face):
+    return [t for t in FACE_NAMES if perpendicular(face, t)]
+
+def external(faces):
+    return [(f, t) for f in faces for t in tangents(f) if opposite(t) not in faces]
 
 def write(path, value):
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -83,32 +105,63 @@ def arm(face, toward):
     lo[along], hi[along] = (2.0, 8.14) if direction[along] > 0 else (-8.14, -2.0)
     return cube(lo, hi, uvs(axis, ARM_TOP, ARM_SIDE))
 
+# Every face set with a bend, in ascending bit-mask order (as INNER_PAIRS in innerCorner.js).
+FACE_SETS = []
+for mask in range(1 << len(FACE_NAMES)):
+    faces = [f for i, f in enumerate(FACE_NAMES) if mask & (1 << i)]
+    if any(perpendicular(a, b) for i, a in enumerate(faces) for b in faces[i+1:]):
+        FACE_SETS.append(faces)
+LAYOUTS = {
+    'starstone:inner_corner': {'sets': [s for s in FACE_SETS if len(external(s)) <= 6],
+        'arm_bit': ARM_BIT, 'arm_shift': 3,
+        'face_states': [('starstone:face_set_low', 8), ('starstone:face_set_high', 5)]},
+    'starstone:inner_corner_trench': {'sets': [s for s in FACE_SETS if len(external(s)) > 6],
+        'arm_bit': TRENCH_ARM_BIT, 'arm_shift': 4,
+        'face_states': [('starstone:face_set', 16)]},
+}
+for layout in LAYOUTS.values():
+    assert len(layout['sets']) + 1 <= math.prod(size for _, size in layout['face_states'])
+    for faces in layout['sets']:
+        bits = [layout['arm_bit'][f][t] for f, t in external(faces)]
+        assert len(set(bits)) == len(bits) and max(bits, default=0) < 2 * layout['arm_shift'], faces
+
 def any_of(state, values):
     return '(' + ' || '.join(f"query.block_state('{state}') == {v}" for v in values) + ')'
 
-def face_active(face):
-    index = FACE_NAMES.index(face)
-    if index < 4:
-        return any_of('starstone:face_mask_low', [v for v in range(16) if v & (1 << index)])
-    return any_of('starstone:face_mask_high', [v for v in range(4) if v & (1 << (index-4))])
+def set_condition(layout, indices):
+    """Molang true when the block holds one of the face sets at `indices`."""
+    terms = []
+    for index in indices:
+        parts, rest = [], index + 1  # value 0 = no faces chosen
+        for name, size in layout['face_states']:
+            parts.append(f"query.block_state('{name}') == {rest % size}")
+            rest //= size
+        terms.append(parts[0] if len(parts) == 1 else '(' + ' && '.join(parts) + ')')
+    return '(' + ' || '.join(terms) + ')'
 
-def arm_bit(bit):
-    state = 'starstone:arms_low' if bit < 4 else 'starstone:arms_high'
-    return any_of(state, [v for v in range(16) if v & (1 << (bit % 4))])
+def arm_bit(layout, bit):
+    shift = layout['arm_shift']
+    state = 'starstone:arms_low' if bit < shift else 'starstone:arms_high'
+    return any_of(state, [v for v in range(1 << shift) if v & (1 << (bit % shift))])
 
-bones, visibility = [], {}
-for face in FACE_NAMES:
-    name = f'center_{face}'
-    bones.append({'name': name, 'pivot': [0,0,0], 'cubes': [center(face)]})
-    visibility[name] = face_active(face)
-for face in FACE_NAMES:
-    for toward in FACE_NAMES:
-        if not perpendicular(face, toward):
-            continue
-        name = f'arm_{face}_{toward}'
-        bones.append({'name': name, 'pivot': [0,0,0], 'cubes': [arm(face, toward)]})
-        visibility[name] = (f'{face_active(face)} && ({face_active(opposite(toward))} || '
-                            f'{arm_bit(ARM_BIT[face][toward])})')
+def visibility(layout):
+    sets = layout['sets']
+    result = {f'center_{face}': set_condition(layout, [i for i, s in enumerate(sets) if face in s])
+              for face in FACE_NAMES}
+    for face in FACE_NAMES:
+        for toward in tangents(face):
+            internal = [i for i, s in enumerate(sets) if face in s and opposite(toward) in s]
+            outer = [i for i, s in enumerate(sets) if face in s and opposite(toward) not in s]
+            parts = [set_condition(layout, internal)] if internal else []
+            if outer:
+                bit = arm_bit(layout, layout['arm_bit'][face][toward])
+                parts.append(f'({set_condition(layout, outer)} && {bit})')
+            result[f'arm_{face}_{toward}'] = ' || '.join(parts)
+    return result
+
+bones = [{'name': f'center_{face}', 'pivot': [0,0,0], 'cubes': [center(face)]} for face in FACE_NAMES]
+bones += [{'name': f'arm_{face}_{toward}', 'pivot': [0,0,0], 'cubes': [arm(face, toward)]}
+          for face in FACE_NAMES for toward in tangents(face)]
 
 write(RP/'models/blocks/starstone_inner_corner.geo.json',
       {'format_version':'1.21.0','minecraft:geometry':[assign_uvs({
@@ -117,39 +170,44 @@ write(RP/'models/blocks/starstone_inner_corner.geo.json',
               'visible_bounds_height':2,'visible_bounds_offset':[0,.5,0]},
           'bones':bones})]})
 if '--model-only' in sys.argv:
-    sys.exit(0)  # the block, item, loot and recipe below predate later hand fixes; see docs/INNER-CORNER.md
+    sys.exit(0)
 
 def material(state):
     base = {'render_method':'alpha_test','face_dimming':False,'ambient_occlusion':False}
     return {'*': {'texture': f'starstone:cable_arm_{state}', **base},
             'hub': {'texture': f'starstone:cable_hub_{state}', **base}}
 
-block={'format_version':'1.21.120','minecraft:block':{
-    'description':{'identifier':'starstone:inner_corner',
-        'menu_category':{'category':'none'},
-        'states':{'starstone:face_mask_low':list(range(16)),
-                  'starstone:face_mask_high':list(range(4)),
-                  'starstone:arms_low':list(range(16)),
-                  'starstone:arms_high':list(range(16)),
-                  'starstone:powered':[False,True]}},
-    'components':{'minecraft:selection_box':{'origin':[-8,0,-8],'size':[16,16,16]},
-        'minecraft:collision_box':False,'minecraft:map_color':[30,40,60],
-        'minecraft:liquid_detection':{'detection_rules':[{
-            'liquid_type':'water','can_contain_liquid':True,'on_liquid_touches':'no_reaction',
-            'stops_liquid_flowing_from_direction':[]}]},
-        'minecraft:destructible_by_mining':{'seconds_to_destroy':.5},
-        'minecraft:loot':'loot_tables/blocks/inner_corner.json',
-        'minecraft:geometry':{'identifier':'geometry.starstone_inner_corner',
-                              'bone_visibility':visibility},
-        'minecraft:material_instances':material('off'),
-        'starstone:inner_corner':{},'starstone:piston_support':{},
-        'minecraft:movable':{'movement_type':'popped'},
-        'minecraft:light_emission':0},
-    'permutations':[
-        {'condition':"query.block_state('starstone:powered') == true",
-         'components':{'minecraft:material_instances':material('on'),
-                       'minecraft:light_emission':1}}]}}
-write(BP/'blocks/inner_corner.json',block)
+def block(identifier):
+    layout = LAYOUTS[identifier]
+    states = {name: list(range(size)) for name, size in layout['face_states']}
+    states['starstone:arms_low'] = list(range(1 << layout['arm_shift']))
+    states['starstone:arms_high'] = list(range(1 << layout['arm_shift']))
+    states['starstone:powered'] = [False, True]
+    return {'format_version':'1.21.120','minecraft:block':{
+        'description':{'identifier':identifier,'menu_category':{'category':'none'},'states':states},
+        'components':{'minecraft:flammable':False,
+            'minecraft:destructible_by_explosion':{'explosion_resistance':0},
+            'minecraft:liquid_detection':{'detection_rules':[{
+                'liquid_type':'water','can_contain_liquid':True,'on_liquid_touches':'no_reaction',
+                'stops_liquid_flowing_from_direction':[]}]},
+            'starstone:piston_support':{},'minecraft:light_dampening':0,
+            'minecraft:selection_box':{'origin':[-8,0,-8],'size':[16,16,16]},
+            'minecraft:collision_box':False,'minecraft:map_color':[30,40,60],
+            'minecraft:destructible_by_mining':{'seconds_to_destroy':0},
+            'minecraft:loot':'loot_tables/blocks/inner_corner.json',
+            'minecraft:geometry':{'identifier':'geometry.starstone_inner_corner',
+                                  'bone_visibility':visibility(layout)},
+            'minecraft:material_instances':material('off'),
+            'starstone:inner_corner':{},
+            'minecraft:movable':{'movement_type':'popped'},
+            'minecraft:light_emission':0},
+        'permutations':[
+            {'condition':"query.block_state('starstone:powered') == true",
+             'components':{'minecraft:material_instances':material('on'),
+                           'minecraft:light_emission':1}}]}}
+
+write(BP/'blocks/inner_corner.json', block('starstone:inner_corner'))
+write(BP/'blocks/inner_corner_trench.json', block('starstone:inner_corner_trench'))
 write(BP/'items/inner_corner_item.json',{'format_version':'1.21.120','minecraft:item':{
     'description':{'identifier':'starstone:inner_corner_item','menu_category':{'category':'items'}},
     'components':{'minecraft:max_stack_size':64,'minecraft:icon':'starstone_inner_corner',

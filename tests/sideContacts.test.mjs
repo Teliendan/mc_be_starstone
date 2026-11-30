@@ -12,7 +12,7 @@ const { discoverNetwork } = await import('../starstone_bp/scripts/networkGraph.j
 const { buildChunkSegments, validateChunkSegments } = await import('../starstone_bp/scripts/chunkIndex.js');
 const { buildSegmentGraph } = await import('../starstone_bp/scripts/segmentGraph.js');
 const { withFacePair } = await import('../starstone_bp/scripts/innerCorner.js');
-const { refreshAdapterVisuals } = await import('../starstone_bp/scripts/redstoneAdapters.js');
+const { refreshAdapterVisuals, adapterArms } = await import('../starstone_bp/scripts/redstoneAdapters.js');
 
 const N = 1, E = 2, S = 4, W = 8;
 const stones = (f, list) => list.forEach(([x,y,z]) => f.put('minecraft:stone',x,y,z));
@@ -113,7 +113,7 @@ function savedNetworks(f, blocks) {
     f.put('starstone:cable',1,0,0,{'minecraft:block_face':'east'});
     const output = f.put('starstone:redstone_output',0,1,0,{'minecraft:block_face':'up'});
     refreshAdapterVisuals(output);
-    assert.equal(output.permutation.getState('starstone:connections'), E, 'adapter blue arm points at the wrapped edge');
+    assert.equal(adapterArms(output.permutation).blue, E, 'adapter blue arm points at the wrapped edge');
 }
 
 console.log('side contacts: conduit ends from beside, inner corner over a conduit end, lamp/bridge/adapter around an outside edge passed');

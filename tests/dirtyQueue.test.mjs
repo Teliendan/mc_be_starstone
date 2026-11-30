@@ -23,7 +23,7 @@ input.setPermutation=permutation=>{
     if (!reentrant) { reentrant=true; scheduleAffected(input); }
 };
 flush();
-assert.ok(input.permutation.getState('starstone:redstone_connections'),'flush updates contacts');
+assert.ok(input.permutation.getState('starstone:arms_ne')||input.permutation.getState('starstone:arms_sw'),'flush updates contacts');
 assert.equal(callbacks.length,1,'work queued during flush schedules another pass');
 callbacks.shift()();
 assert.equal(callbacks.length,0,'queue becomes idle again');

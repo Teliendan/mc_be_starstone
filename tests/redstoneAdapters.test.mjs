@@ -56,7 +56,7 @@ for(const face of FACE_LIST) {
   input.redstonePower=15;recheckInputs();await drain();
   assert.equal(input.permutation.getState('starstone:powered'),false,'periodic pass never reads power; callbacks own it');
   const [rx,ry,rz]=worldOffset(face,'local_n');f.put('minecraft:lever',rx,ry,rz);
-  recheckInputs();await drain();assert.ok(input.permutation.getState('starstone:redstone_connections'),'slow refresh retains command-edit cosmetics');
+  recheckInputs();await drain();assert.ok(input.permutation.getState('starstone:arms_ne')||input.permutation.getState('starstone:arms_sw'),'slow refresh retains command-edit cosmetics');
   f.store.delete('0,0,0');recheckInputs();await drain();
   assert.equal(timers.size,0,'last stale receiver stops its timer');
 }

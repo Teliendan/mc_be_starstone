@@ -166,7 +166,8 @@
   "name": "Starstone",
   "nativeForms": {
     "starstone:cable": "Placed conduit",
-    "starstone:inner_corner": "Placed inner corner"
+    "starstone:inner_corner": "Placed inner corner",
+    "starstone:inner_corner_trench": "Placed inner corner in a trench"
   },
   "resourcePacks": [
     "starstone_rp"

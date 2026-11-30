@@ -3,7 +3,7 @@
 // after the engine has finished moving blocks.
 import { system, world } from "@minecraft/server";
 import { createSupportMotionService } from "./support_motion_service.js";
-import { KIND_BY_ID, GENERATOR_ID, CONDUIT_ID, INNER_CORNER_ID } from "./constants.js";
+import { KIND_BY_ID, GENERATOR_ID, CONDUIT_ID, INNER_CORNER_IDS } from "./constants.js";
 import { innerSupports, pairFromPermutation } from "./innerCorner.js";
 import { mountFace, isFaceSupportValid } from "./support.js";
 import { supportOffset } from "./surfaceFrame.js";
@@ -30,8 +30,8 @@ export function describePistonBlock(block) {
         return { identity: block.typeId, supports: [], movable: true };
     }
     const face = mountFace(block);
-    const pair = block.typeId === INNER_CORNER_ID ? pairFromPermutation(block.permutation) : undefined;
-    const supports = block.typeId === INNER_CORNER_ID ? innerSupports(block.location, pair) : (() => {
+    const pair = INNER_CORNER_IDS.has(block.typeId) ? pairFromPermutation(block.permutation) : undefined;
+    const supports = INNER_CORNER_IDS.has(block.typeId) ? innerSupports(block.location, pair) : (() => {
         if (!face) return undefined;
         const [x,y,z] = supportOffset(face);
         return [{ face, position: { x:block.location.x+x, y:block.location.y+y, z:block.location.z+z } }];

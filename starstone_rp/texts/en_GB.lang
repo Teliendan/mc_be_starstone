@@ -4,6 +4,7 @@ tile.starstone:cable.name=Starstone Cable
 item.starstone:cable_item=Starstone Cable
 item.starstone:inner_corner_item=Starstone Inner Corner
 tile.starstone:inner_corner.name=Starstone Inner Corner
+tile.starstone:inner_corner_trench.name=Starstone Inner Corner
 tile.starstone:bridge.name=Starstone Bridge
 tile.starstone:generator.name=Starstone Generator
 tile.starstone:lamp.name=Starstone Lamp

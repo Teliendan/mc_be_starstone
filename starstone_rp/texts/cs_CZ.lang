@@ -3,6 +3,7 @@ tile.starstone:cable.name=Starstonový kabel
 item.starstone:cable_item=Starstonový kabel
 item.starstone:inner_corner_item=Starstonový vnitřní roh
 tile.starstone:inner_corner.name=Starstonový vnitřní roh
+tile.starstone:inner_corner_trench.name=Starstonový vnitřní roh
 tile.starstone:bridge.name=Starstonové křížení
 tile.starstone:generator.name=Starstonový generátor
 tile.starstone:lamp.name=Starstonová lampa

@@ -15,7 +15,7 @@
       },
       {
         "path": "starstone_bp/scripts/cableComponent.js",
-        "sha256": "a5cac681627757a607c969ffff37dc7ccb8aee49287072b6d23968237b4075ab"
+        "sha256": "9ca82b2c492d19c914b1481b09ff72bc1d8d69d56a73d125ac3a0ee262de0fb3"
       },
       {
         "path": "starstone_bp/scripts/cableTopology.js",
@@ -31,7 +31,7 @@
       },
       {
         "path": "starstone_bp/scripts/constants.js",
-        "sha256": "f79f9066861f0d9ab865fc4fbbc5767f8c5b3bdd4634a1b2976e9bf16d9c8c12"
+        "sha256": "b72637bb99d1d9c0a5ea2fa48f1ca5124ef54d5fcca9dcdd79ee6b352e4c5486"
       },
       {
         "path": "starstone_bp/scripts/cornerTopology.js",
@@ -59,7 +59,7 @@
       },
       {
         "path": "starstone_bp/scripts/innerCorner.js",
-        "sha256": "7dab85f72a89b466f96157bb1878f802930bc8b417cc6328c7715381de4604f0"
+        "sha256": "f1db5d92ae82a0f1cc1f46f779b0b58375c5ae1b222e400737f28e4189b5ff37"
       },
       {
         "path": "starstone_bp/scripts/main.js",
@@ -71,7 +71,7 @@
       },
       {
         "path": "starstone_bp/scripts/mutationController.js",
-        "sha256": "48104412bc1315abfabb055086c7e0df3415368104302146a66c747c325cb6ee"
+        "sha256": "bbf5824434ab7e1204a44685fce5f675b98f3de62ab9747896b997b298fa0b93"
       },
       {
         "path": "starstone_bp/scripts/networkController.js",
@@ -99,7 +99,7 @@
       },
       {
         "path": "starstone_bp/scripts/pistonController.js",
-        "sha256": "e36cc22822e5ed480668be886c6369545312bf614f1ad542e0e290501f6e6bc2"
+        "sha256": "c633a9cafabaef075c8f2e67ec8c20960aedbf88b1b1e13c72fac3384943c659"
       },
       {
         "path": "starstone_bp/scripts/portDirections.js",
@@ -107,11 +107,11 @@
       },
       {
         "path": "starstone_bp/scripts/powerPropagation.js",
-        "sha256": "70bbee008e50db7a6c1f58d8e578782262357e16af784d152724f8cc7d57d911"
+        "sha256": "2e59bfde36610325a9b2c85c412772169127de5e7c1c2b1e362a7c7c6f85ece4"
       },
       {
         "path": "starstone_bp/scripts/redstoneAdapters.js",
-        "sha256": "430f573fbc838d7c21dadf49d2430e77a07918def545ae00aaae702fc9e0d250"
+        "sha256": "37ba144e946a6cbcd0718ffe8e78ca2cfcc3d6b23cacb72bd02c09cb025e6060"
       },
       {
         "path": "starstone_bp/scripts/repair.js",
@@ -123,7 +123,7 @@
       },
       {
         "path": "starstone_bp/scripts/support.js",
-        "sha256": "b674b000e2063287b6a1c3d3c95c41809eb8a4fd559cf7d394733c6a0ac8d648"
+        "sha256": "f9057e66ae58f19a7de52a26c1c5f6d17a764edbdd766a4194f9e8e1e32b669b"
       },
       {
         "path": "starstone_bp/scripts/supportPolicy.js",

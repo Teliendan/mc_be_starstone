@@ -14,7 +14,7 @@
                 }
             },
             "states": {
-                "starstone:connections": [
+                "starstone:arms_ne": [
                     0,
                     1,
                     2,
@@ -23,16 +23,9 @@
                     5,
                     6,
                     7,
-                    8,
-                    9,
-                    10,
-                    11,
-                    12,
-                    13,
-                    14,
-                    15
+                    8
                 ],
-                "starstone:redstone_connections": [
+                "starstone:arms_sw": [
                     0,
                     1,
                     2,
@@ -41,14 +34,7 @@
                     5,
                     6,
                     7,
-                    8,
-                    9,
-                    10,
-                    11,
-                    12,
-                    13,
-                    14,
-                    15
+                    8
                 ],
                 "starstone:powered": [
                     false,
@@ -58,10 +44,21 @@
         },
         "components": {
             "minecraft:flammable": false,
-            "minecraft:destructible_by_explosion": {"explosion_resistance": 0},
-            "minecraft:liquid_detection": {"detection_rules": [{"liquid_type": "water", "can_contain_liquid": true, "on_liquid_touches": "no_reaction", "stops_liquid_flowing_from_direction": []}]},
+            "minecraft:destructible_by_explosion": {
+                "explosion_resistance": 0
+            },
+            "minecraft:liquid_detection": {
+                "detection_rules": [
+                    {
+                        "liquid_type": "water",
+                        "can_contain_liquid": true,
+                        "on_liquid_touches": "no_reaction",
+                        "stops_liquid_flowing_from_direction": []
+                    }
+                ]
+            },
             "starstone:piston_support": {},
-          "minecraft:light_dampening": 0,
+            "minecraft:light_dampening": 0,
             "starstone:surface": {},
             "minecraft:selection_box": {
                 "origin": [
@@ -93,21 +90,21 @@
                 60
             ],
             "minecraft:destructible_by_mining": {
-              "seconds_to_destroy": 0
+                "seconds_to_destroy": 0
             },
             "minecraft:loot": "loot_tables/blocks/redstone_output.json",
             "minecraft:geometry": {
                 "identifier": "geometry.starstone_adapter",
                 "bone_visibility": {
                     "center": true,
-                    "blue_n": "query.block_state('starstone:connections') == 1 || query.block_state('starstone:connections') == 3 || query.block_state('starstone:connections') == 5 || query.block_state('starstone:connections') == 7 || query.block_state('starstone:connections') == 9 || query.block_state('starstone:connections') == 11 || query.block_state('starstone:connections') == 13 || query.block_state('starstone:connections') == 15",
-                    "blue_e": "query.block_state('starstone:connections') == 2 || query.block_state('starstone:connections') == 3 || query.block_state('starstone:connections') == 6 || query.block_state('starstone:connections') == 7 || query.block_state('starstone:connections') == 10 || query.block_state('starstone:connections') == 11 || query.block_state('starstone:connections') == 14 || query.block_state('starstone:connections') == 15",
-                    "blue_s": "query.block_state('starstone:connections') == 4 || query.block_state('starstone:connections') == 5 || query.block_state('starstone:connections') == 6 || query.block_state('starstone:connections') == 7 || query.block_state('starstone:connections') == 12 || query.block_state('starstone:connections') == 13 || query.block_state('starstone:connections') == 14 || query.block_state('starstone:connections') == 15",
-                    "blue_w": "query.block_state('starstone:connections') == 8 || query.block_state('starstone:connections') == 9 || query.block_state('starstone:connections') == 10 || query.block_state('starstone:connections') == 11 || query.block_state('starstone:connections') == 12 || query.block_state('starstone:connections') == 13 || query.block_state('starstone:connections') == 14 || query.block_state('starstone:connections') == 15",
-                    "red_n": "query.block_state('starstone:redstone_connections') == 1 || query.block_state('starstone:redstone_connections') == 3 || query.block_state('starstone:redstone_connections') == 5 || query.block_state('starstone:redstone_connections') == 7 || query.block_state('starstone:redstone_connections') == 9 || query.block_state('starstone:redstone_connections') == 11 || query.block_state('starstone:redstone_connections') == 13 || query.block_state('starstone:redstone_connections') == 15",
-                    "red_e": "query.block_state('starstone:redstone_connections') == 2 || query.block_state('starstone:redstone_connections') == 3 || query.block_state('starstone:redstone_connections') == 6 || query.block_state('starstone:redstone_connections') == 7 || query.block_state('starstone:redstone_connections') == 10 || query.block_state('starstone:redstone_connections') == 11 || query.block_state('starstone:redstone_connections') == 14 || query.block_state('starstone:redstone_connections') == 15",
-                    "red_s": "query.block_state('starstone:redstone_connections') == 4 || query.block_state('starstone:redstone_connections') == 5 || query.block_state('starstone:redstone_connections') == 6 || query.block_state('starstone:redstone_connections') == 7 || query.block_state('starstone:redstone_connections') == 12 || query.block_state('starstone:redstone_connections') == 13 || query.block_state('starstone:redstone_connections') == 14 || query.block_state('starstone:redstone_connections') == 15",
-                    "red_w": "query.block_state('starstone:redstone_connections') == 8 || query.block_state('starstone:redstone_connections') == 9 || query.block_state('starstone:redstone_connections') == 10 || query.block_state('starstone:redstone_connections') == 11 || query.block_state('starstone:redstone_connections') == 12 || query.block_state('starstone:redstone_connections') == 13 || query.block_state('starstone:redstone_connections') == 14 || query.block_state('starstone:redstone_connections') == 15"
+                    "blue_n": "query.block_state('starstone:arms_ne') == 1 || query.block_state('starstone:arms_ne') == 4 || query.block_state('starstone:arms_ne') == 7",
+                    "blue_e": "query.block_state('starstone:arms_ne') == 3 || query.block_state('starstone:arms_ne') == 4 || query.block_state('starstone:arms_ne') == 5",
+                    "blue_s": "query.block_state('starstone:arms_sw') == 1 || query.block_state('starstone:arms_sw') == 4 || query.block_state('starstone:arms_sw') == 7",
+                    "blue_w": "query.block_state('starstone:arms_sw') == 3 || query.block_state('starstone:arms_sw') == 4 || query.block_state('starstone:arms_sw') == 5",
+                    "red_n": "query.block_state('starstone:arms_ne') == 2 || query.block_state('starstone:arms_ne') == 5 || query.block_state('starstone:arms_ne') == 8",
+                    "red_e": "query.block_state('starstone:arms_ne') == 6 || query.block_state('starstone:arms_ne') == 7 || query.block_state('starstone:arms_ne') == 8",
+                    "red_s": "query.block_state('starstone:arms_sw') == 2 || query.block_state('starstone:arms_sw') == 5 || query.block_state('starstone:arms_sw') == 8",
+                    "red_w": "query.block_state('starstone:arms_sw') == 6 || query.block_state('starstone:arms_sw') == 7 || query.block_state('starstone:arms_sw') == 8"
                 }
             },
             "minecraft:material_instances": {
