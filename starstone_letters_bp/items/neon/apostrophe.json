@@ -1,0 +1,22 @@
+{
+  "format_version": "1.21.120",
+  "minecraft:item": {
+    "description": {
+      "identifier": "starstone:neon_apostrophe",
+      "menu_category": {
+        "category": "items",
+        "group": "starstone:itemGroup.name.neon_letters"
+      }
+    },
+    "components": {
+      "minecraft:icon": "starstone_neon_apostrophe",
+      "minecraft:display_name": {
+        "value": "tile.starstone:neon_apostrophe.name"
+      },
+      "minecraft:block_placer": {
+        "block": "starstone:neon_apostrophe",
+        "replace_block_item": true
+      }
+    }
+  }
+}

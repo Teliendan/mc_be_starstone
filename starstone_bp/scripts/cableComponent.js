@@ -1,3 +1,4 @@
+import { neonLetterComponent } from "./neonLetters.js";
 import { message } from "./messages.js";
 import { world, system, BlockPermutation } from "@minecraft/server";
 import { isSupportValid, isFaceSupportValid, dropAndClear, mountFace } from "./support.js";
@@ -288,6 +289,8 @@ export function registerCableComponent() {
         init.blockComponentRegistry.registerCustomComponent("starstone:cable", surface);
         init.blockComponentRegistry.registerCustomComponent("starstone:bridge", surface);
         init.blockComponentRegistry.registerCustomComponent("starstone:surface", surface);
+        // Neon letters (optional pack): the surface rules plus their mount and dye handling.
+        init.blockComponentRegistry.registerCustomComponent("starstone:neon_letter", neonLetterComponent(surface));
         // onRedstoneUpdate needs minecraft:redstone_consumer, which only the input block has.
         init.blockComponentRegistry.registerCustomComponent("starstone:input_surface",
             { ...surface, onRedstoneUpdate: reactToRedstoneUpdate });

@@ -71,6 +71,11 @@ export class BlockVolume {
     constructor(from, to) { this.from = from; this.to = to; }
 }
 export class LiquidType {}
+// Registered block types: a test sets globalThis.__mcBlockTypes (Set of ids); default = none of the optional
+// neon letters, as in a world without the letters pack.
+export const BlockTypes = { get: id => (globalThis.__mcBlockTypes?.has(id) ? { id } : undefined) };
+export const EquipmentSlot = { Mainhand: "Mainhand" };
+export const GameMode = { Creative: "Creative", Survival: "Survival" };
 export class BlockSourceType {}
 export class ItemStack {
     constructor(typeId, amount = 1) {

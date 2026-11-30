@@ -1,0 +1,22 @@
+{
+  "format_version": "1.21.120",
+  "minecraft:item": {
+    "description": {
+      "identifier": "starstone:neon_f",
+      "menu_category": {
+        "category": "items",
+        "group": "starstone:itemGroup.name.neon_letters"
+      }
+    },
+    "components": {
+      "minecraft:icon": "starstone_neon_f",
+      "minecraft:display_name": {
+        "value": "tile.starstone:neon_f.name"
+      },
+      "minecraft:block_placer": {
+        "block": "starstone:neon_f",
+        "replace_block_item": true
+      }
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "format_version": "1.21.120",
+  "minecraft:item": {
+    "description": {
+      "identifier": "starstone:neon_hyphen",
+      "menu_category": {
+        "category": "items",
+        "group": "starstone:itemGroup.name.neon_letters"
+      }
+    },
+    "components": {
+      "minecraft:icon": "starstone_neon_hyphen",
+      "minecraft:display_name": {
+        "value": "tile.starstone:neon_hyphen.name"
+      },
+      "minecraft:block_placer": {
+        "block": "starstone:neon_hyphen",
+        "replace_block_item": true
+      }
+    }
+  }
+}

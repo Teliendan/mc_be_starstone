@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Packs | `starstone_bp/` (JSON plus Script API in `scripts/`) + `starstone_rp/`; namespace `starstone:` |
+| Packs | `starstone_bp/` (JSON plus Script API in `scripts/`) + `starstone_rp/`; namespace `starstone:`. Optional `starstone_letters_bp/` (neon letters, data only, depends on `starstone_bp`, art in the shared `starstone_rp`) |
 | Script API | `@minecraft/server` 2.11.0, min engine 1.26.60 (`starstone_bp/manifest.json`) |
 | Redstone input | native `onRedstoneUpdate` callbacks (owner-approved 2026-10-21), not polling |
 | Build | `.\mods package starstone` from the workspace; deploy with `.\mods deploy starstone` |
@@ -15,6 +15,8 @@
   16x16 texture, icon and model UV from the palette in `tools/starstone_art.py`;
   `tools/make_pack_icon.py` renders the pack icon from the real blocks;
   `tools/build_inner_corner.py --model-only` regenerates the Inner Corner model.
+- `tools/make_neon_letters.py` generates the whole `starstone_letters_bp/`, the letter art in `starstone_rp/`
+  (merged into its atlases and `blocks.json`) and the letter names in the catalog; then `.\mods localize build starstone`.
 
 | Doc | Holds |
 |---|---|

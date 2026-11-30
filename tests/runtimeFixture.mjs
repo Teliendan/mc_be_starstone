@@ -115,6 +115,9 @@ export function fixture() {
             cornerDefaults[id] ? cornerDefaults[id] :
             id === 'starstone:bridge' ? { 'minecraft:block_face': 'up', 'starstone:powered_ns': false, 'starstone:powered_ew': false } :
             id === 'starstone:conduit' ? { 'starstone:axis': 'y', 'starstone:powered': false } :
+            // Neon letters have no block_face: their 12-value mount carries the face (constants.js mountFaceOf).
+            id.startsWith('starstone:neon_') ? { 'starstone:mount': 'up_north', 'starstone:powered': false,
+                ...(id.endsWith('_dyed') ? { 'starstone:color': 'white' } : {}) } :
             id === 'starstone:redstone_input' || id === 'starstone:redstone_output' ?
                 { 'minecraft:block_face': 'up', 'starstone:powered': false, 'starstone:star_powered': false, 'starstone:arms_ne': 0, 'starstone:arms_sw': 0 } :
             { 'minecraft:block_face': 'up', 'starstone:powered': false, 'starstone:connections': 0 };

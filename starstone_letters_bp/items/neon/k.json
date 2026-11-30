@@ -1,0 +1,22 @@
+{
+  "format_version": "1.21.120",
+  "minecraft:item": {
+    "description": {
+      "identifier": "starstone:neon_k",
+      "menu_category": {
+        "category": "items",
+        "group": "starstone:itemGroup.name.neon_letters"
+      }
+    },
+    "components": {
+      "minecraft:icon": "starstone_neon_k",
+      "minecraft:display_name": {
+        "value": "tile.starstone:neon_k.name"
+      },
+      "minecraft:block_placer": {
+        "block": "starstone:neon_k",
+        "replace_block_item": true
+      }
+    }
+  }
+}

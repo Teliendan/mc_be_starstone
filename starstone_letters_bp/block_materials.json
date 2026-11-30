@@ -1,0 +1,973 @@
+{
+  "schema_version": 1,
+  "blocks": {
+    "starstone:neon_a": {
+      "profile": "redstone_lamp",
+      "harvest": "Existing block/item loot; tool effectiveness does not impose a new harvest gate.",
+      "property_checks": {
+        "RP:sound": {
+          "counterpart": "minecraft:redstone_lamp",
+          "expected": "glass",
+          "source": "reference/vanilla/current/resource_packs/vanilla/blocks.json"
+        }
+      }
+    },
+    "starstone:neon_a_dyed": {
+      "profile": "redstone_lamp",
+      "harvest": "Existing block/item loot; tool effectiveness does not impose a new harvest gate.",
+      "property_checks": {
+        "RP:sound": {
+          "counterpart": "minecraft:redstone_lamp",
+          "expected": "glass",
+          "source": "reference/vanilla/current/resource_packs/vanilla/blocks.json"
+        }
+      }
+    },
+    "starstone:neon_b": {
+      "profile": "redstone_lamp",
+      "harvest": "Existing block/item loot; tool effectiveness does not impose a new harvest gate.",
+      "property_checks": {
+        "RP:sound": {
+          "counterpart": "minecraft:redstone_lamp",
+          "expected": "glass",
+          "source": "reference/vanilla/current/resource_packs/vanilla/blocks.json"
+        }
+      }
+    },
+    "starstone:neon_b_dyed": {
+      "profile": "redstone_lamp",
+      "harvest": "Existing block/item loot; tool effectiveness does not impose a new harvest gate.",
+      "property_checks": {
+        "RP:sound": {
+          "counterpart": "minecraft:redstone_lamp",
+          "expected": "glass",
+          "source": "reference/vanilla/current/resource_packs/vanilla/blocks.json"
+        }
+      }
+    },
+    "starstone:neon_c": {
+      "profile": "redstone_lamp",
+      "harvest": "Existing block/item loot; tool effectiveness does not impose a new harvest gate.",
+      "property_checks": {
+        "RP:sound": {
+          "counterpart": "minecraft:redstone_lamp",
+          "expected": "glass",
+          "source": "reference/vanilla/current/resource_packs/vanilla/blocks.json"
+        }
+      }
+    },
+    "starstone:neon_c_dyed": {
+      "profile": "redstone_lamp",
+      "harvest": "Existing block/item loot; tool effectiveness does not impose a new harvest gate.",
+      "property_checks": {
+        "RP:sound": {
+          "counterpart": "minecraft:redstone_lamp",
+          "expected": "glass",
+          "source": "reference/vanilla/current/resource_packs/vanilla/blocks.json"
+        }
+      }
+    },
+    "starstone:neon_d": {
+      "profile": "redstone_lamp",
+      "harvest": "Existing block/item loot; tool effectiveness does not impose a new harvest gate.",
+      "property_checks": {
+        "RP:sound": {
+          "counterpart": "minecraft:redstone_lamp",
+          "expected": "glass",
+          "source": "reference/vanilla/current/resource_packs/vanilla/blocks.json"
+        }
+      }
+    },
+    "starstone:neon_d_dyed": {
+      "profile": "redstone_lamp",
+      "harvest": "Existing block/item loot; tool effectiveness does not impose a new harvest gate.",
+      "property_checks": {
+        "RP:sound": {
+          "counterpart": "minecraft:redstone_lamp",
+          "expected": "glass",
+          "source": "reference/vanilla/current/resource_packs/vanilla/blocks.json"
+        }
+      }
+    },
+    "starstone:neon_e": {
+      "profile": "redstone_lamp",
+      "harvest": "Existing block/item loot; tool effectiveness does not impose a new harvest gate.",
+      "property_checks": {
+        "RP:sound": {
+          "counterpart": "minecraft:redstone_lamp",
+          "expected": "glass",
+          "source": "reference/vanilla/current/resource_packs/vanilla/blocks.json"
+        }
+      }
+    },
+    "starstone:neon_e_dyed": {
+      "profile": "redstone_lamp",
+      "harvest": "Existing block/item loot; tool effectiveness does not impose a new harvest gate.",
+      "property_checks": {
+        "RP:sound": {
+          "counterpart": "minecraft:redstone_lamp",
+          "expected": "glass",
+          "source": "reference/vanilla/current/resource_packs/vanilla/blocks.json"
+        }
+      }
+    },
+    "starstone:neon_f": {
+      "profile": "redstone_lamp",
+      "harvest": "Existing block/item loot; tool effectiveness does not impose a new harvest gate.",
+      "property_checks": {
+        "RP:sound": {
+          "counterpart": "minecraft:redstone_lamp",
+          "expected": "glass",
+          "source": "reference/vanilla/current/resource_packs/vanilla/blocks.json"
+        }
+      }
+    },
+    "starstone:neon_f_dyed": {
+      "profile": "redstone_lamp",
+      "harvest": "Existing block/item loot; tool effectiveness does not impose a new harvest gate.",
+      "property_checks": {
+        "RP:sound": {
+          "counterpart": "minecraft:redstone_lamp",
+          "expected": "glass",
+          "source": "reference/vanilla/current/resource_packs/vanilla/blocks.json"
+        }
+      }
+    },
+    "starstone:neon_g": {
+      "profile": "redstone_lamp",
+      "harvest": "Existing block/item loot; tool effectiveness does not impose a new harvest gate.",
+      "property_checks": {
+        "RP:sound": {
+          "counterpart": "minecraft:redstone_lamp",
+          "expected": "glass",
+          "source": "reference/vanilla/current/resource_packs/vanilla/blocks.json"
+        }
+      }
+    },
+    "starstone:neon_g_dyed": {
+      "profile": "redstone_lamp",
+      "harvest": "Existing block/item loot; tool effectiveness does not impose a new harvest gate.",
+      "property_checks": {
+        "RP:sound": {
+          "counterpart": "minecraft:redstone_lamp",
+          "expected": "glass",
+          "source": "reference/vanilla/current/resource_packs/vanilla/blocks.json"
+        }
+      }
+    },
+    "starstone:neon_h": {
+      "profile": "redstone_lamp",
+      "harvest": "Existing block/item loot; tool effectiveness does not impose a new harvest gate.",
+      "property_checks": {
+        "RP:sound": {
+          "counterpart": "minecraft:redstone_lamp",
+          "expected": "glass",
+          "source": "reference/vanilla/current/resource_packs/vanilla/blocks.json"
+        }
+      }
+    },
+    "starstone:neon_h_dyed": {
+      "profile": "redstone_lamp",
+      "harvest": "Existing block/item loot; tool effectiveness does not impose a new harvest gate.",
+      "property_checks": {
+        "RP:sound": {
+          "counterpart": "minecraft:redstone_lamp",
+          "expected": "glass",
+          "source": "reference/vanilla/current/resource_packs/vanilla/blocks.json"
+        }
+      }
+    },
+    "starstone:neon_i": {
+      "profile": "redstone_lamp",
+      "harvest": "Existing block/item loot; tool effectiveness does not impose a new harvest gate.",
+      "property_checks": {
+        "RP:sound": {
+          "counterpart": "minecraft:redstone_lamp",
+          "expected": "glass",
+          "source": "reference/vanilla/current/resource_packs/vanilla/blocks.json"
+        }
+      }
+    },
+    "starstone:neon_i_dyed": {
+      "profile": "redstone_lamp",
+      "harvest": "Existing block/item loot; tool effectiveness does not impose a new harvest gate.",
+      "property_checks": {
+        "RP:sound": {
+          "counterpart": "minecraft:redstone_lamp",
+          "expected": "glass",
+          "source": "reference/vanilla/current/resource_packs/vanilla/blocks.json"
+        }
+      }
+    },
+    "starstone:neon_j": {
+      "profile": "redstone_lamp",
+      "harvest": "Existing block/item loot; tool effectiveness does not impose a new harvest gate.",
+      "property_checks": {
+        "RP:sound": {
+          "counterpart": "minecraft:redstone_lamp",
+          "expected": "glass",
+          "source": "reference/vanilla/current/resource_packs/vanilla/blocks.json"
+        }
+      }
+    },
+    "starstone:neon_j_dyed": {
+      "profile": "redstone_lamp",
+      "harvest": "Existing block/item loot; tool effectiveness does not impose a new harvest gate.",
+      "property_checks": {
+        "RP:sound": {
+          "counterpart": "minecraft:redstone_lamp",
+          "expected": "glass",
+          "source": "reference/vanilla/current/resource_packs/vanilla/blocks.json"
+        }
+      }
+    },
+    "starstone:neon_k": {
+      "profile": "redstone_lamp",
+      "harvest": "Existing block/item loot; tool effectiveness does not impose a new harvest gate.",
+      "property_checks": {
+        "RP:sound": {
+          "counterpart": "minecraft:redstone_lamp",
+          "expected": "glass",
+          "source": "reference/vanilla/current/resource_packs/vanilla/blocks.json"
+        }
+      }
+    },
+    "starstone:neon_k_dyed": {
+      "profile": "redstone_lamp",
+      "harvest": "Existing block/item loot; tool effectiveness does not impose a new harvest gate.",
+      "property_checks": {
+        "RP:sound": {
+          "counterpart": "minecraft:redstone_lamp",
+          "expected": "glass",
+          "source": "reference/vanilla/current/resource_packs/vanilla/blocks.json"
+        }
+      }
+    },
+    "starstone:neon_l": {
+      "profile": "redstone_lamp",
+      "harvest": "Existing block/item loot; tool effectiveness does not impose a new harvest gate.",
+      "property_checks": {
+        "RP:sound": {
+          "counterpart": "minecraft:redstone_lamp",
+          "expected": "glass",
+          "source": "reference/vanilla/current/resource_packs/vanilla/blocks.json"
+        }
+      }
+    },
+    "starstone:neon_l_dyed": {
+      "profile": "redstone_lamp",
+      "harvest": "Existing block/item loot; tool effectiveness does not impose a new harvest gate.",
+      "property_checks": {
+        "RP:sound": {
+          "counterpart": "minecraft:redstone_lamp",
+          "expected": "glass",
+          "source": "reference/vanilla/current/resource_packs/vanilla/blocks.json"
+        }
+      }
+    },
+    "starstone:neon_m": {
+      "profile": "redstone_lamp",
+      "harvest": "Existing block/item loot; tool effectiveness does not impose a new harvest gate.",
+      "property_checks": {
+        "RP:sound": {
+          "counterpart": "minecraft:redstone_lamp",
+          "expected": "glass",
+          "source": "reference/vanilla/current/resource_packs/vanilla/blocks.json"
+        }
+      }
+    },
+    "starstone:neon_m_dyed": {
+      "profile": "redstone_lamp",
+      "harvest": "Existing block/item loot; tool effectiveness does not impose a new harvest gate.",
+      "property_checks": {
+        "RP:sound": {
+          "counterpart": "minecraft:redstone_lamp",
+          "expected": "glass",
+          "source": "reference/vanilla/current/resource_packs/vanilla/blocks.json"
+        }
+      }
+    },
+    "starstone:neon_n": {
+      "profile": "redstone_lamp",
+      "harvest": "Existing block/item loot; tool effectiveness does not impose a new harvest gate.",
+      "property_checks": {
+        "RP:sound": {
+          "counterpart": "minecraft:redstone_lamp",
+          "expected": "glass",
+          "source": "reference/vanilla/current/resource_packs/vanilla/blocks.json"
+        }
+      }
+    },
+    "starstone:neon_n_dyed": {
+      "profile": "redstone_lamp",
+      "harvest": "Existing block/item loot; tool effectiveness does not impose a new harvest gate.",
+      "property_checks": {
+        "RP:sound": {
+          "counterpart": "minecraft:redstone_lamp",
+          "expected": "glass",
+          "source": "reference/vanilla/current/resource_packs/vanilla/blocks.json"
+        }
+      }
+    },
+    "starstone:neon_o": {
+      "profile": "redstone_lamp",
+      "harvest": "Existing block/item loot; tool effectiveness does not impose a new harvest gate.",
+      "property_checks": {
+        "RP:sound": {
+          "counterpart": "minecraft:redstone_lamp",
+          "expected": "glass",
+          "source": "reference/vanilla/current/resource_packs/vanilla/blocks.json"
+        }
+      }
+    },
+    "starstone:neon_o_dyed": {
+      "profile": "redstone_lamp",
+      "harvest": "Existing block/item loot; tool effectiveness does not impose a new harvest gate.",
+      "property_checks": {
+        "RP:sound": {
+          "counterpart": "minecraft:redstone_lamp",
+          "expected": "glass",
+          "source": "reference/vanilla/current/resource_packs/vanilla/blocks.json"
+        }
+      }
+    },
+    "starstone:neon_p": {
+      "profile": "redstone_lamp",
+      "harvest": "Existing block/item loot; tool effectiveness does not impose a new harvest gate.",
+      "property_checks": {
+        "RP:sound": {
+          "counterpart": "minecraft:redstone_lamp",
+          "expected": "glass",
+          "source": "reference/vanilla/current/resource_packs/vanilla/blocks.json"
+        }
+      }
+    },
+    "starstone:neon_p_dyed": {
+      "profile": "redstone_lamp",
+      "harvest": "Existing block/item loot; tool effectiveness does not impose a new harvest gate.",
+      "property_checks": {
+        "RP:sound": {
+          "counterpart": "minecraft:redstone_lamp",
+          "expected": "glass",
+          "source": "reference/vanilla/current/resource_packs/vanilla/blocks.json"
+        }
+      }
+    },
+    "starstone:neon_q": {
+      "profile": "redstone_lamp",
+      "harvest": "Existing block/item loot; tool effectiveness does not impose a new harvest gate.",
+      "property_checks": {
+        "RP:sound": {
+          "counterpart": "minecraft:redstone_lamp",
+          "expected": "glass",
+          "source": "reference/vanilla/current/resource_packs/vanilla/blocks.json"
+        }
+      }
+    },
+    "starstone:neon_q_dyed": {
+      "profile": "redstone_lamp",
+      "harvest": "Existing block/item loot; tool effectiveness does not impose a new harvest gate.",
+      "property_checks": {
+        "RP:sound": {
+          "counterpart": "minecraft:redstone_lamp",
+          "expected": "glass",
+          "source": "reference/vanilla/current/resource_packs/vanilla/blocks.json"
+        }
+      }
+    },
+    "starstone:neon_r": {
+      "profile": "redstone_lamp",
+      "harvest": "Existing block/item loot; tool effectiveness does not impose a new harvest gate.",
+      "property_checks": {
+        "RP:sound": {
+          "counterpart": "minecraft:redstone_lamp",
+          "expected": "glass",
+          "source": "reference/vanilla/current/resource_packs/vanilla/blocks.json"
+        }
+      }
+    },
+    "starstone:neon_r_dyed": {
+      "profile": "redstone_lamp",
+      "harvest": "Existing block/item loot; tool effectiveness does not impose a new harvest gate.",
+      "property_checks": {
+        "RP:sound": {
+          "counterpart": "minecraft:redstone_lamp",
+          "expected": "glass",
+          "source": "reference/vanilla/current/resource_packs/vanilla/blocks.json"
+        }
+      }
+    },
+    "starstone:neon_s": {
+      "profile": "redstone_lamp",
+      "harvest": "Existing block/item loot; tool effectiveness does not impose a new harvest gate.",
+      "property_checks": {
+        "RP:sound": {
+          "counterpart": "minecraft:redstone_lamp",
+          "expected": "glass",
+          "source": "reference/vanilla/current/resource_packs/vanilla/blocks.json"
+        }
+      }
+    },
+    "starstone:neon_s_dyed": {
+      "profile": "redstone_lamp",
+      "harvest": "Existing block/item loot; tool effectiveness does not impose a new harvest gate.",
+      "property_checks": {
+        "RP:sound": {
+          "counterpart": "minecraft:redstone_lamp",
+          "expected": "glass",
+          "source": "reference/vanilla/current/resource_packs/vanilla/blocks.json"
+        }
+      }
+    },
+    "starstone:neon_t": {
+      "profile": "redstone_lamp",
+      "harvest": "Existing block/item loot; tool effectiveness does not impose a new harvest gate.",
+      "property_checks": {
+        "RP:sound": {
+          "counterpart": "minecraft:redstone_lamp",
+          "expected": "glass",
+          "source": "reference/vanilla/current/resource_packs/vanilla/blocks.json"
+        }
+      }
+    },
+    "starstone:neon_t_dyed": {
+      "profile": "redstone_lamp",
+      "harvest": "Existing block/item loot; tool effectiveness does not impose a new harvest gate.",
+      "property_checks": {
+        "RP:sound": {
+          "counterpart": "minecraft:redstone_lamp",
+          "expected": "glass",
+          "source": "reference/vanilla/current/resource_packs/vanilla/blocks.json"
+        }
+      }
+    },
+    "starstone:neon_u": {
+      "profile": "redstone_lamp",
+      "harvest": "Existing block/item loot; tool effectiveness does not impose a new harvest gate.",
+      "property_checks": {
+        "RP:sound": {
+          "counterpart": "minecraft:redstone_lamp",
+          "expected": "glass",
+          "source": "reference/vanilla/current/resource_packs/vanilla/blocks.json"
+        }
+      }
+    },
+    "starstone:neon_u_dyed": {
+      "profile": "redstone_lamp",
+      "harvest": "Existing block/item loot; tool effectiveness does not impose a new harvest gate.",
+      "property_checks": {
+        "RP:sound": {
+          "counterpart": "minecraft:redstone_lamp",
+          "expected": "glass",
+          "source": "reference/vanilla/current/resource_packs/vanilla/blocks.json"
+        }
+      }
+    },
+    "starstone:neon_v": {
+      "profile": "redstone_lamp",
+      "harvest": "Existing block/item loot; tool effectiveness does not impose a new harvest gate.",
+      "property_checks": {
+        "RP:sound": {
+          "counterpart": "minecraft:redstone_lamp",
+          "expected": "glass",
+          "source": "reference/vanilla/current/resource_packs/vanilla/blocks.json"
+        }
+      }
+    },
+    "starstone:neon_v_dyed": {
+      "profile": "redstone_lamp",
+      "harvest": "Existing block/item loot; tool effectiveness does not impose a new harvest gate.",
+      "property_checks": {
+        "RP:sound": {
+          "counterpart": "minecraft:redstone_lamp",
+          "expected": "glass",
+          "source": "reference/vanilla/current/resource_packs/vanilla/blocks.json"
+        }
+      }
+    },
+    "starstone:neon_w": {
+      "profile": "redstone_lamp",
+      "harvest": "Existing block/item loot; tool effectiveness does not impose a new harvest gate.",
+      "property_checks": {
+        "RP:sound": {
+          "counterpart": "minecraft:redstone_lamp",
+          "expected": "glass",
+          "source": "reference/vanilla/current/resource_packs/vanilla/blocks.json"
+        }
+      }
+    },
+    "starstone:neon_w_dyed": {
+      "profile": "redstone_lamp",
+      "harvest": "Existing block/item loot; tool effectiveness does not impose a new harvest gate.",
+      "property_checks": {
+        "RP:sound": {
+          "counterpart": "minecraft:redstone_lamp",
+          "expected": "glass",
+          "source": "reference/vanilla/current/resource_packs/vanilla/blocks.json"
+        }
+      }
+    },
+    "starstone:neon_x": {
+      "profile": "redstone_lamp",
+      "harvest": "Existing block/item loot; tool effectiveness does not impose a new harvest gate.",
+      "property_checks": {
+        "RP:sound": {
+          "counterpart": "minecraft:redstone_lamp",
+          "expected": "glass",
+          "source": "reference/vanilla/current/resource_packs/vanilla/blocks.json"
+        }
+      }
+    },
+    "starstone:neon_x_dyed": {
+      "profile": "redstone_lamp",
+      "harvest": "Existing block/item loot; tool effectiveness does not impose a new harvest gate.",
+      "property_checks": {
+        "RP:sound": {
+          "counterpart": "minecraft:redstone_lamp",
+          "expected": "glass",
+          "source": "reference/vanilla/current/resource_packs/vanilla/blocks.json"
+        }
+      }
+    },
+    "starstone:neon_y": {
+      "profile": "redstone_lamp",
+      "harvest": "Existing block/item loot; tool effectiveness does not impose a new harvest gate.",
+      "property_checks": {
+        "RP:sound": {
+          "counterpart": "minecraft:redstone_lamp",
+          "expected": "glass",
+          "source": "reference/vanilla/current/resource_packs/vanilla/blocks.json"
+        }
+      }
+    },
+    "starstone:neon_y_dyed": {
+      "profile": "redstone_lamp",
+      "harvest": "Existing block/item loot; tool effectiveness does not impose a new harvest gate.",
+      "property_checks": {
+        "RP:sound": {
+          "counterpart": "minecraft:redstone_lamp",
+          "expected": "glass",
+          "source": "reference/vanilla/current/resource_packs/vanilla/blocks.json"
+        }
+      }
+    },
+    "starstone:neon_z": {
+      "profile": "redstone_lamp",
+      "harvest": "Existing block/item loot; tool effectiveness does not impose a new harvest gate.",
+      "property_checks": {
+        "RP:sound": {
+          "counterpart": "minecraft:redstone_lamp",
+          "expected": "glass",
+          "source": "reference/vanilla/current/resource_packs/vanilla/blocks.json"
+        }
+      }
+    },
+    "starstone:neon_z_dyed": {
+      "profile": "redstone_lamp",
+      "harvest": "Existing block/item loot; tool effectiveness does not impose a new harvest gate.",
+      "property_checks": {
+        "RP:sound": {
+          "counterpart": "minecraft:redstone_lamp",
+          "expected": "glass",
+          "source": "reference/vanilla/current/resource_packs/vanilla/blocks.json"
+        }
+      }
+    },
+    "starstone:neon_0": {
+      "profile": "redstone_lamp",
+      "harvest": "Existing block/item loot; tool effectiveness does not impose a new harvest gate.",
+      "property_checks": {
+        "RP:sound": {
+          "counterpart": "minecraft:redstone_lamp",
+          "expected": "glass",
+          "source": "reference/vanilla/current/resource_packs/vanilla/blocks.json"
+        }
+      }
+    },
+    "starstone:neon_0_dyed": {
+      "profile": "redstone_lamp",
+      "harvest": "Existing block/item loot; tool effectiveness does not impose a new harvest gate.",
+      "property_checks": {
+        "RP:sound": {
+          "counterpart": "minecraft:redstone_lamp",
+          "expected": "glass",
+          "source": "reference/vanilla/current/resource_packs/vanilla/blocks.json"
+        }
+      }
+    },
+    "starstone:neon_1": {
+      "profile": "redstone_lamp",
+      "harvest": "Existing block/item loot; tool effectiveness does not impose a new harvest gate.",
+      "property_checks": {
+        "RP:sound": {
+          "counterpart": "minecraft:redstone_lamp",
+          "expected": "glass",
+          "source": "reference/vanilla/current/resource_packs/vanilla/blocks.json"
+        }
+      }
+    },
+    "starstone:neon_1_dyed": {
+      "profile": "redstone_lamp",
+      "harvest": "Existing block/item loot; tool effectiveness does not impose a new harvest gate.",
+      "property_checks": {
+        "RP:sound": {
+          "counterpart": "minecraft:redstone_lamp",
+          "expected": "glass",
+          "source": "reference/vanilla/current/resource_packs/vanilla/blocks.json"
+        }
+      }
+    },
+    "starstone:neon_2": {
+      "profile": "redstone_lamp",
+      "harvest": "Existing block/item loot; tool effectiveness does not impose a new harvest gate.",
+      "property_checks": {
+        "RP:sound": {
+          "counterpart": "minecraft:redstone_lamp",
+          "expected": "glass",
+          "source": "reference/vanilla/current/resource_packs/vanilla/blocks.json"
+        }
+      }
+    },
+    "starstone:neon_2_dyed": {
+      "profile": "redstone_lamp",
+      "harvest": "Existing block/item loot; tool effectiveness does not impose a new harvest gate.",
+      "property_checks": {
+        "RP:sound": {
+          "counterpart": "minecraft:redstone_lamp",
+          "expected": "glass",
+          "source": "reference/vanilla/current/resource_packs/vanilla/blocks.json"
+        }
+      }
+    },
+    "starstone:neon_3": {
+      "profile": "redstone_lamp",
+      "harvest": "Existing block/item loot; tool effectiveness does not impose a new harvest gate.",
+      "property_checks": {
+        "RP:sound": {
+          "counterpart": "minecraft:redstone_lamp",
+          "expected": "glass",
+          "source": "reference/vanilla/current/resource_packs/vanilla/blocks.json"
+        }
+      }
+    },
+    "starstone:neon_3_dyed": {
+      "profile": "redstone_lamp",
+      "harvest": "Existing block/item loot; tool effectiveness does not impose a new harvest gate.",
+      "property_checks": {
+        "RP:sound": {
+          "counterpart": "minecraft:redstone_lamp",
+          "expected": "glass",
+          "source": "reference/vanilla/current/resource_packs/vanilla/blocks.json"
+        }
+      }
+    },
+    "starstone:neon_4": {
+      "profile": "redstone_lamp",
+      "harvest": "Existing block/item loot; tool effectiveness does not impose a new harvest gate.",
+      "property_checks": {
+        "RP:sound": {
+          "counterpart": "minecraft:redstone_lamp",
+          "expected": "glass",
+          "source": "reference/vanilla/current/resource_packs/vanilla/blocks.json"
+        }
+      }
+    },
+    "starstone:neon_4_dyed": {
+      "profile": "redstone_lamp",
+      "harvest": "Existing block/item loot; tool effectiveness does not impose a new harvest gate.",
+      "property_checks": {
+        "RP:sound": {
+          "counterpart": "minecraft:redstone_lamp",
+          "expected": "glass",
+          "source": "reference/vanilla/current/resource_packs/vanilla/blocks.json"
+        }
+      }
+    },
+    "starstone:neon_5": {
+      "profile": "redstone_lamp",
+      "harvest": "Existing block/item loot; tool effectiveness does not impose a new harvest gate.",
+      "property_checks": {
+        "RP:sound": {
+          "counterpart": "minecraft:redstone_lamp",
+          "expected": "glass",
+          "source": "reference/vanilla/current/resource_packs/vanilla/blocks.json"
+        }
+      }
+    },
+    "starstone:neon_5_dyed": {
+      "profile": "redstone_lamp",
+      "harvest": "Existing block/item loot; tool effectiveness does not impose a new harvest gate.",
+      "property_checks": {
+        "RP:sound": {
+          "counterpart": "minecraft:redstone_lamp",
+          "expected": "glass",
+          "source": "reference/vanilla/current/resource_packs/vanilla/blocks.json"
+        }
+      }
+    },
+    "starstone:neon_6": {
+      "profile": "redstone_lamp",
+      "harvest": "Existing block/item loot; tool effectiveness does not impose a new harvest gate.",
+      "property_checks": {
+        "RP:sound": {
+          "counterpart": "minecraft:redstone_lamp",
+          "expected": "glass",
+          "source": "reference/vanilla/current/resource_packs/vanilla/blocks.json"
+        }
+      }
+    },
+    "starstone:neon_6_dyed": {
+      "profile": "redstone_lamp",
+      "harvest": "Existing block/item loot; tool effectiveness does not impose a new harvest gate.",
+      "property_checks": {
+        "RP:sound": {
+          "counterpart": "minecraft:redstone_lamp",
+          "expected": "glass",
+          "source": "reference/vanilla/current/resource_packs/vanilla/blocks.json"
+        }
+      }
+    },
+    "starstone:neon_7": {
+      "profile": "redstone_lamp",
+      "harvest": "Existing block/item loot; tool effectiveness does not impose a new harvest gate.",
+      "property_checks": {
+        "RP:sound": {
+          "counterpart": "minecraft:redstone_lamp",
+          "expected": "glass",
+          "source": "reference/vanilla/current/resource_packs/vanilla/blocks.json"
+        }
+      }
+    },
+    "starstone:neon_7_dyed": {
+      "profile": "redstone_lamp",
+      "harvest": "Existing block/item loot; tool effectiveness does not impose a new harvest gate.",
+      "property_checks": {
+        "RP:sound": {
+          "counterpart": "minecraft:redstone_lamp",
+          "expected": "glass",
+          "source": "reference/vanilla/current/resource_packs/vanilla/blocks.json"
+        }
+      }
+    },
+    "starstone:neon_8": {
+      "profile": "redstone_lamp",
+      "harvest": "Existing block/item loot; tool effectiveness does not impose a new harvest gate.",
+      "property_checks": {
+        "RP:sound": {
+          "counterpart": "minecraft:redstone_lamp",
+          "expected": "glass",
+          "source": "reference/vanilla/current/resource_packs/vanilla/blocks.json"
+        }
+      }
+    },
+    "starstone:neon_8_dyed": {
+      "profile": "redstone_lamp",
+      "harvest": "Existing block/item loot; tool effectiveness does not impose a new harvest gate.",
+      "property_checks": {
+        "RP:sound": {
+          "counterpart": "minecraft:redstone_lamp",
+          "expected": "glass",
+          "source": "reference/vanilla/current/resource_packs/vanilla/blocks.json"
+        }
+      }
+    },
+    "starstone:neon_9": {
+      "profile": "redstone_lamp",
+      "harvest": "Existing block/item loot; tool effectiveness does not impose a new harvest gate.",
+      "property_checks": {
+        "RP:sound": {
+          "counterpart": "minecraft:redstone_lamp",
+          "expected": "glass",
+          "source": "reference/vanilla/current/resource_packs/vanilla/blocks.json"
+        }
+      }
+    },
+    "starstone:neon_9_dyed": {
+      "profile": "redstone_lamp",
+      "harvest": "Existing block/item loot; tool effectiveness does not impose a new harvest gate.",
+      "property_checks": {
+        "RP:sound": {
+          "counterpart": "minecraft:redstone_lamp",
+          "expected": "glass",
+          "source": "reference/vanilla/current/resource_packs/vanilla/blocks.json"
+        }
+      }
+    },
+    "starstone:neon_colon": {
+      "profile": "redstone_lamp",
+      "harvest": "Existing block/item loot; tool effectiveness does not impose a new harvest gate.",
+      "property_checks": {
+        "RP:sound": {
+          "counterpart": "minecraft:redstone_lamp",
+          "expected": "glass",
+          "source": "reference/vanilla/current/resource_packs/vanilla/blocks.json"
+        }
+      }
+    },
+    "starstone:neon_colon_dyed": {
+      "profile": "redstone_lamp",
+      "harvest": "Existing block/item loot; tool effectiveness does not impose a new harvest gate.",
+      "property_checks": {
+        "RP:sound": {
+          "counterpart": "minecraft:redstone_lamp",
+          "expected": "glass",
+          "source": "reference/vanilla/current/resource_packs/vanilla/blocks.json"
+        }
+      }
+    },
+    "starstone:neon_exclamation": {
+      "profile": "redstone_lamp",
+      "harvest": "Existing block/item loot; tool effectiveness does not impose a new harvest gate.",
+      "property_checks": {
+        "RP:sound": {
+          "counterpart": "minecraft:redstone_lamp",
+          "expected": "glass",
+          "source": "reference/vanilla/current/resource_packs/vanilla/blocks.json"
+        }
+      }
+    },
+    "starstone:neon_exclamation_dyed": {
+      "profile": "redstone_lamp",
+      "harvest": "Existing block/item loot; tool effectiveness does not impose a new harvest gate.",
+      "property_checks": {
+        "RP:sound": {
+          "counterpart": "minecraft:redstone_lamp",
+          "expected": "glass",
+          "source": "reference/vanilla/current/resource_packs/vanilla/blocks.json"
+        }
+      }
+    },
+    "starstone:neon_question": {
+      "profile": "redstone_lamp",
+      "harvest": "Existing block/item loot; tool effectiveness does not impose a new harvest gate.",
+      "property_checks": {
+        "RP:sound": {
+          "counterpart": "minecraft:redstone_lamp",
+          "expected": "glass",
+          "source": "reference/vanilla/current/resource_packs/vanilla/blocks.json"
+        }
+      }
+    },
+    "starstone:neon_question_dyed": {
+      "profile": "redstone_lamp",
+      "harvest": "Existing block/item loot; tool effectiveness does not impose a new harvest gate.",
+      "property_checks": {
+        "RP:sound": {
+          "counterpart": "minecraft:redstone_lamp",
+          "expected": "glass",
+          "source": "reference/vanilla/current/resource_packs/vanilla/blocks.json"
+        }
+      }
+    },
+    "starstone:neon_plus": {
+      "profile": "redstone_lamp",
+      "harvest": "Existing block/item loot; tool effectiveness does not impose a new harvest gate.",
+      "property_checks": {
+        "RP:sound": {
+          "counterpart": "minecraft:redstone_lamp",
+          "expected": "glass",
+          "source": "reference/vanilla/current/resource_packs/vanilla/blocks.json"
+        }
+      }
+    },
+    "starstone:neon_plus_dyed": {
+      "profile": "redstone_lamp",
+      "harvest": "Existing block/item loot; tool effectiveness does not impose a new harvest gate.",
+      "property_checks": {
+        "RP:sound": {
+          "counterpart": "minecraft:redstone_lamp",
+          "expected": "glass",
+          "source": "reference/vanilla/current/resource_packs/vanilla/blocks.json"
+        }
+      }
+    },
+    "starstone:neon_hyphen": {
+      "profile": "redstone_lamp",
+      "harvest": "Existing block/item loot; tool effectiveness does not impose a new harvest gate.",
+      "property_checks": {
+        "RP:sound": {
+          "counterpart": "minecraft:redstone_lamp",
+          "expected": "glass",
+          "source": "reference/vanilla/current/resource_packs/vanilla/blocks.json"
+        }
+      }
+    },
+    "starstone:neon_hyphen_dyed": {
+      "profile": "redstone_lamp",
+      "harvest": "Existing block/item loot; tool effectiveness does not impose a new harvest gate.",
+      "property_checks": {
+        "RP:sound": {
+          "counterpart": "minecraft:redstone_lamp",
+          "expected": "glass",
+          "source": "reference/vanilla/current/resource_packs/vanilla/blocks.json"
+        }
+      }
+    },
+    "starstone:neon_period": {
+      "profile": "redstone_lamp",
+      "harvest": "Existing block/item loot; tool effectiveness does not impose a new harvest gate.",
+      "property_checks": {
+        "RP:sound": {
+          "counterpart": "minecraft:redstone_lamp",
+          "expected": "glass",
+          "source": "reference/vanilla/current/resource_packs/vanilla/blocks.json"
+        }
+      }
+    },
+    "starstone:neon_period_dyed": {
+      "profile": "redstone_lamp",
+      "harvest": "Existing block/item loot; tool effectiveness does not impose a new harvest gate.",
+      "property_checks": {
+        "RP:sound": {
+          "counterpart": "minecraft:redstone_lamp",
+          "expected": "glass",
+          "source": "reference/vanilla/current/resource_packs/vanilla/blocks.json"
+        }
+      }
+    },
+    "starstone:neon_apostrophe": {
+      "profile": "redstone_lamp",
+      "harvest": "Existing block/item loot; tool effectiveness does not impose a new harvest gate.",
+      "property_checks": {
+        "RP:sound": {
+          "counterpart": "minecraft:redstone_lamp",
+          "expected": "glass",
+          "source": "reference/vanilla/current/resource_packs/vanilla/blocks.json"
+        }
+      }
+    },
+    "starstone:neon_apostrophe_dyed": {
+      "profile": "redstone_lamp",
+      "harvest": "Existing block/item loot; tool effectiveness does not impose a new harvest gate.",
+      "property_checks": {
+        "RP:sound": {
+          "counterpart": "minecraft:redstone_lamp",
+          "expected": "glass",
+          "source": "reference/vanilla/current/resource_packs/vanilla/blocks.json"
+        }
+      }
+    },
+    "starstone:neon_at": {
+      "profile": "redstone_lamp",
+      "harvest": "Existing block/item loot; tool effectiveness does not impose a new harvest gate.",
+      "property_checks": {
+        "RP:sound": {
+          "counterpart": "minecraft:redstone_lamp",
+          "expected": "glass",
+          "source": "reference/vanilla/current/resource_packs/vanilla/blocks.json"
+        }
+      }
+    },
+    "starstone:neon_at_dyed": {
+      "profile": "redstone_lamp",
+      "harvest": "Existing block/item loot; tool effectiveness does not impose a new harvest gate.",
+      "property_checks": {
+        "RP:sound": {
+          "counterpart": "minecraft:redstone_lamp",
+          "expected": "glass",
+          "source": "reference/vanilla/current/resource_packs/vanilla/blocks.json"
+        }
+      }
+    }
+  }
+}

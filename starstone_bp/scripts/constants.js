@@ -21,6 +21,14 @@ export const REDSTONE_INPUT_ID = "starstone:redstone_input";
 export const REDSTONE_OUTPUT_ID = "starstone:redstone_output";
 export const SPIKE_TRAP_ID = "starstone:spike_trap";
 export const SPIKE_DISPLAY_ID = "starstone:spike_trap_display";
+// Neon letters (optional pack starstone_letters_bp, docs/NEON-LETTERS.md): a plain Starstone-blue block and a
+// hidden dyed block per glyph, both flat consumers like the Lamp. Their ids exist only when that pack is on, so
+// engine filters (event blockTypes, getBlocks includeTypes) must use presentIds(), never these lists directly.
+export const NEON_KEYS = [..."abcdefghijklmnopqrstuvwxyz0123456789",
+    "colon", "exclamation", "question", "plus", "hyphen", "period", "apostrophe", "at"];
+export const NEON_PLAIN_IDS = NEON_KEYS.map(key => `starstone:neon_${key}`);
+export const NEON_DYED_IDS = NEON_KEYS.map(key => `starstone:neon_${key}_dyed`);
+export const NEON_IDS = new Set([...NEON_PLAIN_IDS, ...NEON_DYED_IDS]);
 
 // Block kinds in the descriptor contract (plan section 5.4).
 export const KIND_CABLE = "cable";
@@ -47,6 +55,9 @@ export const KIND_BY_ID = {
     [REDSTONE_OUTPUT_ID]: KIND_ADAPTER_OUT,
     [SPIKE_TRAP_ID]: KIND_MACHINE
 };
+// Block ids of the core pack only: always registered, safe in engine filters.
+export const CORE_ELECTRICAL_IDS = Object.keys(KIND_BY_ID);
+for (const id of NEON_IDS) KIND_BY_ID[id] = KIND_CONSUMER;
 
 // Electrical node lanes (plan section 5.1). A bridge contributes two; every
 // other electrical block contributes one.
@@ -64,7 +75,7 @@ export const FACE_WEST = "west";
 export const FACE_LIST = [FACE_UP, FACE_DOWN, FACE_NORTH, FACE_SOUTH, FACE_EAST, FACE_WEST];
 
 // Block ids that mount on a support face (everything with a mount face).
-export const SURFACE_IDS = new Set([CABLE_ID, INNER_CORNER_ID, INNER_TRENCH_ID, BRIDGE_ID, LAMP_ID, REDSTONE_INPUT_ID, REDSTONE_OUTPUT_ID]);
+export const SURFACE_IDS = new Set([CABLE_ID, INNER_CORNER_ID, INNER_TRENCH_ID, BRIDGE_ID, LAMP_ID, REDSTONE_INPUT_ID, REDSTONE_OUTPUT_ID, ...NEON_IDS]);
 
 // Local cable arms and their connection bits (plan section 5.2).
 export const ARM_NAMES = ["local_n", "local_e", "local_s", "local_w"];
@@ -94,6 +105,21 @@ export const STATE_POWERED_EW = "starstone:powered_ew";
 export const STATE_AXIS = "starstone:axis";
 export const STATE_ENABLED = "starstone:enabled";
 export const STATE_SETTING = "starstone:setting";
+// Neon letters: one 12-value mount instead of block_face x cardinal_direction (24): a wall face, or up_/down_ plus
+// the direction the player faced (floor and ceiling letters turn to the reader).
+export const STATE_MOUNT = "starstone:mount";
+export const STATE_COLOR = "starstone:color";
+
+// The support face a surface element sits on, from its permutation: the block_face trait, or the face part of
+// a neon letter's mount ("up_north" -> "up", "east" -> "east"). Undefined when the block has neither.
+export function mountFaceOf(permutation) {
+    let face;
+    try { face = permutation.getState(STATE_BLOCK_FACE); } catch { face = undefined; }
+    if (face !== undefined) return face;
+    let mount;
+    try { mount = permutation.getState(STATE_MOUNT); } catch { return undefined; }
+    return typeof mount === "string" ? mount.split("_")[0] : undefined;
+}
 
 // Conduit axis values. A surface element only gains a back contact when its
 // support is a conduit whose axis points along the element's support normal.

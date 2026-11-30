@@ -1,0 +1,40 @@
+{
+  "format_version": "1.26.50",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "starstone:neon_6_recipe"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "starstone:crystal"
+      }
+    ],
+    "assume_symmetry": false,
+    "pattern": [
+      "gDC",
+      "gDL",
+      "DD "
+    ],
+    "key": {
+      "D": {
+        "item": "starstone:dust"
+      },
+      "g": {
+        "item": "minecraft:glass_pane"
+      },
+      "C": {
+        "item": "starstone:crystal"
+      },
+      "L": {
+        "item": "starstone:neon_f"
+      }
+    },
+    "result": {
+      "item": "starstone:neon_6",
+      "count": 4
+    }
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "format_version": "1.26.60",
+  "minecraft:crafting_items_catalog": {
+    "categories": [
+      {
+        "category_name": "items",
+        "groups": [
+          {
+            "group_identifier": {
+              "icon": "starstone:neon_a",
+              "name": "starstone:itemGroup.name.neon_letters"
+            },
+            "items": [
+              "starstone:neon_a",
+              "starstone:neon_b",
+              "starstone:neon_c",
+              "starstone:neon_d",
+              "starstone:neon_e",
+              "starstone:neon_f",
+              "starstone:neon_g",
+              "starstone:neon_h",
+              "starstone:neon_i",
+              "starstone:neon_j",
+              "starstone:neon_k",
+              "starstone:neon_l",
+              "starstone:neon_m",
+              "starstone:neon_n",
+              "starstone:neon_o",
+              "starstone:neon_p",
+              "starstone:neon_q",
+              "starstone:neon_r",
+              "starstone:neon_s",
+              "starstone:neon_t",
+              "starstone:neon_u",
+              "starstone:neon_v",
+              "starstone:neon_w",
+              "starstone:neon_x",
+              "starstone:neon_y",
+              "starstone:neon_z",
+              "starstone:neon_0",
+              "starstone:neon_1",
+              "starstone:neon_2",
+              "starstone:neon_3",
+              "starstone:neon_4",
+              "starstone:neon_5",
+              "starstone:neon_6",
+              "starstone:neon_7",
+              "starstone:neon_8",
+              "starstone:neon_9",
+              "starstone:neon_colon",
+              "starstone:neon_exclamation",
+              "starstone:neon_question",
+              "starstone:neon_plus",
+              "starstone:neon_hyphen",
+              "starstone:neon_period",
+              "starstone:neon_apostrophe",
+              "starstone:neon_at"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

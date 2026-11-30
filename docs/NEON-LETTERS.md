@@ -1,7 +1,44 @@
 # Starstone neon letters: brief and probe (owner decisions, 2026-11-29/30)
 
-Started from a brand-repo handoff, 2026-11-29, game version 1.26.65. Only the probe (`tools/neon_probe/`) is built. They may be on their phone (Remote
+Started from a brand-repo handoff, 2026-11-29, game version 1.26.65. The owner may be on their phone (Remote
 Control), so keep replies short and give decisions as a numbered list.
+
+## Build (2026-11-30, owner check pending)
+
+Built from the decisions below; the probe (`tools/neon_probe/`) stays until the owner accepts, then goes.
+
+- **Pack:** optional `starstone_letters_bp` (data only, depends on `starstone_bp`); textures, models, names in the
+  shared `starstone_rp`, like Vending's feature packs (owner 2026-11-30: permutations come only from BP block
+  definitions, so a world without the pack pays none). Generator: `tools/make_neon_letters.py` (whole BP, RP art
+  merged into the atlases and `blocks.json`, catalog names in nine locales).
+- **Blocks (option C):** `starstone:neon_<key>` (Starstone blue: mount 12 x powered 2) and hidden
+  `starstone:neon_<key>_dyed` (mount 12 x 16 dyes x powered 2), 44 x 408 = **17,952** permutations; Starstone
+  with letters 34,489. Keys: a-z, 0-9, colon exclamation question plus hyphen period apostrophe at.
+- **Script (core pack):** letters are flat consumers like the Lamp (`constants.js` `NEON_IDS` in `KIND_BY_ID`,
+  `SURFACE_IDS`; `powerPropagation` and `support` sets). `mountFaceOf` turns `starstone:mount` into the face the
+  network uses (`up_north` -> `up`). `neonLetters.js`: placement (surface support check, then the mount), dye and
+  Dust swap plain <-> dyed keeping mount and power, one item used outside Creative, `sign.dye.use`. Engine filters
+  (`playerBreakBlock` blockTypes, repair `includeTypes`) get only letter ids the world registers (`presentIds`,
+  `BlockTypes.get`), because the ids are missing when the pack is off; whether an unknown id there throws was not
+  tested, it is avoided. Tests: suite `neon-letters`.
+- **Art:** the probe's 5x7 font as 2x2-texel tubes (16 texels per block), hyphen shortened to 3; tube fronts in
+  the core colour, sides in the rim colour; per colour and power one 16x16 texture with inline MERS (lit glow 115,
+  light gray 60, gray 30, black 20; light level 12, 10, 7, 2). Black = look 1 with less violet (core `1a1726`, rim
+  `4e4878`). Item sprites: lit blue glyph with a dark outline.
+- **Recipe (owner 2026-11-30):** braille cell in columns 1-2 (Dust = dot, glass pane = flat), Starstone Crystal
+  top right, **4 per craft**; digits, `+`, `@`: prefix cell and the base letter block in column 3, middle row.
+  `assume_symmetry: false`, unlocked by the Crystal. Names: "Neon Letter A", "Neon Digit 1", "Neon Symbol :".
+
+Owner check (fresh or test world; switch on Starstone Neon Letters beside both Starstone packs):
+
+1. Pack list shows "Starstone — Neon Letters"; a world with it off loads with no content-log errors.
+2. Creative Items tab: group "Neon Letters", A-Z, 0-9, symbols in order; no dyed variants listed.
+3. Letters on a wall, floor (facing each way) and ceiling next to a cable from a generator: they light; a row of
+   letters lights through each other; generator off: dark. Break the block behind: the letter drops.
+4. Dye, Dust back, same dye twice (nothing used), Creative uses nothing; break a dyed letter: a blue one drops.
+   Pick block on a dyed letter (Creative): note what it gives.
+5. Recipes: A, D vs F (mirror pair), digit 1 (number sign + A), `+` (dot 5 + `!`); 4 per craft.
+6. Look with Vibrant Visuals on and off, day and night: black, the greys, Starstone blue.
 
 ## The idea (owner)
 
@@ -127,13 +164,12 @@ should pass power along like lamps do: check in the real build.
 
 ## Next
 
-1. After the recipe session, condense this into `mods/starstone/docs/DESIGN.md` (or its own doc
-   linked from there) and add the work to `mods/starstone/docs/TODO.md`.
-2. Plan a small probe build (one or two letters) to check: dye-state colours with shared textures,
-   power on/off glow, custom group and its order, `assume_symmetry: false`, braille in item names.
-3. Record the reusable facts above in `.claude/skills/` references (recipes, creative groups,
-   font glyph page, atlas guidance) with their solidity labels, per AGENTS.md "Shared knowledge".
-4. When accepted, condense this file into DESIGN.md and delete `tools/neon_probe/` (AGENTS.md "Writing").
+1. Owner check of the build (list in "Build" above).
+2. When accepted: condense this file to the final design and decisions, delete `tools/neon_probe/` (AGENTS.md
+   "Writing"), name the commit here.
+
+Reusable facts are recorded in `.claude/skills/bedrock-items/references/recipes-groups-packs.md` and
+`.claude/skills/bedrock-blocks/references/block-permutations.md` (2026-11-30).
 
 Sources: https://learn.microsoft.com/en-us/minecraft/creator/reference/content/recipereference/examples/recipedefinitions/minecraftrecipe_shaped ,
 https://wiki.bedrock.dev/items/item-catalog , https://wiki.bedrock.dev/meta/addon-performance ,

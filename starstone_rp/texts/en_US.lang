@@ -83,3 +83,181 @@ pack.description=v0.5.0 · Starstone resource pack: textures, models and text.
 tile.starstone:spike_trap.name=Starstone Spike Trap
 ## Context: The iron spikes a Starstone Spike Trap shoots out: an invisible helper entity that only shows the spikes. Its name appears only in commands and debug views.
 entity.starstone:spike_trap_display.name=Spikes
+## Context: Neon sign block showing the capital letter 'A'. A thin glowing tube shape that lights up when its Starstone network has power. Placeable block item.
+tile.starstone:neon_a.name=Neon Letter A
+## Context: Neon sign block showing the capital letter 'A'. A thin glowing tube shape that lights up when its Starstone network has power. Same block after a dye was used on it (hidden variant); same name as the undyed one.
+tile.starstone:neon_a_dyed.name=Neon Letter A
+## Context: Neon sign block showing the capital letter 'B'. A thin glowing tube shape that lights up when its Starstone network has power. Placeable block item.
+tile.starstone:neon_b.name=Neon Letter B
+## Context: Neon sign block showing the capital letter 'B'. A thin glowing tube shape that lights up when its Starstone network has power. Same block after a dye was used on it (hidden variant); same name as the undyed one.
+tile.starstone:neon_b_dyed.name=Neon Letter B
+## Context: Neon sign block showing the capital letter 'C'. A thin glowing tube shape that lights up when its Starstone network has power. Placeable block item.
+tile.starstone:neon_c.name=Neon Letter C
+## Context: Neon sign block showing the capital letter 'C'. A thin glowing tube shape that lights up when its Starstone network has power. Same block after a dye was used on it (hidden variant); same name as the undyed one.
+tile.starstone:neon_c_dyed.name=Neon Letter C
+## Context: Neon sign block showing the capital letter 'D'. A thin glowing tube shape that lights up when its Starstone network has power. Placeable block item.
+tile.starstone:neon_d.name=Neon Letter D
+## Context: Neon sign block showing the capital letter 'D'. A thin glowing tube shape that lights up when its Starstone network has power. Same block after a dye was used on it (hidden variant); same name as the undyed one.
+tile.starstone:neon_d_dyed.name=Neon Letter D
+## Context: Neon sign block showing the capital letter 'E'. A thin glowing tube shape that lights up when its Starstone network has power. Placeable block item.
+tile.starstone:neon_e.name=Neon Letter E
+## Context: Neon sign block showing the capital letter 'E'. A thin glowing tube shape that lights up when its Starstone network has power. Same block after a dye was used on it (hidden variant); same name as the undyed one.
+tile.starstone:neon_e_dyed.name=Neon Letter E
+## Context: Neon sign block showing the capital letter 'F'. A thin glowing tube shape that lights up when its Starstone network has power. Placeable block item.
+tile.starstone:neon_f.name=Neon Letter F
+## Context: Neon sign block showing the capital letter 'F'. A thin glowing tube shape that lights up when its Starstone network has power. Same block after a dye was used on it (hidden variant); same name as the undyed one.
+tile.starstone:neon_f_dyed.name=Neon Letter F
+## Context: Neon sign block showing the capital letter 'G'. A thin glowing tube shape that lights up when its Starstone network has power. Placeable block item.
+tile.starstone:neon_g.name=Neon Letter G
+## Context: Neon sign block showing the capital letter 'G'. A thin glowing tube shape that lights up when its Starstone network has power. Same block after a dye was used on it (hidden variant); same name as the undyed one.
+tile.starstone:neon_g_dyed.name=Neon Letter G
+## Context: Neon sign block showing the capital letter 'H'. A thin glowing tube shape that lights up when its Starstone network has power. Placeable block item.
+tile.starstone:neon_h.name=Neon Letter H
+## Context: Neon sign block showing the capital letter 'H'. A thin glowing tube shape that lights up when its Starstone network has power. Same block after a dye was used on it (hidden variant); same name as the undyed one.
+tile.starstone:neon_h_dyed.name=Neon Letter H
+## Context: Neon sign block showing the capital letter 'I'. A thin glowing tube shape that lights up when its Starstone network has power. Placeable block item.
+tile.starstone:neon_i.name=Neon Letter I
+## Context: Neon sign block showing the capital letter 'I'. A thin glowing tube shape that lights up when its Starstone network has power. Same block after a dye was used on it (hidden variant); same name as the undyed one.
+tile.starstone:neon_i_dyed.name=Neon Letter I
+## Context: Neon sign block showing the capital letter 'J'. A thin glowing tube shape that lights up when its Starstone network has power. Placeable block item.
+tile.starstone:neon_j.name=Neon Letter J
+## Context: Neon sign block showing the capital letter 'J'. A thin glowing tube shape that lights up when its Starstone network has power. Same block after a dye was used on it (hidden variant); same name as the undyed one.
+tile.starstone:neon_j_dyed.name=Neon Letter J
+## Context: Neon sign block showing the capital letter 'K'. A thin glowing tube shape that lights up when its Starstone network has power. Placeable block item.
+tile.starstone:neon_k.name=Neon Letter K
+## Context: Neon sign block showing the capital letter 'K'. A thin glowing tube shape that lights up when its Starstone network has power. Same block after a dye was used on it (hidden variant); same name as the undyed one.
+tile.starstone:neon_k_dyed.name=Neon Letter K
+## Context: Neon sign block showing the capital letter 'L'. A thin glowing tube shape that lights up when its Starstone network has power. Placeable block item.
+tile.starstone:neon_l.name=Neon Letter L
+## Context: Neon sign block showing the capital letter 'L'. A thin glowing tube shape that lights up when its Starstone network has power. Same block after a dye was used on it (hidden variant); same name as the undyed one.
+tile.starstone:neon_l_dyed.name=Neon Letter L
+## Context: Neon sign block showing the capital letter 'M'. A thin glowing tube shape that lights up when its Starstone network has power. Placeable block item.
+tile.starstone:neon_m.name=Neon Letter M
+## Context: Neon sign block showing the capital letter 'M'. A thin glowing tube shape that lights up when its Starstone network has power. Same block after a dye was used on it (hidden variant); same name as the undyed one.
+tile.starstone:neon_m_dyed.name=Neon Letter M
+## Context: Neon sign block showing the capital letter 'N'. A thin glowing tube shape that lights up when its Starstone network has power. Placeable block item.
+tile.starstone:neon_n.name=Neon Letter N
+## Context: Neon sign block showing the capital letter 'N'. A thin glowing tube shape that lights up when its Starstone network has power. Same block after a dye was used on it (hidden variant); same name as the undyed one.
+tile.starstone:neon_n_dyed.name=Neon Letter N
+## Context: Neon sign block showing the capital letter 'O'. A thin glowing tube shape that lights up when its Starstone network has power. Placeable block item.
+tile.starstone:neon_o.name=Neon Letter O
+## Context: Neon sign block showing the capital letter 'O'. A thin glowing tube shape that lights up when its Starstone network has power. Same block after a dye was used on it (hidden variant); same name as the undyed one.
+tile.starstone:neon_o_dyed.name=Neon Letter O
+## Context: Neon sign block showing the capital letter 'P'. A thin glowing tube shape that lights up when its Starstone network has power. Placeable block item.
+tile.starstone:neon_p.name=Neon Letter P
+## Context: Neon sign block showing the capital letter 'P'. A thin glowing tube shape that lights up when its Starstone network has power. Same block after a dye was used on it (hidden variant); same name as the undyed one.
+tile.starstone:neon_p_dyed.name=Neon Letter P
+## Context: Neon sign block showing the capital letter 'Q'. A thin glowing tube shape that lights up when its Starstone network has power. Placeable block item.
+tile.starstone:neon_q.name=Neon Letter Q
+## Context: Neon sign block showing the capital letter 'Q'. A thin glowing tube shape that lights up when its Starstone network has power. Same block after a dye was used on it (hidden variant); same name as the undyed one.
+tile.starstone:neon_q_dyed.name=Neon Letter Q
+## Context: Neon sign block showing the capital letter 'R'. A thin glowing tube shape that lights up when its Starstone network has power. Placeable block item.
+tile.starstone:neon_r.name=Neon Letter R
+## Context: Neon sign block showing the capital letter 'R'. A thin glowing tube shape that lights up when its Starstone network has power. Same block after a dye was used on it (hidden variant); same name as the undyed one.
+tile.starstone:neon_r_dyed.name=Neon Letter R
+## Context: Neon sign block showing the capital letter 'S'. A thin glowing tube shape that lights up when its Starstone network has power. Placeable block item.
+tile.starstone:neon_s.name=Neon Letter S
+## Context: Neon sign block showing the capital letter 'S'. A thin glowing tube shape that lights up when its Starstone network has power. Same block after a dye was used on it (hidden variant); same name as the undyed one.
+tile.starstone:neon_s_dyed.name=Neon Letter S
+## Context: Neon sign block showing the capital letter 'T'. A thin glowing tube shape that lights up when its Starstone network has power. Placeable block item.
+tile.starstone:neon_t.name=Neon Letter T
+## Context: Neon sign block showing the capital letter 'T'. A thin glowing tube shape that lights up when its Starstone network has power. Same block after a dye was used on it (hidden variant); same name as the undyed one.
+tile.starstone:neon_t_dyed.name=Neon Letter T
+## Context: Neon sign block showing the capital letter 'U'. A thin glowing tube shape that lights up when its Starstone network has power. Placeable block item.
+tile.starstone:neon_u.name=Neon Letter U
+## Context: Neon sign block showing the capital letter 'U'. A thin glowing tube shape that lights up when its Starstone network has power. Same block after a dye was used on it (hidden variant); same name as the undyed one.
+tile.starstone:neon_u_dyed.name=Neon Letter U
+## Context: Neon sign block showing the capital letter 'V'. A thin glowing tube shape that lights up when its Starstone network has power. Placeable block item.
+tile.starstone:neon_v.name=Neon Letter V
+## Context: Neon sign block showing the capital letter 'V'. A thin glowing tube shape that lights up when its Starstone network has power. Same block after a dye was used on it (hidden variant); same name as the undyed one.
+tile.starstone:neon_v_dyed.name=Neon Letter V
+## Context: Neon sign block showing the capital letter 'W'. A thin glowing tube shape that lights up when its Starstone network has power. Placeable block item.
+tile.starstone:neon_w.name=Neon Letter W
+## Context: Neon sign block showing the capital letter 'W'. A thin glowing tube shape that lights up when its Starstone network has power. Same block after a dye was used on it (hidden variant); same name as the undyed one.
+tile.starstone:neon_w_dyed.name=Neon Letter W
+## Context: Neon sign block showing the capital letter 'X'. A thin glowing tube shape that lights up when its Starstone network has power. Placeable block item.
+tile.starstone:neon_x.name=Neon Letter X
+## Context: Neon sign block showing the capital letter 'X'. A thin glowing tube shape that lights up when its Starstone network has power. Same block after a dye was used on it (hidden variant); same name as the undyed one.
+tile.starstone:neon_x_dyed.name=Neon Letter X
+## Context: Neon sign block showing the capital letter 'Y'. A thin glowing tube shape that lights up when its Starstone network has power. Placeable block item.
+tile.starstone:neon_y.name=Neon Letter Y
+## Context: Neon sign block showing the capital letter 'Y'. A thin glowing tube shape that lights up when its Starstone network has power. Same block after a dye was used on it (hidden variant); same name as the undyed one.
+tile.starstone:neon_y_dyed.name=Neon Letter Y
+## Context: Neon sign block showing the capital letter 'Z'. A thin glowing tube shape that lights up when its Starstone network has power. Placeable block item.
+tile.starstone:neon_z.name=Neon Letter Z
+## Context: Neon sign block showing the capital letter 'Z'. A thin glowing tube shape that lights up when its Starstone network has power. Same block after a dye was used on it (hidden variant); same name as the undyed one.
+tile.starstone:neon_z_dyed.name=Neon Letter Z
+## Context: Neon sign block showing the digit '0'. A thin glowing tube shape that lights up when its Starstone network has power. Placeable block item.
+tile.starstone:neon_0.name=Neon Digit 0
+## Context: Neon sign block showing the digit '0'. A thin glowing tube shape that lights up when its Starstone network has power. Same block after a dye was used on it (hidden variant); same name as the undyed one.
+tile.starstone:neon_0_dyed.name=Neon Digit 0
+## Context: Neon sign block showing the digit '1'. A thin glowing tube shape that lights up when its Starstone network has power. Placeable block item.
+tile.starstone:neon_1.name=Neon Digit 1
+## Context: Neon sign block showing the digit '1'. A thin glowing tube shape that lights up when its Starstone network has power. Same block after a dye was used on it (hidden variant); same name as the undyed one.
+tile.starstone:neon_1_dyed.name=Neon Digit 1
+## Context: Neon sign block showing the digit '2'. A thin glowing tube shape that lights up when its Starstone network has power. Placeable block item.
+tile.starstone:neon_2.name=Neon Digit 2
+## Context: Neon sign block showing the digit '2'. A thin glowing tube shape that lights up when its Starstone network has power. Same block after a dye was used on it (hidden variant); same name as the undyed one.
+tile.starstone:neon_2_dyed.name=Neon Digit 2
+## Context: Neon sign block showing the digit '3'. A thin glowing tube shape that lights up when its Starstone network has power. Placeable block item.
+tile.starstone:neon_3.name=Neon Digit 3
+## Context: Neon sign block showing the digit '3'. A thin glowing tube shape that lights up when its Starstone network has power. Same block after a dye was used on it (hidden variant); same name as the undyed one.
+tile.starstone:neon_3_dyed.name=Neon Digit 3
+## Context: Neon sign block showing the digit '4'. A thin glowing tube shape that lights up when its Starstone network has power. Placeable block item.
+tile.starstone:neon_4.name=Neon Digit 4
+## Context: Neon sign block showing the digit '4'. A thin glowing tube shape that lights up when its Starstone network has power. Same block after a dye was used on it (hidden variant); same name as the undyed one.
+tile.starstone:neon_4_dyed.name=Neon Digit 4
+## Context: Neon sign block showing the digit '5'. A thin glowing tube shape that lights up when its Starstone network has power. Placeable block item.
+tile.starstone:neon_5.name=Neon Digit 5
+## Context: Neon sign block showing the digit '5'. A thin glowing tube shape that lights up when its Starstone network has power. Same block after a dye was used on it (hidden variant); same name as the undyed one.
+tile.starstone:neon_5_dyed.name=Neon Digit 5
+## Context: Neon sign block showing the digit '6'. A thin glowing tube shape that lights up when its Starstone network has power. Placeable block item.
+tile.starstone:neon_6.name=Neon Digit 6
+## Context: Neon sign block showing the digit '6'. A thin glowing tube shape that lights up when its Starstone network has power. Same block after a dye was used on it (hidden variant); same name as the undyed one.
+tile.starstone:neon_6_dyed.name=Neon Digit 6
+## Context: Neon sign block showing the digit '7'. A thin glowing tube shape that lights up when its Starstone network has power. Placeable block item.
+tile.starstone:neon_7.name=Neon Digit 7
+## Context: Neon sign block showing the digit '7'. A thin glowing tube shape that lights up when its Starstone network has power. Same block after a dye was used on it (hidden variant); same name as the undyed one.
+tile.starstone:neon_7_dyed.name=Neon Digit 7
+## Context: Neon sign block showing the digit '8'. A thin glowing tube shape that lights up when its Starstone network has power. Placeable block item.
+tile.starstone:neon_8.name=Neon Digit 8
+## Context: Neon sign block showing the digit '8'. A thin glowing tube shape that lights up when its Starstone network has power. Same block after a dye was used on it (hidden variant); same name as the undyed one.
+tile.starstone:neon_8_dyed.name=Neon Digit 8
+## Context: Neon sign block showing the digit '9'. A thin glowing tube shape that lights up when its Starstone network has power. Placeable block item.
+tile.starstone:neon_9.name=Neon Digit 9
+## Context: Neon sign block showing the digit '9'. A thin glowing tube shape that lights up when its Starstone network has power. Same block after a dye was used on it (hidden variant); same name as the undyed one.
+tile.starstone:neon_9_dyed.name=Neon Digit 9
+## Context: Neon sign block showing the punctuation or symbol character ':'. A thin glowing tube shape that lights up when its Starstone network has power. Placeable block item.
+tile.starstone:neon_colon.name=Neon Symbol :
+## Context: Neon sign block showing the punctuation or symbol character ':'. A thin glowing tube shape that lights up when its Starstone network has power. Same block after a dye was used on it (hidden variant); same name as the undyed one.
+tile.starstone:neon_colon_dyed.name=Neon Symbol :
+## Context: Neon sign block showing the punctuation or symbol character '!'. A thin glowing tube shape that lights up when its Starstone network has power. Placeable block item.
+tile.starstone:neon_exclamation.name=Neon Symbol !
+## Context: Neon sign block showing the punctuation or symbol character '!'. A thin glowing tube shape that lights up when its Starstone network has power. Same block after a dye was used on it (hidden variant); same name as the undyed one.
+tile.starstone:neon_exclamation_dyed.name=Neon Symbol !
+## Context: Neon sign block showing the punctuation or symbol character '?'. A thin glowing tube shape that lights up when its Starstone network has power. Placeable block item.
+tile.starstone:neon_question.name=Neon Symbol ?
+## Context: Neon sign block showing the punctuation or symbol character '?'. A thin glowing tube shape that lights up when its Starstone network has power. Same block after a dye was used on it (hidden variant); same name as the undyed one.
+tile.starstone:neon_question_dyed.name=Neon Symbol ?
+## Context: Neon sign block showing the punctuation or symbol character '+'. A thin glowing tube shape that lights up when its Starstone network has power. Placeable block item.
+tile.starstone:neon_plus.name=Neon Symbol +
+## Context: Neon sign block showing the punctuation or symbol character '+'. A thin glowing tube shape that lights up when its Starstone network has power. Same block after a dye was used on it (hidden variant); same name as the undyed one.
+tile.starstone:neon_plus_dyed.name=Neon Symbol +
+## Context: Neon sign block showing the punctuation or symbol character '-'. A thin glowing tube shape that lights up when its Starstone network has power. Placeable block item.
+tile.starstone:neon_hyphen.name=Neon Symbol -
+## Context: Neon sign block showing the punctuation or symbol character '-'. A thin glowing tube shape that lights up when its Starstone network has power. Same block after a dye was used on it (hidden variant); same name as the undyed one.
+tile.starstone:neon_hyphen_dyed.name=Neon Symbol -
+## Context: Neon sign block showing the punctuation or symbol character '.'. A thin glowing tube shape that lights up when its Starstone network has power. Placeable block item.
+tile.starstone:neon_period.name=Neon Symbol .
+## Context: Neon sign block showing the punctuation or symbol character '.'. A thin glowing tube shape that lights up when its Starstone network has power. Same block after a dye was used on it (hidden variant); same name as the undyed one.
+tile.starstone:neon_period_dyed.name=Neon Symbol .
+## Context: Neon sign block showing the punctuation or symbol character '''. A thin glowing tube shape that lights up when its Starstone network has power. Placeable block item.
+tile.starstone:neon_apostrophe.name=Neon Symbol '
+## Context: Neon sign block showing the punctuation or symbol character '''. A thin glowing tube shape that lights up when its Starstone network has power. Same block after a dye was used on it (hidden variant); same name as the undyed one.
+tile.starstone:neon_apostrophe_dyed.name=Neon Symbol '
+## Context: Neon sign block showing the punctuation or symbol character '@'. A thin glowing tube shape that lights up when its Starstone network has power. Placeable block item.
+tile.starstone:neon_at.name=Neon Symbol @
+## Context: Neon sign block showing the punctuation or symbol character '@'. A thin glowing tube shape that lights up when its Starstone network has power. Same block after a dye was used on it (hidden variant); same name as the undyed one.
+tile.starstone:neon_at_dyed.name=Neon Symbol @
+## Context: Name of the collapsible Creative inventory group holding every neon letter, digit and symbol.
+starstone:itemGroup.name.neon_letters=Neon Letters

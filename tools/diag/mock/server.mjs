@@ -20,7 +20,8 @@ export const world = {
 };
 export const LiquidType = deep("LiquidType"), BlockPermutation = deep("BlockPermutation"), BlockVolume = deep("BlockVolume"), EasingType = deep("EasingType"),
   EntityInitializationCause = { Loaded: "Loaded", Spawned: "Spawned", Born: "Born" }, EquipmentSlot = deep("EquipmentSlot"),
-  GameMode = { Creative: "Creative", Survival: "Survival" }, ItemStack = deep("ItemStack");
+  GameMode = { Creative: "Creative", Survival: "Survival" }, ItemStack = deep("ItemStack"),
+  BlockTypes = { get: () => undefined };
 
 // Engine classes with prototype methods, like the real module: diag_wrap.js wraps them to time native calls. globalThis.__nativeCost(name) lets a test
 // advance its fake clock inside a call ("a native call that takes 135 ms").

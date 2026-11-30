@@ -1,0 +1,22 @@
+{
+  "format_version": "1.21.120",
+  "minecraft:item": {
+    "description": {
+      "identifier": "starstone:neon_period",
+      "menu_category": {
+        "category": "items",
+        "group": "starstone:itemGroup.name.neon_letters"
+      }
+    },
+    "components": {
+      "minecraft:icon": "starstone_neon_period",
+      "minecraft:display_name": {
+        "value": "tile.starstone:neon_period.name"
+      },
+      "minecraft:block_placer": {
+        "block": "starstone:neon_period",
+        "replace_block_item": true
+      }
+    }
+  }
+}

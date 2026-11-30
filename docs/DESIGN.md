@@ -22,6 +22,9 @@ neon look:
 
 The system's name is Starstone (ore, dust, crystal).
 
+Neon letters (A-Z, 0-9, `: ! ? + - . ' @`) are flat consumers like the Lamp, in an optional pack so worlds
+without them pay none of their block permutations: [NEON-LETTERS.md](NEON-LETTERS.md).
+
 ## Architecture decisions
 
 1. **Cables are blocks, never entities.** A cable is a thin custom geometry on a support

@@ -11,5 +11,7 @@
 - Spike Trap and the shared timed-device rules (beat, damage step, kill credit): design in
   [DESIGN.md](DESIGN.md) "Timed devices and the Spike Trap"; first a probe build for its open checks.
 - Variant cleanup done 2026-11-30, owner check pending: [VARIANT-CLEANUP.md](VARIANT-CLEANUP.md).
-- Then neon letters as an optional pack, art pass, recipe session: [NEON-LETTERS.md](NEON-LETTERS.md).
+- Neon letters built 2026-11-30 as the optional pack `starstone_letters_bp` (art pass, recipe: crystal + braille,
+  4 per craft); owner check pending: [NEON-LETTERS.md](NEON-LETTERS.md) "Owner check". After acceptance delete
+  `tools/neon_probe/` and condense the brief.
 - Later: a creative-menu group for the other Starstone items (custom groups work, neon probe 2026-11-30).

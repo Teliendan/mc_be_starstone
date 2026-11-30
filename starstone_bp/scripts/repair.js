@@ -5,7 +5,8 @@ import { descriptorForBlock } from "./electricalBlocks.js";
 import { discoverAndRegisterNetwork, awaitResult } from "./networkController.js";
 import { topologyChanged } from "./networkEvents.js";
 import { refreshCable } from "./cableComponent.js";
-import { KIND_BY_ID } from "./constants.js";
+import { KIND_BY_ID, CORE_ELECTRICAL_IDS, NEON_IDS } from "./constants.js";
+import { presentIds } from "./neonLetters.js";
 import { placementIndex } from "./persistence.js";
 import { message } from "./messages.js";
 import { nodeRef, parseNodeRef, readBlock, chunkOf } from "./blockKeys.js";
@@ -71,7 +72,7 @@ function* rebuild(request) {
         const volume = new BlockVolume(
             { x: bounds.minX, y: Math.max(bounds.minY, min), z: bounds.minZ },
             { x: bounds.maxX, y: Math.min(bounds.maxY, max - 1), z: bounds.maxZ });
-        const found = dimension.getBlocks(volume, { includeTypes: Object.keys(KIND_BY_ID) }, true);
+        const found = dimension.getBlocks(volume, { includeTypes: [...CORE_ELECTRICAL_IDS, ...presentIds(NEON_IDS)] }, true);
         for (const { x, y, z } of found.getBlockLocationIterator()) {
             requirePlayer(player);
             const location = { x, y, z };

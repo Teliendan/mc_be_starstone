@@ -97,6 +97,108 @@
         },
         "starstone:spike_trap_face_down": {
             "textures": "textures/blocks/starstone_spike_trap_face_down"
+        },
+        "starstone:neon_starstone_off": {
+            "textures": "textures/blocks/neon/neon_starstone_off"
+        },
+        "starstone:neon_starstone_on": {
+            "textures": "textures/blocks/neon/neon_starstone_on"
+        },
+        "starstone:neon_white_off": {
+            "textures": "textures/blocks/neon/neon_white_off"
+        },
+        "starstone:neon_white_on": {
+            "textures": "textures/blocks/neon/neon_white_on"
+        },
+        "starstone:neon_light_gray_off": {
+            "textures": "textures/blocks/neon/neon_light_gray_off"
+        },
+        "starstone:neon_light_gray_on": {
+            "textures": "textures/blocks/neon/neon_light_gray_on"
+        },
+        "starstone:neon_gray_off": {
+            "textures": "textures/blocks/neon/neon_gray_off"
+        },
+        "starstone:neon_gray_on": {
+            "textures": "textures/blocks/neon/neon_gray_on"
+        },
+        "starstone:neon_black_off": {
+            "textures": "textures/blocks/neon/neon_black_off"
+        },
+        "starstone:neon_black_on": {
+            "textures": "textures/blocks/neon/neon_black_on"
+        },
+        "starstone:neon_brown_off": {
+            "textures": "textures/blocks/neon/neon_brown_off"
+        },
+        "starstone:neon_brown_on": {
+            "textures": "textures/blocks/neon/neon_brown_on"
+        },
+        "starstone:neon_red_off": {
+            "textures": "textures/blocks/neon/neon_red_off"
+        },
+        "starstone:neon_red_on": {
+            "textures": "textures/blocks/neon/neon_red_on"
+        },
+        "starstone:neon_orange_off": {
+            "textures": "textures/blocks/neon/neon_orange_off"
+        },
+        "starstone:neon_orange_on": {
+            "textures": "textures/blocks/neon/neon_orange_on"
+        },
+        "starstone:neon_yellow_off": {
+            "textures": "textures/blocks/neon/neon_yellow_off"
+        },
+        "starstone:neon_yellow_on": {
+            "textures": "textures/blocks/neon/neon_yellow_on"
+        },
+        "starstone:neon_lime_off": {
+            "textures": "textures/blocks/neon/neon_lime_off"
+        },
+        "starstone:neon_lime_on": {
+            "textures": "textures/blocks/neon/neon_lime_on"
+        },
+        "starstone:neon_green_off": {
+            "textures": "textures/blocks/neon/neon_green_off"
+        },
+        "starstone:neon_green_on": {
+            "textures": "textures/blocks/neon/neon_green_on"
+        },
+        "starstone:neon_cyan_off": {
+            "textures": "textures/blocks/neon/neon_cyan_off"
+        },
+        "starstone:neon_cyan_on": {
+            "textures": "textures/blocks/neon/neon_cyan_on"
+        },
+        "starstone:neon_light_blue_off": {
+            "textures": "textures/blocks/neon/neon_light_blue_off"
+        },
+        "starstone:neon_light_blue_on": {
+            "textures": "textures/blocks/neon/neon_light_blue_on"
+        },
+        "starstone:neon_blue_off": {
+            "textures": "textures/blocks/neon/neon_blue_off"
+        },
+        "starstone:neon_blue_on": {
+            "textures": "textures/blocks/neon/neon_blue_on"
+        },
+        "starstone:neon_purple_off": {
+            "textures": "textures/blocks/neon/neon_purple_off"
+        },
+        "starstone:neon_purple_on": {
+            "textures": "textures/blocks/neon/neon_purple_on"
+        },
+        "starstone:neon_magenta_off": {
+            "textures": "textures/blocks/neon/neon_magenta_off"
+        },
+        "starstone:neon_magenta_on": {
+            "textures": "textures/blocks/neon/neon_magenta_on"
+        },
+        "starstone:neon_pink_off": {
+            "textures": "textures/blocks/neon/neon_pink_off"
+        },
+        "starstone:neon_pink_on": {
+            "textures": "textures/blocks/neon/neon_pink_on"
         }
     }
 }

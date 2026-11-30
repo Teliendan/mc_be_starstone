@@ -1,0 +1,692 @@
+{
+  "format_version": "1.26.50",
+  "minecraft:block": {
+    "description": {
+      "identifier": "starstone:neon_at_dyed",
+      "menu_category": {
+        "category": "none"
+      },
+      "states": {
+        "starstone:mount": [
+          "north",
+          "south",
+          "east",
+          "west",
+          "up_north",
+          "up_east",
+          "up_south",
+          "up_west",
+          "down_north",
+          "down_east",
+          "down_south",
+          "down_west"
+        ],
+        "starstone:color": [
+          "white",
+          "light_gray",
+          "gray",
+          "black",
+          "brown",
+          "red",
+          "orange",
+          "yellow",
+          "lime",
+          "green",
+          "cyan",
+          "light_blue",
+          "blue",
+          "purple",
+          "magenta",
+          "pink"
+        ],
+        "starstone:powered": [
+          false,
+          true
+        ]
+      }
+    },
+    "components": {
+      "minecraft:geometry": "geometry.starstone_neon_at",
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "starstone:neon_white_off",
+          "render_method": "alpha_test",
+          "face_dimming": true,
+          "ambient_occlusion": 1
+        }
+      },
+      "minecraft:selection_box": {
+        "origin": [
+          -8,
+          0,
+          -8
+        ],
+        "size": [
+          16,
+          2,
+          16
+        ]
+      },
+      "minecraft:collision_box": {
+        "origin": [
+          -8,
+          0,
+          -8
+        ],
+        "size": [
+          16,
+          2,
+          16
+        ]
+      },
+      "minecraft:light_dampening": 0,
+      "minecraft:destructible_by_mining": {
+        "seconds_to_destroy": 0.3
+      },
+      "minecraft:destructible_by_explosion": {
+        "explosion_resistance": 0.3
+      },
+      "minecraft:flammable": false,
+      "minecraft:liquid_detection": {
+        "detection_rules": [
+          {
+            "liquid_type": "water",
+            "can_contain_liquid": true,
+            "on_liquid_touches": "no_reaction",
+            "stops_liquid_flowing_from_direction": [],
+            "use_liquid_clipping": false
+          }
+        ]
+      },
+      "minecraft:movable": {
+        "movement_type": "popped"
+      },
+      "minecraft:map_color": [
+        42,
+        166,
+        255
+      ],
+      "minecraft:loot": "loot_tables/blocks/neon/at.json",
+      "starstone:neon_letter": {},
+      "starstone:piston_support": {}
+    },
+    "permutations": [
+      {
+        "condition": "query.block_state('starstone:mount') == 'north'",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              90,
+              180,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "condition": "query.block_state('starstone:mount') == 'south'",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              90,
+              0,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "condition": "query.block_state('starstone:mount') == 'east'",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              90,
+              90,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "condition": "query.block_state('starstone:mount') == 'west'",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              90,
+              -90,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "condition": "query.block_state('starstone:mount') == 'up_north'",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "condition": "query.block_state('starstone:mount') == 'up_east'",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              -90,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "condition": "query.block_state('starstone:mount') == 'up_south'",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              180,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "condition": "query.block_state('starstone:mount') == 'up_west'",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "condition": "query.block_state('starstone:mount') == 'down_north'",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              180,
+              0,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "condition": "query.block_state('starstone:mount') == 'down_east'",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              180,
+              -90,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "condition": "query.block_state('starstone:mount') == 'down_south'",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              180,
+              180,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "condition": "query.block_state('starstone:mount') == 'down_west'",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              180,
+              90,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "condition": "query.block_state('starstone:color') == 'white' && query.block_state('starstone:powered') == false",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "starstone:neon_white_off",
+              "render_method": "alpha_test",
+              "face_dimming": true,
+              "ambient_occlusion": 1
+            }
+          }
+        }
+      },
+      {
+        "condition": "query.block_state('starstone:color') == 'white' && query.block_state('starstone:powered') == true",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "starstone:neon_white_on",
+              "render_method": "alpha_test",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            }
+          },
+          "minecraft:light_emission": 12
+        }
+      },
+      {
+        "condition": "query.block_state('starstone:color') == 'light_gray' && query.block_state('starstone:powered') == false",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "starstone:neon_light_gray_off",
+              "render_method": "alpha_test",
+              "face_dimming": true,
+              "ambient_occlusion": 1
+            }
+          }
+        }
+      },
+      {
+        "condition": "query.block_state('starstone:color') == 'light_gray' && query.block_state('starstone:powered') == true",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "starstone:neon_light_gray_on",
+              "render_method": "alpha_test",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            }
+          },
+          "minecraft:light_emission": 10
+        }
+      },
+      {
+        "condition": "query.block_state('starstone:color') == 'gray' && query.block_state('starstone:powered') == false",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "starstone:neon_gray_off",
+              "render_method": "alpha_test",
+              "face_dimming": true,
+              "ambient_occlusion": 1
+            }
+          }
+        }
+      },
+      {
+        "condition": "query.block_state('starstone:color') == 'gray' && query.block_state('starstone:powered') == true",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "starstone:neon_gray_on",
+              "render_method": "alpha_test",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            }
+          },
+          "minecraft:light_emission": 7
+        }
+      },
+      {
+        "condition": "query.block_state('starstone:color') == 'black' && query.block_state('starstone:powered') == false",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "starstone:neon_black_off",
+              "render_method": "alpha_test",
+              "face_dimming": true,
+              "ambient_occlusion": 1
+            }
+          }
+        }
+      },
+      {
+        "condition": "query.block_state('starstone:color') == 'black' && query.block_state('starstone:powered') == true",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "starstone:neon_black_on",
+              "render_method": "alpha_test",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            }
+          },
+          "minecraft:light_emission": 2
+        }
+      },
+      {
+        "condition": "query.block_state('starstone:color') == 'brown' && query.block_state('starstone:powered') == false",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "starstone:neon_brown_off",
+              "render_method": "alpha_test",
+              "face_dimming": true,
+              "ambient_occlusion": 1
+            }
+          }
+        }
+      },
+      {
+        "condition": "query.block_state('starstone:color') == 'brown' && query.block_state('starstone:powered') == true",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "starstone:neon_brown_on",
+              "render_method": "alpha_test",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            }
+          },
+          "minecraft:light_emission": 12
+        }
+      },
+      {
+        "condition": "query.block_state('starstone:color') == 'red' && query.block_state('starstone:powered') == false",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "starstone:neon_red_off",
+              "render_method": "alpha_test",
+              "face_dimming": true,
+              "ambient_occlusion": 1
+            }
+          }
+        }
+      },
+      {
+        "condition": "query.block_state('starstone:color') == 'red' && query.block_state('starstone:powered') == true",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "starstone:neon_red_on",
+              "render_method": "alpha_test",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            }
+          },
+          "minecraft:light_emission": 12
+        }
+      },
+      {
+        "condition": "query.block_state('starstone:color') == 'orange' && query.block_state('starstone:powered') == false",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "starstone:neon_orange_off",
+              "render_method": "alpha_test",
+              "face_dimming": true,
+              "ambient_occlusion": 1
+            }
+          }
+        }
+      },
+      {
+        "condition": "query.block_state('starstone:color') == 'orange' && query.block_state('starstone:powered') == true",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "starstone:neon_orange_on",
+              "render_method": "alpha_test",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            }
+          },
+          "minecraft:light_emission": 12
+        }
+      },
+      {
+        "condition": "query.block_state('starstone:color') == 'yellow' && query.block_state('starstone:powered') == false",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "starstone:neon_yellow_off",
+              "render_method": "alpha_test",
+              "face_dimming": true,
+              "ambient_occlusion": 1
+            }
+          }
+        }
+      },
+      {
+        "condition": "query.block_state('starstone:color') == 'yellow' && query.block_state('starstone:powered') == true",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "starstone:neon_yellow_on",
+              "render_method": "alpha_test",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            }
+          },
+          "minecraft:light_emission": 12
+        }
+      },
+      {
+        "condition": "query.block_state('starstone:color') == 'lime' && query.block_state('starstone:powered') == false",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "starstone:neon_lime_off",
+              "render_method": "alpha_test",
+              "face_dimming": true,
+              "ambient_occlusion": 1
+            }
+          }
+        }
+      },
+      {
+        "condition": "query.block_state('starstone:color') == 'lime' && query.block_state('starstone:powered') == true",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "starstone:neon_lime_on",
+              "render_method": "alpha_test",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            }
+          },
+          "minecraft:light_emission": 12
+        }
+      },
+      {
+        "condition": "query.block_state('starstone:color') == 'green' && query.block_state('starstone:powered') == false",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "starstone:neon_green_off",
+              "render_method": "alpha_test",
+              "face_dimming": true,
+              "ambient_occlusion": 1
+            }
+          }
+        }
+      },
+      {
+        "condition": "query.block_state('starstone:color') == 'green' && query.block_state('starstone:powered') == true",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "starstone:neon_green_on",
+              "render_method": "alpha_test",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            }
+          },
+          "minecraft:light_emission": 12
+        }
+      },
+      {
+        "condition": "query.block_state('starstone:color') == 'cyan' && query.block_state('starstone:powered') == false",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "starstone:neon_cyan_off",
+              "render_method": "alpha_test",
+              "face_dimming": true,
+              "ambient_occlusion": 1
+            }
+          }
+        }
+      },
+      {
+        "condition": "query.block_state('starstone:color') == 'cyan' && query.block_state('starstone:powered') == true",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "starstone:neon_cyan_on",
+              "render_method": "alpha_test",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            }
+          },
+          "minecraft:light_emission": 12
+        }
+      },
+      {
+        "condition": "query.block_state('starstone:color') == 'light_blue' && query.block_state('starstone:powered') == false",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "starstone:neon_light_blue_off",
+              "render_method": "alpha_test",
+              "face_dimming": true,
+              "ambient_occlusion": 1
+            }
+          }
+        }
+      },
+      {
+        "condition": "query.block_state('starstone:color') == 'light_blue' && query.block_state('starstone:powered') == true",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "starstone:neon_light_blue_on",
+              "render_method": "alpha_test",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            }
+          },
+          "minecraft:light_emission": 12
+        }
+      },
+      {
+        "condition": "query.block_state('starstone:color') == 'blue' && query.block_state('starstone:powered') == false",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "starstone:neon_blue_off",
+              "render_method": "alpha_test",
+              "face_dimming": true,
+              "ambient_occlusion": 1
+            }
+          }
+        }
+      },
+      {
+        "condition": "query.block_state('starstone:color') == 'blue' && query.block_state('starstone:powered') == true",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "starstone:neon_blue_on",
+              "render_method": "alpha_test",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            }
+          },
+          "minecraft:light_emission": 12
+        }
+      },
+      {
+        "condition": "query.block_state('starstone:color') == 'purple' && query.block_state('starstone:powered') == false",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "starstone:neon_purple_off",
+              "render_method": "alpha_test",
+              "face_dimming": true,
+              "ambient_occlusion": 1
+            }
+          }
+        }
+      },
+      {
+        "condition": "query.block_state('starstone:color') == 'purple' && query.block_state('starstone:powered') == true",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "starstone:neon_purple_on",
+              "render_method": "alpha_test",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            }
+          },
+          "minecraft:light_emission": 12
+        }
+      },
+      {
+        "condition": "query.block_state('starstone:color') == 'magenta' && query.block_state('starstone:powered') == false",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "starstone:neon_magenta_off",
+              "render_method": "alpha_test",
+              "face_dimming": true,
+              "ambient_occlusion": 1
+            }
+          }
+        }
+      },
+      {
+        "condition": "query.block_state('starstone:color') == 'magenta' && query.block_state('starstone:powered') == true",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "starstone:neon_magenta_on",
+              "render_method": "alpha_test",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            }
+          },
+          "minecraft:light_emission": 12
+        }
+      },
+      {
+        "condition": "query.block_state('starstone:color') == 'pink' && query.block_state('starstone:powered') == false",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "starstone:neon_pink_off",
+              "render_method": "alpha_test",
+              "face_dimming": true,
+              "ambient_occlusion": 1
+            }
+          }
+        }
+      },
+      {
+        "condition": "query.block_state('starstone:color') == 'pink' && query.block_state('starstone:powered') == true",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "starstone:neon_pink_on",
+              "render_method": "alpha_test",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            }
+          },
+          "minecraft:light_emission": 12
+        }
+      }
+    ]
+  }
+}

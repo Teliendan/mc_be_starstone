@@ -7,7 +7,7 @@ import { descriptorForBlock } from "./electricalBlocks.js";
 import { discoverAndRegisterNetwork, awaitResult } from "./networkController.js";
 import { computeCableMask, refreshCable, computeInnerCornerState } from "./cableComponent.js";
 import { isSupportValid, supportBlock } from "./support.js";
-import { KIND_BY_ID, CABLE_ID, INNER_CORNER_IDS, REDSTONE_INPUT_ID, SURFACE_IDS } from "./constants.js";
+import { KIND_BY_ID, CABLE_ID, INNER_CORNER_IDS, REDSTONE_INPUT_ID, SURFACE_IDS, mountFaceOf } from "./constants.js";
 import { innerSupports, pairFromPermutation, armsFromPermutation } from "./innerCorner.js";
 import { pistonSupport } from "./pistonController.js";
 import { topologyChanged } from "./networkEvents.js";
@@ -38,7 +38,7 @@ const keyOf = p => `${p.x}|${p.y}|${p.z}`;
 const electrical = block => block?.isValid && KIND_BY_ID[block.type.id];
 function fingerprint(block) {
     const state = block.permutation;
-    return JSON.stringify([block.type.id, state.getState("minecraft:block_face"),
+    return JSON.stringify([block.type.id, mountFaceOf(state),
         state.getState("starstone:axis"), pairFromPermutation(state), state.getState("starstone:enabled"),
         block.type.id === REDSTONE_INPUT_ID ? state.getState("starstone:powered") : undefined]);
 }

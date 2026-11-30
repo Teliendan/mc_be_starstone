@@ -55,6 +55,9 @@
     "mutation": [
       "mutation.test.mjs"
     ],
+    "neon-letters": [
+      "neonLetters.test.mjs"
+    ],
     "network-runtime": [
       "networkRuntime.test.mjs"
     ],

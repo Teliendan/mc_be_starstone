@@ -16,6 +16,7 @@ A glowing power network that works beside redstone: cables for floors, walls and
 - **Generator and Lamp:** the generator powers its network as soon as you place it; use it to switch it off and on. The lamp gives full-brightness light while its network is powered.
 - **Redstone adapters:** the Redstone Input turns any redstone signal into Starstone power, so levers, buttons, observers and circuits can switch a network. The Redstone Output turns the network back into a full-strength redstone signal for pistons, doors, lamps and other redstone devices.
 - **Spike Trap:** power it and it shoots iron spikes from its front face on a steady beat, hurting every mob and player in front of it, you included. Use it to choose one of three speeds and two timings, shown by its corner lights. Traps aimed at the same space hit together as one stronger blow, the spikes pop flowers and crops in their way, and kills give experience to the player who switched on the network's generator.
+- **Neon Letters (optional pack):** A to Z, 0 to 9 and : ! ? + - . ' @ as glowing tubes for walls, floors and ceilings. Put them in a row next to a cable and they light up together when the network has power. Use a dye on a letter to colour it, or Starstone Dust to turn it back to blue. Each recipe spells its character in braille, with Starstone Dust for the dots.
 - **Starstone Ore:** lies underground in the Overworld at Y 15 and below and glows faintly. Mine it with an iron, diamond or netherite pickaxe for 2-4 Starstone Dust and some experience; Fortune gives more dust and Silk Touch keeps the ore block.
 - **Vibrant Visuals:** with the Vibrant Visuals graphics mode on, powered cables, conduits, generators and lamps glow, the ore glints faintly and the metal casings shine. Without it, nothing looks different.
 - **Crafting:** cables need only copper and Starstone Dust. Four dust and a copper ingot make Compressed Starstone Dust, which a furnace smelts into a Starstone Crystal for the generator, lamp, redstone adapters and Spike Trap (which also takes a trident). Recipes unlock when you first pick up the material they use.
@@ -24,8 +25,9 @@ A glowing power network that works beside redstone: cables for floors, walls and
 ## Install
 
 1. Download the `.mcaddon` from the [Releases page](https://github.com/Teliendan/mc_be_starstone/releases).
-2. Open the file with Minecraft on Windows, Android or iPhone/iPad; it imports both packs.
+2. Open the file with Minecraft on Windows, Android or iPhone/iPad; it imports all three packs.
 3. In the world settings, turn on the Starstone **behavior pack** (its resource pack comes with it).
+4. Optional: also turn on **Starstone — Neon Letters** for the neon letters. A world without it skips their many block variants.
 
 Starstone Ore generates only in newly generated chunks: start a new world, or explore areas you have not visited yet.
 

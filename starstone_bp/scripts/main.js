@@ -1,5 +1,6 @@
 import { world, system } from "@minecraft/server";
-import { KIND_BY_ID } from "./constants.js";
+import { KIND_BY_ID, CORE_ELECTRICAL_IDS, NEON_IDS } from "./constants.js";
+import { presentIds } from "./neonLetters.js";
 import {
     removeAndSplitNetwork,
     captureRemovedNetworks
@@ -18,11 +19,12 @@ import { registerPistonController } from "./pistonController.js";
 import { registerTimedDevices } from "./timedDevices.js";
 
 const TAG = "[Starstone]";
-// Engine-side event filters; the handlers keep their own type checks.
-const ELECTRICAL_IDS = Object.keys(KIND_BY_ID);
-
+// Engine-side event filters; the handlers keep their own type checks. Neon letter ids join only when the
+// optional letters pack registers them (an engine filter is given registered block types only).
 world.afterEvents.worldLoad.subscribe(() => {
     console.log("[Starstone] Starstone active.");
+    const letters = presentIds(NEON_IDS);
+    if (letters.length) world.afterEvents.playerBreakBlock.subscribe(handleElectricalBreak, { blockTypes: letters });
 });
 
 // Placement discovery runs from each block component's onPlace hook (cableComponent.js,
@@ -58,7 +60,7 @@ function handleElectricalBreak(event) {
         }
     });
 }
-world.afterEvents.playerBreakBlock.subscribe(handleElectricalBreak, { blockTypes: ELECTRICAL_IDS });
+world.afterEvents.playerBreakBlock.subscribe(handleElectricalBreak, { blockTypes: CORE_ELECTRICAL_IDS });
 
 // The only gated block is the ore, which is not electrical but may support a cable.
 registerHarvestGate(({ block }) => scheduleAffected(block));

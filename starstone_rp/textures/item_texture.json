@@ -28,6 +28,138 @@
         },
         "starstone_compressed_dust": {
             "textures": "textures/items/starstone_compressed_dust"
+        },
+        "starstone_neon_a": {
+            "textures": "textures/items/neon/a"
+        },
+        "starstone_neon_b": {
+            "textures": "textures/items/neon/b"
+        },
+        "starstone_neon_c": {
+            "textures": "textures/items/neon/c"
+        },
+        "starstone_neon_d": {
+            "textures": "textures/items/neon/d"
+        },
+        "starstone_neon_e": {
+            "textures": "textures/items/neon/e"
+        },
+        "starstone_neon_f": {
+            "textures": "textures/items/neon/f"
+        },
+        "starstone_neon_g": {
+            "textures": "textures/items/neon/g"
+        },
+        "starstone_neon_h": {
+            "textures": "textures/items/neon/h"
+        },
+        "starstone_neon_i": {
+            "textures": "textures/items/neon/i"
+        },
+        "starstone_neon_j": {
+            "textures": "textures/items/neon/j"
+        },
+        "starstone_neon_k": {
+            "textures": "textures/items/neon/k"
+        },
+        "starstone_neon_l": {
+            "textures": "textures/items/neon/l"
+        },
+        "starstone_neon_m": {
+            "textures": "textures/items/neon/m"
+        },
+        "starstone_neon_n": {
+            "textures": "textures/items/neon/n"
+        },
+        "starstone_neon_o": {
+            "textures": "textures/items/neon/o"
+        },
+        "starstone_neon_p": {
+            "textures": "textures/items/neon/p"
+        },
+        "starstone_neon_q": {
+            "textures": "textures/items/neon/q"
+        },
+        "starstone_neon_r": {
+            "textures": "textures/items/neon/r"
+        },
+        "starstone_neon_s": {
+            "textures": "textures/items/neon/s"
+        },
+        "starstone_neon_t": {
+            "textures": "textures/items/neon/t"
+        },
+        "starstone_neon_u": {
+            "textures": "textures/items/neon/u"
+        },
+        "starstone_neon_v": {
+            "textures": "textures/items/neon/v"
+        },
+        "starstone_neon_w": {
+            "textures": "textures/items/neon/w"
+        },
+        "starstone_neon_x": {
+            "textures": "textures/items/neon/x"
+        },
+        "starstone_neon_y": {
+            "textures": "textures/items/neon/y"
+        },
+        "starstone_neon_z": {
+            "textures": "textures/items/neon/z"
+        },
+        "starstone_neon_0": {
+            "textures": "textures/items/neon/0"
+        },
+        "starstone_neon_1": {
+            "textures": "textures/items/neon/1"
+        },
+        "starstone_neon_2": {
+            "textures": "textures/items/neon/2"
+        },
+        "starstone_neon_3": {
+            "textures": "textures/items/neon/3"
+        },
+        "starstone_neon_4": {
+            "textures": "textures/items/neon/4"
+        },
+        "starstone_neon_5": {
+            "textures": "textures/items/neon/5"
+        },
+        "starstone_neon_6": {
+            "textures": "textures/items/neon/6"
+        },
+        "starstone_neon_7": {
+            "textures": "textures/items/neon/7"
+        },
+        "starstone_neon_8": {
+            "textures": "textures/items/neon/8"
+        },
+        "starstone_neon_9": {
+            "textures": "textures/items/neon/9"
+        },
+        "starstone_neon_colon": {
+            "textures": "textures/items/neon/colon"
+        },
+        "starstone_neon_exclamation": {
+            "textures": "textures/items/neon/exclamation"
+        },
+        "starstone_neon_question": {
+            "textures": "textures/items/neon/question"
+        },
+        "starstone_neon_plus": {
+            "textures": "textures/items/neon/plus"
+        },
+        "starstone_neon_hyphen": {
+            "textures": "textures/items/neon/hyphen"
+        },
+        "starstone_neon_period": {
+            "textures": "textures/items/neon/period"
+        },
+        "starstone_neon_apostrophe": {
+            "textures": "textures/items/neon/apostrophe"
+        },
+        "starstone_neon_at": {
+            "textures": "textures/items/neon/at"
         }
     }
 }

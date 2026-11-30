@@ -1,7 +1,8 @@
 {
   "adapter": "bedrock",
   "behaviorPacks": [
-    "starstone_bp"
+    "starstone_bp",
+    "starstone_letters_bp"
   ],
   "coverage": [
     {
@@ -83,6 +84,10 @@
     {
       "featureId": "starstone:network",
       "pattern": "starstone_bp/scripts/mutationController.js"
+    },
+    {
+      "featureId": "starstone:neon_letters",
+      "pattern": "starstone_bp/scripts/neonLetters.js"
     },
     {
       "featureId": "starstone:network",
@@ -240,5 +245,12 @@
       "featureId": "starstone:spike_trap"
     }
   ],
-  "schemaVersion": 2
+  "schemaVersion": 2,
+  "displayNameExceptions": [
+    {
+      "featureId": "starstone:neon_letters",
+      "inGameName": "Neon Letter A",
+      "reason": "One page for all 44 neon letter, digit and symbol blocks; each block is named after its character."
+    }
+  ]
 }

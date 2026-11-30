@@ -18,7 +18,7 @@ import {
     STATE_BLOCK_FACE, STATE_CONNECTIONS, STATE_POWERED,
     STATE_POWERED_NS, STATE_POWERED_EW, STATE_AXIS, STATE_ENABLED,
     KIND_CABLE, KIND_INNER_CORNER, KIND_BRIDGE, KIND_CONDUIT, KIND_SOURCE, KIND_CONSUMER, KIND_ADAPTER_IN, KIND_ADAPTER_OUT,
-    KIND_MACHINE, GENERATOR_ID, BRIDGE_ID, SPIKE_TRAP_ID
+    KIND_MACHINE, GENERATOR_ID, BRIDGE_ID, SPIKE_TRAP_ID, mountFaceOf
 } from "./constants.js";
 
 import { worldOffset, supportOffset } from "./surfaceFrame.js";
@@ -261,7 +261,7 @@ export function descriptorForBlock(block) {
         return undefined;
     }
 
-    const mountFace = state.getState(STATE_BLOCK_FACE);
+    const mountFace = mountFaceOf(state);
     const powered = Boolean(state.getState(STATE_POWERED));
 
     switch (kind) {

@@ -1,0 +1,39 @@
+{
+    "format_version": 2,
+    "header": {
+        "name": "pack.name",
+        "description": "pack.description",
+        "uuid": "6a1d3c52-8e47-4f0b-9b3e-2c5f7d18a964",
+        "version": [
+            0,
+            5,
+            0
+        ],
+        "min_engine_version": [
+            1,
+            26,
+            60
+        ]
+    },
+    "modules": [
+        {
+            "type": "data",
+            "uuid": "b83e9f21-4c6a-4d75-a0e2-91f4c3d5e7a8",
+            "version": [
+                1,
+                0,
+                0
+            ]
+        }
+    ],
+    "dependencies": [
+        {
+            "uuid": "e5cc8cea-7404-4865-a365-8725a830b9f1",
+            "version": [
+                0,
+                5,
+                0
+            ]
+        }
+    ]
+}
