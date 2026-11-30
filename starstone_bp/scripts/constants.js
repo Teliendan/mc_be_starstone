@@ -106,7 +106,6 @@ export const STATE_POWERED = "starstone:powered";
 export const STATE_STAR_POWERED = "starstone:star_powered";
 export const STATE_POWERED_NS = "starstone:powered_ns";
 export const STATE_POWERED_EW = "starstone:powered_ew";
-export const STATE_AXIS = "starstone:axis";
 export const STATE_ENABLED = "starstone:enabled";
 // Generator: the redstone power it last saw, so only a rising edge toggles it (the copper bulb rule).
 export const STATE_REDSTONE_POWERED = "starstone:redstone_powered";
@@ -116,9 +115,9 @@ export const STATE_SETTING = "starstone:setting";
 export const STATE_MOUNT = "starstone:mount";
 export const STATE_COLOR = "starstone:color";
 
-// Timed devices (Spike Trap, Flame Jet) take their direction from the native placement_direction trait, like a
-// piston (owner 2026-11-30): minecraft:facing_direction is the way the placing player looked, so the working
-// face, which points back at the player, is its opposite.
+// Timed devices (Spike Trap, Flame Jet) and the Conduit take their direction from the native placement_direction
+// trait, like a piston (owner 2026-11-30): minecraft:facing_direction is the way the placing player looked, so a
+// device's working face, which points back at the player, is its opposite; a conduit runs along its axis.
 export const STATE_FACING_DIRECTION = "minecraft:facing_direction";
 export const OPPOSITE_FACE = Object.freeze({ up: "down", down: "up", north: "south", south: "north", east: "west", west: "east" });
 export function frontFaceOf(permutation) {
@@ -127,17 +126,23 @@ export function frontFaceOf(permutation) {
     return OPPOSITE_FACE[facing];
 }
 
-// The face that orients a Starstone block, from its permutation: the block_face trait (the support face a surface
-// element sits on), the face part of a neon letter's mount ("up_north" -> "up", "east" -> "east"), or a timed
-// device's working face (frontFaceOf). Undefined when the block has none of them.
+// A conduit's axis ("x" | "y" | "z") from its facing; undefined without one. Only call it for a conduit: the timed
+// devices carry the same state.
+export function conduitAxisOf(permutation) {
+    let facing;
+    try { facing = permutation.getState(STATE_FACING_DIRECTION); } catch { return undefined; }
+    return AXIS_FOR_FACE[facing];
+}
+
+// The support face a surface element sits on, from its permutation: the block_face trait, or the face part of
+// a neon letter's mount ("up_north" -> "up", "east" -> "east"). Undefined when the block has neither.
 export function mountFaceOf(permutation) {
     let face;
     try { face = permutation.getState(STATE_BLOCK_FACE); } catch { face = undefined; }
     if (face !== undefined) return face;
     let mount;
-    try { mount = permutation.getState(STATE_MOUNT); } catch { mount = undefined; }
-    if (typeof mount === "string") return mount.split("_")[0];
-    return frontFaceOf(permutation);
+    try { mount = permutation.getState(STATE_MOUNT); } catch { return undefined; }
+    return typeof mount === "string" ? mount.split("_")[0] : undefined;
 }
 
 // Conduit axis values. A surface element only gains a back contact when its

@@ -463,7 +463,8 @@ const { findReciprocalLane } = await import("../starstone_bp/scripts/networkGrap
           isChunkLoaded: () => true,
           getBlock: () => ({
               isValid: true,
-              permutation: { getState: (name) => ("starstone:axis" === name ? "y" : undefined) }
+              type: { id: "starstone:conduit" },
+              permutation: { getState: (name) => ("minecraft:facing_direction" === name ? "up" : undefined) }
           })
       },
       permutation: {
@@ -484,7 +485,8 @@ const { findReciprocalLane } = await import("../starstone_bp/scripts/networkGrap
           isChunkLoaded: () => true,
           getBlock: () => ({
               isValid: true,
-              permutation: { getState: (name) => ("starstone:axis" === name ? "x" : undefined) }
+              type: { id: "starstone:conduit" },
+              permutation: { getState: (name) => ("minecraft:facing_direction" === name ? "east" : undefined) }
           })
       },
       permutation: {

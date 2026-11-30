@@ -39,7 +39,7 @@ function savedNetworks(f, blocks) {
     const f = fixture(); f.dim.id = 'test:conduit-side';
     stones(f, [[1,-1,0],[2,-1,0],[3,-1,0]]);
     const source = f.put('starstone:generator',-1,0,0);
-    const conduit = f.put('starstone:conduit',0,0,0,{'starstone:axis':'x'});
+    const conduit = f.put('starstone:conduit',0,0,0,{'minecraft:facing_direction':'east'});
     const cable = f.put('starstone:cable',1,0,0,{'minecraft:block_face':'up'});
     const cable2 = f.put('starstone:cable',2,0,0,{'minecraft:block_face':'up'});
     const lamp = f.put('starstone:lamp',3,0,0,{'minecraft:block_face':'up'});
@@ -50,7 +50,7 @@ function savedNetworks(f, blocks) {
     assert.equal(networks.length, 1); assert.equal(networks[0].powered, true);
 
     // The conduit's side is not a contact: a z-axis conduit ends north and south.
-    conduit.setPermutation(conduit.permutation.withState('starstone:axis','z'));
+    conduit.setPermutation(conduit.permutation.withState('minecraft:facing_direction','south'));
     settle(cable);
     assert.equal(cable.permutation.getState('starstone:connections'), E, 'no arm into a conduit side');
     assert.ok(!(await reaches(f, source, 3,0,0)), 'a conduit side carries nothing');
@@ -61,7 +61,7 @@ function savedNetworks(f, blocks) {
     const f = fixture(); f.dim.id = 'test:conduit-corner';
     stones(f, [[1,-1,0],[2,-1,0],[3,-1,0]]);
     const source = f.put('starstone:generator',-1,0,0);
-    const conduit = f.put('starstone:conduit',0,0,0,{'starstone:axis':'x'});
+    const conduit = f.put('starstone:conduit',0,0,0,{'minecraft:facing_direction':'east'});
     const corner = f.put('starstone:inner_corner',1,0,0);
     corner.setPermutation(withFacePair(corner.permutation,'up_east'));
     const cable = f.put('starstone:cable',2,0,0,{'minecraft:block_face':'up'});

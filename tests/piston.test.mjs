@@ -108,15 +108,15 @@ for (const enabled of [true,false]) {
 // Two same-type cubes in a chain must retain every final occupied hint and axis.
 {
     const f=setup();
-    for (const x of [0,1]) { const b=f.put('starstone:conduit',x,0,0,{'starstone:axis':'x'}); warm(b); placementIndex.record(b); }
+    for (const x of [0,1]) { const b=f.put('starstone:conduit',x,0,0,{'minecraft:facing_direction':'east'}); warm(b); placementIndex.record(b); }
     f.store.delete('0,0,0');
-    f.put('starstone:conduit',2,0,0,{'starstone:axis':'x'});
+    f.put('starstone:conduit',2,0,0,{'minecraft:facing_direction':'east'});
     fire(f,[{x:0,y:0,z:0},{x:1,y:0,z:0},{x:2,y:0,z:0}],{origin:{x:-1,y:0,z:0}});
     await drain();
     assert.equal(indexed(f,{x:0,y:0,z:0}),false);
     for (const x of [1,2]) {
         const b=f.dim.getBlock({x,y:0,z:0});
-        assert.equal(b.permutation.getState('starstone:axis'),'x');
+        assert.equal(b.permutation.getState('minecraft:facing_direction'),'east');
         assert.equal(indexed(f,b.location),true);
     }
     assert.equal(runtime.invariantHolds(),true);

@@ -39,7 +39,7 @@ const electrical = block => block?.isValid && KIND_BY_ID[block.type.id];
 function fingerprint(block) {
     const state = block.permutation;
     return JSON.stringify([block.type.id, mountFaceOf(state),
-        state.getState("starstone:axis"), pairFromPermutation(state), state.getState("starstone:enabled"),
+        state.getState("minecraft:facing_direction"), pairFromPermutation(state), state.getState("starstone:enabled"),
         block.type.id === REDSTONE_INPUT_ID ? state.getState("starstone:powered") : undefined]);
 }
 export function mutationStats() {

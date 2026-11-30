@@ -100,9 +100,9 @@ for (const enabled of [false, true]) {
     assert.equal(components['minecraft:light_emission'],enabled ? 1 : 0);
 }
 const conduit = read(`${bp}/blocks/conduit.json`)['minecraft:block'];
-for (const [axis,ends] of Object.entries({x:['east','west'],y:['up','down'],z:['north','south']})) {
+for (const ends of [['east','west'],['up','down'],['north','south']]) for (const facing of ends) {
     for (const powered of [false,true]) {
-        const states = { 'starstone:axis':axis, 'starstone:powered':powered };
+        const states = { 'minecraft:facing_direction':facing, 'starstone:powered':powered };
         let components = { ...conduit.components };
         for (const p of conduit.permutations) if (evaluate(p.condition,states)) components = { ...components,...p.components };
         const mats = components['minecraft:material_instances'];

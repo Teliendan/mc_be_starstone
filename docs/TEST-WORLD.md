@@ -55,7 +55,7 @@ a 17x9x17 seed volume; connected loaded components can extend beyond it.
    dark when off, and only the powered lane should glow. Break the bridge and
    verify both paths disconnect.
 4. Put a conduit between a source and lamp in X, Y, then Z alignment, placing
-   against the corresponding axis face. Only its opposite end faces conduct;
+   it like a piston: from beside it for X or Z, from right above or below for Y. Only its opposite end faces conduct;
    a surface device touching a perpendicular conduit side must not connect.
    Toggle the source: unpowered Conduit ends and Generator faces must be dark
    blue, with no bright powered graphic retained.
@@ -160,8 +160,8 @@ a 17x9x17 seed volume; connected loaded components can extend beyond it.
 
 ## Spike Trap (built 2026-11-29, Bedrock 1.26.65; DESIGN.md "Timed devices and the Spike Trap")
 
-25. Craft (2 per trident). Place on a wall, floor and ceiling: the clicked face is the spike face and its
-    holes match the spikes. Power through a side, top or back face: it strikes; a cable or lamp in front
+25. Craft (2 per trident). Place it from beside, from above and from below: the spike face points back at you,
+    as a piston's head would, and its holes match the spikes. Power through a side, top or back face: it strikes; a cable or lamp in front
     of / on the spike face does not connect. Corner lights: dim unpowered, bright powered; using a casing face steps (the spike face does nothing)
     quick/normal/slow magenta, then yellow (one, two, three white lights filling clockwise after the magenta/yellow corner, also on top and bottom faces).
 26. Rhythm: same-setting traps strike together; yellow strikes halfway between magenta. Quick magenta

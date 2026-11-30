@@ -3,7 +3,7 @@
     "evidence": [
       {
         "path": "docs/DESIGN.md",
-        "sha256": "af74e478cfda4e1e20553419fd9419bff4d73fb3e5971727d4f8a943d458b167"
+        "sha256": "809ed1b00b0b38ad8a73c6ff3540a5b3cd5f6714b536fb1b96263261a25faa22"
       },
       {
         "path": "docs/SURVIVAL.md",
@@ -87,7 +87,7 @@
     "evidence": [
       {
         "path": "docs/DESIGN.md",
-        "sha256": "af74e478cfda4e1e20553419fd9419bff4d73fb3e5971727d4f8a943d458b167"
+        "sha256": "809ed1b00b0b38ad8a73c6ff3540a5b3cd5f6714b536fb1b96263261a25faa22"
       },
       {
         "path": "docs/SURVIVAL.md",
@@ -114,7 +114,7 @@
     "evidence": [
       {
         "path": "docs/DESIGN.md",
-        "sha256": "af74e478cfda4e1e20553419fd9419bff4d73fb3e5971727d4f8a943d458b167"
+        "sha256": "809ed1b00b0b38ad8a73c6ff3540a5b3cd5f6714b536fb1b96263261a25faa22"
       },
       {
         "path": "docs/SURVIVAL.md",
@@ -137,7 +137,7 @@
     "evidence": [
       {
         "path": "docs/DESIGN.md",
-        "sha256": "af74e478cfda4e1e20553419fd9419bff4d73fb3e5971727d4f8a943d458b167"
+        "sha256": "809ed1b00b0b38ad8a73c6ff3540a5b3cd5f6714b536fb1b96263261a25faa22"
       },
       {
         "path": "docs/SURVIVAL.md",
@@ -149,7 +149,7 @@
       },
       {
         "path": "starstone_bp/blocks/conduit.json",
-        "sha256": "8b9f7bded64ee887d5b2c90d4bcbab5630f5149f9adc1d65bca96671dc6e40b0"
+        "sha256": "6875d2ddb99902caf7b461225fe086d30b0bd11d8f0a3e252e389e55b6495b44"
       },
       {
         "path": "starstone_bp/scripts/cableTopology.js",
@@ -168,7 +168,7 @@
     "evidence": [
       {
         "path": "docs/DESIGN.md",
-        "sha256": "af74e478cfda4e1e20553419fd9419bff4d73fb3e5971727d4f8a943d458b167"
+        "sha256": "809ed1b00b0b38ad8a73c6ff3540a5b3cd5f6714b536fb1b96263261a25faa22"
       },
       {
         "path": "docs/SURVIVAL.md",
@@ -199,7 +199,7 @@
     "evidence": [
       {
         "path": "docs/DESIGN.md",
-        "sha256": "af74e478cfda4e1e20553419fd9419bff4d73fb3e5971727d4f8a943d458b167"
+        "sha256": "809ed1b00b0b38ad8a73c6ff3540a5b3cd5f6714b536fb1b96263261a25faa22"
       },
       {
         "path": "docs/SURVIVAL.md",
@@ -241,7 +241,7 @@
     "evidence": [
       {
         "path": "docs/DESIGN.md",
-        "sha256": "af74e478cfda4e1e20553419fd9419bff4d73fb3e5971727d4f8a943d458b167"
+        "sha256": "809ed1b00b0b38ad8a73c6ff3540a5b3cd5f6714b536fb1b96263261a25faa22"
       },
       {
         "path": "docs/SURVIVAL.md",
@@ -268,7 +268,7 @@
     "evidence": [
       {
         "path": "docs/DESIGN.md",
-        "sha256": "af74e478cfda4e1e20553419fd9419bff4d73fb3e5971727d4f8a943d458b167"
+        "sha256": "809ed1b00b0b38ad8a73c6ff3540a5b3cd5f6714b536fb1b96263261a25faa22"
       },
       {
         "path": "docs/SURVIVAL.md",
@@ -295,7 +295,7 @@
     "evidence": [
       {
         "path": "starstone_bp/scripts/electricalBlocks.js",
-        "sha256": "6ea1d4819fc152b89fe4ed5309af6937703f66353f59cb571242c615ac95182d"
+        "sha256": "87066025a85b75ed30e4c4bbf02007f4fd3fae2315f17fede1e0e8146d24db0e"
       },
       {
         "path": "starstone_bp/scripts/generatorComponent.js",
@@ -310,7 +310,7 @@
     "evidence": [
       {
         "path": "starstone_bp/scripts/electricalBlocks.js",
-        "sha256": "6ea1d4819fc152b89fe4ed5309af6937703f66353f59cb571242c615ac95182d"
+        "sha256": "87066025a85b75ed30e4c4bbf02007f4fd3fae2315f17fede1e0e8146d24db0e"
       },
       {
         "path": "starstone_bp/scripts/cableTopology.js",
@@ -329,7 +329,7 @@
     "evidence": [
       {
         "path": "starstone_bp/scripts/electricalBlocks.js",
-        "sha256": "6ea1d4819fc152b89fe4ed5309af6937703f66353f59cb571242c615ac95182d"
+        "sha256": "87066025a85b75ed30e4c4bbf02007f4fd3fae2315f17fede1e0e8146d24db0e"
       },
       {
         "path": "starstone_bp/scripts/cableTopology.js",
@@ -352,7 +352,7 @@
       },
       {
         "path": "starstone_bp/scripts/cableComponent.js",
-        "sha256": "fce2e4c6e12c85414c05c3e54a3dadcccfa6aebaa6fac02a3242a7e76ea08915"
+        "sha256": "a3d0df2b2d2e43c610624fb6bc9177dd46dcfe31ecb2cdddaaf311833d0f9751"
       },
       {
         "path": "starstone_bp/scripts/cableTopology.js",
@@ -368,7 +368,7 @@
       },
       {
         "path": "starstone_bp/scripts/constants.js",
-        "sha256": "0c45ecc6733d37d0f18bfdc566c176e367a696f9f944aa5060d9a50edc9ede3c"
+        "sha256": "14bbccb36afd92ce31682fa4903f5766718a1f5707bd60d9dd31d4a4f0b70439"
       },
       {
         "path": "starstone_bp/scripts/cornerTopology.js",
@@ -380,7 +380,7 @@
       },
       {
         "path": "starstone_bp/scripts/electricalBlocks.js",
-        "sha256": "6ea1d4819fc152b89fe4ed5309af6937703f66353f59cb571242c615ac95182d"
+        "sha256": "87066025a85b75ed30e4c4bbf02007f4fd3fae2315f17fede1e0e8146d24db0e"
       },
       {
         "path": "starstone_bp/scripts/generatorComponent.js",
@@ -408,7 +408,7 @@
       },
       {
         "path": "starstone_bp/scripts/mutationController.js",
-        "sha256": "6a67722874d5fa452b3a6523d3f0f09973971eebfd2c6bbfd1c6823d3a469e36"
+        "sha256": "14bfa1f9dbfbe85f56b7ef347aba8021c987e9ac972da6f4fa6163072b0ef113"
       },
       {
         "path": "starstone_bp/scripts/networkController.js",
@@ -483,7 +483,7 @@
     "evidence": [
       {
         "path": "docs/DESIGN.md",
-        "sha256": "af74e478cfda4e1e20553419fd9419bff4d73fb3e5971727d4f8a943d458b167"
+        "sha256": "809ed1b00b0b38ad8a73c6ff3540a5b3cd5f6714b536fb1b96263261a25faa22"
       },
       {
         "path": "docs/SURVIVAL.md",
@@ -514,7 +514,7 @@
     "evidence": [
       {
         "path": "docs/DESIGN.md",
-        "sha256": "af74e478cfda4e1e20553419fd9419bff4d73fb3e5971727d4f8a943d458b167"
+        "sha256": "809ed1b00b0b38ad8a73c6ff3540a5b3cd5f6714b536fb1b96263261a25faa22"
       },
       {
         "path": "docs/SURVIVAL.md",
@@ -545,7 +545,7 @@
     "evidence": [
       {
         "path": "docs/DESIGN.md",
-        "sha256": "af74e478cfda4e1e20553419fd9419bff4d73fb3e5971727d4f8a943d458b167"
+        "sha256": "809ed1b00b0b38ad8a73c6ff3540a5b3cd5f6714b536fb1b96263261a25faa22"
       },
       {
         "path": "docs/SURVIVAL.md",
@@ -576,7 +576,7 @@
     "evidence": [
       {
         "path": "docs/DESIGN.md",
-        "sha256": "af74e478cfda4e1e20553419fd9419bff4d73fb3e5971727d4f8a943d458b167"
+        "sha256": "809ed1b00b0b38ad8a73c6ff3540a5b3cd5f6714b536fb1b96263261a25faa22"
       },
       {
         "path": "docs/SURVIVAL.md",
@@ -607,7 +607,7 @@
     "evidence": [
       {
         "path": "docs/DESIGN.md",
-        "sha256": "af74e478cfda4e1e20553419fd9419bff4d73fb3e5971727d4f8a943d458b167"
+        "sha256": "809ed1b00b0b38ad8a73c6ff3540a5b3cd5f6714b536fb1b96263261a25faa22"
       },
       {
         "path": "docs/SURVIVAL.md",
@@ -642,7 +642,7 @@
     "evidence": [
       {
         "path": "docs/DESIGN.md",
-        "sha256": "af74e478cfda4e1e20553419fd9419bff4d73fb3e5971727d4f8a943d458b167"
+        "sha256": "809ed1b00b0b38ad8a73c6ff3540a5b3cd5f6714b536fb1b96263261a25faa22"
       },
       {
         "path": "docs/SURVIVAL.md",
@@ -677,7 +677,7 @@
     "evidence": [
       {
         "path": "docs/DESIGN.md",
-        "sha256": "af74e478cfda4e1e20553419fd9419bff4d73fb3e5971727d4f8a943d458b167"
+        "sha256": "809ed1b00b0b38ad8a73c6ff3540a5b3cd5f6714b536fb1b96263261a25faa22"
       },
       {
         "path": "docs/SURVIVAL.md",
@@ -712,7 +712,7 @@
     "evidence": [
       {
         "path": "docs/DESIGN.md",
-        "sha256": "af74e478cfda4e1e20553419fd9419bff4d73fb3e5971727d4f8a943d458b167"
+        "sha256": "809ed1b00b0b38ad8a73c6ff3540a5b3cd5f6714b536fb1b96263261a25faa22"
       },
       {
         "path": "docs/SURVIVAL.md",

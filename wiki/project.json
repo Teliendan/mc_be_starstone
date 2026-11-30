@@ -123,10 +123,6 @@
     },
     {
       "featureId": "starstone:network",
-      "pattern": "starstone_bp/scripts/pistonFacing.js"
-    },
-    {
-      "featureId": "starstone:network",
       "pattern": "starstone_bp/scripts/portDirections.js"
     },
     {

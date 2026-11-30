@@ -16,9 +16,9 @@ import {
     AXIS_X, AXIS_Y, AXIS_Z, AXIS_FOR_FACE,
     KIND_BY_ID,
     STATE_CONNECTIONS, STATE_POWERED,
-    STATE_POWERED_NS, STATE_POWERED_EW, STATE_AXIS, STATE_ENABLED,
+    STATE_POWERED_NS, STATE_POWERED_EW, STATE_ENABLED,
     KIND_CABLE, KIND_INNER_CORNER, KIND_BRIDGE, KIND_CONDUIT, KIND_SOURCE, KIND_CONSUMER, KIND_ADAPTER_IN, KIND_ADAPTER_OUT,
-    KIND_MACHINE, GENERATOR_ID, BRIDGE_ID, MACHINE_IDS, mountFaceOf, frontFaceOf
+    KIND_MACHINE, GENERATOR_ID, CONDUIT_ID, BRIDGE_ID, MACHINE_IDS, mountFaceOf, frontFaceOf, conduitAxisOf
 } from "./constants.js";
 
 import { worldOffset, supportOffset } from "./surfaceFrame.js";
@@ -196,11 +196,9 @@ function supportBlock(block, mountFace) {
 // The conduit axis a surface element sits on, read from its support block, or
 // undefined when the support is absent, not a conduit, or unreadable.
 function supportAxis(support) {
-    if (!support || !support.isValid) {
-        return undefined;
-    }
     try {
-        return support.permutation.getState(STATE_AXIS);
+        if (!support?.isValid || support.type?.id !== CONDUIT_ID) return undefined;
+        return conduitAxisOf(support.permutation);
     } catch {
         return undefined;
     }
@@ -301,7 +299,7 @@ export function descriptorForBlock(block) {
             }), block, mountFace);
 
         case KIND_MACHINE:
-            return machineDescriptor({ workFace: mountFace, powered });
+            return machineDescriptor({ workFace: frontFaceOf(state), powered });
 
         case KIND_BRIDGE:
             return bridgeDescriptor({
@@ -312,7 +310,7 @@ export function descriptorForBlock(block) {
 
         case KIND_CONDUIT:
             return conduitDescriptor({
-                axis: state.getState(STATE_AXIS) || AXIS_Z,
+                axis: conduitAxisOf(state) || AXIS_Z,
                 powered
             });
 

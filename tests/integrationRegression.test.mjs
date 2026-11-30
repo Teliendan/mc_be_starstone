@@ -112,10 +112,4 @@ for (const face of FACE_LIST) {
     await rejected;
     assert.equal(runtime.networkIdOf('minecraft:overworld|0|0|0#main'),undefined);
 }
-for (const [face,axis] of [['Up','y'],['Down','y'],['East','x'],['West','x'],['North','z'],['South','z']]) {
-    const f = fixture(); const conduit = f.put('starstone:conduit',0,0,0);
-    const event = { face, permutationToPlace:conduit.permutation };
-    definitions.get('starstone:conduit').beforeOnPlayerPlace(event);
-    assert.equal(event.permutationToPlace.getState('starstone:axis'),axis);
-}
-console.log('integration regressions: six-face contacts, registrations, placement, bridge lanes, support splits, rapid toggles, unloading, graph bounds and conduit axes passed');
+console.log('integration regressions: six-face contacts, registrations, placement, bridge lanes, support splits, rapid toggles, unloading, and graph bounds passed');

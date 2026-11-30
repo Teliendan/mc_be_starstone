@@ -70,8 +70,9 @@ blocks and items use their normal IDs (`starstone:generator`, `starstone:dust`).
   lamp on top of a block meets a cable on its side. An Inner Corner (crafted from two
   Cables) fills an empty inside-corner cell with two perpendicular support faces and joins
   both runs.
-- **Conduit**: axis X/Y/Z is set piston-style toward the placing player (`pistonFacing.js`, owner
-  2026-11-30; before that the clicked face, still used without a player); it conducts only between its
+- **Conduit**: placed like a piston (owner 2026-11-30): the native `minecraft:placement_direction` trait stores
+  `minecraft:facing_direction` and the axis X/Y/Z is that direction's axis (`conduitAxisOf`; no `starstone:axis`
+  state and no placement script, so released 0.5.0 conduits load with the default facing); it conducts only between its
   opposite ends. A device mounted on an end, or any arm beside an end pointing into it,
   connects there; its sides never connect. Break and replace it to change the axis. A matching
   conduit or full generator supplies a back contact.
@@ -154,8 +155,8 @@ results); final commits `ab8724f`..`ba5d502`.
   with the Flame Jet). Native route: the `minecraft:placement_direction` trait stores `minecraft:facing_direction`,
   the way the player looked; the working face is its opposite (`frontFaceOf` in constants.js; the permutations
   draw the face texture on that side). No script placement hook, so the first frame is already right. Owner game
-  check 2026-11-30 (1.26.65): a piston, this trait and the script rule (`pistonFacing.js`, kept for the Conduit)
-  all ended the same; a comparison build that copied the trait's value in `onPlace` flickered, so nothing may
+  check 2026-11-30 (1.26.65): a piston, this trait and a script rule (player position and look, removed once
+  the trait was chosen) all ended the same; a comparison build that copied the trait's value in `onPlace` flickered, so nothing may
   correct the face after placement. The earlier clicked-face (`block_face`) state is gone: traps placed before
   this change load with the default facing (unreleased, so only test worlds).
   It stands on its own: the clicked block is no support, and breaking it leaves the trap (owner 2026-11-30;

@@ -16,7 +16,6 @@ import { queueMutation } from "./mutationController.js";
 import { pistonSupport } from "./pistonController.js";
 import { topologyChanged } from "./networkEvents.js";
 import { readBlock, chunkOf, NEIGHBOR_OFFSETS_18 } from "./blockKeys.js";
-import { placementFacing, AXIS_OF_FACING } from "./pistonFacing.js";
 
 const pending = new Map();
 const discoveries = new Map();
@@ -340,13 +339,8 @@ export function registerCableComponent() {
             onPlayerBreak({block}) {scheduleAffected(block);}
         });
         init.blockComponentRegistry.registerCustomComponent("starstone:conduit", {
-            onPlace({ block }) { schedulePlaced(block); },
-            beforeOnPlayerPlace(event) {
-                // Piston-style: the axis points at the player (pistonFacing.js); the clicked face only
-                // when there is no player.
-                const face = placementFacing(event) || String(event.face).toLowerCase();
-                event.permutationToPlace = event.permutationToPlace.withState("starstone:axis", AXIS_OF_FACING[face] || "z");
-            }
+            // The axis comes from the native placement_direction trait (conduit.json), like a piston.
+            onPlace({ block }) { schedulePlaced(block); }
         });
     });
     world.afterEvents.playerBreakBlock.subscribe(event => {
