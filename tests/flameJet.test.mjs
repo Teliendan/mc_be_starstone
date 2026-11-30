@@ -26,7 +26,7 @@ assert.equal(flameRule({ washable: false, liquidBlocking: false, holdsLiquid: tr
 // --- Topology: the same machine contacts as the Spike Trap --------------------------------------------
 const t = fixture(); t.dim.id = 'test:flame-net';
 const gen = t.put('starstone:generator', 0, 1, 0);
-const jetBlock = t.put('starstone:flame_jet', 1, 1, 0, { 'minecraft:block_face': 'east', 'starstone:setting': 0 });
+const jetBlock = t.put('starstone:flame_jet', 1, 1, 0, { 'minecraft:facing_direction': 'west', 'starstone:setting': 0 });
 t.put('starstone:lamp', 1, 1, 1, { 'minecraft:block_face': 'south' });   // on the jet's south side
 assert.equal(descriptorForBlock(jetBlock).kind, 'machine');
 let promise = discoverNetwork(gen);
@@ -38,7 +38,7 @@ assert.ok(live.nodes.has(ref(1, 1, 1)), 'a lamp on a jet side joins through its 
 // Alone on the working face (a lamp on a side would meet it around the edge, as for the Spike Trap).
 const w = fixture(); w.dim.id = 'test:flame-front';
 const gen2 = w.put('starstone:generator', 0, 1, 0);
-w.put('starstone:flame_jet', 1, 1, 0, { 'minecraft:block_face': 'east', 'starstone:setting': 0 });
+w.put('starstone:flame_jet', 1, 1, 0, { 'minecraft:facing_direction': 'west', 'starstone:setting': 0 });
 w.put('starstone:lamp', 2, 1, 0, { 'minecraft:block_face': 'east' });
 promise = discoverNetwork(gen2);
 await drain();
@@ -73,7 +73,7 @@ const runHits = () => { while (timeouts.length) timeouts.shift()(); };
 
 // A jet at (0,1,0) firing east into (1,1,0) and (2,1,0).
 const jet = f.put('starstone:flame_jet', 0, 1, 0,
-    { 'minecraft:block_face': 'east', 'starstone:setting': 0, 'starstone:powered': true });
+    { 'minecraft:facing_direction': 'west', 'starstone:setting': 0, 'starstone:powered': true });
 at(100); armTrap(jet);
 assert.equal(armedCount(), 1);
 

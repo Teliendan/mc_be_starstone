@@ -3,7 +3,9 @@
 // than two blocks above the block's base (front up) or below it (front down); otherwise the front
 // turns toward them horizontally, from their look direction. The clicked face does not matter.
 // The two-block box is centred on the block, so it is symmetric at negative coordinates.
-// Owner request 2026-11-30; compare with a real piston in game before calling it vanilla parity.
+// Owner request 2026-11-30. Used by the Conduit only: it stores an axis (released state), so it cannot take the
+// native placement_direction trait without resetting placed conduits. The Spike Trap and Flame Jet use that
+// trait; in the owner's game check it, this rule and a real piston all ended in the same direction.
 
 const NEAR = 2;
 const ABOVE = 2;

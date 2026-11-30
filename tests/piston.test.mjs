@@ -164,11 +164,11 @@ assert.equal(definitions.get('starstone:piston_support').onTick,undefined);
 }
 console.log('pistons: original support, tick ordering, real network teardown/migration, chunk snapshots, cube states, chains, inner corners and unknown support passed');
 
-// Timed devices are free-standing full blocks: block_face is the working face, not a mount.
+// Timed devices are free-standing full blocks: their facing is the working face, not a mount.
 // Breaking the block behind a trap must leave it in place (owner report 2026-11-30).
 for (const id of ['spike_trap','flame_jet']) {
     const f=setup();
-    const trap=f.put(`starstone:${id}`,0,0,0,{'minecraft:block_face':'east','starstone:setting':0});
+    const trap=f.put(`starstone:${id}`,0,0,0,{'minecraft:facing_direction':'west','starstone:setting':0});
     const wall=f.put('minecraft:stone',-1,0,0);
     for (const callback of globalThis.__mcWorldSubscribers.playerPlaceBlock || []) callback({block:trap, dimension:f.dim});
     f.store.delete('-1,0,0');

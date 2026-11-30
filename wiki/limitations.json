@@ -31,7 +31,7 @@
       },
       {
         "path": "starstone_bp/scripts/constants.js",
-        "sha256": "eaca33327fcf64e0f41de31450b85c1e5cbee0a587daafb04b7d1eddd4313f38"
+        "sha256": "0c45ecc6733d37d0f18bfdc566c176e367a696f9f944aa5060d9a50edc9ede3c"
       },
       {
         "path": "starstone_bp/scripts/cornerTopology.js",
@@ -43,7 +43,7 @@
       },
       {
         "path": "starstone_bp/scripts/electricalBlocks.js",
-        "sha256": "88f2ebf1761250e7abfab7c4055dbb82ede97e04e3ed9853d7446f3889dcb7cc"
+        "sha256": "6ea1d4819fc152b89fe4ed5309af6937703f66353f59cb571242c615ac95182d"
       },
       {
         "path": "starstone_bp/scripts/generatorComponent.js",
@@ -99,7 +99,7 @@
       },
       {
         "path": "starstone_bp/scripts/pistonController.js",
-        "sha256": "4b4741cdbb052de8eaeacf9116407b89746b975b93f77e026fd4cabed51c6dd9"
+        "sha256": "6e3eef8e8e41dcacadf764bd040bd29a26de56ae62a8e5b4bff4ccded642edf8"
       },
       {
         "path": "starstone_bp/scripts/portDirections.js",

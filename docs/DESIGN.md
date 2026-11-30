@@ -150,13 +150,14 @@ results); final commits `ab8724f`..`ba5d502`.
 
 ### Spike Trap
 
-- Full block; the working face is stored in `minecraft:block_face` (placement_position trait), but a player
-  placement sets it piston-style in `beforeOnPlayerPlace`: the face points at the player (`pistonFacing.js`,
-  owner 2026-11-30; shared with the Flame Jet and the Conduit's axis; without a player the clicked face stays).
-  Rule: within 2 blocks horizontally of the block centre, eyes more than 2 above its base give up, eyes below
-  its base give down; otherwise the face turns against the horizontal look direction. Modelled on the classic
-  piston rule; the box is centred (no negative-coordinate off-by-one). Not yet compared with a real Bedrock
-  piston in game.
+- Full block; the working face points at the placing player, like a piston (owner decision 2026-11-30, shared
+  with the Flame Jet). Native route: the `minecraft:placement_direction` trait stores `minecraft:facing_direction`,
+  the way the player looked; the working face is its opposite (`frontFaceOf` in constants.js; the permutations
+  draw the face texture on that side). No script placement hook, so the first frame is already right. Owner game
+  check 2026-11-30 (1.26.65): a piston, this trait and the script rule (`pistonFacing.js`, kept for the Conduit)
+  all ended the same; a comparison build that copied the trait's value in `onPlace` flickered, so nothing may
+  correct the face after placement. The earlier clicked-face (`block_face`) state is gone: traps placed before
+  this change load with the default facing (unreleased, so only test worlds).
   It stands on its own: the clicked block is no support, and breaking it leaves the trap (owner 2026-11-30;
   `describePistonBlock` skips `MACHINE_IDS`, regression in `piston.test.mjs`).
   Network kind `machine`: a full-cube consumer with contacts on the five other faces and edge wraps

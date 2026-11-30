@@ -22,6 +22,9 @@ SPIKES = LAYOUT['spikes']
 
 DISPLAY_ID = 'starstone:spike_trap_display'
 FACES = ['down', 'up', 'north', 'south', 'west', 'east']
+# The working face points back at the placing player, like a piston (owner 2026-11-30): the native
+# placement_direction trait stores the way the player looked, so the working face is its opposite.
+OPPOSITE = {'down': 'up', 'up': 'down', 'north': 'south', 'south': 'north', 'west': 'east', 'east': 'west'}
 FAMILY = {'down': 'down', 'up': 'up', 'north': 'side', 'south': 'side', 'west': 'side', 'east': 'side'}
 SETTINGS = range(6)  # 0-2 magenta quick/normal/slow, 3-5 yellow quick/normal/slow (scripts/timedDevices.js)
 
@@ -42,7 +45,7 @@ def trap_block(block_id, casing, face_texture):
         for setting in SETTINGS:
             for powered in (False, True):
                 permutations.append({
-                    'condition': f"query.block_state('minecraft:block_face') == '{face}' && "
+                    'condition': f"query.block_state('minecraft:facing_direction') == '{OPPOSITE[face]}' && "
                                  f"query.block_state('starstone:setting') == {setting} && "
                                  f"query.block_state('starstone:powered') == {'true' if powered else 'false'}",
                     'components': {'minecraft:material_instances': {
@@ -70,7 +73,7 @@ def trap_block(block_id, casing, face_texture):
             'description': {
                 'identifier': block_id,
                 'menu_category': {'category': 'items'},
-                'traits': {'minecraft:placement_position': {'enabled_states': ['minecraft:block_face']}},
+                'traits': {'minecraft:placement_direction': {'enabled_states': ['minecraft:facing_direction']}},
                 'states': {'starstone:setting': list(SETTINGS), 'starstone:powered': [False, True]},
             },
             'components': {

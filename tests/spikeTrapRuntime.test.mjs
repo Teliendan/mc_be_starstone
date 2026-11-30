@@ -35,7 +35,9 @@ const displays = () => [...entities.values()].filter(e => e.typeId === 'starston
 const at = tick => { mc.system.currentTick = tick; };
 
 // Two traps aimed at the same space (1,1,0): one from the west, one from the east.
-const trapState = face => ({ 'minecraft:block_face': face, 'starstone:setting': 0, 'starstone:powered': true });
+// Working face -> stored facing_direction (the way the placing player looked: the opposite).
+const LOOKED = { east: 'west', west: 'east', north: 'south', south: 'north', up: 'down', down: 'up' };
+const trapState = face => ({ 'minecraft:facing_direction': LOOKED[face], 'starstone:setting': 0, 'starstone:powered': true });
 const west = f.put('starstone:spike_trap', 0, 1, 0, trapState('east'));
 const east = f.put('starstone:spike_trap', 2, 1, 0, trapState('west'));
 

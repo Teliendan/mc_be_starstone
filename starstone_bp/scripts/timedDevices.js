@@ -17,12 +17,11 @@
 
 import { world, system, LiquidType, MolangVariableMap } from "@minecraft/server";
 import {
-    SPIKE_TRAP_ID, SPIKE_DISPLAY_ID, FLAME_JET_ID, STATE_SETTING, STATE_POWERED, STATE_BLOCK_FACE
+    SPIKE_TRAP_ID, SPIKE_DISPLAY_ID, FLAME_JET_ID, STATE_SETTING, STATE_POWERED, frontFaceOf
 } from "./constants.js";
 import { queueHit, flushHits } from "./damageStep.js";
 import { creditedPlayer } from "./killCredit.js";
 import { schedulePlaced } from "./cableComponent.js";
-import { placementFacing } from "./pistonFacing.js";
 
 const TAG = "[Starstone]";
 export const PERIODS = [20, 40, 80];          // quick, normal, slow (ticks)
@@ -128,7 +127,7 @@ export function armTrap(block) {
         entry = { typeId: block.typeId, dimension: block.dimension, location: { ...block.location }, readyTick: 0 };
         armed.set(key, entry);
     }
-    entry.face = permutation.getState(STATE_BLOCK_FACE);
+    entry.face = frontFaceOf(permutation);
     entry.setting = Number(permutation.getState(STATE_SETTING)) || 0;
     if (entry.typeId === SPIKE_TRAP_ID && !liveDisplay(entry)) ensureDisplay(entry);
     if (beatHandle === undefined) beatHandle = system.runInterval(() => beatAt(system.currentTick), 1);
@@ -261,7 +260,7 @@ function strike(key, entry, tick) {
         unregister(key);
         return undefined;
     }
-    entry.face = block.permutation.getState(STATE_BLOCK_FACE);
+    entry.face = frontFaceOf(block.permutation);
     return DEVICES[entry.typeId].strike(entry, tick);
 }
 
@@ -317,15 +316,10 @@ export function beatAt(tick) {
 
 function interactComponent(name) {
     return {
-        // The working face points at the player, as a piston's head does (not the clicked face).
-        beforeOnPlayerPlace(event) {
-            const facing = placementFacing(event);
-            if (facing) event.permutationToPlace = event.permutationToPlace.withState(STATE_BLOCK_FACE, facing);
-        },
         onPlace({ block }) { schedulePlaced(block); },
         onPlayerInteract({ block, dimension, face }) {
             try {
-                if (!changesSetting(face, block.permutation.getState(STATE_BLOCK_FACE))) return;
+                if (!changesSetting(face, frontFaceOf(block.permutation))) return;
                 const setting = nextSetting(Number(block.permutation.getState(STATE_SETTING)) || 0);
                 block.setPermutation(block.permutation.withState(STATE_SETTING, setting));
                 const entry = armed.get(keyOf(dimension, block.location));

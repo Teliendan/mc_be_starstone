@@ -8,7 +8,7 @@
       "evidence": [
         {
           "path": "docs/DESIGN.md",
-          "sha256": "c86f24d8f36b0445e99daf674ca2dc25cd14facf98b0624763fdf2a885c54c84"
+          "sha256": "4f9e517f3deee3109f20923558fe63960ee8c569da055bd062b0c34b46bb8b60"
         },
         {
           "path": "docs/SURVIVAL.md",
@@ -169,7 +169,7 @@
       "evidence": [
         {
           "path": "docs/DESIGN.md",
-          "sha256": "c86f24d8f36b0445e99daf674ca2dc25cd14facf98b0624763fdf2a885c54c84"
+          "sha256": "4f9e517f3deee3109f20923558fe63960ee8c569da055bd062b0c34b46bb8b60"
         },
         {
           "path": "docs/SURVIVAL.md",
@@ -215,7 +215,7 @@
       "evidence": [
         {
           "path": "docs/DESIGN.md",
-          "sha256": "c86f24d8f36b0445e99daf674ca2dc25cd14facf98b0624763fdf2a885c54c84"
+          "sha256": "4f9e517f3deee3109f20923558fe63960ee8c569da055bd062b0c34b46bb8b60"
         },
         {
           "path": "docs/SURVIVAL.md",
@@ -261,7 +261,7 @@
       "evidence": [
         {
           "path": "docs/DESIGN.md",
-          "sha256": "c86f24d8f36b0445e99daf674ca2dc25cd14facf98b0624763fdf2a885c54c84"
+          "sha256": "4f9e517f3deee3109f20923558fe63960ee8c569da055bd062b0c34b46bb8b60"
         },
         {
           "path": "docs/SURVIVAL.md",
@@ -303,7 +303,7 @@
       "evidence": [
         {
           "path": "docs/DESIGN.md",
-          "sha256": "c86f24d8f36b0445e99daf674ca2dc25cd14facf98b0624763fdf2a885c54c84"
+          "sha256": "4f9e517f3deee3109f20923558fe63960ee8c569da055bd062b0c34b46bb8b60"
         },
         {
           "path": "docs/SURVIVAL.md",
@@ -345,7 +345,7 @@
       "evidence": [
         {
           "path": "docs/DESIGN.md",
-          "sha256": "c86f24d8f36b0445e99daf674ca2dc25cd14facf98b0624763fdf2a885c54c84"
+          "sha256": "4f9e517f3deee3109f20923558fe63960ee8c569da055bd062b0c34b46bb8b60"
         },
         {
           "path": "docs/SURVIVAL.md",
@@ -432,7 +432,7 @@
       "evidence": [
         {
           "path": "docs/DESIGN.md",
-          "sha256": "c86f24d8f36b0445e99daf674ca2dc25cd14facf98b0624763fdf2a885c54c84"
+          "sha256": "4f9e517f3deee3109f20923558fe63960ee8c569da055bd062b0c34b46bb8b60"
         },
         {
           "path": "docs/SURVIVAL.md",
@@ -473,7 +473,7 @@
       "evidence": [
         {
           "path": "docs/DESIGN.md",
-          "sha256": "c86f24d8f36b0445e99daf674ca2dc25cd14facf98b0624763fdf2a885c54c84"
+          "sha256": "4f9e517f3deee3109f20923558fe63960ee8c569da055bd062b0c34b46bb8b60"
         },
         {
           "path": "docs/SURVIVAL.md",
@@ -514,7 +514,7 @@
       "evidence": [
         {
           "path": "docs/DESIGN.md",
-          "sha256": "c86f24d8f36b0445e99daf674ca2dc25cd14facf98b0624763fdf2a885c54c84"
+          "sha256": "4f9e517f3deee3109f20923558fe63960ee8c569da055bd062b0c34b46bb8b60"
         },
         {
           "path": "docs/SURVIVAL.md",
@@ -522,11 +522,11 @@
         },
         {
           "path": "starstone_bp/blocks/spike_trap.json",
-          "sha256": "a10aa711b4b9e3f0547e7e061bd5c5e99f386cd699db46fc6f71f80d6a0a3941"
+          "sha256": "c80dc69e3939924ff30d65c26154996315e833f6015b5798e2f44a50a44740bb"
         },
         {
           "path": "starstone_bp/scripts/timedDevices.js",
-          "sha256": "10c55384fd376d41f4a92efb75beea9f1bdc84f81d94f84b9a2eb164f7b8da7d"
+          "sha256": "67696059133ae55cbfbb29de993ab062ed1c3ba1a56acb59233333dd37e1bbd1"
         },
         {
           "path": "starstone_bp/scripts/damageStep.js",
@@ -565,7 +565,7 @@
       "evidence": [
         {
           "path": "docs/DESIGN.md",
-          "sha256": "c86f24d8f36b0445e99daf674ca2dc25cd14facf98b0624763fdf2a885c54c84"
+          "sha256": "4f9e517f3deee3109f20923558fe63960ee8c569da055bd062b0c34b46bb8b60"
         },
         {
           "path": "docs/SURVIVAL.md",
@@ -573,7 +573,7 @@
         },
         {
           "path": "starstone_bp/blocks/flame_jet.json",
-          "sha256": "09c8f7d30e684b92b6d153bed057404e51f232488c2526f70c3391702e19dc5e"
+          "sha256": "dc41cba10af3fca366fc5255d6373c72346cff0f6a6098c51c5ee5d7c3a2e4dd"
         },
         {
           "path": "starstone_bp/recipes/flame_jet.json",
@@ -581,7 +581,7 @@
         },
         {
           "path": "starstone_bp/scripts/timedDevices.js",
-          "sha256": "10c55384fd376d41f4a92efb75beea9f1bdc84f81d94f84b9a2eb164f7b8da7d"
+          "sha256": "67696059133ae55cbfbb29de993ab062ed1c3ba1a56acb59233333dd37e1bbd1"
         },
         {
           "path": "starstone_bp/scripts/damageStep.js",
@@ -639,7 +639,7 @@
         },
         {
           "path": "starstone_bp/scripts/constants.js",
-          "sha256": "eaca33327fcf64e0f41de31450b85c1e5cbee0a587daafb04b7d1eddd4313f38"
+          "sha256": "0c45ecc6733d37d0f18bfdc566c176e367a696f9f944aa5060d9a50edc9ede3c"
         },
         {
           "path": "starstone_bp/scripts/cornerTopology.js",
@@ -651,7 +651,7 @@
         },
         {
           "path": "starstone_bp/scripts/electricalBlocks.js",
-          "sha256": "88f2ebf1761250e7abfab7c4055dbb82ede97e04e3ed9853d7446f3889dcb7cc"
+          "sha256": "6ea1d4819fc152b89fe4ed5309af6937703f66353f59cb571242c615ac95182d"
         },
         {
           "path": "starstone_bp/scripts/generatorComponent.js",
@@ -707,7 +707,7 @@
         },
         {
           "path": "starstone_bp/scripts/pistonController.js",
-          "sha256": "4b4741cdbb052de8eaeacf9116407b89746b975b93f77e026fd4cabed51c6dd9"
+          "sha256": "6e3eef8e8e41dcacadf764bd040bd29a26de56ae62a8e5b4bff4ccded642edf8"
         },
         {
           "path": "starstone_bp/scripts/portDirections.js",

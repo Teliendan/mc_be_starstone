@@ -116,15 +116,28 @@ export const STATE_SETTING = "starstone:setting";
 export const STATE_MOUNT = "starstone:mount";
 export const STATE_COLOR = "starstone:color";
 
-// The support face a surface element sits on, from its permutation: the block_face trait, or the face part of
-// a neon letter's mount ("up_north" -> "up", "east" -> "east"). Undefined when the block has neither.
+// Timed devices (Spike Trap, Flame Jet) take their direction from the native placement_direction trait, like a
+// piston (owner 2026-11-30): minecraft:facing_direction is the way the placing player looked, so the working
+// face, which points back at the player, is its opposite.
+export const STATE_FACING_DIRECTION = "minecraft:facing_direction";
+export const OPPOSITE_FACE = Object.freeze({ up: "down", down: "up", north: "south", south: "north", east: "west", west: "east" });
+export function frontFaceOf(permutation) {
+    let facing;
+    try { facing = permutation.getState(STATE_FACING_DIRECTION); } catch { return undefined; }
+    return OPPOSITE_FACE[facing];
+}
+
+// The face that orients a Starstone block, from its permutation: the block_face trait (the support face a surface
+// element sits on), the face part of a neon letter's mount ("up_north" -> "up", "east" -> "east"), or a timed
+// device's working face (frontFaceOf). Undefined when the block has none of them.
 export function mountFaceOf(permutation) {
     let face;
     try { face = permutation.getState(STATE_BLOCK_FACE); } catch { face = undefined; }
     if (face !== undefined) return face;
     let mount;
-    try { mount = permutation.getState(STATE_MOUNT); } catch { return undefined; }
-    return typeof mount === "string" ? mount.split("_")[0] : undefined;
+    try { mount = permutation.getState(STATE_MOUNT); } catch { mount = undefined; }
+    if (typeof mount === "string") return mount.split("_")[0];
+    return frontFaceOf(permutation);
 }
 
 // Conduit axis values. A surface element only gains a back contact when its

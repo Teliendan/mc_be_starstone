@@ -115,6 +115,9 @@ export function fixture() {
             cornerDefaults[id] ? cornerDefaults[id] :
             id === 'starstone:bridge' ? { 'minecraft:block_face': 'up', 'starstone:powered_ns': false, 'starstone:powered_ew': false } :
             id === 'starstone:conduit' ? { 'starstone:axis': 'y', 'starstone:powered': false } :
+            // Timed devices have no block_face: the native facing_direction carries the way the player looked.
+            id === 'starstone:spike_trap' || id === 'starstone:flame_jet' ?
+                { 'minecraft:facing_direction': 'down', 'starstone:setting': 0, 'starstone:powered': false } :
             // Neon letters have no block_face: their 12-value mount carries the face (constants.js mountFaceOf).
             id.startsWith('starstone:neon_') ? { 'starstone:mount': 'up_north', 'starstone:powered': false,
                 ...(id.endsWith('_dyed') ? { 'starstone:color': 'white' } : {}) } :

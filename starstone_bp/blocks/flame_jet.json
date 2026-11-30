@@ -7,9 +7,9 @@
         "category": "items"
       },
       "traits": {
-        "minecraft:placement_position": {
+        "minecraft:placement_direction": {
           "enabled_states": [
-            "minecraft:block_face"
+            "minecraft:facing_direction"
           ]
         }
       },
@@ -73,7 +73,7 @@
     },
     "permutations": [
       {
-        "condition": "query.block_state('minecraft:block_face') == 'down' && query.block_state('starstone:setting') == 0 && query.block_state('starstone:powered') == false",
+        "condition": "query.block_state('minecraft:facing_direction') == 'up' && query.block_state('starstone:setting') == 0 && query.block_state('starstone:powered') == false",
         "components": {
           "minecraft:material_instances": {
             "*": {
@@ -90,7 +90,7 @@
         }
       },
       {
-        "condition": "query.block_state('minecraft:block_face') == 'down' && query.block_state('starstone:setting') == 0 && query.block_state('starstone:powered') == true",
+        "condition": "query.block_state('minecraft:facing_direction') == 'up' && query.block_state('starstone:setting') == 0 && query.block_state('starstone:powered') == true",
         "components": {
           "minecraft:material_instances": {
             "*": {
@@ -107,7 +107,7 @@
         }
       },
       {
-        "condition": "query.block_state('minecraft:block_face') == 'down' && query.block_state('starstone:setting') == 1 && query.block_state('starstone:powered') == false",
+        "condition": "query.block_state('minecraft:facing_direction') == 'up' && query.block_state('starstone:setting') == 1 && query.block_state('starstone:powered') == false",
         "components": {
           "minecraft:material_instances": {
             "*": {
@@ -124,7 +124,7 @@
         }
       },
       {
-        "condition": "query.block_state('minecraft:block_face') == 'down' && query.block_state('starstone:setting') == 1 && query.block_state('starstone:powered') == true",
+        "condition": "query.block_state('minecraft:facing_direction') == 'up' && query.block_state('starstone:setting') == 1 && query.block_state('starstone:powered') == true",
         "components": {
           "minecraft:material_instances": {
             "*": {
@@ -141,7 +141,7 @@
         }
       },
       {
-        "condition": "query.block_state('minecraft:block_face') == 'down' && query.block_state('starstone:setting') == 2 && query.block_state('starstone:powered') == false",
+        "condition": "query.block_state('minecraft:facing_direction') == 'up' && query.block_state('starstone:setting') == 2 && query.block_state('starstone:powered') == false",
         "components": {
           "minecraft:material_instances": {
             "*": {
@@ -158,7 +158,7 @@
         }
       },
       {
-        "condition": "query.block_state('minecraft:block_face') == 'down' && query.block_state('starstone:setting') == 2 && query.block_state('starstone:powered') == true",
+        "condition": "query.block_state('minecraft:facing_direction') == 'up' && query.block_state('starstone:setting') == 2 && query.block_state('starstone:powered') == true",
         "components": {
           "minecraft:material_instances": {
             "*": {
@@ -175,7 +175,7 @@
         }
       },
       {
-        "condition": "query.block_state('minecraft:block_face') == 'down' && query.block_state('starstone:setting') == 3 && query.block_state('starstone:powered') == false",
+        "condition": "query.block_state('minecraft:facing_direction') == 'up' && query.block_state('starstone:setting') == 3 && query.block_state('starstone:powered') == false",
         "components": {
           "minecraft:material_instances": {
             "*": {
@@ -192,7 +192,7 @@
         }
       },
       {
-        "condition": "query.block_state('minecraft:block_face') == 'down' && query.block_state('starstone:setting') == 3 && query.block_state('starstone:powered') == true",
+        "condition": "query.block_state('minecraft:facing_direction') == 'up' && query.block_state('starstone:setting') == 3 && query.block_state('starstone:powered') == true",
         "components": {
           "minecraft:material_instances": {
             "*": {
@@ -209,7 +209,7 @@
         }
       },
       {
-        "condition": "query.block_state('minecraft:block_face') == 'down' && query.block_state('starstone:setting') == 4 && query.block_state('starstone:powered') == false",
+        "condition": "query.block_state('minecraft:facing_direction') == 'up' && query.block_state('starstone:setting') == 4 && query.block_state('starstone:powered') == false",
         "components": {
           "minecraft:material_instances": {
             "*": {
@@ -226,7 +226,7 @@
         }
       },
       {
-        "condition": "query.block_state('minecraft:block_face') == 'down' && query.block_state('starstone:setting') == 4 && query.block_state('starstone:powered') == true",
+        "condition": "query.block_state('minecraft:facing_direction') == 'up' && query.block_state('starstone:setting') == 4 && query.block_state('starstone:powered') == true",
         "components": {
           "minecraft:material_instances": {
             "*": {
@@ -243,7 +243,7 @@
         }
       },
       {
-        "condition": "query.block_state('minecraft:block_face') == 'down' && query.block_state('starstone:setting') == 5 && query.block_state('starstone:powered') == false",
+        "condition": "query.block_state('minecraft:facing_direction') == 'up' && query.block_state('starstone:setting') == 5 && query.block_state('starstone:powered') == false",
         "components": {
           "minecraft:material_instances": {
             "*": {
@@ -260,7 +260,7 @@
         }
       },
       {
-        "condition": "query.block_state('minecraft:block_face') == 'down' && query.block_state('starstone:setting') == 5 && query.block_state('starstone:powered') == true",
+        "condition": "query.block_state('minecraft:facing_direction') == 'up' && query.block_state('starstone:setting') == 5 && query.block_state('starstone:powered') == true",
         "components": {
           "minecraft:material_instances": {
             "*": {
@@ -277,7 +277,7 @@
         }
       },
       {
-        "condition": "query.block_state('minecraft:block_face') == 'up' && query.block_state('starstone:setting') == 0 && query.block_state('starstone:powered') == false",
+        "condition": "query.block_state('minecraft:facing_direction') == 'down' && query.block_state('starstone:setting') == 0 && query.block_state('starstone:powered') == false",
         "components": {
           "minecraft:material_instances": {
             "*": {
@@ -294,7 +294,7 @@
         }
       },
       {
-        "condition": "query.block_state('minecraft:block_face') == 'up' && query.block_state('starstone:setting') == 0 && query.block_state('starstone:powered') == true",
+        "condition": "query.block_state('minecraft:facing_direction') == 'down' && query.block_state('starstone:setting') == 0 && query.block_state('starstone:powered') == true",
         "components": {
           "minecraft:material_instances": {
             "*": {
@@ -311,7 +311,7 @@
         }
       },
       {
-        "condition": "query.block_state('minecraft:block_face') == 'up' && query.block_state('starstone:setting') == 1 && query.block_state('starstone:powered') == false",
+        "condition": "query.block_state('minecraft:facing_direction') == 'down' && query.block_state('starstone:setting') == 1 && query.block_state('starstone:powered') == false",
         "components": {
           "minecraft:material_instances": {
             "*": {
@@ -328,7 +328,7 @@
         }
       },
       {
-        "condition": "query.block_state('minecraft:block_face') == 'up' && query.block_state('starstone:setting') == 1 && query.block_state('starstone:powered') == true",
+        "condition": "query.block_state('minecraft:facing_direction') == 'down' && query.block_state('starstone:setting') == 1 && query.block_state('starstone:powered') == true",
         "components": {
           "minecraft:material_instances": {
             "*": {
@@ -345,7 +345,7 @@
         }
       },
       {
-        "condition": "query.block_state('minecraft:block_face') == 'up' && query.block_state('starstone:setting') == 2 && query.block_state('starstone:powered') == false",
+        "condition": "query.block_state('minecraft:facing_direction') == 'down' && query.block_state('starstone:setting') == 2 && query.block_state('starstone:powered') == false",
         "components": {
           "minecraft:material_instances": {
             "*": {
@@ -362,7 +362,7 @@
         }
       },
       {
-        "condition": "query.block_state('minecraft:block_face') == 'up' && query.block_state('starstone:setting') == 2 && query.block_state('starstone:powered') == true",
+        "condition": "query.block_state('minecraft:facing_direction') == 'down' && query.block_state('starstone:setting') == 2 && query.block_state('starstone:powered') == true",
         "components": {
           "minecraft:material_instances": {
             "*": {
@@ -379,7 +379,7 @@
         }
       },
       {
-        "condition": "query.block_state('minecraft:block_face') == 'up' && query.block_state('starstone:setting') == 3 && query.block_state('starstone:powered') == false",
+        "condition": "query.block_state('minecraft:facing_direction') == 'down' && query.block_state('starstone:setting') == 3 && query.block_state('starstone:powered') == false",
         "components": {
           "minecraft:material_instances": {
             "*": {
@@ -396,7 +396,7 @@
         }
       },
       {
-        "condition": "query.block_state('minecraft:block_face') == 'up' && query.block_state('starstone:setting') == 3 && query.block_state('starstone:powered') == true",
+        "condition": "query.block_state('minecraft:facing_direction') == 'down' && query.block_state('starstone:setting') == 3 && query.block_state('starstone:powered') == true",
         "components": {
           "minecraft:material_instances": {
             "*": {
@@ -413,7 +413,7 @@
         }
       },
       {
-        "condition": "query.block_state('minecraft:block_face') == 'up' && query.block_state('starstone:setting') == 4 && query.block_state('starstone:powered') == false",
+        "condition": "query.block_state('minecraft:facing_direction') == 'down' && query.block_state('starstone:setting') == 4 && query.block_state('starstone:powered') == false",
         "components": {
           "minecraft:material_instances": {
             "*": {
@@ -430,7 +430,7 @@
         }
       },
       {
-        "condition": "query.block_state('minecraft:block_face') == 'up' && query.block_state('starstone:setting') == 4 && query.block_state('starstone:powered') == true",
+        "condition": "query.block_state('minecraft:facing_direction') == 'down' && query.block_state('starstone:setting') == 4 && query.block_state('starstone:powered') == true",
         "components": {
           "minecraft:material_instances": {
             "*": {
@@ -447,7 +447,7 @@
         }
       },
       {
-        "condition": "query.block_state('minecraft:block_face') == 'up' && query.block_state('starstone:setting') == 5 && query.block_state('starstone:powered') == false",
+        "condition": "query.block_state('minecraft:facing_direction') == 'down' && query.block_state('starstone:setting') == 5 && query.block_state('starstone:powered') == false",
         "components": {
           "minecraft:material_instances": {
             "*": {
@@ -464,7 +464,7 @@
         }
       },
       {
-        "condition": "query.block_state('minecraft:block_face') == 'up' && query.block_state('starstone:setting') == 5 && query.block_state('starstone:powered') == true",
+        "condition": "query.block_state('minecraft:facing_direction') == 'down' && query.block_state('starstone:setting') == 5 && query.block_state('starstone:powered') == true",
         "components": {
           "minecraft:material_instances": {
             "*": {
@@ -481,7 +481,7 @@
         }
       },
       {
-        "condition": "query.block_state('minecraft:block_face') == 'north' && query.block_state('starstone:setting') == 0 && query.block_state('starstone:powered') == false",
+        "condition": "query.block_state('minecraft:facing_direction') == 'south' && query.block_state('starstone:setting') == 0 && query.block_state('starstone:powered') == false",
         "components": {
           "minecraft:material_instances": {
             "*": {
@@ -498,7 +498,7 @@
         }
       },
       {
-        "condition": "query.block_state('minecraft:block_face') == 'north' && query.block_state('starstone:setting') == 0 && query.block_state('starstone:powered') == true",
+        "condition": "query.block_state('minecraft:facing_direction') == 'south' && query.block_state('starstone:setting') == 0 && query.block_state('starstone:powered') == true",
         "components": {
           "minecraft:material_instances": {
             "*": {
@@ -515,7 +515,7 @@
         }
       },
       {
-        "condition": "query.block_state('minecraft:block_face') == 'north' && query.block_state('starstone:setting') == 1 && query.block_state('starstone:powered') == false",
+        "condition": "query.block_state('minecraft:facing_direction') == 'south' && query.block_state('starstone:setting') == 1 && query.block_state('starstone:powered') == false",
         "components": {
           "minecraft:material_instances": {
             "*": {
@@ -532,7 +532,7 @@
         }
       },
       {
-        "condition": "query.block_state('minecraft:block_face') == 'north' && query.block_state('starstone:setting') == 1 && query.block_state('starstone:powered') == true",
+        "condition": "query.block_state('minecraft:facing_direction') == 'south' && query.block_state('starstone:setting') == 1 && query.block_state('starstone:powered') == true",
         "components": {
           "minecraft:material_instances": {
             "*": {
@@ -549,7 +549,7 @@
         }
       },
       {
-        "condition": "query.block_state('minecraft:block_face') == 'north' && query.block_state('starstone:setting') == 2 && query.block_state('starstone:powered') == false",
+        "condition": "query.block_state('minecraft:facing_direction') == 'south' && query.block_state('starstone:setting') == 2 && query.block_state('starstone:powered') == false",
         "components": {
           "minecraft:material_instances": {
             "*": {
@@ -566,7 +566,7 @@
         }
       },
       {
-        "condition": "query.block_state('minecraft:block_face') == 'north' && query.block_state('starstone:setting') == 2 && query.block_state('starstone:powered') == true",
+        "condition": "query.block_state('minecraft:facing_direction') == 'south' && query.block_state('starstone:setting') == 2 && query.block_state('starstone:powered') == true",
         "components": {
           "minecraft:material_instances": {
             "*": {
@@ -583,7 +583,7 @@
         }
       },
       {
-        "condition": "query.block_state('minecraft:block_face') == 'north' && query.block_state('starstone:setting') == 3 && query.block_state('starstone:powered') == false",
+        "condition": "query.block_state('minecraft:facing_direction') == 'south' && query.block_state('starstone:setting') == 3 && query.block_state('starstone:powered') == false",
         "components": {
           "minecraft:material_instances": {
             "*": {
@@ -600,7 +600,7 @@
         }
       },
       {
-        "condition": "query.block_state('minecraft:block_face') == 'north' && query.block_state('starstone:setting') == 3 && query.block_state('starstone:powered') == true",
+        "condition": "query.block_state('minecraft:facing_direction') == 'south' && query.block_state('starstone:setting') == 3 && query.block_state('starstone:powered') == true",
         "components": {
           "minecraft:material_instances": {
             "*": {
@@ -617,7 +617,7 @@
         }
       },
       {
-        "condition": "query.block_state('minecraft:block_face') == 'north' && query.block_state('starstone:setting') == 4 && query.block_state('starstone:powered') == false",
+        "condition": "query.block_state('minecraft:facing_direction') == 'south' && query.block_state('starstone:setting') == 4 && query.block_state('starstone:powered') == false",
         "components": {
           "minecraft:material_instances": {
             "*": {
@@ -634,7 +634,7 @@
         }
       },
       {
-        "condition": "query.block_state('minecraft:block_face') == 'north' && query.block_state('starstone:setting') == 4 && query.block_state('starstone:powered') == true",
+        "condition": "query.block_state('minecraft:facing_direction') == 'south' && query.block_state('starstone:setting') == 4 && query.block_state('starstone:powered') == true",
         "components": {
           "minecraft:material_instances": {
             "*": {
@@ -651,7 +651,7 @@
         }
       },
       {
-        "condition": "query.block_state('minecraft:block_face') == 'north' && query.block_state('starstone:setting') == 5 && query.block_state('starstone:powered') == false",
+        "condition": "query.block_state('minecraft:facing_direction') == 'south' && query.block_state('starstone:setting') == 5 && query.block_state('starstone:powered') == false",
         "components": {
           "minecraft:material_instances": {
             "*": {
@@ -668,7 +668,7 @@
         }
       },
       {
-        "condition": "query.block_state('minecraft:block_face') == 'north' && query.block_state('starstone:setting') == 5 && query.block_state('starstone:powered') == true",
+        "condition": "query.block_state('minecraft:facing_direction') == 'south' && query.block_state('starstone:setting') == 5 && query.block_state('starstone:powered') == true",
         "components": {
           "minecraft:material_instances": {
             "*": {
@@ -685,7 +685,7 @@
         }
       },
       {
-        "condition": "query.block_state('minecraft:block_face') == 'south' && query.block_state('starstone:setting') == 0 && query.block_state('starstone:powered') == false",
+        "condition": "query.block_state('minecraft:facing_direction') == 'north' && query.block_state('starstone:setting') == 0 && query.block_state('starstone:powered') == false",
         "components": {
           "minecraft:material_instances": {
             "*": {
@@ -702,7 +702,7 @@
         }
       },
       {
-        "condition": "query.block_state('minecraft:block_face') == 'south' && query.block_state('starstone:setting') == 0 && query.block_state('starstone:powered') == true",
+        "condition": "query.block_state('minecraft:facing_direction') == 'north' && query.block_state('starstone:setting') == 0 && query.block_state('starstone:powered') == true",
         "components": {
           "minecraft:material_instances": {
             "*": {
@@ -719,7 +719,7 @@
         }
       },
       {
-        "condition": "query.block_state('minecraft:block_face') == 'south' && query.block_state('starstone:setting') == 1 && query.block_state('starstone:powered') == false",
+        "condition": "query.block_state('minecraft:facing_direction') == 'north' && query.block_state('starstone:setting') == 1 && query.block_state('starstone:powered') == false",
         "components": {
           "minecraft:material_instances": {
             "*": {
@@ -736,7 +736,7 @@
         }
       },
       {
-        "condition": "query.block_state('minecraft:block_face') == 'south' && query.block_state('starstone:setting') == 1 && query.block_state('starstone:powered') == true",
+        "condition": "query.block_state('minecraft:facing_direction') == 'north' && query.block_state('starstone:setting') == 1 && query.block_state('starstone:powered') == true",
         "components": {
           "minecraft:material_instances": {
             "*": {
@@ -753,7 +753,7 @@
         }
       },
       {
-        "condition": "query.block_state('minecraft:block_face') == 'south' && query.block_state('starstone:setting') == 2 && query.block_state('starstone:powered') == false",
+        "condition": "query.block_state('minecraft:facing_direction') == 'north' && query.block_state('starstone:setting') == 2 && query.block_state('starstone:powered') == false",
         "components": {
           "minecraft:material_instances": {
             "*": {
@@ -770,7 +770,7 @@
         }
       },
       {
-        "condition": "query.block_state('minecraft:block_face') == 'south' && query.block_state('starstone:setting') == 2 && query.block_state('starstone:powered') == true",
+        "condition": "query.block_state('minecraft:facing_direction') == 'north' && query.block_state('starstone:setting') == 2 && query.block_state('starstone:powered') == true",
         "components": {
           "minecraft:material_instances": {
             "*": {
@@ -787,7 +787,7 @@
         }
       },
       {
-        "condition": "query.block_state('minecraft:block_face') == 'south' && query.block_state('starstone:setting') == 3 && query.block_state('starstone:powered') == false",
+        "condition": "query.block_state('minecraft:facing_direction') == 'north' && query.block_state('starstone:setting') == 3 && query.block_state('starstone:powered') == false",
         "components": {
           "minecraft:material_instances": {
             "*": {
@@ -804,7 +804,7 @@
         }
       },
       {
-        "condition": "query.block_state('minecraft:block_face') == 'south' && query.block_state('starstone:setting') == 3 && query.block_state('starstone:powered') == true",
+        "condition": "query.block_state('minecraft:facing_direction') == 'north' && query.block_state('starstone:setting') == 3 && query.block_state('starstone:powered') == true",
         "components": {
           "minecraft:material_instances": {
             "*": {
@@ -821,7 +821,7 @@
         }
       },
       {
-        "condition": "query.block_state('minecraft:block_face') == 'south' && query.block_state('starstone:setting') == 4 && query.block_state('starstone:powered') == false",
+        "condition": "query.block_state('minecraft:facing_direction') == 'north' && query.block_state('starstone:setting') == 4 && query.block_state('starstone:powered') == false",
         "components": {
           "minecraft:material_instances": {
             "*": {
@@ -838,7 +838,7 @@
         }
       },
       {
-        "condition": "query.block_state('minecraft:block_face') == 'south' && query.block_state('starstone:setting') == 4 && query.block_state('starstone:powered') == true",
+        "condition": "query.block_state('minecraft:facing_direction') == 'north' && query.block_state('starstone:setting') == 4 && query.block_state('starstone:powered') == true",
         "components": {
           "minecraft:material_instances": {
             "*": {
@@ -855,7 +855,7 @@
         }
       },
       {
-        "condition": "query.block_state('minecraft:block_face') == 'south' && query.block_state('starstone:setting') == 5 && query.block_state('starstone:powered') == false",
+        "condition": "query.block_state('minecraft:facing_direction') == 'north' && query.block_state('starstone:setting') == 5 && query.block_state('starstone:powered') == false",
         "components": {
           "minecraft:material_instances": {
             "*": {
@@ -872,7 +872,7 @@
         }
       },
       {
-        "condition": "query.block_state('minecraft:block_face') == 'south' && query.block_state('starstone:setting') == 5 && query.block_state('starstone:powered') == true",
+        "condition": "query.block_state('minecraft:facing_direction') == 'north' && query.block_state('starstone:setting') == 5 && query.block_state('starstone:powered') == true",
         "components": {
           "minecraft:material_instances": {
             "*": {
@@ -889,7 +889,7 @@
         }
       },
       {
-        "condition": "query.block_state('minecraft:block_face') == 'west' && query.block_state('starstone:setting') == 0 && query.block_state('starstone:powered') == false",
+        "condition": "query.block_state('minecraft:facing_direction') == 'east' && query.block_state('starstone:setting') == 0 && query.block_state('starstone:powered') == false",
         "components": {
           "minecraft:material_instances": {
             "*": {
@@ -906,7 +906,7 @@
         }
       },
       {
-        "condition": "query.block_state('minecraft:block_face') == 'west' && query.block_state('starstone:setting') == 0 && query.block_state('starstone:powered') == true",
+        "condition": "query.block_state('minecraft:facing_direction') == 'east' && query.block_state('starstone:setting') == 0 && query.block_state('starstone:powered') == true",
         "components": {
           "minecraft:material_instances": {
             "*": {
@@ -923,7 +923,7 @@
         }
       },
       {
-        "condition": "query.block_state('minecraft:block_face') == 'west' && query.block_state('starstone:setting') == 1 && query.block_state('starstone:powered') == false",
+        "condition": "query.block_state('minecraft:facing_direction') == 'east' && query.block_state('starstone:setting') == 1 && query.block_state('starstone:powered') == false",
         "components": {
           "minecraft:material_instances": {
             "*": {
@@ -940,7 +940,7 @@
         }
       },
       {
-        "condition": "query.block_state('minecraft:block_face') == 'west' && query.block_state('starstone:setting') == 1 && query.block_state('starstone:powered') == true",
+        "condition": "query.block_state('minecraft:facing_direction') == 'east' && query.block_state('starstone:setting') == 1 && query.block_state('starstone:powered') == true",
         "components": {
           "minecraft:material_instances": {
             "*": {
@@ -957,7 +957,7 @@
         }
       },
       {
-        "condition": "query.block_state('minecraft:block_face') == 'west' && query.block_state('starstone:setting') == 2 && query.block_state('starstone:powered') == false",
+        "condition": "query.block_state('minecraft:facing_direction') == 'east' && query.block_state('starstone:setting') == 2 && query.block_state('starstone:powered') == false",
         "components": {
           "minecraft:material_instances": {
             "*": {
@@ -974,7 +974,7 @@
         }
       },
       {
-        "condition": "query.block_state('minecraft:block_face') == 'west' && query.block_state('starstone:setting') == 2 && query.block_state('starstone:powered') == true",
+        "condition": "query.block_state('minecraft:facing_direction') == 'east' && query.block_state('starstone:setting') == 2 && query.block_state('starstone:powered') == true",
         "components": {
           "minecraft:material_instances": {
             "*": {
@@ -991,7 +991,7 @@
         }
       },
       {
-        "condition": "query.block_state('minecraft:block_face') == 'west' && query.block_state('starstone:setting') == 3 && query.block_state('starstone:powered') == false",
+        "condition": "query.block_state('minecraft:facing_direction') == 'east' && query.block_state('starstone:setting') == 3 && query.block_state('starstone:powered') == false",
         "components": {
           "minecraft:material_instances": {
             "*": {
@@ -1008,7 +1008,7 @@
         }
       },
       {
-        "condition": "query.block_state('minecraft:block_face') == 'west' && query.block_state('starstone:setting') == 3 && query.block_state('starstone:powered') == true",
+        "condition": "query.block_state('minecraft:facing_direction') == 'east' && query.block_state('starstone:setting') == 3 && query.block_state('starstone:powered') == true",
         "components": {
           "minecraft:material_instances": {
             "*": {
@@ -1025,7 +1025,7 @@
         }
       },
       {
-        "condition": "query.block_state('minecraft:block_face') == 'west' && query.block_state('starstone:setting') == 4 && query.block_state('starstone:powered') == false",
+        "condition": "query.block_state('minecraft:facing_direction') == 'east' && query.block_state('starstone:setting') == 4 && query.block_state('starstone:powered') == false",
         "components": {
           "minecraft:material_instances": {
             "*": {
@@ -1042,7 +1042,7 @@
         }
       },
       {
-        "condition": "query.block_state('minecraft:block_face') == 'west' && query.block_state('starstone:setting') == 4 && query.block_state('starstone:powered') == true",
+        "condition": "query.block_state('minecraft:facing_direction') == 'east' && query.block_state('starstone:setting') == 4 && query.block_state('starstone:powered') == true",
         "components": {
           "minecraft:material_instances": {
             "*": {
@@ -1059,7 +1059,7 @@
         }
       },
       {
-        "condition": "query.block_state('minecraft:block_face') == 'west' && query.block_state('starstone:setting') == 5 && query.block_state('starstone:powered') == false",
+        "condition": "query.block_state('minecraft:facing_direction') == 'east' && query.block_state('starstone:setting') == 5 && query.block_state('starstone:powered') == false",
         "components": {
           "minecraft:material_instances": {
             "*": {
@@ -1076,7 +1076,7 @@
         }
       },
       {
-        "condition": "query.block_state('minecraft:block_face') == 'west' && query.block_state('starstone:setting') == 5 && query.block_state('starstone:powered') == true",
+        "condition": "query.block_state('minecraft:facing_direction') == 'east' && query.block_state('starstone:setting') == 5 && query.block_state('starstone:powered') == true",
         "components": {
           "minecraft:material_instances": {
             "*": {
@@ -1093,7 +1093,7 @@
         }
       },
       {
-        "condition": "query.block_state('minecraft:block_face') == 'east' && query.block_state('starstone:setting') == 0 && query.block_state('starstone:powered') == false",
+        "condition": "query.block_state('minecraft:facing_direction') == 'west' && query.block_state('starstone:setting') == 0 && query.block_state('starstone:powered') == false",
         "components": {
           "minecraft:material_instances": {
             "*": {
@@ -1110,7 +1110,7 @@
         }
       },
       {
-        "condition": "query.block_state('minecraft:block_face') == 'east' && query.block_state('starstone:setting') == 0 && query.block_state('starstone:powered') == true",
+        "condition": "query.block_state('minecraft:facing_direction') == 'west' && query.block_state('starstone:setting') == 0 && query.block_state('starstone:powered') == true",
         "components": {
           "minecraft:material_instances": {
             "*": {
@@ -1127,7 +1127,7 @@
         }
       },
       {
-        "condition": "query.block_state('minecraft:block_face') == 'east' && query.block_state('starstone:setting') == 1 && query.block_state('starstone:powered') == false",
+        "condition": "query.block_state('minecraft:facing_direction') == 'west' && query.block_state('starstone:setting') == 1 && query.block_state('starstone:powered') == false",
         "components": {
           "minecraft:material_instances": {
             "*": {
@@ -1144,7 +1144,7 @@
         }
       },
       {
-        "condition": "query.block_state('minecraft:block_face') == 'east' && query.block_state('starstone:setting') == 1 && query.block_state('starstone:powered') == true",
+        "condition": "query.block_state('minecraft:facing_direction') == 'west' && query.block_state('starstone:setting') == 1 && query.block_state('starstone:powered') == true",
         "components": {
           "minecraft:material_instances": {
             "*": {
@@ -1161,7 +1161,7 @@
         }
       },
       {
-        "condition": "query.block_state('minecraft:block_face') == 'east' && query.block_state('starstone:setting') == 2 && query.block_state('starstone:powered') == false",
+        "condition": "query.block_state('minecraft:facing_direction') == 'west' && query.block_state('starstone:setting') == 2 && query.block_state('starstone:powered') == false",
         "components": {
           "minecraft:material_instances": {
             "*": {
@@ -1178,7 +1178,7 @@
         }
       },
       {
-        "condition": "query.block_state('minecraft:block_face') == 'east' && query.block_state('starstone:setting') == 2 && query.block_state('starstone:powered') == true",
+        "condition": "query.block_state('minecraft:facing_direction') == 'west' && query.block_state('starstone:setting') == 2 && query.block_state('starstone:powered') == true",
         "components": {
           "minecraft:material_instances": {
             "*": {
@@ -1195,7 +1195,7 @@
         }
       },
       {
-        "condition": "query.block_state('minecraft:block_face') == 'east' && query.block_state('starstone:setting') == 3 && query.block_state('starstone:powered') == false",
+        "condition": "query.block_state('minecraft:facing_direction') == 'west' && query.block_state('starstone:setting') == 3 && query.block_state('starstone:powered') == false",
         "components": {
           "minecraft:material_instances": {
             "*": {
@@ -1212,7 +1212,7 @@
         }
       },
       {
-        "condition": "query.block_state('minecraft:block_face') == 'east' && query.block_state('starstone:setting') == 3 && query.block_state('starstone:powered') == true",
+        "condition": "query.block_state('minecraft:facing_direction') == 'west' && query.block_state('starstone:setting') == 3 && query.block_state('starstone:powered') == true",
         "components": {
           "minecraft:material_instances": {
             "*": {
@@ -1229,7 +1229,7 @@
         }
       },
       {
-        "condition": "query.block_state('minecraft:block_face') == 'east' && query.block_state('starstone:setting') == 4 && query.block_state('starstone:powered') == false",
+        "condition": "query.block_state('minecraft:facing_direction') == 'west' && query.block_state('starstone:setting') == 4 && query.block_state('starstone:powered') == false",
         "components": {
           "minecraft:material_instances": {
             "*": {
@@ -1246,7 +1246,7 @@
         }
       },
       {
-        "condition": "query.block_state('minecraft:block_face') == 'east' && query.block_state('starstone:setting') == 4 && query.block_state('starstone:powered') == true",
+        "condition": "query.block_state('minecraft:facing_direction') == 'west' && query.block_state('starstone:setting') == 4 && query.block_state('starstone:powered') == true",
         "components": {
           "minecraft:material_instances": {
             "*": {
@@ -1263,7 +1263,7 @@
         }
       },
       {
-        "condition": "query.block_state('minecraft:block_face') == 'east' && query.block_state('starstone:setting') == 5 && query.block_state('starstone:powered') == false",
+        "condition": "query.block_state('minecraft:facing_direction') == 'west' && query.block_state('starstone:setting') == 5 && query.block_state('starstone:powered') == false",
         "components": {
           "minecraft:material_instances": {
             "*": {
@@ -1280,7 +1280,7 @@
         }
       },
       {
-        "condition": "query.block_state('minecraft:block_face') == 'east' && query.block_state('starstone:setting') == 5 && query.block_state('starstone:powered') == true",
+        "condition": "query.block_state('minecraft:facing_direction') == 'west' && query.block_state('starstone:setting') == 5 && query.block_state('starstone:powered') == true",
         "components": {
           "minecraft:material_instances": {
             "*": {

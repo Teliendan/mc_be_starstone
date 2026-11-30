@@ -73,7 +73,7 @@ assert.deepEqual(wrapFaces(d).length, 6, 'wraps every edge like the generator');
 
 const f = fixture(); f.dim.id = 'test:spike-trap';
 const source = f.put('starstone:generator', 0, 1, 0);
-const trap = f.put('starstone:spike_trap', 1, 1, 0, { 'minecraft:block_face': 'east', 'starstone:setting': 0 });
+const trap = f.put('starstone:spike_trap', 1, 1, 0, { 'minecraft:facing_direction': 'west', 'starstone:setting': 0 });
 assert.equal(descriptorForBlock(trap).kind, 'machine');
 f.put('minecraft:stone', 2, 0, 0);
 f.put('starstone:cable', 2, 1, 0, { 'minecraft:block_face': 'up', 'starstone:connections': 8 });  // floor cable in front
@@ -92,7 +92,7 @@ assert.ok(!live.nodes.has(ref(2, 1, 0)), 'a cable in front of the working face d
 // A device mounted ON the working face gets no back contact.
 const g = fixture(); g.dim.id = 'test:spike-trap-front';
 const gen2 = g.put('starstone:generator', 0, 1, 0);
-g.put('starstone:spike_trap', 1, 1, 0, { 'minecraft:block_face': 'east', 'starstone:setting': 0 });
+g.put('starstone:spike_trap', 1, 1, 0, { 'minecraft:facing_direction': 'west', 'starstone:setting': 0 });
 g.put('starstone:lamp', 2, 1, 0, { 'minecraft:block_face': 'east' });
 promise = discoverNetwork(gen2);
 await drain();
@@ -103,7 +103,7 @@ assert.ok(!live.nodes.has(`${g.dim.id}|2|1|0#main`), 'a lamp on the working face
 // The trap facing the generator takes no power from it.
 const h = fixture(); h.dim.id = 'test:spike-trap-facing';
 const gen3 = h.put('starstone:generator', 0, 1, 0);
-h.put('starstone:spike_trap', 1, 1, 0, { 'minecraft:block_face': 'west', 'starstone:setting': 0 });
+h.put('starstone:spike_trap', 1, 1, 0, { 'minecraft:facing_direction': 'east', 'starstone:setting': 0 });
 promise = discoverNetwork(gen3);
 await drain();
 live = await promise;
