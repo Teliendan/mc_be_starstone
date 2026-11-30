@@ -150,6 +150,8 @@ results); final commits `ab8724f`..`ba5d502`.
 ### Spike Trap
 
 - Full block; the working face is the clicked face (`minecraft:block_face`, placement_position trait).
+  It stands on its own: the clicked block is no support, and breaking it leaves the trap (owner 2026-11-30;
+  `describePistonBlock` skips `MACHINE_IDS`, regression in `piston.test.mjs`).
   Network kind `machine`: a full-cube consumer with contacts on the five other faces and edge wraps
   on all six, like the generator (a cable along the wall the trap is set in joins it at the edge).
   No direct contact through the working face and no back contact for a device mounted on it.

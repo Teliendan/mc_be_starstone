@@ -3,7 +3,7 @@
 // after the engine has finished moving blocks.
 import { system, world } from "@minecraft/server";
 import { createSupportMotionService } from "./support_motion_service.js";
-import { KIND_BY_ID, GENERATOR_ID, CONDUIT_ID, INNER_CORNER_IDS } from "./constants.js";
+import { KIND_BY_ID, GENERATOR_ID, CONDUIT_ID, INNER_CORNER_IDS, MACHINE_IDS } from "./constants.js";
 import { innerSupports, pairFromPermutation } from "./innerCorner.js";
 import { mountFace, isFaceSupportValid } from "./support.js";
 import { supportOffset } from "./surfaceFrame.js";
@@ -26,6 +26,9 @@ export function readPistonBlock(dimension, position) {
 }
 export function describePistonBlock(block) {
     if (!block?.isValid || !KIND_BY_ID[block.typeId]) return undefined;
+    // Timed devices are free-standing full blocks: their block_face is the working face, not a mount,
+    // and native "immovable" keeps pistons off them, so there is no support or motion to track.
+    if (MACHINE_IDS.has(block.typeId)) return undefined;
     if (block.typeId === GENERATOR_ID || block.typeId === CONDUIT_ID) {
         return { identity: block.typeId, supports: [], movable: true };
     }

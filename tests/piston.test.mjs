@@ -163,3 +163,17 @@ assert.equal(definitions.get('starstone:piston_support').onTick,undefined);
     assert.equal(f.commands.filter(c=>c.includes('setblock 0 0 0 air destroy')).length,1);
 }
 console.log('pistons: original support, tick ordering, real network teardown/migration, chunk snapshots, cube states, chains, inner corners and unknown support passed');
+
+// Timed devices are free-standing full blocks: block_face is the working face, not a mount.
+// Breaking the block behind a trap must leave it in place (owner report 2026-11-30).
+for (const id of ['spike_trap','flame_jet']) {
+    const f=setup();
+    const trap=f.put(`starstone:${id}`,0,0,0,{'minecraft:block_face':'east','starstone:setting':0});
+    const wall=f.put('minecraft:stone',-1,0,0);
+    for (const callback of globalThis.__mcWorldSubscribers.playerPlaceBlock || []) callback({block:trap, dimension:f.dim});
+    f.store.delete('-1,0,0');
+    for (const callback of globalThis.__mcWorldSubscribers.playerBreakBlock || []) callback({block:wall, dimension:f.dim, brokenBlockPermutation:wall.permutation});
+    await drain();
+    assert.equal(f.dim.getBlock(trap.location).typeId,`starstone:${id}`,`${id}: survives losing the block behind it`);
+    assert.equal(f.commands.filter(c=>c.includes('setblock 0 0 0')).length,0,`${id}: no support drop`);
+}
