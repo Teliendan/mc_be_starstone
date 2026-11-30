@@ -7,7 +7,7 @@
       },
       {
         "path": "docs/VANILLA_PARITY.md",
-        "sha256": "406116130f3b7a7caeb0b44a4965ad4507c94b1aba8423d0c4d733a7b095dbfa"
+        "sha256": "33539a136ec953502491e04d3f49b7558a95f018653831a1f9347ed4f89e7134"
       },
       {
         "path": "starstone_bp/scripts/blockKeys.js",
@@ -150,7 +150,7 @@
       },
       {
         "path": "docs/VANILLA_PARITY.md",
-        "sha256": "406116130f3b7a7caeb0b44a4965ad4507c94b1aba8423d0c4d733a7b095dbfa"
+        "sha256": "33539a136ec953502491e04d3f49b7558a95f018653831a1f9347ed4f89e7134"
       },
       {
         "path": "starstone_bp/blocks/ore.json",

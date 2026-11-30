@@ -81,7 +81,7 @@ blocks and items use their normal IDs (`starstone:generator`, `starstone:dust`).
   holding or losing power does nothing. The last seen power is the block state
   `starstone:redstone_powered`, so it survives reloads and pistons and repeats are no edge. Placement
   adopts the power it finds (`getRedstonePower()` in `onPlace`) instead of flipping, so a placed
-  generator stays enabled. A redstone flip clears that generator's kill credit (redstone carries no
+  generator stays enabled; a piston push into power does not flip it either (owner in game 2026-11-30). A redstone flip clears that generator's kill credit (redstone carries no
   player). Any active source powers its whole
   connected component. Besides its six faces it wraps every outside edge of its cube to a
   one-face device or inner-corner face, exactly as a lamp in its cell would (a generator on a

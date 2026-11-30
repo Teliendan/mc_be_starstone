@@ -3,7 +3,7 @@
     "evidence": [
       {
         "path": "docs/DESIGN.md",
-        "sha256": "4f9e517f3deee3109f20923558fe63960ee8c569da055bd062b0c34b46bb8b60"
+        "sha256": "af74e478cfda4e1e20553419fd9419bff4d73fb3e5971727d4f8a943d458b167"
       },
       {
         "path": "docs/SURVIVAL.md",
@@ -11,7 +11,7 @@
       },
       {
         "path": "docs/VANILLA_PARITY.md",
-        "sha256": "406116130f3b7a7caeb0b44a4965ad4507c94b1aba8423d0c4d733a7b095dbfa"
+        "sha256": "33539a136ec953502491e04d3f49b7558a95f018653831a1f9347ed4f89e7134"
       },
       {
         "path": "starstone_bp/blocks/cable.json",
@@ -34,7 +34,7 @@
       },
       {
         "path": "docs/VANILLA_PARITY.md",
-        "sha256": "406116130f3b7a7caeb0b44a4965ad4507c94b1aba8423d0c4d733a7b095dbfa"
+        "sha256": "33539a136ec953502491e04d3f49b7558a95f018653831a1f9347ed4f89e7134"
       },
       {
         "path": "starstone_bp/items/compressed_dust.json",
@@ -53,7 +53,7 @@
       },
       {
         "path": "docs/VANILLA_PARITY.md",
-        "sha256": "406116130f3b7a7caeb0b44a4965ad4507c94b1aba8423d0c4d733a7b095dbfa"
+        "sha256": "33539a136ec953502491e04d3f49b7558a95f018653831a1f9347ed4f89e7134"
       },
       {
         "path": "starstone_bp/items/crystal.json",
@@ -72,7 +72,7 @@
       },
       {
         "path": "docs/VANILLA_PARITY.md",
-        "sha256": "406116130f3b7a7caeb0b44a4965ad4507c94b1aba8423d0c4d733a7b095dbfa"
+        "sha256": "33539a136ec953502491e04d3f49b7558a95f018653831a1f9347ed4f89e7134"
       },
       {
         "path": "starstone_bp/items/dust.json",
@@ -87,7 +87,7 @@
     "evidence": [
       {
         "path": "docs/DESIGN.md",
-        "sha256": "4f9e517f3deee3109f20923558fe63960ee8c569da055bd062b0c34b46bb8b60"
+        "sha256": "af74e478cfda4e1e20553419fd9419bff4d73fb3e5971727d4f8a943d458b167"
       },
       {
         "path": "docs/SURVIVAL.md",
@@ -95,7 +95,7 @@
       },
       {
         "path": "docs/VANILLA_PARITY.md",
-        "sha256": "406116130f3b7a7caeb0b44a4965ad4507c94b1aba8423d0c4d733a7b095dbfa"
+        "sha256": "33539a136ec953502491e04d3f49b7558a95f018653831a1f9347ed4f89e7134"
       },
       {
         "path": "starstone_bp/blocks/inner_corner.json",
@@ -114,7 +114,7 @@
     "evidence": [
       {
         "path": "docs/DESIGN.md",
-        "sha256": "4f9e517f3deee3109f20923558fe63960ee8c569da055bd062b0c34b46bb8b60"
+        "sha256": "af74e478cfda4e1e20553419fd9419bff4d73fb3e5971727d4f8a943d458b167"
       },
       {
         "path": "docs/SURVIVAL.md",
@@ -122,7 +122,7 @@
       },
       {
         "path": "docs/VANILLA_PARITY.md",
-        "sha256": "406116130f3b7a7caeb0b44a4965ad4507c94b1aba8423d0c4d733a7b095dbfa"
+        "sha256": "33539a136ec953502491e04d3f49b7558a95f018653831a1f9347ed4f89e7134"
       },
       {
         "path": "starstone_bp/blocks/bridge.json",
@@ -137,7 +137,7 @@
     "evidence": [
       {
         "path": "docs/DESIGN.md",
-        "sha256": "4f9e517f3deee3109f20923558fe63960ee8c569da055bd062b0c34b46bb8b60"
+        "sha256": "af74e478cfda4e1e20553419fd9419bff4d73fb3e5971727d4f8a943d458b167"
       },
       {
         "path": "docs/SURVIVAL.md",
@@ -145,7 +145,7 @@
       },
       {
         "path": "docs/VANILLA_PARITY.md",
-        "sha256": "406116130f3b7a7caeb0b44a4965ad4507c94b1aba8423d0c4d733a7b095dbfa"
+        "sha256": "33539a136ec953502491e04d3f49b7558a95f018653831a1f9347ed4f89e7134"
       },
       {
         "path": "starstone_bp/blocks/conduit.json",
@@ -168,7 +168,7 @@
     "evidence": [
       {
         "path": "docs/DESIGN.md",
-        "sha256": "4f9e517f3deee3109f20923558fe63960ee8c569da055bd062b0c34b46bb8b60"
+        "sha256": "af74e478cfda4e1e20553419fd9419bff4d73fb3e5971727d4f8a943d458b167"
       },
       {
         "path": "docs/SURVIVAL.md",
@@ -176,7 +176,7 @@
       },
       {
         "path": "docs/VANILLA_PARITY.md",
-        "sha256": "406116130f3b7a7caeb0b44a4965ad4507c94b1aba8423d0c4d733a7b095dbfa"
+        "sha256": "33539a136ec953502491e04d3f49b7558a95f018653831a1f9347ed4f89e7134"
       },
       {
         "path": "starstone_bp/blocks/generator.json",
@@ -199,7 +199,7 @@
     "evidence": [
       {
         "path": "docs/DESIGN.md",
-        "sha256": "4f9e517f3deee3109f20923558fe63960ee8c569da055bd062b0c34b46bb8b60"
+        "sha256": "af74e478cfda4e1e20553419fd9419bff4d73fb3e5971727d4f8a943d458b167"
       },
       {
         "path": "docs/SURVIVAL.md",
@@ -207,7 +207,7 @@
       },
       {
         "path": "docs/VANILLA_PARITY.md",
-        "sha256": "406116130f3b7a7caeb0b44a4965ad4507c94b1aba8423d0c4d733a7b095dbfa"
+        "sha256": "33539a136ec953502491e04d3f49b7558a95f018653831a1f9347ed4f89e7134"
       },
       {
         "path": "starstone_bp/blocks/lamp.json",
@@ -226,7 +226,7 @@
       },
       {
         "path": "docs/VANILLA_PARITY.md",
-        "sha256": "406116130f3b7a7caeb0b44a4965ad4507c94b1aba8423d0c4d733a7b095dbfa"
+        "sha256": "33539a136ec953502491e04d3f49b7558a95f018653831a1f9347ed4f89e7134"
       },
       {
         "path": "starstone_bp/blocks/ore.json",
@@ -241,7 +241,7 @@
     "evidence": [
       {
         "path": "docs/DESIGN.md",
-        "sha256": "4f9e517f3deee3109f20923558fe63960ee8c569da055bd062b0c34b46bb8b60"
+        "sha256": "af74e478cfda4e1e20553419fd9419bff4d73fb3e5971727d4f8a943d458b167"
       },
       {
         "path": "docs/SURVIVAL.md",
@@ -249,7 +249,7 @@
       },
       {
         "path": "docs/VANILLA_PARITY.md",
-        "sha256": "406116130f3b7a7caeb0b44a4965ad4507c94b1aba8423d0c4d733a7b095dbfa"
+        "sha256": "33539a136ec953502491e04d3f49b7558a95f018653831a1f9347ed4f89e7134"
       },
       {
         "path": "starstone_bp/blocks/redstone_input.json",
@@ -268,7 +268,7 @@
     "evidence": [
       {
         "path": "docs/DESIGN.md",
-        "sha256": "4f9e517f3deee3109f20923558fe63960ee8c569da055bd062b0c34b46bb8b60"
+        "sha256": "af74e478cfda4e1e20553419fd9419bff4d73fb3e5971727d4f8a943d458b167"
       },
       {
         "path": "docs/SURVIVAL.md",
@@ -276,7 +276,7 @@
       },
       {
         "path": "docs/VANILLA_PARITY.md",
-        "sha256": "406116130f3b7a7caeb0b44a4965ad4507c94b1aba8423d0c4d733a7b095dbfa"
+        "sha256": "33539a136ec953502491e04d3f49b7558a95f018653831a1f9347ed4f89e7134"
       },
       {
         "path": "starstone_bp/blocks/redstone_output.json",
@@ -483,7 +483,7 @@
     "evidence": [
       {
         "path": "docs/DESIGN.md",
-        "sha256": "4f9e517f3deee3109f20923558fe63960ee8c569da055bd062b0c34b46bb8b60"
+        "sha256": "af74e478cfda4e1e20553419fd9419bff4d73fb3e5971727d4f8a943d458b167"
       },
       {
         "path": "docs/SURVIVAL.md",
@@ -514,7 +514,7 @@
     "evidence": [
       {
         "path": "docs/DESIGN.md",
-        "sha256": "4f9e517f3deee3109f20923558fe63960ee8c569da055bd062b0c34b46bb8b60"
+        "sha256": "af74e478cfda4e1e20553419fd9419bff4d73fb3e5971727d4f8a943d458b167"
       },
       {
         "path": "docs/SURVIVAL.md",
@@ -545,7 +545,7 @@
     "evidence": [
       {
         "path": "docs/DESIGN.md",
-        "sha256": "4f9e517f3deee3109f20923558fe63960ee8c569da055bd062b0c34b46bb8b60"
+        "sha256": "af74e478cfda4e1e20553419fd9419bff4d73fb3e5971727d4f8a943d458b167"
       },
       {
         "path": "docs/SURVIVAL.md",
@@ -576,7 +576,7 @@
     "evidence": [
       {
         "path": "docs/DESIGN.md",
-        "sha256": "4f9e517f3deee3109f20923558fe63960ee8c569da055bd062b0c34b46bb8b60"
+        "sha256": "af74e478cfda4e1e20553419fd9419bff4d73fb3e5971727d4f8a943d458b167"
       },
       {
         "path": "docs/SURVIVAL.md",
@@ -607,7 +607,7 @@
     "evidence": [
       {
         "path": "docs/DESIGN.md",
-        "sha256": "4f9e517f3deee3109f20923558fe63960ee8c569da055bd062b0c34b46bb8b60"
+        "sha256": "af74e478cfda4e1e20553419fd9419bff4d73fb3e5971727d4f8a943d458b167"
       },
       {
         "path": "docs/SURVIVAL.md",
@@ -642,7 +642,7 @@
     "evidence": [
       {
         "path": "docs/DESIGN.md",
-        "sha256": "4f9e517f3deee3109f20923558fe63960ee8c569da055bd062b0c34b46bb8b60"
+        "sha256": "af74e478cfda4e1e20553419fd9419bff4d73fb3e5971727d4f8a943d458b167"
       },
       {
         "path": "docs/SURVIVAL.md",
@@ -677,7 +677,7 @@
     "evidence": [
       {
         "path": "docs/DESIGN.md",
-        "sha256": "4f9e517f3deee3109f20923558fe63960ee8c569da055bd062b0c34b46bb8b60"
+        "sha256": "af74e478cfda4e1e20553419fd9419bff4d73fb3e5971727d4f8a943d458b167"
       },
       {
         "path": "docs/SURVIVAL.md",
@@ -712,7 +712,7 @@
     "evidence": [
       {
         "path": "docs/DESIGN.md",
-        "sha256": "4f9e517f3deee3109f20923558fe63960ee8c569da055bd062b0c34b46bb8b60"
+        "sha256": "af74e478cfda4e1e20553419fd9419bff4d73fb3e5971727d4f8a943d458b167"
       },
       {
         "path": "docs/SURVIVAL.md",
