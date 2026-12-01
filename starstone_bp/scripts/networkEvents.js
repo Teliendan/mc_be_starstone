@@ -9,6 +9,14 @@ export function notifyNetworkDiscovered(network, dimension) {
     for (const listener of discoveries) listener(network, dimension);
 }
 let topologyHandler;
+// Hardlight Panel groups: a feeder lane's power was queued (every desired node power goes through applyPowerSteps).
+let panelFeederHandler;
+export function configurePanelFeeds({ feederChanged }) {
+    panelFeederHandler = feederChanged;
+}
+export function feederPowerChanged(ref, dimension) {
+    panelFeederHandler?.(ref, dimension);
+}
 export function configureNetworkPersistence({ sourceChanged, resolvePower, resolvePowerSteps, topologyChanged }) {
     sourceHandler = sourceChanged;
     powerResolver = resolvePower;

@@ -14,42 +14,23 @@ import { discoverNetwork } from "./networkGraph.js";
 import { descriptorForBlock } from "./electricalBlocks.js";
 import { applyPower, applyPowerSteps } from "./powerPropagation.js";
 import { enqueueWalk } from "./networkWalks.js";
-import { SLICE_NODES, SLICE_SOURCES, drive, createGate } from "./slicing.js";
+import { SLICE_NODES, drive, createGate } from "./slicing.js";
 import { runSteps, stepsAsync } from "./jobs.js";
-import { nodeRef, parseNodeRef, LANE_IDS, NEIGHBOR_OFFSETS_18 } from "./blockKeys.js";
+import { nodeRef, parseNodeRef, readBlock, LANE_IDS, NEIGHBOR_OFFSETS_18 } from "./blockKeys.js";
 import { notifyNetworkDiscovered, resolveNetworkPower, resolveNetworkPowerSteps } from "./networkEvents.js";
+import { anySourceOnSteps, networkPowerSteps, panelPoweredSteps, panelSwitched, panelSoundSteps } from "./networkPower.js";
+import { system } from "@minecraft/server";
+import { KIND_PANEL } from "./constants.js";
 
 // Sliced runtime mutations (register / split) must not interleave with each other
 // or with a merge; see createGate.
 const gate = createGate();
 
-// True when at least one source node in the discovered network is currently on.
-// Every node of a single discovery shares the seed's dimension, so each source
-// ref resolves through that one dimension. A source ref is "<dim>|<x>|<y>|<z>#<lane>".
-// A generator: yields every SLICE_SOURCES sources (two native reads each).
-function* anySourceOnSteps(discovered, dimension) {
-    let counted = 0;
-    for (const ref of discovered.sources) {
-        if (++counted % SLICE_SOURCES === 0) yield;
-        const { x, y, z } = parseNodeRef(ref);
-        let block;
-        try {
-            if (!dimension.isChunkLoaded({ x, y, z })) continue;
-            block = dimension.getBlock({ x, y, z });
-        }
-        catch { continue; }
-        if (!block || !block.isValid) {
-            continue;
-        }
-        const descriptor = descriptorForBlock(block);
-        if (descriptor && descriptor.lanes.some((lane) => lane && lane.sourceOn)) {
-            return true;
-        }
-    }
-    return false;
-}
+// Ordinary networks are on when any source is on; a Hardlight Panel group when any feeder lane is on
+// (networkPower.js). anySourceOn is kept for tests and callers that only ask about sources.
 function anySourceOn(discovered, dimension) { return drive(anySourceOnSteps(discovered, dimension)); }
-const anySourceOnAsync = (discovered, dimension) => stepsAsync(anySourceOnSteps(discovered, dimension), discovered.sources.size * 5);
+const networkPowerAsync = (discovered, dimension) =>
+    stepsAsync(networkPowerSteps(discovered, dimension), Math.max(discovered.sources.size, discovered.feeds?.size || 0) * 5);
 
 // Re-evaluate the power of the network that owns `ref` and apply it when it
 // changed, as a walk: the caller stays O(1). A newer refresh for the same ref
@@ -57,19 +38,26 @@ const anySourceOnAsync = (discovered, dimension) => stepsAsync(anySourceOnSteps(
 // saved chunk metadata already took the source change, so a network that reaches
 // unloaded chunks is left to it.
 const partial = new WeakSet();
-export function scheduleNetworkRefresh(ref, dimension, { committed = false } = {}) {
-    enqueueWalk(`refresh:${ref}`, function* (cancelled) {
+export function scheduleNetworkRefresh(ref, dimension, { committed = false, key = `refresh:${ref}` } = {}) {
+    enqueueWalk(key, function* (cancelled) {
         const id = runtime.networkIdOf(ref);
         const network = id === undefined ? undefined : runtime.networkOf(id);
         if (!network) return;
         yield* warmProbes(network);
         if (committed && !isCompleteNetwork(network, dimension)) return;
-        const powered = yield* anySourceOnSteps(network, dimension);
+        let powered = yield* networkPowerSteps(network, dimension);
+        // A panel group that reaches an unloaded chunk may also be on through saved metadata (as in registration).
+        if (network.panel && !powered && !isCompleteNetwork(network, dimension)) {
+            powered = Boolean(yield* resolveNetworkPowerSteps(network, dimension));
+        }
         if (cancelled()) return;
         if (powered === Boolean(network.powered) && !partial.has(network)) return;
+        const flipped = powered !== Boolean(network.powered);
         network.powered = powered;
         // A cancelled walk may have queued only part of the nodes: the next one applies all.
         partial.add(network);
+        // One sound per group per switch, before the writes start.
+        if (network.panel && flipped) yield* panelSoundSteps(network.nodes, dimension, powered);
         yield* applyPowerSteps(network, dimension, cancelled);
         if (!cancelled()) partial.delete(network);
     });
@@ -87,8 +75,55 @@ export async function discoverAndRegisterNetwork(seed, lane) {
     if (discovered.nodes.size === 0) {
         return undefined;
     }
-    const powered = await anySourceOnAsync(discovered, seed.dimension);
+    const powered = await networkPowerAsync(discovered, seed.dimension);
     return registerAndApplyNetworkAsync(discovered, powered, seed.dimension);
+}
+
+// --- Hardlight Panel groups (docs/DESIGN.md "Hardlight Panel") ------------------------------------------------------
+// A group is a runtime record flagged `panel`; the lanes that feed it are `feeds`, and runtime.networksFedBy(ref)
+// answers which groups a feeder lane feeds. A feeder's power change (powerPropagation hook, networkEvents) re-evaluates
+// the groups it feeds as a keyed refresh walk; the feeding network never learns about the panels.
+const firstNodeOf = id => { for (const ref of runtime.networkOf(id)?.nodes || []) return ref; return undefined; };
+
+export function schedulePanelRefresh(id, dimension) {
+    const ref = firstNodeOf(id);
+    if (ref !== undefined) scheduleNetworkRefresh(ref, dimension, { key: `panel:${id}` });
+}
+
+export function panelFeederChanged(ref, dimension) {
+    const groups = runtime.networksFedBy(ref);
+    if (groups) for (const id of groups) schedulePanelRefresh(id, dimension);
+}
+
+// A panel whose group is not indexed (after a reload, or beside a new feeder): discover it next tick, deduplicated.
+const pendingDiscovery = new Set();
+export function requestPanelDiscovery(panelRef, dimension) {
+    if (pendingDiscovery.has(panelRef) || runtime.networkIdOf(panelRef) !== undefined) return;
+    pendingDiscovery.add(panelRef);
+    system.run(() => {
+        pendingDiscovery.delete(panelRef);
+        try {
+            const { x, y, z } = parseNodeRef(panelRef);
+            const block = readBlock(dimension, { x, y, z });
+            if (block?.isValid && runtime.networkIdOf(panelRef) === undefined) {
+                discoverAndRegisterNetwork(block).catch(err => console.warn(`[Starstone] Panel discovery: ${err.message}`));
+            }
+        } catch (err) { console.warn(`[Starstone] Panel discovery: ${err.message}`); }
+    });
+}
+
+// A feeder (or a network walk) touches panels: add the feed to a known group and refresh it when the feed is new, or
+// discover a group that is not indexed yet (its registration finds the feed itself).
+function* linkPanelContactsSteps(contacts, dimension) {
+    let counted = 0;
+    for (const [panelRef, feeders] of contacts) {
+        const id = runtime.networkIdOf(panelRef);
+        if (id === undefined) { requestPanelDiscovery(panelRef, dimension); continue; }
+        let added = false;
+        for (const feeder of feeders) if (runtime.addFeed(id, feeder)) added = true;
+        if (added) schedulePanelRefresh(id, dimension);
+        if (++counted % SLICE_NODES === 0) yield;
+    }
 }
 
 // Wait for a promise inside a runJob generator: yields once per job step until it settles,
@@ -154,6 +189,8 @@ export async function extendFromPlacement(seed) {
         // sliced registration or split, and everything slow (probe caches, the saved-metadata
         // power of a network that reaches unloaded chunks) is prepared before it.
         let ids, added, logical, logicalDone = false, fallback = false;
+        // A panel group's power comes from its feeders, read in slices before the merge section.
+        const panelOn = walked.panel ? await runSteps(panelPoweredSteps(walked.feeds, dimension)) : false;
         for (;;) {
             await gate.idle();
             ids = new Set(); added = new Set(); fallback = false;
@@ -181,10 +218,10 @@ export async function extendFromPlacement(seed) {
         if (fallback) { await full(); continue; }
         const pick = set => new Set([...set].filter(n => added.has(n)));
         const delta = { nodes: added, sources: pick(walked.sources), consumers: pick(walked.consumers),
-            unresolvedBoundaries: walked.unresolvedBoundaries };
+            unresolvedBoundaries: walked.unresolvedBoundaries, panel: walked.panel, feeds: walked.feeds };
         const before = [...ids].map(id => runtime.networkOf(id));
         const was = new Map(before.map(r => [r, Boolean(r.powered)]));
-        let powered = before.some(r => r.powered) || anySourceOn(delta, dimension);
+        let powered = before.some(r => r.powered) || (walked.panel ? panelOn : anySourceOn(delta, dimension));
         const { record, absorbed } = runtime.mergeNetworks(ids, delta);
         mergeProbes(record, absorbed, added);
         if (!isCompleteNetwork(record, dimension) && logical !== undefined) powered = powered || logical;
@@ -195,6 +232,10 @@ export async function extendFromPlacement(seed) {
         if (was.has(record) && was.get(record) !== powered) changedSets.push(record.nodes);
         record.powered = powered;
         notifyNetworkDiscovered(delta, dimension);
+        // A feeder placed beside panels: add it to their groups (or discover a group that is not indexed yet).
+        if (walked.panelContacts.size) drive(linkPanelContactsSteps(walked.panelContacts, dimension));
+        // One sound per group per switch: panels of the joined group changed state, or the new panels differ from it.
+        const soundNow = record.panel && (changedSets.length > 0 || panelSwitched(walked.panelStates, powered));
         enqueueWalk(undefined, function* (cancelled) {
             const nodes = new Set(added);
             let counted = 0;
@@ -207,7 +248,8 @@ export async function extendFromPlacement(seed) {
                 if (nodes.has(n)) consumers.add(n);
                 if (++counted % SLICE_NODES === 0) yield;
             }
-            yield* applyPowerSteps({ nodes, consumers, powered }, dimension, cancelled);
+            if (soundNow) yield* panelSoundSteps(record.nodes, dimension, powered);
+            yield* applyPowerSteps({ nodes, consumers, powered, panel: record.panel }, dimension, cancelled);
         });
         records.push(record);
         if (multiLane) for (const n of record.nodes) seen.add(n);
@@ -240,7 +282,13 @@ export function* registerAndApplyNetworkSteps(
             if (logical !== undefined) registered.powered = registered.powered || logical;
         }
         notifyNetworkDiscovered(registered, dimension);
-        enqueueWalk(undefined, cancelled => applyPowerSteps(registered, dimension, cancelled));
+        if (discovered.panelContacts?.size) yield* linkPanelContactsSteps(discovered.panelContacts, dimension);
+        // One sound per group per switch: some panel of the group is in the other state.
+        const sound = registered.panel && panelSwitched(discovered.panelStates || { on: 0, off: 0 }, registered.powered);
+        enqueueWalk(undefined, function* (cancelled) {
+            if (sound) yield* panelSoundSteps(registered.nodes, dimension, registered.powered);
+            yield* applyPowerSteps(registered, dimension, cancelled);
+        });
     } else {
         apply(registered, dimension);
     }
@@ -261,6 +309,11 @@ function captureRemovedNetworks(dimension, x, y, z) {
     const networkSets = [];
     const removedRefs = new Set(laneRefs);
     const ids = new Set(laneRefs.map(ref => runtime.networkIdOf(ref)));
+    // Panel groups the removed lanes fed are re-walked too, so their feeds drop the removed lane (runtime lookups only).
+    for (const ref of laneRefs) {
+        const fed = runtime.networksFedBy(ref);
+        if (fed) for (const id of fed) ids.add(id);
+    }
     for (const id of ids) {
         const nodes = id === undefined ? undefined : runtime.networkOf(id)?.nodes;
         if (nodes?.size) networkSets.push(nodes);
@@ -303,7 +356,7 @@ function rediscoverySeeds(dimension, x, y, z, allowed, removedRefs) {
             if (!laneObj) {
                 continue;
             }
-            seeds.push({ block, laneId: lane, lane: laneObj, ref });
+            seeds.push({ block, laneId: lane, lane: laneObj, ref, panel: descriptor.kind === KIND_PANEL });
         }
     }
     return seeds;
@@ -345,7 +398,8 @@ export async function removeAndSplitNetwork(capture) {
         for (const id of touchedIds) yield* runtime.removeNetworkSteps(id);
     })()));
 
-    const seeds = rediscoverySeeds(dimension, x, y, z, allowed, removedRefs);
+    // Panel groups register last: their feeders are indexed by then, so a group's power is read from live networks.
+    const seeds = rediscoverySeeds(dimension, x, y, z, allowed, removedRefs).sort((a, b) => Number(a.panel) - Number(b.panel));
     const registered = [];
     const assigned = new Set();
     for (const seed of seeds) {
@@ -372,7 +426,7 @@ export async function removeAndSplitNetwork(capture) {
             return false;
         })(), component.nodes.size);
         if (claimed) continue;
-        const powered = await anySourceOnAsync(component, dimension);
+        const powered = await networkPowerAsync(component, dimension);
         registered.push(await registerAndApplyNetworkAsync(component, powered, dimension));
     }
     return registered;

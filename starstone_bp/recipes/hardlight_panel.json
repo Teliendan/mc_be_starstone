@@ -1,0 +1,33 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "starstone:hardlight_panel_recipe"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "starstone:crystal"
+      }
+    ],
+    "pattern": [
+      "GGG",
+      "GSG",
+      "GGG"
+    ],
+    "key": {
+      "G": {
+        "item": "minecraft:glass_pane"
+      },
+      "S": {
+        "item": "starstone:crystal"
+      }
+    },
+    "result": {
+      "item": "starstone:hardlight_panel",
+      "count": 8
+    }
+  }
+}

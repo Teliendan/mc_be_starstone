@@ -1,0 +1,46 @@
+{
+  "format_version": "1.21.80",
+  "minecraft:block_culling_rules": {
+    "description": {
+      "identifier": "starstone:culling.hardlight_panel_down"
+    },
+    "rules": [
+      {
+        "direction": "north",
+        "condition": "same_culling_layer",
+        "geometry_part": {
+          "bone": "sheet",
+          "cube": 0,
+          "face": "north"
+        }
+      },
+      {
+        "direction": "south",
+        "condition": "same_culling_layer",
+        "geometry_part": {
+          "bone": "sheet",
+          "cube": 0,
+          "face": "south"
+        }
+      },
+      {
+        "direction": "west",
+        "condition": "same_culling_layer",
+        "geometry_part": {
+          "bone": "sheet",
+          "cube": 0,
+          "face": "west"
+        }
+      },
+      {
+        "direction": "east",
+        "condition": "same_culling_layer",
+        "geometry_part": {
+          "bone": "sheet",
+          "cube": 0,
+          "face": "east"
+        }
+      }
+    ]
+  }
+}

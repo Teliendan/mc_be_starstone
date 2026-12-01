@@ -179,6 +179,34 @@ a 17x9x17 seed volume; connected loaded components can extend beyond it.
     (`/testfor @e[type=starstone:spike_trap_display]` counts them). Leave and re-enter: still works.
 30. A piston does not move the trap. No Content Log warnings while traps run.
 
+## Hardlight Panel (M1, built 2026-12-02, Bedrock 1.26.65; IDEAS.md "Hardlight Panel")
+
+Use a new throwaway creative world: the probe blocks (`hl_probe_*`) are unknown now. This is the first real build:
+block, art, sounds, recipe and live one-way panel groups. Known M1 limit (D8): after re-entering the world a wall follows
+its power only once something next to it changes or after `/scriptevent starstone:rebuild_nearby` near it (M2 removes this).
+
+31. Recipe: 8 glass panes around 1 Crystal give 8 Hardlight Panels; the recipe shows after you pick up a Crystal. The item
+    is in the Items tab, named "Starstone Hardlight Panel", with the honeycomb icon.
+32. Six facings: place one panel looking at each of the six directions; the sheet sits on the side nearest you. Outline,
+    sheet and collision agree (walk into the on sheet, look at the outline from both sides).
+33. Generator -> cable into a wall of panels: the wall turns on (solid, light 6) with one "bzzt"; switching the generator off
+    gives one "fzzt" and the wall is passable. Feed a wall separately by a Conduit end, a touching Generator and a Redstone
+    Input with a lever. A wall placed fresh next to a powered feeder starts off and turns on at once.
+34. One-way: two separate networks (each with a generator) feed one wall. Either one on turns the wall on; the other network's
+    lamp stays dark, and nothing behind the wall lights. Both off: wall off. A conduit's side does not feed a panel.
+35. Nothing mounts on a panel, on or off: Starstone cable, lamp, torch, button, lever, rail, redstone dust. A click on its side
+    must not attach anything.
+36. Water gate (as probe round 3): off panels let water flow through, on panels stop it from all six sides, and a panel that
+    switches on drains its water. Also empty a water bucket onto an ON panel and report what happens (water inside it or not).
+37. Pistons cannot move a panel; TNT breaks it and it drops; mining takes the Generator's time and drops itself.
+38. Seams: a flat wall, a bridge between two walls and an L-corner show no hollow gaps between touching panels; panels on
+    different sides of one cell look right.
+39. Break the feeding cable: the wall goes off with one "fzzt". Break a middle panel of a long wall: the half that lost its feed
+    goes off, the fed half stays on.
+40. Big wall: a wall of about 200 panels (for example 20 x 10) fed by a generator switches on and off with one sound and no hitch
+    on the PC; report how it feels. Place a panel into an on wall: it turns on with one "bzzt" of its own.
+41. No Content Log warnings or errors while doing all of the above.
+
 ## Owner results
 
 Bedrock 1.26.52 unless noted. Everything not listed here is unrun.

@@ -132,3 +132,4 @@ tile.starstone:neon_apostrophe_dyed.name=Neonový symbol '
 tile.starstone:neon_at.name=Neonový symbol @
 tile.starstone:neon_at_dyed.name=Neonový symbol @
 starstone:itemGroup.name.neon_letters=Neonová písmena
+tile.starstone:hardlight_panel.name=Starstonový panel z tvrdého světla

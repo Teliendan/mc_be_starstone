@@ -159,6 +159,10 @@
     ],
     "native-facing": [
       "nativeFacing.test.mjs"
+    ],
+    "hardlight-panel": [
+      "hardlightPanelPack.test.mjs",
+      "hardlightPanel.test.mjs"
     ]
   },
   "support_files": {

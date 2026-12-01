@@ -28,6 +28,7 @@
 import { system } from "@minecraft/server";
 import { parseNodeRef, chunkOf } from "./blockKeys.js";
 import { SLICE_NODES, drive } from "./slicing.js";
+import { feederPowerChanged } from "./networkEvents.js";
 import {
     CABLE_ID,
     INNER_CORNER_ID,
@@ -38,6 +39,7 @@ import {
     REDSTONE_INPUT_ID,
     REDSTONE_OUTPUT_ID,
     MACHINE_IDS,
+    HARDLIGHT_PANEL_ID,
     NEON_IDS,
     LANE_NS,
     LANE_EW,
@@ -52,7 +54,7 @@ const TAG = "[Starstone]";
 // Blocks that actually own a Starstone visual power state and may be written here. The
 // generator (a source) owns `enabled`, not `powered`, so it is intentionally
 // absent and never rewritten by this module.
-const POWERED_CAPABLE = new Set([CABLE_ID, INNER_CORNER_ID, INNER_TRENCH_ID, BRIDGE_ID, CONDUIT_ID, LAMP_ID, REDSTONE_INPUT_ID, REDSTONE_OUTPUT_ID, ...MACHINE_IDS, ...NEON_IDS]);
+const POWERED_CAPABLE = new Set([CABLE_ID, INNER_CORNER_ID, INNER_TRENCH_ID, BRIDGE_ID, CONDUIT_ID, LAMP_ID, REDSTONE_INPUT_ID, REDSTONE_OUTPUT_ID, ...MACHINE_IDS, HARDLIGHT_PANEL_ID, ...NEON_IDS]);
 
 // Pending targets, one per node and lane, in application order (consumers first):
 //   { ref, dimension, x, y, z, lane, powered, progress }
@@ -133,6 +135,10 @@ function applyTarget(target) {
         dropPending(ref);
         if (current.value === powered) return;
         block.setPermutation(block.permutation.withState(current.state, powered));
+        // A panel that switches on pushes its water out (the on rule stops flow from every side); off never writes water.
+        if (powered && block.typeId === HARDLIGHT_PANEL_ID) {
+            try { if (block.isWaterlogged) block.setWaterlogged(false); } catch { /* the cell is gone or unreadable */ }
+        }
         appliedWrites++;
         progress.written++;
     } catch (err) {
@@ -191,6 +197,8 @@ export function* applyPowerSteps(network, dimension, cancelled) {
         if (old) { old.progress.pending--; targets.delete(key); }
         targets.set(key, { ref, dimension, x: parsed.x, y: parsed.y, z: parsed.z, lane: parsed.lane, powered, progress });
         progress.pending++;
+        // Panel groups follow the lanes that feed them; a panel group's own writes never re-trigger this.
+        if (!network.panel) feederPowerChanged(ref, dimension);
         if (++counted % SLICE_NODES === 0) {
             peakQueued = Math.max(peakQueued, targets.size);
             startJob();

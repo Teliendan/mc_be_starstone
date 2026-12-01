@@ -132,3 +132,4 @@ tile.starstone:neon_apostrophe_dyed.name=Neonsymbol '
 tile.starstone:neon_at.name=Neonsymbol @
 tile.starstone:neon_at_dyed.name=Neonsymbol @
 starstone:itemGroup.name.neon_letters=Neonbuchstaben
+tile.starstone:hardlight_panel.name=Starstone-Hartlichtpaneel

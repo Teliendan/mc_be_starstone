@@ -302,5 +302,8 @@
     },
     "starstone:neon_at_dyed": {
         "sound": "glass"
+    },
+    "starstone:hardlight_panel": {
+        "sound": "stone"
     }
 }

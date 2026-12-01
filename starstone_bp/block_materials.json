@@ -225,6 +225,25 @@
           "explosion_decay": true
         }
       }
+    },
+    "starstone:hardlight_panel": {
+      "profile": "redstone_block",
+      "harvest": "Same as the Generator (owner 2026-12-01, Hardlight Panel): any tool or hand collects the native self-drop; pickaxe effectiveness changes breaking speed without imposing a collection gate.",
+      "property_checks": {
+        "RP:sound": {
+          "counterpart": "minecraft:redstone_block",
+          "expected": "stone",
+          "source": "reference/vanilla/current/resource_packs/vanilla/blocks.json"
+        }
+      },
+      "loot_checks": {
+        "loot_tables/blocks/hardlight_panel.json": {
+          "counterpart": "minecraft:redstone_block",
+          "source": "https://learn.microsoft.com/en-us/minecraft/creator/documents/lootandtradetablefunctions?view=minecraft-bedrock-stable; mods/starstone/docs/VANILLA_PARITY.md",
+          "reason": "Native loot is sole item owner for any-tool/hand mining and environmental destruction, with per-item blast decay.",
+          "explosion_decay": true
+        }
+      }
     }
   }
 }

@@ -18,12 +18,13 @@ import {
     STATE_CONNECTIONS, STATE_POWERED,
     STATE_POWERED_NS, STATE_POWERED_EW, STATE_ENABLED,
     KIND_CABLE, KIND_INNER_CORNER, KIND_BRIDGE, KIND_CONDUIT, KIND_SOURCE, KIND_CONSUMER, KIND_ADAPTER_IN, KIND_ADAPTER_OUT,
-    KIND_MACHINE, GENERATOR_ID, CONDUIT_ID, BRIDGE_ID, MACHINE_IDS, OPPOSITE_FACE, mountFaceOf, frontFaceOf, conduitAxisOf
+    KIND_MACHINE, KIND_PANEL, GENERATOR_ID, CONDUIT_ID, BRIDGE_ID, MACHINE_IDS, OPPOSITE_FACE, mountFaceOf, frontFaceOf, conduitAxisOf
 } from "./constants.js";
 
-import { worldOffset, supportOffset } from "./surfaceFrame.js";
+import { worldOffset, supportOffset, vecEquals } from "./surfaceFrame.js";
 import { laneRef } from "./blockKeys.js";
-import { innerRoutes, facesOfPair, pairFromPermutation } from "./innerCorner.js";
+import { innerRoutes, facesOfPair, pairFromPermutation, innerNeighborAllowed } from "./innerCorner.js";
+import { worldDirOfPort } from "./portDirections.js";
 
 // Block ids and lane ids re-exported for callers that import them by name from
 // this module. The canonical definitions live in constants.js.
@@ -115,6 +116,36 @@ export function machineDescriptor({ workFace, powered = false }) {
     const back = WORLD_PORT_OF_FACE[OPPOSITE_FACE[workFace]];
     return { kind: KIND_MACHINE, mountFace: undefined, workFace,
         lanes: [makeLane(LANE_MAIN, back ? [back] : [], false, powered)] };
+}
+
+// A Hardlight Panel: a thin full-cell sheet with six contacts and no mount face. Panels conduct only to other
+// panels (the graph never joins a panel to an ordinary node); a Starstone lane feeds one through feedLaneToward.
+// `powered` is the group's switch state, not a source flag: a panel never feeds anything.
+export function panelDescriptor({ powered = false } = {}) {
+    return {
+        kind: KIND_PANEL,
+        mountFace: undefined,
+        lanes: [makeLane(LANE_MAIN, [WORLD_UP, WORLD_DOWN, WORLD_NORTH, WORLD_SOUTH, WORLD_EAST, WORLD_WEST], false, powered)]
+    };
+}
+
+// The id of the first lane of `descriptor` that feeds a panel in the cell `dir` away: a lane with a non-back port
+// whose world direction is `dir` (a cable arm, a Conduit end, any Generator face, a flat device's tangent port, a
+// Spike Trap back, a Bridge arm). The surface `back` port never feeds, outer-edge wraps never reach a panel (the
+// graph does not ask), and an Inner Corner feeds only along a route its rules allow (FULL_KINDS lists "panel").
+// A panel feeds nothing. One pure helper shared by the live walk and the snapshot builder (docs/DESIGN.md).
+export function feedLaneToward(descriptor, dir) {
+    if (!descriptor?.lanes || descriptor.kind === KIND_PANEL) return undefined;
+    if (descriptor.kind === KIND_INNER_CORNER && !innerNeighborAllowed(descriptor, { kind: KIND_PANEL }, dir)) return undefined;
+    for (const lane of descriptor.lanes) {
+        if (!lane?.ports) continue;
+        for (const port of lane.ports) {
+            if (port === BACK_PORT) continue;
+            const direction = worldDirOfPort(descriptor.mountFace, port);
+            if (direction && vecEquals(direction, dir)) return lane.id;
+        }
+    }
+    return undefined;
 }
 
 // A flat consumer (lamp, both adapters) exposes four joined tangent world ports
@@ -300,6 +331,9 @@ export function descriptorForBlock(block) {
                 sourceOn: false
             }), block, mountFace);
 
+        case KIND_PANEL:
+            return panelDescriptor({ powered });
+
         case KIND_MACHINE:
             return machineDescriptor({ workFace: frontFaceOf(state), powered });
 
@@ -376,6 +410,8 @@ export default {
     cableDescriptor,
     innerCornerDescriptor,
     generatorDescriptor,
+    panelDescriptor,
+    feedLaneToward,
     flatDescriptor,
     bridgeDescriptor,
     conduitDescriptor,

@@ -160,6 +160,9 @@
         },
         "starstone_neon_at": {
             "textures": "textures/items/neon/at"
+        },
+        "starstone_hardlight_panel": {
+            "textures": "textures/items/starstone_hardlight_panel"
         }
     }
 }

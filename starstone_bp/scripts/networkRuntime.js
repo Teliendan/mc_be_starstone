@@ -14,8 +14,15 @@
 //     sources: Set<NodeRef>,
 //     consumers: Set<NodeRef>,
 //     powered: boolean,
-//     unresolvedBoundaries: Set<BoundaryKey>
+//     unresolvedBoundaries: Set<BoundaryKey>,
+//     panel?: boolean,          // Hardlight Panel group: only panel nodes, no sources
+//     feeds?: Set<NodeRef>      // panel groups: the feeder lanes that touch the group (one-way, never an edge)
 //   }
+//
+// A panel group lives in the same index as ordinary networks, so placement merge, removal split, mutation
+// reconcile, validation and rebuild_nearby keep working on it. A walk never crosses between panel and ordinary
+// nodes, so the "one network per node" invariant holds and the feeding networks stay separate. feederIndex
+// maps a feeder lane to the panel groups it feeds (networksFedBy).
 //
 // A NodeRef is a plain string ("<dim>|<x>|<y>|<z>#<lane>"). A bridge block
 // exposes two NodeRefs (#ns and #ew) that are never joined to each other, so the
@@ -37,12 +44,25 @@ function createRuntime() {
 // The two indexes, plus the next id to hand out.
 let networks;
 let nodeToNetwork;
+let feederIndex;
 let nextId;
 
 function resetState() {
     networks = new Map();
     nodeToNetwork = new Map();
+    feederIndex = new Map();
     nextId = 1;
+}
+
+function indexFeed(ref, id) {
+    const set = feederIndex.get(ref);
+    if (set) set.add(id); else feederIndex.set(ref, new Set([id]));
+}
+function unindexFeed(ref, id) {
+    const set = feederIndex.get(ref);
+    if (!set) return;
+    set.delete(id);
+    if (!set.size) feederIndex.delete(ref);
 }
 
 resetState();
@@ -54,11 +74,16 @@ function mergeNetworks(ids, added) {
         .sort((a, b) => b.nodes.size - a.nodes.size);
     let record = records[0];
     if (!record) {
-        record = addNetwork({ nodes: new Set(), sources: new Set(), consumers: new Set(), unresolvedBoundaries: new Set(), powered: false });
+        record = addNetwork({ nodes: new Set(), sources: new Set(), consumers: new Set(), unresolvedBoundaries: new Set(),
+            powered: false, panel: Boolean(added.panel), feeds: new Set() });
     }
     const absorbed = records.slice(1);
     for (const other of absorbed) {
         for (const node of other.nodes) { record.nodes.add(node); nodeToNetwork.set(node, record.id); }
+        if (other.feeds) for (const ref of other.feeds) {
+            if (!record.feeds) record.feeds = new Set();
+            record.feeds.add(ref); unindexFeed(ref, other.id); indexFeed(ref, record.id);
+        }
         for (const field of ["sources", "consumers", "unresolvedBoundaries"]) for (const value of other[field]) record[field].add(value);
         networks.delete(other.id);
     }
@@ -68,6 +93,10 @@ function mergeNetworks(ids, added) {
         record.nodes.add(node); nodeToNetwork.set(node, record.id);
     }
     for (const field of ["sources", "consumers", "unresolvedBoundaries"]) for (const value of added[field] || []) record[field].add(value);
+    if (added.feeds?.size) {
+        if (!record.feeds) record.feeds = new Set();
+        for (const ref of added.feeds) { record.feeds.add(ref); indexFeed(ref, record.id); }
+    }
     return { record, absorbed };
 }
 
@@ -118,8 +147,13 @@ function* addNetworkSteps(network, { assignId = true } = {}) {
                 ? network.unresolvedBoundaries
                 : new Set()
     };
+    if (network.panel) {
+        record.panel = true;
+        record.feeds = network.feeds instanceof Set ? network.feeds : new Set();
+    }
 
     networks.set(id, record);
+    if (record.feeds) for (const ref of record.feeds) indexFeed(ref, id);
     for (const node of record.nodes) {
         nodeToNetwork.set(node, id);
         if (++counted % SLICE_NODES === 0) yield;
@@ -168,6 +202,7 @@ function* removeNetworkSteps(id) {
         nodeToNetwork.delete(node);
         if (++counted % SLICE_NODES === 0) yield;
     }
+    if (record.feeds) for (const ref of record.feeds) unindexFeed(ref, id);
     networks.delete(id);
     return true;
 }
@@ -176,6 +211,32 @@ function removeNetwork(id) { return drive(removeNetworkSteps(id)); }
 // The id a NodeRef currently belongs to, or undefined when it is unassigned.
 function networkIdOf(nodeRef) {
     return nodeToNetwork.get(nodeRef);
+}
+
+// The panel groups a feeder lane feeds (a Set of ids), or undefined. Two Map lookups: cheap enough for every power write.
+function networksFedBy(nodeRef) {
+    return feederIndex.get(nodeRef);
+}
+
+// Add a feeder lane to a panel group. Returns true when the feed is new.
+function addFeed(id, ref) {
+    const record = networks.get(id);
+    if (!record?.panel) return false;
+    if (!record.feeds) record.feeds = new Set();
+    if (record.feeds.has(ref)) return false;
+    record.feeds.add(ref);
+    indexFeed(ref, id);
+    return true;
+}
+
+function panelGroupCount() {
+    let count = 0;
+    for (const record of networks.values()) if (record.panel) count++;
+    return count;
+}
+
+function feederCount() {
+    return feederIndex.size;
 }
 
 // The stored record for an id, or undefined.
@@ -221,6 +282,7 @@ function snapshot() {
         out.push({
             id: record.id,
             powered: Boolean(record.powered),
+            ...(record.panel ? { panel: true, feeds: new Set(record.feeds) } : {}),
             nodes: new Set(record.nodes),
             sources: new Set(record.sources),
             consumers: new Set(record.consumers),
@@ -240,10 +302,21 @@ function invariantHolds() {
             return false;
         }
     }
+    for (const [ref, ids] of feederIndex) {
+        if (!ids.size) return false;
+        for (const id of ids) if (!networks.get(id)?.feeds?.has(ref)) return false;
+    }
+    for (const record of networks.values()) {
+        if (record.feeds) for (const ref of record.feeds) if (!feederIndex.get(ref)?.has(record.id)) return false;
+    }
     return true;
 }
 
     return {
+        networksFedBy,
+        addFeed,
+        panelGroupCount,
+        feederCount,
         addNetwork,
         addNetworkSteps,
         registerNetwork,

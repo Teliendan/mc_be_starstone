@@ -1,0 +1,23 @@
+{
+  "format_version": "1.14.0",
+  "sound_definitions": {
+    "starstone.hardlight_panel.on": {
+      "category": "block",
+      "sounds": [
+        {
+          "name": "sounds/hardlight_panel/on",
+          "volume": 0.6
+        }
+      ]
+    },
+    "starstone.hardlight_panel.off": {
+      "category": "block",
+      "sounds": [
+        {
+          "name": "sounds/hardlight_panel/off",
+          "volume": 0.6
+        }
+      ]
+    }
+  }
+}

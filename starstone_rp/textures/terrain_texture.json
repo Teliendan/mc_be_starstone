@@ -334,6 +334,24 @@
         },
         "starstone:neon_pink_on": {
             "textures": "textures/blocks/neon/neon_pink_on"
+        },
+        "starstone:hardlight_on": {
+            "textures": "textures/blocks/hardlight/hardlight_on"
+        },
+        "starstone:hardlight_off": {
+            "textures": "textures/blocks/hardlight/hardlight_off"
+        },
+        "starstone:hardlight_edge_on_h": {
+            "textures": "textures/blocks/hardlight/hardlight_edge_on_h"
+        },
+        "starstone:hardlight_edge_on_v": {
+            "textures": "textures/blocks/hardlight/hardlight_edge_on_v"
+        },
+        "starstone:hardlight_edge_off_h": {
+            "textures": "textures/blocks/hardlight/hardlight_edge_off_h"
+        },
+        "starstone:hardlight_edge_off_v": {
+            "textures": "textures/blocks/hardlight/hardlight_edge_off_v"
         }
     }
 }

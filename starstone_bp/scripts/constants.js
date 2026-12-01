@@ -22,6 +22,10 @@ export const REDSTONE_OUTPUT_ID = "starstone:redstone_output";
 export const SPIKE_TRAP_ID = "starstone:spike_trap";
 export const SPIKE_DISPLAY_ID = "starstone:spike_trap_display";
 export const FLAME_JET_ID = "starstone:flame_jet";
+// Hardlight Panel (docs/DESIGN.md): a thin switching sheet that conducts only to other panels; networks feed it, it never feeds back.
+export const HARDLIGHT_PANEL_ID = "starstone:hardlight_panel";
+export const PANEL_SOUND_ON = "starstone.hardlight_panel.on";
+export const PANEL_SOUND_OFF = "starstone.hardlight_panel.off";
 // Full-cube timed devices (docs/DESIGN.md "Timed devices"): kind "machine", contacts on all but the working face.
 export const MACHINE_IDS = new Set([SPIKE_TRAP_ID, FLAME_JET_ID]);
 // Neon letters (optional pack starstone_letters_bp, docs/NEON-LETTERS.md): a plain Starstone-blue block and a
@@ -44,6 +48,8 @@ export const KIND_ADAPTER_IN = "adapter-in";
 export const KIND_ADAPTER_OUT = "adapter-out";
 // A full-cube consumer (Spike Trap, Flame Jet): no mount face, contacts on every face but its working face.
 export const KIND_MACHINE = "machine";
+// A Hardlight Panel: six contacts, joins panel groups only (never an ordinary network).
+export const KIND_PANEL = "panel";
 
 // Map a block id to its descriptor kind.
 export const KIND_BY_ID = {
@@ -57,7 +63,8 @@ export const KIND_BY_ID = {
     [REDSTONE_INPUT_ID]: KIND_ADAPTER_IN,
     [REDSTONE_OUTPUT_ID]: KIND_ADAPTER_OUT,
     [SPIKE_TRAP_ID]: KIND_MACHINE,
-    [FLAME_JET_ID]: KIND_MACHINE
+    [FLAME_JET_ID]: KIND_MACHINE,
+    [HARDLIGHT_PANEL_ID]: KIND_PANEL
 };
 // Block ids of the core pack only: always registered, safe in engine filters.
 export const CORE_ELECTRICAL_IDS = Object.keys(KIND_BY_ID);

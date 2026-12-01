@@ -92,6 +92,9 @@ export function fixture() {
             return { getBlockLocationIterator: () => found[Symbol.iterator]() };
         },
         xp: [],
+        // Hardlight Panel switch sounds (and any other playSound): { id, location } in call order.
+        sounds: [],
+        playSound(id, location, options) { dim.sounds.push({ id, location, options }); },
         spawnXp(location, amount) { dim.xp.push({ location, amount }); },
         runCommand(command) {
             const [,x,y,z] = command.split(' ');
@@ -102,6 +105,9 @@ export function fixture() {
     function make(id,x,y,z,states) {
         return {
             type: { id }, typeId: id, isValid: true, isAir: id === 'minecraft:air', isLiquid: false,
+            // Waterlogging (Hardlight Panel): the writer clears it on switch-on; waterWrites counts the calls.
+            isWaterlogged: false,
+            setWaterlogged(value) { this.isWaterlogged = value; this.waterWrites = (this.waterWrites || 0) + 1; },
             dimension: dim, location: { x,y,z }, permutation: permutation(id, states), writes: 0,
             center() { return { x: x + 0.5, y: y + 0.5, z: z + 0.5 }; },
             getRedstonePower() { return this.redstonePower; },
@@ -115,6 +121,7 @@ export function fixture() {
             cornerDefaults[id] ? cornerDefaults[id] :
             id === 'starstone:bridge' ? { 'minecraft:block_face': 'up', 'starstone:powered_ns': false, 'starstone:powered_ew': false } :
             id === 'starstone:conduit' ? { 'minecraft:facing_direction': 'up', 'starstone:powered': false } :
+            id === 'starstone:hardlight_panel' ? { 'minecraft:facing_direction': 'north', 'starstone:powered': false } :
             // Timed devices have no block_face: the native facing_direction carries the way the player looked.
             id === 'starstone:spike_trap' || id === 'starstone:flame_jet' ?
                 { 'minecraft:facing_direction': 'down', 'starstone:setting': 0, 'starstone:powered': false } :

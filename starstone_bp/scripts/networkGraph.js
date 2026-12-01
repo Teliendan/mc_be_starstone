@@ -13,7 +13,7 @@
 
 import { system } from "@minecraft/server";
 import runtime from "./networkRuntime.js";
-import { descriptorForBlock } from "./electricalBlocks.js";
+import { descriptorForBlock, feedLaneToward } from "./electricalBlocks.js";
 import { worldDirOfPort, WORLD_PORTS } from "./portDirections.js";
 import { faceNormal, negate, vecEquals } from "./surfaceFrame.js";
 import { laneRef, chunkOf } from "./blockKeys.js";
@@ -23,6 +23,7 @@ import {
     KIND_SOURCE,
     KIND_CONSUMER,
     KIND_MACHINE,
+    KIND_PANEL,
     KIND_ADAPTER_IN,
     KIND_ADAPTER_OUT
 } from "./constants.js";
@@ -36,8 +37,21 @@ function emptyNetwork() {
         nodes: new Set(),
         sources: new Set(),
         consumers: new Set(),
-        unresolvedBoundaries: new Set()
+        unresolvedBoundaries: new Set(),
+        // Hardlight Panel groups: a walk that starts on a panel finds only panels (never an ordinary node) and
+        // records the feeder lanes that touch it. A walk that starts on an ordinary node records the panels its
+        // lanes feed in panelContacts (panelRef -> Set of feeder refs) instead of entering them.
+        panel: false,
+        feeds: new Set(),
+        panelContacts: new Map(),
+        panelStates: { on: 0, off: 0 }
     };
+}
+
+// A feed contact is never an edge: remember which feeder lane touches which panel.
+function addContact(contacts, panelRef, feederRef) {
+    const set = contacts.get(panelRef);
+    if (set) set.add(feederRef); else contacts.set(panelRef, new Set([feederRef]));
 }
 
 // --- Port world directions -------------------------------------------------
@@ -95,6 +109,7 @@ function classifyNode(descriptor) {
     }
     if (
         descriptor.kind === KIND_CONSUMER ||
+        descriptor.kind === KIND_PANEL ||
         descriptor.kind === KIND_ADAPTER_IN ||
         descriptor.kind === KIND_ADAPTER_OUT ||
         descriptor.kind === KIND_MACHINE
@@ -120,7 +135,7 @@ function outgoingPorts(descriptor, blockKey, laneId) {
             if (!dir) {
                 continue;
             }
-            out.push({ dir, laneId: lane.id, nodeRef: laneRef(blockKey, lane.id) });
+            out.push({ dir, back: port === "back", laneId: lane.id, nodeRef: laneRef(blockKey, lane.id) });
             if (port !== "back") for (const corner of outerOffsets(descriptor, dir)) {
                 out.push({ dir: corner, armDir: dir, corner: true,
                     laneId: lane.id, nodeRef: laneRef(blockKey, lane.id) });
@@ -131,8 +146,11 @@ function outgoingPorts(descriptor, blockKey, laneId) {
 }
 
 // Add a freshly visited node to the component, bucketing sources and consumers.
-function addNode(net, kind, ref) {
+function addNode(net, kind, ref, descriptor) {
     net.nodes.add(ref);
+    if (descriptor?.kind === KIND_PANEL) {
+        if (descriptor.lanes[0]?.powered) net.panelStates.on++; else net.panelStates.off++;
+    }
     if (kind === "source") {
         net.sources.add(ref);
     } else if (kind === "consumer") {
@@ -197,7 +215,8 @@ export function discoverNetwork(seed, restrictTo, seedLaneOverride, excluded = n
         const seedNode = laneRef(seedKey, seedLane.id);
         if (excluded.has(seedNode)) { resolve(net); return; }
         visited.add(seedNode);
-        addNode(net, classifyNode(seedDesc), seedNode);
+        if (seedDesc.kind === KIND_PANEL) net.panel = true;
+        addNode(net, classifyNode(seedDesc), seedNode, seedDesc);
         queue.push({ ref: seedNode, laneId: seedLane.id, x: sx, y: sy, z: sz });
 
         // One read per cell per walk: position key -> descriptor, null (not
@@ -215,6 +234,27 @@ export function discoverNetwork(seed, restrictTo, seedLaneOverride, excluded = n
             if (block?.isValid) value = descriptorForBlock(block) || null;
             cells.set(key, value);
             return value;
+        }
+        // Join a reciprocal neighbour lane to the walk (shared by ordinary and panel-to-panel edges).
+        function visit(nKey, nDesc, recipLane, nx, ny, nz) {
+            const nRef = laneRef(nKey, recipLane);
+            if (excluded.has(nRef)) return;
+            // Placement mode: an owned node ends the walk; its
+            // cached network is merged instead of re-walked.
+            if (stopAtOwned && runtime.networkIdOf(nRef) !== undefined) { net.owned.add(nRef); return; }
+            if (!visited.has(nRef)) {
+                if (restrictTo && !restrictTo.has(nRef)) {
+                    // Admit newly encountered unowned loaded nodes, but
+                    // reject a node owned by an unrelated cached
+                    // network so discovery never joins it.
+                    if (runtime.networkIdOf(nRef) !== undefined) {
+                        return;
+                    }
+                }
+                visited.add(nRef);
+                addNode(net, classifyNode(nDesc), nRef, nDesc);
+                queue.push({ ref: nRef, laneId: recipLane, x: nx, y: ny, z: nz });
+            }
         }
         function* drain() {
             try {
@@ -254,6 +294,23 @@ export function discoverNetwork(seed, restrictTo, seedLaneOverride, excluded = n
                             if (!nDesc || !nDesc.lanes) {
                                 continue;
                             }
+                            // Hardlight Panels: panels conduct only to panels; an ordinary lane whose port points
+                            // into a panel cell feeds it (feedLaneToward), which is a contact, never an edge.
+                            const fromPanel = descriptor.kind === KIND_PANEL, toPanel = nDesc.kind === KIND_PANEL;
+                            if (fromPanel || toPanel) {
+                                if (neighbor.corner || neighbor.back) continue;
+                                const nKey = locKey(dimension, nx, ny, nz);
+                                if (fromPanel && toPanel) { visit(nKey, nDesc, "main", nx, ny, nz); continue; }
+                                if (fromPanel) {
+                                    const lane = feedLaneToward(nDesc, negate(neighbor.dir));
+                                    if (lane) net.feeds.add(laneRef(nKey, lane));
+                                    continue;
+                                }
+                                if (feedLaneToward(descriptor, neighbor.dir) === item.laneId) {
+                                    addContact(net.panelContacts, laneRef(nKey, "main"), item.ref);
+                                }
+                                continue;
+                            }
                             if (!neighbor.corner && descriptor.kind === "inner-corner" &&
                                 !innerNeighborAllowed(descriptor,nDesc,neighbor.dir)) continue;
                             if (!neighbor.corner && nDesc.kind === "inner-corner" &&
@@ -268,25 +325,7 @@ export function discoverNetwork(seed, restrictTo, seedLaneOverride, excluded = n
                             if (!recipLane) {
                                 continue;
                             }
-                            const nKey = locKey(dimension, nx, ny, nz);
-                            const nRef = laneRef(nKey, recipLane);
-                            if (excluded.has(nRef)) continue;
-                            // Placement mode: an owned node ends the walk; its
-                            // cached network is merged instead of re-walked.
-                            if (stopAtOwned && runtime.networkIdOf(nRef) !== undefined) { net.owned.add(nRef); continue; }
-                            if (!visited.has(nRef)) {
-                                if (restrictTo && !restrictTo.has(nRef)) {
-                                    // Admit newly encountered unowned loaded nodes, but
-                                    // reject a node owned by an unrelated cached
-                                    // network so discovery never joins it.
-                                    if (runtime.networkIdOf(nRef) !== undefined) {
-                                        continue;
-                                    }
-                                }
-                                visited.add(nRef);
-                                addNode(net, classifyNode(nDesc), nRef);
-                                queue.push({ ref: nRef, laneId: recipLane, x: nx, y: ny, z: nz });
-                            }
+                            visit(locKey(dimension, nx, ny, nz), nDesc, recipLane, nx, ny, nz);
                         }
                     }
 

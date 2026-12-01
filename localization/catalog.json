@@ -7600,6 +7600,60 @@
               "status": "ai-draft"
             }
           }
+        },
+        "tile.starstone:hardlight_panel.name": {
+          "source": "Starstone Hardlight Panel",
+          "context": {
+            "meaning": "Starstone Hardlight Panel. Named Starstone device: a thin glowing force-field panel that is solid and lit while its Starstone network is powered and passable and faint when off. Panels only pass power to each other, never back into the network. Crafted from glass panes and a Crystal. Starstone is the mod/material brand; Hardlight is the made-up name of the glowing field material (solid light), translated naturally per locale.",
+            "location": "starstone_rp: inventory/block tooltip, entity name or spawn egg",
+            "trigger": "Viewed in inventory, Creative inventory, block targeting or entity UI, as appropriate to this key.",
+            "tone": "Clear Minecraft UI",
+            "grammar": "Standalone noun phrase, no sentence punctuation.",
+            "constraints": "Preserve namespace IDs, commands, coordinates, color codes, placeholder order and lore proper names. Action-bar labels must stay short; no assumed player gender."
+          },
+          "placeholders": [],
+          "translations": {
+            "cs_CZ": {
+              "text": "Starstonový panel z tvrdého světla",
+              "based_on": "2a4537c480990bdcadcba137b95bb629356164f14600faa50be07fcc8a9ba574",
+              "status": "ai-draft"
+            },
+            "es_ES": {
+              "text": "Panel de luz sólida de Starstone",
+              "based_on": "2a4537c480990bdcadcba137b95bb629356164f14600faa50be07fcc8a9ba574",
+              "status": "ai-draft"
+            },
+            "es_MX": {
+              "text": "Panel de luz sólida de Starstone",
+              "based_on": "2a4537c480990bdcadcba137b95bb629356164f14600faa50be07fcc8a9ba574",
+              "status": "ai-draft"
+            },
+            "pt_PT": {
+              "text": "Painel de luz sólida de Starstone",
+              "based_on": "2a4537c480990bdcadcba137b95bb629356164f14600faa50be07fcc8a9ba574",
+              "status": "ai-draft"
+            },
+            "pt_BR": {
+              "text": "Painel de luz sólida de Starstone",
+              "based_on": "2a4537c480990bdcadcba137b95bb629356164f14600faa50be07fcc8a9ba574",
+              "status": "ai-draft"
+            },
+            "de_DE": {
+              "text": "Starstone-Hartlichtpaneel",
+              "based_on": "2a4537c480990bdcadcba137b95bb629356164f14600faa50be07fcc8a9ba574",
+              "status": "ai-draft"
+            },
+            "fr_FR": {
+              "text": "Panneau de lumière solide de Starstone",
+              "based_on": "2a4537c480990bdcadcba137b95bb629356164f14600faa50be07fcc8a9ba574",
+              "status": "ai-draft"
+            },
+            "pl_PL": {
+              "text": "Panel z twardego światła Starstone",
+              "based_on": "2a4537c480990bdcadcba137b95bb629356164f14600faa50be07fcc8a9ba574",
+              "status": "ai-draft"
+            }
+          }
         }
       }
     },

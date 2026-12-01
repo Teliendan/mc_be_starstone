@@ -93,7 +93,8 @@ export function* buildChunkSegmentsSteps(dimensionId, cx, cz, entries) {
     // In-chunk cell -> items, keyed by a packed number (no template string per lookup).
     const cell = (x, y, z) => (x - cx * 16) + 16 * (z - cz * 16) + 256 * y;
     for (const { location, descriptor } of entries) {
-        if (!descriptor) continue;
+        // Panels join snapshots in M2 (panel segments); until then they are not in a chunk snapshot.
+        if (!descriptor || descriptor.kind === "panel") continue;
         for (const lane of descriptor.lanes) {
             const ref = nodeRef(dimensionId, location, lane.id);
             if (!parseSegmentNodeRef(ref) || chunkOf(location.x) !== cx || chunkOf(location.z) !== cz || nodes.has(ref)) {

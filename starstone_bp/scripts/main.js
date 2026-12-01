@@ -17,6 +17,7 @@ import { registerHarvestGate } from "./harvestGate.js";
 import { registerOreExperience } from "./oreExperience.js";
 import { registerPistonController } from "./pistonController.js";
 import { registerTimedDevices } from "./timedDevices.js";
+import { registerPanelController } from "./panelComponent.js";
 
 const TAG = "[Starstone]";
 // Engine-side event filters; the handlers keep their own type checks. Neon letter ids join only when the
@@ -83,3 +84,6 @@ registerPistonController();
 
 // Spike Trap: shared beat, display entity, damage step and kill credit (docs/DESIGN.md).
 registerTimedDevices();
+
+// Hardlight Panel: placement discovery; panel groups follow their feeding networks (docs/DESIGN.md).
+registerPanelController();
