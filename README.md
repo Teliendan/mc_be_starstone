@@ -35,7 +35,7 @@ Starstone Ore generates only in newly generated chunks: start a new world, or ex
 
 Xbox, PlayStation and Switch can't import add-on files directly, but console players can join a world that already has it.
 
-Requirements: Minecraft Bedrock 1.26.60 or newer, tested on 1.26.63. No experimental toggles are needed. It works on its own and needs none of my other add-ons.
+Requirements: tested on Minecraft Bedrock 1.26.63. Newer updates usually work too. No experimental toggles are needed. It works on its own and needs none of my other add-ons.
 
 ## Known issues
 
