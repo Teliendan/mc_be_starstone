@@ -17,6 +17,8 @@
 - Neon letters built 2026-11-30 as the optional pack `starstone_letters_bp` (art pass, recipe: crystal + braille,
   4 per craft); owner check pending: [NEON-LETTERS.md](NEON-LETTERS.md) "Owner check". After acceptance delete
   `tools/neon_probe/` and condense the brief.
+- Hardlight Panel design confirmed 2026-12-01: [IDEAS.md](IDEAS.md) "Hardlight Panel". Next: variant sheet
+  (on/off looks), probe build, generated sounds, then the one-way panel link and the block.
 - Later: a creative-menu group for the other Starstone items (custom groups work, neon probe 2026-11-30).
 - Non-trap device ideas, owner triage 2026-11-30: [IDEAS.md](IDEAS.md) (build: Hardlight Panel, Glow Glass,
   Sorter, Elytra Launch Pad, Fill Gauge, Hologram Pedestal; maybe: Keycard Reader; later: Mob Sensor, teleports).
