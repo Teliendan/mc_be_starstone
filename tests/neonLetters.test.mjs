@@ -6,7 +6,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { mc, fixture, drain } from './runtimeFixture.mjs';
 const { NEON_KEYS, NEON_PLAIN_IDS, NEON_DYED_IDS, NEON_IDS, KIND_BY_ID, CORE_ELECTRICAL_IDS, SURFACE_IDS, mountFaceOf } =
     await import('../starstone_bp/scripts/constants.js');
-const { mountFor, facingOfYaw, neonRecolor, presentIds, neonLetterComponent, NEON_DYES } =
+const { mountFor, facingOfYaw, neonRecolor, presentIds, neonLetterComponent, NEON_DYES, plainLetterOf, replaceDyedLetterItem } =
     await import('../starstone_bp/scripts/neonLetters.js');
 const { descriptorForBlock } = await import('../starstone_bp/scripts/electricalBlocks.js');
 const cable = await import('../starstone_bp/scripts/cableComponent.js');
@@ -154,5 +154,37 @@ for (const [mount, support, step] of [['up_north', [0, -1, 0], [1, 0, 0]], ['nor
     cable.flushPending(); await drain();
     assert.equal(f.dim.getBlock({ x: 2 * step[0], y: 0, z: 2 * step[2] }).typeId, 'minecraft:air', `${mount}: unsupported letter drops`);
     assert.equal(second.permutation.getState('starstone:powered'), false, `${mount}: cut off, dark`);
+}
+// Breaking a letter directly (pickaxe) splits the network through the letter component itself: the letter
+// behind goes dark (owner in game 2026-12-02: it stayed lit when only a filtered break subscription knew letters).
+{
+    runtime.clearNetworks();
+    const f = fixture();
+    for (let i = 1; i <= 3; i++) f.put('minecraft:stone', i, -1, 0);
+    const placed = async block => { cable.schedulePlaced(block); cable.flushPending(); await drain(); return block; };
+    await placed(f.put('starstone:generator', 0, 0, 0));
+    await placed(f.put('starstone:cable', 1, 0, 0, { 'minecraft:block_face': 'up' }));
+    const first = await placed(f.put('starstone:neon_h', 2, 0, 0, { 'starstone:mount': 'up_north' }));
+    const second = await placed(f.put('starstone:neon_i', 3, 0, 0, { 'starstone:mount': 'up_north' }));
+    assert.equal(second.permutation.getState('starstone:powered'), true, 'lit through the first letter');
+    const brokenBlockPermutation = first.permutation;
+    f.store.delete('2,0,0');
+    const component = neonLetterComponent({ onPlayerBreak: ({ block }) => cable.scheduleAffected(block) });
+    component.onPlayerBreak({ block: f.dim.getBlock({ x: 2, y: 0, z: 0 }), dimension: f.dim, brokenBlockPermutation });
+    cable.flushPending(); await drain(); await drain();
+    assert.equal(second.permutation.getState('starstone:powered'), false, 'a directly broken letter cuts the row');
+}
+// Creative pick-block on a dyed letter: the dyed block's auto item becomes the plain letter (owner 2026-12-02).
+{
+    assert.equal(plainLetterOf('starstone:neon_q_dyed'), 'starstone:neon_q');
+    assert.equal(plainLetterOf('starstone:neon_q'), undefined);
+    assert.equal(plainLetterOf('minecraft:stone_dyed'), undefined, 'only letter ids');
+    const slots = new Map();
+    const player = { getComponent: () => ({ container: { setItem: (slot, item) => slots.set(slot, item) } }) };
+    replaceDyedLetterItem({ player, slot: 4, itemStack: { typeId: 'starstone:neon_at_dyed', amount: 1 } });
+    assert.deepEqual([slots.get(4).typeId, slots.get(4).amount], ['starstone:neon_at', 1]);
+    replaceDyedLetterItem({ player, slot: 5, itemStack: { typeId: 'starstone:neon_at', amount: 1 } });
+    replaceDyedLetterItem({ player, slot: 6, itemStack: undefined });
+    assert.equal(slots.size, 1, 'plain letters and emptied slots are left alone');
 }
 console.log('neon letters ok');

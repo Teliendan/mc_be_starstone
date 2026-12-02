@@ -95,6 +95,9 @@ export function fixture() {
         // Hardlight Panel switch sounds (and any other playSound): { id, location } in call order.
         sounds: [],
         playSound(id, location, options) { dim.sounds.push({ id, location, options }); },
+        // One listening player at the origin by default; a player sound lands in the same list.
+        players: [],
+        getPlayers() { return dim.players; },
         spawnXp(location, amount) { dim.xp.push({ location, amount }); },
         runCommand(command) {
             const [,x,y,z] = command.split(' ');
@@ -135,6 +138,8 @@ export function fixture() {
         store.set(`${x},${y},${z}`, block);
         return block;
     }
+    dim.players.push({ typeId: 'minecraft:player', isValid: true, location: { x: 0, y: 0, z: 0 },
+        playSound(id, options) { dim.sounds.push({ id, location: options?.location, options, player: this }); } });
     return { dim, put, store, unloaded };
 }
 // A dynamic-property store on the fake world (undefined deletes, as the engine does).

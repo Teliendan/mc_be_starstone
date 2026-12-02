@@ -14,6 +14,7 @@ let panelFeederHandler;
 export function configurePanelFeeds({ feederChanged }) {
     panelFeederHandler = feederChanged;
 }
+export const panelFeedsConfigured = () => panelFeederHandler !== undefined;
 export function feederPowerChanged(ref, dimension) {
     panelFeederHandler?.(ref, dimension);
 }

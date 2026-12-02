@@ -8,8 +8,9 @@
 // The placement component reuses the surface component (support check, discovery, break scheduling) and adds
 // the 12-value mount: a wall face, or up_/down_ plus the direction the player faced.
 
-import { BlockPermutation, BlockTypes, EquipmentSlot, GameMode } from "@minecraft/server";
-import { STATE_MOUNT, STATE_COLOR, STATE_POWERED } from "./constants.js";
+import { BlockPermutation, BlockTypes, EquipmentSlot, GameMode, ItemStack, world } from "@minecraft/server";
+import { STATE_MOUNT, STATE_COLOR, STATE_POWERED, NEON_DYED_IDS } from "./constants.js";
+import { handleElectricalBreak } from "./electricalBreak.js";
 
 export const NEON_DYES = ["white", "light_gray", "gray", "black", "brown", "red", "orange", "yellow", "lime",
     "green", "cyan", "light_blue", "blue", "purple", "magenta", "pink"];
@@ -97,7 +98,28 @@ export function neonLetterComponent(surface) {
             }
         },
         onPlace: surface.onPlace,
-        onPlayerBreak: surface.onPlayerBreak,
+        // Split the network here: no engine-filtered break subscription names letter ids.
+        onPlayerBreak(event) {
+            surface.onPlayerBreak(event);
+            handleElectricalBreak(event);
+        },
         onPlayerInteract: recolor,
     };
+}
+
+// Creative pick-block on a dyed letter gives the hidden dyed block's own grey auto item (owner in game 2026-12-02);
+// nothing else can put one in an inventory but /give. It becomes the plain letter, the item a dyed letter drops.
+// No includeItems filter: engine filters never name letter ids (the pack may be off); the check is one Set lookup.
+const DYED = new Set(NEON_DYED_IDS);
+export function plainLetterOf(typeId) {
+    return DYED.has(typeId) ? typeId.slice(0, -DYED_SUFFIX.length) : undefined;
+}
+export function replaceDyedLetterItem({ player, slot, itemStack }) {
+    const plain = plainLetterOf(itemStack?.typeId);
+    if (!plain) return;
+    try { player.getComponent("minecraft:inventory").container.setItem(slot, new ItemStack(plain, itemStack.amount)); }
+    catch { /* player gone or slot changed meanwhile */ }
+}
+export function registerNeonPickFix() {
+    world.afterEvents.playerInventoryItemChange.subscribe(replaceDyedLetterItem, { ignoreQuantityChange: true });
 }

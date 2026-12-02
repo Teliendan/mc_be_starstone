@@ -34,10 +34,12 @@ export const world = {
         else dynamicProperties.set(key, value);
     },
     beforeEvents: {
-        playerBreakBlock: { subscribe(cb) { ((globalThis.__mcWorldBeforeSubscribers ??= {}).playerBreakBlock ??= []).push(cb); } }
+        playerBreakBlock: { subscribe(cb) { ((globalThis.__mcWorldBeforeSubscribers ??= {}).playerBreakBlock ??= []).push(cb); } },
+        playerInteractWithBlock: { subscribe(cb) { ((globalThis.__mcWorldBeforeSubscribers ??= {}).playerInteractWithBlock ??= []).push(cb); } }
     },
     afterEvents: {
         blockExplode: { subscribe(cb) { (globalThis.__mcWorldSubscribers.blockExplode ??= []).push(cb); } },
+        playerInventoryItemChange: { subscribe(cb) { (globalThis.__mcWorldSubscribers.playerInventoryItemChange ??= []).push(cb); } },
         pistonActivate: { subscribe(cb) { (globalThis.__mcWorldSubscribers.pistonActivate ??= []).push(cb); } },
         playerSpawn: {
             subscribe(cb) {

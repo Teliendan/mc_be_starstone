@@ -18,7 +18,7 @@ const { HARDLIGHT_PANEL_ID, KIND_BY_ID, CORE_ELECTRICAL_IDS } = await import('..
 const runtime = (await import('../starstone_bp/scripts/networkRuntime.js')).default;
 const net = await import('../starstone_bp/scripts/networkController.js');
 worldProperties();
-// main.js wires this through registerPanelController (eventWiring.test covers that); the tests wire it directly.
+// main.js wires this through registerPanelController (eventWiring.test asserts it); this suite wires it directly.
 (await import('../starstone_bp/scripts/networkEvents.js')).configurePanelFeeds({ feederChanged: net.panelFeederChanged });
 globalThis.__mcDimensions = new Map();
 controller.registerChunkController();
@@ -90,6 +90,22 @@ assert.ok(CORE_ELECTRICAL_IDS.includes(HARDLIGHT_PANEL_ID), 'breaks and rebuilds
     const bridge = f.put('starstone:bridge', 0, 13, 0, { 'minecraft:block_face': 'up' });
     assert.equal(lane(bridge, NORTH), 'ns');
     assert.equal(lane(bridge, EAST), 'ew');
+}
+// Nothing that places a block attaches to a panel (owner in game 2026-12-02: buttons and Lothlorien antlers did);
+// another panel may be placed against it, and an empty hand or an ordinary item is left alone.
+{
+    const { refusesPlacementOn } = await import('../starstone_bp/scripts/panelComponent.js');
+    const panel = { typeId: 'starstone:hardlight_panel' };
+    const item = typeId => ({ typeId });
+    globalThis.__mcBlockTypes = new Set(['minecraft:stone_button', 'lothlorien:deer_antler', 'minecraft:torch', 'minecraft:stone']);
+    for (const id of ['minecraft:stone_button', 'lothlorien:deer_antler', 'minecraft:torch', 'minecraft:stone',
+        'minecraft:oak_sign', 'minecraft:oak_hanging_sign', 'minecraft:banner', 'minecraft:redstone', 'minecraft:string'])
+        assert.equal(refusesPlacementOn(panel, item(id)), true, `${id} is refused on a panel`);
+    for (const id of ['starstone:hardlight_panel', 'minecraft:diamond_sword', 'minecraft:bread'])
+        assert.equal(refusesPlacementOn(panel, item(id)), false, `${id} is left alone`);
+    assert.equal(refusesPlacementOn(panel, undefined), false, 'empty hand');
+    assert.equal(refusesPlacementOn({ typeId: 'minecraft:stone' }, item('minecraft:stone_button')), false, 'other blocks untouched');
+    globalThis.__mcBlockTypes = undefined;
 }
 // Support, pistons and chunk snapshots.
 {
@@ -362,6 +378,23 @@ console.log('hardlight panel: part B ok');
     await toggle(f, gen, false);
     assert.deepEqual(sounds(f), [PANEL_SOUND_ON, PANEL_SOUND_OFF]);
     assert.ok(wall.every(b => !on(b)));
+}
+// 6b. Each player hears the switch from the panel nearest to them (owner 2026-12-02: a 20-wide wall switched at
+// its edge sounded faint from its centre); a player out of range hears nothing.
+{
+    const f = world();
+    const gen = f.put('starstone:generator', -2, 0, 0, { 'starstone:enabled': false });
+    const feeder = wire(f, -1, 0);
+    const wall = [];
+    for (let x = 0; x < 20; x++) wall.push(panelAt(f, x, 0, 0));
+    await place(f, gen, feeder, ...wall);
+    const near = f.dim.players[0];
+    near.location = { x: 19.5, y: 0, z: 3 };
+    const far = { location: { x: 200, y: 0, z: 0 }, playSound() { throw new Error('out of range'); } };
+    f.dim.players.push(far);
+    await toggle(f, gen, true);
+    assert.deepEqual(f.dim.sounds.map(s => [s.id, s.location]), [[PANEL_SOUND_ON, { x: 19.5, y: 0.5, z: 0.5 }]],
+        'one sound, at the panel nearest the player');
 }
 // 7. Water: a waterlogged panel switching on drains; a dry one gets no write; switching off never writes water.
 {

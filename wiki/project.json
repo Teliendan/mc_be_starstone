@@ -47,6 +47,10 @@
     },
     {
       "featureId": "starstone:network",
+      "pattern": "starstone_bp/scripts/electricalBreak.js"
+    },
+    {
+      "featureId": "starstone:network",
       "pattern": "starstone_bp/scripts/generatorComponent.js"
     },
     {

@@ -272,7 +272,7 @@ settings, indicators, interaction, immovability, mining and drops applies unchan
   face did not match). Probe mapping, (a, b) on the face to texel (u, v): sides (a, 16-b), up (a, 16-b),
   down (a, b); owner confirmed the holes match on wall, floor and ceiling (2026-11-29).
 
-## Hardlight Panel (built 2026-12-02, Bedrock 1.26.65; owner check pending)
+## Hardlight Panel (built 2026-12-02, Bedrock 1.26.65; owner retest pending)
 
 A glowing translucent field: **solid and lit when powered, passable and faint when off**. Doors, mob-proof gates,
 light bridges, vault walls, water gates. Built in two commits: `f17e623` (block, art, sounds, recipe, live one-way
@@ -281,7 +281,7 @@ groups) and `0e91cfa` (chunk segments, logical groups, write priority, diagnosti
 (collision, look, light, water rule); nothing runs while a panel stands still. Player-facing name "Starstone Force Field" (owner, 2026-12-02; was "Starstone Hardlight Panel");
 block, item and file IDs keep `hardlight_panel` ([LOCALIZATION.md](LOCALIZATION.md)).
 
-### Decisions (owner 2026-12-01, orchestrator picks D1-D10 2026-12-02 provisional)
+### Decisions (owner 2026-12-01; orchestrator picks D1-D10 accepted by the owner 2026-12-02)
 
 - **Shape: thin panel**, 3 px like a trapdoor, flush with the cell side facing the player (native
   `minecraft:placement_direction`, no placement script). Six facings x on/off = 12 permutations. Rejected: a full-cell
@@ -295,12 +295,12 @@ block, item and file IDs keep `hardlight_panel` ([LOCALIZATION.md](LOCALIZATION.
   A Conduit's side never feeds.
 - **One-way groups**: touching panels conduct to each other whatever their facing; power never comes back into a cable.
   A group fed by two networks is on when either is on, and the networks stay separate (a Lamp-style join was rejected).
-- **Not a support**: nothing mounts on a panel (`support: stair`, the no-support trick; in game still open: TEST-WORLD.md "Open in-game checks"). **Immovable** by pistons. Mining, blast resistance and drops are the Generator's (drops itself, any tool);
+- **Not a support**: nothing mounts on a panel (`support: stair`, the no-support trick). With the facing state the trick still let buttons and Lothlorien antlers attach (owner 2026-12-02), so a click on a panel with an item that places a block is cancelled (`refusesPlacementOn` in `panelComponent.js`, `playerInteractWithBlock` before event), except another panel. **Immovable** by pistons. Mining, blast resistance and drops are the Generator's (drops itself, any tool);
   stone sounds (D10). Light 6 on, 0 off; light passes in both states (dampening 0).
 - **Water gate**: off, water flows in and through (`can_contain_liquid` true, `no_reaction`); on, flow is stopped from all
   six sides; every panel drains itself with one `setWaterlogged(false)` on switch-on, only when waterlogged. The air
   pocket and the sheet's reflection are accepted (as with trapdoors).
-- **Sound**: one per group per switch at the group's centre (D5), own synthesized sounds: on = take 4 (sparky two-tone,
+- **Sound**: one per group per switch (D5), for each player from the panel nearest to them (owner 2026-12-02: from the centre a wide wall sounded faint at its edge), own synthesized sounds: on = take 4 (sparky two-tone,
   0.28 s), off = take 1 (falling hiss, 0.34 s). Never on a logical re-apply, so a returning chunk switches silently (D6).
 - **Fresh panel** is placed off and turns on when its group is evaluated (D2). Creative tab Items (D7). Panels do not
   conduct vanilla redstone (D9).
@@ -343,6 +343,8 @@ on panel groups unchanged because it works on records and node positions.
   `powerPropagation.js`, `networkEvents.js`, `chunkIndex.js`, `segmentGraph.js`. Generators: `tools/make_hardlight_panel.py`,
   `tools/make_hardlight_sounds.py` ([DEVELOPMENT.md](DEVELOPMENT.md)). Tests: suites `hardlight-panel`,
   `hardlight-panel-chunks`, `hardlight-panel-budget` ([VERIFICATION.md](VERIFICATION.md)).
+- The feeder hook (`configurePanelFeeds`) is wired in `registerPanelController`; until 2026-12-02 only the tests wired it,
+  so in game a generator switch never reached a wall (`eventWiring` now asserts it).
 - Known limit: a thick wall (several layers) may need a yield on a cell-read counter in `discoverNetwork` (not needed by the budget test).
 
 After the owner accepts the feature in game, delete the scratch listed in [TODO.md](TODO.md) and name the acceptance

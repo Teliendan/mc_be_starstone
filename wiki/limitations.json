@@ -7,7 +7,7 @@
       },
       {
         "path": "docs/VANILLA_PARITY.md",
-        "sha256": "c8f8336231db4e187afc61ac521d999b89137c715e802a621fe9b158a9568bfd"
+        "sha256": "44ef83b184049a95504ad525f94a13a2ff98836e549ff96cd62143b443337ec0"
       },
       {
         "path": "starstone_bp/scripts/blockKeys.js",
@@ -63,7 +63,7 @@
       },
       {
         "path": "starstone_bp/scripts/main.js",
-        "sha256": "f7333b3b8b0a495a168aaa0ebc46555d526bfca7711e1c4497c87e3262e6e420"
+        "sha256": "200d880bd3d082798ddf2af3333d6baca6367480a68c823e0a73249d15ffe57e"
       },
       {
         "path": "starstone_bp/scripts/messages.js",
@@ -79,7 +79,7 @@
       },
       {
         "path": "starstone_bp/scripts/networkEvents.js",
-        "sha256": "fd26cef98eaec57b345fff6ee5f33ffac1b2cded9c794e5273cf5fc41ac1bbfe"
+        "sha256": "a235a6d268390a0f054408b7529e7a311cdafead2750fea64a34ffedfda18f6c"
       },
       {
         "path": "starstone_bp/scripts/networkGraph.js",
@@ -150,7 +150,7 @@
       },
       {
         "path": "docs/VANILLA_PARITY.md",
-        "sha256": "c8f8336231db4e187afc61ac521d999b89137c715e802a621fe9b158a9568bfd"
+        "sha256": "44ef83b184049a95504ad525f94a13a2ff98836e549ff96cd62143b443337ec0"
       },
       {
         "path": "starstone_bp/blocks/ore.json",

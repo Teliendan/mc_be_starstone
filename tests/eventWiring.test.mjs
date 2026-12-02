@@ -23,6 +23,14 @@ mc.world.getDynamicPropertyIds = () => [...props.keys()];
 await import('../starstone_bp/scripts/main.js');
 assert.equal(typeof commandHandler,'function','main must register diagnostics');
 assert.ok(intervals.length,'main must schedule pending work');
+assert.ok((await import('../starstone_bp/scripts/networkEvents.js')).panelFeedsConfigured(), 'main wires panel groups to their feeders (a generator switch reaches a wall)');
+{
+    globalThis.__mcBlockTypes = new Set(['minecraft:stone_button']);
+    const click = { block: { typeId: 'starstone:hardlight_panel' }, itemStack: { typeId: 'minecraft:stone_button' }, cancel: false };
+    for (const cb of globalThis.__mcWorldBeforeSubscribers?.playerInteractWithBlock || []) cb(click);
+    assert.equal(click.cancel, true, 'main refuses a button placed against a panel');
+    globalThis.__mcBlockTypes = undefined;
+}
 const bp = 'starstone_bp';
 for (const file of fs.readdirSync(`${bp}/blocks`).filter(f => f.endsWith('.json'))) {
     const node = JSON.parse(fs.readFileSync(`${bp}/blocks/${file}`,'utf8'))['minecraft:block'];

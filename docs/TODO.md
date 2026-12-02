@@ -9,13 +9,14 @@
 
 ## Next (owner, 2026-11-29)
 
-- Open owner checks, in game only: [TEST-WORLD.md](TEST-WORLD.md) "Open in-game checks" (Force Field, Inner Corner
-  and adapter arms after the variant cleanup, neon letters). Spike Trap and Flame Jet accepted (2026-11-29, 2026-12-02).
+- Open owner checks, in game only: [TEST-WORLD.md](TEST-WORLD.md) "Open in-game checks" (retests of the 2026-12-02
+  fixes: Force Field power, attachments and sound; neon letter break and pick block). Spike Trap, Flame Jet and the
+  variant cleanup accepted.
 - Neon letters (optional pack `starstone_letters_bp`): after acceptance delete `tools/neon_probe/` and condense
   [NEON-LETTERS.md](NEON-LETTERS.md).
 - Hardlight Panel built 2026-12-02 (M1 `f17e623`, M2 `0e91cfa`, docs/wiki/note in the M3 commit): player name "Starstone Force Field";
   owner check in TEST-WORLD.md (above); design [DESIGN.md](DESIGN.md) "Hardlight Panel". Provisional picks D1-D10 (DESIGN.md)
-  count as accepted with the game check unless the owner objects. After acceptance: delete the workspace scratch `temp/hardlight/probe/` (out/, sounds/, art_src/,
+  accepted by the owner 2026-12-02. After acceptance: delete the workspace scratch `temp/hardlight/probe/` (out/, sounds/, art_src/,
   build.py, probe.js, make_sounds.py, load.mjs, mock_*.mjs, plan.md, CHECKS.md, texture_preview.png), `temp/hardlight/art/`
   (make_hardlight_variants.py, sheets, tiles/, notes.md, plan.md, __pycache__/), `temp/hardlight/plan.md`,
   `temp/starstone-sound-build/` if left and `temp/wiki/starstone-preview/`; then name the acceptance commit in DESIGN.md.

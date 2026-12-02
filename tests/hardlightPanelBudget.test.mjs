@@ -63,6 +63,7 @@ const writeCounter2 = block => {
     return block;
 };
 const sounds = f.dim.sounds;
+f.dim.players[0].location = { x: 10, y: 70, z: -4 }; // the listener stands in front of the wall
 globalThis.__mcDimensions = new Map([[f.dim.id, f.dim]]);
 
 // One 2,024-cable network (a 45x45 floor over nine chunks); a 20x20 wall (400 panels) in the plane z=-1 beside the

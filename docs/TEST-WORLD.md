@@ -23,29 +23,21 @@ groups with two networks, one sound per switch, wall splits, no support, piston 
 diagnose lines. The Force Field probe (owner, 2026-12-01) settled collision on all six facings, water, seams, light,
 see-through and the sound picks. Deployed at `3a36be6`: leave and re-enter the world. Use a new creative world.
 
+Retests after the fixes of 2026-12-02 (results of the first round: "Owner results" below).
+
 **Starstone Force Field** ([DESIGN.md](DESIGN.md) "Hardlight Panel")
 
-1. Generator, cable, a wall of panels: on (solid, glowing) with one "bzzt"; off with one "fzzt", and you walk through.
-2. Against a panel, on and off: a torch, lever, rail, Starstone cable and lamp must not attach.
-3. A wall of about 20 x 10 panels: one sound, no hitch on the PC (the tablet too, if at hand).
-4. Leave and re-enter the world: walls are in the right state untouched, and the next switch works with sound.
-5. A 20-wide wall (it crosses a chunk border) with its generator in the next chunk. Fly about 300 blocks away and back:
-   right state. Fly away with the generator near you and the wall far, toggle, go back: already switched, silently.
+1. Switch the generator of a wall on and off: the wall follows each time, with its sound. Then from far away: the
+   generator near you, the wall about 300 blocks away; switch on, fly back: the wall is on.
+2. Click a panel (on and off) with a button, a Lothlorien deer antler, a sign and a stone block: nothing is placed.
+   Another panel can still be placed against a panel.
+3. Switch a 20-wide wall from its edge, standing at that edge: the sound is clearly audible (it now plays from the
+   panel nearest to you).
 
-**Inner Corner and adapter arms** ([VARIANT-CLEANUP.md](VARIANT-CLEANUP.md))
+**Neon letters**
 
-6. Corner shapes: floor-wall, two walls, three-way, trench (floor + two walls), tunnel, hole. Arms on each edge,
-   powered look. Add a third face to grow a corner into a trench, then remove it: arms and power stay right.
-7. Redstone Input and Output: blue and red arms show on every side.
-
-**Neon letters** ([NEON-LETTERS.md](NEON-LETTERS.md); turn on "Starstone — Neon Letters" beside both Starstone packs)
-
-8. Letters on a wall, a floor (each facing) and a ceiling beside a powered cable light up; a row lights through each
-   other; generator off: dark. Break the block behind: the letter drops.
-9. Dye a letter, Dust turns it back, the same dye twice uses nothing, Creative uses nothing; a dyed letter breaks into
-   a blue one. Pick block on a dyed letter: note what it gives.
-10. Look with Vibrant Visuals on and off, day and night: black, the greys, Starstone blue.
-11. A world with the letters pack off loads.
+4. A lit row of letters: break one with a pickaxe; the letters beyond it go dark.
+5. Pick block on a dyed letter (Creative): you get the plain blue letter of that glyph.
 
 Throughout: the Content Log stays free of Starstone warnings and errors.
 
@@ -232,6 +224,7 @@ Bedrock 1.26.52 unless noted. Everything not listed here is unrun.
 | 2026-11-22 | Bedrock 1.26.63: item 20 Fortune gives more Dust and Silk Touch keeps the Ore block: PASS. Smelting the Silk-Touched Ore in a furnace gives Dust and no furnace experience: confirmed, a documented limitation, not a bug. |
 | 2026-11-29 | Spike Trap (1.26.65, after `ba5d502`): speeds, magenta/yellow phases, two traps on one space, settings while powered and the clockwise corner lights work. Earlier the same day: wrong spike-face holes, settings dead while powered, first strike only a sound and shared spikes, all fixed. Later: quick magenta + yellow both hit (zombie dies after 5 hits) and after flying 300 blocks away and back the trap still works. Owner accepted the block. |
 | 2026-12-02 | Spike Trap and Flame Jet: "both traps seem to work fine" (owner, 1.26.65, deployed `3a36be6`). Flame Jet accepted, its open checks closed. |
+| 2026-12-02 | Open checks, first round (1.26.65, `17ebc63`), no Content Log errors. Force Field: re-entering the world and a 200-panel wall (no hitch) PASS; a generator switch did not reach a wall, near or far (the panel feeder hook was wired only in the tests); buttons and Lothlorien antlers attached to panels (the `stair` no-support trick fails with the facing state); the sound was faint at a wide wall's edge (played at its centre). Inner Corner shapes, trench swap and adapter arms PASS: variant cleanup accepted. Neon letters: lighting, dye and Dust, looks, pack off PASS; a letter broken directly left the row lit; Creative pick-block on a dyed letter gave a grey item. Fixed the same day, retests above. Designs D1-D10 accepted. |
 
 Full text of the retired feedback notes: git `1492493` (`docs/TEST_FEEDBACK_2026-10-25.md`,
 `docs/TEST_FEEDBACK_2026-10-26.md`).

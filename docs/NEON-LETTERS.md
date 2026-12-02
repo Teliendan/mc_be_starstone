@@ -41,7 +41,11 @@ Built from the decisions below; the probe (`tools/neon_probe/`) stays until the 
   crystal); empty for the other 32 glyphs. No recipe uses up another letter.
   `assume_symmetry: false`, unlocked by the Crystal. Names: "Neon Letter A", "Neon Digit 1", "Neon Symbol :".
 
-Owner check in game: [TEST-WORLD.md](TEST-WORLD.md) "Open in-game checks". Settled by code (2026-12-02): pack name,
+Owner check 2026-12-02 (1.26.65): lighting, dye and Dust, looks and the pack switched off pass. Two fixes the same day,
+retest in [TEST-WORLD.md](TEST-WORLD.md) "Open in-game checks": a letter broken directly now splits its network from
+its own component (`onPlayerBreak` -> `electricalBreak.js`; a `playerBreakBlock` subscription filtered by letter ids and
+made at world load never split the row in game, cause not found), and a dyed letter's auto item (Creative pick-block)
+becomes the plain letter when it lands in an inventory (`registerNeonPickFix`). Settled by code (2026-12-02): pack name,
 44 recipes (4 per craft, no mirroring, Crystal unlock, no two alike, the A/D/F/1/+/@ layouts above), the "Neon Letters"
 group in order with no dyed variants. Full old list: git `3a36be6`.
 

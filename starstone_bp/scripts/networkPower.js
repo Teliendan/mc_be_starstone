@@ -84,16 +84,30 @@ export function panelSwitched(states, powered) {
     return powered ? states.off > 0 : states.on > 0;
 }
 
-// One sound per group per switch, at the group's centre. An unloaded or invalid location skips the sound.
+// One sound per group per switch, for each player near the group.
+const PANEL_SOUND_RANGE = 32;
 export function* panelSoundSteps(nodes, dimension, on) {
-    let x = 0, y = 0, z = 0, count = 0;
+    // Each player hears it from the panel nearest to them (owner 2026-12-02: from the wall's centre a wide wall
+    // sounded faint when switched at its edge). Players beyond PANEL_SOUND_RANGE would not hear it anyway.
+    let listeners;
+    try {
+        listeners = dimension.getPlayers().map(player => ({ player, at: player.location, best: undefined, d2: Infinity }));
+    } catch { return; }
+    if (!listeners.length) return;
+    let count = 0;
     for (const ref of nodes) {
         const p = parseNodeRef(ref);
-        x += p.x; y += p.y; z += p.z;
+        for (const l of listeners) {
+            const dx = p.x + 0.5 - l.at.x, dy = p.y + 0.5 - l.at.y, dz = p.z + 0.5 - l.at.z;
+            const d2 = dx * dx + dy * dy + dz * dz;
+            if (d2 < l.d2) { l.d2 = d2; l.best = p; }
+        }
         if (++count % SLICE_SOURCES === 0) yield;
     }
-    if (!count) return;
-    try {
-        dimension.playSound(on ? PANEL_SOUND_ON : PANEL_SOUND_OFF, { x: x / count + 0.5, y: y / count + 0.5, z: z / count + 0.5 });
-    } catch { /* unloaded or invalid location: no sound */ }
+    const id = on ? PANEL_SOUND_ON : PANEL_SOUND_OFF;
+    for (const { player, best, d2 } of listeners) {
+        if (!best || d2 > PANEL_SOUND_RANGE * PANEL_SOUND_RANGE) continue;
+        try { player.playSound(id, { location: { x: best.x + 0.5, y: best.y + 0.5, z: best.z + 0.5 } }); }
+        catch { /* the player left meanwhile: no sound */ }
+    }
 }

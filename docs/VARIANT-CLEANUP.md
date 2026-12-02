@@ -20,4 +20,4 @@ Decisions (owner, 2026-11-30):
   `redstoneAdapters.js`). Blue wins an edge that meets both, which only an outside-edge wrap beside a redstone part
   can produce; both arms are the same box, so before this the two z-fought.
 
-Owner check in game: [TEST-WORLD.md](TEST-WORLD.md) "Open in-game checks" (corner shapes, trench swap, adapter arms).
+Accepted in game by the owner 2026-12-02 (1.26.65): every corner shape, the trench swap and the adapter arms.
