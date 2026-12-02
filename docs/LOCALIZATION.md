@@ -15,6 +15,6 @@ Vanilla terminology: Mojang bedrock-samples commit `46ba6ea985fb5a92d79a9419198f
 
 Preserve Starstone as material/mod brand. Bridge means an isolated electrical crossing; Conduit is an electrical component, not the vanilla underwater block. Diagnostic commands/IDs/direction enums stay technical. Invalid inner-corner placement sends a translated notice.
 
-Hardlight Panel (2026-12-02): "Starstone" stays; "Hardlight" is a made-up name for solid light and is translated naturally per
-locale (cs "tvrdého světla", de "Hartlicht", es/pt "luz sólida", fr "lumière solide", pl "twardego światła"; en_US keeps the source).
+Force Field (owner rename 2026-12-02, was "Hardlight Panel"; IDs keep `hardlight_panel`): "Starstone" stays; "force field" uses each
+locale's ordinary sci-fi term (cs "silové pole", de "Kraftfeld", es/pt "campo de fuerza/força", fr "champ de force", pl "pole siłowe").
 The panel's diagnostics lines are in the catalog like every other player-facing text.

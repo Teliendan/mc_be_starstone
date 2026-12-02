@@ -7748,9 +7748,9 @@
           }
         },
         "tile.starstone:hardlight_panel.name": {
-          "source": "Starstone Hardlight Panel",
+          "source": "Starstone Force Field",
           "context": {
-            "meaning": "Starstone Hardlight Panel. Named Starstone device: a thin glowing force-field panel that is solid and lit while its Starstone network is powered and passable and faint when off. Panels only pass power to each other, never back into the network. Crafted from glass panes and a Crystal. Starstone is the mod/material brand; Hardlight is the made-up name of the glowing field material (solid light), translated naturally per locale.",
+            "meaning": "Starstone Force Field. Named Starstone device: a thin glowing force-field panel that is solid and lit while its Starstone network is powered and passable and faint when off. Panels only pass power to each other, never back into the network. Crafted from glass panes and a Crystal. Starstone is the mod/material brand; use the locale's ordinary science-fiction term for a force field.",
             "location": "starstone_rp: inventory/block tooltip, entity name or spawn egg",
             "trigger": "Viewed in inventory, Creative inventory, block targeting or entity UI, as appropriate to this key.",
             "tone": "Clear Minecraft UI",
@@ -7760,43 +7760,43 @@
           "placeholders": [],
           "translations": {
             "cs_CZ": {
-              "text": "Starstonový panel z tvrdého světla",
-              "based_on": "2a4537c480990bdcadcba137b95bb629356164f14600faa50be07fcc8a9ba574",
+              "text": "Starstonové silové pole",
+              "based_on": "985f3977427148bae6ccffa6bf626f9f0c2701426de674114eead2f39bed80ee",
               "status": "ai-draft"
             },
             "es_ES": {
-              "text": "Panel de luz sólida de Starstone",
-              "based_on": "2a4537c480990bdcadcba137b95bb629356164f14600faa50be07fcc8a9ba574",
+              "text": "Campo de fuerza de Starstone",
+              "based_on": "985f3977427148bae6ccffa6bf626f9f0c2701426de674114eead2f39bed80ee",
               "status": "ai-draft"
             },
             "es_MX": {
-              "text": "Panel de luz sólida de Starstone",
-              "based_on": "2a4537c480990bdcadcba137b95bb629356164f14600faa50be07fcc8a9ba574",
+              "text": "Campo de fuerza de Starstone",
+              "based_on": "985f3977427148bae6ccffa6bf626f9f0c2701426de674114eead2f39bed80ee",
               "status": "ai-draft"
             },
             "pt_PT": {
-              "text": "Painel de luz sólida de Starstone",
-              "based_on": "2a4537c480990bdcadcba137b95bb629356164f14600faa50be07fcc8a9ba574",
+              "text": "Campo de força de Starstone",
+              "based_on": "985f3977427148bae6ccffa6bf626f9f0c2701426de674114eead2f39bed80ee",
               "status": "ai-draft"
             },
             "pt_BR": {
-              "text": "Painel de luz sólida de Starstone",
-              "based_on": "2a4537c480990bdcadcba137b95bb629356164f14600faa50be07fcc8a9ba574",
+              "text": "Campo de força de Starstone",
+              "based_on": "985f3977427148bae6ccffa6bf626f9f0c2701426de674114eead2f39bed80ee",
               "status": "ai-draft"
             },
             "de_DE": {
-              "text": "Starstone-Hartlichtpaneel",
-              "based_on": "2a4537c480990bdcadcba137b95bb629356164f14600faa50be07fcc8a9ba574",
+              "text": "Starstone-Kraftfeld",
+              "based_on": "985f3977427148bae6ccffa6bf626f9f0c2701426de674114eead2f39bed80ee",
               "status": "ai-draft"
             },
             "fr_FR": {
-              "text": "Panneau de lumière solide de Starstone",
-              "based_on": "2a4537c480990bdcadcba137b95bb629356164f14600faa50be07fcc8a9ba574",
+              "text": "Champ de force de Starstone",
+              "based_on": "985f3977427148bae6ccffa6bf626f9f0c2701426de674114eead2f39bed80ee",
               "status": "ai-draft"
             },
             "pl_PL": {
-              "text": "Panel z twardego światła Starstone",
-              "based_on": "2a4537c480990bdcadcba137b95bb629356164f14600faa50be07fcc8a9ba574",
+              "text": "Pole siłowe Starstone",
+              "based_on": "985f3977427148bae6ccffa6bf626f9f0c2701426de674114eead2f39bed80ee",
               "status": "ai-draft"
             }
           }

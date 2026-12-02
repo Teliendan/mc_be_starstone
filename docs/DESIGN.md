@@ -278,8 +278,8 @@ A glowing translucent field: **solid and lit when powered, passable and faint wh
 light bridges, vault walls, water gates. Built in two commits: `f17e623` (block, art, sounds, recipe, live one-way
 groups) and `0e91cfa` (chunk segments, logical groups, write priority, diagnostics). In-game checks:
 [TEST-WORLD.md](TEST-WORLD.md) items 31-49 (not run yet). A pure consumer: a power change swaps the permutation
-(collision, look, light, water rule); nothing runs while a panel stands still. Name "Starstone Hardlight Panel";
-"Hardlight" is translated naturally per locale ([LOCALIZATION.md](LOCALIZATION.md)).
+(collision, look, light, water rule); nothing runs while a panel stands still. Player-facing name "Starstone Force Field" (owner, 2026-12-02; was "Starstone Hardlight Panel");
+block, item and file IDs keep `hardlight_panel` ([LOCALIZATION.md](LOCALIZATION.md)).
 
 ### Decisions (owner 2026-12-01, orchestrator picks D1-D10 2026-12-02 provisional)
 

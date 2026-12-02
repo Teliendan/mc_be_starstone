@@ -8,7 +8,7 @@
       "evidence": [
         {
           "path": "docs/DESIGN.md",
-          "sha256": "329a52b0ceb8d7c7b152e884dba9603f2a923ab715e8bf444c1eb0776e8de066"
+          "sha256": "4e3a3595838a8f4eb29b41bd18afa495194d812db21ddc369154313fe24b20c0"
         },
         {
           "path": "docs/SURVIVAL.md",
@@ -169,7 +169,7 @@
       "evidence": [
         {
           "path": "docs/DESIGN.md",
-          "sha256": "329a52b0ceb8d7c7b152e884dba9603f2a923ab715e8bf444c1eb0776e8de066"
+          "sha256": "4e3a3595838a8f4eb29b41bd18afa495194d812db21ddc369154313fe24b20c0"
         },
         {
           "path": "docs/SURVIVAL.md",
@@ -215,7 +215,7 @@
       "evidence": [
         {
           "path": "docs/DESIGN.md",
-          "sha256": "329a52b0ceb8d7c7b152e884dba9603f2a923ab715e8bf444c1eb0776e8de066"
+          "sha256": "4e3a3595838a8f4eb29b41bd18afa495194d812db21ddc369154313fe24b20c0"
         },
         {
           "path": "docs/SURVIVAL.md",
@@ -261,7 +261,7 @@
       "evidence": [
         {
           "path": "docs/DESIGN.md",
-          "sha256": "329a52b0ceb8d7c7b152e884dba9603f2a923ab715e8bf444c1eb0776e8de066"
+          "sha256": "4e3a3595838a8f4eb29b41bd18afa495194d812db21ddc369154313fe24b20c0"
         },
         {
           "path": "docs/SURVIVAL.md",
@@ -303,7 +303,7 @@
       "evidence": [
         {
           "path": "docs/DESIGN.md",
-          "sha256": "329a52b0ceb8d7c7b152e884dba9603f2a923ab715e8bf444c1eb0776e8de066"
+          "sha256": "4e3a3595838a8f4eb29b41bd18afa495194d812db21ddc369154313fe24b20c0"
         },
         {
           "path": "docs/SURVIVAL.md",
@@ -345,7 +345,7 @@
       "evidence": [
         {
           "path": "docs/DESIGN.md",
-          "sha256": "329a52b0ceb8d7c7b152e884dba9603f2a923ab715e8bf444c1eb0776e8de066"
+          "sha256": "4e3a3595838a8f4eb29b41bd18afa495194d812db21ddc369154313fe24b20c0"
         },
         {
           "path": "docs/SURVIVAL.md",
@@ -391,7 +391,7 @@
       "evidence": [
         {
           "path": "docs/DESIGN.md",
-          "sha256": "329a52b0ceb8d7c7b152e884dba9603f2a923ab715e8bf444c1eb0776e8de066"
+          "sha256": "4e3a3595838a8f4eb29b41bd18afa495194d812db21ddc369154313fe24b20c0"
         },
         {
           "path": "docs/SURVIVAL.md",
@@ -416,7 +416,7 @@
       ],
       "id": "starstone:hardlight_panel",
       "kind": "block",
-      "name": "Starstone Hardlight Panel",
+      "name": "Starstone Force Field",
       "nativeIds": [
         "starstone:hardlight_panel"
       ],
@@ -520,7 +520,7 @@
       "evidence": [
         {
           "path": "docs/DESIGN.md",
-          "sha256": "329a52b0ceb8d7c7b152e884dba9603f2a923ab715e8bf444c1eb0776e8de066"
+          "sha256": "4e3a3595838a8f4eb29b41bd18afa495194d812db21ddc369154313fe24b20c0"
         },
         {
           "path": "docs/SURVIVAL.md",
@@ -561,7 +561,7 @@
       "evidence": [
         {
           "path": "docs/DESIGN.md",
-          "sha256": "329a52b0ceb8d7c7b152e884dba9603f2a923ab715e8bf444c1eb0776e8de066"
+          "sha256": "4e3a3595838a8f4eb29b41bd18afa495194d812db21ddc369154313fe24b20c0"
         },
         {
           "path": "docs/SURVIVAL.md",
@@ -602,7 +602,7 @@
       "evidence": [
         {
           "path": "docs/DESIGN.md",
-          "sha256": "329a52b0ceb8d7c7b152e884dba9603f2a923ab715e8bf444c1eb0776e8de066"
+          "sha256": "4e3a3595838a8f4eb29b41bd18afa495194d812db21ddc369154313fe24b20c0"
         },
         {
           "path": "docs/SURVIVAL.md",
@@ -653,7 +653,7 @@
       "evidence": [
         {
           "path": "docs/DESIGN.md",
-          "sha256": "329a52b0ceb8d7c7b152e884dba9603f2a923ab715e8bf444c1eb0776e8de066"
+          "sha256": "4e3a3595838a8f4eb29b41bd18afa495194d812db21ddc369154313fe24b20c0"
         },
         {
           "path": "docs/SURVIVAL.md",

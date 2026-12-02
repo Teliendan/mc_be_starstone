@@ -135,4 +135,4 @@ tile.starstone:neon_apostrophe_dyed.name=Symbole néon '
 tile.starstone:neon_at.name=Symbole néon @
 tile.starstone:neon_at_dyed.name=Symbole néon @
 starstone:itemGroup.name.neon_letters=Lettres néon
-tile.starstone:hardlight_panel.name=Panneau de lumière solide de Starstone
+tile.starstone:hardlight_panel.name=Champ de force de Starstone

@@ -269,5 +269,5 @@ tile.starstone:neon_at.name=Neon Symbol @
 tile.starstone:neon_at_dyed.name=Neon Symbol @
 ## Context: Name of the collapsible Creative inventory group holding every neon letter, digit and symbol.
 starstone:itemGroup.name.neon_letters=Neon Letters
-## Context: Starstone Hardlight Panel. Named Starstone device: a thin glowing force-field panel that is solid and lit while its Starstone network is powered and passable and faint when off. Panels only pass power to each other, never back into the network. Crafted from glass panes and a Crystal. Starstone is the mod/material brand; Hardlight is the made-up name of the glowing field material (solid light), translated naturally per locale.
-tile.starstone:hardlight_panel.name=Starstone Hardlight Panel
+## Context: Starstone Force Field. Named Starstone device: a thin glowing force-field panel that is solid and lit while its Starstone network is powered and passable and faint when off. Panels only pass power to each other, never back into the network. Crafted from glass panes and a Crystal. Starstone is the mod/material brand; use the locale's ordinary science-fiction term for a force field.
+tile.starstone:hardlight_panel.name=Starstone Force Field
