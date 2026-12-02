@@ -84,6 +84,31 @@ against unloaded supports; reciprocity permits only a full generator or matching
 conduit there. Bridges do not gain a back contact. A corrupt bridge boundary
 that assigns east/west contact to its north/south lane is rejected.
 
+### Panel segments (Hardlight Panel, M2, 2026-12-02, Bedrock 1.26.65; verified offline only)
+
+A Hardlight Panel joins the snapshot as its own segment. Panels conduct only to panels, so a panel segment never
+contains an ordinary lane. A panel segment carries two extra fields at the end of its fixed key order,
+`"panel":true` and `"feeds":[...]`: the sorted, unique refs of non-panel lanes **in this chunk** that feed it (a lane
+with a non-back port pointing into a panel cell; `feedSegmentContact` in `chunkIndex.js`, the twin of
+`feedLaneToward`). Ordinary segments gain no field, so a snapshot without panels is byte-identical to before.
+Panel boundary ports have `kind:"panel"`, `mountFace:null`, `facePair:null` and a straight direction; they exist only on
+panel segments. A feed is a contact, never an edge: `reciprocalSegmentContact` is false when exactly one side is a panel.
+
+```json
+{"key":"minecraft:overworld|3|64|5#main","members":["minecraft:overworld|3|64|5#main"],"sources":[],"activeSources":[],"consumers":["minecraft:overworld|3|64|5#main"],"boundaries":[],"panel":true,"feeds":["minecraft:overworld|2|64|5#main"]}
+```
+
+The graph (`segmentGraph.js`) links panel ports to panel ports as adjacency. A feeder port whose counterpart across a
+chunk border is a panel port is a **feed link**: it is stored in `graph.panelLinks` (panel segment -> feeder refs), counts
+as connected on both sides, and never adds adjacency. A logical panel network has `panel:true` and
+`feeds = segment.feeds + panelLinks`; `graph.feederToPanels` maps a feeder ref to the logical panel networks it feeds. Its
+power is not stored: it is computed on demand (`panelPoweredSteps(feeds)`, the same "live complete wins, saved may only
+add" rule as ordinary networks). An update of a chunk rebuilds the panel networks of surrounding chunks whose ports lead
+into it, and any surrounding network whose own contacts changed.
+
+Compatibility: an older mod version reading a chunk that holds panel boundary ports finds an unknown `kind` and treats
+that chunk as corrupt (it is ignored and rebuilt from blocks). Downgrade only on a world without panels.
+
 Illustrative complete JSON for a short straight route leaving a chunk:
 
 ```json

@@ -1,5 +1,5 @@
 // Logical networks over saved metadata only. Never receives a Dimension/Block.
-import { parseSegmentNodeRef, reciprocalSegmentContact, validateChunkSegmentsSteps } from "./chunkIndex.js";
+import { parseSegmentNodeRef, reciprocalSegmentContact, feedSegmentContact, validateChunkSegmentsSteps } from "./chunkIndex.js";
 import { SLICE_NODES, SLICE_BUILD, drive } from "./slicing.js";
 
 const contactKey = (dimensionId, x, y, z, dir) => `${dimensionId}|${x}|${y}|${z}|${dir.join(",")}`;
@@ -30,13 +30,27 @@ function* addSegmentSteps(graph, segment) {
 
 // Connect one segment's ports to their reciprocal contacts (both directions)
 // and recompute which of its ports have no counterpart.
+// A panel segment also collects its cross-chunk feeds in graph.panelLinks (a feed is never adjacency); a feeder port
+// whose counterpart is a panel port counts as connected too, so neither side stays unresolved.
 function* linkSegmentSteps(graph, id) {
     const segment = graph.segments.get(id), unresolved = new Set();
     let counted = 0;
+    if (segment.panel) graph.panelLinks.delete(id);
     for (const port of segment.boundaries) {
         if (++counted % PORT_SLICE === 0) yield;
         let connected = false;
         for (const candidate of graph.contacts.get(reciprocalKey(port)) || []) {
+            if ((port.kind === "panel") !== (candidate.port.kind === "panel")) {
+                const feeder = port.kind === "panel" ? candidate.port : port;
+                if (!feedSegmentContact(feeder, port.kind === "panel" ? candidate.port.direction : port.direction)) continue;
+                if (port.kind === "panel") {
+                    let links = graph.panelLinks.get(id);
+                    if (!links) graph.panelLinks.set(id, links = new Set());
+                    links.add(feeder.ref);
+                }
+                connected = true;
+                continue;
+            }
             if (!reciprocalSegmentContact(port, candidate.port, port.direction)) continue;
             graph.adjacency.get(id).add(candidate.segment);
             graph.adjacency.get(candidate.segment).add(id);
@@ -55,7 +69,8 @@ function* buildNetworksSteps(graph, seeds) {
     const visited = new Set(), created = [];
     for (const seed of [...seeds].sort()) {
         if (visited.has(seed)) continue;
-        const network = { id: seed, segments: new Set(), nodes: new Set(), sources: new Set(), activeSources: new Set(), consumers: new Set(), unresolvedBoundaries: new Set(), powered: false };
+        const network = { id: seed, segments: new Set(), nodes: new Set(), sources: new Set(), activeSources: new Set(), consumers: new Set(), unresolvedBoundaries: new Set(), powered: false,
+            panel: graph.segments.get(seed).panel === true, feeds: new Set() };
         const queue = [seed]; visited.add(seed);
         for (let head = 0; head < queue.length; head++) {
             const id = queue[head], segment = graph.segments.get(id);
@@ -66,9 +81,20 @@ function* buildNetworksSteps(graph, seeds) {
             }
             for (const field of ["sources", "activeSources", "consumers"]) for (const ref of segment[field]) network[field].add(ref);
             for (const ref of graph.unresolved.get(id)) network.unresolvedBoundaries.add(ref);
+            if (segment.panel) {
+                for (const ref of segment.feeds) network.feeds.add(ref);
+                for (const ref of graph.panelLinks.get(id) || []) network.feeds.add(ref);
+            }
             for (const neighbor of graph.adjacency.get(id)) if (!visited.has(neighbor)) { visited.add(neighbor); queue.push(neighbor); }
         }
+        // A panel network's power is computed on demand from its feeds (networkPower.panelPoweredSteps).
         network.powered = network.activeSources.size > 0;
+        for (const ref of network.feeds) {
+            let set = graph.feederToPanels.get(ref);
+            if (!set) graph.feederToPanels.set(ref, set = new Set());
+            set.add(network);
+            if (++counted % SLICE_NODES === 0) yield;
+        }
         graph.networkMap.set(network.id, network);
         created.push(network);
     }
@@ -82,7 +108,7 @@ export function* buildSegmentGraphSteps(chunks, { trusted = false } = {}) {
     let counted = 0;
     const graph = {
         segments: new Map(), contacts: new Map(), adjacency: new Map(), unresolved: new Map(),
-        chunkSegments: new Map(), networkMap: new Map(), nodeToNetwork: new Map(), segmentToNetwork: new Map(),
+        chunkSegments: new Map(), panelLinks: new Map(), feederToPanels: new Map(), networkMap: new Map(), nodeToNetwork: new Map(), segmentToNetwork: new Map(),
         get networks() { return [...this.networkMap.values()]; },
         get networkCount() { return this.networkMap.size; }
     };
@@ -127,6 +153,11 @@ export function* updateSegmentGraphSteps(graph, snapshot, { trusted = false } = 
             if (++counted % SLICE_NODES === 0) yield;
         }
         for (const id of network.segments) { graph.segmentToNetwork.delete(id); freed.add(id); }
+        for (const ref of network.feeds) {
+            const set = graph.feederToPanels.get(ref);
+            if (set) { set.delete(network); if (!set.size) graph.feederToPanels.delete(ref); }
+            if (++counted % SLICE_NODES === 0) yield;
+        }
     }
     for (const id of oldKeys) {
         const network = graph.segmentToNetwork.get(id);
@@ -142,7 +173,7 @@ export function* updateSegmentGraphSteps(graph, snapshot, { trusted = false } = 
             if (rest.length) graph.contacts.set(key, rest); else graph.contacts.delete(key);
             if (++counted % PORT_SLICE === 0) yield;
         }
-        graph.segments.delete(id); graph.adjacency.delete(id); graph.unresolved.delete(id);
+        graph.segments.delete(id); graph.adjacency.delete(id); graph.unresolved.delete(id); graph.panelLinks.delete(id);
         freed.delete(id);
         if (++counted % SLICE_BUILD === 0) yield;
     }
@@ -163,7 +194,23 @@ export function* updateSegmentGraphSteps(graph, snapshot, { trusted = false } = 
         for (const id of around) {
             const ports = graph.segments.get(id).boundaries;
             const leads = ports.some(port => port.destination[0] === snapshot.cx && port.destination[1] === snapshot.cz);
-            if (leads) yield* linkSegmentSteps(graph, id);
+            if (leads) {
+                // A panel's feeds follow a feeder change in the chunk: its network is rebuilt with the new links.
+                if (graph.segments.get(id).panel) {
+                    const owner = graph.segmentToNetwork.get(id);
+                    if (owner && graph.networkMap.get(owner.id) === owner) yield* deleteNetwork(owner);
+                    freed.add(id);
+                }
+                const before = graph.unresolved.get(id);
+                yield* linkSegmentSteps(graph, id);
+                // A feed contact is not adjacency: when the segment's own contacts changed, its network is rebuilt too.
+                const now = graph.unresolved.get(id);
+                if (before.size !== now.size || [...now].some(key => !before.has(key))) {
+                    const owner = graph.segmentToNetwork.get(id);
+                    if (owner && graph.networkMap.get(owner.id) === owner) yield* deleteNetwork(owner);
+                    freed.add(id);
+                }
+            }
             counted += 1 + (ports.length >> 3);
             if (counted >= SLICE_BUILD) { counted = 0; yield; }
         }

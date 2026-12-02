@@ -19,9 +19,11 @@ starstone.message.diagnose.counts=[Starstone] sieci=%s węzły=%s zadania odbudo
 starstone.message.diagnose.validation=[Starstone] zadania zmian=%s sprawdzanie=%s/%s co %s ticków
 starstone.message.diagnose.logical=[Starstone] sieci logiczne=%s zadania chunków=%s ponowienia=%s źródła wejściowe=%s sprawdzone wejścia=%s
 starstone.message.diagnose.power=[Starstone] kolejka zasilania=%s maksimum=%s planowanie=%s bajty dynamicznych właściwości dodatku w świecie=%s
+starstone.message.diagnose.panels=[Starstone] grupy paneli=%s zasilacze=%s zapisane grupy paneli=%s
 starstone.message.target.none=[Starstone] patrzysz na: żaden blok
 starstone.message.target.other=[Starstone] patrzysz na: %s — to nie jest blok elektryczny
 starstone.message.target.electrical=[Starstone] patrzysz na: %s (%s), kanały: %s, zasilane: %s
+starstone.message.target.panel=[Starstone] grupa paneli: %s paneli, %s zasilań, zasilana %s
 starstone.message.debug.active=  [Starstone] dzienniki debugowania są włączone
 starstone.message.debug.on=[Starstone] Dzienniki debugowania: włączone
 starstone.message.debug.off=[Starstone] Dzienniki debugowania: wyłączone

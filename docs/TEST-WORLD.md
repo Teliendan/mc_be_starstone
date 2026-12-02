@@ -207,6 +207,30 @@ its power only once something next to it changes or after `/scriptevent starston
     on the PC; report how it feels. Place a panel into an on wall: it turns on with one "bzzt" of its own.
 41. No Content Log warnings or errors while doing all of the above.
 
+## Hardlight Panel (M2, built 2026-12-02, Bedrock 1.26.65)
+
+M2 adds chunk persistence: panels are saved in chunk snapshots, so a wall follows its power after you re-enter the world,
+across chunk borders and when a chunk unloads. Worldgen is untouched (no new world needed; existing M1 panels are indexed
+again when their chunk is rebuilt).
+
+42. Re-enter the world with a powered wall (fed by a generator through a cable) and a wall fed by a Redstone Input with a
+    lever. Without touching anything the walls are in the right state. Then switch the generator or the lever: the wall
+    switches with sound, no `rebuild_nearby` needed.
+43. Chunk unload: build a wall in one place with its generator, fly about 300 blocks away, toggle nothing, come back: the
+    wall is in the state its feeder has (silently). Fly away with the generator loaded but the wall far away, toggle the
+    generator, return: the wall already switched, with no sound for the chunk that was away.
+44. A wall that crosses a chunk border (F3 shows the chunk edge; a 20-wide wall always does) fed at one end: the whole wall
+    switches together, one sound, also after re-entering the world.
+45. A feeder in another chunk: put the generator and cable in one chunk and the wall in the next. Toggle, re-enter and
+    toggle again: the wall follows. Break and replace the feeder cable: the wall turns off, then on.
+46. A big wall (about 200 panels, 20 x 10) switching: no hitch on the PC, one sound; the panels switch before the cable
+    network behind them. Optional measurement: `.\mods diag starstone <version> --deploy`.
+47. `/scriptevent starstone:diagnose` while looking at a panel: a "panelGroups=... feeders=... logicalPanelGroups=..."
+    line and a "panel group: N panels, N feeds, powered yes/no" line.
+48. Optional: a wall whose feeder chunk is unloaded while the generator is toggled by another route (Redstone Input with a
+    lever far from the wall): the wall follows when its chunk is loaded.
+49. No Content Log warnings or errors.
+
 ## Owner results
 
 Bedrock 1.26.52 unless noted. Everything not listed here is unrun.

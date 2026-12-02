@@ -11,6 +11,7 @@ import runtime, { isCompleteNetwork, warmProbes } from "./networkRuntime.js";
 import { parseNodeRef, nodeRef, chunkOf } from "./blockKeys.js";
 import { configureNetworkPersistence, subscribeNetworkDiscovery, notifyNetworkDiscovered } from "./networkEvents.js";
 import { KIND_BY_ID } from "./constants.js";
+import { panelPoweredSteps } from "./networkPower.js";
 
 export const CHUNK_OBSERVER_INTERVAL_TICKS = 100;
 export const CHUNK_OBSERVER_BUDGET = 32;
@@ -69,6 +70,8 @@ function requestGraph({ refresh = false } = {}) {
 // nodes whose live network reaches unloaded chunks or that no walk has seen.
 // A generator (yields every SLICE_NODES nodes), run as a walk.
 function* applyLogicalSteps(network, dimension, cancelled) {
+    // A panel network has no sources: its power is the power of the lanes that feed it, read now.
+    if (network.panel) network.powered = yield* panelPoweredSteps(network.feeds, dimension);
     const nodes = new Set();
     const owners = new Set();
     const complete = new Map();
@@ -96,7 +99,7 @@ function* applyLogicalSteps(network, dimension, cancelled) {
     if (nodes.size) yield* applyPowerSteps({ ...network, nodes }, dimension, cancelled);
 }
 // Queue the logical power of one network as a walk (a newer one for the same logical id supersedes it).
-function applyLogical(network, dimension) {
+export function applyLogical(network, dimension) {
     enqueueWalk(`logical:${network.id}`, cancelled => applyLogicalSteps(network, dimension, cancelled));
 }
 // An unchanged snapshot leaves the graph as it is; a chunk that became loaded
@@ -116,7 +119,7 @@ function* reapplyChunkNetworksSteps(snapshot) {
         if (!dimension) continue;
         applyLogical(network, dimension);
         notifyNetworkDiscovered(network, dimension);
-        counted += network.sources.size;
+        counted += network.sources.size + (network.feeds?.size || 0);
         if (counted >= SLICE_SOURCES) { counted = 0; yield; }
     }
     return true;
@@ -165,6 +168,7 @@ export function chunkStats() {
     return { running, queued: pending.size, retry: retry.size, observed: observed.size,
         discoveryRetry: discoveryRetries.size,
         builds, commits, staleBuilds, logicalNetworks: graph?.networkCount || 0, graphReady: Boolean(graph),
+        logicalPanelGroups: graph ? [...graph.networkMap.values()].filter(n => n.panel).length : 0,
         pollBudget: CHUNK_OBSERVER_BUDGET, pollInterval: CHUNK_OBSERVER_INTERVAL_TICKS };
 }
 
@@ -430,20 +434,26 @@ export function registerChunkController() {
     subscribeNetworkDiscovery(discovered);
     configureNetworkPersistence({
         sourceChanged: commitSourceState,
+        // The saved panel networks a feeder lane feeds (cross-chunk feeds included), or undefined without a usable graph.
+        panelGroupsFedBy(ref) {
+            return !graph || graphBusy ? undefined : graph.feederToPanels.get(ref);
+        },
         topologyChanged(dimension, location) {
             queueChunkRebuild(dimension, chunkOf(location.x), chunkOf(location.z), location.y);
         },
         // Saved-metadata power of a live network: undefined while the graph is missing or being
         // changed (callers then keep the live result), otherwise any overlapping logical network.
         // A generator: a big network is read in slices.
-        *resolvePowerSteps(network) {
+        *resolvePowerSteps(network, dimension) {
             if (!graph || graphBusy) { requestGraph(); return undefined; }
             const known = graph;
             let found = false, powered = false, counted = 0;
             for (const ref of network.nodes) {
                 const logical = known.nodeToNetwork.get(ref);
                 if (logical) {
-                    found = true; powered ||= logical.powered;
+                    found = true;
+                    // A saved panel network is on when a lane that feeds it is on (never stored on the network).
+                    powered ||= logical.panel ? yield* panelPoweredSteps(logical.feeds, dimension) : logical.powered;
                     if (powered) break;
                 }
                 if (++counted % SLICE_NODES === 0) { yield; if (graphBusy || graph !== known) return undefined; }

@@ -163,6 +163,12 @@
     "hardlight-panel": [
       "hardlightPanelPack.test.mjs",
       "hardlightPanel.test.mjs"
+    ],
+    "hardlight-panel-chunks": [
+      "hardlightPanelChunks.test.mjs"
+    ],
+    "hardlight-panel-budget": [
+      "hardlightPanelBudget.test.mjs"
     ]
   },
   "support_files": {

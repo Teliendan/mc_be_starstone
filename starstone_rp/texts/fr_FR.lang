@@ -19,9 +19,11 @@ starstone.message.diagnose.counts=[Starstone] réseaux=%s nœuds=%s tâches de r
 starstone.message.diagnose.validation=[Starstone] tâches de modification=%s validation=%s/%s tous les %s ticks
 starstone.message.diagnose.logical=[Starstone] réseaux logiques=%s tâches de chunks=%s nouvelles tentatives=%s sources d’entrée=%s entrées interrogées=%s
 starstone.message.diagnose.power=[Starstone] file d’alimentation=%s pic=%s planification=%s octets des propriétés dynamiques du monde (extension)=%s
+starstone.message.diagnose.panels=[Starstone] groupes de panneaux=%s alimentations=%s groupes de panneaux enregistrés=%s
 starstone.message.target.none=[Starstone] cible : aucun bloc
 starstone.message.target.other=[Starstone] cible : %s : ce n’est pas un bloc électrique
 starstone.message.target.electrical=[Starstone] cible : %s (%s), voies : %s, alimentées : %s
+starstone.message.target.panel=[Starstone] groupe de panneaux : %s panneaux, %s alimentations, alimenté %s
 starstone.message.debug.active=  [Starstone] journaux de débogage activés
 starstone.message.debug.on=[Starstone] Journaux de débogage : activés
 starstone.message.debug.off=[Starstone] Journaux de débogage : désactivés

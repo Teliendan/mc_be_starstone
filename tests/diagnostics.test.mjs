@@ -113,6 +113,25 @@ await drain();
 assert.equal(scanned,2601);
 assert.equal(diagnostics.isRebuildRunning(),false);
 
+// Hardlight Panel: the counts line carries the panel group numbers, and a looked-at panel adds its group line.
+let panelViewer;
+{
+    const { dim: pd, put: pput } = fixture();
+    pd.id = 'test:diag-panel';
+    const panel = pput('starstone:hardlight_panel', 0, 0, 0);
+    const viewer = player(pd, panel);
+    diagnostics.diagnose(viewer);
+    assert.match(viewer.messages[0], /panelGroups=0 feeders=0 logicalPanelGroups=0/);
+    assert.match(viewer.messages[0], /panel group: - panels, - feeds, powered -/, 'not live: dashes');
+    runtime.registerNetwork({ nodes: new Set(['test:diag-panel|0|0|0#main']), panel: true, feeds: new Set(['test:diag-panel|1|0|0#main']), powered: true });
+    diagnostics.diagnose(viewer);
+    assert.match(viewer.messages[1], /panelGroups=1 feeders=1 logicalPanelGroups=0/);
+    assert.match(viewer.messages[1], /panel group: 1 panels, 1 feeds, powered yes/);
+    assert.ok(viewer.rawMessages[1].rawtext.every(part => part.translate.startsWith('starstone.message.')));
+    runtime.clearNetworks();
+    panelViewer = viewer;
+}
+
 // Exercise remaining conditional keys and verify only the runtime namespace.
 const noTarget=player(dim);
 diagnostics.setDebugEnabled(true);
@@ -125,7 +144,7 @@ function remember(raw) {
     if (raw.rawtext) for(const part of raw.rawtext) remember(part);
     else emitted.add(raw.translate);
 }
-for(const account of [user,observer,probe,noTarget,empty,invalidViewer,eastViewer]) for(const raw of account.rawMessages) remember(raw);
+for(const account of [user,observer,probe,noTarget,empty,invalidViewer,eastViewer,panelViewer]) for(const raw of account.rawMessages) remember(raw);
 const languageText=readFileSync('starstone_rp/texts/en_US.lang','utf8');
 // Placement notices are exercised by innerCorner.test.mjs, not the diagnostic commands.
 const runtimeTemplates=languageText.split(/\r?\n/).filter(line=>line.startsWith('starstone.message.') && !line.startsWith('starstone.message.corner.')).map(line=>{
@@ -136,3 +155,4 @@ for(const [key,template] of runtimeTemplates) {
     assert.ok(emitted.has(key),`runtime translation ${key} exercised through actual player messages`);
 }
 assert.deepEqual([...emitted].sort(),runtimeTemplates.map(([key])=>key).sort(),'all emitted message keys resolve exactly once');
+

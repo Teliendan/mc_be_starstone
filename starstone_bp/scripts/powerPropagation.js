@@ -61,11 +61,14 @@ const POWERED_CAPABLE = new Set([CABLE_ID, INNER_CORNER_ID, INNER_TRENCH_ID, BRI
 // The job deletes an entry before processing it; applyPower deletes and
 // re-inserts, so the live Map iterator below sees every newer state.
 const targets = new Map();
+// Panel targets: the writer drains them before every other target, so a wall answers a switch first. A target ref
+// lives in exactly one of the two maps (panel groups only ever hold panel nodes).
+const priorityTargets = new Map();
 let running = false;
 let peakQueued = 0;
 let appliedWrites = 0;
 export function powerStats() {
-    return { queued: targets.size, peakQueued, appliedWrites, planning: running ? 1 : 0 };
+    return { queued: targets.size + priorityTargets.size, priorityQueued: priorityTargets.size, peakQueued, appliedWrites, planning: running ? 1 : 0 };
 }
 function targetKey(dimension, x, y, z, lane) {
     return `${dimension.id}|${x}|${y}|${z}|plan:${lane}`;
@@ -149,24 +152,34 @@ function applyTarget(target) {
 
 function* writer() {
     try {
-        for (const [key, target] of targets) {
-            targets.delete(key);
-            target.progress.pending--;
-            applyTarget(target);
-            yield;
+        // Panels first; after every ordinary write the panel map is looked at again.
+        while (priorityTargets.size || targets.size) {
+            for (const [key, target] of priorityTargets) {
+                priorityTargets.delete(key);
+                target.progress.pending--;
+                applyTarget(target);
+                yield;
+            }
+            for (const [key, target] of targets) {
+                targets.delete(key);
+                target.progress.pending--;
+                applyTarget(target);
+                yield;
+                if (priorityTargets.size) break;
+            }
         }
     } finally {
         running = false;
         // Targets added while the last step yielded are normally seen by the
         // live iterator; this covers an interrupted job.
-        if (targets.size > 0) {
+        if (targets.size > 0 || priorityTargets.size > 0) {
             try { startJob(); } catch (error) { console.warn(`${TAG} Could not restart power writer: ${error.message}`); }
         }
     }
 }
 
 function startJob() {
-    if (running || targets.size === 0) return;
+    if (running || (targets.size === 0 && priorityTargets.size === 0)) return;
     running = true;
     try { system.runJob(writer()); }
     catch (error) { running = false; throw error; }
@@ -186,6 +199,7 @@ export function* applyPowerSteps(network, dimension, cancelled) {
     const progress = { written: 0, unresolved: 0, pending: 0 };
     const consumers = network.consumers instanceof Set ? network.consumers : new Set();
     const powered = Boolean(network.powered);
+    const queue = network.panel ? priorityTargets : targets;
     let counted = 0;
     for (const refs of [consumers, network.nodes]) for (const ref of refs) {
         if ((refs === consumers && !network.nodes.has(ref)) ||
@@ -193,20 +207,20 @@ export function* applyPowerSteps(network, dimension, cancelled) {
         const parsed = parseNodeRef(ref);
         const key = targetKey(dimension, parsed.x, parsed.y, parsed.z, parsed.lane);
         dropPending(ref); // this target supersedes any skipped older one
-        const old = targets.get(key);
-        if (old) { old.progress.pending--; targets.delete(key); }
-        targets.set(key, { ref, dimension, x: parsed.x, y: parsed.y, z: parsed.z, lane: parsed.lane, powered, progress });
+        const old = queue.get(key);
+        if (old) { old.progress.pending--; queue.delete(key); }
+        queue.set(key, { ref, dimension, x: parsed.x, y: parsed.y, z: parsed.z, lane: parsed.lane, powered, progress, priority: Boolean(network.panel) });
         progress.pending++;
         // Panel groups follow the lanes that feed them; a panel group's own writes never re-trigger this.
         if (!network.panel) feederPowerChanged(ref, dimension);
         if (++counted % SLICE_NODES === 0) {
-            peakQueued = Math.max(peakQueued, targets.size);
+            peakQueued = Math.max(peakQueued, targets.size + priorityTargets.size);
             startJob();
             yield;
             if (cancelled?.()) return progress;
         }
     }
-    peakQueued = Math.max(peakQueued, targets.size);
+    peakQueued = Math.max(peakQueued, targets.size + priorityTargets.size);
     startJob();
     return progress;
 }
@@ -230,13 +244,14 @@ export function catchUpPending() {
         for (const ref of refs) {
             const entry = pendingReconciliation.get(ref);
             const key = targetKey(entry.dimension, entry.x, entry.y, entry.z, entry.lane);
-            if (targets.has(key)) continue;
+            const queue = entry.priority ? priorityTargets : targets;
+            if (targets.has(key) || priorityTargets.has(key)) continue;
             const progress = { written: 0, unresolved: 0, pending: 1 };
-            targets.set(key, { ...entry, progress });
+            queue.set(key, { ...entry, progress });
             queued++;
         }
     }
-    if (queued) { peakQueued = Math.max(peakQueued, targets.size); startJob(); }
+    if (queued) { peakQueued = Math.max(peakQueued, targets.size + priorityTargets.size); startJob(); }
     return queued;
 }
 

@@ -1,6 +1,6 @@
 // Pure callback boundary: importing controllers never accesses the world.
 const discoveries = new Set();
-let sourceHandler, powerResolver, powerResolverSteps;
+let sourceHandler, powerResolver, powerResolverSteps, panelGroupsHandler;
 export function subscribeNetworkDiscovery(listener) {
     discoveries.add(listener);
     return () => discoveries.delete(listener);
@@ -17,7 +17,8 @@ export function configurePanelFeeds({ feederChanged }) {
 export function feederPowerChanged(ref, dimension) {
     panelFeederHandler?.(ref, dimension);
 }
-export function configureNetworkPersistence({ sourceChanged, resolvePower, resolvePowerSteps, topologyChanged }) {
+export function configureNetworkPersistence({ sourceChanged, resolvePower, resolvePowerSteps, topologyChanged, panelGroupsFedBy }) {
+    panelGroupsHandler = panelGroupsFedBy;
     sourceHandler = sourceChanged;
     powerResolver = resolvePower;
     powerResolverSteps = resolvePowerSteps;
@@ -29,6 +30,10 @@ export function topologyChanged(dimension, location) {
 }
 export function sourceChanged(dimension, location, on) {
     return sourceHandler ? sourceHandler(dimension, location, Boolean(on)) : false;
+}
+// Saved (logical) panel networks a feeder lane feeds, or undefined while there is no usable saved graph.
+export function panelGroupsFedBy(ref) {
+    return panelGroupsHandler?.(ref);
 }
 export function resolveNetworkPower(network, dimension) {
     return powerResolver?.(network, dimension);

@@ -20,7 +20,8 @@ import runtime from "./networkRuntime.js";
 import { descriptorForBlock } from "./electricalBlocks.js";
 import { startRebuildNearby, isRebuildRunning, REBUILD_RADIUS, REBUILD_HEIGHT } from "./repair.js";
 export { startRebuildNearby, isRebuildRunning } from "./repair.js";
-import { CABLE_ID, KIND_BY_ID } from "./constants.js";
+import { CABLE_ID, KIND_BY_ID, HARDLIGHT_PANEL_ID } from "./constants.js";
+import { nodeRef } from "./blockKeys.js";
 import { mutationStats } from "./mutationController.js";
 import { chunkStats } from "./chunkController.js";
 import { adapterStats } from "./redstoneAdapters.js";
@@ -70,11 +71,23 @@ export function describeBlock(block) {
     return `${info.id} (${info.kind}), ${info.lanes} lane(s), ${info.powered} powered`;
 }
 
+// The live panel group of a looked-at panel: its size, feed count and power, or "-" when no live record owns it.
+function panelGroupMessage(block) {
+    let panels = "-", feeds = "-", powered = "-";
+    try {
+        const id = runtime.networkIdOf(nodeRef(block.dimension, block.location, "main"));
+        const record = id === undefined ? undefined : runtime.networkOf(id);
+        if (record?.panel) { panels = record.nodes.size; feeds = record.feeds?.size ?? 0; powered = record.powered ? "yes" : "no"; }
+    } catch { /* not live: dashes */ }
+    return message("target.panel", panels, feeds, powered);
+}
+
 function targetMessage(block) {
     const info = blockDescription(block);
-    if (!info) return message("target.none");
-    if (!info.kind) return message("target.other", info.id);
-    return message("target.electrical", info.id, info.kind, info.lanes, info.powered);
+    if (!info) return [message("target.none")];
+    if (!info.kind) return [message("target.other", info.id)];
+    if (info.id === HARDLIGHT_PANEL_ID) return [message("target.electrical", info.id, info.kind, info.lanes, info.powered), panelGroupMessage(block)];
+    return [message("target.electrical", info.id, info.kind, info.lanes, info.powered)];
 }
 
 // The first electrical block the player is looking at, within DIAGNOSE_DISTANCE,
@@ -110,9 +123,10 @@ export function diagnose(player, rawMessage = "") {
         message("diagnose.logical", chunks.logicalNetworks, chunks.running ? 1 : 0, chunks.retry, adapters.registeredInputs, adapters.initialReads),
         // Counts all this addon's WORLD properties, including both saved banks;
         // this is neither active-segment bytes alone nor script heap memory.
-        message("diagnose.power", power.queued, power.peakQueued, power.planning, bytes)
+        message("diagnose.power", power.queued, power.peakQueued, power.planning, bytes),
+        message("diagnose.panels", runtime.panelGroupCount(), runtime.feederCount(), chunks.logicalPanelGroups)
     ];
-    lines.push(targetMessage(targetedElectricalBlock(player)));
+    lines.push(...targetMessage(targetedElectricalBlock(player)));
     if (debugEnabled()) {
         lines.push(message("debug.active"));
     }

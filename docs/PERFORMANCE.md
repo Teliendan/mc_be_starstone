@@ -223,3 +223,29 @@ Offline bench (`temp/starstone-perf/`, slowest single call, ms, JIT / jitless), 
 | cold graph load, 10k cables (one call before) | ~90 / ~220 | worst step 1.7 / 2.1 (total 56 / 219) |
 | cold graph load, 2,048/chunk | ~26 / ~83 | worst step 1.1 / 2.7 |
 | validation interval | 181 reads | 72 reads |
+
+## Hardlight Panel walls (2026-12-02, Bedrock 1.26.65, offline only)
+
+Panel walls are runtime records like any network, so they switch through the same sliced walks. Two additions:
+the power writer drains a separate `priorityTargets` map (panel groups only) before the ordinary `targets`, so a
+wall answers a switch first, and a panel switch-on writes the state plus at most one `setWaterlogged(false)`.
+Panel work that grows with the world is all counted: saved panel groups are discovered or applied logically one
+group at a time (`requestPanelDiscovery`, `applyLogical`), feeds are read in slices of `SLICE_SOURCES`.
+**Not measured in game**: fixture numbers exclude native cost; use `.\mods diag starstone <version> --deploy`.
+
+Test: `tests/hardlightPanelBudget.test.mjs` (suite `hardlight-panel-budget`, harness of `sliceBudget.test.mjs`): a
+2,024-cable network (45 x 45 floor over nine chunks) beside a 20 x 20 wall (400 panels, a fifth of them waterlogged,
+crossing a chunk border). Worst single call (reads / writes), a call being a callback or one job step:
+
+| Scenario | Calls | Worst reads | Worst writes |
+|---|---|---|---|
+| generator toggle off / on (callback <= 8) | 2,447 | 1 | 1 / 2 (switch-on with a water drain) |
+| place one panel into the wall | 160 | 53 | 1 |
+| remove one panel of the wall | 577 | 98 | 0 |
+| break a feeding cable | 3,702 | 122 | 0 |
+| place the feeding cable again | 344 | 89 | 1 |
+
+On a toggle all 400 panels are written after at most 16 ordinary cable writes (those happen while the panel walk waits its
+turn behind the cable walk); then the writer drains the panels before the remaining cables. Exactly one sound. The
+worst discovery step reads 122 blocks (limit 128): a thicker wall (several layers) would need the planned yield on a
+cell-read counter in `discoverNetwork` (not added: the budget test passes).

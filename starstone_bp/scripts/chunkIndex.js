@@ -18,7 +18,7 @@ export const CHUNK_PAGE_BYTES = 24000;
 export const CHUNK_MAX_PAGES = 4096;
 const DIMENSION = /^[a-z0-9_.-]+:[a-z0-9_./-]+$/;
 const INTEGER = /^(?:0|[1-9]\d*|-[1-9]\d*)$/;
-const KINDS = new Set(["cable", "inner-corner", "bridge", "conduit", "source", "consumer", "adapter-in", "adapter-out", "machine"]);
+const KINDS = new Set(["cable", "inner-corner", "bridge", "conduit", "source", "consumer", "adapter-in", "adapter-out", "machine", "panel"]);
 const FACES = new Set(["up", "down", "north", "south", "east", "west"]);
 
 export function parseSegmentNodeRef(ref) {
@@ -49,6 +49,8 @@ export function compatibleSegmentContacts(a, b, direction) {
 }
 
 function directions(descriptor, lane) {
+    // A panel has its six straight contacts: no back port, no outer-edge wraps.
+    if (descriptor.kind === "panel") return [...lane.ports].map(port => worldDirOfPort(undefined, port)).filter(Boolean).map(dir => [...dir]);
     const ports = new Set(lane.ports);
     // A cable's visible mask can lose an arm when its neighbor unloads. Segment
     // topology records potential contacts; exact reciprocal metadata decides
@@ -68,6 +70,10 @@ function directions(descriptor, lane) {
 }
 
 function allowedContact(a, b, dir) {
+    // Panels conduct only to panels, along straight directions; a feed contact is never an edge.
+    const panels = (a.kind === "panel") + (b.kind === "panel");
+    if (panels === 1) return false;
+    if (panels === 2) return dir.reduce((sum, value) => sum + Math.abs(value), 0) === 1;
     if (!compatibleSegmentContacts(a, b, dir)) return false;
     if (dir.reduce((sum, value) => sum + Math.abs(value), 0) === 2) return true;
     // Potential back contacts cannot join two surface elements, or an unrelated
@@ -81,6 +87,16 @@ function allowedContact(a, b, dir) {
 
 export { allowedContact as reciprocalSegmentContact };
 
+// Does a non-panel lane (descriptor or boundary port: kind, mountFace, facePair) feed a panel one cell away in
+// straight direction `dir` (from the lane toward the panel)? Never through the surface back port, never diagonal, and
+// an Inner Corner only along a route its rules allow. The snapshot twin of electricalBlocks.feedLaneToward.
+export function feedSegmentContact(lane, dir) {
+    if (!lane || lane.kind === "panel" || dir.reduce((sum, value) => sum + Math.abs(value), 0) !== 1) return false;
+    if (lane.mountFace && vecEquals(worldDirOfPort(lane.mountFace, "back"), dir)) return false;
+    if (lane.kind === "inner-corner" && !innerNeighborAllowed(lane, { kind: "panel" }, dir)) return false;
+    return true;
+}
+
 // Pure construction from validated, complete indexed observations in one chunk.
 // The stable local key is its lexicographically smallest lane-aware NodeRef;
 // input order and source/visual state changes therefore do not change the key.
@@ -93,14 +109,13 @@ export function* buildChunkSegmentsSteps(dimensionId, cx, cz, entries) {
     // In-chunk cell -> items, keyed by a packed number (no template string per lookup).
     const cell = (x, y, z) => (x - cx * 16) + 16 * (z - cz * 16) + 256 * y;
     for (const { location, descriptor } of entries) {
-        // Panels join snapshots in M2 (panel segments); until then they are not in a chunk snapshot.
-        if (!descriptor || descriptor.kind === "panel") continue;
+        if (!descriptor) continue;
         for (const lane of descriptor.lanes) {
             const ref = nodeRef(dimensionId, location, lane.id);
             if (!parseSegmentNodeRef(ref) || chunkOf(location.x) !== cx || chunkOf(location.z) !== cz || nodes.has(ref)) {
                 throw new Error("Invalid or duplicate segment member");
             }
-            const item = { ref, location, descriptor, lane, directions: directions(descriptor, lane), neighbors: new Set(), boundaries: [] };
+            const item = { ref, location, descriptor, lane, directions: directions(descriptor, lane), neighbors: new Set(), boundaries: [], feedRefs: new Set() };
             nodes.set(ref, item);
             const key = cell(location.x, location.y, location.z);
             const here = byPosition.get(key);
@@ -121,9 +136,11 @@ export function* buildChunkSegmentsSteps(dimensionId, cx, cz, entries) {
                 continue;
             }
             for (const neighbor of byPosition.get(cell(nx, ny, nz)) || []) {
-                if (allowedContact(item.descriptor, neighbor.descriptor, dir) && neighbor.directions.some(other => vecEquals(other, negate(dir)))) {
-                    item.neighbors.add(neighbor.ref);
-                }
+                if (!neighbor.directions.some(other => vecEquals(other, negate(dir)))) continue;
+                if (allowedContact(item.descriptor, neighbor.descriptor, dir)) item.neighbors.add(neighbor.ref);
+                // A panel collects the in-chunk lanes that feed it (a contact, never an edge).
+                else if (item.descriptor.kind === "panel" && neighbor.descriptor.kind !== "panel" &&
+                    feedSegmentContact(neighbor.descriptor, negate(dir))) item.feedRefs.add(neighbor.ref);
             }
         }
         if (++counted % SLICE_BUILD === 0) yield;
@@ -131,7 +148,8 @@ export function* buildChunkSegmentsSteps(dimensionId, cx, cz, entries) {
     const visited = new Set(), segments = [];
     for (const seed of [...nodes.keys()].sort()) {
         if (visited.has(seed)) continue;
-        const queue = [seed], members = [], sources = [], activeSources = [], consumers = [], boundaries = [];
+        const queue = [seed], members = [], sources = [], activeSources = [], consumers = [], boundaries = [], feeds = new Set();
+        let panel = false;
         visited.add(seed);
         for (let head = 0; head < queue.length; head++) {
             const item = nodes.get(queue[head]);
@@ -141,7 +159,8 @@ export function* buildChunkSegmentsSteps(dimensionId, cx, cz, entries) {
                 if (!sources.includes(item.ref)) sources.push(item.ref);
                 activeSources.push(item.ref);
             }
-            if (item.descriptor.kind === "consumer" || item.descriptor.kind === "adapter-out" || item.descriptor.kind === "machine") consumers.push(item.ref);
+            if (item.descriptor.kind === "consumer" || item.descriptor.kind === "adapter-out" || item.descriptor.kind === "machine" || item.descriptor.kind === "panel") consumers.push(item.ref);
+            if (item.descriptor.kind === "panel") { panel = true; for (const ref of item.feedRefs) feeds.add(ref); }
             for (const boundary of item.boundaries) boundaries.push(boundary);
             for (const neighbor of item.neighbors) if (!visited.has(neighbor)) {
                 visited.add(neighbor);
@@ -154,7 +173,10 @@ export function* buildChunkSegmentsSteps(dimensionId, cx, cz, entries) {
         // comparator stringified both ports on every comparison.
         const keyed = boundaries.map(port => ({ port, key: `${port.ref}|${port.direction.join(",")}` }));
         keyed.sort((a, b) => (a.key < b.key ? -1 : a.key > b.key ? 1 : 0));
-        segments.push({ key: members[0], members, sources, activeSources, consumers, boundaries: keyed.map(entry => entry.port) });
+        const segment = { key: members[0], members, sources, activeSources, consumers, boundaries: keyed.map(entry => entry.port) };
+        // Only panel segments carry the two extra fields, so a snapshot without panels stays byte-identical.
+        if (panel) { segment.panel = true; segment.feeds = [...feeds].sort(); }
+        segments.push(segment);
         if (members.length > 32 || ++counted % SLICE_BUILD === 0) yield;
     }
     return { v: CHUNK_SCHEMA_VERSION, dimensionId, cx, cz, segments };
@@ -195,7 +217,7 @@ export function* buildIndexedChunkSegments(dimension, cx, cz, placementIndex, { 
 export function* validateChunkSegmentsSteps(snapshot) {
     let counted = 0;
     if (!snapshot || snapshot.v !== CHUNK_SCHEMA_VERSION || !validChunk(snapshot.dimensionId, snapshot.cx, snapshot.cz) || !Array.isArray(snapshot.segments)) return false;
-    const allMembers = new Set(), keys = new Set();
+    const allMembers = new Set(), keys = new Set(), panelMembers = new Set(), panelFeeds = [];
     for (const segment of snapshot.segments) {
         if (!segment || !Array.isArray(segment.members) || !segment.members.length || keys.has(segment.key)) return false;
         keys.add(segment.key);
@@ -209,6 +231,13 @@ export function* validateChunkSegmentsSteps(snapshot) {
         let smallest;
         for (const ref of members) if (smallest === undefined || ref < smallest) smallest = ref;
         if (segment.key !== smallest) return false;
+        // Panel segments: `panel: true` and a sorted, unique `feeds` list; no other segment has either field.
+        if (segment.panel !== undefined && segment.panel !== true) return false;
+        if (segment.panel === true) {
+            if (!Array.isArray(segment.feeds) || segment.feeds.some((ref, i) => !parseSegmentNodeRef(ref) || (i > 0 && segment.feeds[i - 1] >= ref))) return false;
+            for (const ref of members) panelMembers.add(ref);
+            panelFeeds.push(segment.feeds);
+        } else if (segment.feeds !== undefined) return false;
         for (const field of ["sources", "activeSources", "consumers"]) {
             if (!Array.isArray(segment[field]) || new Set(segment[field]).size !== segment[field].length || segment[field].some(ref => !members.has(ref))) return false;
         }
@@ -221,6 +250,9 @@ export function* validateChunkSegmentsSteps(snapshot) {
                 ![1,2].includes(port.direction.reduce((n, v) => n + Math.abs(v), 0)) ||
                 !Array.isArray(port.destination) || port.destination.length !== 2 || !KINDS.has(port.kind) ||
                 (port.mountFace !== null && !FACES.has(port.mountFace))) return false;
+            // Panel contacts are straight and live only on panel segments (and the reverse).
+            if ((port.kind === "panel") !== (segment.panel === true) ||
+                (port.kind === "panel" && (port.mountFace !== null || port.facePair || port.direction.reduce((n, v) => n + Math.abs(v), 0) !== 1))) return false;
             const p = parseSegmentNodeRef(port.ref), [dx, , dz] = port.direction;
             const destination = [chunkOf(p.x + dx), chunkOf(p.z + dz)];
             if (!vecEquals(destination, port.destination) || (destination[0] === snapshot.cx && destination[1] === snapshot.cz)) return false;
@@ -248,6 +280,12 @@ export function* validateChunkSegmentsSteps(snapshot) {
             if (seenBoundaries.has(key)) return false;
             seenBoundaries.add(key);
         }
+    }
+    // A feed is a lane of this chunk that belongs to a non-panel segment of the same snapshot.
+    for (const feeds of panelFeeds) for (const ref of feeds) {
+        const p = parseSegmentNodeRef(ref);
+        if (p.dimensionId !== snapshot.dimensionId || chunkOf(p.x) !== snapshot.cx || chunkOf(p.z) !== snapshot.cz ||
+            !allMembers.has(ref) || panelMembers.has(ref)) return false;
     }
     return true;
 }

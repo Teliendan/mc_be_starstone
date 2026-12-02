@@ -19,9 +19,11 @@ starstone.message.diagnose.counts=[Starstone] Netzwerke=%s Knoten=%s Neuaufbauau
 starstone.message.diagnose.validation=[Starstone] Änderungsaufträge=%s Prüfung=%s/%s alle %s Ticks
 starstone.message.diagnose.logical=[Starstone] logische Netzwerke=%s Chunk-Aufträge=%s Wiederholungen=%s Eingangsquellen=%s abgefragte Eingänge=%s
 starstone.message.diagnose.power=[Starstone] Stromwarteschlange=%s Spitze=%s Planung=%s Bytes der dynamischen Welteigenschaften des Add-ons=%s
+starstone.message.diagnose.panels=[Starstone] Paneelgruppen=%s Einspeiser=%s gespeicherte Paneelgruppen=%s
 starstone.message.target.none=[Starstone] anvisiert: kein Block
 starstone.message.target.other=[Starstone] anvisiert: %s: kein elektrischer Block
 starstone.message.target.electrical=[Starstone] anvisiert: %s (%s), Leitungen: %s, versorgt: %s
+starstone.message.target.panel=[Starstone] Paneelgruppe: %s Paneele, %s Einspeisungen, unter Strom %s
 starstone.message.debug.active=  [Starstone] Debug-Protokolle sind aktiviert
 starstone.message.debug.on=[Starstone] Debug-Protokolle: aktiviert
 starstone.message.debug.off=[Starstone] Debug-Protokolle: deaktiviert

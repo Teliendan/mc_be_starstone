@@ -99,16 +99,17 @@ assert.ok(CORE_ELECTRICAL_IDS.includes(HARDLIGHT_PANEL_ID), 'breaks and rebuilds
         for (const face of ['up', 'down', 'north', 'south', 'east', 'west']) assert.equal(isFaceSupportValid(panel, face), false, `no support on ${face} (powered ${powered})`);
         assert.equal(describePistonBlock(panel), undefined, 'natively immovable, nothing to track');
     }
-    // A chunk with panels and cables builds a snapshot that has no panel members (M1).
+    // A chunk with panels and cables builds a snapshot with a panel segment that records its in-chunk feeder (M2).
     for (let x = 0; x < 4; x++) stone(f, x, 0);
     f.put('starstone:cable', 0, 0, 0); f.put('starstone:cable', 1, 0, 0);
     f.put(HARDLIGHT_PANEL_ID, 2, 0, 0); f.put(HARDLIGHT_PANEL_ID, 3, 0, 0);
     for (const b of f.store.values()) if (KIND_BY_ID[b.typeId]) placementIndex.record(b);
     const g = buildIndexedChunkSegments(f.dim, 0, 0, placementIndex); let step;
     do step = g.next(); while (!step.done);
-    const members = step.value.segments.flatMap(s => s.members);
-    assert.ok(members.length >= 2, 'the cables are members');
-    assert.ok(!members.some(ref => /\|(2|3)\|0\|0#main$/.test(ref)), 'no panel member in a snapshot (M1)');
+    const panelSegment = step.value.segments.find(s => s.panel);
+    assert.deepEqual(panelSegment.members, [`${f.dim.id}|2|0|0#main`, `${f.dim.id}|3|0|0#main`]);
+    assert.deepEqual(panelSegment.feeds, [`${f.dim.id}|1|0|0#main`], 'the feeder cable is recorded, not joined');
+    assert.equal(step.value.segments.filter(s => !s.panel).length, 1, 'the cables stay one separate segment');
 }
 console.log('hardlight panel: part A ok');
 
@@ -138,6 +139,7 @@ async function breakBlock(f, x, y, z) {
 // No record mixes panel and ordinary nodes.
 function assertNoMixing(f, label) {
     for (const rec of runtime.snapshot()) {
+        if (![...rec.nodes][0].startsWith(f.dim.id + '|')) continue; // a leftover of an earlier scenario's world
         const panelNodes = [...rec.nodes].filter(n => { const [x, y, z] = n.split('#')[0].split('|').slice(1).map(Number); return f.dim.getBlock({ x, y, z }).typeId === P; });
         assert.ok(panelNodes.length === 0 || panelNodes.length === rec.nodes.size, `${label}: record ${rec.id} mixes panel and ordinary nodes`);
         assert.equal(Boolean(rec.panel), panelNodes.length > 0, `${label}: record ${rec.id} panel flag`);

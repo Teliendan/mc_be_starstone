@@ -19,9 +19,11 @@ starstone.message.diagnose.counts=[Starstone] sítě=%s uzly=%s úlohy obnovy=%s
 starstone.message.diagnose.validation=[Starstone] úlohy změn=%s kontrola=%s/%s za %s tiknutí
 starstone.message.diagnose.logical=[Starstone] logické sítě=%s úlohy bloků dat=%s opakování=%s vstupní zdroje=%s kontrolované vstupy=%s
 starstone.message.diagnose.power=[Starstone] fronta napájení=%s maximum=%s plánování=%s bajty dynamických vlastností doplňku ve světě=%s
+starstone.message.diagnose.panels=[Starstone] skupiny panelů=%s napájecí linky=%s uložené skupiny panelů=%s
 starstone.message.target.none=[Starstone] zaměřeno: žádný blok
 starstone.message.target.other=[Starstone] zaměřeno: %s – není elektrický blok
 starstone.message.target.electrical=[Starstone] zaměřeno: %s (%s), počet vedení: %s, napájeno: %s
+starstone.message.target.panel=[Starstone] skupina panelů: %s panelů, %s napájení, napájeno %s
 starstone.message.debug.active=  [Starstone] ladicí záznamy jsou zapnuté
 starstone.message.debug.on=[Starstone] Ladicí záznamy: zapnuté
 starstone.message.debug.off=[Starstone] Ladicí záznamy: vypnuté

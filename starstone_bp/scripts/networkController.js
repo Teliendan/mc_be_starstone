@@ -17,7 +17,8 @@ import { enqueueWalk } from "./networkWalks.js";
 import { SLICE_NODES, drive, createGate } from "./slicing.js";
 import { runSteps, stepsAsync } from "./jobs.js";
 import { nodeRef, parseNodeRef, readBlock, LANE_IDS, NEIGHBOR_OFFSETS_18 } from "./blockKeys.js";
-import { notifyNetworkDiscovered, resolveNetworkPower, resolveNetworkPowerSteps } from "./networkEvents.js";
+import { notifyNetworkDiscovered, resolveNetworkPower, resolveNetworkPowerSteps, panelGroupsFedBy } from "./networkEvents.js";
+import { applyLogical } from "./chunkController.js";
 import { anySourceOnSteps, networkPowerSteps, panelPoweredSteps, panelSwitched, panelSoundSteps } from "./networkPower.js";
 import { system } from "@minecraft/server";
 import { KIND_PANEL } from "./constants.js";
@@ -93,6 +94,18 @@ export function schedulePanelRefresh(id, dimension) {
 export function panelFeederChanged(ref, dimension) {
     const groups = runtime.networksFedBy(ref);
     if (groups) for (const id of groups) schedulePanelRefresh(id, dimension);
+    // Saved panel groups with no live record (after a reload, or beyond a chunk border): a loaded group is discovered
+    // (its registration plays the one sound), an unloaded one gets the saved state applied silently (D6).
+    const saved = panelGroupsFedBy(ref);
+    if (!saved) return;
+    for (const group of saved) {
+        const first = group.nodes.values().next().value;
+        if (first === undefined || runtime.networkIdOf(first) !== undefined) continue;
+        const { x, y, z } = parseNodeRef(first);
+        let loaded = false;
+        try { loaded = dimension.isChunkLoaded({ x, y, z }); } catch { /* unreadable: treat as unloaded */ }
+        if (loaded) requestPanelDiscovery(first, dimension); else applyLogical(group, dimension);
+    }
 }
 
 // A panel whose group is not indexed (after a reload, or beside a new feeder): discover it next tick, deduplicated.

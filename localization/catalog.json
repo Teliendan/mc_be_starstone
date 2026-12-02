@@ -1305,6 +1305,79 @@
             }
           }
         },
+        "starstone.message.diagnose.panels": {
+          "source": "[Starstone] panelGroups=%s feeders=%s logicalPanelGroups=%s",
+          "context": {
+            "meaning": "Developer diagnostic displayed to players who invoke the relevant /scriptevent command: [Starstone] panelGroups=%s feeders=%s logicalPanelGroups=%s. Translate labels; retain technical tokens and commands.",
+            "location": "starstone_rp: chat or action bar",
+            "trigger": "Player runs the relevant diagnostic command or enables the debug readout.",
+            "tone": "Technical and concise",
+            "grammar": "Complete sentence; address the player without assuming gender.",
+            "constraints": "Preserve namespace IDs, commands, coordinates, color codes, placeholder order and lore proper names. Action-bar labels must stay short; no assumed player gender.",
+            "source_paths": [
+              "starstone_bp/scripts/diagnostics.js"
+            ]
+          },
+          "placeholders": [
+            {
+              "name": "live_panel_groups",
+              "type": "string",
+              "meaning": "live_panel_groups"
+            },
+            {
+              "name": "feeder_lanes",
+              "type": "string",
+              "meaning": "feeder_lanes: feeder lanes that feed a live panel group"
+            },
+            {
+              "name": "saved_panel_groups",
+              "type": "string",
+              "meaning": "saved_panel_groups: panel groups in the saved chunk metadata"
+            }
+          ],
+          "translations": {
+            "cs_CZ": {
+              "text": "[Starstone] skupiny panelů=%s napájecí linky=%s uložené skupiny panelů=%s",
+              "based_on": "38c42eb9959c4b99570f10189126b50168076bae6b60827fa9bd3dc0eb847253",
+              "status": "ai-draft"
+            },
+            "es_ES": {
+              "text": "[Starstone] grupos de paneles=%s alimentadores=%s grupos de paneles guardados=%s",
+              "based_on": "38c42eb9959c4b99570f10189126b50168076bae6b60827fa9bd3dc0eb847253",
+              "status": "ai-draft"
+            },
+            "es_MX": {
+              "text": "[Starstone] grupos de paneles=%s alimentadores=%s grupos de paneles guardados=%s",
+              "based_on": "38c42eb9959c4b99570f10189126b50168076bae6b60827fa9bd3dc0eb847253",
+              "status": "ai-draft"
+            },
+            "pt_PT": {
+              "text": "[Starstone] grupos de painéis=%s alimentadores=%s grupos de painéis guardados=%s",
+              "based_on": "38c42eb9959c4b99570f10189126b50168076bae6b60827fa9bd3dc0eb847253",
+              "status": "ai-draft"
+            },
+            "pt_BR": {
+              "text": "[Starstone] grupos de painéis=%s alimentadores=%s grupos de painéis salvos=%s",
+              "based_on": "38c42eb9959c4b99570f10189126b50168076bae6b60827fa9bd3dc0eb847253",
+              "status": "ai-draft"
+            },
+            "de_DE": {
+              "text": "[Starstone] Paneelgruppen=%s Einspeiser=%s gespeicherte Paneelgruppen=%s",
+              "based_on": "38c42eb9959c4b99570f10189126b50168076bae6b60827fa9bd3dc0eb847253",
+              "status": "ai-draft"
+            },
+            "fr_FR": {
+              "text": "[Starstone] groupes de panneaux=%s alimentations=%s groupes de panneaux enregistrés=%s",
+              "based_on": "38c42eb9959c4b99570f10189126b50168076bae6b60827fa9bd3dc0eb847253",
+              "status": "ai-draft"
+            },
+            "pl_PL": {
+              "text": "[Starstone] grupy paneli=%s zasilacze=%s zapisane grupy paneli=%s",
+              "based_on": "38c42eb9959c4b99570f10189126b50168076bae6b60827fa9bd3dc0eb847253",
+              "status": "ai-draft"
+            }
+          }
+        },
         "starstone.message.target.none": {
           "source": "[Starstone] looking at: no block targeted",
           "context": {
@@ -1499,6 +1572,79 @@
             "pl_PL": {
               "text": "[Starstone] patrzysz na: %s (%s), kanały: %s, zasilane: %s",
               "based_on": "3f32d4974b0b568a5b20340f76bd216946dff90b8289fc7a0dba67b13857d94e",
+              "status": "ai-draft"
+            }
+          }
+        },
+        "starstone.message.target.panel": {
+          "source": "[Starstone] panel group: %s panels, %s feeds, powered %s",
+          "context": {
+            "meaning": "Developer diagnostic displayed to players who invoke the relevant /scriptevent command: [Starstone] panel group: %s panels, %s feeds, powered %s. Translate labels; retain technical tokens and commands.",
+            "location": "starstone_rp: chat or action bar",
+            "trigger": "Player runs the relevant diagnostic command or enables the debug readout.",
+            "tone": "Technical and concise",
+            "grammar": "Complete sentence; address the player without assuming gender.",
+            "constraints": "Preserve namespace IDs, commands, coordinates, color codes, placeholder order and lore proper names. Action-bar labels must stay short; no assumed player gender.",
+            "source_paths": [
+              "starstone_bp/scripts/diagnostics.js"
+            ]
+          },
+          "placeholders": [
+            {
+              "name": "panel_count",
+              "type": "string",
+              "meaning": "panel_count"
+            },
+            {
+              "name": "feed_count",
+              "type": "string",
+              "meaning": "feed_count"
+            },
+            {
+              "name": "powered",
+              "type": "string",
+              "meaning": "powered: yes, no or - when the group is not live"
+            }
+          ],
+          "translations": {
+            "cs_CZ": {
+              "text": "[Starstone] skupina panelů: %s panelů, %s napájení, napájeno %s",
+              "based_on": "dd9c2096a8844f8ebac40a4ccc41071b21c3501e8393961114c56978036e2727",
+              "status": "ai-draft"
+            },
+            "es_ES": {
+              "text": "[Starstone] grupo de paneles: %s paneles, %s alimentaciones, con energía %s",
+              "based_on": "dd9c2096a8844f8ebac40a4ccc41071b21c3501e8393961114c56978036e2727",
+              "status": "ai-draft"
+            },
+            "es_MX": {
+              "text": "[Starstone] grupo de paneles: %s paneles, %s alimentaciones, con energía %s",
+              "based_on": "dd9c2096a8844f8ebac40a4ccc41071b21c3501e8393961114c56978036e2727",
+              "status": "ai-draft"
+            },
+            "pt_PT": {
+              "text": "[Starstone] grupo de painéis: %s painéis, %s alimentações, com energia %s",
+              "based_on": "dd9c2096a8844f8ebac40a4ccc41071b21c3501e8393961114c56978036e2727",
+              "status": "ai-draft"
+            },
+            "pt_BR": {
+              "text": "[Starstone] grupo de painéis: %s painéis, %s alimentações, energizado %s",
+              "based_on": "dd9c2096a8844f8ebac40a4ccc41071b21c3501e8393961114c56978036e2727",
+              "status": "ai-draft"
+            },
+            "de_DE": {
+              "text": "[Starstone] Paneelgruppe: %s Paneele, %s Einspeisungen, unter Strom %s",
+              "based_on": "dd9c2096a8844f8ebac40a4ccc41071b21c3501e8393961114c56978036e2727",
+              "status": "ai-draft"
+            },
+            "fr_FR": {
+              "text": "[Starstone] groupe de panneaux : %s panneaux, %s alimentations, alimenté %s",
+              "based_on": "dd9c2096a8844f8ebac40a4ccc41071b21c3501e8393961114c56978036e2727",
+              "status": "ai-draft"
+            },
+            "pl_PL": {
+              "text": "[Starstone] grupa paneli: %s paneli, %s zasilań, zasilana %s",
+              "based_on": "dd9c2096a8844f8ebac40a4ccc41071b21c3501e8393961114c56978036e2727",
               "status": "ai-draft"
             }
           }

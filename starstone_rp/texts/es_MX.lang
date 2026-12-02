@@ -19,9 +19,11 @@ starstone.message.diagnose.counts=[Starstone] redes=%s nodos=%s tareas de recons
 starstone.message.diagnose.validation=[Starstone] tareas de modificación=%s validación=%s/%s cada %s ticks
 starstone.message.diagnose.logical=[Starstone] redes lógicas=%s tareas de chunks=%s reintentos=%s fuentes de entrada=%s entradas consultadas=%s
 starstone.message.diagnose.power=[Starstone] cola de energía=%s máximo=%s planificación=%s bytes de propiedades dinámicas del complemento en el mundo=%s
+starstone.message.diagnose.panels=[Starstone] grupos de paneles=%s alimentadores=%s grupos de paneles guardados=%s
 starstone.message.target.none=[Starstone] objetivo: ningún bloque
 starstone.message.target.other=[Starstone] objetivo: %s: no es un bloque eléctrico
 starstone.message.target.electrical=[Starstone] objetivo: %s (%s), vías: %s, con energía: %s
+starstone.message.target.panel=[Starstone] grupo de paneles: %s paneles, %s alimentaciones, con energía %s
 starstone.message.debug.active=  [Starstone] registros de depuración activados
 starstone.message.debug.on=[Starstone] Registros de depuración: activados
 starstone.message.debug.off=[Starstone] Registros de depuración: desactivados

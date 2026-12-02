@@ -15,6 +15,7 @@ const source = (ports, sourceOn) => ({ kind:'source', lanes:[lane(ports, sourceO
 const conduit = axis => ({
     kind:'conduit', lanes:[lane(axis === 'x' ? ['world_east', 'world_west'] : axis === 'y' ? ['world_up', 'world_down'] : ['world_north', 'world_south'])]
 });
+const panel = () => ({ kind:'panel', lanes:[lane(['world_up','world_down','world_north','world_south','world_east','world_west'])] });
 const entry = (x, y, z, descriptor) => ({ location:{ x, y, z }, descriptor });
 function networkFor(graph, node) {
     const network = graph.nodeToNetwork.get(node);
@@ -170,10 +171,12 @@ assert.deepEqual(
         networks: [...graph.networkMap.values()].map(n => ({
             id: n.id, powered: n.powered, segments: [...n.segments].sort(), nodes: [...n.nodes].sort(),
             sources: [...n.sources].sort(), active: [...n.activeSources].sort(), consumers: [...n.consumers].sort(),
-            unresolved: [...n.unresolvedBoundaries].sort()
+            unresolved: [...n.unresolvedBoundaries].sort(), panel: n.panel, feeds: [...n.feeds].sort()
         })).sort((x, y) => x.id < y.id ? -1 : 1),
         nodeToNetwork: [...graph.nodeToNetwork].map(([k, n]) => [k, n.id]).sort(),
         segmentToNetwork: [...graph.segmentToNetwork].map(([k, n]) => [k, n.id]).sort(),
+        feederToPanels: [...graph.feederToPanels].map(([k, v]) => [k, [...v].map(n => n.id).sort()]).sort(),
+        panelLinks: [...graph.panelLinks].map(([k, v]) => [k, [...v].sort()]).sort(),
         adjacency: [...graph.adjacency].map(([k, v]) => [k, [...v].sort()]).sort(),
         unresolved: [...graph.unresolved].map(([k, v]) => [k, [...v].sort()]).sort()
     });
@@ -194,7 +197,8 @@ assert.deepEqual(
             if (rand() >= (border ? density : density / 8)) continue;
             const r = rand();
             const d = r < 0.08 ? source(['world_east', 'world_west', 'world_north', 'world_south'], rand() < 0.6)
-                : r < 0.2 ? flat('consumer', 'up', ['local_n', 'local_e', 'local_s', 'local_w']) : cable();
+                : r < 0.2 ? flat('consumer', 'up', ['local_n', 'local_e', 'local_s', 'local_w'])
+                : r < 0.4 ? panel() : cable();
             entries.push(entry(cx * 16 + x, 0, cz * 16 + z, d));
         }
         const snapshot = buildChunkSegments(dim, cx, cz, entries);
@@ -208,6 +212,7 @@ assert.deepEqual(
     }
     assert.ok(touched < total, `update returns fewer networks than a full refresh (${touched} of ${total})`);
     assert.ok(checked === 220 && graph.networkCount > 0);
+    assert.ok([...graph.networkMap.values()].some(n => n.panel && n.feeds.size), 'the random worlds contain fed panel groups');
 }
 
 console.log('segment graph: unloaded-middle, reciprocal boundaries, bridge lanes, plane/conduit isolation, sources and corrupt metadata passed');

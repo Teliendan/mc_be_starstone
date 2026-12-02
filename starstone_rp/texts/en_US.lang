@@ -39,12 +39,16 @@ starstone.message.diagnose.validation=[Starstone] mutationJobs=%s validation=%s/
 starstone.message.diagnose.logical=[Starstone] logicalNetworks=%s chunkJobs=%s chunkRetry=%s inputSources=%s inputPolled=%s
 ## Context: Developer diagnostic displayed to players who invoke the relevant /scriptevent command: [Starstone] powerQueue=%s peak=%s planning=%s addon world dynamic-property bytes=%s. Translate labels; retain technical tokens and commands.
 starstone.message.diagnose.power=[Starstone] powerQueue=%s peak=%s planning=%s addon world dynamic-property bytes=%s
+## Context: Developer diagnostic displayed to players who invoke the relevant /scriptevent command: [Starstone] panelGroups=%s feeders=%s logicalPanelGroups=%s. Translate labels; retain technical tokens and commands.
+starstone.message.diagnose.panels=[Starstone] panelGroups=%s feeders=%s logicalPanelGroups=%s
 ## Context: Developer diagnostic displayed to players who invoke the relevant /scriptevent command: [Starstone] looking at: no block targeted. Translate labels; retain technical tokens and commands.
 starstone.message.target.none=[Starstone] looking at: no block targeted
 ## Context: Developer diagnostic displayed to players who invoke the relevant /scriptevent command: [Starstone] looking at: %s: not an electrical block. Translate labels; retain technical tokens and commands.
 starstone.message.target.other=[Starstone] looking at: %s: not an electrical block
 ## Context: Developer diagnostic displayed to players who invoke the relevant /scriptevent command: [Starstone] looking at: %s (%s), %s lane(s), %s powered. Translate labels; retain technical tokens and commands.
 starstone.message.target.electrical=[Starstone] looking at: %s (%s), %s lane(s), %s powered
+## Context: Developer diagnostic displayed to players who invoke the relevant /scriptevent command: [Starstone] panel group: %s panels, %s feeds, powered %s. Translate labels; retain technical tokens and commands.
+starstone.message.target.panel=[Starstone] panel group: %s panels, %s feeds, powered %s
 ## Context: Developer diagnostic displayed to players who invoke the relevant /scriptevent command:   [Starstone] debug logs are on. Translate labels; retain technical tokens and commands.
 starstone.message.debug.active=  [Starstone] debug logs are on
 ## Context: Developer diagnostic displayed to players who invoke the relevant /scriptevent command: [Starstone] Debug logs: on. Translate labels; retain technical tokens and commands.

@@ -20,9 +20,11 @@ starstone.message.diagnose.counts=[Starstone] networks=%s nodes=%s rebuildJobs=%
 starstone.message.diagnose.validation=[Starstone] mutationJobs=%s validation=%s/%s per %s ticks
 starstone.message.diagnose.logical=[Starstone] logicalNetworks=%s chunkJobs=%s chunkRetry=%s inputSources=%s inputPolled=%s
 starstone.message.diagnose.power=[Starstone] powerQueue=%s peak=%s planning=%s addon world dynamic-property bytes=%s
+starstone.message.diagnose.panels=[Starstone] panelGroups=%s feeders=%s logicalPanelGroups=%s
 starstone.message.target.none=[Starstone] looking at: no block targeted
 starstone.message.target.other=[Starstone] looking at: %s: not an electrical block
 starstone.message.target.electrical=[Starstone] looking at: %s (%s), %s lane(s), %s powered
+starstone.message.target.panel=[Starstone] panel group: %s panels, %s feeds, powered %s
 starstone.message.debug.active=  [Starstone] debug logs are on
 starstone.message.debug.on=[Starstone] Debug logs: on
 starstone.message.debug.off=[Starstone] Debug logs: off
