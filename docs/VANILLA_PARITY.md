@@ -62,6 +62,9 @@ study, probe notes): git `08a2e65` and earlier. Counterparts: redstone ore, lamp
   `_item` placers; no saved-item migration.
 - Lamp is a thin panel, not a full-cube lamp (no 6-tick off delay, no opacity); lamp/devices
   do not copy redstone ore's contact glow.
+- Hardlight Panel (owner 2026-12-01, DESIGN.md): immovable by pistons; not a support (`support: stair`, nothing mounts on
+  it); not a vanilla redstone conductor (like glass); a player or mob inside a cell that turns solid is pushed out by its
+  centre of mass; `one_way_collidable` has no effect; TNT breaks it and it drops itself. In-game checks: TEST-WORLD.md items 31-49.
 - Silk-Touched ore smelting gives no furnace XP (confirmed in game by the owner, 2026-11-22, Bedrock 1.26.63).
 
 ## In-game checks still worth doing
@@ -106,6 +109,7 @@ fire and explosion behavior still needs game acceptance. Policy:
 | Ore | Normal redstone ore | 3 | 3 | pickaxe |
 | Lamp | Redstone lamp | 0.3 | 0.3 | any |
 | Cable, bridge, inner corner, redstone input/output | Repeater / thin redstone device | 0 | 0 | any |
+| Hardlight Panel | Generator (owner 2026-12-01) | 5 | 6 | pickaxe; any tool or hand collects the self-drop; stone sounds |
 
 All explicitly nonflammable. Ore's old per-tier fixed times are removed;
 native tool effectiveness applies. Ore retains its approved iron+ harvest tier
@@ -213,6 +217,7 @@ that supported electrical parts pop. Evidence: .claude/skills/bedrock-blocks/ref
 | `ore` | No | Survives; blocks flow | Solid ore |
 | `generator` | No | Survives; blocks flow | Standalone full-cube machine |
 | `conduit` | No | Survives; blocks flow | Solid casing; not vanilla aquatic conduit |
+| `hardlight_panel` | No bucket | Off: flow through (contains, `no_reaction`). On: flow stopped from all six sides; each panel drains itself with one `setWaterlogged(false)` on switch-on | Owner 2026-12-01, probe round 2 (air pocket accepted, as with trapdoors) |
 
 Surface parts explicitly use containment true + `no_reaction`, outgoing restrictions
 empty. Lamp behavior is the accepted custom design, not a claim that the full-cube vanilla

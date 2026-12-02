@@ -103,6 +103,10 @@
     },
     {
       "featureId": "starstone:network",
+      "pattern": "starstone_bp/scripts/networkPower.js"
+    },
+    {
+      "featureId": "starstone:network",
       "pattern": "starstone_bp/scripts/networkRuntime.js"
     },
     {
@@ -112,6 +116,10 @@
     {
       "featureId": "starstone:network",
       "pattern": "starstone_bp/scripts/oreExperience.js"
+    },
+    {
+      "featureId": "starstone:hardlight_panel",
+      "pattern": "starstone_bp/scripts/panelComponent.js"
     },
     {
       "featureId": "starstone:network",
@@ -362,6 +370,13 @@
       "label": "Flame length",
       "unit": "blocks",
       "featureId": "starstone:flame_jet"
+    },
+    {
+      "file": "starstone_bp/blocks/hardlight_panel.json",
+      "id": "starstone:hardlight_panel/powered-light",
+      "label": "Powered light level",
+      "pointer": "/minecraft:block/permutations/0/components/minecraft:light_emission",
+      "unit": "light levels"
     }
   ],
   "schemaVersion": 2,

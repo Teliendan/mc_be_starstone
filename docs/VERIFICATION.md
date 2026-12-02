@@ -34,6 +34,9 @@ extended by later features.
 | Redstone adapters: six supports, 0/1/15 transitions, unloaded retention, source-state protection, native callbacks | `redstone-adapters`, `native-input` |
 | Ore loot (exclusive Silk/Fortune branches, no-tool context, decay), harvest gate tiers, tool wear, ore XP | `ore-loot`, `harvest-gate`, `harvest-wear`, `ore-experience`, `ore-parity` |
 | Recipes, unlocks, precursor, no amethyst gate | shared verifier (unlocks) and `survival` |
+| Hardlight Panel: block/pack contract (12 permutations, boxes, culling, water rules, materials), one-way groups (placement, removal, two feeders, sound count, water drain) | `hardlight-panel` (`hardlightPanelPack.test.mjs`, `hardlightPanel.test.mjs`) |
+| Hardlight Panel persistence: panel segments, feeds, feed links, logical power, chunk return, random full-build equivalence | `hardlight-panel-chunks` |
+| Hardlight Panel per-call budget (400-panel wall beside a 2,024-cable network) | `hardlight-panel-budget` |
 | Broken tests or a silently failed child process | the verifier runs the runner and fails on nonzero or timeout |
 
 ## Limits

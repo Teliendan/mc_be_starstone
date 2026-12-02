@@ -17,8 +17,12 @@
 - Neon letters built 2026-11-30 as the optional pack `starstone_letters_bp` (art pass, recipe: crystal + braille,
   4 per craft); owner check pending: [NEON-LETTERS.md](NEON-LETTERS.md) "Owner check". After acceptance delete
   `tools/neon_probe/` and condense the brief.
-- Hardlight Panel design confirmed 2026-12-01: [IDEAS.md](IDEAS.md) "Hardlight Panel". Next: variant sheet
-  (on/off looks), probe build, generated sounds, then the one-way panel link and the block.
+- Hardlight Panel built 2026-12-02 (M1 `f17e623`, M2 `0e91cfa`, docs/wiki/note in the M3 commit): owner check pending,
+  [TEST-WORLD.md](TEST-WORLD.md) items 31-49; design [DESIGN.md](DESIGN.md) "Hardlight Panel". Provisional picks D1-D10 (DESIGN.md)
+  await the owner's review. After acceptance: delete the workspace scratch `temp/hardlight/probe/` (out/, sounds/, art_src/,
+  build.py, probe.js, make_sounds.py, load.mjs, mock_*.mjs, plan.md, CHECKS.md, texture_preview.png), `temp/hardlight/art/`
+  (make_hardlight_variants.py, sheets, tiles/, notes.md, plan.md, __pycache__/), `temp/hardlight/plan.md`,
+  `temp/starstone-sound-build/` if left and `temp/wiki/starstone-preview/`; then name the acceptance commit in DESIGN.md.
 - Later: a creative-menu group for the other Starstone items (custom groups work, neon probe 2026-11-30).
 - Non-trap device ideas, owner triage 2026-11-30: [IDEAS.md](IDEAS.md) (build: Hardlight Panel, Glow Glass,
   Sorter, Elytra Launch Pad, Fill Gauge, Hologram Pedestal; maybe: Keycard Reader; later: Mob Sensor, teleports).

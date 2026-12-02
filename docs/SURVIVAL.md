@@ -59,6 +59,7 @@ craftable Dust shortcut.
 | 1 `starstone:redstone_output` | `.C.` / `DXR` / `.S.` | `S` Crystal, `D` Dust, `C` copper ingot, `R` redstone, `X` repeater | Crafting table |
 | 2 `starstone:spike_trap` | `III` / `BTB` / `BSB` | `I` iron ingot, `T` trident, `B` chiseled stone bricks, `S` Crystal | Crafting table |
 | 2 `starstone:flame_jet` | `III` / `BRB` / `BSB` | `I` iron ingot, `R` blaze rod, `B` chiseled stone bricks, `S` Crystal | Crafting table |
+| 8 `starstone:hardlight_panel` | `GGG` / `GSG` / `GGG` | `G` glass pane, `S` Crystal | Crafting table (unlocks on carrying a Crystal) |
 | 4 neon letters (optional pack) | the glyph's braille cell in columns 2-3, Crystal bottom left; column 1 the prefix: `D` top = `@`, middle = `+`, both = digits ([NEON-LETTERS.md](NEON-LETTERS.md)) | `D` Dust (raised dot), `g` glass pane (flat dot), `C` Crystal | Crafting table |
 
 A Generator therefore consumes at least eight mined Dust through its two Crystals, two

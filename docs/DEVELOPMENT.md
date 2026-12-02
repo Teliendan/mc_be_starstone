@@ -15,6 +15,10 @@
   16x16 texture, icon and model UV from the palette in `tools/starstone_art.py`;
   `tools/make_pack_icon.py` renders the pack icon from the real blocks;
   `tools/build_inner_corner.py --model-only` regenerates the Inner Corner model.
+- `tools/make_hardlight_panel.py` (block, model, culling, textures, MERS, item, loot, recipe, atlases, sound definitions) and
+  `tools/make_hardlight_sounds.py` (the two switch sounds) generate the Hardlight Panel; each has `--check` (rebuild in memory, exit 1
+  on any difference) and both are listed in `tools/generators.json`, so `.\mods regen starstone --only make_hardlight_panel`
+  works for tracked files. The older Starstone generators are not in the manifest yet.
 - `tools/make_neon_letters.py` generates the whole `starstone_letters_bp/`, the letter art in `starstone_rp/`
   (merged into its atlases and `blocks.json`) and the letter names in the catalog; then `.\mods localize build starstone`.
 
@@ -46,6 +50,17 @@ From the workspace root: `.\mods verify starstone` (shared verifier plus every r
 `node mods/starstone/tests/mutation-check.mjs`, `node mods/starstone/tests/stress.mjs`.
 In game: `/scriptevent starstone:diagnose`, `diagnose chunk <x> <z> <y>`, `rebuild_nearby`,
 `debug on|off` (details in DESIGN.md).
+
+## Test fixture notes (found building the Hardlight Panel, 2026-12-02)
+
+- `tests/runtimeFixture.mjs`: `withState` throws on a state key the permutation does not have, so a new block needs its
+  default states in `put()` (and the shim's `cornerDefaults`) before a test can place it.
+- A sliced job's promise (for example `discoverNetwork`) settles only while `drain()` runs: a test that awaits it first
+  deadlocks; start the job, `await drain()`, then read the promise (`settle()` in `hardlightPanel.test.mjs`).
+- A new custom component id needs its `registerCustomComponent` in the same step: the shared verifier fails `verify --quick`
+  on a block that names a component nothing registers.
+- A random full-build equivalence test (build a world piece by piece, compare with one full build) is what finds links kept
+  beside the adjacency graph that nobody rebuilds when a segment's own contacts change (`hardlightPanelChunks.test.mjs`).
 
 ## Open in-game checks
 

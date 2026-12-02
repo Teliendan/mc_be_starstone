@@ -52,11 +52,14 @@ without them pay none of their block permutations: [NEON-LETTERS.md](NEON-LETTER
    that repair now comes only from periodic validation (6 positions per 100 ticks) and
    `rebuild_nearby`. Removal still re-walks (`removeAndSplitNetwork`).
 6. **Do not fight the vanilla redstone engine**: adapters only.
+7. **One-way links: panel groups are separate records fed by feeder lanes; a feed contact is never an edge.** Power
+   enters a Hardlight Panel group and never leaves it; two networks feeding one wall stay separate
+   ([Hardlight Panel](#hardlight-panel-built-2026-12-02-bedrock-12665-owner-check-pending)).
 
 ## Blocks and basic operation
 
 Electrical blocks: cable, isolated bridge, conduit, generator, lamp, redstone input and
-output, plus the Inner Corner item. Survival content: Ore, Dust, Compressed Dust, Crystal
+output, the Hardlight Panel (a one-way consumer field, below), plus the Inner Corner item. Survival content: Ore, Dust, Compressed Dust, Crystal
 ([SURVIVAL.md](SURVIVAL.md)). Give a cable with `/give @s starstone:cable_item`; other
 blocks and items use their normal IDs (`starstone:generator`, `starstone:dust`).
 
@@ -268,6 +271,82 @@ settings, indicators, interaction, immovability, mining and drops applies unchan
 - Working-face sockets must come from the same spike table as the entity model (the probe's first
   face did not match). Probe mapping, (a, b) on the face to texel (u, v): sides (a, 16-b), up (a, 16-b),
   down (a, b); owner confirmed the holes match on wall, floor and ceiling (2026-11-29).
+
+## Hardlight Panel (built 2026-12-02, Bedrock 1.26.65; owner check pending)
+
+A glowing translucent field: **solid and lit when powered, passable and faint when off**. Doors, mob-proof gates,
+light bridges, vault walls, water gates. Built in two commits: `f17e623` (block, art, sounds, recipe, live one-way
+groups) and `0e91cfa` (chunk segments, logical groups, write priority, diagnostics). In-game checks:
+[TEST-WORLD.md](TEST-WORLD.md) items 31-49 (not run yet). A pure consumer: a power change swaps the permutation
+(collision, look, light, water rule); nothing runs while a panel stands still. Name "Starstone Hardlight Panel";
+"Hardlight" is translated naturally per locale ([LOCALIZATION.md](LOCALIZATION.md)).
+
+### Decisions (owner 2026-12-01, orchestrator picks D1-D10 2026-12-02 provisional)
+
+- **Shape: thin panel**, 3 px like a trapdoor, flush with the cell side facing the player (native
+  `minecraft:placement_direction`, no placement script). Six facings x on/off = 12 permutations. Rejected: a full-cell
+  field (reads as glass) and clicked-face placement (in a doorway the sheet ends up across the doorway's depth).
+- **No mode setting**: powered = solid, unpowered = no collision. An open-on-signal gate is a Redstone Output, a vanilla
+  torch and a Redstone Input.
+- **Power enters** from any Starstone lane whose arm, end or face points into the panel's cell (cable arm, Conduit end,
+  Generator face, Redstone Input or other flat device, also Lamps, Bridge lanes and Inner Corners by the same reciprocal-port
+  rule; D1 = A). Not the surface `back` port and not outer-edge wraps. `feedLaneToward(descriptor, dir)` in
+  `electricalBlocks.js` decides it for the live walk; `feedSegmentContact` (`chunkIndex.js`) is its snapshot twin.
+  A Conduit's side never feeds.
+- **One-way groups**: touching panels conduct to each other whatever their facing; power never comes back into a cable.
+  A group fed by two networks is on when either is on, and the networks stay separate (a Lamp-style join was rejected).
+- **Not a support**: nothing mounts on a panel (`support: stair`, the no-support trick; owner check pending, TEST-WORLD item 35). **Immovable** by pistons. Mining, blast resistance and drops are the Generator's (drops itself, any tool);
+  stone sounds (D10). Light 6 on, 0 off; light passes in both states (dampening 0).
+- **Water gate**: off, water flows in and through (`can_contain_liquid` true, `no_reaction`); on, flow is stopped from all
+  six sides; every panel drains itself with one `setWaterlogged(false)` on switch-on, only when waterlogged. The air
+  pocket and the sheet's reflection are accepted (as with trapdoors).
+- **Sound**: one per group per switch at the group's centre (D5), own synthesized sounds: on = take 4 (sparky two-tone,
+  0.28 s), off = take 1 (falling hiss, 0.34 s). Never on a logical re-apply, so a returning chunk switches silently (D6).
+- **Fresh panel** is placed off and turns on when its group is evaluated (D2). Creative tab Items (D7). Panels do not
+  conduct vanilla redstone (D9).
+- **Recipe**: 8 glass panes around 1 Crystal give 8 ([SURVIVAL.md](SURVIVAL.md)). Inventory icon: the flat on tile (D4).
+- **Art** ([GRAPHICS.md](GRAPHICS.md)): on = A2b (bluescale honeycomb, light cyan lines), off = Off 1 (the same hexes in dark
+  Starstone blue), fill 50 %, emissive only on the lines.
+- Entity inside a cell that turns solid: unharmed, pushed out in the direction of its centre of mass (accepted).
+
+### Probe results (owner in game 2026-12-01, Bedrock 1.26.65; condensed, scratch `temp/hardlight/`)
+
+- Collision and selection boxes must be written with the same x as the (x-mirrored) geometry cube; then they coincide with
+  the sheet on all six facings. `one_way_collidable` changes nothing.
+- Arrows, items, mobs and pathfinding pass an off panel and are stopped by an on one; TNT breaks it and it drops.
+- Containable-water rules alone leave water stuck after switching or breaking; the drain on switch-on fixes it.
+- One culling layer per sheet side with edge-only `same_culling_layer` rules: flat walls and bridges are seamless,
+  floor-wall edges and L-corners keep their faces, nothing is culled against full blocks.
+- Fill about 50 % without Vibrant Visuals; with Vibrant Visuals a uniformly emissive fill hides what is behind, so only
+  the lines glow (MERS fill emissive 0, matte). Sounds picked among generated takes.
+
+### Network model (the main work)
+
+A panel group is a record in the **same runtime index** as ordinary networks (`networkRuntime.js`), flagged
+`panel: true`, with no sources and `feeds: Set<ref>`; the index adds `feederIndex: feederRef -> group ids`. A walk never
+crosses between panel and non-panel nodes, so "one network per node" holds and the feeding networks stay separate. Every
+existing flow (placement merge, removal split, mutation reconcile, validation, `rebuild_nearby`, pending catch-up) works
+on panel groups unchanged because it works on records and node positions.
+
+- **Power rule** (`networkPower.js`): `groupPowered = OR over feeds of feedPowered(ref)`, short-circuiting; `feedPowered`
+  uses the "live complete wins, saved metadata may only add" rule, falling back to the lane's block state.
+- **Hook**: `applyPowerSteps` calls `networkEvents.feederPowerChanged(ref, dim)` for every queued ref of a non-panel
+  network (two Map lookups); it schedules a keyed refresh `panel:<groupId>` for each live group fed by the ref and, for a
+  saved group, discovers it (chunk loaded) or applies it logically.
+- **Topology**: a feeder placed records `panelContacts` in the ordinary walk and links them; a feeder removed also captures
+  the groups it fed so the split re-walks them. The power writer drains panel targets before ordinary ones, so a wall
+  answers a switch first ([PERFORMANCE.md](PERFORMANCE.md)).
+- **Persistence**: panel segments, feeds and feed links: [CHUNK-SEGMENTS.md](CHUNK-SEGMENTS.md). A feed link kept beside the
+  adjacency graph needs its own rebuild rule when a segment's own contacts change (found by the random full-build
+  equivalence test).
+- Code: `panelComponent.js`, `networkPower.js`, `networkGraph.js`, `networkController.js`, `networkRuntime.js`,
+  `powerPropagation.js`, `networkEvents.js`, `chunkIndex.js`, `segmentGraph.js`. Generators: `tools/make_hardlight_panel.py`,
+  `tools/make_hardlight_sounds.py` ([DEVELOPMENT.md](DEVELOPMENT.md)). Tests: suites `hardlight-panel`,
+  `hardlight-panel-chunks`, `hardlight-panel-budget` ([VERIFICATION.md](VERIFICATION.md)).
+- Known limit: a thick wall (several layers) may need a yield on a cell-read counter in `discoverNetwork` (not needed by the budget test).
+
+After the owner accepts the feature in game, delete the scratch listed in [TODO.md](TODO.md) and name the acceptance
+commit here.
 
 ## Crystal refining (owner decision 2026-10-21)
 
