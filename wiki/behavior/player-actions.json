@@ -829,7 +829,7 @@
     ],
     "featureId": "starstone:hardlight_panel",
     "id": "starstone:hardlight_panel/use",
-    "text": "A thin glowing field, 3 pixels thick, that sits against the side of its block space nearest to you. While powered it is solid, glows at light level {{starstone:hardlight_panel/powered-light}} and stops arrows, items and mobs; while unpowered it is faint and everything passes through it. It has no switch: it follows its power. Light passes through it in both states."
+    "text": "A thin glowing field, 3 pixels thick, that sits against the side of its block space nearest to you. While powered it is solid, glows at light level {{starstone:hardlight_panel/powered-light}} and stops arrows, items and mobs; while unpowered it is faint and everything passes through it. It has no switch: it follows its power. Light passes through it whether it is powered or not."
   },
   {
     "evidence": [
