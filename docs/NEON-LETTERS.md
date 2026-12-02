@@ -41,17 +41,9 @@ Built from the decisions below; the probe (`tools/neon_probe/`) stays until the 
   crystal); empty for the other 32 glyphs. No recipe uses up another letter.
   `assume_symmetry: false`, unlocked by the Crystal. Names: "Neon Letter A", "Neon Digit 1", "Neon Symbol :".
 
-Owner check (fresh or test world; switch on Starstone Neon Letters beside both Starstone packs):
-
-1. Pack list shows "Starstone — Neon Letters"; a world with it off loads with no content-log errors.
-2. Creative Items tab: group "Neon Letters", A-Z, 0-9, symbols in order; no dyed variants listed.
-3. Letters on a wall, floor (facing each way) and ceiling next to a cable from a generator: they light; a row of
-   letters lights through each other; generator off: dark. Break the block behind: the letter drops.
-4. Dye, Dust back, same dye twice (nothing used), Creative uses nothing; break a dyed letter: a blue one drops.
-   Pick block on a dyed letter (Creative): note what it gives.
-5. Recipes: A, D vs F (mirror pair), digit 1 (Dust top and middle of column 1 + A's cell), `+` (Dust middle + `!`'s
-   cell), `@` (Dust top + A's cell); 4 per craft.
-6. Look with Vibrant Visuals on and off, day and night: black, the greys, Starstone blue.
+Owner check in game: [TEST-WORLD.md](TEST-WORLD.md) "Open in-game checks". Settled by code (2026-12-02): pack name,
+44 recipes (4 per craft, no mirroring, Crystal unlock, no two alike, the A/D/F/1/+/@ layouts above), the "Neon Letters"
+group in order with no dyed variants. Full old list: git `3a36be6`.
 
 ## The idea (owner)
 
@@ -177,7 +169,7 @@ should pass power along like lamps do: check in the real build.
 
 ## Next
 
-1. Owner check of the build (list in "Build" above).
+1. Owner check of the build ([TEST-WORLD.md](TEST-WORLD.md) "Open in-game checks").
 2. When accepted: condense this file to the final design and decisions, delete `tools/neon_probe/` (AGENTS.md
    "Writing"), name the commit here.
 

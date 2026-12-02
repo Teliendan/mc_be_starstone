@@ -227,7 +227,7 @@ results); final commits `ab8724f`..`ba5d502`.
   `I` iron ingot, `T` trident, `B` chiseled stone bricks (the Conduit's casing material), `S`
   Crystal. Two per trident, so a U-shape costs two tridents, not three.
 
-### Flame Jet (owner decisions 2026-11-30, Bedrock 1.26.65; built, owner check in game pending)
+### Flame Jet (owner decisions 2026-11-30, Bedrock 1.26.65; accepted in game 2026-12-02)
 
 The second timed device. Everything in "Rules for every timed device" and the Spike Trap's block, power,
 settings, indicators, interaction, immovability, mining and drops applies unchanged (one generator,
@@ -253,9 +253,9 @@ settings, indicators, interaction, immovability, mining and drops applies unchan
   `reach / 10` s, so it ends where the flame ends. No settle wait (that was a display-entity need). Sound
   `mob.blaze.shoot`; quenched `random.fizz`. The flame gives no light.
 - **Recipe:** `III` / `BRB` / `BSB` gives 2, `R` blaze rod (owner), otherwise the Spike Trap's.
-- **Open checks (owner, in game):** particle direction on all six faces and its length at reach 1 and 2; burn and
-  hit timing against the 2-tick hit delay; kill credit with burning deaths (the final burn tick has no attacker:
-  vanilla awards XP for a recent player hit, unverified here); a flower burnt in cell 1 lets the flame on.
+- **Accepted** by the owner in game 2026-12-02 (1.26.65, deployed `3a36be6`: "both traps seem to work fine"); built in
+  `83acd2e`, piston-style placement `9b396e5`. Not checked one by one: XP for a mob whose last burn tick kills it (that
+  tick has no attacker; vanilla credits a recent player hit).
 
 ### Probe results (owner in game, 2026-11-29, Bedrock 1.26.65; the probe scratch was deleted on acceptance)
 
@@ -277,7 +277,7 @@ settings, indicators, interaction, immovability, mining and drops applies unchan
 A glowing translucent field: **solid and lit when powered, passable and faint when off**. Doors, mob-proof gates,
 light bridges, vault walls, water gates. Built in two commits: `f17e623` (block, art, sounds, recipe, live one-way
 groups) and `0e91cfa` (chunk segments, logical groups, write priority, diagnostics). In-game checks:
-[TEST-WORLD.md](TEST-WORLD.md) items 31-49 (not run yet). A pure consumer: a power change swaps the permutation
+[TEST-WORLD.md](TEST-WORLD.md) "Open in-game checks" (the rest is settled by the suites and the probe). A pure consumer: a power change swaps the permutation
 (collision, look, light, water rule); nothing runs while a panel stands still. Player-facing name "Starstone Force Field" (owner, 2026-12-02; was "Starstone Hardlight Panel");
 block, item and file IDs keep `hardlight_panel` ([LOCALIZATION.md](LOCALIZATION.md)).
 
@@ -295,7 +295,7 @@ block, item and file IDs keep `hardlight_panel` ([LOCALIZATION.md](LOCALIZATION.
   A Conduit's side never feeds.
 - **One-way groups**: touching panels conduct to each other whatever their facing; power never comes back into a cable.
   A group fed by two networks is on when either is on, and the networks stay separate (a Lamp-style join was rejected).
-- **Not a support**: nothing mounts on a panel (`support: stair`, the no-support trick; owner check pending, TEST-WORLD item 35). **Immovable** by pistons. Mining, blast resistance and drops are the Generator's (drops itself, any tool);
+- **Not a support**: nothing mounts on a panel (`support: stair`, the no-support trick; in game still open: TEST-WORLD.md "Open in-game checks"). **Immovable** by pistons. Mining, blast resistance and drops are the Generator's (drops itself, any tool);
   stone sounds (D10). Light 6 on, 0 off; light passes in both states (dampening 0).
 - **Water gate**: off, water flows in and through (`can_contain_liquid` true, `no_reaction`); on, flow is stopped from all
   six sides; every panel drains itself with one `setWaterlogged(false)` on switch-on, only when waterlogged. The air

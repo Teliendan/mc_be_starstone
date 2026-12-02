@@ -14,6 +14,41 @@ Do not alter existing survival worlds for these checks. Give cable using
 Use `/scriptevent starstone:diagnose` at each checkpoint. `rebuild_nearby` repairs
 a 17x9x17 seed volume; connected loaded components can extend beyond it.
 
+## Open in-game checks (owner)
+
+The only list of open owner checks: everything here needs the game. Already settled without you (2026-12-02):
+`.\mods verify starstone` (all suites pass) checks recipes, counts, unlocks, names, creative tabs and group order,
+hidden dyed letters, Force Field feeders (cable arm, Conduit end, Generator, Redstone Input, flat devices), one-way
+groups with two networks, one sound per switch, wall splits, no support, piston immunity, mining time and the
+diagnose lines. The Force Field probe (owner, 2026-12-01) settled collision on all six facings, water, seams, light,
+see-through and the sound picks. Deployed at `3a36be6`: leave and re-enter the world. Use a new creative world.
+
+**Starstone Force Field** ([DESIGN.md](DESIGN.md) "Hardlight Panel")
+
+1. Generator, cable, a wall of panels: on (solid, glowing) with one "bzzt"; off with one "fzzt", and you walk through.
+2. Against a panel, on and off: a torch, lever, rail, Starstone cable and lamp must not attach.
+3. A wall of about 20 x 10 panels: one sound, no hitch on the PC (the tablet too, if at hand).
+4. Leave and re-enter the world: walls are in the right state untouched, and the next switch works with sound.
+5. A 20-wide wall (it crosses a chunk border) with its generator in the next chunk. Fly about 300 blocks away and back:
+   right state. Fly away with the generator near you and the wall far, toggle, go back: already switched, silently.
+
+**Inner Corner and adapter arms** ([VARIANT-CLEANUP.md](VARIANT-CLEANUP.md))
+
+6. Corner shapes: floor-wall, two walls, three-way, trench (floor + two walls), tunnel, hole. Arms on each edge,
+   powered look. Add a third face to grow a corner into a trench, then remove it: arms and power stay right.
+7. Redstone Input and Output: blue and red arms show on every side.
+
+**Neon letters** ([NEON-LETTERS.md](NEON-LETTERS.md); turn on "Starstone — Neon Letters" beside both Starstone packs)
+
+8. Letters on a wall, a floor (each facing) and a ceiling beside a powered cable light up; a row lights through each
+   other; generator off: dark. Break the block behind: the letter drops.
+9. Dye a letter, Dust turns it back, the same dye twice uses nothing, Creative uses nothing; a dyed letter breaks into
+   a blue one. Pick block on a dyed letter: note what it gives.
+10. Look with Vibrant Visuals on and off, day and night: black, the greys, Starstone blue.
+11. A world with the letters pack off loads.
+
+Throughout: the Content Log stays free of Starstone warnings and errors.
+
 ## Placement and shapes
 
 1. Build stone supports exposing floor, ceiling, north, south, east, and west
@@ -158,7 +193,7 @@ a 17x9x17 seed volume; connected loaded components can extend beyond it.
     bright and dark conditions. Both packs should show the new crystal-circuit
     icon. All messages and item names must resolve.
 
-## Spike Trap (built 2026-11-29, Bedrock 1.26.65; DESIGN.md "Timed devices and the Spike Trap")
+## Spike Trap (built 2026-11-29, Bedrock 1.26.65; DESIGN.md "Timed devices and the Spike Trap"; accepted)
 
 25. Craft (2 per trident). Place it from beside, from above and from below: the spike face points back at you,
     as a piston's head would, and its holes match the spikes. Power through a side, top or back face: it strikes; a cable or lamp in front
@@ -179,57 +214,11 @@ a 17x9x17 seed volume; connected loaded components can extend beyond it.
     (`/testfor @e[type=starstone:spike_trap_display]` counts them). Leave and re-enter: still works.
 30. A piston does not move the trap. No Content Log warnings while traps run.
 
-## Hardlight Panel (M1, built 2026-12-02, Bedrock 1.26.65; IDEAS.md "Hardlight Panel")
+## Starstone Force Field (`hardlight_panel`, built 2026-12-02, Bedrock 1.26.65)
 
-Use a new throwaway creative world: the probe blocks (`hl_probe_*`) are unknown now. This is the first real build:
-block, art, sounds, recipe and live one-way panel groups. Known M1 limit (D8): after re-entering the world a wall follows
-its power only once something next to it changes or after `/scriptevent starstone:rebuild_nearby` near it (M2 removes this).
-
-31. Recipe: 8 glass panes around 1 Crystal give 8 Hardlight Panels; the recipe shows after you pick up a Crystal. The item
-    is in the Items tab, named "Starstone Hardlight Panel", with the honeycomb icon.
-32. Six facings: place one panel looking at each of the six directions; the sheet sits on the side nearest you. Outline,
-    sheet and collision agree (walk into the on sheet, look at the outline from both sides).
-33. Generator -> cable into a wall of panels: the wall turns on (solid, light 6) with one "bzzt"; switching the generator off
-    gives one "fzzt" and the wall is passable. Feed a wall separately by a Conduit end, a touching Generator and a Redstone
-    Input with a lever. A wall placed fresh next to a powered feeder starts off and turns on at once.
-34. One-way: two separate networks (each with a generator) feed one wall. Either one on turns the wall on; the other network's
-    lamp stays dark, and nothing behind the wall lights. Both off: wall off. A conduit's side does not feed a panel.
-35. Nothing mounts on a panel, on or off: Starstone cable, lamp, torch, button, lever, rail, redstone dust. A click on its side
-    must not attach anything.
-36. Water gate (as probe round 3): off panels let water flow through, on panels stop it from all six sides, and a panel that
-    switches on drains its water. Also empty a water bucket onto an ON panel and report what happens (water inside it or not).
-37. Pistons cannot move a panel; TNT breaks it and it drops; mining takes the Generator's time and drops itself.
-38. Seams: a flat wall, a bridge between two walls and an L-corner show no hollow gaps between touching panels; panels on
-    different sides of one cell look right.
-39. Break the feeding cable: the wall goes off with one "fzzt". Break a middle panel of a long wall: the half that lost its feed
-    goes off, the fed half stays on.
-40. Big wall: a wall of about 200 panels (for example 20 x 10) fed by a generator switches on and off with one sound and no hitch
-    on the PC; report how it feels. Place a panel into an on wall: it turns on with one "bzzt" of its own.
-41. No Content Log warnings or errors while doing all of the above.
-
-## Hardlight Panel (M2, built 2026-12-02, Bedrock 1.26.65)
-
-M2 adds chunk persistence: panels are saved in chunk snapshots, so a wall follows its power after you re-enter the world,
-across chunk borders and when a chunk unloads. Worldgen is untouched (no new world needed; existing M1 panels are indexed
-again when their chunk is rebuilt).
-
-42. Re-enter the world with a powered wall (fed by a generator through a cable) and a wall fed by a Redstone Input with a
-    lever. Without touching anything the walls are in the right state. Then switch the generator or the lever: the wall
-    switches with sound, no `rebuild_nearby` needed.
-43. Chunk unload: build a wall in one place with its generator, fly about 300 blocks away, toggle nothing, come back: the
-    wall is in the state its feeder has (silently). Fly away with the generator loaded but the wall far away, toggle the
-    generator, return: the wall already switched, with no sound for the chunk that was away.
-44. A wall that crosses a chunk border (F3 shows the chunk edge; a 20-wide wall always does) fed at one end: the whole wall
-    switches together, one sound, also after re-entering the world.
-45. A feeder in another chunk: put the generator and cable in one chunk and the wall in the next. Toggle, re-enter and
-    toggle again: the wall follows. Break and replace the feeder cable: the wall turns off, then on.
-46. A big wall (about 200 panels, 20 x 10) switching: no hitch on the PC, one sound; the panels switch before the cable
-    network behind them. Optional measurement: `.\mods diag starstone <version> --deploy`.
-47. `/scriptevent starstone:diagnose` while looking at a panel: a "panelGroups=... feeders=... logicalPanelGroups=..."
-    line and a "panel group: N panels, N feeds, powered yes/no" line.
-48. Optional: a wall whose feeder chunk is unloaded while the generator is toggled by another route (Redstone Input with a
-    lever far from the wall): the wall follows when its chunk is loaded.
-49. No Content Log warnings or errors.
+The former items 31-49 are settled by the suites `hardlight-panel`, `hardlight-panel-chunks`, `hardlight-panel-budget`
+and `diagnostics` and by the probe (DESIGN.md "Hardlight Panel", "Probe results"); what still needs the game is in
+"Open in-game checks" above. Full text of the old items: git `3a36be6`.
 
 ## Owner results
 
@@ -242,6 +231,7 @@ Bedrock 1.26.52 unless noted. Everything not listed here is unrun.
 | 2026-10-26 | After the 16x16 art redo (commit `7aa74ca`) the owner said "The graphics as such is OK". Fixed and re-tested the same day (commit `f7e6283`; "Fixed, I like it."): Bridge and Lamp float in front of the player (same-ID block-item replacements with new icons, as for the adapters); a floor cable beside a horizontal conduit's end now extends its arm and takes power (a full block's world port facing a surface arm is a contact: `hasReciprocalPort`, live graph and saved segments); an inner corner laid over a conduit end now carries power (`innerNeighborAllowed`, `neighborContactsFace`); a lamp on a block with a cable on its side connects (every one-face device wraps outside edges: `wrapFaces`, `outerArmMask`; adapters draw their blue arm toward the edge); the adapter emblem reads "->" not ">>". A conduit side still never connects. `tests/sideContacts.test.mjs` covers each report (each failed before the fix). |
 | 2026-11-22 | Bedrock 1.26.63: item 20 Fortune gives more Dust and Silk Touch keeps the Ore block: PASS. Smelting the Silk-Touched Ore in a furnace gives Dust and no furnace experience: confirmed, a documented limitation, not a bug. |
 | 2026-11-29 | Spike Trap (1.26.65, after `ba5d502`): speeds, magenta/yellow phases, two traps on one space, settings while powered and the clockwise corner lights work. Earlier the same day: wrong spike-face holes, settings dead while powered, first strike only a sound and shared spikes, all fixed. Later: quick magenta + yellow both hit (zombie dies after 5 hits) and after flying 300 blocks away and back the trap still works. Owner accepted the block. |
+| 2026-12-02 | Spike Trap and Flame Jet: "both traps seem to work fine" (owner, 1.26.65, deployed `3a36be6`). Flame Jet accepted, its open checks closed. |
 
 Full text of the retired feedback notes: git `1492493` (`docs/TEST_FEEDBACK_2026-10-25.md`,
 `docs/TEST_FEEDBACK_2026-10-26.md`).

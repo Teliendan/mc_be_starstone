@@ -64,7 +64,7 @@ study, probe notes): git `08a2e65` and earlier. Counterparts: redstone ore, lamp
   do not copy redstone ore's contact glow.
 - Hardlight Panel (owner 2026-12-01, DESIGN.md): immovable by pistons; not a support (`support: stair`, nothing mounts on
   it); not a vanilla redstone conductor (like glass); a player or mob inside a cell that turns solid is pushed out by its
-  centre of mass; `one_way_collidable` has no effect; TNT breaks it and it drops itself. In-game checks: TEST-WORLD.md items 31-49.
+  centre of mass; `one_way_collidable` has no effect; TNT breaks it and it drops itself. In-game checks: TEST-WORLD.md "Open in-game checks".
 - Silk-Touched ore smelting gives no furnace XP (confirmed in game by the owner, 2026-11-22, Bedrock 1.26.63).
 
 ## In-game checks still worth doing
