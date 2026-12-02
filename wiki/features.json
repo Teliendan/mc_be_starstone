@@ -8,7 +8,7 @@
       "evidence": [
         {
           "path": "docs/DESIGN.md",
-          "sha256": "aad2323996181948c021bd756b0bf7d89f975923eb4a49382269b3b74a376c53"
+          "sha256": "d33dcdc51234b3487b7b5c792eb9c8250b36cd96e6fec1c2fc9bf1cd9ccc14b6"
         },
         {
           "path": "docs/SURVIVAL.md",
@@ -169,7 +169,7 @@
       "evidence": [
         {
           "path": "docs/DESIGN.md",
-          "sha256": "aad2323996181948c021bd756b0bf7d89f975923eb4a49382269b3b74a376c53"
+          "sha256": "d33dcdc51234b3487b7b5c792eb9c8250b36cd96e6fec1c2fc9bf1cd9ccc14b6"
         },
         {
           "path": "docs/SURVIVAL.md",
@@ -215,7 +215,7 @@
       "evidence": [
         {
           "path": "docs/DESIGN.md",
-          "sha256": "aad2323996181948c021bd756b0bf7d89f975923eb4a49382269b3b74a376c53"
+          "sha256": "d33dcdc51234b3487b7b5c792eb9c8250b36cd96e6fec1c2fc9bf1cd9ccc14b6"
         },
         {
           "path": "docs/SURVIVAL.md",
@@ -261,7 +261,7 @@
       "evidence": [
         {
           "path": "docs/DESIGN.md",
-          "sha256": "aad2323996181948c021bd756b0bf7d89f975923eb4a49382269b3b74a376c53"
+          "sha256": "d33dcdc51234b3487b7b5c792eb9c8250b36cd96e6fec1c2fc9bf1cd9ccc14b6"
         },
         {
           "path": "docs/SURVIVAL.md",
@@ -303,7 +303,7 @@
       "evidence": [
         {
           "path": "docs/DESIGN.md",
-          "sha256": "aad2323996181948c021bd756b0bf7d89f975923eb4a49382269b3b74a376c53"
+          "sha256": "d33dcdc51234b3487b7b5c792eb9c8250b36cd96e6fec1c2fc9bf1cd9ccc14b6"
         },
         {
           "path": "docs/SURVIVAL.md",
@@ -345,7 +345,7 @@
       "evidence": [
         {
           "path": "docs/DESIGN.md",
-          "sha256": "aad2323996181948c021bd756b0bf7d89f975923eb4a49382269b3b74a376c53"
+          "sha256": "d33dcdc51234b3487b7b5c792eb9c8250b36cd96e6fec1c2fc9bf1cd9ccc14b6"
         },
         {
           "path": "docs/SURVIVAL.md",
@@ -391,7 +391,7 @@
       "evidence": [
         {
           "path": "docs/DESIGN.md",
-          "sha256": "aad2323996181948c021bd756b0bf7d89f975923eb4a49382269b3b74a376c53"
+          "sha256": "d33dcdc51234b3487b7b5c792eb9c8250b36cd96e6fec1c2fc9bf1cd9ccc14b6"
         },
         {
           "path": "docs/SURVIVAL.md",
@@ -520,7 +520,7 @@
       "evidence": [
         {
           "path": "docs/DESIGN.md",
-          "sha256": "aad2323996181948c021bd756b0bf7d89f975923eb4a49382269b3b74a376c53"
+          "sha256": "d33dcdc51234b3487b7b5c792eb9c8250b36cd96e6fec1c2fc9bf1cd9ccc14b6"
         },
         {
           "path": "docs/SURVIVAL.md",
@@ -561,7 +561,7 @@
       "evidence": [
         {
           "path": "docs/DESIGN.md",
-          "sha256": "aad2323996181948c021bd756b0bf7d89f975923eb4a49382269b3b74a376c53"
+          "sha256": "d33dcdc51234b3487b7b5c792eb9c8250b36cd96e6fec1c2fc9bf1cd9ccc14b6"
         },
         {
           "path": "docs/SURVIVAL.md",
@@ -602,7 +602,7 @@
       "evidence": [
         {
           "path": "docs/DESIGN.md",
-          "sha256": "aad2323996181948c021bd756b0bf7d89f975923eb4a49382269b3b74a376c53"
+          "sha256": "d33dcdc51234b3487b7b5c792eb9c8250b36cd96e6fec1c2fc9bf1cd9ccc14b6"
         },
         {
           "path": "docs/SURVIVAL.md",
@@ -653,7 +653,7 @@
       "evidence": [
         {
           "path": "docs/DESIGN.md",
-          "sha256": "aad2323996181948c021bd756b0bf7d89f975923eb4a49382269b3b74a376c53"
+          "sha256": "d33dcdc51234b3487b7b5c792eb9c8250b36cd96e6fec1c2fc9bf1cd9ccc14b6"
         },
         {
           "path": "docs/SURVIVAL.md",
@@ -795,7 +795,7 @@
         },
         {
           "path": "starstone_bp/scripts/panelComponent.js",
-          "sha256": "4df085ed08cacfb8fb3294e45ec988e1590bb08b98c14564c65d7aca9f534cb0"
+          "sha256": "fe55b23392ad557ff0b461188fd9da4caf0321271afebf23481b5dec4ca99371"
         },
         {
           "path": "starstone_bp/scripts/persistence.js",
@@ -907,7 +907,7 @@
       "evidence": [
         {
           "path": "docs/NEON-LETTERS.md",
-          "sha256": "0354800e4ad820d2f3601f8e786306e1ebe5cc5d36f12ab82aed3d6b3efe8912"
+          "sha256": "dc5ca8c8ac9fde36160e9da0f8d31706d53431a77d9baa291197de5215f3aebe"
         },
         {
           "path": "starstone_letters_bp/recipes/neon/a.json",

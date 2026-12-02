@@ -4,24 +4,28 @@
 // Facing and on/off are native block states (placement_direction trait, starstone:powered), so the component
 // has no other behaviour: a placed panel is discovered like any other Starstone block, merges into its panel
 // group and the group's power is evaluated in slices (networkController.js).
-import { system, world, BlockTypes } from "@minecraft/server";
+import { system, world } from "@minecraft/server";
 import { HARDLIGHT_PANEL_ID } from "./constants.js";
 import { schedulePlaced } from "./cableComponent.js";
 import { configurePanelFeeds } from "./networkEvents.js";
 import { panelFeederChanged } from "./networkController.js";
 
-// Held items that place a block though their id is not a block id (vanilla signs, banners, redstone dust, string).
-const PLACER_ITEM = /(_sign|banner|^minecraft:redstone|^minecraft:string)$/;
+// Held items whose block needs support from the face it is placed against: vanilla families and the Lothlorien
+// mounted blocks. Item ids, not block ids (signs, banners, redstone dust and string place blocks of other ids).
+const NEEDS_SUPPORT = new RegExp([
+    '^minecraft:(redstone|string|frame|glow_frame|ladder|lever|rail|repeater|comparator|tripwire_hook|vine|glow_lichen|sculk_vein)$',
+    '_button$', 'torch$', '_sign$', 'banner$', '_rail$', 'pressure_plate$', 'carpet$', 'candle$', '_door$',
+    '^minecraft:(soul_|copper_|exposed_copper_|weathered_copper_|oxidized_copper_|waxed_[a-z_]*)?lantern$',
+    '^lothlorien:(deer_antler|elven_chandelier|elven_lantern|elven_lantern_heartwood|elven_rope|firefly_jar|chrysalis)$'
+].join('|'));
 
-// A click on a panel with an item that places a block is refused, except another panel (walls are built by clicking
-// panels). Reason: `support: stair` without stair states gives no support on other blocks, but with the panel's
-// facing_direction state buttons and Lothlorien antlers still attached (owner in game 2026-12-02, Bedrock 1.26.65).
+// A click on a panel with an item whose block needs support is refused, as a torch is. Reason: `support: stair`
+// without stair states gives no support on other blocks, but with the panel's facing_direction state buttons and
+// Lothlorien antlers still attached (owner in game 2026-12-02, Bedrock 1.26.65). Full blocks and other panels place
+// against a panel as against any block (owner decision 2026-12-03).
 export function refusesPlacementOn(block, itemStack) {
     if (block?.typeId !== HARDLIGHT_PANEL_ID || !itemStack) return false;
-    const id = itemStack.typeId;
-    if (id === HARDLIGHT_PANEL_ID) return false;
-    if (PLACER_ITEM.test(id)) return true;
-    try { return BlockTypes.get(id) !== undefined; } catch { return false; }
+    return NEEDS_SUPPORT.test(itemStack.typeId);
 }
 
 export function registerPanelController() {

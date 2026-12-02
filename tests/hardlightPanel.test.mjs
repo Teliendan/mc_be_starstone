@@ -91,21 +91,24 @@ assert.ok(CORE_ELECTRICAL_IDS.includes(HARDLIGHT_PANEL_ID), 'breaks and rebuilds
     assert.equal(lane(bridge, NORTH), 'ns');
     assert.equal(lane(bridge, EAST), 'ew');
 }
-// Nothing that places a block attaches to a panel (owner in game 2026-12-02: buttons and Lothlorien antlers did);
-// another panel may be placed against it, and an empty hand or an ordinary item is left alone.
+// Nothing that needs support attaches to a panel (owner in game 2026-12-02: buttons and Lothlorien antlers did); full
+// blocks and another panel place against it as against any block (owner 2026-12-03); an empty hand is left alone.
 {
     const { refusesPlacementOn } = await import('../starstone_bp/scripts/panelComponent.js');
     const panel = { typeId: 'starstone:hardlight_panel' };
     const item = typeId => ({ typeId });
-    globalThis.__mcBlockTypes = new Set(['minecraft:stone_button', 'lothlorien:deer_antler', 'minecraft:torch', 'minecraft:stone']);
-    for (const id of ['minecraft:stone_button', 'lothlorien:deer_antler', 'minecraft:torch', 'minecraft:stone',
-        'minecraft:oak_sign', 'minecraft:oak_hanging_sign', 'minecraft:banner', 'minecraft:redstone', 'minecraft:string'])
+    for (const id of ['minecraft:stone_button', 'lothlorien:mallorn_button', 'lothlorien:deer_antler',
+        'lothlorien:elven_lantern', 'minecraft:torch', 'minecraft:redstone_torch', 'minecraft:soul_lantern', 'minecraft:lantern',
+        'minecraft:oak_sign', 'minecraft:oak_hanging_sign', 'minecraft:banner', 'minecraft:redstone', 'minecraft:string',
+        'minecraft:lever', 'minecraft:ladder', 'minecraft:frame', 'minecraft:rail', 'minecraft:golden_rail',
+        'minecraft:stone_pressure_plate', 'minecraft:white_carpet', 'minecraft:candle', 'minecraft:oak_door', 'minecraft:vine'])
         assert.equal(refusesPlacementOn(panel, item(id)), true, `${id} is refused on a panel`);
-    for (const id of ['starstone:hardlight_panel', 'minecraft:diamond_sword', 'minecraft:bread'])
+    for (const id of ['starstone:hardlight_panel', 'minecraft:stone', 'minecraft:glass', 'minecraft:sea_lantern',
+        'minecraft:redstone_block', 'minecraft:redstone_lamp', 'minecraft:oak_planks', 'minecraft:oak_stairs',
+        'minecraft:oak_fence', 'minecraft:torchflower_seeds', 'lothlorien:mallorn_planks', 'minecraft:diamond_sword'])
         assert.equal(refusesPlacementOn(panel, item(id)), false, `${id} is left alone`);
     assert.equal(refusesPlacementOn(panel, undefined), false, 'empty hand');
     assert.equal(refusesPlacementOn({ typeId: 'minecraft:stone' }, item('minecraft:stone_button')), false, 'other blocks untouched');
-    globalThis.__mcBlockTypes = undefined;
 }
 // Support, pistons and chunk snapshots.
 {

@@ -21,23 +21,14 @@ The only list of open owner checks: everything here needs the game. Already sett
 hidden dyed letters, Force Field feeders (cable arm, Conduit end, Generator, Redstone Input, flat devices), one-way
 groups with two networks, one sound per switch, wall splits, no support, piston immunity, mining time and the
 diagnose lines. The Force Field probe (owner, 2026-12-01) settled collision on all six facings, water, seams, light,
-see-through and the sound picks. Deployed at `3a36be6`: leave and re-enter the world. Use a new creative world.
+see-through and the sound picks. Deployed with the change of 2026-12-03: leave and re-enter the world. Use a new creative world.
 
-Retests after the fixes of 2026-12-02 (results of the first round: "Owner results" below).
+Retest after the change of 2026-12-03 (earlier results: "Owner results" below).
 
 **Starstone Force Field** ([DESIGN.md](DESIGN.md) "Hardlight Panel")
 
-1. Switch the generator of a wall on and off: the wall follows each time, with its sound. Then from far away: the
-   generator near you, the wall about 300 blocks away; switch on, fly back: the wall is on.
-2. Click a panel (on and off) with a button, a Lothlorien deer antler, a sign and a stone block: nothing is placed.
-   Another panel can still be placed against a panel.
-3. Switch a 20-wide wall from its edge, standing at that edge: the sound is clearly audible (it now plays from the
-   panel nearest to you).
-
-**Neon letters**
-
-4. A lit row of letters: break one with a pickaxe; the letters beyond it go dark.
-5. Pick block on a dyed letter (Creative): you get the plain blue letter of that glyph.
+1. Click a panel (on and off) with a button, a Lothlorien deer antler, a sign and a lantern: nothing is placed.
+   A stone block and another panel are placed against it.
 
 Throughout: the Content Log stays free of Starstone warnings and errors.
 
@@ -225,6 +216,7 @@ Bedrock 1.26.52 unless noted. Everything not listed here is unrun.
 | 2026-11-29 | Spike Trap (1.26.65, after `ba5d502`): speeds, magenta/yellow phases, two traps on one space, settings while powered and the clockwise corner lights work. Earlier the same day: wrong spike-face holes, settings dead while powered, first strike only a sound and shared spikes, all fixed. Later: quick magenta + yellow both hit (zombie dies after 5 hits) and after flying 300 blocks away and back the trap still works. Owner accepted the block. |
 | 2026-12-02 | Spike Trap and Flame Jet: "both traps seem to work fine" (owner, 1.26.65, deployed `3a36be6`). Flame Jet accepted, its open checks closed. |
 | 2026-12-02 | Open checks, first round (1.26.65, `17ebc63`), no Content Log errors. Force Field: re-entering the world and a 200-panel wall (no hitch) PASS; a generator switch did not reach a wall, near or far (the panel feeder hook was wired only in the tests); buttons and Lothlorien antlers attached to panels (the `stair` no-support trick fails with the facing state); the sound was faint at a wide wall's edge (played at its centre). Inner Corner shapes, trench swap and adapter arms PASS: variant cleanup accepted. Neon letters: lighting, dye and Dust, looks, pack off PASS; a letter broken directly left the row lit; Creative pick-block on a dyed letter gave a grey item. Fixed the same day, retests above. Designs D1-D10 accepted. |
+| 2026-12-03 | Retests (1.26.65, `a53e90b`): a generator switch reaches a wall, also from about 300 blocks away (a wall in an unloaded chunk turns on as soon as the chunk loads); the 20-wide wall's sound is audible at its edge; a letter broken directly darkens the row; pick block on a dyed letter gives the plain letter: PASS. Neon letters accepted. Placement on a panel: nothing attaches, but the owner wants full blocks placeable, only support-needing blocks refused ("like with torch"); changed the same day, retest above. |
 
 Full text of the retired feedback notes: git `1492493` (`docs/TEST_FEEDBACK_2026-10-25.md`,
 `docs/TEST_FEEDBACK_2026-10-26.md`).

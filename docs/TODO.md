@@ -9,11 +9,8 @@
 
 ## Next (owner, 2026-11-29)
 
-- Open owner checks, in game only: [TEST-WORLD.md](TEST-WORLD.md) "Open in-game checks" (retests of the 2026-12-02
-  fixes: Force Field power, attachments and sound; neon letter break and pick block). Spike Trap, Flame Jet and the
-  variant cleanup accepted.
-- Neon letters (optional pack `starstone_letters_bp`): after acceptance delete `tools/neon_probe/` and condense
-  [NEON-LETTERS.md](NEON-LETTERS.md).
+- Open owner check, in game only: [TEST-WORLD.md](TEST-WORLD.md) "Open in-game checks" (Force Field: only
+  support-needing blocks refused, 2026-12-03). Spike Trap, Flame Jet, the variant cleanup and the neon letters accepted.
 - Hardlight Panel built 2026-12-02 (M1 `f17e623`, M2 `0e91cfa`, docs/wiki/note in the M3 commit): player name "Starstone Force Field";
   owner check in TEST-WORLD.md (above); design [DESIGN.md](DESIGN.md) "Hardlight Panel". Provisional picks D1-D10 (DESIGN.md)
   accepted by the owner 2026-12-02. After acceptance: delete the workspace scratch `temp/hardlight/probe/` (out/, sounds/, art_src/,
