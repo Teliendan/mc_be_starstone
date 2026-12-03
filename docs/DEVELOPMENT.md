@@ -14,6 +14,9 @@
 - `tools/make_block_art.py`, `tools/make_item_art.py`, `tools/make_block_models.py` generate every
   16x16 texture, icon and model UV from the palette in `tools/starstone_art.py`;
   `tools/make_pack_icon.py` renders the pack icon from the real blocks;
+  `tools/make_letters_pack_icon.py` the Neon Letters pack icon (called by `make_neon_letters.py`). Trap (2026-12-03):
+  `make_neon_letters.py` run alone reorders the hardlight-panel keys in `starstone_rp/blocks.json`, `item_texture.json` and
+  `terrain_texture.json` (no content change); revert those three or run every generator in its usual order;
   `tools/build_inner_corner.py --model-only` regenerates the Inner Corner model.
 - `tools/make_hardlight_panel.py` (block, model, culling, textures, MERS, item, loot, recipe, atlases, sound definitions) and
   `tools/make_hardlight_sounds.py` (the two switch sounds) generate the Hardlight Panel; each has `--check` (rebuild in memory, exit 1
