@@ -185,7 +185,7 @@
     ],
     "featureId": "starstone:conduit_elbow",
     "id": "starstone:conduit_elbow/use",
-    "text": "A solid block that carries power around a corner: like a Starstone Conduit, but its two round ports sit on two neighbouring faces, so a line can rise out of a floor into the floor itself or turn inside a wall. One port goes into the block you click. The other points toward the edge of that face you click closest to: click near the top of a wall face to turn it upward, or near the far edge of a floor block to send it forward. While you hold it, a short line of glowing dots on the block you aim at marks that edge. Only the two ports connect: mount a part on a port, run a cable into it, or join it to a Starstone Conduit end or another elbow's port. Its other faces never connect. To change its direction, break it and place it again."
+    "text": "A solid block that carries power around a corner: like a Starstone Conduit, but its two round ends sit on two neighbouring faces, so a line can rise out of a floor into the floor itself or turn inside a wall. One end goes into the block you click. The other points toward the edge of that face you click closest to: click near the top of a wall face to turn it upward, or near the far edge of a floor block to send it forward. While you hold it, a short line of glowing dots on the block you aim at marks that edge. Only the two round ends connect: mount a part on one, run a cable into it, or join it to the end of a Starstone Conduit or another elbow. Its other faces never connect. To change its direction, break it and place it again."
   },
   {
     "evidence": [
@@ -376,7 +376,7 @@
     ],
     "featureId": "starstone:network",
     "id": "starstone:network/check-connections",
-    "text": "If a lamp stays dark, first check that a generator is on or a Starstone Redstone Input is getting a redstone signal. Then follow the line from the source: each part needs the block behind it and must meet the next part on the same surface, around an outside edge or through a Starstone Inner Corner. A Starstone Conduit connects only at its two ends, not its sides: run the cable into an end, or break the conduit and place it again from where its end should point. A Starstone Conduit Elbow connects only at its two round ports. A Starstone Spike Trap or Flame Jet connects only through the round port on its back. A Starstone Bridge keeps its two lines apart, so follow the powered line straight across."
+    "text": "If a lamp stays dark, first check that a generator is on or a Starstone Redstone Input is getting a redstone signal. Then follow the line from the source: each part needs the block behind it and must meet the next part on the same surface, around an outside edge or through a Starstone Inner Corner. A Starstone Conduit connects only at its two ends, not its sides: run the cable into an end, or break the conduit and place it again from where its end should point. A Starstone Conduit Elbow connects only at its two round ends. A Starstone Spike Trap or Flame Jet connects only through the round port on its back. A Starstone Bridge keeps its two lines apart, so follow the powered line straight across."
   },
   {
     "evidence": [
@@ -879,7 +879,7 @@
     ],
     "featureId": "starstone:hardlight_panel",
     "id": "starstone:hardlight_panel/power",
-    "text": "Power it by pointing a Starstone Cable, a Starstone Conduit end or Starstone Conduit Elbow port, a Starstone Generator or a Starstone Redstone Input at its block space; one touching feed is enough. Panels that touch pass power to each other whatever way they face, so a whole wall needs one feed. Power only flows into panels: nothing next to a wall lights up from it, and a wall fed by two separate networks is on when either one is on while the networks stay separate."
+    "text": "Power it by pointing a Starstone Cable, the end of a Starstone Conduit or Starstone Conduit Elbow, a Starstone Generator or a Starstone Redstone Input at its block space; one touching feed is enough. Panels that touch pass power to each other whatever way they face, so a whole wall needs one feed. Power only flows into panels: nothing next to a wall lights up from it, and a wall fed by two separate networks is on when either one is on while the networks stay separate."
   },
   {
     "evidence": [
