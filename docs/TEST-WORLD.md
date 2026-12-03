@@ -23,14 +23,7 @@ groups with two networks, one sound per switch, wall splits, no support, piston 
 diagnose lines. The Force Field probe (owner, 2026-12-01) settled collision on all six facings, water, seams, light,
 see-through and the sound picks. Deployed with the change of 2026-12-03: leave and re-enter the world. Use a new creative world.
 
-Accepted (2026-12-03): the Force Field, the neon letters, both traps and the variant cleanup ("Owner results" below).
-
-**Creative groups** ([DESIGN.md](DESIGN.md) "Creative inventory")
-
-1. Creative inventory, Items tab: three groups, Starstone Network (Generator icon), Starstone Devices (Lamp) and
-   Starstone Materials (Crystal), each opens to its items in the order listed in DESIGN.md; nothing Starstone sits
-   loose at the end of the tab. Note where Neon Letters lands (before or after the three). Starstone Ore is still
-   in Nature > Ores. Switch to Czech once: the group names are translated.
+Accepted (2026-12-03): the Force Field, the neon letters, both traps, the variant cleanup and the Creative groups ("Owner results" below).
 
 Throughout: the Content Log stays free of Starstone warnings and errors.
 
@@ -220,6 +213,7 @@ Bedrock 1.26.52 unless noted. Everything not listed here is unrun.
 | 2026-12-02 | Open checks, first round (1.26.65, `17ebc63`), no Content Log errors. Force Field: re-entering the world and a 200-panel wall (no hitch) PASS; a generator switch did not reach a wall, near or far (the panel feeder hook was wired only in the tests); buttons and Lothlorien antlers attached to panels (the `stair` no-support trick fails with the facing state); the sound was faint at a wide wall's edge (played at its centre). Inner Corner shapes, trench swap and adapter arms PASS: variant cleanup accepted. Neon letters: lighting, dye and Dust, looks, pack off PASS; a letter broken directly left the row lit; Creative pick-block on a dyed letter gave a grey item. Fixed the same day, retests above. Designs D1-D10 accepted. |
 | 2026-12-03 | Retests (1.26.65, `a53e90b`): a generator switch reaches a wall, also from about 300 blocks away (a wall in an unloaded chunk turns on as soon as the chunk loads); the 20-wide wall's sound is audible at its edge; a letter broken directly darkens the row; pick block on a dyed letter gives the plain letter: PASS. Neon letters accepted. Placement on a panel: nothing attaches, but the owner wants full blocks placeable, only support-needing blocks refused ("like with torch"); changed the same day, retest above. |
 | 2026-12-03 | Force Field at `fd7de8e`: support-needing blocks (button, antler, sign, lantern) refused, stone and another panel placed: "Works great, accepted." Force Field accepted. |
+| 2026-12-03 | Creative groups (1.26.65, `e4075fa`): Network, Devices and Materials work, Czech names fine, Neon Letters show after the three. Owner accepted. |
 
 Full text of the retired feedback notes: git `1492493` (`docs/TEST_FEEDBACK_2026-10-25.md`,
 `docs/TEST_FEEDBACK_2026-10-26.md`).

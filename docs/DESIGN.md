@@ -350,7 +350,7 @@ on panel groups unchanged because it works on records and node positions.
 After the owner accepts the feature in game, delete the scratch listed in [TODO.md](TODO.md) and name the acceptance
 commit here.
 
-## Creative inventory (owner decision 2026-12-03)
+## Creative inventory (owner decision and acceptance 2026-12-03, `e4075fa`)
 
 Items tab, three own groups (`starstone_bp/item_catalog/crafting_item_catalog.json`, catalog order = display order):
 **Starstone Network** (icon Generator): Generator, Cable, Inner Corner, Conduit, Bridge, Redstone Input, Redstone
@@ -358,7 +358,7 @@ Output; **Starstone Devices** (icon Lamp): Lamp, Force Field, Spike Trap, Flame 
 Crystal): Dust, Compressed Dust, Crystal, Block of Starstone. Redstone adapters count as wiring, not devices. The
 Block of Starstone stays with the materials (in vanilla, storage blocks are loose in Construction, where players
 miss them). Ore stays in Nature > Ores (vanilla parity, 2026-11-17). Neon Letters keep their own group in the letters
-pack; its position next to the three is unchecked. `tests/packContract.test.mjs` keeps definitions and catalog equal.
+pack; it shows after the three (owner, 1.26.65). `tests/packContract.test.mjs` keeps definitions and catalog equal.
 
 ## Crystal refining (owner decision 2026-10-21)
 
