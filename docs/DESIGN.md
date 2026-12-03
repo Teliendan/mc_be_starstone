@@ -54,7 +54,7 @@ without them pay none of their block permutations: [NEON-LETTERS.md](NEON-LETTER
 6. **Do not fight the vanilla redstone engine**: adapters only.
 7. **One-way links: panel groups are separate records fed by feeder lanes; a feed contact is never an edge.** Power
    enters a Hardlight Panel group and never leaves it; two networks feeding one wall stay separate
-   ([Hardlight Panel](#hardlight-panel-built-2026-12-02-bedrock-12665-owner-check-pending)).
+   ([Hardlight Panel](#hardlight-panel-accepted-2026-12-03-bedrock-12665)).
 
 ## Blocks and basic operation
 
@@ -272,12 +272,12 @@ settings, indicators, interaction, immovability, mining and drops applies unchan
   face did not match). Probe mapping, (a, b) on the face to texel (u, v): sides (a, 16-b), up (a, 16-b),
   down (a, b); owner confirmed the holes match on wall, floor and ceiling (2026-11-29).
 
-## Hardlight Panel (built 2026-12-02, Bedrock 1.26.65; owner retest pending)
+## Hardlight Panel (accepted 2026-12-03, Bedrock 1.26.65)
 
 A glowing translucent field: **solid and lit when powered, passable and faint when off**. Doors, mob-proof gates,
 light bridges, vault walls, water gates. Built in two commits: `f17e623` (block, art, sounds, recipe, live one-way
-groups) and `0e91cfa` (chunk segments, logical groups, write priority, diagnostics). In-game checks:
-[TEST-WORLD.md](TEST-WORLD.md) "Open in-game checks" (the rest is settled by the suites and the probe). A pure consumer: a power change swaps the permutation
+groups) and `0e91cfa` (chunk segments, logical groups, write priority, diagnostics); owner fixes `a53e90b` and
+`fd7de8e`. Accepted by the owner in game 2026-12-03 at `fd7de8e` ([TEST-WORLD.md](TEST-WORLD.md) "Owner results"). A pure consumer: a power change swaps the permutation
 (collision, look, light, water rule); nothing runs while a panel stands still. Player-facing name "Starstone Force Field" (owner, 2026-12-02; was "Starstone Hardlight Panel");
 block, item and file IDs keep `hardlight_panel` ([LOCALIZATION.md](LOCALIZATION.md)).
 

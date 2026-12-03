@@ -9,14 +9,9 @@
 
 ## Next (owner, 2026-11-29)
 
-- Open owner check, in game only: [TEST-WORLD.md](TEST-WORLD.md) "Open in-game checks" (Force Field: only
-  support-needing blocks refused, 2026-12-03). Spike Trap, Flame Jet, the variant cleanup and the neon letters accepted.
-- Hardlight Panel built 2026-12-02 (M1 `f17e623`, M2 `0e91cfa`, docs/wiki/note in the M3 commit): player name "Starstone Force Field";
-  owner check in TEST-WORLD.md (above); design [DESIGN.md](DESIGN.md) "Hardlight Panel". Provisional picks D1-D10 (DESIGN.md)
-  accepted by the owner 2026-12-02. After acceptance: delete the workspace scratch `temp/hardlight/probe/` (out/, sounds/, art_src/,
-  build.py, probe.js, make_sounds.py, load.mjs, mock_*.mjs, plan.md, CHECKS.md, texture_preview.png), `temp/hardlight/art/`
-  (make_hardlight_variants.py, sheets, tiles/, notes.md, plan.md, __pycache__/), `temp/hardlight/plan.md`,
-  `temp/starstone-sound-build/` if left and `temp/wiki/starstone-preview/`; then name the acceptance commit in DESIGN.md.
+- Accepted: Spike Trap, Flame Jet, variant cleanup, neon letters (2026-12-03) and the Hardlight Panel, player name
+  "Starstone Force Field" (2026-12-03 at `fd7de8e`, design [DESIGN.md](DESIGN.md) "Hardlight Panel"; its scratch in
+  `temp/` deleted).
 - Creative groups Network / Devices / Materials built 2026-12-03 ([DESIGN.md](DESIGN.md) "Creative inventory"); owner check in TEST-WORLD.md.
 - Non-trap device ideas, owner triage 2026-11-30: [IDEAS.md](IDEAS.md) (build: Hardlight Panel, Glow Glass,
   Sorter, Elytra Launch Pad, Fill Gauge, Hologram Pedestal; maybe: Keycard Reader; later: Mob Sensor, teleports).
