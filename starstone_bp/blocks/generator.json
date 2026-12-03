@@ -4,7 +4,8 @@
         "description": {
             "identifier": "starstone:generator",
             "menu_category": {
-                "category": "items"
+                "category": "items",
+                "group": "starstone:itemGroup.name.network"
             },
             "states": {
                 "starstone:enabled": [

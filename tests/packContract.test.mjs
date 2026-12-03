@@ -138,3 +138,21 @@ for (const id of ['spike_trap','flame_jet']) {
 // Creative inventory: the ore sits with the vanilla ores (Nature tab, Ores group; owner 2026-11-17).
 assert.deepEqual(read(`${bp}/blocks/ore.json`)['minecraft:block'].description.menu_category,
     { category: 'nature', group: 'minecraft:itemGroup.name.ore' }, 'ore is in the creative Ores group');
+// Every other Creative-visible core item sits in one of the three Items-tab groups the catalog declares
+// (owner 2026-12-03), and an item's group (and its block's, when a separate item places it) matches the catalog.
+{
+    const catalog = read(`${bp}/item_catalog/crafting_item_catalog.json`)['minecraft:crafting_items_catalog'].categories;
+    assert.deepEqual(catalog.map(c => c.category_name), ['items']);
+    const groupOf = new Map();
+    for (const g of catalog[0].groups) for (const id of g.items) groupOf.set(id, g.group_identifier.name);
+    assert.deepEqual(catalog[0].groups.map(g => g.group_identifier.name),
+        ['network', 'devices', 'materials'].map(n => `starstone:itemGroup.name.${n}`));
+    const defs = [];
+    for (const kind of ['items', 'blocks']) for (const file of fs.readdirSync(`${bp}/${kind}`)) {
+        const def = read(`${bp}/${kind}/${file}`)[kind === 'items' ? 'minecraft:item' : 'minecraft:block'].description;
+        if (def.menu_category.category !== 'none' && def.identifier !== 'starstone:ore') defs.push(def);
+    }
+    for (const def of defs) assert.deepEqual(def.menu_category, { category: 'items', group: groupOf.get(def.identifier) },
+        `${def.identifier}: listed in the catalog and in its group`);
+    for (const id of groupOf.keys()) assert.ok(defs.some(d => d.identifier === id), `${id}: catalog entry is a visible item`);
+}

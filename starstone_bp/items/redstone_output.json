@@ -3,7 +3,7 @@
   "minecraft:item": {
     "description": {
       "identifier": "starstone:redstone_output",
-      "menu_category": { "category": "items" }
+      "menu_category": { "category": "items", "group": "starstone:itemGroup.name.network" }
     },
     "components": {
       "minecraft:icon": "starstone_redstone_output",

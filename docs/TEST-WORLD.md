@@ -30,6 +30,13 @@ Retest after the change of 2026-12-03 (earlier results: "Owner results" below).
 1. Click a panel (on and off) with a button, a Lothlorien deer antler, a sign and a lantern: nothing is placed.
    A stone block and another panel are placed against it.
 
+**Creative groups** ([DESIGN.md](DESIGN.md) "Creative inventory")
+
+1. Creative inventory, Items tab: three groups, Starstone Network (Generator icon), Starstone Devices (Lamp) and
+   Starstone Materials (Crystal), each opens to its items in the order listed in DESIGN.md; nothing Starstone sits
+   loose at the end of the tab. Note where Neon Letters lands (before or after the three). Starstone Ore is still
+   in Nature > Ores. Switch to Czech once: the group names are translated.
+
 Throughout: the Content Log stays free of Starstone warnings and errors.
 
 ## Placement and shapes

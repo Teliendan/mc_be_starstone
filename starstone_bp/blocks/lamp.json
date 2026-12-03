@@ -4,7 +4,8 @@
         "description": {
             "identifier": "starstone:lamp",
             "menu_category": {
-                "category": "items"
+                "category": "items",
+                "group": "starstone:itemGroup.name.devices"
             },
             "traits": {
                 "minecraft:placement_position": {

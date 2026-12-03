@@ -4,7 +4,8 @@
     "description": {
       "identifier": "starstone:inner_corner_item",
       "menu_category": {
-        "category": "items"
+        "category": "items",
+        "group": "starstone:itemGroup.name.network"
       }
     },
     "components": {

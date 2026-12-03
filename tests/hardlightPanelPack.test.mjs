@@ -13,7 +13,7 @@ const block = read(`${bp}/blocks/hardlight_panel.json`)['minecraft:block'];
 assert.equal(block.description.identifier, ID);
 assert.deepEqual(block.description.states, { 'starstone:powered': [false, true] }, 'default off');
 assert.deepEqual(block.description.traits, { 'minecraft:placement_direction': { enabled_states: ['minecraft:facing_direction'] } });
-assert.deepEqual(block.description.menu_category, { category: 'items' });
+assert.deepEqual(block.description.menu_category, { category: 'items', group: 'starstone:itemGroup.name.devices' });
 
 // The geometry cube of each side, in geometry coordinates (x mirrored: geo x in [5, 8] is the world west side).
 const geometry = read(`${rp}/models/blocks/hardlight_panel.geo.json`)['minecraft:geometry'];

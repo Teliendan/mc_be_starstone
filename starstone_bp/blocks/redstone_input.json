@@ -4,7 +4,8 @@
         "description": {
             "identifier": "starstone:redstone_input",
             "menu_category": {
-                "category": "items"
+                "category": "items",
+                "group": "starstone:itemGroup.name.network"
             },
             "traits": {
                 "minecraft:placement_position": {

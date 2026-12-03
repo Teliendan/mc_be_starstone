@@ -209,7 +209,7 @@ def block(identifier):
 write(BP/'blocks/inner_corner.json', block('starstone:inner_corner'))
 write(BP/'blocks/inner_corner_trench.json', block('starstone:inner_corner_trench'))
 write(BP/'items/inner_corner_item.json',{'format_version':'1.21.120','minecraft:item':{
-    'description':{'identifier':'starstone:inner_corner_item','menu_category':{'category':'items'}},
+    'description':{'identifier':'starstone:inner_corner_item','menu_category':{'category':'items','group':'starstone:itemGroup.name.network'}},
     'components':{'minecraft:max_stack_size':64,'minecraft:icon':'starstone_inner_corner',
         'minecraft:block_placer':{'block':'starstone:inner_corner'},
         'minecraft:display_name':{'value':'item.starstone:inner_corner_item'}}}})

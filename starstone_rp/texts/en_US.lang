@@ -269,5 +269,11 @@ tile.starstone:neon_at.name=Neon Symbol @
 tile.starstone:neon_at_dyed.name=Neon Symbol @
 ## Context: Name of the collapsible Creative inventory group holding every neon letter, digit and symbol.
 starstone:itemGroup.name.neon_letters=Neon Letters
+## Context: Name of the collapsible Creative inventory group holding every part that builds a Starstone power network: Generator, Cable, Inner Corner, Conduit, Bridge and the two Redstone adapters. Starstone is the mod/material brand (glossary).
+starstone:itemGroup.name.network=Starstone Network
+## Context: Name of the collapsible Creative inventory group holding every device a Starstone network powers: Lamp, Force Field, Spike Trap and Flame Jet. Starstone is the mod/material brand (glossary).
+starstone:itemGroup.name.devices=Starstone Devices
+## Context: Name of the collapsible Creative inventory group holding the Starstone crafting materials: Dust, Compressed Dust, Crystal and Block of Starstone. Starstone is the mod/material brand (glossary).
+starstone:itemGroup.name.materials=Starstone Materials
 ## Context: Starstone Force Field. Named Starstone device: a thin glowing force-field panel that is solid and lit while its Starstone network is powered and passable and faint when off. Panels only pass power to each other, never back into the network. Crafted from glass panes and a Crystal. Starstone is the mod/material brand; use the locale's ordinary science-fiction term for a force field.
 tile.starstone:hardlight_panel.name=Starstone Force Field

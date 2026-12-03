@@ -3,7 +3,7 @@
   "minecraft:item": {
     "description": {
       "identifier": "starstone:lamp",
-      "menu_category": { "category": "items" }
+      "menu_category": { "category": "items", "group": "starstone:itemGroup.name.devices" }
     },
     "components": {
       "minecraft:icon": "starstone_lamp",

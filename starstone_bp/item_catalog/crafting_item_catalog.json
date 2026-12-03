@@ -1,0 +1,51 @@
+{
+  "format_version": "1.26.60",
+  "minecraft:crafting_items_catalog": {
+    "categories": [
+      {
+        "category_name": "items",
+        "groups": [
+          {
+            "group_identifier": {
+              "icon": "starstone:generator",
+              "name": "starstone:itemGroup.name.network"
+            },
+            "items": [
+              "starstone:generator",
+              "starstone:cable_item",
+              "starstone:inner_corner_item",
+              "starstone:conduit",
+              "starstone:bridge",
+              "starstone:redstone_input",
+              "starstone:redstone_output"
+            ]
+          },
+          {
+            "group_identifier": {
+              "icon": "starstone:lamp",
+              "name": "starstone:itemGroup.name.devices"
+            },
+            "items": [
+              "starstone:lamp",
+              "starstone:hardlight_panel",
+              "starstone:spike_trap",
+              "starstone:flame_jet"
+            ]
+          },
+          {
+            "group_identifier": {
+              "icon": "starstone:crystal",
+              "name": "starstone:itemGroup.name.materials"
+            },
+            "items": [
+              "starstone:dust",
+              "starstone:compressed_dust",
+              "starstone:crystal",
+              "starstone:starstone_block"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -4,7 +4,8 @@
     "description": {
       "identifier": "starstone:hardlight_panel",
       "menu_category": {
-        "category": "items"
+        "category": "items",
+        "group": "starstone:itemGroup.name.devices"
       }
     },
     "components": {

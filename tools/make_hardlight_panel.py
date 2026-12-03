@@ -286,7 +286,7 @@ def block_file():
         "minecraft:block": {
             "description": {
                 "identifier": ID,
-                "menu_category": {"category": "items"},
+                "menu_category": {"category": "items", "group": "starstone:itemGroup.name.devices"},
                 "traits": {"minecraft:placement_direction": {"enabled_states": ["minecraft:facing_direction"]}},
                 "states": {STATE: [False, True]},  # a placed panel starts off and switches on when its group is evaluated
             },
@@ -338,7 +338,7 @@ def build():
     out["starstone_bp/loot_tables/blocks/hardlight_panel.json"] = text({"format_version": "1.0.0", "pools": [{
         "name": "main", "rolls": 1, "entries": [{"type": "item", "name": ID, "functions": [{"function": "explosion_decay"}]}]}]})
     out["starstone_bp/items/hardlight_panel.json"] = text({"format_version": "1.21.120", "minecraft:item": {
-        "description": {"identifier": ID, "menu_category": {"category": "items"}},
+        "description": {"identifier": ID, "menu_category": {"category": "items", "group": "starstone:itemGroup.name.devices"}},
         "components": {"minecraft:icon": "starstone_hardlight_panel",
                        "minecraft:display_name": {"value": f"tile.{ID}.name"},
                        "minecraft:block_placer": {"block": ID, "replace_block_item": True}}}})

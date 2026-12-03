@@ -17,6 +17,6 @@
   build.py, probe.js, make_sounds.py, load.mjs, mock_*.mjs, plan.md, CHECKS.md, texture_preview.png), `temp/hardlight/art/`
   (make_hardlight_variants.py, sheets, tiles/, notes.md, plan.md, __pycache__/), `temp/hardlight/plan.md`,
   `temp/starstone-sound-build/` if left and `temp/wiki/starstone-preview/`; then name the acceptance commit in DESIGN.md.
-- Later: a creative-menu group for the other Starstone items (custom groups work, neon probe 2026-11-30).
+- Creative groups Network / Devices / Materials built 2026-12-03 ([DESIGN.md](DESIGN.md) "Creative inventory"); owner check in TEST-WORLD.md.
 - Non-trap device ideas, owner triage 2026-11-30: [IDEAS.md](IDEAS.md) (build: Hardlight Panel, Glow Glass,
   Sorter, Elytra Launch Pad, Fill Gauge, Hologram Pedestal; maybe: Keycard Reader; later: Mob Sensor, teleports).

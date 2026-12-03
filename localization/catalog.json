@@ -7747,6 +7747,168 @@
             }
           }
         },
+        "starstone:itemGroup.name.network": {
+          "source": "Starstone Network",
+          "context": {
+            "meaning": "Name of the collapsible Creative inventory group holding every part that builds a Starstone power network: Generator, Cable, Inner Corner, Conduit, Bridge and the two Redstone adapters. Starstone is the mod/material brand (glossary).",
+            "location": "starstone_rp: Creative inventory, Items tab, group header",
+            "trigger": "Viewed when opening the Creative inventory.",
+            "tone": "Clear Minecraft UI",
+            "grammar": "Noun phrase, title of a group.",
+            "constraints": "Short; like vanilla group names."
+          },
+          "placeholders": [],
+          "translations": {
+            "cs_CZ": {
+              "text": "Starstonová síť",
+              "based_on": "3fab007f8e92ff300b0985804ed62a0999b1a04726a3f7c048d222297a83a8bb",
+              "status": "ai-draft"
+            },
+            "es_ES": {
+              "text": "Red de Starstone",
+              "based_on": "3fab007f8e92ff300b0985804ed62a0999b1a04726a3f7c048d222297a83a8bb",
+              "status": "ai-draft"
+            },
+            "es_MX": {
+              "text": "Red de Starstone",
+              "based_on": "3fab007f8e92ff300b0985804ed62a0999b1a04726a3f7c048d222297a83a8bb",
+              "status": "ai-draft"
+            },
+            "pt_PT": {
+              "text": "Rede de Starstone",
+              "based_on": "3fab007f8e92ff300b0985804ed62a0999b1a04726a3f7c048d222297a83a8bb",
+              "status": "ai-draft"
+            },
+            "pt_BR": {
+              "text": "Rede de Starstone",
+              "based_on": "3fab007f8e92ff300b0985804ed62a0999b1a04726a3f7c048d222297a83a8bb",
+              "status": "ai-draft"
+            },
+            "de_DE": {
+              "text": "Starstone-Netz",
+              "based_on": "3fab007f8e92ff300b0985804ed62a0999b1a04726a3f7c048d222297a83a8bb",
+              "status": "ai-draft"
+            },
+            "fr_FR": {
+              "text": "Réseau de Starstone",
+              "based_on": "3fab007f8e92ff300b0985804ed62a0999b1a04726a3f7c048d222297a83a8bb",
+              "status": "ai-draft"
+            },
+            "pl_PL": {
+              "text": "Sieć Starstone",
+              "based_on": "3fab007f8e92ff300b0985804ed62a0999b1a04726a3f7c048d222297a83a8bb",
+              "status": "ai-draft"
+            }
+          }
+        },
+        "starstone:itemGroup.name.devices": {
+          "source": "Starstone Devices",
+          "context": {
+            "meaning": "Name of the collapsible Creative inventory group holding every device a Starstone network powers: Lamp, Force Field, Spike Trap and Flame Jet. Starstone is the mod/material brand (glossary).",
+            "location": "starstone_rp: Creative inventory, Items tab, group header",
+            "trigger": "Viewed when opening the Creative inventory.",
+            "tone": "Clear Minecraft UI",
+            "grammar": "Noun phrase, title of a group.",
+            "constraints": "Short; like vanilla group names."
+          },
+          "placeholders": [],
+          "translations": {
+            "cs_CZ": {
+              "text": "Starstonová zařízení",
+              "based_on": "4c16d88188f04efd3b882e1f28d912ce40492f4a117a833b5952cce2d8f803e6",
+              "status": "ai-draft"
+            },
+            "es_ES": {
+              "text": "Dispositivos de Starstone",
+              "based_on": "4c16d88188f04efd3b882e1f28d912ce40492f4a117a833b5952cce2d8f803e6",
+              "status": "ai-draft"
+            },
+            "es_MX": {
+              "text": "Dispositivos de Starstone",
+              "based_on": "4c16d88188f04efd3b882e1f28d912ce40492f4a117a833b5952cce2d8f803e6",
+              "status": "ai-draft"
+            },
+            "pt_PT": {
+              "text": "Dispositivos de Starstone",
+              "based_on": "4c16d88188f04efd3b882e1f28d912ce40492f4a117a833b5952cce2d8f803e6",
+              "status": "ai-draft"
+            },
+            "pt_BR": {
+              "text": "Dispositivos de Starstone",
+              "based_on": "4c16d88188f04efd3b882e1f28d912ce40492f4a117a833b5952cce2d8f803e6",
+              "status": "ai-draft"
+            },
+            "de_DE": {
+              "text": "Starstone-Geräte",
+              "based_on": "4c16d88188f04efd3b882e1f28d912ce40492f4a117a833b5952cce2d8f803e6",
+              "status": "ai-draft"
+            },
+            "fr_FR": {
+              "text": "Appareils à Starstone",
+              "based_on": "4c16d88188f04efd3b882e1f28d912ce40492f4a117a833b5952cce2d8f803e6",
+              "status": "ai-draft"
+            },
+            "pl_PL": {
+              "text": "Urządzenia Starstone",
+              "based_on": "4c16d88188f04efd3b882e1f28d912ce40492f4a117a833b5952cce2d8f803e6",
+              "status": "ai-draft"
+            }
+          }
+        },
+        "starstone:itemGroup.name.materials": {
+          "source": "Starstone Materials",
+          "context": {
+            "meaning": "Name of the collapsible Creative inventory group holding the Starstone crafting materials: Dust, Compressed Dust, Crystal and Block of Starstone. Starstone is the mod/material brand (glossary).",
+            "location": "starstone_rp: Creative inventory, Items tab, group header",
+            "trigger": "Viewed when opening the Creative inventory.",
+            "tone": "Clear Minecraft UI",
+            "grammar": "Noun phrase, title of a group.",
+            "constraints": "Short; like vanilla group names."
+          },
+          "placeholders": [],
+          "translations": {
+            "cs_CZ": {
+              "text": "Starstonové materiály",
+              "based_on": "d407d77a5a00db8fd1f36a71d658596a8f9e0ea7fbcf7795e9091b83dfb1fea0",
+              "status": "ai-draft"
+            },
+            "es_ES": {
+              "text": "Materiales de Starstone",
+              "based_on": "d407d77a5a00db8fd1f36a71d658596a8f9e0ea7fbcf7795e9091b83dfb1fea0",
+              "status": "ai-draft"
+            },
+            "es_MX": {
+              "text": "Materiales de Starstone",
+              "based_on": "d407d77a5a00db8fd1f36a71d658596a8f9e0ea7fbcf7795e9091b83dfb1fea0",
+              "status": "ai-draft"
+            },
+            "pt_PT": {
+              "text": "Materiais de Starstone",
+              "based_on": "d407d77a5a00db8fd1f36a71d658596a8f9e0ea7fbcf7795e9091b83dfb1fea0",
+              "status": "ai-draft"
+            },
+            "pt_BR": {
+              "text": "Materiais de Starstone",
+              "based_on": "d407d77a5a00db8fd1f36a71d658596a8f9e0ea7fbcf7795e9091b83dfb1fea0",
+              "status": "ai-draft"
+            },
+            "de_DE": {
+              "text": "Starstone-Materialien",
+              "based_on": "d407d77a5a00db8fd1f36a71d658596a8f9e0ea7fbcf7795e9091b83dfb1fea0",
+              "status": "ai-draft"
+            },
+            "fr_FR": {
+              "text": "Matériaux de Starstone",
+              "based_on": "d407d77a5a00db8fd1f36a71d658596a8f9e0ea7fbcf7795e9091b83dfb1fea0",
+              "status": "ai-draft"
+            },
+            "pl_PL": {
+              "text": "Materiały Starstone",
+              "based_on": "d407d77a5a00db8fd1f36a71d658596a8f9e0ea7fbcf7795e9091b83dfb1fea0",
+              "status": "ai-draft"
+            }
+          }
+        },
         "tile.starstone:hardlight_panel.name": {
           "source": "Starstone Force Field",
           "context": {

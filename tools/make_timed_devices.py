@@ -86,7 +86,7 @@ def trap_block(block_id, casing, face_texture, back):
         'minecraft:block': {
             'description': {
                 'identifier': block_id,
-                'menu_category': {'category': 'items'},
+                'menu_category': {'category': 'items', 'group': 'starstone:itemGroup.name.devices'},
                 'traits': {'minecraft:placement_direction': {'enabled_states': ['minecraft:facing_direction']}},
                 'states': {'starstone:setting': list(SETTINGS), 'starstone:powered': [False, True]},
             },
