@@ -19,8 +19,11 @@ results): git `a53e90b`, this file and `tools/neon_probe/`.
   sound), Starstone Dust turns it back; a dyed letter drops a plain letter, like a dyed sign.
 - **Script (core pack):** letters are flat consumers like the Lamp (`constants.js` `NEON_IDS` in `KIND_BY_ID`,
   `SURFACE_IDS`; `powerPropagation` and `support` sets). `mountFaceOf` turns `starstone:mount` into the face the
-  network uses (`up_north` -> `up`). `neonLetters.js`: placement (surface support check, then the mount), dye and
-  Dust swap plain <-> dyed keeping mount and power, one item used outside Creative, `sign.dye.use`. Engine filters
+  network uses (`up_north` -> `up`). `neonLetters.js`: the mount (called from the shared surface component's placement hook, after its support check),
+  the break split (its break hook) and the recolour, a `world.beforeEvents.playerInteractWithBlock` handler (dye and
+  Dust swap plain <-> dyed keeping mount and power, one item used outside Creative, `sign.dye.use`; gated by item and
+  block type, deferred one tick, re-checks the block and the held item type, cancels nothing). No letter-only
+  component, see "Clean Content Log". Engine filters
   (`playerBreakBlock` blockTypes, repair `includeTypes`) get only letter ids the world registers (`presentIds`,
   `BlockTypes.get`), because the ids are missing when the pack is off; whether an unknown id there throws was not
   tested, it is avoided. Tests: suite `neon-letters`.
@@ -48,11 +51,29 @@ results): git `a53e90b`, this file and `tools/neon_probe/`.
 ## Acceptance
 
 Owner in game 2026-12-02 (1.26.65): lighting, dye and Dust, looks and the pack switched off pass. Fixed the same day
-and passed the retest on 2026-12-03: a letter broken directly splits its network from its own component
-(`onPlayerBreak` -> `electricalBreak.js`; a `playerBreakBlock` subscription filtered by letter ids and made at world
+and passed the retest on 2026-12-03: a letter broken directly splits its network from the surface component's
+break hook (`onPlayerBreak` -> `electricalBreak.js`; a `playerBreakBlock` subscription filtered by letter ids and made at world
 load never split the row in game, cause not found), and a dyed letter's auto item (Creative pick-block) becomes the
 plain letter when it lands in an inventory (`registerNeonPickFix`). Settled by code: pack name, 44 recipes (4 per
 craft, no mirroring, Crystal unlock, no two alike), the "Neon Letters" group in order with no dyed variants.
+
+## Clean Content Log with the pack on or off (2026-12-03, game 1.26.65)
+
+Owner report: with Starstone on and the letters BP off the Content Log held `Block custom component
+'starstone:neon_letter' is not being used by a block` and about 76 lines `The block named starstone:neon_<x>[_dyed]
+used in a "blocks.json" file does not exist in the registry`. Both were ours; the released 0.5.0 had neither.
+
+- **Sound:** the letters take `minecraft:sound` `{"sound": "glass"}` in their own BP definition (stable since 26.50),
+  not a letter entry in `starstone_rp/blocks.json` (the generator drops them; `block_materials.json` records the
+  sound as `property_checks["minecraft:sound"]`, counterpart redstone lamp). Decision D2 = A.
+- **Component:** the letters attach the shared `starstone:surface`; `starstone:neon_letter` is gone, because the core
+  registers whatever it registers whether or not the optional pack is on, and `BlockTypes.get` is not allowed in early
+  execution, so the core cannot tell. Registering conditionally was rejected: a block using an unregistered component
+  becomes an unknown block. Decision D1 = B.
+- **Consequence (owner wants it):** `surface` has no `onPlayerInteract`, so a click on a letter with a block in hand
+  places that block against it like against a Lamp, with no sneaking. Dye and Dust moved to the world event above.
+- **Verifier:** two new warnings in every mod (`check_rp_block_entries`, `check_unused_block_registrations`) catch
+  both mistakes; Vending has the same warnings, fixed separately.
 
 ## Engine facts found on the way
 

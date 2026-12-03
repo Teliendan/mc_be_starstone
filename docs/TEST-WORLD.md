@@ -30,6 +30,17 @@ by the tap point, not the dots (DESIGN.md "Conduit Elbow").
 
 Throughout: the Content Log stays free of Starstone warnings and errors.
 
+Neon letters, clean Content Log (change of 2026-12-03, [NEON-LETTERS.md](NEON-LETTERS.md) "Clean Content Log"):
+
+1. World with Starstone on, letters off: no `neon` lines and no "not being used by a block" line in the Content Log.
+2. World with letters on: no new warnings.
+3. Place, break and walk on a plain and a dyed letter: glass sounds as before.
+4. Dye and Dust recolour a letter (one item used in Survival, none in Creative); other items do nothing.
+5. Holding a block, click a letter without sneaking: the block is placed against it, as against a Lamp.
+6. A letter row: breaking one letter in the middle still darkens the cut-off part; placing a letter on a floor faces
+   the player.
+7. An existing test world with letters: they still show, light and dye.
+
 ## Placement and shapes
 
 1. Build stone supports exposing floor, ceiling, north, south, east, and west

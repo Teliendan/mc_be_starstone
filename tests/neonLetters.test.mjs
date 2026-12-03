@@ -6,7 +6,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { mc, fixture, drain } from './runtimeFixture.mjs';
 const { NEON_KEYS, NEON_PLAIN_IDS, NEON_DYED_IDS, NEON_IDS, KIND_BY_ID, CORE_ELECTRICAL_IDS, SURFACE_IDS, mountFaceOf } =
     await import('../starstone_bp/scripts/constants.js');
-const { mountFor, facingOfYaw, neonRecolor, presentIds, neonLetterComponent, NEON_DYES, plainLetterOf, replaceDyedLetterItem } =
+const { mountFor, facingOfYaw, neonRecolor, presentIds, applyMountOnPlace, splitOnLetterBreak, recolorGate, NEON_DYES, plainLetterOf, replaceDyedLetterItem } =
     await import('../starstone_bp/scripts/neonLetters.js');
 const { descriptorForBlock } = await import('../starstone_bp/scripts/electricalBlocks.js');
 const cable = await import('../starstone_bp/scripts/cableComponent.js');
@@ -35,7 +35,17 @@ const permutations = [...blocks.values()].reduce((sum, b) =>
     sum + Object.values(b.description.states).reduce((n, values) => n * values.length, 1), 0);
 assert.equal(permutations, 17952, 'docs/NEON-LETTERS.md budget');
 for (const block of blocks.values()) {
-    assert.ok('starstone:neon_letter' in block.components && 'starstone:piston_support' in block.components);
+    // No letter-only component (the core would register it with the pack off: Content Log warning, 1.26.65, 2026-12-03).
+    assert.ok('starstone:surface' in block.components && 'starstone:piston_support' in block.components);
+    assert.ok(!('starstone:neon_letter' in block.components));
+    // The glass sound is the block's own: a shared-RP blocks.json entry warns "does not exist in the registry" with the pack off.
+    assert.deepEqual(block.components['minecraft:sound'], { sound: 'glass' });
+}
+const rpBlocks = JSON.parse(readFileSync(new URL('../starstone_rp/blocks.json', import.meta.url), 'utf8'));
+assert.deepEqual(Object.keys(rpBlocks).filter(key => key.startsWith('starstone:neon_')), [], 'no letter key in the shared RP blocks.json');
+for (const name of readdirSync(new URL('../starstone_bp/scripts/', import.meta.url)).filter(n => n.endsWith('.js'))) {
+    assert.ok(!readFileSync(new URL(`../starstone_bp/scripts/${name}`, import.meta.url), 'utf8').includes('"starstone:neon_letter"'),
+        `${name} registers no letter-only component`);
 }
 // Engine filters never name letter ids unless the world registers them (the pack may be off).
 assert.ok(CORE_ELECTRICAL_IDS.every(id => !NEON_IDS.has(id)));
@@ -72,27 +82,53 @@ assert.deepEqual(neonRecolor('starstone:neon_colon', undefined, 'minecraft:light
 assert.equal(neonRecolor('starstone:neon_a', undefined, 'minecraft:ink_sac'), undefined);
 assert.equal(neonRecolor('starstone:neon_a', undefined, 'minecraft:stone'), undefined);
 
-// --- Component: support check, then the mount; dye on a placed letter ------------------------------------------
-const surface = { beforeOnPlayerPlace(e) { e.cancel = e.face === 'Bad'; }, onPlace() {}, onPlayerBreak() {} };
-const component = neonLetterComponent(surface);
-const placing = face => ({ face, player: { getRotation: () => ({ x: 0, y: 180 }) }, cancel: false,
-    permutationToPlace: mc.BlockPermutation.resolve('starstone:neon_a', { 'starstone:mount': 'north', 'starstone:powered': false }) });
-const ok = placing('Up');
-component.beforeOnPlayerPlace(ok);
-assert.equal(ok.permutationToPlace.getState('starstone:mount'), 'up_north');
-const refused = placing('Bad');
-component.beforeOnPlayerPlace(refused);
-assert.equal(refused.cancel, true);
-assert.equal(refused.permutationToPlace.getState('starstone:mount'), 'north', 'no mount on a refused placement');
+// --- Surface component: support check, then the mount (any block with a mount state); breaks; recolour -------
+const defs = new Map();
+mc.system.beforeEvents = { startup: { subscribe(cb) { cb({ blockComponentRegistry: { registerCustomComponent(id, d) { defs.set(id, d); } } }); } } };
+cable.registerCableComponent();
+assert.ok(defs.has('starstone:surface') && !defs.has('starstone:neon_letter'), 'letters use the shared surface component');
+const placing = (face, id = 'starstone:neon_a', states = { 'starstone:mount': 'north', 'starstone:powered': false }) => ({
+    face, player: { getRotation: () => ({ x: 0, y: 180 }) }, cancel: false,
+    permutationToPlace: mc.BlockPermutation.resolve(id, states) });
+{
+    const ok = placing('Up');
+    applyMountOnPlace(ok);
+    assert.equal(ok.permutationToPlace.getState('starstone:mount'), 'up_north');
+    assert.equal(ok.cancel, false);
+    const wall = placing('East');
+    applyMountOnPlace(wall);
+    assert.equal(wall.permutationToPlace.getState('starstone:mount'), 'east');
+    // Without the state (a Lamp, a cable) the placement is left alone.
+    const lamp = placing('Up', 'starstone:lamp', { 'starstone:powered': false });
+    applyMountOnPlace(lamp);
+    assert.equal(lamp.cancel, false);
+    assert.equal(lamp.permutationToPlace.getState('starstone:mount'), undefined);
+    // The real surface hook: an unsupported face is refused before any mount is set.
+    const f = fixture();
+    f.put('minecraft:stone', 0, -1, 0);
+    const hook = placing('Up');
+    hook.block = f.dim.getBlock({ x: 0, y: 0, z: 0 }); hook.dimension = f.dim;
+    defs.get('starstone:surface').beforeOnPlayerPlace(hook);
+    assert.equal(hook.cancel, false, 'supported');
+    assert.equal(hook.permutationToPlace.getState('starstone:mount'), 'up_north', 'surface sets the letter mount');
+    const bad = placing('Up');
+    bad.block = f.dim.getBlock({ x: 5, y: 0, z: 5 }); bad.dimension = f.dim;
+    defs.get('starstone:surface').beforeOnPlayerPlace(bad);
+    assert.equal(bad.cancel, true, 'unsupported');
+    assert.equal(bad.permutationToPlace.getState('starstone:mount'), 'north', 'no mount on a refused placement');
+}
 
 function holder(typeId, amount, mode = 'Survival') {
     let held = typeId ? new mc.ItemStack(typeId, amount) : undefined;
     return {
+        isValid: true,
         held: () => held,
+        set: (id, n) => { held = new mc.ItemStack(id, n); },
         getGameMode: () => mode,
         getComponent: () => ({ getEquipment: () => held, setEquipment: (_, item) => { held = item; } }),
     };
 }
+const interact = (block, player, isFirstEvent = true) => recolorGate({ block, player, isFirstEvent, itemStack: player.held() });
 {
     const f = fixture();
     f.put('minecraft:stone', 0, -1, 0);
@@ -100,27 +136,41 @@ function holder(typeId, amount, mode = 'Survival') {
     const sounds = [];
     f.dim.playSound = id => sounds.push(id);
     const dyer = holder('minecraft:red_dye', 2);
-    component.onPlayerInteract({ block: letter, player: dyer });
+    interact(letter, dyer);
+    assert.equal(letter.typeId, 'starstone:neon_a', 'deferred one tick, not at once');
+    await drain();
     assert.equal(letter.typeId, 'starstone:neon_a_dyed');
     assert.deepEqual(letter.permutation.getAllStates(),
         { 'starstone:mount': 'up_east', 'starstone:powered': true, 'starstone:color': 'red' }, 'mount and power kept');
     assert.equal(dyer.held().amount, 1, 'one dye used');
     assert.deepEqual(sounds, ['sign.dye.use']);
-    component.onPlayerInteract({ block: letter, player: dyer });
+    interact(letter, dyer); await drain();
     assert.equal(dyer.held().amount, 1, 'same colour: nothing used');
     const duster = holder('starstone:dust', 1);
-    component.onPlayerInteract({ block: letter, player: duster });
+    interact(letter, duster); await drain();
     assert.equal(letter.typeId, 'starstone:neon_a');
     assert.equal(letter.permutation.getState('starstone:powered'), true);
     assert.equal(duster.held(), undefined, 'the last Dust is used up');
     const creative = holder('minecraft:lime_dye', 1, 'Creative');
-    component.onPlayerInteract({ block: letter, player: creative });
+    interact(letter, creative); await drain();
     assert.equal(letter.permutation.getState('starstone:color'), 'lime');
     assert.equal(creative.held().amount, 1, 'Creative uses nothing');
-    const empty = holder(undefined, 0);
+    // Everything else schedules nothing: an empty hand, another item, a held button, another block.
     const before = letter.writes;
-    component.onPlayerInteract({ block: letter, player: empty });
-    assert.equal(letter.writes, before, 'an empty hand does nothing');
+    interact(letter, holder(undefined, 0)); await drain();
+    interact(letter, holder('minecraft:stick', 1)); await drain();
+    interact(letter, holder('minecraft:red_dye', 1), false); await drain();
+    const stone = f.dim.getBlock({ x: 0, y: -1, z: 0 });
+    const stoneDyer = holder('minecraft:red_dye', 1);
+    interact(stone, stoneDyer); await drain();
+    assert.equal(letter.writes, before, 'only dye or Dust used on a letter recolours');
+    assert.equal(stone.typeId, 'minecraft:stone');
+    assert.equal(stoneDyer.held().amount, 1);
+    // One tick later the held item is checked again: a swapped slot does nothing.
+    const swapper = holder('minecraft:blue_dye', 1);
+    interact(letter, swapper);
+    swapper.set('minecraft:stick', 1); await drain();
+    assert.equal(letter.permutation.getState('starstone:color'), 'lime', 'item changed meanwhile: nothing');
 }
 
 // --- Network: a letter is a flat consumer; letters in a row pass power along ----------------------------------
@@ -155,7 +205,7 @@ for (const [mount, support, step] of [['up_north', [0, -1, 0], [1, 0, 0]], ['nor
     assert.equal(f.dim.getBlock({ x: 2 * step[0], y: 0, z: 2 * step[2] }).typeId, 'minecraft:air', `${mount}: unsupported letter drops`);
     assert.equal(second.permutation.getState('starstone:powered'), false, `${mount}: cut off, dark`);
 }
-// Breaking a letter directly (pickaxe) splits the network through the letter component itself: the letter
+// Breaking a letter directly (pickaxe) splits the network through the surface component's break hook: the letter
 // behind goes dark (owner in game 2026-12-02: it stayed lit when only a filtered break subscription knew letters).
 {
     runtime.clearNetworks();
@@ -169,8 +219,7 @@ for (const [mount, support, step] of [['up_north', [0, -1, 0], [1, 0, 0]], ['nor
     assert.equal(second.permutation.getState('starstone:powered'), true, 'lit through the first letter');
     const brokenBlockPermutation = first.permutation;
     f.store.delete('2,0,0');
-    const component = neonLetterComponent({ onPlayerBreak: ({ block }) => cable.scheduleAffected(block) });
-    component.onPlayerBreak({ block: f.dim.getBlock({ x: 2, y: 0, z: 0 }), dimension: f.dim, brokenBlockPermutation });
+    defs.get('starstone:surface').onPlayerBreak({ block: f.dim.getBlock({ x: 2, y: 0, z: 0 }), dimension: f.dim, brokenBlockPermutation });
     cable.flushPending(); await drain(); await drain();
     assert.equal(second.permutation.getState('starstone:powered'), false, 'a directly broken letter cuts the row');
 }

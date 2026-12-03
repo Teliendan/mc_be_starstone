@@ -89,8 +89,11 @@
         166,
         255
       ],
+      "minecraft:sound": {
+        "sound": "glass"
+      },
       "minecraft:loot": "loot_tables/blocks/neon/4.json",
-      "starstone:neon_letter": {},
+      "starstone:surface": {},
       "starstone:piston_support": {}
     },
     "permutations": [

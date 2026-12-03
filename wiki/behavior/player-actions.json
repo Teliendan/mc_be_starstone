@@ -386,7 +386,7 @@
       },
       {
         "path": "starstone_bp/scripts/cableComponent.js",
-        "sha256": "a3d0df2b2d2e43c610624fb6bc9177dd46dcfe31ecb2cdddaaf311833d0f9751"
+        "sha256": "c88aee1f812432ee0a6b909ce95664f3880b1522e4d3f24c9a0bd90aec06fbf2"
       },
       {
         "path": "starstone_bp/scripts/cableTopology.js",
@@ -434,7 +434,7 @@
       },
       {
         "path": "starstone_bp/scripts/main.js",
-        "sha256": "99da998b2fb4f01491c32432c2adbb302af6ca0dd224e14ae47963a241a70240"
+        "sha256": "5880ad4170141f4c366a79c6f41dd77b37d5d489e309449b1521077435af25f1"
       },
       {
         "path": "starstone_bp/scripts/messages.js",
@@ -781,15 +781,15 @@
     "evidence": [
       {
         "path": "docs/NEON-LETTERS.md",
-        "sha256": "dc5ca8c8ac9fde36160e9da0f8d31706d53431a77d9baa291197de5215f3aebe"
+        "sha256": "915676bd7fb256653df41da8f07b4e699e1b095cdf7ceea5aa1792743c87c01e"
       },
       {
         "path": "starstone_letters_bp/blocks/neon/a.json",
-        "sha256": "b4e47dcd4b5ecf4909fd5e866989d3d8806b479e723e81714e8a48bef4194ae8"
+        "sha256": "142aadd9eb78e6516eba4eb365add0d4f69d0970b542c4d31c5d8d287fd96a9e"
       },
       {
         "path": "starstone_letters_bp/blocks/neon/a_dyed.json",
-        "sha256": "20d7eddb5a767dcaa9564dd25878c826d4e15294e45533c08be0e3562ef0ab66"
+        "sha256": "920f73a87da71de700f5ddcd85202d5fba7c3968e5a403f72522b6caa1fbd64c"
       },
       {
         "path": "starstone_letters_bp/items/neon/a.json",
@@ -797,7 +797,7 @@
       },
       {
         "path": "starstone_bp/scripts/neonLetters.js",
-        "sha256": "86ea3b6ee0eed4c1b93a54b91cb8f28d870b56653398d587607d22709b006124"
+        "sha256": "ce7e4cb02aa33ab637a6efe672133f07024f89cda4772a75db527e0a22e7c625"
       }
     ],
     "featureId": "starstone:neon_letters",
@@ -808,15 +808,15 @@
     "evidence": [
       {
         "path": "docs/NEON-LETTERS.md",
-        "sha256": "dc5ca8c8ac9fde36160e9da0f8d31706d53431a77d9baa291197de5215f3aebe"
+        "sha256": "915676bd7fb256653df41da8f07b4e699e1b095cdf7ceea5aa1792743c87c01e"
       },
       {
         "path": "starstone_letters_bp/blocks/neon/a.json",
-        "sha256": "b4e47dcd4b5ecf4909fd5e866989d3d8806b479e723e81714e8a48bef4194ae8"
+        "sha256": "142aadd9eb78e6516eba4eb365add0d4f69d0970b542c4d31c5d8d287fd96a9e"
       },
       {
         "path": "starstone_letters_bp/blocks/neon/a_dyed.json",
-        "sha256": "20d7eddb5a767dcaa9564dd25878c826d4e15294e45533c08be0e3562ef0ab66"
+        "sha256": "920f73a87da71de700f5ddcd85202d5fba7c3968e5a403f72522b6caa1fbd64c"
       },
       {
         "path": "starstone_letters_bp/items/neon/a.json",
@@ -824,7 +824,7 @@
       },
       {
         "path": "starstone_bp/scripts/neonLetters.js",
-        "sha256": "86ea3b6ee0eed4c1b93a54b91cb8f28d870b56653398d587607d22709b006124"
+        "sha256": "ce7e4cb02aa33ab637a6efe672133f07024f89cda4772a75db527e0a22e7c625"
       }
     ],
     "featureId": "starstone:neon_letters",

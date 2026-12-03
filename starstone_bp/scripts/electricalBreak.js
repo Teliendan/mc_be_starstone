@@ -1,7 +1,7 @@
 // electricalBreak.js
 //
 // A player broke a Starstone block: forget its placement and split the networks it was part of. Core blocks come
-// through main.js's filtered playerBreakBlock subscription; neon letters through their own component's
+// through main.js's filtered playerBreakBlock subscription; neon letters through the shared surface component's
 // onPlayerBreak (the letters pack may be off, and a filtered subscription made at world load missed direct breaks,
 // owner in game 2026-12-02).
 import { system } from "@minecraft/server";

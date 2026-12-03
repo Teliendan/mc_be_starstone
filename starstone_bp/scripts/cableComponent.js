@@ -1,4 +1,4 @@
-import { neonLetterComponent } from "./neonLetters.js";
+import { applyMountOnPlace, splitOnLetterBreak } from "./neonLetters.js";
 import { message } from "./messages.js";
 import { world, system, BlockPermutation } from "@minecraft/server";
 import { isSupportValid, isFaceSupportValid, dropAndClear, mountFace } from "./support.js";
@@ -281,16 +281,21 @@ export function registerCableComponent() {
                 } catch {
                     // An unreadable support is not a valid player placement.
                     event.cancel = true;
+                    return;
                 }
+                // A block with a mount state (the neon letters) takes it from the clicked face and the player.
+                if (!event.cancel) applyMountOnPlace(event);
             },
             onPlace({ block }) { schedulePlaced(block); },
-            onPlayerBreak({ block }) { scheduleAffected(block); }
+            onPlayerBreak(event) {
+                scheduleAffected(event.block);
+                // Letters split their network here: no engine-filtered break subscription may name their ids.
+                splitOnLetterBreak(event);
+            }
         };
         init.blockComponentRegistry.registerCustomComponent("starstone:cable", surface);
         init.blockComponentRegistry.registerCustomComponent("starstone:bridge", surface);
         init.blockComponentRegistry.registerCustomComponent("starstone:surface", surface);
-        // Neon letters (optional pack): the surface rules plus their mount and dye handling.
-        init.blockComponentRegistry.registerCustomComponent("starstone:neon_letter", neonLetterComponent(surface));
         // onRedstoneUpdate needs minecraft:redstone_consumer, which only the input block has.
         init.blockComponentRegistry.registerCustomComponent("starstone:input_surface",
             { ...surface, onRedstoneUpdate: reactToRedstoneUpdate });

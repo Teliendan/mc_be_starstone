@@ -15,7 +15,7 @@
       },
       {
         "path": "starstone_bp/scripts/cableComponent.js",
-        "sha256": "a3d0df2b2d2e43c610624fb6bc9177dd46dcfe31ecb2cdddaaf311833d0f9751"
+        "sha256": "c88aee1f812432ee0a6b909ce95664f3880b1522e4d3f24c9a0bd90aec06fbf2"
       },
       {
         "path": "starstone_bp/scripts/cableTopology.js",
@@ -63,7 +63,7 @@
       },
       {
         "path": "starstone_bp/scripts/main.js",
-        "sha256": "99da998b2fb4f01491c32432c2adbb302af6ca0dd224e14ae47963a241a70240"
+        "sha256": "5880ad4170141f4c366a79c6f41dd77b37d5d489e309449b1521077435af25f1"
       },
       {
         "path": "starstone_bp/scripts/messages.js",

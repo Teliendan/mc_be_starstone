@@ -5,11 +5,11 @@
 // the 16 dye colours. A dye on a letter swaps to the dyed block, Starstone Dust swaps back; one item is used
 // outside Creative, like dyeing sign text. Both are flat consumers like the Lamp (constants.js KIND_BY_ID).
 //
-// The placement component reuses the surface component (support check, discovery, break scheduling) and adds
-// the 12-value mount: a wall face, or up_/down_ plus the direction the player faced.
+// Letters attach the shared surface component (support check, discovery, break scheduling); its placement hook
+// adds the 12-value mount: a wall face, or up_/down_ plus the direction the player faced.
 
-import { BlockPermutation, BlockTypes, EquipmentSlot, GameMode, ItemStack, world } from "@minecraft/server";
-import { STATE_MOUNT, STATE_COLOR, STATE_POWERED, NEON_DYED_IDS } from "./constants.js";
+import { BlockPermutation, BlockTypes, EquipmentSlot, GameMode, ItemStack, system, world } from "@minecraft/server";
+import { STATE_MOUNT, STATE_COLOR, STATE_POWERED, NEON_DYED_IDS, NEON_IDS } from "./constants.js";
 import { handleElectricalBreak } from "./electricalBreak.js";
 
 export const NEON_DYES = ["white", "light_gray", "gray", "black", "brown", "red", "orange", "yellow", "lime",
@@ -66,11 +66,11 @@ function useOne(player, equippable, item) {
     }
 }
 
-function recolor({ block, player }) {
-    if (!player || !block?.isValid) return;
+function recolor({ block, player }, itemTypeId) {
+    if (!player?.isValid || !block?.isValid) return;
     const equippable = player.getComponent("minecraft:equippable");
     const item = equippable?.getEquipment(EquipmentSlot.Mainhand);
-    if (!item) return;
+    if (!item || item.typeId !== itemTypeId) return;
     const permutation = block.permutation;
     const result = neonRecolor(block.typeId, permutation.getState(STATE_COLOR), item.typeId);
     if (!result || result === "same") return;
@@ -84,27 +84,48 @@ function recolor({ block, player }) {
     useOne(player, equippable, item);
 }
 
-// The block component of every letter block, built on the shared surface component.
-export function neonLetterComponent(surface) {
-    return {
-        beforeOnPlayerPlace(event) {
-            surface.beforeOnPlayerPlace(event);
-            if (event.cancel) return;
-            try {
-                event.permutationToPlace = event.permutationToPlace.withState(STATE_MOUNT,
-                    mountFor(event.face, event.player?.getRotation().y));
-            } catch {
-                event.cancel = true;
-            }
-        },
-        onPlace: surface.onPlace,
-        // Split the network here: no engine-filtered break subscription names letter ids.
-        onPlayerBreak(event) {
-            surface.onPlayerBreak(event);
-            handleElectricalBreak(event);
-        },
-        onPlayerInteract: recolor,
-    };
+// Letters have no component of their own (the core would register it whether or not the optional pack is on, and
+// the Content Log warns about a component no block uses): they attach the shared `starstone:surface`, whose hooks
+// call these two. Placement against a letter therefore works like against a Lamp (owner 2026-12-03).
+// Placement: a block whose permutation has the mount state takes it from the clicked face and the player.
+export function applyMountOnPlace(event) {
+    try {
+        if (event.permutationToPlace.getState(STATE_MOUNT) === undefined) return;
+    } catch {
+        return; // no mount state: not a letter
+    }
+    try {
+        event.permutationToPlace = event.permutationToPlace.withState(STATE_MOUNT,
+            mountFor(event.face, event.player?.getRotation().y));
+    } catch {
+        event.cancel = true;
+    }
+}
+
+// Break: split the network here, because no engine-filtered break subscription names letter ids (the pack may be
+// off). Core blocks get their split from main.js's filtered subscription.
+export function splitOnLetterBreak(event) {
+    if (NEON_IDS.has(event.brokenBlockPermutation?.type?.id)) handleElectricalBreak(event);
+}
+
+// Recolour: dye or Starstone Dust used on a letter. A world event because the letters have no component of their
+// own. It fires on every block click, so the checks are ordered by cost and the work is deferred one tick (before
+// events are read-only). Nothing is cancelled: dye and Dust have no vanilla effect on a block.
+const DYE_ITEM = /^minecraft:.+_dye$/;
+export function recolorGate(event) {
+    if (!event.isFirstEvent) return;
+    const itemId = event.itemStack?.typeId;
+    if (itemId === undefined || (itemId !== DUST_ID && !DYE_ITEM.test(itemId))) return;
+    const { block, player } = event;
+    if (!NEON_IDS.has(block?.typeId)) return;
+    system.run(() => {
+        // One tick later: re-check only the target block and the selected slot's item type.
+        if (!block.isValid || !NEON_IDS.has(block.typeId)) return;
+        recolor({ block, player }, itemId);
+    });
+}
+export function registerNeonRecolor() {
+    world.beforeEvents.playerInteractWithBlock.subscribe(recolorGate);
 }
 
 // Creative pick-block on a dyed letter gives the hidden dyed block's own grey auto item (owner in game 2026-12-02);

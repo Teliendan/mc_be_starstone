@@ -8,6 +8,8 @@ Per glyph (44): `starstone:neon_<key>` in Starstone blue (item, recipe, drop; mo
 permutations) and the hidden `starstone:neon_<key>_dyed` (mount 12 x 16 dyes x powered 2 = 384). 17,952 in all,
 paid only by worlds with the letters pack on. Art: a 5x7 font as 2x2-texel tubes (16 texels per block, owner
 2026-11-30), tube fronts in the core colour, sides in the rim colour; one 16x16 texture per colour and power.
+The glass sound is the block's own BP `minecraft:sound`; the shared RP's blocks.json holds no letter entry, because
+with the pack off the Content Log warns about each one (1.26.65, 2026-12-03).
 """
 import json
 import shutil
@@ -330,10 +332,7 @@ def write_rp():
           '{"format_version": "1.21.0", "minecraft:geometry": [\n' + ",\n".join(parts) + "\n]}\n")
 
     blocks = read_json(RP / "blocks.json")
-    blocks = {k: v for k, v in blocks.items() if not k.startswith(PREFIX)}
-    for key in ORDER:
-        blocks[PREFIX + key] = {"sound": "glass"}
-        blocks[PREFIX + key + "_dyed"] = {"sound": "glass"}
+    blocks = {k: v for k, v in blocks.items() if not k.startswith(PREFIX)}  # letters sound through their BP
     write(RP / "blocks.json", blocks, indent=4)
 
 
@@ -411,8 +410,9 @@ def block_json(ident, key, colors, hidden):
                     "stops_liquid_flowing_from_direction": [], "use_liquid_clipping": False}]},
                 "minecraft:movable": {"movement_type": "popped"},
                 "minecraft:map_color": [42, 166, 255],
+                "minecraft:sound": {"sound": "glass"},
                 "minecraft:loot": f"loot_tables/blocks/neon/{key}.json",
-                "starstone:neon_letter": {},
+                "starstone:surface": {},
                 "starstone:piston_support": {},
             },
             "permutations": permutations,
@@ -433,6 +433,12 @@ def write_bp():
     }, indent=4) + "\n")
     policy = {k: v for k, v in read_json(CORE_BP / "block_materials.json").items() if k != "blocks"}
     lamp = read_json(CORE_BP / "block_materials.json")["blocks"]["starstone:lamp"]
+    # The letters sound through BP minecraft:sound, not a shared-RP blocks.json entry (see the module docstring).
+    lamp = json.loads(json.dumps(lamp))
+    lamp["property_checks"].pop("RP:sound")
+    lamp["property_checks"]["minecraft:sound"] = {
+        "counterpart": "minecraft:redstone_lamp", "expected": {"sound": "glass"},
+        "source": "reference/vanilla/current/resource_packs/vanilla/blocks.json"}
     policy["blocks"] = {}
     seen = {}
     for key, shown, kind, cells in GLYPHS:

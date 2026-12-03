@@ -23,7 +23,8 @@
   on any difference) and both are listed in `tools/generators.json`, so `.\mods regen starstone --only make_hardlight_panel`
   works for tracked files. The older Starstone generators are not in the manifest yet.
 - `tools/make_neon_letters.py` generates the whole `starstone_letters_bp/`, the letter art in `starstone_rp/`
-  (merged into its atlases and `blocks.json`) and the letter names in the catalog; then `.\mods localize build starstone`.
+  (merged into its atlases; no letter entries in `blocks.json`, the letters carry their sound in the BP) and the letter
+  names in the catalog; then `.\mods localize build starstone`.
 
 | Doc | Holds |
 |---|---|
