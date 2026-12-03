@@ -18,7 +18,8 @@ import {
     STATE_CONNECTIONS, STATE_POWERED,
     STATE_POWERED_NS, STATE_POWERED_EW, STATE_ENABLED,
     KIND_CABLE, KIND_INNER_CORNER, KIND_BRIDGE, KIND_CONDUIT, KIND_SOURCE, KIND_CONSUMER, KIND_ADAPTER_IN, KIND_ADAPTER_OUT,
-    KIND_MACHINE, KIND_PANEL, GENERATOR_ID, CONDUIT_ID, BRIDGE_ID, MACHINE_IDS, OPPOSITE_FACE, mountFaceOf, frontFaceOf, conduitAxisOf
+    KIND_MACHINE, KIND_PANEL, GENERATOR_ID, CONDUIT_ID, CONDUIT_ELBOW_ID, CONDUIT_IDS, BRIDGE_ID, MACHINE_IDS, OPPOSITE_FACE, mountFaceOf,
+    frontFaceOf, conduitAxisOf, conduitPortFaces
 } from "./constants.js";
 
 import { worldOffset, supportOffset, vecEquals } from "./surfaceFrame.js";
@@ -187,6 +188,15 @@ export function conduitDescriptor({ axis = AXIS_Z, powered = false }) {
     };
 }
 
+// A Conduit Elbow joins two perpendicular world ports (its bend's faces) as one main lane.
+export function conduitElbowDescriptor({ faces, powered = false }) {
+    return {
+        kind: KIND_CONDUIT,
+        mountFace: undefined,
+        lanes: [makeLane(LANE_MAIN, faces.map(face => `world_${face}`), false, powered)]
+    };
+}
+
 // Add the back-contact port to a surface element's single main lane, when its
 // support is a matching conduit or a full generator.
 export function addBackContact(descriptor) {
@@ -226,12 +236,12 @@ function supportBlock(block, mountFace) {
     }
 }
 
-// The conduit axis a surface element sits on, read from its support block, or
+// The port faces of the Conduit or Conduit Elbow a surface element sits on, read from its support block, or
 // undefined when the support is absent, not a conduit, or unreadable.
-function supportAxis(support) {
+function supportConduitFaces(support) {
     try {
-        if (!support?.isValid || support.type?.id !== CONDUIT_ID) return undefined;
-        return conduitAxisOf(support.permutation);
+        if (!support?.isValid || !CONDUIT_IDS.has(support.type?.id)) return undefined;
+        return conduitPortFaces(support.permutation, support.type.id);
     } catch {
         return undefined;
     }
@@ -259,13 +269,13 @@ function supportIsMachineContact(support, mountFace) {
     }
 }
 
-// Apply a back-contact port when the support is a matching conduit, a full
+// Apply a back-contact port when the support is a conduit with a port under the element, a full
 // generator or a timed device's back face, otherwise return the descriptor unchanged.
 // The support is read once.
 function withBackContact(descriptor, block, mountFace) {
     const support = supportBlock(block, mountFace);
-    const axis = supportAxis(support);
-    if (axis !== undefined && matchingConduitAxis(mountFace, axis)) {
+    // mountFace points from the support to the element: the conduit's port face toward it.
+    if (supportConduitFaces(support)?.includes(mountFace)) {
         return addBackContact(descriptor);
     }
     if (supportIsGenerator(support) || supportIsMachineContact(support, mountFace)) {
@@ -345,6 +355,9 @@ export function descriptorForBlock(block) {
             });
 
         case KIND_CONDUIT:
+            if (block.type.id === CONDUIT_ELBOW_ID) {
+                return conduitElbowDescriptor({ faces: conduitPortFaces(state, CONDUIT_ELBOW_ID) || ["up", "south"], powered });
+            }
             return conduitDescriptor({
                 axis: conduitAxisOf(state) || AXIS_Z,
                 powered
@@ -415,6 +428,7 @@ export default {
     flatDescriptor,
     bridgeDescriptor,
     conduitDescriptor,
+    conduitElbowDescriptor,
     addBackContact,
     matchingConduitAxis,
     descriptorForBlock

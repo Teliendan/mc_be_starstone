@@ -37,6 +37,7 @@ extended by later features.
 | Hardlight Panel: block/pack contract (12 permutations, boxes, culling, water rules, materials), one-way groups (placement, removal, two feeders, sound count, water drain) | `hardlight-panel` (`hardlightPanelPack.test.mjs`, `hardlightPanel.test.mjs`) |
 | Hardlight Panel persistence: panel segments, feeds, feed links, logical power, chunk return, random full-build equivalence | `hardlight-panel-chunks` |
 | Hardlight Panel per-call budget (400-panel wall beside a 2,024-cable network) | `hardlight-panel-budget` |
+| Conduit Elbow: 12 bends and their textures, recipe and name; a Z route, side refusal, back contacts, cable arms, saved segments, piston identity; four-zone placement, centre fallback, click matching; the held-item hint | `conduit-elbow` |
 | Broken tests or a silently failed child process | the verifier runs the runner and fails on nonzero or timeout |
 
 ## Limits

@@ -8,6 +8,7 @@ tile.starstone:bridge.name=Cruce de Starstone
 tile.starstone:generator.name=Generador de Starstone
 tile.starstone:lamp.name=Lámpara de Starstone
 tile.starstone:conduit.name=Conducto de Starstone
+tile.starstone:conduit_elbow.name=Codo de conducto de Starstone
 tile.starstone:redstone_input.name=Entrada de redstone de Starstone
 tile.starstone:redstone_output.name=Salida de redstone de Starstone
 tile.starstone:ore.name=Mineral de Starstone

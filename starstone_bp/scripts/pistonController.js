@@ -3,7 +3,7 @@
 // after the engine has finished moving blocks.
 import { system, world } from "@minecraft/server";
 import { createSupportMotionService } from "./support_motion_service.js";
-import { KIND_BY_ID, GENERATOR_ID, CONDUIT_ID, INNER_CORNER_IDS, MACHINE_IDS, HARDLIGHT_PANEL_ID } from "./constants.js";
+import { KIND_BY_ID, GENERATOR_ID, CONDUIT_IDS, INNER_CORNER_IDS, MACHINE_IDS, HARDLIGHT_PANEL_ID } from "./constants.js";
 import { innerSupports, pairFromPermutation } from "./innerCorner.js";
 import { mountFace, isFaceSupportValid } from "./support.js";
 import { supportOffset } from "./surfaceFrame.js";
@@ -31,7 +31,7 @@ export function describePistonBlock(block) {
     if (MACHINE_IDS.has(block.typeId)) return undefined;
     // A Hardlight Panel is natively immovable and nothing supports it: no support or motion to track.
     if (block.typeId === HARDLIGHT_PANEL_ID) return undefined;
-    if (block.typeId === GENERATOR_ID || block.typeId === CONDUIT_ID) {
+    if (block.typeId === GENERATOR_ID || CONDUIT_IDS.has(block.typeId)) {
         return { identity: block.typeId, supports: [], movable: true };
     }
     const face = mountFace(block);

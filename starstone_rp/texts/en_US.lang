@@ -17,6 +17,8 @@ tile.starstone:generator.name=Starstone Generator
 tile.starstone:lamp.name=Starstone Lamp
 ## Context: Electrical network conduit, not the vanilla underwater Conduit.
 tile.starstone:conduit.name=Starstone Conduit
+## Context: L-shaped electrical network conduit: a Conduit that turns 90 degrees, joining two perpendicular faces (like a pipe elbow). Not the vanilla underwater Conduit.
+tile.starstone:conduit_elbow.name=Starstone Conduit Elbow
 ## Context: Starstone Redstone Input. Named Starstone electrical component; Starstone is the mod/material brand.
 tile.starstone:redstone_input.name=Starstone Redstone Input
 ## Context: Starstone Redstone Output. Named Starstone electrical component; Starstone is the mod/material brand.

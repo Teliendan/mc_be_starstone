@@ -8,6 +8,7 @@ tile.starstone:bridge.name=Skrzyżowanie Starstone
 tile.starstone:generator.name=Generator Starstone
 tile.starstone:lamp.name=Lampa Starstone
 tile.starstone:conduit.name=Przewód Starstone
+tile.starstone:conduit_elbow.name=Kolano przewodu Starstone
 tile.starstone:redstone_input.name=Wejście czerwienitu Starstone
 tile.starstone:redstone_output.name=Wyjście czerwienitu Starstone
 tile.starstone:ore.name=Ruda Starstone

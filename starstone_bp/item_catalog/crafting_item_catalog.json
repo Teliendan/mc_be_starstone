@@ -15,6 +15,7 @@
               "starstone:cable_item",
               "starstone:inner_corner_item",
               "starstone:conduit",
+              "starstone:conduit_elbow",
               "starstone:bridge",
               "starstone:redstone_input",
               "starstone:redstone_output"

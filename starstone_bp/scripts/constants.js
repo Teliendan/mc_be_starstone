@@ -14,6 +14,9 @@ export const INNER_TRENCH_ID = "starstone:inner_corner_trench";
 export const INNER_CORNER_IDS = new Set([INNER_CORNER_ID, INNER_TRENCH_ID]);
 export const BRIDGE_ID = "starstone:bridge";
 export const CONDUIT_ID = "starstone:conduit";
+// Conduit Elbow (docs/DESIGN.md "Conduit Elbow"): a Conduit whose two ports sit on two perpendicular faces.
+export const CONDUIT_ELBOW_ID = "starstone:conduit_elbow";
+export const CONDUIT_IDS = new Set([CONDUIT_ID, CONDUIT_ELBOW_ID]);
 export const ORE_ID = "starstone:ore";
 export const GENERATOR_ID = "starstone:generator";
 export const LAMP_ID = "starstone:lamp";
@@ -58,6 +61,7 @@ export const KIND_BY_ID = {
     [INNER_TRENCH_ID]: KIND_INNER_CORNER,
     [BRIDGE_ID]: KIND_BRIDGE,
     [CONDUIT_ID]: KIND_CONDUIT,
+    [CONDUIT_ELBOW_ID]: KIND_CONDUIT,
     [GENERATOR_ID]: KIND_SOURCE,
     [LAMP_ID]: KIND_CONSUMER,
     [REDSTONE_INPUT_ID]: KIND_ADAPTER_IN,
@@ -121,6 +125,8 @@ export const STATE_SETTING = "starstone:setting";
 // the direction the player faced (floor and ceiling letters turn to the reader).
 export const STATE_MOUNT = "starstone:mount";
 export const STATE_COLOR = "starstone:color";
+// Conduit Elbow: its two port faces, "<a>_<b>" (12 values, make_conduit_elbow.py).
+export const STATE_BEND = "starstone:bend";
 
 // Timed devices (Spike Trap, Flame Jet) and the Conduit take their direction from the native placement_direction
 // trait, like a piston (owner 2026-11-30): minecraft:facing_direction is the way the placing player looked, so a
@@ -165,3 +171,18 @@ export const AXIS_FOR_FACE = {
     [FACE_EAST]: AXIS_X,
     [FACE_WEST]: AXIS_X
 };
+
+// The two faces a Conduit or Conduit Elbow conducts through: a straight Conduit's axis ends, an Elbow's bend.
+// Undefined for any other block or an unreadable state.
+const FACES_FOR_AXIS = { [AXIS_X]: [FACE_EAST, FACE_WEST], [AXIS_Y]: [FACE_UP, FACE_DOWN], [AXIS_Z]: [FACE_NORTH, FACE_SOUTH] };
+export function conduitPortFaces(permutation, typeId) {
+    let id = typeId;
+    try { id ??= permutation.type.id; } catch { return undefined; }
+    if (id === CONDUIT_ID) return FACES_FOR_AXIS[conduitAxisOf(permutation)];
+    if (id !== CONDUIT_ELBOW_ID) return undefined;
+    let bend;
+    try { bend = permutation.getState(STATE_BEND); } catch { return undefined; }
+    const faces = typeof bend === "string" ? bend.split("_") : [];
+    return faces.length === 2 && faces.every(face => AXIS_FOR_FACE[face]) && AXIS_FOR_FACE[faces[0]] !== AXIS_FOR_FACE[faces[1]]
+        ? faces : undefined;
+}

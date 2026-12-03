@@ -8,6 +8,7 @@ tile.starstone:bridge.name=Starstonové křížení
 tile.starstone:generator.name=Starstonový generátor
 tile.starstone:lamp.name=Starstonová lampa
 tile.starstone:conduit.name=Starstonový vodič
+tile.starstone:conduit_elbow.name=Starstonové koleno vodiče
 tile.starstone:redstone_input.name=Starstonový ruditový vstup
 tile.starstone:redstone_output.name=Starstonový ruditový výstup
 tile.starstone:ore.name=Starstonová ruda

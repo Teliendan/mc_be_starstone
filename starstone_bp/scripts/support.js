@@ -1,11 +1,11 @@
 import { LiquidType, system } from "@minecraft/server";
 import { supportOffset } from "./surfaceFrame.js";
 import { SUPPORT_SHAPE, supportMountAllowed } from "./supportPolicy.js";
-import { GENERATOR_ID, CONDUIT_ID, CABLE_ID, INNER_CORNER_ID, INNER_TRENCH_ID, INNER_CORNER_IDS, BRIDGE_ID, LAMP_ID, REDSTONE_INPUT_ID, REDSTONE_OUTPUT_ID, HARDLIGHT_PANEL_ID, MACHINE_IDS, NEON_IDS, mountFaceOf } from "./constants.js";
+import { GENERATOR_ID, CONDUIT_ID, CONDUIT_ELBOW_ID, CABLE_ID, INNER_CORNER_ID, INNER_TRENCH_ID, INNER_CORNER_IDS, BRIDGE_ID, LAMP_ID, REDSTONE_INPUT_ID, REDSTONE_OUTPUT_ID, HARDLIGHT_PANEL_ID, MACHINE_IDS, NEON_IDS, mountFaceOf } from "./constants.js";
 import { innerSupports, pairFromPermutation, stateOfFaces } from "./innerCorner.js";
 
 const TAG = "[Starstone]";
-const FULL_STARSTONE = new Set([GENERATOR_ID, CONDUIT_ID, ...MACHINE_IDS]);
+const FULL_STARSTONE = new Set([GENERATOR_ID, CONDUIT_ID, CONDUIT_ELBOW_ID, ...MACHINE_IDS]);
 const THIN_STARSTONE = new Set([CABLE_ID, INNER_CORNER_ID, INNER_TRENCH_ID, BRIDGE_ID, LAMP_ID, REDSTONE_INPUT_ID, REDSTONE_OUTPUT_ID, HARDLIGHT_PANEL_ID, ...NEON_IDS]);
 
 export function mountFace(block) {

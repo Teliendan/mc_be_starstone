@@ -3,7 +3,7 @@
     "evidence": [
       {
         "path": "docs/SURVIVAL.md",
-        "sha256": "4ad367401971796c5dd03e9c64bcedb2e965708955cf0069aed62ee2772fc668"
+        "sha256": "84e5a4bfb380fd4cdc627c514250c725d8e648502d97514f799b6a1026a82850"
       },
       {
         "path": "docs/VANILLA_PARITY.md",
@@ -31,7 +31,7 @@
       },
       {
         "path": "starstone_bp/scripts/constants.js",
-        "sha256": "b31b158e86f3a8b4cde2e2cd53037d46bdc7aa9b64157ae3e89afc742245bc28"
+        "sha256": "e01d92720fd37b96d3dc2432a92daea6475ce7cb6623488bdfcd73949b0fe6f9"
       },
       {
         "path": "starstone_bp/scripts/cornerTopology.js",
@@ -43,7 +43,7 @@
       },
       {
         "path": "starstone_bp/scripts/electricalBlocks.js",
-        "sha256": "8ebb797143d21ccbd178b92ec47b08df7135bb7e455feecc87b9c9c39a890b0c"
+        "sha256": "d5f050317747cd7f958f37b598ddf0b2c3e48779233af1acbcbe1e6b5b71f134"
       },
       {
         "path": "starstone_bp/scripts/generatorComponent.js",
@@ -63,7 +63,7 @@
       },
       {
         "path": "starstone_bp/scripts/main.js",
-        "sha256": "200d880bd3d082798ddf2af3333d6baca6367480a68c823e0a73249d15ffe57e"
+        "sha256": "99da998b2fb4f01491c32432c2adbb302af6ca0dd224e14ae47963a241a70240"
       },
       {
         "path": "starstone_bp/scripts/messages.js",
@@ -99,7 +99,7 @@
       },
       {
         "path": "starstone_bp/scripts/pistonController.js",
-        "sha256": "dacbdf9f791f16e7342a75fa25ad5a044f212e6dabd65997dba94d695cced79f"
+        "sha256": "b0e112bd5355417924ed3c8398c91acfcf4361fb397ba80b76b5308b27df2510"
       },
       {
         "path": "starstone_bp/scripts/portDirections.js",
@@ -107,7 +107,7 @@
       },
       {
         "path": "starstone_bp/scripts/powerPropagation.js",
-        "sha256": "5fd543a59628638592ce99d870b6dd0db98384ce6316c3a8084dad047a67f9f5"
+        "sha256": "36d16298843edd4de3298e6c2c965de41108082743ce953680c48feeea3b7593"
       },
       {
         "path": "starstone_bp/scripts/redstoneAdapters.js",
@@ -123,7 +123,7 @@
       },
       {
         "path": "starstone_bp/scripts/support.js",
-        "sha256": "4f5779cc4bc4717604b6b1ea9ca279e0f24fe1d5de49d1fc3e739f97c940388d"
+        "sha256": "b1a4b65272691b47eceda26ba0b1e8dbf1a3df1c95e53f571bff217b93e82b04"
       },
       {
         "path": "starstone_bp/scripts/supportPolicy.js",
@@ -146,7 +146,7 @@
     "evidence": [
       {
         "path": "docs/SURVIVAL.md",
-        "sha256": "4ad367401971796c5dd03e9c64bcedb2e965708955cf0069aed62ee2772fc668"
+        "sha256": "84e5a4bfb380fd4cdc627c514250c725d8e648502d97514f799b6a1026a82850"
       },
       {
         "path": "docs/VANILLA_PARITY.md",

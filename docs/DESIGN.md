@@ -80,6 +80,29 @@ blocks and items use their normal IDs (`starstone:generator`, `starstone:dust`).
   opposite ends. A device mounted on an end, or any arm beside an end pointing into it,
   connects there; its sides never connect. Break and replace it to change the axis. A matching
   conduit or full generator supplies a back contact.
+- **Conduit Elbow** (owner request 2026-12-03, built the same day on Bedrock 1.26.65, not yet checked in game): an L-shaped
+  Conduit for corners, e.g. power under a floor rising into the floor's last tile and leaving forward into a Force Field
+  (two Elbows make a Z). Its two ports sit on two perpendicular faces (`starstone:bend`, 12 values `<a>_<b>`); otherwise it
+  is a Conduit: kind `conduit`, one main lane with two world ports (`conduitElbowDescriptor`), a back contact for a device
+  on either port face (`conduitPortFaces` in `constants.js` serves both conduits), sides never connect, moves with
+  pistons, same material, light and drop rules. No rotate tool: break and place it again (owner 2026-12-03).
+  - **Placement** (owner pick 2026-12-03): one port goes into the clicked block; the other turns toward the edge of the
+    clicked face nearest the click (the face's two diagonals split it into four zones). A dead-centre or unmatched click
+    falls back to the side of the attached axis the player's eyes are on. Rejected: "toward the player" (vanilla piston
+    precedent; owner's first idea) and "the way the player looks" (stairs): each gets one half of the Z wrong from the
+    floor, while the click point does not depend on where the player stands. Only the top/bottom half of a face has a
+    vanilla precedent (slabs, stairs, trapdoors); left/right is new, hence the hint. `beforeOnPlayerPlace` has the face
+    but not the point, so `playerInteractWithBlock` records the click and the placement uses it when it was on the block
+    placed against, in the same or the previous tick (`conduitElbow.js`).
+  - **Placement hint** (owner request 2026-12-03: from an angle it is hard to tell, as with stairs): while a player holds
+    the Elbow, every 4 ticks a line of 7 cyan dots (`starstone:elbow_hint`, `Player.spawnParticle`, seen only by that
+    player) marks the edge of the aimed-at face it would turn to; none on dead centre or when the cell in front is not air
+    or liquid. It follows the view ray (7 blocks); with touch controls without a crosshair the tap point, not the hint,
+    decides (unverified).
+  - **Art and pack** (`tools/make_conduit_elbow.py`, listed in `tools/generators.json`): the Conduit's cube and
+    textures. The two ports show the Conduit end; the face behind a port has its vents along the other port's axis (the
+    power turning past it); the two flank faces follow the vertical port, or run north-south on a flat Elbow. Recipe:
+    the Conduit's with the top Dust and the right Copper Ingot swapped, makes 2 (owner 2026-12-03).
 - **Generator**: starts enabled, interaction toggles it. Redstone toggles it like a copper bulb
   (owner request 2026-11-30): native `redstone_consumer` (`propagates_power: true`, matching its
   conductor casing) and `onRedstoneUpdate`; each rising edge (0 -> any power) flips `starstone:enabled`,
@@ -353,7 +376,7 @@ commit here.
 ## Creative inventory (owner decision and acceptance 2026-12-03, `e4075fa`)
 
 Items tab, three own groups (`starstone_bp/item_catalog/crafting_item_catalog.json`, catalog order = display order):
-**Starstone Network** (icon Generator): Generator, Cable, Inner Corner, Conduit, Bridge, Redstone Input, Redstone
+**Starstone Network** (icon Generator): Generator, Cable, Inner Corner, Conduit, Conduit Elbow, Bridge, Redstone Input, Redstone
 Output; **Starstone Devices** (icon Lamp): Lamp, Force Field, Spike Trap, Flame Jet; **Starstone Materials** (icon
 Crystal): Dust, Compressed Dust, Crystal, Block of Starstone. Redstone adapters count as wiring, not devices. The
 Block of Starstone stays with the materials (in vanilla, storage blocks are loose in Construction, where players

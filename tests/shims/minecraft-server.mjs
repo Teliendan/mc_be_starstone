@@ -10,7 +10,9 @@ export const system = {
     runJob: (job) => globalThis.__mcRunJob(job),
     runInterval: (callback, tickInterval) =>
         globalThis.__mcRunInterval(callback, tickInterval),
-    clearRun: id => globalThis.__mcClearRun?.(id)
+    clearRun: id => globalThis.__mcClearRun?.(id),
+    // Tests may advance it (Conduit Elbow click records are matched by tick).
+    currentTick: 0
 };
 
 // Subscribers registered by production modules (main.js, cableComponent.js) go
@@ -41,6 +43,7 @@ export const world = {
         blockExplode: { subscribe(cb) { (globalThis.__mcWorldSubscribers.blockExplode ??= []).push(cb); } },
         playerInventoryItemChange: { subscribe(cb) { (globalThis.__mcWorldSubscribers.playerInventoryItemChange ??= []).push(cb); } },
         pistonActivate: { subscribe(cb) { (globalThis.__mcWorldSubscribers.pistonActivate ??= []).push(cb); } },
+        playerLeave: { subscribe(cb) { (globalThis.__mcWorldSubscribers.playerLeave ??= []).push(cb); } },
         playerSpawn: {
             subscribe(cb) {
                 (globalThis.__mcWorldSubscribers.playerSpawn ??= []).push(cb);

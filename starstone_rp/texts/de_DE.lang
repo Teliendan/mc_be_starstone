@@ -8,6 +8,7 @@ tile.starstone:bridge.name=Starstone-Kreuzung
 tile.starstone:generator.name=Starstone-Generator
 tile.starstone:lamp.name=Starstone-Lampe
 tile.starstone:conduit.name=Starstone-Leitung
+tile.starstone:conduit_elbow.name=Starstone-Leitungsbogen
 tile.starstone:redstone_input.name=Starstone-Redstone-Eingang
 tile.starstone:redstone_output.name=Starstone-Redstone-Ausgang
 tile.starstone:ore.name=Starstone-Erz

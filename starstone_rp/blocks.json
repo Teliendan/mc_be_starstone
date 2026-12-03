@@ -305,5 +305,8 @@
     },
     "starstone:hardlight_panel": {
         "sound": "stone"
+    },
+    "starstone:conduit_elbow": {
+        "sound": "stone"
     }
 }

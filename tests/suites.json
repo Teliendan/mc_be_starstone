@@ -25,6 +25,9 @@
     "chunk-segments": [
       "chunkSegments.test.mjs"
     ],
+    "conduit-elbow": [
+      "conduitElbow.test.mjs"
+    ],
     "diagnostics": [
       "diagnostics.test.mjs"
     ],

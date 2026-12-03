@@ -615,6 +615,60 @@
             }
           }
         },
+        "tile.starstone:conduit_elbow.name": {
+          "source": "Starstone Conduit Elbow",
+          "context": {
+            "meaning": "L-shaped electrical network conduit: a Conduit that turns 90 degrees, joining two perpendicular faces (like a pipe elbow). Not the vanilla underwater Conduit.",
+            "location": "starstone_rp: inventory/block tooltip, entity name or spawn egg",
+            "trigger": "Viewed in inventory, Creative inventory, block targeting or entity UI, as appropriate to this key.",
+            "tone": "Clear Minecraft UI",
+            "grammar": "Standalone noun phrase, no sentence punctuation.",
+            "constraints": "Preserve namespace IDs, commands, coordinates, color codes, placeholder order and lore proper names. Action-bar labels must stay short; no assumed player gender."
+          },
+          "placeholders": [],
+          "translations": {
+            "cs_CZ": {
+              "text": "Starstonové koleno vodiče",
+              "based_on": "ff44a101bea52e32efc47fd25e8baf6e173a5bfe1ea4d33b33c93ef9b5808d0c",
+              "status": "ai-draft"
+            },
+            "es_ES": {
+              "text": "Codo de conducto de Starstone",
+              "based_on": "ff44a101bea52e32efc47fd25e8baf6e173a5bfe1ea4d33b33c93ef9b5808d0c",
+              "status": "ai-draft"
+            },
+            "es_MX": {
+              "text": "Codo de conducto de Starstone",
+              "based_on": "ff44a101bea52e32efc47fd25e8baf6e173a5bfe1ea4d33b33c93ef9b5808d0c",
+              "status": "ai-draft"
+            },
+            "pt_PT": {
+              "text": "Cotovelo de conduta de Starstone",
+              "based_on": "ff44a101bea52e32efc47fd25e8baf6e173a5bfe1ea4d33b33c93ef9b5808d0c",
+              "status": "ai-draft"
+            },
+            "pt_BR": {
+              "text": "Cotovelo de conduto de Starstone",
+              "based_on": "ff44a101bea52e32efc47fd25e8baf6e173a5bfe1ea4d33b33c93ef9b5808d0c",
+              "status": "ai-draft"
+            },
+            "de_DE": {
+              "text": "Starstone-Leitungsbogen",
+              "based_on": "ff44a101bea52e32efc47fd25e8baf6e173a5bfe1ea4d33b33c93ef9b5808d0c",
+              "status": "ai-draft"
+            },
+            "fr_FR": {
+              "text": "Coude de conduit de Starstone",
+              "based_on": "ff44a101bea52e32efc47fd25e8baf6e173a5bfe1ea4d33b33c93ef9b5808d0c",
+              "status": "ai-draft"
+            },
+            "pl_PL": {
+              "text": "Kolano przewodu Starstone",
+              "based_on": "ff44a101bea52e32efc47fd25e8baf6e173a5bfe1ea4d33b33c93ef9b5808d0c",
+              "status": "ai-draft"
+            }
+          }
+        },
         "tile.starstone:redstone_input.name": {
           "source": "Starstone Redstone Input",
           "context": {

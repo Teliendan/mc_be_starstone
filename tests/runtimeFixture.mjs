@@ -63,7 +63,8 @@ function permutation(id, states) {
             if (!(key in states)) throw new Error(`Unknown state ${key} on ${id}`);
             return permutation(id, { ...states, [key]: value });
         },
-        isLiquidBlocking: () => id === 'minecraft:stone' || id === 'starstone:generator' || id === 'starstone:conduit'
+        isLiquidBlocking: () => id === 'minecraft:stone' || id === 'starstone:generator' || id === 'starstone:conduit' ||
+            id === 'starstone:conduit_elbow'
     };
 }
 export function fixture() {
@@ -124,6 +125,7 @@ export function fixture() {
             cornerDefaults[id] ? cornerDefaults[id] :
             id === 'starstone:bridge' ? { 'minecraft:block_face': 'up', 'starstone:powered_ns': false, 'starstone:powered_ew': false } :
             id === 'starstone:conduit' ? { 'minecraft:facing_direction': 'up', 'starstone:powered': false } :
+            id === 'starstone:conduit_elbow' ? { 'starstone:bend': 'up_south', 'starstone:powered': false } :
             id === 'starstone:hardlight_panel' ? { 'minecraft:facing_direction': 'north', 'starstone:powered': false } :
             // Timed devices have no block_face: the native facing_direction carries the way the player looked.
             id === 'starstone:spike_trap' || id === 'starstone:flame_jet' ?

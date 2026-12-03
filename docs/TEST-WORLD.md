@@ -25,6 +25,17 @@ see-through and the sound picks. Deployed with the change of 2026-12-03: leave a
 
 Accepted (2026-12-03): the Force Field, the neon letters, both traps, the variant cleanup and the Creative groups ("Owner results" below).
 
+Conduit Elbow (built 2026-12-03, DESIGN.md "Conduit Elbow"; the suite `conduit-elbow` settles bends, contacts, recipe and
+name):
+1. Hold an Elbow and aim at a block: a short line of cyan dots sits just inside the edge you aim nearest, moves to
+   another edge as you aim there, and vanishes in the face's centre and where the block in front is taken. Only you see it.
+2. Place on a top face near the far edge, on a side face near its top, bottom, left and right edge: the round ports face
+   the clicked block and the marked edge every time; check from a steep angle too, and on the tablet.
+3. Build the Z: a Conduit run under the floor, an Elbow at its end (click near the top of the run's end face), a second
+   Elbow on top in the floor (click near the far edge), a Force Field forward of it. The field switches with the
+   generator; the art looks right on all faces (vents, ports, on and off); a lamp on a port face lights, on a side it does not.
+4. Push an Elbow with a piston: it keeps its bend and the network follows. Leave and re-enter: the line stays powered.
+
 Throughout: the Content Log stays free of Starstone warnings and errors.
 
 ## Placement and shapes

@@ -14,6 +14,7 @@ import { registerPistonController } from "./pistonController.js";
 import { registerTimedDevices } from "./timedDevices.js";
 import { registerPanelController } from "./panelComponent.js";
 import { registerNeonPickFix } from "./neonLetters.js";
+import { registerConduitElbow } from "./conduitElbow.js";
 
 // Engine-side event filter for core blocks; neon letters report their own breaks (electricalBreak.js).
 world.afterEvents.worldLoad.subscribe(() => {
@@ -53,3 +54,6 @@ registerPanelController();
 
 // Neon letters: a picked dyed letter becomes the plain letter item.
 registerNeonPickFix();
+
+// Conduit Elbow: the bend from the clicked face and edge, and the held-item placement hint.
+registerConduitElbow();
