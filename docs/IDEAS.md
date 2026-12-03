@@ -208,7 +208,12 @@ pedestals on the tablet.
   far below the float precision limit of `q.time_stamp` (2^24 ticks, about 233 h of play): the real build must
   still decide how a very old world keeps a smooth spin.
 - **No per-item tables** (owner 2026-12-03): offsets or sizes keyed by item id would break with other add-ons and
-  game updates. Any compensation must come from something general (for example the engine's hold styles).
+  game updates. Any compensation must come from something general (for example the engine's hold styles). An item
+  that cannot be classified may sit **a little off-centre, but always inside the pedestal's cell** (owner accepted).
+- Rejected: a real dropped item (`minecraft:item`) as the display, although its sizes are the target. Its renderer is
+  built in and cannot be borrowed by a custom entity, and the real entity can be picked up (a free copy per pedestal),
+  despawns after 5 minutes, is pulled into hoppers, merges with dropped items and bobs and spins on its own clock (no
+  settings).
 - Owner direction: the item turns about its own axis, stays inside the pedestal's cell, one consistent size (about
   a dropped item's); beam: lower the side planes or keep only the rings (owner undecided: compare in round 2).
 
