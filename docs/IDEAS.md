@@ -202,6 +202,13 @@ pedestals on the tablet.
 - Look: "it looks beautiful". Additive beam (`holo_beam 0`) better than alpha blend, still to be tweaked. Ignoring
   lighting or not: no visible difference. `overlay_color` does **not** tint the held item (as expected). The
   enchanted book shows a faint glint (intrinsic, not from enchantments).
+- Also confirmed: items with their own use (ender pearl, bucket, bone meal, spawn egg) are not used, they go onto
+  the pedestal; holding use with a bow still draws and shoots it (vanilla), a click works. Rows 0 and 1 turn in
+  step and as mirrors; a pedestal powered later is in step at once and after rejoining. Test world gametime 15391,
+  far below the float precision limit of `q.time_stamp` (2^24 ticks, about 233 h of play): the real build must
+  still decide how a very old world keeps a smooth spin.
+- **No per-item tables** (owner 2026-12-03): offsets or sizes keyed by item id would break with other add-ons and
+  game updates. Any compensation must come from something general (for example the engine's hold styles).
 - Owner direction: the item turns about its own axis, stays inside the pedestal's cell, one consistent size (about
   a dropped item's); beam: lower the side planes or keep only the rings (owner undecided: compare in round 2).
 
