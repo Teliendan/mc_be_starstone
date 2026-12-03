@@ -168,7 +168,22 @@ assert.equal(place({ x: 9, y: 64, z: 5 }, 'North', { x: 0.9, y: 0.5, z: 0 }, { x
 // A click with another item records nothing.
 assert.equal(place({ x: 5, y: 64, z: 5 }, 'North', { x: 0.9, y: 0.5, z: 0 }, { x: 5, y: 64, z: 4 }, 'minecraft:stone'), 'up_south');
 assert.equal(place({ x: 5, y: 64, z: 5 }, 'North', { x: 0.9, y: 0.5, z: 0 }, { x: 5, y: 64, z: 4 }), 'south_east');
-console.log('conduit elbow: four-zone placement, centre fallback, click matching passed');
+// The dots' view ray decides when it hits the face placed against: at a shallow angle the client click point can land
+// in the far zone while the ray (and the dots) show the near one (owner in game 2026-12-03). Top of (5,64,5): the click
+// says north, the ray says south.
+player.getBlockFromViewDirection = () => ({ block: { isValid: true, location: { x: 5, y: 64, z: 5 } }, face: 'Up',
+    faceLocation: { x: 0.5, y: 1, z: 0.8 } });
+assert.equal(place({ x: 5, y: 64, z: 5 }, 'Up', { x: 0.5, y: 1, z: 0.1 }, { x: 5, y: 65, z: 5 }), 'down_south', 'the ray wins');
+// The ray on another block (a touch tap away from the screen centre): the click point decides.
+player.getBlockFromViewDirection = () => ({ block: { isValid: true, location: { x: 6, y: 64, z: 5 } }, face: 'Up',
+    faceLocation: { x: 0.5, y: 1, z: 0.8 } });
+assert.equal(place({ x: 5, y: 64, z: 5 }, 'Up', { x: 0.5, y: 1, z: 0.1 }, { x: 5, y: 65, z: 5 }), 'down_north', 'click point on another block');
+// The ray at dead centre of the right face: the click point decides.
+player.getBlockFromViewDirection = () => ({ block: { isValid: true, location: { x: 5, y: 64, z: 5 } }, face: 'Up',
+    faceLocation: { x: 0.5, y: 1, z: 0.5 } });
+assert.equal(place({ x: 5, y: 64, z: 5 }, 'Up', { x: 0.5, y: 1, z: 0.1 }, { x: 5, y: 65, z: 5 }), 'down_north', 'centre ray, click decides');
+delete player.getBlockFromViewDirection;
+console.log('conduit elbow: four-zone placement follows the view ray, click and centre fallbacks passed');
 
 // --- Hint: dots just inside the aimed-at edge, only for the holder and only in front of an empty cell -------------
 const points = hintPoints({ x: 2, y: 10, z: -4 }, 'up', 'north');

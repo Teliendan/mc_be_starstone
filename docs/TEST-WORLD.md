@@ -225,7 +225,7 @@ Bedrock 1.26.52 unless noted. Everything not listed here is unrun.
 | 2026-12-03 | Retests (1.26.65, `a53e90b`): a generator switch reaches a wall, also from about 300 blocks away (a wall in an unloaded chunk turns on as soon as the chunk loads); the 20-wide wall's sound is audible at its edge; a letter broken directly darkens the row; pick block on a dyed letter gives the plain letter: PASS. Neon letters accepted. Placement on a panel: nothing attaches, but the owner wants full blocks placeable, only support-needing blocks refused ("like with torch"); changed the same day, retest above. |
 | 2026-12-03 | Force Field at `fd7de8e`: support-needing blocks (button, antler, sign, lantern) refused, stone and another panel placed: "Works great, accepted." Force Field accepted. |
 | 2026-12-03 | Creative groups (1.26.65, `e4075fa`): Network, Devices and Materials work, Czech names fine, Neon Letters show after the three. Owner accepted. |
-| 2026-12-03 | Conduit Elbow at `cd6fb4d`: placement and the hint work ("very nice"); the hint dots were far too bright in Vibrant Visuals, toned down the same day (emissive 255 -> 64, opacity 80 %), retest pending. |
+| 2026-12-03 | Conduit Elbow at `cd6fb4d`: placement and the hint work ("very nice"); the hint dots were far too bright in Vibrant Visuals, toned down the same day (emissive 255 -> 64, opacity 80 %). At a shallow angle the dots showed the near edge while the click turned the far way: the placement now follows the dots' ray, the dots refresh every 2 ticks. Retest pending. |
 
 Full text of the retired feedback notes: git `1492493` (`docs/TEST_FEEDBACK_2026-10-25.md`,
 `docs/TEST_FEEDBACK_2026-10-26.md`).

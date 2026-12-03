@@ -138,7 +138,7 @@ def hint_particle():
             "minecraft:emitter_rate_instant": {"num_particles": 1},
             "minecraft:emitter_lifetime_once": {"active_time": 0},
             "minecraft:emitter_shape_point": {},
-            "minecraft:particle_lifetime_expression": {"max_lifetime": 0.3},
+            "minecraft:particle_lifetime_expression": {"max_lifetime": 0.2},
             "minecraft:particle_appearance_billboard": {
                 "size": [0.045, 0.045], "facing_camera_mode": "lookat_xyz",
                 "uv": {"texture_width": 4, "texture_height": 4, "uv": [0, 0], "uv_size": [4, 4]}},

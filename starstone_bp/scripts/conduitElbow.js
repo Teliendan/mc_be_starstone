@@ -1,15 +1,19 @@
 // conduitElbow.js
 //
 // Conduit Elbow placement (owner 2026-12-03, docs/DESIGN.md "Conduit Elbow"). One port goes into the block the player
-// clicks; the other turns toward the edge of the clicked face nearest the click (the face's two diagonals split it
-// into four zones). A dead-centre click falls back to the side of the attached axis the player's eyes are on.
+// clicks; the other turns toward the edge of the clicked face nearest the aimed point (the face's two diagonals split
+// it into four zones). A dead-centre aim falls back to the side of the attached axis the player's eyes are on.
 // While a player holds the Elbow, a short line of dots on the aimed-at face marks the edge it will turn to.
 //
-// The click position is only known to playerInteractWithBlock (beforeOnPlayerPlace has the face, not the point), so
-// that event records it and the placement hook of the same click reads it back.
+// The dots and the placement read the same server view ray (aimedZone), so the Elbow turns where the dots point.
+// The client's own click point (faceLocation) is only the fallback when that ray hits another block or face (a touch
+// tap away from the screen centre): at a shallow angle a tiny difference between the two rays moves the hit point
+// across the face, and the dots showed the near edge while the click turned the far way (owner in game 2026-12-03).
+// beforeOnPlayerPlace has the face but not the point, so playerInteractWithBlock records the click.
 import { system, world } from "@minecraft/server";
 import { CONDUIT_ELBOW_ID, STATE_BEND, OPPOSITE_FACE } from "./constants.js";
 import { schedulePlaced } from "./cableComponent.js";
+import { debugEnabled } from "./diagnostics.js";
 
 const VECTOR = { up: [0, 1, 0], down: [0, -1, 0], north: [0, 0, -1], south: [0, 0, 1], east: [1, 0, 0], west: [-1, 0, 0] };
 const AXIS_INDEX = { east: 0, west: 0, up: 1, down: 1, north: 2, south: 2 };
@@ -18,7 +22,7 @@ const NEGATIVE = ["west", "down", "north"];
 // Bend state names list the earlier face of this order first (tools/make_conduit_elbow.py).
 const ORDER = ["up", "down", "north", "south", "east", "west"];
 export const HINT_PARTICLE = "starstone:elbow_hint";
-const HINT_INTERVAL = 4;      // ticks; the dot lives 0.3 s, so the line stays steady
+const HINT_INTERVAL = 2;      // ticks; the dot lives 0.2 s, so the line stays steady and follows a moving aim
 const HINT_DOTS = 7;
 const HINT_INSET = 0.07;      // the line sits just inside the targeted edge
 const HINT_LIFT = 0.02;       // off the face, so it does not sink into it
@@ -100,28 +104,36 @@ function heldTypeId(player) {
     }
 }
 
-function showHint(player) {
+// The block, face and zone the player's view ray hits: what the dots show and what the placement follows.
+export function aimedZone(player) {
     let hit;
     try {
         hit = player.getBlockFromViewDirection({ maxDistance: 7 });
     } catch {
-        return;
+        return undefined;
     }
     const face = lower(hit?.face);
-    if (!hit?.block?.isValid || !VECTOR[face]) return;
+    if (!hit?.block?.isValid || !VECTOR[face]) return undefined;
     const free = zoneDirection(face, relativeFaceLocation(hit.faceLocation, hit.block.location));
-    if (!free) return;
+    if (!free) return undefined;
+    const { x, y, z } = hit.block.location;
+    return { location: { x, y, z }, face, free };
+}
+
+function showHint(player) {
+    const aim = aimedZone(player);
+    if (!aim) return;
     let target;
     try {
-        const [dx, dy, dz] = VECTOR[face];
-        const { x, y, z } = hit.block.location;
+        const [dx, dy, dz] = VECTOR[aim.face];
+        const { x, y, z } = aim.location;
         target = player.dimension.getBlock({ x: x + dx, y: y + dy, z: z + dz });
     } catch {
         return;
     }
     // Only where an Elbow could go: an empty (or water) cell in front of the face.
     if (!target?.isValid || !(target.isAir || target.isLiquid)) return;
-    for (const point of hintPoints(hit.block.location, face, free)) {
+    for (const point of hintPoints(aim.location, aim.face, aim.free)) {
         try { player.spawnParticle(HINT_PARTICLE, point); } catch { return; }
     }
 }
@@ -143,13 +155,24 @@ export function registerConduitElbow() {
                 if (event.player) clicks.delete(event.player.id);
                 // The recorded click counts only when it was on the block this one is placed against, this tick or the last.
                 const vector = VECTOR[face];
-                const matches = click && vector && click.face === face && system.currentTick - click.tick <= 1 &&
-                    click.x + vector[0] === x && click.y + vector[1] === y && click.z + vector[2] === z;
+                const against = location => vector && location.x + vector[0] === x && location.y + vector[1] === y &&
+                    location.z + vector[2] === z;
+                // The dots' ray first, when it hits the face placed against; then the client's click point.
+                const aim = event.player ? aimedZone(event.player) : undefined;
+                const matches = click && click.face === face && system.currentTick - click.tick <= 1 && against(click);
                 let eyes;
                 try { eyes = event.player?.getHeadLocation(); } catch { eyes = undefined; }
-                const bend = placedBend(face, matches ? click.faceLocation : undefined,
-                    { x: x + 0.5, y: y + 0.5, z: z + 0.5 }, eyes || { x: x + 0.5, y: y + 2, z: z + 0.5 });
+                const bend = aim && aim.face === face && against(aim.location)
+                    ? bendOf(OPPOSITE_FACE[face], aim.free)
+                    : placedBend(face, matches ? click.faceLocation : undefined,
+                        { x: x + 0.5, y: y + 0.5, z: z + 0.5 }, eyes || { x: x + 0.5, y: y + 2, z: z + 0.5 });
                 if (bend) event.permutationToPlace = event.permutationToPlace.withState(STATE_BEND, bend);
+                // `/scriptevent starstone:debug on`: both readings in the Content Log, to compare ray and click in game.
+                if (debugEnabled()) {
+                    const round = v => v && [v.x, v.y, v.z].map(n => Math.round(n * 100) / 100).join(",");
+                    console.warn(`[Starstone] Elbow on ${face}: ray ${aim ? `${aim.face} ${aim.free}` : "none"}, click ${
+                        matches ? `${zoneDirection(face, click.faceLocation)} at ${round(click.faceLocation)}` : "none"} -> ${bend}`);
+                }
             },
             onPlace({ block }) { schedulePlaced(block); }
         });

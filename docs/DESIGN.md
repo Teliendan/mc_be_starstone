@@ -91,14 +91,18 @@ blocks and items use their normal IDs (`starstone:generator`, `starstone:dust`).
     falls back to the side of the attached axis the player's eyes are on. Rejected: "toward the player" (vanilla piston
     precedent; owner's first idea) and "the way the player looks" (stairs): each gets one half of the Z wrong from the
     floor, while the click point does not depend on where the player stands. Only the top/bottom half of a face has a
-    vanilla precedent (slabs, stairs, trapdoors); left/right is new, hence the hint. `beforeOnPlayerPlace` has the face
-    but not the point, so `playerInteractWithBlock` records the click and the placement uses it when it was on the block
-    placed against, in the same or the previous tick (`conduitElbow.js`).
+    vanilla precedent (slabs, stairs, trapdoors); left/right is new, hence the hint. The placement follows the hint's own
+    server view ray (`aimedZone`) when it hits the face placed against, so the Elbow turns where the dots point. Reason
+    (owner in game 2026-12-03, at `a7dca7b`): at a shallow angle the client's click point and the server ray land in
+    different zones, the dots showed the near edge and the Elbow turned the far way. Fallback, e.g. a touch tap away
+    from the screen centre: the click point, which `playerInteractWithBlock` records (`beforeOnPlayerPlace` has the face
+    but not the point) and the placement uses when it was on the block placed against, in the same or the previous tick.
   - **Placement hint** (owner request 2026-12-03: from an angle it is hard to tell, as with stairs): while a player holds
-    the Elbow, every 4 ticks a line of 7 cyan dots (`starstone:elbow_hint`, `Player.spawnParticle`, seen only by that
-    player) marks the edge of the aimed-at face it would turn to; none on dead centre or when the cell in front is not air
-    or liquid. It follows the view ray (7 blocks); with touch controls without a crosshair the tap point, not the hint,
-    decides (unverified).
+    the Elbow, every 2 ticks a line of 7 cyan dots (`starstone:elbow_hint`, lifetime 0.2 s, `Player.spawnParticle`, seen
+    only by that player) marks the edge of the aimed-at face it would turn to; none on dead centre or when the cell in
+    front is not air or liquid. It follows the view ray (7 blocks). Vibrant Visuals emissive 64 of 255 and 80 % opacity
+    (full emissive was far too bright, owner 2026-12-03). With touch controls without a crosshair a tap off the screen
+    centre falls back to the tap point (unverified).
   - **Art and pack** (`tools/make_conduit_elbow.py`, listed in `tools/generators.json`): the Conduit's cube and
     textures. The two ports show the Conduit end; the face behind a port has its vents along the other port's axis (the
     power turning past it); the two flank faces follow the vertical port, or run north-south on a flat Elbow. Recipe:
