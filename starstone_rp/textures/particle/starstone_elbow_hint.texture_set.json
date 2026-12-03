@@ -4,7 +4,7 @@
     "color": "starstone_elbow_hint",
     "metalness_emissive_roughness_subsurface": [
       0,
-      255,
+      64,
       255,
       0
     ]

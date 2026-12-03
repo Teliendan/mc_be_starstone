@@ -142,7 +142,7 @@ def hint_particle():
             "minecraft:particle_appearance_billboard": {
                 "size": [0.045, 0.045], "facing_camera_mode": "lookat_xyz",
                 "uv": {"texture_width": 4, "texture_height": 4, "uv": [0, 0], "uv_size": [4, 4]}},
-            "minecraft:particle_appearance_tinting": {"color": [0.55, 0.92, 1.0, 1.0]},
+            "minecraft:particle_appearance_tinting": {"color": [0.55, 0.92, 1.0, 0.8]},
         }}}
 
 
@@ -161,10 +161,10 @@ def build():
         "result": {"item": ID, "count": 2}}}, 2)
     out["starstone_rp/particles/elbow_hint.json"] = text(hint_particle(), 2)
     out["starstone_rp/textures/particle/starstone_elbow_hint.png"] = hint_texture()
-    # Full-bright under Vibrant Visuals too: uniform emissive, matte.
+    # A faint glow under Vibrant Visuals: full emissive (255) was far too bright (owner in game 2026-12-03).
     out["starstone_rp/textures/particle/starstone_elbow_hint.texture_set.json"] = text({
         "format_version": "1.21.30", "minecraft:texture_set": {
-            "color": "starstone_elbow_hint", "metalness_emissive_roughness_subsurface": [0, 255, 255, 0]}}, 2)
+            "color": "starstone_elbow_hint", "metalness_emissive_roughness_subsurface": [0, 64, 255, 0]}}, 2)
     out["starstone_rp/blocks.json"] = merged(RP / "blocks.json", lambda d: d.__setitem__(ID, {"sound": "stone"}), 4)
 
     def catalog(data):
