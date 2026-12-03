@@ -492,19 +492,10 @@ def write_bp():
 
 
 def write_pack_icon():
-    """128x128: "ABC" in the placed glyphs' texels (3 px each, light and shade) on dark casing."""
-    bg = rgb("121f43")
-    light, shade = front_tones(*tones("starstone", True))
-    img = Image.new("RGBA", (128, 128), (*bg, 255))
-    for i, key in enumerate("abc"):
-        tex = glyph_texels(FONT[key])
-        lit_texels = glyph_light(tex)
-        for x, y in tex:
-            colour = (*(light if (x, y) in lit_texels else shade), 255)
-            for dx in range(3):
-                for dy in range(3):
-                    img.putpixel((8 + i * 40 + 3 * x + dx, 43 + 3 * y + dy), colour)
-    img.save(BP / "pack_icon.png")
+    """The pack icon in the workspace house style: tools/make_letters_pack_icon.py (A, B, C on deepslate bricks)."""
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from make_letters_pack_icon import build
+    build().convert("RGB").save(BP / "pack_icon.png")
 
 
 # --- names: localization/catalog.json (all nine locales; generated wording, status ai-draft) ---------------------

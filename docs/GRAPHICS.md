@@ -64,7 +64,7 @@ graphics as such is OK", and after the follow-up fixes "Fixed, I like it." Verdi
 | Flame Jet working face | to check | The Spike Trap's brushed iron with one round 6x6 nozzle in the middle (corners cut, shadowed rim top/left, lit rim bottom/right, dark bore, black throat); one texture for every orientation |
 | Neon letters (44 glyphs, 17 colours) | final | "B smooth" (owner pick, 2026-11-30): 5x7 font at 2x2 texels, diagonal steps joined by both corner texels, no joins in the notch where two arms meet; front shaded per texel (top edge or clear left edge light, rest shade), sides darker than the front in every colour. Lit black: violet+ edge `5a5290`, only the edge glows (MERS TGA). Rejected: flat front, 1-texel tubes, wall halo, one join per step, trimmed jags, brighter violet and steel black edges. Icons and pack icon from the same texels. Commit 47b52b0. Details: `NEON-LETTERS.md`, bedrock-art generated-art.md |
 | Flame Jet flame (particle) | to check | 4-frame 8x32 flipbook from `make_timed_devices.py`: white-yellow core, orange tongue, red wisp, grey smoke; billboards grow along the jet and fade at the end |
-| Pack icon | final | "Working circuit" render (owner pick B1 of six, 2026-11-22): deepslate-brick room corner, powered Generator, Cable, Inner Corner, lit Lamp on the side wall, one ore block in the back wall. Was a 16x16 crystal cluster scaled 16x |
+| Pack icon | final | "Working circuit" render (owner pick B1 of six, 2026-11-22): deepslate-brick room corner, powered Generator, Cable, Inner Corner, lit Lamp on the side wall, one ore block in the back wall. Was a 16x16 crystal cluster scaled 16x. 2026-12-03: background replaced by the workspace house style (`tools/render/pack_icon.py`, owner decision), scene unchanged |
 
 The retired task list is in git `1492493` (`docs/GRAPHICS_TASKS.md`).
 
@@ -143,7 +143,10 @@ softly, lamps shine at 15; owner 2026-11-30).
 Both development packs have the same 256x256 `pack_icon.png`, rendered by
 `tools/make_pack_icon.py` from the real models and textures (re-run it after changing
 any piece it shows; `--sheet` writes a 256/128/64/32 check to `temp/starstone-art/`).
-The glow halos are graded on top; in game the blocks emit little light.
+The glow halos are graded on top; in game the blocks emit little light. Since 2026-12-03 the background is the
+workspace house style (`tools/render/pack_icon.py`, `.claude/skills/bedrock-art/references/pack-icons.md`): the scene
+is composited over it at icon size. The Neon Letters pack icon (A, B, C powered, wall-mounted on deepslate bricks,
+neon-violet accent) comes from `tools/make_letters_pack_icon.py`, which `make_neon_letters.py` calls.
 
 From `C:\mcmods`, rebuild everything with:
 
@@ -153,6 +156,7 @@ python -B mods/starstone/tools/make_block_models.py
 python -B mods/starstone/tools/build_inner_corner.py --model-only
 python -B mods/starstone/tools/make_item_art.py
 python -B mods/starstone/tools/make_pack_icon.py
+python -B mods/starstone/tools/make_letters_pack_icon.py
 ```
 
 The generators change only PNGs and model UVs, never block behaviour JSON (cube sizes are hand-edited in the

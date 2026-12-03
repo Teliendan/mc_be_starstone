@@ -4,6 +4,7 @@ the side wall, one Starstone Ore block in the back wall. Deterministic; re-runni
 
     python -B mods/starstone/tools/make_pack_icon.py            # write starstone_bp/ and starstone_rp/pack_icon.png
     python -B mods/starstone/tools/make_pack_icon.py --sheet    # also temp/starstone-art/pack_sheet.png (256/128/64/32)
+    python -B mods/starstone/tools/make_pack_icon.py --preview PATH  # write only PATH (review before shipping)
 
 Re-run it after any change to the textures or models it shows. Scene space = Blockbench space = world space
 (east +x, south +z, up +y; 16 units per block). Model geometry x is mirrored (Blockbench x = -geo x), block
@@ -27,6 +28,7 @@ ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / '.claude/skills/bedrock-art/scripts'))
 import soft3d  # noqa: E402
 from bedrock_model import model_faces as core_faces, uv_rect  # noqa: E402  (tools/render, put on sys.path by soft3d)
+import pack_icon as pi  # noqa: E402  (house-style background, tools/render/pack_icon.py)
 
 SHEET = Path(__file__).resolve().parents[3] / 'temp/starstone-art/pack_sheet.png'
 MOD = ROOT / 'mods/starstone'
@@ -208,9 +210,8 @@ def grade(buf, scene, P):
     col, hit, grp, emis, rgb = crop(col), crop(hit), crop(grp), crop(emis), crop(rgb)
     H = W = n
     yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
-    r = np.sqrt(((xx / W - P['bg_cx']) ** 2) + ((yy / H - P['bg_cy']) ** 2))
-    t = np.clip(r / 0.75, 0, 1)[..., None]
-    out = hexc(P['bg_in']) * (1 - t) + hexc(P['bg_out']) * t
+    # house-style background (tools/render/pack_icon.py) is laid under the scene at icon size, in compose()
+    out = np.zeros_like(col)
     out[hit] = col[hit]
     # glow halos per group (blurred emissive texels), blue
     s = H / 1024
@@ -221,13 +222,26 @@ def grade(buf, scene, P):
             continue
         src = rgb * m[..., None]
         halo += blur3(src, 8 * s) * w[0] + blur3(src, 26 * s) * w[1] + blur3(src, 70 * s) * w[2]
-    out = out + halo * hexc(P['halo_tint'])
     v = 1 - P['vig'] * np.clip(((xx / W - 0.5) ** 2 + (yy / H - 0.5) ** 2) * 2.2, 0, 1)
-    out = out * v[..., None]
-    return np.clip(out, 0, 1)
+    return dict(scene=np.clip(out * v[..., None], 0, 1), alpha=hit.astype(np.float32),
+                halo=np.clip(halo * hexc(P['halo_tint']) * v[..., None], 0, 1))
 
 
-BASE = dict(bg_in='#14254a', bg_out='#050914', bg_cx=0.5, bg_cy=0.45, ambient='#1a2236', blocklight='#e8ecff',
+def compose(layers, size=256):
+    """Scene over the house-style background at icon size: premultiplied scene and coverage downsampled together,
+    then the glow halos added over both."""
+    def down(a):
+        a = np.clip(a, 0, 1)
+        if a.ndim == 2:
+            return np.asarray(Image.fromarray((a * 255).astype(np.uint8)).resize((size, size), Image.LANCZOS)) / 255.0
+        return np.dstack([down(a[..., i]) for i in range(3)])
+    bg = np.asarray(pi.background(pi.ACCENTS['starstone']).convert('RGB')) / 255.0
+    alpha = down(layers['alpha'])[..., None]
+    out = bg * (1 - alpha) + down(layers['scene']) + down(layers['halo'])
+    return Image.fromarray((np.clip(out, 0, 1) * 255).round().astype(np.uint8))
+
+
+BASE = dict(ambient='#1a2236', blocklight='#e8ecff',
             bl_gain=1.05, gamma=0.8, mod_floor=0.55, emis_gain=1.15, halo_tint='#9fd2ff', vig=0.35, margin=0.04, shift=(0, 0),
             halo={'lamp': (0.9, 0.6, 0.35), 'generator': (0.5, 0.35, 0.15), 'cable': (0.7, 0.45, 0.1),
                   'ore': (0.45, 0.25, 0.1)})
@@ -269,8 +283,14 @@ def sheet(im, out):
 
 def main():
     sc, cam, P = variant_B(((1, 1, -1),))     # B1: one ore block, one block right of the back-wall corner
-    img = grade(render(sc, cam, 1400), sc, P)
-    icon = Image.fromarray((img * 255).astype(np.uint8)).resize((256, 256), Image.LANCZOS)
+    icon = compose(grade(render(sc, cam, 1400), sc, P))
+    pi.check(icon)
+    if '--preview' in sys.argv[1:]:
+        out = Path(sys.argv[sys.argv.index('--preview') + 1])
+        out.parent.mkdir(parents=True, exist_ok=True)
+        icon.save(out)
+        print('wrote', out)
+        return
     for pack in ('starstone_bp', 'starstone_rp'):
         icon.save(MOD / pack / 'pack_icon.png')
         print('wrote', MOD / pack / 'pack_icon.png')
