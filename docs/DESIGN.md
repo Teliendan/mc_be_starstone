@@ -80,7 +80,7 @@ blocks and items use their normal IDs (`starstone:generator`, `starstone:dust`).
   opposite ends. A device mounted on an end, or any arm beside an end pointing into it,
   connects there; its sides never connect. Break and replace it to change the axis. A matching
   conduit or full generator supplies a back contact.
-- **Conduit Elbow** (owner request 2026-12-03, built the same day on Bedrock 1.26.65, not yet checked in game): an L-shaped
+- **Conduit Elbow** (owner request 2026-12-03, built the same day on Bedrock 1.26.65, accepted in game 2026-12-03 at `29b4756`): an L-shaped
   Conduit for corners, e.g. power under a floor rising into the floor's last tile and leaving forward into a Force Field
   (two Elbows make a Z). Its two ports sit on two perpendicular faces (`starstone:bend`, 12 values `<a>_<b>`); otherwise it
   is a Conduit: kind `conduit`, one main lane with two world ports (`conduitElbowDescriptor`), a back contact for a device

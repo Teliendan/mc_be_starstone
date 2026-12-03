@@ -23,18 +23,10 @@ groups with two networks, one sound per switch, wall splits, no support, piston 
 diagnose lines. The Force Field probe (owner, 2026-12-01) settled collision on all six facings, water, seams, light,
 see-through and the sound picks. Deployed with the change of 2026-12-03: leave and re-enter the world. Use a new creative world.
 
-Accepted (2026-12-03): the Force Field, the neon letters, both traps, the variant cleanup and the Creative groups ("Owner results" below).
+Accepted (2026-12-03): the Force Field, the neon letters, both traps, the variant cleanup, the Creative groups and the Conduit Elbow ("Owner results" below).
 
-Conduit Elbow (built 2026-12-03, DESIGN.md "Conduit Elbow"; the suite `conduit-elbow` settles bends, contacts, recipe and
-name):
-1. Hold an Elbow and aim at a block: a short line of cyan dots sits just inside the edge you aim nearest, moves to
-   another edge as you aim there, and vanishes in the face's centre and where the block in front is taken. Only you see it.
-2. Place on a top face near the far edge, on a side face near its top, bottom, left and right edge: the round ports face
-   the clicked block and the marked edge every time; check from a steep angle too, and on the tablet.
-3. Build the Z: a Conduit run under the floor, an Elbow at its end (click near the top of the run's end face), a second
-   Elbow on top in the floor (click near the far edge), a Force Field forward of it. The field switches with the
-   generator; the art looks right on all faces (vents, ports, on and off); a lamp on a port face lights, on a side it does not.
-4. Push an Elbow with a piston: it keeps its bend and the network follows. Leave and re-enter: the line stays powered.
+Conduit Elbow, optional: on the tablet with touch controls and no crosshair, a tap away from the screen centre places
+by the tap point, not the dots (DESIGN.md "Conduit Elbow").
 
 Throughout: the Content Log stays free of Starstone warnings and errors.
 
@@ -225,7 +217,8 @@ Bedrock 1.26.52 unless noted. Everything not listed here is unrun.
 | 2026-12-03 | Retests (1.26.65, `a53e90b`): a generator switch reaches a wall, also from about 300 blocks away (a wall in an unloaded chunk turns on as soon as the chunk loads); the 20-wide wall's sound is audible at its edge; a letter broken directly darkens the row; pick block on a dyed letter gives the plain letter: PASS. Neon letters accepted. Placement on a panel: nothing attaches, but the owner wants full blocks placeable, only support-needing blocks refused ("like with torch"); changed the same day, retest above. |
 | 2026-12-03 | Force Field at `fd7de8e`: support-needing blocks (button, antler, sign, lantern) refused, stone and another panel placed: "Works great, accepted." Force Field accepted. |
 | 2026-12-03 | Creative groups (1.26.65, `e4075fa`): Network, Devices and Materials work, Czech names fine, Neon Letters show after the three. Owner accepted. |
-| 2026-12-03 | Conduit Elbow at `cd6fb4d`: placement and the hint work ("very nice"); the hint dots were far too bright in Vibrant Visuals, toned down the same day (emissive 255 -> 64, opacity 80 %). At a shallow angle the dots showed the near edge while the click turned the far way: the placement now follows the dots' ray, the dots refresh every 2 ticks. Retest pending. |
+| 2026-12-03 | Conduit Elbow at `cd6fb4d`: placement and the hint work ("very nice"); the hint dots were far too bright in Vibrant Visuals, toned down the same day (emissive 255 -> 64, opacity 80 %). At a shallow angle the dots showed the near edge while the click turned the far way: the placement now follows the dots' ray, the dots refresh every 2 ticks. Flat Elbows placed from a side had also come out reversed. |
+| 2026-12-03 | Conduit Elbow at `29b4756` (placement from the dots' ray): "It works now and I love it!" Conduit Elbow accepted. |
 
 Full text of the retired feedback notes: git `1492493` (`docs/TEST_FEEDBACK_2026-10-25.md`,
 `docs/TEST_FEEDBACK_2026-10-26.md`).

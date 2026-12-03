@@ -9,7 +9,7 @@
 
 ## Next (owner, 2026-11-29)
 
-- Accepted: Spike Trap, Flame Jet, variant cleanup, neon letters (2026-12-03) and the Hardlight Panel, player name
+- Accepted: Spike Trap, Flame Jet, variant cleanup, neon letters, Conduit Elbow (2026-12-03, `29b4756`) and the Hardlight Panel, player name
   "Starstone Force Field" (2026-12-03 at `fd7de8e`, design [DESIGN.md](DESIGN.md) "Hardlight Panel"; its scratch in
   `temp/` deleted).
 - Non-trap device ideas, owner triage 2026-11-30: [IDEAS.md](IDEAS.md) (build: Hardlight Panel, Glow Glass,
