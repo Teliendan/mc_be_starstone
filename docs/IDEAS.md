@@ -154,12 +154,37 @@ Owner accepted 2026-11-30: ghost display, real item colours, hologram look from 
 item. Tinting the item itself holographic blue is probably not possible: render-controller colour
 overlays tint the entity's own geometry, and whether they reach a held item is unverified (probe; do not
 count on it). The hologram feel comes from the entity's own geometry instead: a translucent, glowing blue
-beam or cone rising from the pedestal to the item, scan-line rings, a flicker, and a slow bob and spin
-of the item.
+beam or cone rising from the pedestal to the item, scan-line rings, a flicker, and a slow spin
+of the item (no bob: owner 2026-12-03, bobbing reads as a dropped item, holograms do not bob).
 
 Probe: held-item size and orientation for blocks, items and tools; items from other add-ons; enchantment
 glint; how bright it renders in the dark; whether an overlay colour tints the held item; cost of 30
 pedestals on the tablet.
+
+**Decisions (owner 2026-12-03, Bedrock 1.26.65), before the probe:**
+
+- **Shape:** a short base standing on the floor; the item floats in the upper part of the pedestal's own cell
+  (not in the cell above), so it fits under ceilings and on shelves.
+- **Power: the Lamp rule.** A floor-mounted flat device that needs the block below (like a Lamp), takes power
+  from lanes pointing into it and from a Generator or Conduit end below, and carries it on both ways: touching
+  pedestals and cables conduct through it, and pedestals touching two networks join them (Lamp behaviour, not
+  the Force Field's one-way groups).
+- **Setting the item:** use an item on a powered pedestal to show its type (the item stays in the hand); an
+  empty hand clears it; sneak-use places blocks as on a chest. Only while powered. Power off hides the
+  hologram but **remembers** the type, which returns with the power.
+- **Shown:** the item type only, no glint, name or damage.
+- **Motion and settings:** a slow spin on the world clock (one turn about 4 s, checked in the probe), so equal
+  settings turn in step anywhere, whenever powered. Use with the **same item** as shown cycles eight settings:
+  clockwise phase 0, 90, 180, 270 degrees, then counterclockwise 0, 90, 180, 270. Counterclockwise is the exact
+  mirror of clockwise, so two rows can turn against each other. Rejected: a still "face me" mode, sizes,
+  speeds (owner 2026-12-03).
+- **Setting indicator:** four small lights on the top edge of the base, one lit: its position is the phase
+  (the side the item faces at the start of each turn), its colour the direction (magenta clockwise, yellow
+  counterclockwise). Dark when unpowered. No colours near Starstone blue, red or green (the traps' rule).
+  Rejected: four phase colours (too few safe colours), 0-3 pips (0 reads as unset), a moving light (block
+  textures cannot follow the world clock).
+- **Block:** light 7 when on, 0 off; mined like the Lamp; immovable by pistons; recipe glass pane over Crystal
+  over three smooth stone slabs, one pedestal.
 
 ### Block of Starstone (owner idea, 2026-11-30) - built, accepted in game 2026-11-30 (Bedrock 1.26.65), commit `4ab4bb1`
 
