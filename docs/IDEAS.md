@@ -186,6 +186,25 @@ pedestals on the tablet.
 - **Block:** light 7 when on, 0 off; mined like the Lamp; immovable by pistons; recipe glass pane over Crystal
   over three smooth stone slabs, one pedestal.
 
+**Probe round 1 (owner in game 2026-12-03, Bedrock 1.26.65; scratch `temp/hologram/`, plan and build there):**
+
+- Works: setting, clearing and cycling an item (the item stays in the hand); lights N-E-S-W magenta then yellow;
+  magenta turns clockwise seen from above (`SIGN = 1`); the item faces the lit light when still; power off and on
+  restores the item; sneak places blocks; rejoining and flying 300 blocks away and back restore holograms with
+  no doubles; breaking by hand or TNT removes the hologram at once. 30 pedestals: the tick meter reads the same
+  with the grid on and off (PC; tablet not run).
+- First probe load failed: a `float` entity property with an integer default (`0`) is rejected and the engine then
+  drops all properties (recorded in `bedrock-mobs` anatomy.md).
+- Problems: the item **orbits** the axis instead of turning about its own centre (the hand transform offsets it from
+  the `rightItem` bone); items reach into the cell above; sizes are inconsistent (a block fits, a bone is far too big);
+  the crossbow lies flat while every other item stands upright; the shield and trident reach below the block; the beam
+  planes partly hide the item (translucent planes in front of it).
+- Look: "it looks beautiful". Additive beam (`holo_beam 0`) better than alpha blend, still to be tweaked. Ignoring
+  lighting or not: no visible difference. `overlay_color` does **not** tint the held item (as expected). The
+  enchanted book shows a faint glint (intrinsic, not from enchantments).
+- Owner direction: the item turns about its own axis, stays inside the pedestal's cell, one consistent size (about
+  a dropped item's); beam: lower the side planes or keep only the rings (owner undecided: compare in round 2).
+
 ### Block of Starstone (owner idea, 2026-11-30) - built, accepted in game 2026-11-30 (Bedrock 1.26.65), commit `4ab4bb1`
 
 Storage block of pure Starstone, the counterpart of the Block of Redstone: 9 Starstone Dust craft one block,
