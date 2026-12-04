@@ -142,6 +142,10 @@ tile.starstone:hardlight_panel.name=Pole siłowe
 tile.starstone:hologram_pedestal.name=Holograficzny cokół
 entity.starstone:hologram_pedestal_display.name=Hologram
 starstone.message.pedestal.unpowered=Potrzebuje zasilania Starstone
-starstone.message.pedestal.setting.cw=Zgodnie z ruchem wskazówek zegara, start od %s°
-starstone.message.pedestal.setting.ccw=Przeciwnie do ruchu wskazówek zegara, start od %s°
 starstone.message.diagnose.pedestals=[Starstone] cokoły=%s hologramy=%s
+starstone.message.pedestal.setting.flicker_on=Faza unoszenia: %s, migotanie włączone
+starstone.message.pedestal.setting.flicker_off=Faza unoszenia: %s, migotanie wyłączone
+starstone.message.pedestal.side.north=północ
+starstone.message.pedestal.side.east=wschód
+starstone.message.pedestal.side.south=południe
+starstone.message.pedestal.side.west=zachód

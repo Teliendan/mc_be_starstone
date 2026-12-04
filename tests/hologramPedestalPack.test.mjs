@@ -97,7 +97,7 @@ assert.deepEqual(entity.description.properties['starstone:style'].range, [0, 7])
 assert.ok('minecraft:transient' in entity.components);
 assert.equal(entity.description.is_spawnable, false);
 
-// Client entity: attachables on, one controller, the constants of tools/hologram_calibration.json, the spin clock
+// Client entity: attachables on, one controller, the constants of tools/hologram_calibration.json, the world clock, the billboard facing, bob and flicker
 const calibration = read('tools/hologram_calibration.json');
 const client = read(`${rp}/entity/hologram_pedestal_display.entity.json`)['minecraft:client_entity'].description;
 assert.equal(client.enable_attachables, true);
@@ -110,7 +110,7 @@ const evalConstant = (name, cls) => {
     const body = line(name).slice(`${name} = `.length, -1).replace(/v\.cls/g, String(cls));
     return Function(`return ${body}`)();
 };
-const keys = { 'v.fx': 'fx', 'v.fy': 'fy', 'v.fz': 'fz', 'v.sz': 'size', 'v.rx': 'rx', 'v.ry': 'ry' };
+const keys = { 'v.face': 'face', 'v.fx': 'fx', 'v.fy': 'fy', 'v.fz': 'fz', 'v.sz': 'size', 'v.rx': 'rx', 'v.ry': 'ry' };
 const styleIndex = {};
 for (const [name, style] of Object.entries(calibration.styles)) {
     styleIndex[name] = style.index;
@@ -124,9 +124,34 @@ for (const variable of Object.keys(keys)) assert.ok(/^v\.\w+ = .*\d\.\d/.test(li
 assert.ok(pre.includes('v.att = q.equipped_item_is_attachable(0);'));
 assert.ok(pre.includes('v.cls = v.att ? 4 : q.property(\'starstone:style\');'));
 assert.deepEqual(client.scripts.initialize, ['v.lq = -1.0;', 'v.since = 0.0;']);
-for (const name of ['v.ts', 'v.q', 'v.step', 'v.since', 'v.lq', 'v.t', 'v.yaw']) line(name);
-assert.ok(line('v.yaw').includes('4.5'), 'turn_ticks 80 gives 4.5 degrees per tick');
-assert.equal(calibration.turn_ticks, 80);
+for (const name of ['v.ts', 'v.q', 'v.step', 'v.since', 'v.lq', 'v.t', 'v.yaw', 'v.tp', 'v.bob', 'v.flick']) line(name);
+assert.equal(calibration.clock_ticks, 80);
+// Billboard (owner 2026-12-04): the item faces the viewer's camera, no spin; tools and attachables get +90 degrees, blocks and flat items 0.
+assert.equal(line('v.yaw'), 'v.yaw = q.camera_rotation(1) - q.body_y_rotation + v.face;');
+assert.ok(!pre.some(l => /v\.t \* /.test(l) || /v\.yaw = .*v\.t/.test(l)), 'nothing turns with the clock any more');
+assert.deepEqual(['block', 'flat', 'tool', 'att'].map(n => evalConstant('v.face', calibration.styles[n].index)), [0, 0, 90, 90], 'facing offset per hold style');
+for (const cls of [3, 5, 6, 7]) assert.equal(evalConstant('v.face', cls), 0, 'unlisted classes face like the fallback (flat)');
+assert.ok(pre.indexOf(line('v.yaw')) > pre.indexOf(line('v.cls')), 'the yaw line follows v.cls (the facing offset is computed from it)');
+// Molang: no query function inside || (a Content Log error); attachable is read into v.att first
+assert.ok(!pre.some(l => l.includes('||') && l.includes('q.')), 'no query function in an || expression');
+// Bob and flicker run on the item time: the phase is the lit side (10 ticks per quarter), flicker only on settings 0-3
+const molang = (src, vars) => Function('math', 'v', `return ${src.replace(/^v\.\w+ = /, '').replace(/;$/, '')}`)({
+    mod: (a, b) => a - b * Math.floor(a / b), floor: Math.floor, sin: x => Math.sin(x * Math.PI / 180)}, vars);
+const motion = calibration.motion;
+assert.deepEqual([motion.bob_amplitude, motion.bob_ticks, motion.phase_ticks, motion.flicker_shift], [1.2, 40, 10, 0.6]);
+const tpOf = (s, t) => molang(line('v.tp'), { s, t });
+assert.deepEqual([0, 1, 2, 3, 4, 5, 6, 7].map(s => tpOf(s, 0)), [0, 10, 20, 30, 0, 10, 20, 30], 'phase ticks 0, 10, 20, 30 for north, east, south, west, in both colours');
+assert.equal(tpOf(0, 79), 79); assert.equal(tpOf(3, 79), 29, 'item time wraps within the 80-tick clock');
+const bobOf = (s, t) => molang(line('v.bob'), { tp: tpOf(s, t) });
+assert.ok(Math.abs(bobOf(0, 0)) < 1e-9 && Math.abs(bobOf(0, 10) - 1.2) < 1e-9 && Math.abs(bobOf(0, 30) + 1.2) < 1e-9, 'bob: sine of amplitude 1.2 texels, 40-tick period');
+assert.ok(Math.abs(bobOf(0, 40)) < 1e-9, 'one cycle per 40 ticks');
+assert.ok(Math.abs(bobOf(1, 0) - 1.2) < 1e-9 && Math.abs(bobOf(2, 0)) < 1e-9 && Math.abs(bobOf(3, 0) + 1.2) < 1e-9, 'phases 90, 180, 270 degrees');
+const flickOf = (s, t) => molang(line('v.flick'), { s, tp: tpOf(s, t) });
+const flickTicks = s => { const out = []; for (let t = 0; t < 80; t++) if (flickOf(s, t)) out.push(t); return out; };
+assert.deepEqual(flickTicks(0), [0, 37, 42, 43, 74], 'flicker ticks (phase 0) at uneven moments');
+for (const s of [0, 1, 2, 3]) assert.ok(flickTicks(s).length >= 3, `setting ${s} (magenta) flickers`);
+for (const s of [4, 5, 6, 7]) assert.deepEqual(flickTicks(s), [], `setting ${s} (yellow) never flickers`);
+assert.notDeepEqual(flickTicks(0), flickTicks(1), 'pedestals with different phases do not blink together');
 
 // Render controller names only the beam parts
 const controllers = read(`${rp}/render_controllers/hologram_pedestal.render_controllers.json`).render_controllers;
@@ -153,5 +178,5 @@ assert.deepEqual(Object.keys(animations).sort(), ['animation.starstone.hologram_
 const lang = fs.readFileSync(`${rp}/texts/en_US.lang`, 'utf8');
 assert.match(lang, /^tile\.starstone:hologram_pedestal\.name=Hologram Pedestal$/m);
 assert.match(lang, /^entity\.starstone:hologram_pedestal_display\.name=Hologram$/m);
-for (const key of ['pedestal.unpowered', 'pedestal.setting.cw', 'pedestal.setting.ccw', 'diagnose.pedestals']) assert.match(lang, new RegExp(`^starstone\\.message\\.${key.replace(/\./g, '\\.')}=`, 'm'), key);
+for (const key of ['pedestal.unpowered', 'pedestal.setting.flicker_on', 'pedestal.setting.flicker_off', 'pedestal.side.north', 'pedestal.side.east', 'pedestal.side.south', 'pedestal.side.west', 'diagnose.pedestals']) assert.match(lang, new RegExp(`^starstone\\.message\\.${key.replace(/\./g, '\\.')}=`, 'm'), key);
 console.log('hologram pedestal pack ok');

@@ -165,22 +165,22 @@
     "evidence": [
       {
         "path": "docs/DESIGN.md",
-        "sha256": "758438e211375ad2a7dcbe47496cd76792f0523d7e8484c722c2cd60099d03e0"
+        "sha256": "128e7cc51fd818e15fcb5de1060aacd39f2217b4564b0e44f90c34e883d5d95c"
       }
     ],
     "featureId": "starstone:hologram_pedestal",
     "id": "starstone:hologram_pedestal/flat-items",
-    "text": "Some decorative blocks are shown lying tilted instead of upright: lanterns, torches, flowers, doors, ladders and similar flat-looking blocks. Solid blocks such as stone or stairs stand upright and turn about their middle. There is no workaround."
+    "text": "Some decorative blocks are shown lying tilted instead of upright: lanterns, torches, flowers, doors, ladders and similar flat-looking blocks. Solid blocks such as stone or stairs stand upright. There is no workaround."
   },
   {
     "evidence": [
       {
         "path": "docs/DESIGN.md",
-        "sha256": "758438e211375ad2a7dcbe47496cd76792f0523d7e8484c722c2cd60099d03e0"
+        "sha256": "128e7cc51fd818e15fcb5de1060aacd39f2217b4564b0e44f90c34e883d5d95c"
       }
     ],
     "featureId": "starstone:hologram_pedestal",
     "id": "starstone:hologram_pedestal/hand-held",
-    "text": "Long items such as the spear can reach past the pedestal's space above and below. The crossbow is shown lying flat. A bow or trident circles a little as it spins, and a shield turns about its handle. An apple, a diamond or a sword turns about its middle."
+    "text": "Long items such as the spear can reach past the pedestal's space above and below. The crossbow is shown lying flat. Every item turns to face the player looking at it rather than spinning."
   }
 ]

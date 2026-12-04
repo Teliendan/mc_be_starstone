@@ -259,9 +259,10 @@ def entity_geo():
 
 
 def clock_lines():
-    """The spin clock (docs/DESIGN.md "Hologram Pedestal", the clock). Below 2^24 ticks q.time_stamp is exact and this is
-    mod(T, 80) + frame_alpha. Above it the stamp steps (float32), so every client interpolates between steps."""
-    turn = CALIBRATION["turn_ticks"]
+    """The world clock (docs/DESIGN.md "Hologram Pedestal", the clock) behind the rings, the bob and the flicker. Below 2^24
+    ticks q.time_stamp is exact and this is mod(T, 80) + frame_alpha. Above it the stamp steps (float32), so every client
+    interpolates between steps."""
+    turn = CALIBRATION["clock_ticks"]
     return [
         "v.ts = q.time_stamp;",
         f"v.q = math.mod(v.ts, {turn});",
@@ -273,7 +274,7 @@ def clock_lines():
     ]
 
 
-CONSTANT_KEYS = [("fx", "fx"), ("fy", "fy"), ("fz", "fz"), ("sz", "size"), ("rx", "rx"), ("ry", "ry")]
+CONSTANT_KEYS = [("face", "face"), ("fx", "fx"), ("fy", "fy"), ("fz", "fz"), ("sz", "size"), ("rx", "rx"), ("ry", "ry")]
 
 
 def constant_line(var, key):
@@ -291,15 +292,25 @@ def constant_line(var, key):
 
 
 def pre_animation():
-    sign = CALIBRATION["sign"]
+    m = CALIBRATION["motion"]
+    clock = CALIBRATION["clock_ticks"]
     lines = clock_lines() + [
         "v.s = q.property('starstone:setting');",
-        f"v.yaw = {flt(sign)} * (math.mod(v.s, 4) * 90 + ((v.s < 4) ? 1 : -1) * v.t * {flt(360 / CALIBRATION['turn_ticks'])});",
         f"v.ring = math.mod(v.t, {RING_TICKS}) / {RING_TICKS};",
         "v.att = q.equipped_item_is_attachable(0);",
         "v.cls = v.att ? 4 : q.property('starstone:style');",
     ]
     lines += [constant_line(var, key) for var, key in CONSTANT_KEYS]
+    # Billboard: every client turns the item to its own camera; v.face is the per-style offset. Settings 0-3 (magenta light)
+    # flicker, 4-7 (yellow) do not; the lit light (v.s % 4) is the bob phase. v.tp is the item time, wrapped within the clock.
+    # (Molang: a query that returns a non-number must not sit inside ||, hence v.att above and ternaries only.)
+    lines += [
+        "v.yaw = q.camera_rotation(1) - q.body_y_rotation + v.face;",
+        f"v.tp = math.mod(v.t + math.mod(v.s, 4) * {flt(m['phase_ticks'])}, {flt(clock)});",
+        f"v.bob = math.sin(v.tp * {flt(360 / m['bob_ticks'])}) * {flt(m['bob_amplitude'])};",
+        f"v.flick = (v.s < 4) ? (((math.mod(math.floor(v.tp), {m['flicker_every']}) == 0) || "
+        f"(math.mod(math.floor(v.tp + {m['flicker_offset']}), {m['flicker_gap']}) < {m['flicker_width']})) ? 1 : 0) : 0;",
+    ]
     return lines
 
 
@@ -321,9 +332,9 @@ def animations():
     ring_b = "math.mod(v.ring + 0.5, 1)"
     return {"format_version": "1.8.0", "animations": {
         "animation.starstone.hologram_pedestal.spin": {"loop": True, "bones": {
-            "spin": {"rotation": [0, "v.yaw", 0]},
+            "spin": {"rotation": [0, "v.yaw", 0], "position": [f"v.flick * {flt(CALIBRATION['motion']['flicker_shift'])}", "v.bob", 0]},
             "comp": {"position": ["v.fx * v.sz", "v.fy * v.sz", "v.fz * v.sz"]},
-            "holder": {"rotation": ["v.rx", "v.ry", 0], "scale": "v.sz"}}},
+            "holder": {"rotation": ["v.rx", "v.ry", 0], "scale": "v.sz * (1 - v.flick)"}}},
         "animation.starstone.hologram_pedestal.rings": {"loop": True, "bones": {
             "ring_a": {"position": [0, f"v.ring * {flt(RING_RISE)}", 0],
                        "scale": [f"1 + v.ring * {flt(RING_GROW)}", 1, f"1 + v.ring * {flt(RING_GROW)}"]},
@@ -570,11 +581,11 @@ def check(files):
     pre = client["minecraft:client_entity"]["description"]["scripts"]["pre_animation"]
     for var, key in CONSTANT_KEYS:
         assert sum(line.startswith(f"v.{var} = ") for line in pre) == 1, f"v.{var} must appear exactly once"
-    for prefix in ("v.ts = ", "v.yaw = ", "v.q = ", "v.step = ", "v.since = ", "v.lq = ", "v.t = "):
+    for prefix in ("v.ts = ", "v.yaw = ", "v.tp = ", "v.bob = ", "v.flick = ", "v.q = ", "v.step = ", "v.since = ", "v.lq = ", "v.t = "):
         assert sum(line.startswith(prefix) for line in pre) == 1, prefix
     for line in pre:
         var = line.split(" = ")[0]
-        if var in ("v.fx", "v.fy", "v.fz", "v.sz", "v.rx", "v.ry"):
+        if var in ("v.face", "v.fx", "v.fy", "v.fz", "v.sz", "v.rx", "v.ry"):
             body = re.sub(r"v\.cls == \d+", "", line.split(" = ", 1)[1])
             numbers = re.findall(r"-?\d+(?:\.\d+)?", body)
             assert numbers and all("." in n for n in numbers), f"{line}: every number needs a decimal point"

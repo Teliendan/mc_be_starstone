@@ -9,6 +9,11 @@
             0,
             "v.yaw",
             0
+          ],
+          "position": [
+            "v.flick * 0.6",
+            "v.bob",
+            0
           ]
         },
         "comp": {
@@ -24,7 +29,7 @@
             "v.ry",
             0
           ],
-          "scale": "v.sz"
+          "scale": "v.sz * (1 - v.flick)"
         }
       }
     },

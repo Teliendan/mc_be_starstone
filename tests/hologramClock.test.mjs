@@ -1,4 +1,4 @@
-// Hologram Pedestal spin clock (docs/DESIGN.md "Hologram Pedestal", the clock). q.time_stamp is a float32 tick count: above
+// Hologram Pedestal world clock (rings, bob, flicker) (docs/DESIGN.md "Hologram Pedestal", the clock). q.time_stamp is a float32 tick count: above
 // 2^24 ticks (about 9.7 days of play) it steps by 2, 4, 8... and a plain `time_stamp + frame_alpha` would stutter. The client
 // entity's pre_animation lines interpolate between steps. This test runs a float32 mirror of those exact lines over 60 fps
 // frames against 20 TPS ticks, for two entities created at different frames. DOCUMENTED/INFERRED, NOT YET CHECKED IN GAME.
@@ -61,6 +61,6 @@ for (const t0 of [1e6, 2 ** 24 + 5, 2 ** 25 + 3, 2 ** 27 + 11]) {
     if (t0 >= 2 ** 24) assert.ok(firstChangeB !== undefined && compared > 600, `t0=${t0}: the late entity caught up (${compared} frames compared)`);
 }
 
-// Seamless turn: the yaw formula uses t * 360/80, so t and t + 80 are the same angle.
-assert.equal(((16 * 4.5) % 360), ((96 * 4.5) % 360));
+// Seamless loop: the bob (one cycle per 40 ticks) and the rings (40 ticks) repeat inside the 80-tick clock.
+assert.equal(Math.sin(16 * 9 * Math.PI / 180).toFixed(9), Math.sin(96 * 9 * Math.PI / 180).toFixed(9));
 console.log('hologram clock ok');

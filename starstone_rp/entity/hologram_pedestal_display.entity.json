@@ -29,16 +29,20 @@
           "v.lq = v.q;",
           "v.t = (v.step == 1) ? v.q + q.frame_alpha : v.q + math.min(v.since, v.step);",
           "v.s = q.property('starstone:setting');",
-          "v.yaw = 1.0 * (math.mod(v.s, 4) * 90 + ((v.s < 4) ? 1 : -1) * v.t * 4.5);",
           "v.ring = math.mod(v.t, 40) / 40;",
           "v.att = q.equipped_item_is_attachable(0);",
           "v.cls = v.att ? 4 : q.property('starstone:style');",
+          "v.face = (v.cls == 0) ? 0.0 : ((v.cls == 2) ? 90.0 : ((v.cls == 4) ? 90.0 : 0.0));",
           "v.fx = (v.cls == 0) ? 4.06 : ((v.cls == 2) ? 0.12 : ((v.cls == 4) ? -0.23 : -2.09));",
           "v.fy = (v.cls == 0) ? 0.75 : ((v.cls == 2) ? -7.34 : ((v.cls == 4) ? -2.46 : -6.8));",
           "v.fz = (v.cls == 0) ? -3.99 : ((v.cls == 2) ? 2.58 : ((v.cls == 4) ? 2.26 : 1.78));",
           "v.sz = (v.cls == 0) ? 0.75 : ((v.cls == 2) ? 0.42 : ((v.cls == 4) ? 0.306 : 0.45));",
           "v.rx = (v.cls == 0) ? -20.0 : ((v.cls == 2) ? -80.0 : ((v.cls == 4) ? -80.0 : -80.0));",
-          "v.ry = (v.cls == 0) ? 135.0 : ((v.cls == 2) ? 0.0 : ((v.cls == 4) ? 0.0 : 0.0));"
+          "v.ry = (v.cls == 0) ? 135.0 : ((v.cls == 2) ? 0.0 : ((v.cls == 4) ? 0.0 : 0.0));",
+          "v.yaw = q.camera_rotation(1) - q.body_y_rotation + v.face;",
+          "v.tp = math.mod(v.t + math.mod(v.s, 4) * 10.0, 80.0);",
+          "v.bob = math.sin(v.tp * 9.0) * 1.2;",
+          "v.flick = (v.s < 4) ? (((math.mod(math.floor(v.tp), 37) == 0) || (math.mod(math.floor(v.tp + 11), 53) < 2)) ? 1 : 0) : 0;"
         ],
         "animate": [
           "spin",

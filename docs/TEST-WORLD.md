@@ -228,19 +228,24 @@ wrap), use / cycle / clear, power off and on, adoption without doubles, removal 
 3. It places only on a floor; clicking the side of a wall block places nothing, clicking the floor beside it places it there.
 4. Power it: a floor cable beside it, a Generator below it, a vertical Conduit end below it, a cable on the side of the block below it
    (the outer-edge wrap, D8); two networks joined through a pedestal.
-5. Hold an item and use the pedestal: a hologram of it spins above (beam D: disc and two rising rings). Use the same item: lights go
-   magenta N, E, S, W, then yellow N, E, S, W, and the action bar names the setting. Empty hand clears it. Sneak-use places a block
+5. Hold an item and use the pedestal: a hologram of it floats above (beam D: disc and two rising rings) and bobs up and down (one cycle per 2 s)
+   without circling. Use the same item: lights go magenta N, E, S, W, then yellow N, E, S, W, and the action bar names the setting
+   ("Float phase: north, flicker on" ... "Float phase: west, flicker off"). Magenta settings: the item blinks out and jitters sideways
+   for a tick or two at uneven moments; yellow settings: it never flickers. Two pedestals set to different lights bob out of step
+   (N and S move opposite) and do not blink together. Walk around one: the item faces you from every side, also for a second
+   player at the same time (sword, bow, shield, stick, trident included; none edge-on). Empty hand clears it. Sneak-use places a block
    against it. A sneak-placed torch or button does not attach to its top or sides (D3).
 6. Switch the power off: the hologram goes and the lens and lights go dark; on again: it returns with the same item and setting. Leave
    and re-join, fly 300 blocks away and back: one hologram, no doubles.
 7. Break it by hand, blow it up with TNT, push the block under it with a piston: the hologram vanishes at once each time.
 8. At night the item stays readable; with Vibrant Visuals off and on.
 9. Items: a block (stone, stairs), a flower, a torch, a lantern, an apple, a diamond sword, a bow, a trident, a shield, and an item from
-   another add-on. Expected (M2, 2026-12-04): stone and stairs stand upright and turn about their middle; lantern, torch and flower lie tipped over
-   (accepted); the spear may poke out of the cell; the crossbow lies flat; the shield turns about its handle (DESIGN.md "Hologram Pedestal").
+   another add-on. Expected (billboard, 2026-12-04): every item faces you, none circles (heads, torches, buttons and the shield stay on the axis); stone and stairs
+   stand upright; lantern, torch and flower lie tipped over (accepted); the spear may poke out of the cell; the crossbow lies flat
+   (DESIGN.md "Hologram Pedestal").
 10. Art: base sides, top and lens (dark off, bright on), the four lights on and off, the inventory icon (D4), the beam's brightness.
 11. Selection box feel (D2): clicking the floating item or the base both use the pedestal.
-12. Optional: a pedestal grid on the tablet (cost); a world older than 9.7 days of play for the spin clock (DESIGN.md "The spin clock").
+12. Optional: a pedestal grid on the tablet (cost); a world older than 9.7 days of play for the world clock (DESIGN.md "The world clock").
 
 ## Owner results
 

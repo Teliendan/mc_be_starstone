@@ -3,8 +3,8 @@
 // Hologram Pedestal (docs/DESIGN.md "Hologram Pedestal").
 //
 // - The block is a floor consumer powered by the Lamp rule (constants.js FIXED_MOUNT_FACE; nothing here touches the network).
-// - Use an item on it: its TYPE is stored (world dynamic property per pedestal) and a display entity shows it, spinning.
-//   The same item again cycles the 8 spin settings, an empty hand clears.
+// - Use an item on it: its TYPE is stored (world dynamic property per pedestal) and a display entity shows it: it faces each player, floats and may flicker.
+//   The same item again cycles the 8 settings (bob phase x flicker), an empty hand clears.
 // - The hologram exists only while powered; the stored type is remembered while off.
 // - The display is a transient entity (never saved). Lifecycle without any interval: the powered permutation's native tick
 //   (every 40 ticks) re-ensures it (chunk reload), the power writer calls deviceSwitched, and every removal path of the
@@ -28,16 +28,19 @@ export const SOUNDS = {
     clear: { id: "random.pop", volume: 0.6, pitch: 0.8 },
     cycle: { id: "random.click", volume: 0.6, pitch: 1.0 }
 };
-// D6 action bar: only the unpowered hint and the setting after a cycle (messages "pedestal.unpowered", "pedestal.setting.cw|ccw").
+// D6 action bar: only the unpowered hint and the setting after a cycle (messages "pedestal.unpowered", "pedestal.setting.flicker_on|flicker_off" with a "pedestal.side.*" label).
 
 // --- Pure rules (unit-tested) ---------------------------------------------------------------------------------------------
 
 export const SETTING_COUNT = 8;
 export const nextSetting = s => (s + 1) % SETTING_COUNT;
 
-// Settings 0-3 turn clockwise (magenta light), 4-7 counterclockwise (yellow light); the lit light is the start direction.
+// The lit light is the bob phase (north, east, south, west = 0, 90, 180, 270 degrees = 0, 10, 20, 30 ticks of the 40-tick bob);
+// settings 0-3 (magenta light) flicker, 4-7 (yellow light) do not. The matching client constants: tools/make_hologram_pedestal.py.
 export const litFace = s => ["north", "east", "south", "west"][s % 4];
-export const isClockwise = s => s < 4;
+export const hasFlicker = s => s < 4;
+// Literal keys (the localization scanner reads them): the compass name of the lit side, nested into the setting message.
+const sideLabel = s => [message("pedestal.side.north"), message("pedestal.side.east"), message("pedestal.side.south"), message("pedestal.side.west")][s % 4];
 
 export const storeKey = (dimId, l) => `starstone:pedestal:${dimId}|${l.x}|${l.y}|${l.z}`;
 export const displayTag = l => `starstone:pedestal@${l.x},${l.y},${l.z}`;
@@ -229,7 +232,7 @@ function onPlayerInteract({ block, dimension, player }) {
             if (display) display.setProperty("starstone:setting", setting);
             else ensureDisplay(dimension.getBlock(block.location));
             play(dimension, block.location, SOUNDS.cycle);
-            bar(player, message(isClockwise(setting) ? "pedestal.setting.cw" : "pedestal.setting.ccw", (setting % 4) * 90));
+            bar(player, message(hasFlicker(setting) ? "pedestal.setting.flicker_on" : "pedestal.setting.flicker_off", sideLabel(setting)));
         } else if (action === "unpowered") {
             bar(player, message("pedestal.unpowered"));
         }

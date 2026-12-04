@@ -40,7 +40,7 @@ extended by later features.
 | Hologram Pedestal: network by the Lamp rule (fixed mount face, descriptor, walk, break split, support, placement hook, pistons, chunk segments, outer-edge wrap, power-switch callback) | `hologram-pedestal-network` |
 | Hologram Pedestal: use, cycle, clear, power off and on, adoption without doubles, removal paths, stale key, unknown item, hold-style rule | `hologram-pedestal` |
 | Hologram Pedestal pack: 16 permutations, boxes, powered components, light, recipe, catalog position, display properties, client constants equal `tools/hologram_calibration.json`, geometry chain, names | `hologram-pedestal-pack` |
-| Hologram Pedestal spin clock: float32 mirror above 2^24 ticks, two entities in step (inferred, not checked in game) | `hologram-clock` |
+| Hologram Pedestal world clock (rings, bob, flicker): float32 mirror above 2^24 ticks, two entities in step (inferred, not checked in game) | `hologram-clock` |
 | Conduit Elbow: 12 bends and their textures, recipe and name; a Z route, side refusal, back contacts, cable arms, saved segments, piston identity; four-zone placement, centre fallback, click matching; the held-item hint | `conduit-elbow` |
 | Broken tests or a silently failed child process | the verifier runs the runner and fails on nonzero or timeout |
 

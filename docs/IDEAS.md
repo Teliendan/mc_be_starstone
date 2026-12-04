@@ -134,7 +134,7 @@ barrels are full cubes); a double chest reports all 54 slots; polling cost of 20
 ### Hologram Pedestal (owner idea; built 2026-12-04, in-game check pending)
 
 Decisions, design, probe history and the open-decision table: `DESIGN.md` "Hologram Pedestal". A vanilla glow item frame covers
-much of this; the pedestal's extra value is floating, spinning, switchable with power, and showing blocks in 3D. The
+much of this; the pedestal's extra value is floating, facing the viewer, switchable with power, and showing blocks in 3D. The
 automatic measuring station (milestone M2) is done (2026-12-04, game 1.26.65): fitted constants and the accepted limits for sprite-drawn
 blocks, long tools and the crossbow are in `DESIGN.md` "Hologram Pedestal".
 

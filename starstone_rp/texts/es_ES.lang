@@ -142,6 +142,10 @@ tile.starstone:hardlight_panel.name=Campo de fuerza
 tile.starstone:hologram_pedestal.name=Pedestal holográfico
 entity.starstone:hologram_pedestal_display.name=Holograma
 starstone.message.pedestal.unpowered=Necesita energía de Starstone
-starstone.message.pedestal.setting.cw=En sentido horario, empieza en %s°
-starstone.message.pedestal.setting.ccw=En sentido antihorario, empieza en %s°
 starstone.message.diagnose.pedestals=[Starstone] pedestales=%s hologramas=%s
+starstone.message.pedestal.setting.flicker_on=Fase de flotación: %s, parpadeo activado
+starstone.message.pedestal.setting.flicker_off=Fase de flotación: %s, parpadeo desactivado
+starstone.message.pedestal.side.north=norte
+starstone.message.pedestal.side.east=este
+starstone.message.pedestal.side.south=sur
+starstone.message.pedestal.side.west=oeste

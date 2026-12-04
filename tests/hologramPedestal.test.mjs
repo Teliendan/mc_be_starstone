@@ -5,7 +5,7 @@ import { fixture, mc, drain, worldProperties, renderRawMessage } from './runtime
 
 const props = worldProperties();
 const {
-    SETTING_COUNT, nextSetting, litFace, isClockwise, storeKey, displayTag, interactAction, TOOL_TAGS, STYLE_INDEX, styleOf,
+    SETTING_COUNT, nextSetting, litFace, hasFlicker, storeKey, displayTag, interactAction, TOOL_TAGS, STYLE_INDEX, styleOf,
     classifyItem, ensureDisplay, forget, deviceSwitched, pedestalStats, registerHologramPedestal, pedestalComponent, onComponent, SOUNDS
 } = await import('../starstone_bp/scripts/hologramPedestal.js');
 const { placementIndex } = await import('../starstone_bp/scripts/persistence.js');
@@ -16,7 +16,7 @@ const ID = 'starstone:hologram_pedestal', DISPLAY = 'starstone:hologram_pedestal
 assert.equal(SETTING_COUNT, 8);
 assert.deepEqual([0, 1, 2, 3, 4, 5, 6, 7].map(nextSetting), [1, 2, 3, 4, 5, 6, 7, 0], 'cycles 0..7..0');
 assert.deepEqual([0, 1, 2, 3, 4, 5, 6, 7].map(litFace), ['north', 'east', 'south', 'west', 'north', 'east', 'south', 'west']);
-assert.deepEqual([0, 3, 4, 7].map(isClockwise), [true, true, false, false]);
+assert.deepEqual([0, 1, 2, 3, 4, 5, 6, 7].map(hasFlicker), [true, true, true, true, false, false, false, false], 'magenta flickers, yellow does not');
 const l = { x: 3, y: 64, z: -2 };
 assert.equal(storeKey('minecraft:overworld', l), 'starstone:pedestal:minecraft:overworld|3|64|-2');
 assert.equal(displayTag(l), 'starstone:pedestal@3,64,-2');
@@ -117,11 +117,12 @@ for (let i = 1; i <= 8; i++) {
     assert.equal(displays().length, 1, 'still one display');
 }
 const bar = alex.bars[0], rendered = alex.bars.map(b => b.translate + ':' + (b.with?.rawtext[0]?.text ?? ''));
-assert.deepEqual(rendered.slice(0, 5), ['starstone.message.pedestal.setting.cw:90', 'starstone.message.pedestal.setting.cw:180',
-    'starstone.message.pedestal.setting.cw:270', 'starstone.message.pedestal.setting.ccw:0', 'starstone.message.pedestal.setting.ccw:90']);
+assert.deepEqual(rendered.slice(0, 5), ['starstone.message.pedestal.setting.flicker_on:', 'starstone.message.pedestal.setting.flicker_on:',
+    'starstone.message.pedestal.setting.flicker_on:', 'starstone.message.pedestal.setting.flicker_off:', 'starstone.message.pedestal.setting.flicker_off:']);
 assert.ok(bar.with.rawtext.length === 1 && alex.bars.length === 8);
-assert.deepEqual(alex.bars.slice(0, 5).map(renderRawMessage), ['Clockwise, starts at 90°', 'Clockwise, starts at 180°',
-    'Clockwise, starts at 270°', 'Counterclockwise, starts at 0°', 'Counterclockwise, starts at 90°'], 'the English texts resolve with their argument');
+assert.deepEqual(alex.bars.map(renderRawMessage), ['Float phase: east, flicker on', 'Float phase: south, flicker on',
+    'Float phase: west, flicker on', 'Float phase: north, flicker off', 'Float phase: east, flicker off', 'Float phase: south, flicker off',
+    'Float phase: west, flicker off', 'Float phase: north, flicker on'], 'the English texts resolve with their nested side label');
 assert.equal(f.dim.sounds.at(-1).id, SOUNDS.cycle.id);
 
 // a different item replaces the type and restyles (a block, then a tool)

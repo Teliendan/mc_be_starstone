@@ -143,6 +143,10 @@ tile.starstone:hardlight_panel.name=Champ de force
 tile.starstone:hologram_pedestal.name=Piédestal holographique
 entity.starstone:hologram_pedestal_display.name=Hologramme
 starstone.message.pedestal.unpowered=Nécessite de l’énergie Starstone
-starstone.message.pedestal.setting.cw=Sens horaire, départ à %s°
-starstone.message.pedestal.setting.ccw=Sens antihoraire, départ à %s°
 starstone.message.diagnose.pedestals=[Starstone] piédestaux=%s hologrammes=%s
+starstone.message.pedestal.setting.flicker_on=Phase de lévitation: %s, scintillement activé
+starstone.message.pedestal.setting.flicker_off=Phase de lévitation: %s, scintillement désactivé
+starstone.message.pedestal.side.north=nord
+starstone.message.pedestal.side.east=est
+starstone.message.pedestal.side.south=sud
+starstone.message.pedestal.side.west=ouest

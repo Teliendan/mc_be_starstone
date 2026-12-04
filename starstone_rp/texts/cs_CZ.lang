@@ -142,6 +142,10 @@ tile.starstone:hardlight_panel.name=Silové pole
 tile.starstone:hologram_pedestal.name=Holografický podstavec
 entity.starstone:hologram_pedestal_display.name=Hologram
 starstone.message.pedestal.unpowered=Potřebuje energii Starstone
-starstone.message.pedestal.setting.cw=Po směru hodinových ručiček, začíná na %s°
-starstone.message.pedestal.setting.ccw=Proti směru hodinových ručiček, začíná na %s°
 starstone.message.diagnose.pedestals=[Starstone] podstavce=%s hologramy=%s
+starstone.message.pedestal.setting.flicker_on=Fáze vznášení: %s, blikání zapnuto
+starstone.message.pedestal.setting.flicker_off=Fáze vznášení: %s, blikání vypnuto
+starstone.message.pedestal.side.north=sever
+starstone.message.pedestal.side.east=východ
+starstone.message.pedestal.side.south=jih
+starstone.message.pedestal.side.west=západ

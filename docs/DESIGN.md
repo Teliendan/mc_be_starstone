@@ -388,7 +388,7 @@ commit here.
 
 ## Hologram Pedestal (built 2026-12-04, Bedrock 1.26.65, Script API 2.11.0; in-game check pending)
 
-A low floor device that, while powered, floats a spinning hologram of an item **type** above itself. Generator
+A low floor device that, while powered, floats a hologram of an item **type** above itself; the item faces each viewer and bobs (no spin since 2026-12-04, see "Motion"). Generator
 `tools/make_hologram_pedestal.py` (constants `tools/hologram_calibration.json`), runtime `hologramPedestal.js`, tests
 `tests/hologramPedestal*.test.mjs`. Probe history (rounds 1 and 2, scratch `temp/hologram/`) is condensed at the end.
 
@@ -397,15 +397,36 @@ A low floor device that, while powered, floats a spinning hologram of an item **
 Ghost display (the type is shown, the item stays in the hand; nothing is stored or lost). A short base with the item in the
 upper part of its own cell, so it fits under ceilings. Power: the **Lamp rule**. Use an item on a powered pedestal to show
 its type, use the **same item** to cycle eight settings, use an **empty hand** to clear; sneak-use places blocks as on a chest.
-Only while powered: power off hides the hologram and **remembers** the type. Type only (no glint, name or damage). A slow spin
-on the world clock (one turn 80 ticks), eight settings: clockwise phase 0, 90, 180, 270, then counterclockwise 0..270 (an exact
-mirror). Four small lights on the base edge, one lit: its position is the start side, its colour the direction (magenta
-clockwise, yellow counterclockwise), dark when unpowered; no colours near Starstone blue, red or green. Light 7 when on, 0 off;
+Only while powered: power off hides the hologram and **remembers** the type. Type only (no glint, name or damage). Motion: see
+"Motion" below (the first design, a slow spin with eight clockwise/counterclockwise settings, was replaced 2026-12-04). Eight
+settings, four small lights on the base edge, one lit: its position (N, E, S, W) is the bob phase, its colour (magenta, yellow)
+the flicker (on, off); dark when unpowered; no colours near Starstone blue, red or green. Light 7 when on, 0 off;
 mined like the Lamp (0.3 s, explosion 0.3); immovable; recipe glass pane over Crystal over three smooth stone slabs, one
 pedestal. Beam **D**: emitter, glowing disc and two rising rings (additive). **No per-item tables**: nothing in the display
 logic is keyed by an item id. An item that cannot be classified may sit a little off-centre but always inside the cell.
 Rejected routes: a dropped item (pickup copies, despawn, hoppers, its own bob and clock), an armor stand or item frame, per-item
-attachables, a still mode, sizes, speeds, a bob.
+attachables, sizes, speeds. A still mode was never offered; the owner compared alternatives to the spin and chose the motion below.
+
+### Motion (owner decision 2026-12-04, game 1.26.65, seen in game in a look-only test build)
+
+The spin made many items circle: the hand transform draws each item off-centre by its own amount (the earlier "bone, blaze rod,
+stick, trident, bow circle" residuals). Replaced by:
+
+1. **Billboard, no spin.** Each client turns the item to its own camera: `v.yaw = q.camera_rotation(1) - q.body_y_rotation + v.face`,
+   with `v.face` per hold style (calibration key `face`): block 0, flat 0, tool 90, attachable 90 (without the 90 the sword, bow
+   and shield were edge-on; confirmed in game). No sign flip. Order trap: `v.face` needs `v.cls`, so the yaw line follows it.
+2. **Bob:** spin-bone position y = `sin(tp * 9) * 1.2` texels, one cycle per 40 ticks (`motion` in the calibration file).
+3. **Flicker:** for 1-2 ticks at uneven moments (`tp` mod 37 = 0, or `tp + 11` mod 53 < 2) the holder scale is `v.sz * (1 - v.flick)`
+   (item hidden) and the spin bone shifts 0.6 texel in x. `tp = mod(v.t + phase, 80)` is the item time, so pedestals with
+   different phases do not blink together (the 37/53 pattern has a seam at the 80-tick wrap; it is uneven anyway).
+4. **Settings** (block states, lights and cycling unchanged): light position N, E, S, W = bob phase 0, 90, 180, 270 degrees
+   (0, 10, 20, 30 ticks); colour = flicker: magenta (settings 0-3) on, yellow (4-7) off. Default setting 0 = phase 0, flicker on.
+   Action bar after a cycle: "Float phase: <side>, flicker on|off" (`pedestal.setting.flicker_on|off`, nested `pedestal.side.*`).
+5. The fitted hold constants, the beam and the rings stay.
+
+Molang trap (game 1.26.65): `q.equipped_item_is_attachable(0)` inside `||` is a Content Log error ("Logical Or '||' expressions
+may only contain query functions that return numbers"); read it into `v.att` first and use ternaries. The pack test fails on any
+`q.` call inside an `||` line.
 
 ### Open decisions (planner's recommendation is built; the owner may change any with one edit)
 
@@ -459,14 +480,14 @@ All hold-style compensation lives in `tools/hologram_calibration.json` and is ba
 `v.cls` (0 block, 1 flat, 2 tool, 3 reserved for a sprite class, 4 attachable, chosen on the client by
 `q.equipped_item_is_attachable(0)`; every unlisted index falls back to flat). The entity has two int properties only
 (`starstone:setting`, `starstone:style`): no per-entity float traffic. **Contract:** the generator writes each constant as its
-own `pre_animation` line beginning exactly `v.fx = `, `v.fy = `, `v.fz = `, `v.sz = `, `v.rx = `, `v.ry = `, `v.yaw = ` and
+own `pre_animation` line beginning exactly `v.face = `, `v.fx = `, `v.fy = `, `v.fz = `, `v.sz = `, `v.rx = `, `v.ry = `, `v.yaw = ` and
 `v.ts = `, so a scratch build can rewrite those lines to read entity properties. Values per unit of size in the animation frame
 at setting 0 (+x east, +z north): block fix (4.06, 0.75, -3.99) size 0.75 rot (-20, 135); flat (-2.09, -6.8, 1.78) size 0.45 rot
 (-80, 0); tool (0.12, -7.34, 2.58) size 0.42 rot (-80, 0); attachable (-0.23, -2.46, 2.26) size 0.306 rot (-80, 0)
-(fitted by the measuring station run 1, 2026-12-04, game 1.26.65; attachable size lowered so the trident stays in the cell). Rig: `spin` (yaw) > `comp`
+(fitted by the measuring station run 1, 2026-12-04, game 1.26.65; attachable size lowered so the trident stays in the cell). Rig: `spin` (billboard yaw, bob and flicker shift) > `comp`
 (position = fix x size) > `holder` (rotation, scale = size) > `rightItem`, all pivoted at the item centre (y 10.25).
 
-### The spin clock (documented/inferred, NOT yet checked in game)
+### The world clock (rings, bob and flicker; documented/inferred, NOT yet checked in game)
 
 `q.time_stamp` is a float32 tick count: exact below 2^24 ticks (about 9.7 days of play), then it steps by 2, 4, ... A plain
 `time_stamp + frame_alpha` would stutter. The entity's lines interpolate between steps: below 2^24 the result is exactly
@@ -485,15 +506,15 @@ Chosen from the item itself, never from its id: a block item (`BlockTypes.get`) 
 (bow, crossbow, trident, shield, spyglass and other add-ons') are told apart on the client. No API exposes the collision or render
 shape, "drawn as a sprite" or `hand_equipped` to scripts (d.ts 2.11.0, checked 2026-12-04). Known residuals (players see them as
 slightly off): lantern, poppy and torch lie almost flat and above the centre (block items drawn as sprites), bone, blaze rod,
-stick and trident circle by about 0.5 px, bow and crossbow circle (the crossbow lies flat), spyglass sits above the centre, the
-shield turns about its handle, a spear may reach out of the cell (residuals before M2; see the result below).
+stick and trident sat off-centre by about 0.5 px (visible only as a circle while spinning; gone with the billboard), the crossbow
+lies flat, spyglass sits above the centre, a spear may reach out of the cell (see the result below).
 
 **M2 result and owner decisions (2026-12-04, game 1.26.65).** The measuring station measured every style and fitted the
 constants above: 3D blocks centre within about 0.1 px; flat items, tools and attachables are recentred by the fitted fixes.
 
 | Topic | Decision / limit |
 |---|---|
-| Sprite-drawn block items | Block items keep the upright block angle. Those the game draws as flat sprites (lantern, torch, flowers, doors, ladder, bell, hopper, cauldron, cake, candle, chain, rails...) lie tipped over under it. No Script API predicate separates them from 3D blocks (best rule: 24 of 79 wrong); one shared tipped angle (rx -60..-80) makes sprites stand but solid cubes tumble while spinning, so the owner chose upright cubes. No sprite class (index 3 stays reserved). No list of vanilla sprite-drawn block ids either (owner, 2026-12-04): it would make vanilla and other add-ons' items (e.g. Lothlorien's) look different and need a station run after every game update; the same rule for every add-on wins |
+| Sprite-drawn block items | Block items keep the upright block angle. Those the game draws as flat sprites (lantern, torch, flowers, doors, ladder, bell, hopper, cauldron, cake, candle, chain, rails...) lie tipped over under it. No Script API predicate separates them from 3D blocks (best rule: 24 of 79 wrong); one shared tipped angle (rx -60..-80) makes sprites stand but solid cubes tumble (they were spinning then), so the owner chose upright cubes. No sprite class (index 3 stays reserved). No list of vanilla sprite-drawn block ids either (owner, 2026-12-04): it would make vanilla and other add-ons' items (e.g. Lothlorien's) look different and need a station run after every game update; the same rule for every add-on wins |
 | Long tools | The spear (and other long hand-held tools) may poke out of the cell under the tool style (iron spear sweeps y 3.9..19.6 texels, cell 0..16); accepted instead of shrinking all tools |
 | Crossbow | Lies flat in every style (engine model); unchanged |
 
@@ -506,7 +527,7 @@ All art verdicts are "to check" (GRAPHICS.md).
 
 ### Probe history (owner in game, Bedrock 1.26.65, scratch `temp/hologram/`)
 
-- Round 1 (2026-12-03): set, clear, cycle, lights, spin direction (`sign = 1`), power off and on, sneak placing, rejoin, 300
+- Round 1 (2026-12-03): set, clear, cycle, lights, the spin (replaced 2026-12-04 by the billboard), power off and on, sneak placing, rejoin, 300
   blocks away and back (no doubles), break and TNT removal all worked; 30 pedestals did not change the tick meter (PC; the tablet
   was not run). First load failed on a `float` property with an integer default (the engine drops all properties; recorded in
   `bedrock-mobs` anatomy.md). Problems found: the item orbits the axis (the hand transform offsets it), sizes differ per hold

@@ -15,6 +15,6 @@
 - Hologram Pedestal: **built 2026-12-04** (design [DESIGN.md](DESIGN.md) "Hologram Pedestal", owner checks in [TEST-WORLD.md](TEST-WORLD.md),
   nine open owner decisions D1-D9 answered by their defaults until the owner says otherwise). **M2 done 2026-12-04** (measuring station, fitted constants
   and owner decisions in DESIGN.md "Hologram Pedestal"; sprite-drawn blocks lie tipped, accepted). Still open: a tablet cost run of a
-  pedestal grid; the spin clock past 2^24 ticks.
+  pedestal grid; the world clock past 2^24 ticks.
 - Non-trap device ideas, owner triage 2026-11-30: [IDEAS.md](IDEAS.md) (build: Hardlight Panel, Glow Glass,
   Sorter, Elytra Launch Pad, Fill Gauge, Hologram Pedestal; maybe: Keycard Reader; later: Mob Sensor, teleports).
