@@ -1,6 +1,6 @@
 // hologramPedestal.js
 //
-// Starstone Hologram Pedestal (docs/DESIGN.md "Hologram Pedestal").
+// Hologram Pedestal (docs/DESIGN.md "Hologram Pedestal").
 //
 // - The block is a floor consumer powered by the Lamp rule (constants.js FIXED_MOUNT_FACE; nothing here touches the network).
 // - Use an item on it: its TYPE is stored (world dynamic property per pedestal) and a display entity shows it, spinning.

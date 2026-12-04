@@ -8,7 +8,7 @@
       "evidence": [
         {
           "path": "docs/DESIGN.md",
-          "sha256": "aacc02284d0fbd8d908032fc37a95ae2d0d571116f9e13a71c97d1c96e1164c3"
+          "sha256": "20227116f93c009406c686a8ce973a2b0a8a6e87f96817b0c11f070eeb0692f7"
         },
         {
           "path": "docs/SURVIVAL.md",
@@ -169,7 +169,7 @@
       "evidence": [
         {
           "path": "docs/DESIGN.md",
-          "sha256": "aacc02284d0fbd8d908032fc37a95ae2d0d571116f9e13a71c97d1c96e1164c3"
+          "sha256": "20227116f93c009406c686a8ce973a2b0a8a6e87f96817b0c11f070eeb0692f7"
         },
         {
           "path": "docs/SURVIVAL.md",
@@ -215,7 +215,7 @@
       "evidence": [
         {
           "path": "docs/DESIGN.md",
-          "sha256": "aacc02284d0fbd8d908032fc37a95ae2d0d571116f9e13a71c97d1c96e1164c3"
+          "sha256": "20227116f93c009406c686a8ce973a2b0a8a6e87f96817b0c11f070eeb0692f7"
         },
         {
           "path": "docs/SURVIVAL.md",
@@ -261,7 +261,7 @@
       "evidence": [
         {
           "path": "docs/DESIGN.md",
-          "sha256": "aacc02284d0fbd8d908032fc37a95ae2d0d571116f9e13a71c97d1c96e1164c3"
+          "sha256": "20227116f93c009406c686a8ce973a2b0a8a6e87f96817b0c11f070eeb0692f7"
         },
         {
           "path": "docs/SURVIVAL.md",
@@ -303,7 +303,7 @@
       "evidence": [
         {
           "path": "docs/DESIGN.md",
-          "sha256": "aacc02284d0fbd8d908032fc37a95ae2d0d571116f9e13a71c97d1c96e1164c3"
+          "sha256": "20227116f93c009406c686a8ce973a2b0a8a6e87f96817b0c11f070eeb0692f7"
         },
         {
           "path": "docs/SURVIVAL.md",
@@ -345,7 +345,7 @@
       "evidence": [
         {
           "path": "docs/DESIGN.md",
-          "sha256": "aacc02284d0fbd8d908032fc37a95ae2d0d571116f9e13a71c97d1c96e1164c3"
+          "sha256": "20227116f93c009406c686a8ce973a2b0a8a6e87f96817b0c11f070eeb0692f7"
         },
         {
           "path": "docs/SURVIVAL.md",
@@ -387,7 +387,7 @@
       "evidence": [
         {
           "path": "docs/DESIGN.md",
-          "sha256": "aacc02284d0fbd8d908032fc37a95ae2d0d571116f9e13a71c97d1c96e1164c3"
+          "sha256": "20227116f93c009406c686a8ce973a2b0a8a6e87f96817b0c11f070eeb0692f7"
         },
         {
           "path": "docs/SURVIVAL.md",
@@ -433,7 +433,7 @@
       "evidence": [
         {
           "path": "docs/DESIGN.md",
-          "sha256": "aacc02284d0fbd8d908032fc37a95ae2d0d571116f9e13a71c97d1c96e1164c3"
+          "sha256": "20227116f93c009406c686a8ce973a2b0a8a6e87f96817b0c11f070eeb0692f7"
         },
         {
           "path": "docs/SURVIVAL.md",
@@ -458,7 +458,7 @@
       ],
       "id": "starstone:hardlight_panel",
       "kind": "block",
-      "name": "Starstone Force Field",
+      "name": "Force Field",
       "nativeIds": [
         "starstone:hardlight_panel"
       ],
@@ -483,7 +483,7 @@
       "evidence": [
         {
           "path": "docs/DESIGN.md",
-          "sha256": "aacc02284d0fbd8d908032fc37a95ae2d0d571116f9e13a71c97d1c96e1164c3"
+          "sha256": "20227116f93c009406c686a8ce973a2b0a8a6e87f96817b0c11f070eeb0692f7"
         },
         {
           "path": "docs/SURVIVAL.md",
@@ -508,7 +508,7 @@
       ],
       "id": "starstone:hologram_pedestal",
       "kind": "block",
-      "name": "Starstone Hologram Pedestal",
+      "name": "Hologram Pedestal",
       "nativeIds": [
         "starstone:hologram_pedestal",
         "starstone:hologram_pedestal_display"
@@ -613,7 +613,7 @@
       "evidence": [
         {
           "path": "docs/DESIGN.md",
-          "sha256": "aacc02284d0fbd8d908032fc37a95ae2d0d571116f9e13a71c97d1c96e1164c3"
+          "sha256": "20227116f93c009406c686a8ce973a2b0a8a6e87f96817b0c11f070eeb0692f7"
         },
         {
           "path": "docs/SURVIVAL.md",
@@ -654,7 +654,7 @@
       "evidence": [
         {
           "path": "docs/DESIGN.md",
-          "sha256": "aacc02284d0fbd8d908032fc37a95ae2d0d571116f9e13a71c97d1c96e1164c3"
+          "sha256": "20227116f93c009406c686a8ce973a2b0a8a6e87f96817b0c11f070eeb0692f7"
         },
         {
           "path": "docs/SURVIVAL.md",
@@ -695,7 +695,7 @@
       "evidence": [
         {
           "path": "docs/DESIGN.md",
-          "sha256": "aacc02284d0fbd8d908032fc37a95ae2d0d571116f9e13a71c97d1c96e1164c3"
+          "sha256": "20227116f93c009406c686a8ce973a2b0a8a6e87f96817b0c11f070eeb0692f7"
         },
         {
           "path": "docs/SURVIVAL.md",
@@ -720,7 +720,7 @@
       ],
       "id": "starstone:spike_trap",
       "kind": "block",
-      "name": "Starstone Spike Trap",
+      "name": "Spike Trap",
       "nativeIds": [
         "starstone:spike_trap",
         "starstone:spike_trap_display"
@@ -746,7 +746,7 @@
       "evidence": [
         {
           "path": "docs/DESIGN.md",
-          "sha256": "aacc02284d0fbd8d908032fc37a95ae2d0d571116f9e13a71c97d1c96e1164c3"
+          "sha256": "20227116f93c009406c686a8ce973a2b0a8a6e87f96817b0c11f070eeb0692f7"
         },
         {
           "path": "docs/SURVIVAL.md",
@@ -775,7 +775,7 @@
       ],
       "id": "starstone:flame_jet",
       "kind": "block",
-      "name": "Starstone Flame Jet",
+      "name": "Flame Jet",
       "nativeIds": [
         "starstone:flame_jet"
       ],

@@ -206,7 +206,7 @@ Neon letters, clean Content Log (change of 2026-12-03, [NEON-LETTERS.md](NEON-LE
     (`/testfor @e[type=starstone:spike_trap_display]` counts them). Leave and re-enter: still works.
 30. A piston does not move the trap. No Content Log warnings while traps run.
 
-## Starstone Force Field (`hardlight_panel`, built 2026-12-02, Bedrock 1.26.65)
+## Force Field (`hardlight_panel`, built 2026-12-02, Bedrock 1.26.65)
 
 The former items 31-49 are settled by the suites `hardlight-panel`, `hardlight-panel-chunks`, `hardlight-panel-budget`
 and `diagnostics` and by the probe (DESIGN.md "Hardlight Panel", "Probe results"); what still needs the game is in
@@ -222,7 +222,7 @@ wrap), use / cycle / clear, power off and on, adoption without doubles, removal 
 1. The Content Log has no Starstone warning or error (watch for `hologram_pedestal` and any property line: a rejected entity property
    would show here).
 2. Craft it (glass pane over a Crystal over three smooth stone slabs): it is in Creative at the end of "Starstone Devices" (D5), named
-   "Starstone Hologram Pedestal" (D1).
+   "Hologram Pedestal" (D1).
 3. It places only on a floor; clicking the side of a wall block places nothing, clicking the floor beside it places it there.
 4. Power it: a floor cable beside it, a Generator below it, a vertical Conduit end below it, a cable on the side of the block below it
    (the outer-edge wrap, D8); two networks joined through a pedestal.

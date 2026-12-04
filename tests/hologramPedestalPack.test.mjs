@@ -151,7 +151,7 @@ assert.deepEqual(Object.keys(animations).sort(), ['animation.starstone.hologram_
 
 // Names
 const lang = fs.readFileSync(`${rp}/texts/en_US.lang`, 'utf8');
-assert.match(lang, /^tile\.starstone:hologram_pedestal\.name=Starstone Hologram Pedestal$/m);
+assert.match(lang, /^tile\.starstone:hologram_pedestal\.name=Hologram Pedestal$/m);
 assert.match(lang, /^entity\.starstone:hologram_pedestal_display\.name=Hologram$/m);
 for (const key of ['pedestal.unpowered', 'pedestal.setting.cw', 'pedestal.setting.ccw', 'diagnose.pedestals']) assert.match(lang, new RegExp(`^starstone\\.message\\.${key.replace(/\./g, '\\.')}=`, 'm'), key);
 console.log('hologram pedestal pack ok');

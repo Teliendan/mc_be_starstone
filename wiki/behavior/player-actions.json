@@ -3,7 +3,7 @@
     "evidence": [
       {
         "path": "docs/DESIGN.md",
-        "sha256": "aacc02284d0fbd8d908032fc37a95ae2d0d571116f9e13a71c97d1c96e1164c3"
+        "sha256": "20227116f93c009406c686a8ce973a2b0a8a6e87f96817b0c11f070eeb0692f7"
       },
       {
         "path": "docs/SURVIVAL.md",
@@ -87,7 +87,7 @@
     "evidence": [
       {
         "path": "docs/DESIGN.md",
-        "sha256": "aacc02284d0fbd8d908032fc37a95ae2d0d571116f9e13a71c97d1c96e1164c3"
+        "sha256": "20227116f93c009406c686a8ce973a2b0a8a6e87f96817b0c11f070eeb0692f7"
       },
       {
         "path": "docs/SURVIVAL.md",
@@ -114,7 +114,7 @@
     "evidence": [
       {
         "path": "docs/DESIGN.md",
-        "sha256": "aacc02284d0fbd8d908032fc37a95ae2d0d571116f9e13a71c97d1c96e1164c3"
+        "sha256": "20227116f93c009406c686a8ce973a2b0a8a6e87f96817b0c11f070eeb0692f7"
       },
       {
         "path": "docs/SURVIVAL.md",
@@ -137,7 +137,7 @@
     "evidence": [
       {
         "path": "docs/DESIGN.md",
-        "sha256": "aacc02284d0fbd8d908032fc37a95ae2d0d571116f9e13a71c97d1c96e1164c3"
+        "sha256": "20227116f93c009406c686a8ce973a2b0a8a6e87f96817b0c11f070eeb0692f7"
       },
       {
         "path": "docs/SURVIVAL.md",
@@ -168,7 +168,7 @@
     "evidence": [
       {
         "path": "docs/DESIGN.md",
-        "sha256": "aacc02284d0fbd8d908032fc37a95ae2d0d571116f9e13a71c97d1c96e1164c3"
+        "sha256": "20227116f93c009406c686a8ce973a2b0a8a6e87f96817b0c11f070eeb0692f7"
       },
       {
         "path": "starstone_bp/blocks/conduit_elbow.json",
@@ -191,7 +191,7 @@
     "evidence": [
       {
         "path": "docs/DESIGN.md",
-        "sha256": "aacc02284d0fbd8d908032fc37a95ae2d0d571116f9e13a71c97d1c96e1164c3"
+        "sha256": "20227116f93c009406c686a8ce973a2b0a8a6e87f96817b0c11f070eeb0692f7"
       },
       {
         "path": "docs/SURVIVAL.md",
@@ -216,13 +216,13 @@
     ],
     "featureId": "starstone:generator",
     "id": "starstone:generator/use",
-    "text": "A power source that needs no fuel. A new generator starts switched on; use it to switch it off and on. Redstone switches it too, like a copper bulb: each new redstone signal flips it, so one button press turns it off and the next turns it on again, and a lever flips it each time you switch the lever on. Placing it next to a redstone signal that is already on does not flip it. Cables and parts touching any of its six faces connect to it, and so do parts around its outside edges, such as a cable on the side of the block it stands on. While it is on, its whole network has power. The player who switches a generator on by hand, or places it, gets the experience from mobs killed by Starstone Spike Traps on its network; a generator switched on by redstone counts for nobody."
+    "text": "A power source that needs no fuel. A new generator starts switched on; use it to switch it off and on. Redstone switches it too, like a copper bulb: each new redstone signal flips it, so one button press turns it off and the next turns it on again, and a lever flips it each time you switch the lever on. Placing it next to a redstone signal that is already on does not flip it. Cables and parts touching any of its six faces connect to it, and so do parts around its outside edges, such as a cable on the side of the block it stands on. While it is on, its whole network has power. The player who switches a generator on by hand, or places it, gets the experience from mobs killed by Spike Traps on its network; a generator switched on by redstone counts for nobody."
   },
   {
     "evidence": [
       {
         "path": "docs/DESIGN.md",
-        "sha256": "aacc02284d0fbd8d908032fc37a95ae2d0d571116f9e13a71c97d1c96e1164c3"
+        "sha256": "20227116f93c009406c686a8ce973a2b0a8a6e87f96817b0c11f070eeb0692f7"
       },
       {
         "path": "docs/SURVIVAL.md",
@@ -275,7 +275,7 @@
     "evidence": [
       {
         "path": "docs/DESIGN.md",
-        "sha256": "aacc02284d0fbd8d908032fc37a95ae2d0d571116f9e13a71c97d1c96e1164c3"
+        "sha256": "20227116f93c009406c686a8ce973a2b0a8a6e87f96817b0c11f070eeb0692f7"
       },
       {
         "path": "docs/SURVIVAL.md",
@@ -302,7 +302,7 @@
     "evidence": [
       {
         "path": "docs/DESIGN.md",
-        "sha256": "aacc02284d0fbd8d908032fc37a95ae2d0d571116f9e13a71c97d1c96e1164c3"
+        "sha256": "20227116f93c009406c686a8ce973a2b0a8a6e87f96817b0c11f070eeb0692f7"
       },
       {
         "path": "docs/SURVIVAL.md",
@@ -376,7 +376,7 @@
     ],
     "featureId": "starstone:network",
     "id": "starstone:network/check-connections",
-    "text": "If a lamp stays dark, first check that a generator is on or a Starstone Redstone Input is getting a redstone signal. Then follow the line from the source: each part needs the block behind it and must meet the next part on the same surface, around an outside edge or through a Starstone Inner Corner. A Starstone Conduit connects only at its two ends, not its sides: run the cable into an end, or break the conduit and place it again from where its end should point. A Starstone Conduit Elbow connects only at its two round ends. A Starstone Spike Trap or Flame Jet connects only through the round port on its back. A Starstone Bridge keeps its two lines apart, so follow the powered line straight across."
+    "text": "If a lamp stays dark, first check that a generator is on or a Starstone Redstone Input is getting a redstone signal. Then follow the line from the source: each part needs the block behind it and must meet the next part on the same surface, around an outside edge or through a Starstone Inner Corner. A Starstone Conduit connects only at its two ends, not its sides: run the cable into an end, or break the conduit and place it again from where its end should point. A Starstone Conduit Elbow connects only at its two round ends. A Spike Trap or Flame Jet connects only through the round port on its back. A Starstone Bridge keeps its two lines apart, so follow the powered line straight across."
   },
   {
     "evidence": [
@@ -517,7 +517,7 @@
     "evidence": [
       {
         "path": "docs/DESIGN.md",
-        "sha256": "aacc02284d0fbd8d908032fc37a95ae2d0d571116f9e13a71c97d1c96e1164c3"
+        "sha256": "20227116f93c009406c686a8ce973a2b0a8a6e87f96817b0c11f070eeb0692f7"
       },
       {
         "path": "docs/SURVIVAL.md",
@@ -548,7 +548,7 @@
     "evidence": [
       {
         "path": "docs/DESIGN.md",
-        "sha256": "aacc02284d0fbd8d908032fc37a95ae2d0d571116f9e13a71c97d1c96e1164c3"
+        "sha256": "20227116f93c009406c686a8ce973a2b0a8a6e87f96817b0c11f070eeb0692f7"
       },
       {
         "path": "docs/SURVIVAL.md",
@@ -579,7 +579,7 @@
     "evidence": [
       {
         "path": "docs/DESIGN.md",
-        "sha256": "aacc02284d0fbd8d908032fc37a95ae2d0d571116f9e13a71c97d1c96e1164c3"
+        "sha256": "20227116f93c009406c686a8ce973a2b0a8a6e87f96817b0c11f070eeb0692f7"
       },
       {
         "path": "docs/SURVIVAL.md",
@@ -610,7 +610,7 @@
     "evidence": [
       {
         "path": "docs/DESIGN.md",
-        "sha256": "aacc02284d0fbd8d908032fc37a95ae2d0d571116f9e13a71c97d1c96e1164c3"
+        "sha256": "20227116f93c009406c686a8ce973a2b0a8a6e87f96817b0c11f070eeb0692f7"
       },
       {
         "path": "docs/SURVIVAL.md",
@@ -641,7 +641,7 @@
     "evidence": [
       {
         "path": "docs/DESIGN.md",
-        "sha256": "aacc02284d0fbd8d908032fc37a95ae2d0d571116f9e13a71c97d1c96e1164c3"
+        "sha256": "20227116f93c009406c686a8ce973a2b0a8a6e87f96817b0c11f070eeb0692f7"
       },
       {
         "path": "docs/SURVIVAL.md",
@@ -670,13 +670,13 @@
     ],
     "featureId": "starstone:flame_jet",
     "id": "starstone:flame_jet/use",
-    "text": "A trap block that shoots a jet of fire up to two blocks out of one face. Like a piston, the nozzle face points toward you when you place it, upward if you stand right above it and downward if you stand right below it. Its back, opposite the nozzle, shows a round port, so you can tell which way it points. It needs no block behind it. It takes power only through that back port, exactly as the Starstone Spike Trap does, and never passes power on. While its network has power it fires on a steady beat, and it stops when the power goes off. Each burst deals {{starstone:flame_jet/damage}} damage and sets on fire for {{starstone:flame_jet/fire}} seconds every mob and player in the flame, including you, other players, pets and villagers. Mobs that cannot burn, such as blazes and striders, and anyone with Fire Resistance take no harm. Flame Jets and Spike Traps aimed at the same space hit together as one stronger blow."
+    "text": "A trap block that shoots a jet of fire up to two blocks out of one face. Like a piston, the nozzle face points toward you when you place it, upward if you stand right above it and downward if you stand right below it. Its back, opposite the nozzle, shows a round port, so you can tell which way it points. It needs no block behind it. It takes power only through that back port, exactly as the Spike Trap does, and never passes power on. While its network has power it fires on a steady beat, and it stops when the power goes off. Each burst deals {{starstone:flame_jet/damage}} damage and sets on fire for {{starstone:flame_jet/fire}} seconds every mob and player in the flame, including you, other players, pets and villagers. Mobs that cannot burn, such as blazes and striders, and anyone with Fire Resistance take no harm. Flame Jets and Spike Traps aimed at the same space hit together as one stronger blow."
   },
   {
     "evidence": [
       {
         "path": "docs/DESIGN.md",
-        "sha256": "aacc02284d0fbd8d908032fc37a95ae2d0d571116f9e13a71c97d1c96e1164c3"
+        "sha256": "20227116f93c009406c686a8ce973a2b0a8a6e87f96817b0c11f070eeb0692f7"
       },
       {
         "path": "docs/SURVIVAL.md",
@@ -705,13 +705,13 @@
     ],
     "featureId": "starstone:flame_jet",
     "id": "starstone:flame_jet/settings",
-    "text": "Use any face of the jet except the nozzle face to change its setting, exactly as on the Starstone Spike Trap: three speeds, one burst every {{starstone:spike_trap/quick}}, {{starstone:spike_trap/normal}} or {{starstone:spike_trap/slow}} seconds, in two timings, magenta and yellow, shown by the same corner lights. Jets and traps with the same setting fire together. Sneak to place blocks against the jet instead."
+    "text": "Use any face of the jet except the nozzle face to change its setting, exactly as on the Spike Trap: three speeds, one burst every {{starstone:spike_trap/quick}}, {{starstone:spike_trap/normal}} or {{starstone:spike_trap/slow}} seconds, in two timings, magenta and yellow, shown by the same corner lights. Jets and traps with the same setting fire together. Sneak to place blocks against the jet instead."
   },
   {
     "evidence": [
       {
         "path": "docs/DESIGN.md",
-        "sha256": "aacc02284d0fbd8d908032fc37a95ae2d0d571116f9e13a71c97d1c96e1164c3"
+        "sha256": "20227116f93c009406c686a8ce973a2b0a8a6e87f96817b0c11f070eeb0692f7"
       },
       {
         "path": "docs/SURVIVAL.md",
@@ -746,7 +746,7 @@
     "evidence": [
       {
         "path": "docs/DESIGN.md",
-        "sha256": "aacc02284d0fbd8d908032fc37a95ae2d0d571116f9e13a71c97d1c96e1164c3"
+        "sha256": "20227116f93c009406c686a8ce973a2b0a8a6e87f96817b0c11f070eeb0692f7"
       },
       {
         "path": "docs/SURVIVAL.md",
@@ -775,7 +775,7 @@
     ],
     "featureId": "starstone:flame_jet",
     "id": "starstone:flame_jet/experience",
-    "text": "Kills count as for the Starstone Spike Trap: when a Starstone Generator powers the network, mobs drop experience and the loot only a player kill gives, for the player who last switched on a generator that is still on in that network, while that player is online. Mobs that burn to death drop cooked meat."
+    "text": "Kills count as for the Spike Trap: when a Starstone Generator powers the network, mobs drop experience and the loot only a player kill gives, for the player who last switched on a generator that is still on in that network, while that player is online. Mobs that burn to death drop cooked meat."
   },
   {
     "evidence": [
@@ -835,7 +835,7 @@
     "evidence": [
       {
         "path": "docs/DESIGN.md",
-        "sha256": "aacc02284d0fbd8d908032fc37a95ae2d0d571116f9e13a71c97d1c96e1164c3"
+        "sha256": "20227116f93c009406c686a8ce973a2b0a8a6e87f96817b0c11f070eeb0692f7"
       },
       {
         "path": "docs/SURVIVAL.md",
@@ -858,7 +858,7 @@
     "evidence": [
       {
         "path": "docs/DESIGN.md",
-        "sha256": "aacc02284d0fbd8d908032fc37a95ae2d0d571116f9e13a71c97d1c96e1164c3"
+        "sha256": "20227116f93c009406c686a8ce973a2b0a8a6e87f96817b0c11f070eeb0692f7"
       },
       {
         "path": "docs/SURVIVAL.md",
@@ -885,7 +885,7 @@
     "evidence": [
       {
         "path": "docs/DESIGN.md",
-        "sha256": "aacc02284d0fbd8d908032fc37a95ae2d0d571116f9e13a71c97d1c96e1164c3"
+        "sha256": "20227116f93c009406c686a8ce973a2b0a8a6e87f96817b0c11f070eeb0692f7"
       },
       {
         "path": "docs/SURVIVAL.md",
@@ -908,7 +908,7 @@
     "evidence": [
       {
         "path": "docs/DESIGN.md",
-        "sha256": "aacc02284d0fbd8d908032fc37a95ae2d0d571116f9e13a71c97d1c96e1164c3"
+        "sha256": "20227116f93c009406c686a8ce973a2b0a8a6e87f96817b0c11f070eeb0692f7"
       },
       {
         "path": "docs/SURVIVAL.md",
@@ -931,7 +931,7 @@
     "evidence": [
       {
         "path": "docs/DESIGN.md",
-        "sha256": "aacc02284d0fbd8d908032fc37a95ae2d0d571116f9e13a71c97d1c96e1164c3"
+        "sha256": "20227116f93c009406c686a8ce973a2b0a8a6e87f96817b0c11f070eeb0692f7"
       },
       {
         "path": "docs/SURVIVAL.md",
@@ -947,7 +947,7 @@
       },
       {
         "path": "starstone_bp/scripts/hologramPedestal.js",
-        "sha256": "1d66267a161d78bd0e1ee9865d0dae4fa868829d2bb984c37a5477fcc9d168e0"
+        "sha256": "8b485d953370122b991620f15aab49ab351ad41ee65c72b8ff2f07fd9f57c14a"
       }
     ],
     "featureId": "starstone:hologram_pedestal",
@@ -958,7 +958,7 @@
     "evidence": [
       {
         "path": "docs/DESIGN.md",
-        "sha256": "aacc02284d0fbd8d908032fc37a95ae2d0d571116f9e13a71c97d1c96e1164c3"
+        "sha256": "20227116f93c009406c686a8ce973a2b0a8a6e87f96817b0c11f070eeb0692f7"
       },
       {
         "path": "docs/SURVIVAL.md",
@@ -974,7 +974,7 @@
       },
       {
         "path": "starstone_bp/scripts/hologramPedestal.js",
-        "sha256": "1d66267a161d78bd0e1ee9865d0dae4fa868829d2bb984c37a5477fcc9d168e0"
+        "sha256": "8b485d953370122b991620f15aab49ab351ad41ee65c72b8ff2f07fd9f57c14a"
       }
     ],
     "featureId": "starstone:hologram_pedestal",
@@ -985,7 +985,7 @@
     "evidence": [
       {
         "path": "docs/DESIGN.md",
-        "sha256": "aacc02284d0fbd8d908032fc37a95ae2d0d571116f9e13a71c97d1c96e1164c3"
+        "sha256": "20227116f93c009406c686a8ce973a2b0a8a6e87f96817b0c11f070eeb0692f7"
       },
       {
         "path": "docs/SURVIVAL.md",
@@ -1001,7 +1001,7 @@
       },
       {
         "path": "starstone_bp/scripts/hologramPedestal.js",
-        "sha256": "1d66267a161d78bd0e1ee9865d0dae4fa868829d2bb984c37a5477fcc9d168e0"
+        "sha256": "8b485d953370122b991620f15aab49ab351ad41ee65c72b8ff2f07fd9f57c14a"
       }
     ],
     "featureId": "starstone:hologram_pedestal",
@@ -1012,7 +1012,7 @@
     "evidence": [
       {
         "path": "docs/DESIGN.md",
-        "sha256": "aacc02284d0fbd8d908032fc37a95ae2d0d571116f9e13a71c97d1c96e1164c3"
+        "sha256": "20227116f93c009406c686a8ce973a2b0a8a6e87f96817b0c11f070eeb0692f7"
       },
       {
         "path": "docs/SURVIVAL.md",
@@ -1028,7 +1028,7 @@
       },
       {
         "path": "starstone_bp/scripts/hologramPedestal.js",
-        "sha256": "1d66267a161d78bd0e1ee9865d0dae4fa868829d2bb984c37a5477fcc9d168e0"
+        "sha256": "8b485d953370122b991620f15aab49ab351ad41ee65c72b8ff2f07fd9f57c14a"
       }
     ],
     "featureId": "starstone:hologram_pedestal",

@@ -22,6 +22,15 @@ neon look:
 
 The system's name is Starstone (ore, dust, crystal).
 
+### Naming rule (owner, 2026-12-04)
+
+"Starstone" stays only where the name alone would be generic or vanilla-like: the materials (Ore, Dust, Crystal, Compressed
+Starstone Dust, Block of Starstone), the Lamp, Redstone Input/Output, and the network parts Cable, Conduit, Conduit Elbow,
+Bridge, Inner Corner and Generator. A device with a distinctive name of its own drops the prefix: Hologram Pedestal, Force
+Field, Spike Trap, Flame Jet. A future device follows the same test: would its bare name read as vanilla or generic? If
+not, no prefix. Block, item and file IDs keep their names; the catalog (`localization/catalog.json`) is the one place a
+display name changes, in all nine locales.
+
 Neon letters (A-Z, 0-9, `: ! ? + - . ' @`) are flat consumers like the Lamp, in an optional pack so worlds
 without them pay none of their block permutations: [NEON-LETTERS.md](NEON-LETTERS.md).
 
@@ -305,7 +314,7 @@ A glowing translucent field: **solid and lit when powered, passable and faint wh
 light bridges, vault walls, water gates. Built in two commits: `f17e623` (block, art, sounds, recipe, live one-way
 groups) and `0e91cfa` (chunk segments, logical groups, write priority, diagnostics); owner fixes `a53e90b` and
 `fd7de8e`. Accepted by the owner in game 2026-12-03 at `fd7de8e` ([TEST-WORLD.md](TEST-WORLD.md) "Owner results"). A pure consumer: a power change swaps the permutation
-(collision, look, light, water rule); nothing runs while a panel stands still. Player-facing name "Starstone Force Field" (owner, 2026-12-02; was "Starstone Hardlight Panel");
+(collision, look, light, water rule); nothing runs while a panel stands still. Player-facing name "Force Field" (owner, 2026-12-02; was "Hardlight Panel"; "Starstone" prefix dropped 2026-12-04, see "Naming rule");
 block, item and file IDs keep `hardlight_panel` ([LOCALIZATION.md](LOCALIZATION.md)).
 
 ### Decisions (owner 2026-12-01; orchestrator picks D1-D10 accepted by the owner 2026-12-02)
@@ -402,7 +411,7 @@ attachables, a still mode, sizes, speeds, a bob.
 
 | | Decision | Built | Where it lives (one edit) |
 |---|---|---|---|
-| D1 | Name | "Starstone Hologram Pedestal" | `localization/catalog.json` key `tile.starstone:hologram_pedestal.name` (English `source`, then the eight translations), `.\mods localize build starstone`; the wiki name in `wiki/features.json` |
+| D1 | Name | "Hologram Pedestal" (no Starstone prefix, owner 2026-12-04) | `localization/catalog.json` key `tile.starstone:hologram_pedestal.name` (English `source`, then the eight translations), `.\mods localize build starstone`; the wiki name in `wiki/features.json` |
 | D2 | Selection box | 14 x 16 x 14 (the floating item is clickable) | `DECISIONS["selection_size"]` in `tools/make_hologram_pedestal.py`; `[14, 4, 14]` = base only |
 | D3 | Support given to sneak-placed torches and buttons | none (`stair` trick) | `DECISIONS["support_shape"]`; `None` = the default full support |
 | D4 | Inventory icon | top view of the lit block | `make_icon()` in the generator |

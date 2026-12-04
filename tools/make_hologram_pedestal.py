@@ -1,4 +1,4 @@
-"""Generate the Starstone Hologram Pedestal (docs/DESIGN.md "Hologram Pedestal"; probe history in docs/IDEAS.md).
+"""Generate the Hologram Pedestal (docs/DESIGN.md "Hologram Pedestal"; probe history in docs/IDEAS.md).
 
 Run from the workspace root:  python -I mods/starstone/tools/make_hologram_pedestal.py [--check]
 Writes every file listed in build() (path -> bytes). --check builds all of them in memory, compares with disk and exits 1

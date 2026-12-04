@@ -2834,9 +2834,9 @@
           }
         },
         "tile.starstone:spike_trap.name": {
-          "source": "Starstone Spike Trap",
+          "source": "Spike Trap",
           "context": {
-            "meaning": "Starstone Spike Trap. Named Starstone device: a full block that, while its Starstone network is powered, shoots iron spikes out of one face on a timed beat and damages mobs and players in the block in front of it. Crafted with a trident. Starstone is the mod/material brand.",
+            "meaning": "Spike Trap. Device name without the Starstone prefix (owner naming rule 2026-12-04; Starstone stays only on materials and generic parts): a full block that, while its Starstone network is powered, shoots iron spikes out of one face on a timed beat and damages mobs and players in the block in front of it. Crafted with a trident. Starstone is the mod/material brand.",
             "location": "starstone_rp: inventory/block tooltip, entity name or spawn egg",
             "trigger": "Viewed in inventory, Creative inventory, block targeting or entity UI, as appropriate to this key.",
             "tone": "Clear Minecraft UI",
@@ -2846,51 +2846,51 @@
           "placeholders": [],
           "translations": {
             "cs_CZ": {
-              "text": "Starstonová bodcová past",
-              "based_on": "14d34c418d13a5456e5ce9556e83d9de002688bee7ee685d533d75b4222cb7ed",
+              "text": "Bodcová past",
+              "based_on": "03887e04e1c284d217389f8e914fe84ba516cc4bb862d972e0f8005b81721872",
               "status": "ai-draft"
             },
             "es_ES": {
-              "text": "Trampa de pinchos de Starstone",
-              "based_on": "14d34c418d13a5456e5ce9556e83d9de002688bee7ee685d533d75b4222cb7ed",
+              "text": "Trampa de pinchos",
+              "based_on": "03887e04e1c284d217389f8e914fe84ba516cc4bb862d972e0f8005b81721872",
               "status": "ai-draft"
             },
             "es_MX": {
-              "text": "Trampa de pinchos de Starstone",
-              "based_on": "14d34c418d13a5456e5ce9556e83d9de002688bee7ee685d533d75b4222cb7ed",
+              "text": "Trampa de pinchos",
+              "based_on": "03887e04e1c284d217389f8e914fe84ba516cc4bb862d972e0f8005b81721872",
               "status": "ai-draft"
             },
             "pt_PT": {
-              "text": "Armadilha de espigões de Starstone",
-              "based_on": "14d34c418d13a5456e5ce9556e83d9de002688bee7ee685d533d75b4222cb7ed",
+              "text": "Armadilha de espigões",
+              "based_on": "03887e04e1c284d217389f8e914fe84ba516cc4bb862d972e0f8005b81721872",
               "status": "ai-draft"
             },
             "pt_BR": {
-              "text": "Armadilha de espinhos de Starstone",
-              "based_on": "14d34c418d13a5456e5ce9556e83d9de002688bee7ee685d533d75b4222cb7ed",
+              "text": "Armadilha de espinhos",
+              "based_on": "03887e04e1c284d217389f8e914fe84ba516cc4bb862d972e0f8005b81721872",
               "status": "ai-draft"
             },
             "de_DE": {
-              "text": "Starstone-Stachelfalle",
-              "based_on": "14d34c418d13a5456e5ce9556e83d9de002688bee7ee685d533d75b4222cb7ed",
+              "text": "Stachelfalle",
+              "based_on": "03887e04e1c284d217389f8e914fe84ba516cc4bb862d972e0f8005b81721872",
               "status": "ai-draft"
             },
             "fr_FR": {
-              "text": "Piège à pointes de Starstone",
-              "based_on": "14d34c418d13a5456e5ce9556e83d9de002688bee7ee685d533d75b4222cb7ed",
+              "text": "Piège à pointes",
+              "based_on": "03887e04e1c284d217389f8e914fe84ba516cc4bb862d972e0f8005b81721872",
               "status": "ai-draft"
             },
             "pl_PL": {
-              "text": "Pułapka z kolcami Starstone",
-              "based_on": "14d34c418d13a5456e5ce9556e83d9de002688bee7ee685d533d75b4222cb7ed",
+              "text": "Pułapka z kolcami",
+              "based_on": "03887e04e1c284d217389f8e914fe84ba516cc4bb862d972e0f8005b81721872",
               "status": "ai-draft"
             }
           }
         },
         "tile.starstone:flame_jet.name": {
-          "source": "Starstone Flame Jet",
+          "source": "Flame Jet",
           "context": {
-            "meaning": "Starstone Flame Jet. Named Starstone device: a full block that, while its Starstone network is powered, shoots a two-block jet of fire out of one face on a timed beat, hurting mobs and players in front of it and setting them on fire. Crafted with a blaze rod; a sibling of the Starstone Spike Trap. Starstone is the mod/material brand.",
+            "meaning": "Flame Jet. Device name without the Starstone prefix (owner naming rule 2026-12-04; Starstone stays only on materials and generic parts): a full block that, while its Starstone network is powered, shoots a two-block jet of fire out of one face on a timed beat, hurting mobs and players in front of it and setting them on fire. Crafted with a blaze rod; a sibling of the Spike Trap. Starstone is the mod/material brand.",
             "location": "starstone_rp: inventory/block tooltip, entity name or spawn egg",
             "trigger": "Viewed in inventory, Creative inventory, block targeting or entity UI, as appropriate to this key.",
             "tone": "Clear Minecraft UI",
@@ -2900,43 +2900,43 @@
           "placeholders": [],
           "translations": {
             "cs_CZ": {
-              "text": "Starstonový plamenomet",
-              "based_on": "71eaaa4983e8f2fc2e355b58d4ff582ae12ff92826ca7198b8bbd696047c2790",
+              "text": "Plamenomet",
+              "based_on": "f318dd26b30eba94e4a2b5dad4b3aacd3dafd56b334d86749910e71436358d61",
               "status": "ai-draft"
             },
             "es_ES": {
-              "text": "Lanzallamas de Starstone",
-              "based_on": "71eaaa4983e8f2fc2e355b58d4ff582ae12ff92826ca7198b8bbd696047c2790",
+              "text": "Lanzallamas",
+              "based_on": "f318dd26b30eba94e4a2b5dad4b3aacd3dafd56b334d86749910e71436358d61",
               "status": "ai-draft"
             },
             "es_MX": {
-              "text": "Lanzallamas de Starstone",
-              "based_on": "71eaaa4983e8f2fc2e355b58d4ff582ae12ff92826ca7198b8bbd696047c2790",
+              "text": "Lanzallamas",
+              "based_on": "f318dd26b30eba94e4a2b5dad4b3aacd3dafd56b334d86749910e71436358d61",
               "status": "ai-draft"
             },
             "pt_PT": {
-              "text": "Lança-chamas de Starstone",
-              "based_on": "71eaaa4983e8f2fc2e355b58d4ff582ae12ff92826ca7198b8bbd696047c2790",
+              "text": "Lança-chamas",
+              "based_on": "f318dd26b30eba94e4a2b5dad4b3aacd3dafd56b334d86749910e71436358d61",
               "status": "ai-draft"
             },
             "pt_BR": {
-              "text": "Lança-chamas de Starstone",
-              "based_on": "71eaaa4983e8f2fc2e355b58d4ff582ae12ff92826ca7198b8bbd696047c2790",
+              "text": "Lança-chamas",
+              "based_on": "f318dd26b30eba94e4a2b5dad4b3aacd3dafd56b334d86749910e71436358d61",
               "status": "ai-draft"
             },
             "de_DE": {
-              "text": "Starstone-Flammenwerfer",
-              "based_on": "71eaaa4983e8f2fc2e355b58d4ff582ae12ff92826ca7198b8bbd696047c2790",
+              "text": "Flammenwerfer",
+              "based_on": "f318dd26b30eba94e4a2b5dad4b3aacd3dafd56b334d86749910e71436358d61",
               "status": "ai-draft"
             },
             "fr_FR": {
-              "text": "Lance-flammes de Starstone",
-              "based_on": "71eaaa4983e8f2fc2e355b58d4ff582ae12ff92826ca7198b8bbd696047c2790",
+              "text": "Lance-flammes",
+              "based_on": "f318dd26b30eba94e4a2b5dad4b3aacd3dafd56b334d86749910e71436358d61",
               "status": "ai-draft"
             },
             "pl_PL": {
-              "text": "Miotacz ognia Starstone",
-              "based_on": "71eaaa4983e8f2fc2e355b58d4ff582ae12ff92826ca7198b8bbd696047c2790",
+              "text": "Miotacz ognia",
+              "based_on": "f318dd26b30eba94e4a2b5dad4b3aacd3dafd56b334d86749910e71436358d61",
               "status": "ai-draft"
             }
           }
@@ -2944,7 +2944,7 @@
         "entity.starstone:spike_trap_display.name": {
           "source": "Spikes",
           "context": {
-            "meaning": "The iron spikes a Starstone Spike Trap shoots out: an invisible helper entity that only shows the spikes. Its name appears only in commands and debug views.",
+            "meaning": "The iron spikes a Spike Trap shoots out: an invisible helper entity that only shows the spikes. Its name appears only in commands and debug views.",
             "location": "starstone_rp: entity name of the Spike Trap display entity",
             "trigger": "Viewed in inventory, Creative inventory, block targeting or entity UI, as appropriate to this key.",
             "tone": "Clear Minecraft UI",
@@ -2955,42 +2955,42 @@
           "translations": {
             "cs_CZ": {
               "text": "Bodce",
-              "based_on": "5200422e3f8879e3496ce9ce63583ca560560c7a3caddb544ebbf3cbf9c3b37f",
+              "based_on": "9f9cbf8581588b6a9a5ba6d73b9210dc1f572d72094bc78bc64085ad01fb6b5f",
               "status": "ai-draft"
             },
             "es_ES": {
               "text": "Pinchos",
-              "based_on": "5200422e3f8879e3496ce9ce63583ca560560c7a3caddb544ebbf3cbf9c3b37f",
+              "based_on": "9f9cbf8581588b6a9a5ba6d73b9210dc1f572d72094bc78bc64085ad01fb6b5f",
               "status": "ai-draft"
             },
             "es_MX": {
               "text": "Pinchos",
-              "based_on": "5200422e3f8879e3496ce9ce63583ca560560c7a3caddb544ebbf3cbf9c3b37f",
+              "based_on": "9f9cbf8581588b6a9a5ba6d73b9210dc1f572d72094bc78bc64085ad01fb6b5f",
               "status": "ai-draft"
             },
             "pt_PT": {
               "text": "Espigões",
-              "based_on": "5200422e3f8879e3496ce9ce63583ca560560c7a3caddb544ebbf3cbf9c3b37f",
+              "based_on": "9f9cbf8581588b6a9a5ba6d73b9210dc1f572d72094bc78bc64085ad01fb6b5f",
               "status": "ai-draft"
             },
             "pt_BR": {
               "text": "Espinhos",
-              "based_on": "5200422e3f8879e3496ce9ce63583ca560560c7a3caddb544ebbf3cbf9c3b37f",
+              "based_on": "9f9cbf8581588b6a9a5ba6d73b9210dc1f572d72094bc78bc64085ad01fb6b5f",
               "status": "ai-draft"
             },
             "de_DE": {
               "text": "Stacheln",
-              "based_on": "5200422e3f8879e3496ce9ce63583ca560560c7a3caddb544ebbf3cbf9c3b37f",
+              "based_on": "9f9cbf8581588b6a9a5ba6d73b9210dc1f572d72094bc78bc64085ad01fb6b5f",
               "status": "ai-draft"
             },
             "fr_FR": {
               "text": "Pointes",
-              "based_on": "5200422e3f8879e3496ce9ce63583ca560560c7a3caddb544ebbf3cbf9c3b37f",
+              "based_on": "9f9cbf8581588b6a9a5ba6d73b9210dc1f572d72094bc78bc64085ad01fb6b5f",
               "status": "ai-draft"
             },
             "pl_PL": {
               "text": "Kolce",
-              "based_on": "5200422e3f8879e3496ce9ce63583ca560560c7a3caddb544ebbf3cbf9c3b37f",
+              "based_on": "9f9cbf8581588b6a9a5ba6d73b9210dc1f572d72094bc78bc64085ad01fb6b5f",
               "status": "ai-draft"
             }
           }
@@ -7964,9 +7964,9 @@
           }
         },
         "tile.starstone:hardlight_panel.name": {
-          "source": "Starstone Force Field",
+          "source": "Force Field",
           "context": {
-            "meaning": "Starstone Force Field. Named Starstone device: a thin glowing force-field panel that is solid and lit while its Starstone network is powered and passable and faint when off. Panels only pass power to each other, never back into the network. Crafted from glass panes and a Crystal. Starstone is the mod/material brand; use the locale's ordinary science-fiction term for a force field.",
+            "meaning": "Force Field. Device name without the Starstone prefix (owner naming rule 2026-12-04; Starstone stays only on materials and generic parts): a thin glowing force-field panel that is solid and lit while its Starstone network is powered and passable and faint when off. Panels only pass power to each other, never back into the network. Crafted from glass panes and a Crystal. Use the locale's ordinary science-fiction term for a force field.",
             "location": "starstone_rp: inventory/block tooltip, entity name or spawn egg",
             "trigger": "Viewed in inventory, Creative inventory, block targeting or entity UI, as appropriate to this key.",
             "tone": "Clear Minecraft UI",
@@ -7976,51 +7976,51 @@
           "placeholders": [],
           "translations": {
             "cs_CZ": {
-              "text": "Starstonové silové pole",
-              "based_on": "985f3977427148bae6ccffa6bf626f9f0c2701426de674114eead2f39bed80ee",
+              "text": "Silové pole",
+              "based_on": "20d6f52220ab90c36a2ed4363c07bc9cc67062bcbb34f102074056014b4ba722",
               "status": "ai-draft"
             },
             "es_ES": {
-              "text": "Campo de fuerza de Starstone",
-              "based_on": "985f3977427148bae6ccffa6bf626f9f0c2701426de674114eead2f39bed80ee",
+              "text": "Campo de fuerza",
+              "based_on": "20d6f52220ab90c36a2ed4363c07bc9cc67062bcbb34f102074056014b4ba722",
               "status": "ai-draft"
             },
             "es_MX": {
-              "text": "Campo de fuerza de Starstone",
-              "based_on": "985f3977427148bae6ccffa6bf626f9f0c2701426de674114eead2f39bed80ee",
+              "text": "Campo de fuerza",
+              "based_on": "20d6f52220ab90c36a2ed4363c07bc9cc67062bcbb34f102074056014b4ba722",
               "status": "ai-draft"
             },
             "pt_PT": {
-              "text": "Campo de força de Starstone",
-              "based_on": "985f3977427148bae6ccffa6bf626f9f0c2701426de674114eead2f39bed80ee",
+              "text": "Campo de força",
+              "based_on": "20d6f52220ab90c36a2ed4363c07bc9cc67062bcbb34f102074056014b4ba722",
               "status": "ai-draft"
             },
             "pt_BR": {
-              "text": "Campo de força de Starstone",
-              "based_on": "985f3977427148bae6ccffa6bf626f9f0c2701426de674114eead2f39bed80ee",
+              "text": "Campo de força",
+              "based_on": "20d6f52220ab90c36a2ed4363c07bc9cc67062bcbb34f102074056014b4ba722",
               "status": "ai-draft"
             },
             "de_DE": {
-              "text": "Starstone-Kraftfeld",
-              "based_on": "985f3977427148bae6ccffa6bf626f9f0c2701426de674114eead2f39bed80ee",
+              "text": "Kraftfeld",
+              "based_on": "20d6f52220ab90c36a2ed4363c07bc9cc67062bcbb34f102074056014b4ba722",
               "status": "ai-draft"
             },
             "fr_FR": {
-              "text": "Champ de force de Starstone",
-              "based_on": "985f3977427148bae6ccffa6bf626f9f0c2701426de674114eead2f39bed80ee",
+              "text": "Champ de force",
+              "based_on": "20d6f52220ab90c36a2ed4363c07bc9cc67062bcbb34f102074056014b4ba722",
               "status": "ai-draft"
             },
             "pl_PL": {
-              "text": "Pole siłowe Starstone",
-              "based_on": "985f3977427148bae6ccffa6bf626f9f0c2701426de674114eead2f39bed80ee",
+              "text": "Pole siłowe",
+              "based_on": "20d6f52220ab90c36a2ed4363c07bc9cc67062bcbb34f102074056014b4ba722",
               "status": "ai-draft"
             }
           }
         },
         "tile.starstone:hologram_pedestal.name": {
-          "source": "Starstone Hologram Pedestal",
+          "source": "Hologram Pedestal",
           "context": {
-            "meaning": "Starstone Hologram Pedestal. A low Starstone floor device that, while powered, shows a spinning hologram of an item type the player chooses by using that item on it. Named Starstone electrical component; Starstone is the mod/material brand. A pedestal is a low base, not a podium or a throne.",
+            "meaning": "Hologram Pedestal. A low Starstone floor device that, while powered, shows a spinning hologram of an item type the player chooses by using that item on it. Device name without the Starstone prefix (owner naming rule 2026-12-04). A pedestal is a low base, not a podium or a throne.",
             "location": "starstone_rp: inventory/block tooltip, entity name or spawn egg",
             "trigger": "Viewed in inventory, Creative inventory, block targeting or entity UI, as appropriate to this key.",
             "tone": "Clear Minecraft UI",
@@ -8033,43 +8033,43 @@
           "placeholders": [],
           "translations": {
             "cs_CZ": {
-              "text": "Starstonový holografický podstavec",
-              "based_on": "b1a942bc679bf974f1ab0d1748a44dbef48e7b480a9155ca72e2337d6074787f",
+              "text": "Holografický podstavec",
+              "based_on": "957a469641644eb0eee2e2dad344335c454a1f85ae3ab0c20ecfb10661c252c3",
               "status": "ai-draft"
             },
             "es_ES": {
-              "text": "Pedestal holográfico de Starstone",
-              "based_on": "b1a942bc679bf974f1ab0d1748a44dbef48e7b480a9155ca72e2337d6074787f",
+              "text": "Pedestal holográfico",
+              "based_on": "957a469641644eb0eee2e2dad344335c454a1f85ae3ab0c20ecfb10661c252c3",
               "status": "ai-draft"
             },
             "es_MX": {
-              "text": "Pedestal holográfico de Starstone",
-              "based_on": "b1a942bc679bf974f1ab0d1748a44dbef48e7b480a9155ca72e2337d6074787f",
+              "text": "Pedestal holográfico",
+              "based_on": "957a469641644eb0eee2e2dad344335c454a1f85ae3ab0c20ecfb10661c252c3",
               "status": "ai-draft"
             },
             "pt_PT": {
-              "text": "Pedestal holográfico de Starstone",
-              "based_on": "b1a942bc679bf974f1ab0d1748a44dbef48e7b480a9155ca72e2337d6074787f",
+              "text": "Pedestal holográfico",
+              "based_on": "957a469641644eb0eee2e2dad344335c454a1f85ae3ab0c20ecfb10661c252c3",
               "status": "ai-draft"
             },
             "pt_BR": {
-              "text": "Pedestal holográfico de Starstone",
-              "based_on": "b1a942bc679bf974f1ab0d1748a44dbef48e7b480a9155ca72e2337d6074787f",
+              "text": "Pedestal holográfico",
+              "based_on": "957a469641644eb0eee2e2dad344335c454a1f85ae3ab0c20ecfb10661c252c3",
               "status": "ai-draft"
             },
             "de_DE": {
-              "text": "Starstone-Hologrammsockel",
-              "based_on": "b1a942bc679bf974f1ab0d1748a44dbef48e7b480a9155ca72e2337d6074787f",
+              "text": "Hologrammsockel",
+              "based_on": "957a469641644eb0eee2e2dad344335c454a1f85ae3ab0c20ecfb10661c252c3",
               "status": "ai-draft"
             },
             "fr_FR": {
-              "text": "Piédestal holographique de Starstone",
-              "based_on": "b1a942bc679bf974f1ab0d1748a44dbef48e7b480a9155ca72e2337d6074787f",
+              "text": "Piédestal holographique",
+              "based_on": "957a469641644eb0eee2e2dad344335c454a1f85ae3ab0c20ecfb10661c252c3",
               "status": "ai-draft"
             },
             "pl_PL": {
-              "text": "Holograficzny cokół Starstone",
-              "based_on": "b1a942bc679bf974f1ab0d1748a44dbef48e7b480a9155ca72e2337d6074787f",
+              "text": "Holograficzny cokół",
+              "based_on": "957a469641644eb0eee2e2dad344335c454a1f85ae3ab0c20ecfb10661c252c3",
               "status": "ai-draft"
             }
           }
@@ -8077,7 +8077,7 @@
         "entity.starstone:hologram_pedestal_display.name": {
           "source": "Hologram",
           "context": {
-            "meaning": "The hologram a Starstone Hologram Pedestal shows: an invisible helper entity that only carries the spinning item and its light beam. Its name appears only in commands and debug views.",
+            "meaning": "The hologram a Hologram Pedestal shows: an invisible helper entity that only carries the spinning item and its light beam. Its name appears only in commands and debug views.",
             "location": "starstone_rp: entity name of the Hologram Pedestal display entity",
             "trigger": "Viewed in inventory, Creative inventory, block targeting or entity UI, as appropriate to this key.",
             "tone": "Clear Minecraft UI",
@@ -8091,42 +8091,42 @@
           "translations": {
             "cs_CZ": {
               "text": "Hologram",
-              "based_on": "8cbb837c38249c2174724f9e708e1465c516522057522d28e58aa728c979a844",
+              "based_on": "c469e2a14aa69098a0699bd40994bf9d1bf42b5c2c63e4d783edef077218ea9f",
               "status": "ai-draft"
             },
             "es_ES": {
               "text": "Holograma",
-              "based_on": "8cbb837c38249c2174724f9e708e1465c516522057522d28e58aa728c979a844",
+              "based_on": "c469e2a14aa69098a0699bd40994bf9d1bf42b5c2c63e4d783edef077218ea9f",
               "status": "ai-draft"
             },
             "es_MX": {
               "text": "Holograma",
-              "based_on": "8cbb837c38249c2174724f9e708e1465c516522057522d28e58aa728c979a844",
+              "based_on": "c469e2a14aa69098a0699bd40994bf9d1bf42b5c2c63e4d783edef077218ea9f",
               "status": "ai-draft"
             },
             "pt_PT": {
               "text": "Holograma",
-              "based_on": "8cbb837c38249c2174724f9e708e1465c516522057522d28e58aa728c979a844",
+              "based_on": "c469e2a14aa69098a0699bd40994bf9d1bf42b5c2c63e4d783edef077218ea9f",
               "status": "ai-draft"
             },
             "pt_BR": {
               "text": "Holograma",
-              "based_on": "8cbb837c38249c2174724f9e708e1465c516522057522d28e58aa728c979a844",
+              "based_on": "c469e2a14aa69098a0699bd40994bf9d1bf42b5c2c63e4d783edef077218ea9f",
               "status": "ai-draft"
             },
             "de_DE": {
               "text": "Hologramm",
-              "based_on": "8cbb837c38249c2174724f9e708e1465c516522057522d28e58aa728c979a844",
+              "based_on": "c469e2a14aa69098a0699bd40994bf9d1bf42b5c2c63e4d783edef077218ea9f",
               "status": "ai-draft"
             },
             "fr_FR": {
               "text": "Hologramme",
-              "based_on": "8cbb837c38249c2174724f9e708e1465c516522057522d28e58aa728c979a844",
+              "based_on": "c469e2a14aa69098a0699bd40994bf9d1bf42b5c2c63e4d783edef077218ea9f",
               "status": "ai-draft"
             },
             "pl_PL": {
               "text": "Hologram",
-              "based_on": "8cbb837c38249c2174724f9e708e1465c516522057522d28e58aa728c979a844",
+              "based_on": "c469e2a14aa69098a0699bd40994bf9d1bf42b5c2c63e4d783edef077218ea9f",
               "status": "ai-draft"
             }
           }
@@ -8134,7 +8134,7 @@
         "starstone.message.pedestal.unpowered": {
           "source": "Needs Starstone power",
           "context": {
-            "meaning": "Hint shown when a player uses a Starstone Hologram Pedestal that has no Starstone power: it does nothing until it is connected to a powered Starstone network.",
+            "meaning": "Hint shown when a player uses a Hologram Pedestal that has no Starstone power: it does nothing until it is connected to a powered Starstone network.",
             "location": "starstone_rp: action bar",
             "trigger": "Player uses an unpowered Hologram Pedestal.",
             "tone": "Short, neutral hint",
@@ -8148,42 +8148,42 @@
           "translations": {
             "cs_CZ": {
               "text": "Potřebuje energii Starstone",
-              "based_on": "9a7d6c0d5fc16e4b8a09c7cd0999d67c24bb3c902647762d7589a160e25e87d3",
+              "based_on": "4d7ca903300c84ed18f2e73cb365561fcee326f34dfb98651c3e06d20abe7e0d",
               "status": "ai-draft"
             },
             "es_ES": {
               "text": "Necesita energía de Starstone",
-              "based_on": "9a7d6c0d5fc16e4b8a09c7cd0999d67c24bb3c902647762d7589a160e25e87d3",
+              "based_on": "4d7ca903300c84ed18f2e73cb365561fcee326f34dfb98651c3e06d20abe7e0d",
               "status": "ai-draft"
             },
             "es_MX": {
               "text": "Necesita energía de Starstone",
-              "based_on": "9a7d6c0d5fc16e4b8a09c7cd0999d67c24bb3c902647762d7589a160e25e87d3",
+              "based_on": "4d7ca903300c84ed18f2e73cb365561fcee326f34dfb98651c3e06d20abe7e0d",
               "status": "ai-draft"
             },
             "pt_PT": {
               "text": "Precisa de energia Starstone",
-              "based_on": "9a7d6c0d5fc16e4b8a09c7cd0999d67c24bb3c902647762d7589a160e25e87d3",
+              "based_on": "4d7ca903300c84ed18f2e73cb365561fcee326f34dfb98651c3e06d20abe7e0d",
               "status": "ai-draft"
             },
             "pt_BR": {
               "text": "Precisa de energia Starstone",
-              "based_on": "9a7d6c0d5fc16e4b8a09c7cd0999d67c24bb3c902647762d7589a160e25e87d3",
+              "based_on": "4d7ca903300c84ed18f2e73cb365561fcee326f34dfb98651c3e06d20abe7e0d",
               "status": "ai-draft"
             },
             "de_DE": {
               "text": "Braucht Starstone-Energie",
-              "based_on": "9a7d6c0d5fc16e4b8a09c7cd0999d67c24bb3c902647762d7589a160e25e87d3",
+              "based_on": "4d7ca903300c84ed18f2e73cb365561fcee326f34dfb98651c3e06d20abe7e0d",
               "status": "ai-draft"
             },
             "fr_FR": {
               "text": "Nécessite de l’énergie Starstone",
-              "based_on": "9a7d6c0d5fc16e4b8a09c7cd0999d67c24bb3c902647762d7589a160e25e87d3",
+              "based_on": "4d7ca903300c84ed18f2e73cb365561fcee326f34dfb98651c3e06d20abe7e0d",
               "status": "ai-draft"
             },
             "pl_PL": {
               "text": "Potrzebuje zasilania Starstone",
-              "based_on": "9a7d6c0d5fc16e4b8a09c7cd0999d67c24bb3c902647762d7589a160e25e87d3",
+              "based_on": "4d7ca903300c84ed18f2e73cb365561fcee326f34dfb98651c3e06d20abe7e0d",
               "status": "ai-draft"
             }
           }
