@@ -131,12 +131,10 @@ Open decisions:
 Probe: mounting on a chest side (the chest model is inset, and partial-block support is unvalidated;
 barrels are full cubes); a double chest reports all 54 slots; polling cost of 20 gauges on the tablet.
 
-### Hologram Pedestal (owner idea; built 2026-12-04, in-game check pending)
+### Hologram Pedestal (owner idea; accepted in game 2026-12-04, Bedrock 1.26.65)
 
-Decisions, design, probe history and the open-decision table: `DESIGN.md` "Hologram Pedestal". A vanilla glow item frame covers
-much of this; the pedestal's extra value is floating, facing the viewer, switchable with power, and showing blocks in 3D. The
-automatic measuring station (milestone M2) is done (2026-12-04, game 1.26.65): fitted constants and the accepted limits for sprite-drawn
-blocks, long tools and the crossbow are in `DESIGN.md` "Hologram Pedestal".
+Final design, decisions and accepted limits: `DESIGN.md` "Hologram Pedestal". A vanilla glow item frame covers
+much of this; the pedestal's extra value is floating, facing the viewer, switchable with power, and showing blocks in 3D.
 
 ### Block of Starstone (owner idea, 2026-11-30) - built, accepted in game 2026-11-30 (Bedrock 1.26.65), commit `4ab4bb1`
 

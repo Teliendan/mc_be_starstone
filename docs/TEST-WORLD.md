@@ -212,42 +212,12 @@ The former items 31-49 are settled by the suites `hardlight-panel`, `hardlight-p
 and `diagnostics` and by the probe (DESIGN.md "Hardlight Panel", "Probe results"); what still needs the game is in
 "Open in-game checks" above. Full text of the old items: git `3a36be6`.
 
-## Hologram Pedestal (`hologram_pedestal`, built 2026-12-04, M2 constants `edbf3ca`, Bedrock 1.26.65; deployed 2026-12-04)
+## Hologram Pedestal (`hologram_pedestal`): accepted in game 2026-12-04 at `360531e` (Bedrock 1.26.65)
 
-Owner, 2026-12-04 (probe build): torches and buttons, icon, position, messages, sounds, cables and lens OK. Open: 1, 6, 7, 8, 9, 11.
+Owner results: "Owner results" below; design and decisions D1-D9: DESIGN.md "Hologram Pedestal". The long checklist of this feature is retired
+(git history of this file before the acceptance commit keeps it). Optional, still open:
 
-Design and the open decisions D1-D9 (each built with the planner's recommendation, one edit to change): DESIGN.md "Hologram Pedestal".
-Run after the probe is finished and the orchestrator has deployed this build (leave and re-enter the world; a new creative world is fine).
-Already settled without you by `.\mods verify starstone`: the network rules (descriptor, walk, break split, pistons, chunk border, outer-edge
-wrap), use / cycle / clear, power off and on, adoption without doubles, removal paths, recipe, catalog position, 16 permutations, nine locales.
-
-1. The Content Log has no Starstone warning or error (watch for `hologram_pedestal` and any property line: a rejected entity property
-   would show here).
-2. Craft it (glass pane over a Crystal over three smooth stone slabs): it is in Creative at the end of "Starstone Devices" (D5), named
-   "Hologram Pedestal" (D1).
-3. It places only on a floor; clicking the side of a wall block places nothing, clicking the floor beside it places it there.
-4. Power it: a floor cable beside it, a Generator below it, a vertical Conduit end below it, a cable on the side of the block below it
-   (the outer-edge wrap, D8); two networks joined through a pedestal.
-5. Hold an item and use the pedestal: a hologram of it floats above (beam D: disc and two rising rings) and bobs up and down (one cycle per 2 s)
-   without circling. Use the same item: lights go magenta N, E, S, W, then yellow N, E, S, W, and the action bar shows no message
-   (only the lights change; the "needs power" hint still shows when unpowered). Magenta settings: the item blinks out and jitters sideways
-   for a tick or two at uneven moments; yellow settings: it never flickers. Two pedestals set to different lights bob out of step
-   (N and S move opposite); two on the same light bob together but blink at their own moments, and no two neighbouring pedestals
-   blink together whatever their lights (the flicker is timed from the pedestal's position). Walk around one: the item faces you from every side, also for a second
-   player at the same time (sword, bow, shield, stick, trident included; none edge-on). Heads (player_head, zombie_head) look at you (block facing -90); a furnace,
-   carved pumpkin or chest should show its front to you too (owner checks). Empty hand clears it. Sneak-use places a block
-   against it. A sneak-placed torch or button does not attach to its top or sides (D3).
-6. Switch the power off: the hologram goes and the lens and lights go dark; on again: it returns with the same item and setting. Leave
-   and re-join, fly 300 blocks away and back: one hologram, no doubles.
-7. Break it by hand, blow it up with TNT, push the block under it with a piston: the hologram vanishes at once each time.
-8. At night the item stays readable; with Vibrant Visuals off and on.
-9. Items: a block (stone, stairs), a flower, a torch, a lantern, an apple, a diamond sword, a bow, a trident, a shield, and an item from
-   another add-on. Expected (billboard, 2026-12-04): every item faces you, none circles (heads, torches, buttons and the shield stay on the axis); stone and stairs
-   stand upright; lantern, torch and flower lie tipped over (accepted); the spear may poke out of the cell; the crossbow lies flat
-   (DESIGN.md "Hologram Pedestal").
-10. Art: base sides, top and lens (dark off, bright on), the four lights on and off, the inventory icon (D4), the beam's brightness.
-11. Selection box feel (D2): clicking the floating item or the base both use the pedestal.
-12. Optional: a pedestal grid on the tablet (cost); a world older than 9.7 days of play for the world clock (DESIGN.md "The world clock").
+12. A pedestal grid on the tablet (cost); a world older than 9.7 days of play for the world clock (DESIGN.md "The world clock").
 
 ## Owner results
 
@@ -267,6 +237,7 @@ Bedrock 1.26.52 unless noted. Everything not listed here is unrun.
 | 2026-12-03 | Creative groups (1.26.65, `e4075fa`): Network, Devices and Materials work, Czech names fine, Neon Letters show after the three. Owner accepted. |
 | 2026-12-03 | Conduit Elbow at `cd6fb4d`: placement and the hint work ("very nice"); the hint dots were far too bright in Vibrant Visuals, toned down the same day (emissive 255 -> 64, opacity 80 %). At a shallow angle the dots showed the near edge while the click turned the far way: the placement now follows the dots' ray, the dots refresh every 2 ticks. Flat Elbows placed from a side had also come out reversed. |
 | 2026-12-03 | Conduit Elbow at `29b4756` (placement from the dots' ray): "It works now and I love it!" Conduit Elbow accepted. |
+| 2026-12-04 | Hologram Pedestal accepted (at `360531e`): placement, power, cables, lens, icon, sounds, power off/on, re-join, removal paths, night/Vibrant Visuals, selection; billboard facing (heads, furnace/pumpkin fronts, tools, bow, shield), float phases, per-pedestal flicker, no setting message (Bedrock 1.26.65). |
 
 Full text of the retired feedback notes: git `1492493` (`docs/TEST_FEEDBACK_2026-10-25.md`,
 `docs/TEST_FEEDBACK_2026-10-26.md`).
