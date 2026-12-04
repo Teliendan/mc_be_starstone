@@ -144,9 +144,3 @@ tile.starstone:hologram_pedestal.name=Hologram Pedestal
 entity.starstone:hologram_pedestal_display.name=Hologram
 starstone.message.pedestal.unpowered=Needs Starstone power
 starstone.message.diagnose.pedestals=[Starstone] pedestals=%s displays=%s
-starstone.message.pedestal.setting.flicker_on=Float phase: %s, flicker on
-starstone.message.pedestal.setting.flicker_off=Float phase: %s, flicker off
-starstone.message.pedestal.side.north=north
-starstone.message.pedestal.side.east=east
-starstone.message.pedestal.side.south=south
-starstone.message.pedestal.side.west=west

@@ -229,11 +229,13 @@ wrap), use / cycle / clear, power off and on, adoption without doubles, removal 
 4. Power it: a floor cable beside it, a Generator below it, a vertical Conduit end below it, a cable on the side of the block below it
    (the outer-edge wrap, D8); two networks joined through a pedestal.
 5. Hold an item and use the pedestal: a hologram of it floats above (beam D: disc and two rising rings) and bobs up and down (one cycle per 2 s)
-   without circling. Use the same item: lights go magenta N, E, S, W, then yellow N, E, S, W, and the action bar names the setting
-   ("Float phase: north, flicker on" ... "Float phase: west, flicker off"). Magenta settings: the item blinks out and jitters sideways
+   without circling. Use the same item: lights go magenta N, E, S, W, then yellow N, E, S, W, and the action bar shows no message
+   (only the lights change; the "needs power" hint still shows when unpowered). Magenta settings: the item blinks out and jitters sideways
    for a tick or two at uneven moments; yellow settings: it never flickers. Two pedestals set to different lights bob out of step
-   (N and S move opposite) and do not blink together. Walk around one: the item faces you from every side, also for a second
-   player at the same time (sword, bow, shield, stick, trident included; none edge-on). Empty hand clears it. Sneak-use places a block
+   (N and S move opposite); two on the same light bob together but blink at their own moments, and no two neighbouring pedestals
+   blink together whatever their lights (the flicker is timed from the pedestal's position). Walk around one: the item faces you from every side, also for a second
+   player at the same time (sword, bow, shield, stick, trident included; none edge-on). Heads (player_head, zombie_head) look at you (block facing -90); a furnace,
+   carved pumpkin or chest should show its front to you too (owner checks). Empty hand clears it. Sneak-use places a block
    against it. A sneak-placed torch or button does not attach to its top or sides (D3).
 6. Switch the power off: the hologram goes and the lens and lights go dark; on again: it returns with the same item and setting. Leave
    and re-join, fly 300 blocks away and back: one hologram, no doubles.

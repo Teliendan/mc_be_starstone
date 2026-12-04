@@ -28,7 +28,7 @@ export const SOUNDS = {
     clear: { id: "random.pop", volume: 0.6, pitch: 0.8 },
     cycle: { id: "random.click", volume: 0.6, pitch: 1.0 }
 };
-// D6 action bar: only the unpowered hint and the setting after a cycle (messages "pedestal.unpowered", "pedestal.setting.flicker_on|flicker_off" with a "pedestal.side.*" label).
+// D6 action bar: only the unpowered hint (message "pedestal.unpowered"); cycling the setting shows only the lights (owner 2026-12-04).
 
 // --- Pure rules (unit-tested) ---------------------------------------------------------------------------------------------
 
@@ -39,8 +39,6 @@ export const nextSetting = s => (s + 1) % SETTING_COUNT;
 // settings 0-3 (magenta light) flicker, 4-7 (yellow light) do not. The matching client constants: tools/make_hologram_pedestal.py.
 export const litFace = s => ["north", "east", "south", "west"][s % 4];
 export const hasFlicker = s => s < 4;
-// Literal keys (the localization scanner reads them): the compass name of the lit side, nested into the setting message.
-const sideLabel = s => [message("pedestal.side.north"), message("pedestal.side.east"), message("pedestal.side.south"), message("pedestal.side.west")][s % 4];
 
 export const storeKey = (dimId, l) => `starstone:pedestal:${dimId}|${l.x}|${l.y}|${l.z}`;
 export const displayTag = l => `starstone:pedestal@${l.x},${l.y},${l.z}`;
@@ -232,7 +230,6 @@ function onPlayerInteract({ block, dimension, player }) {
             if (display) display.setProperty("starstone:setting", setting);
             else ensureDisplay(dimension.getBlock(block.location));
             play(dimension, block.location, SOUNDS.cycle);
-            bar(player, message(hasFlicker(setting) ? "pedestal.setting.flicker_on" : "pedestal.setting.flicker_off", sideLabel(setting)));
         } else if (action === "unpowered") {
             bar(player, message("pedestal.unpowered"));
         }

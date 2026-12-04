@@ -116,13 +116,7 @@ for (let i = 1; i <= 8; i++) {
     assert.equal(d.properties['starstone:setting'], want);
     assert.equal(displays().length, 1, 'still one display');
 }
-const bar = alex.bars[0], rendered = alex.bars.map(b => b.translate + ':' + (b.with?.rawtext[0]?.text ?? ''));
-assert.deepEqual(rendered.slice(0, 5), ['starstone.message.pedestal.setting.flicker_on:', 'starstone.message.pedestal.setting.flicker_on:',
-    'starstone.message.pedestal.setting.flicker_on:', 'starstone.message.pedestal.setting.flicker_off:', 'starstone.message.pedestal.setting.flicker_off:']);
-assert.ok(bar.with.rawtext.length === 1 && alex.bars.length === 8);
-assert.deepEqual(alex.bars.map(renderRawMessage), ['Float phase: east, flicker on', 'Float phase: south, flicker on',
-    'Float phase: west, flicker on', 'Float phase: north, flicker off', 'Float phase: east, flicker off', 'Float phase: south, flicker off',
-    'Float phase: west, flicker off', 'Float phase: north, flicker on'], 'the English texts resolve with their nested side label');
+assert.equal(alex.bars.length, 0, 'cycling the setting shows no action-bar message (owner 2026-12-04): the lights are the display');
 assert.equal(f.dim.sounds.at(-1).id, SOUNDS.cycle.id);
 
 // a different item replaces the type and restyles (a block, then a tool)

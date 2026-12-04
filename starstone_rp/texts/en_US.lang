@@ -287,15 +287,3 @@ entity.starstone:hologram_pedestal_display.name=Hologram
 starstone.message.pedestal.unpowered=Needs Starstone power
 ## Context: Developer diagnostic displayed to players who invoke the relevant /scriptevent command: [Starstone] pedestals=%s displays=%s. Translate labels; retain technical tokens and commands.
 starstone.message.diagnose.pedestals=[Starstone] pedestals=%s displays=%s
-## Context: Shown after a player cycles the setting of a Hologram Pedestal: the hologram floats up and down starting at the phase of the named lit side (north, east, south, west = four quarter-cycle offsets), and its brief flicker (a short glitch where it blinks out for a moment) is on (magenta light).
-starstone.message.pedestal.setting.flicker_on=Float phase: %s, flicker on
-## Context: Shown after a player cycles the setting of a Hologram Pedestal: the hologram floats up and down starting at the phase of the named lit side (north, east, south, west = four quarter-cycle offsets), and its brief flicker (a short glitch where it blinks out for a moment) is off (yellow light).
-starstone.message.pedestal.setting.flicker_off=Float phase: %s, flicker off
-## Context: Compass side name 'north' shown inside the Hologram Pedestal setting message (the side of the base whose coloured light is lit).
-starstone.message.pedestal.side.north=north
-## Context: Compass side name 'east' shown inside the Hologram Pedestal setting message (the side of the base whose coloured light is lit).
-starstone.message.pedestal.side.east=east
-## Context: Compass side name 'south' shown inside the Hologram Pedestal setting message (the side of the base whose coloured light is lit).
-starstone.message.pedestal.side.south=south
-## Context: Compass side name 'west' shown inside the Hologram Pedestal setting message (the side of the base whose coloured light is lit).
-starstone.message.pedestal.side.west=west

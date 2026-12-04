@@ -143,9 +143,3 @@ tile.starstone:hologram_pedestal.name=Pedestal holográfico
 entity.starstone:hologram_pedestal_display.name=Holograma
 starstone.message.pedestal.unpowered=Precisa de energia Starstone
 starstone.message.diagnose.pedestals=[Starstone] pedestais=%s hologramas=%s
-starstone.message.pedestal.setting.flicker_on=Fase de flutuação: %s, cintilação ativada
-starstone.message.pedestal.setting.flicker_off=Fase de flutuação: %s, cintilação desativada
-starstone.message.pedestal.side.north=norte
-starstone.message.pedestal.side.east=leste
-starstone.message.pedestal.side.south=sul
-starstone.message.pedestal.side.west=oeste

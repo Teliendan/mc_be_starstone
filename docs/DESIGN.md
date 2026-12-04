@@ -413,15 +413,25 @@ The spin made many items circle: the hand transform draws each item off-centre b
 stick, trident, bow circle" residuals). Replaced by:
 
 1. **Billboard, no spin.** Each client turns the item to its own camera: `v.yaw = q.camera_rotation(1) - q.body_y_rotation + v.face`,
-   with `v.face` per hold style (calibration key `face`): block 0, flat 0, tool 90, attachable 90 (without the 90 the sword, bow
-   and shield were edge-on; confirmed in game). No sign flip. Order trap: `v.face` needs `v.cls`, so the yaw line follows it.
+   with `v.face` per hold style (calibration key `face`): block -90, flat 0, tool 90, attachable 90 (without the 90 the sword, bow
+   and shield were edge-on; confirmed in game). Heads (player_head, zombie_head...) use the block style and looked 90 degrees to the
+   owner's left with 0; owner decision 2026-12-04: block face -90, one rule for the whole style (no per-item list). Sign: with the
+   billboard unflipped a positive bone yaw turns the item the way camera yaw grows (clockwise from above); turning a head's gaze from
+   the viewer's left onto the viewer is counterclockwise, so -90. Blocks with a front (furnace, carved pumpkin, chest) should now
+   show their front to the viewer too: the owner checks in game. No sign flip. Order trap: `v.face` needs `v.cls`, so the yaw line follows it.
 2. **Bob:** spin-bone position y = `sin(tp * 9) * 1.2` texels, one cycle per 40 ticks (`motion` in the calibration file).
-3. **Flicker:** for 1-2 ticks at uneven moments (`tp` mod 37 = 0, or `tp + 11` mod 53 < 2) the holder scale is `v.sz * (1 - v.flick)`
-   (item hidden) and the spin bone shifts 0.6 texel in x. `tp = mod(v.t + phase, 80)` is the item time, so pedestals with
-   different phases do not blink together (the 37/53 pattern has a seam at the 80-tick wrap; it is uneven anyway).
+3. **Flicker:** for 1-2 ticks at uneven moments (`tf` mod 37 = 0, or `tf + 11` mod 53 < 2) the holder scale is `v.sz * (1 - v.flick)`
+   (item hidden) and the spin bone shifts 0.6 texel in x. Owner decision 2026-12-04: timed per pedestal from its position, not from the
+   float phase. `v.tf = mod(v.t + v.seed, 80)` with `v.seed = mod(abs(mod(floor(q.position(0)), 80) * 23 + mod(floor(q.position(2)), 80) * 41), 80)`
+   (multipliers `seed_x`, `seed_z` in the calibration `motion` block; each coordinate is reduced first so huge coordinates stay exact in
+   float32, abs guards a negative fmod), evaluated client-side in `pre_animation` from the display entity's own position (`q.position`
+   in `initialize` was not confirmed, so it stays in `pre_animation`; it is cheap). The bob stays on `tp = mod(v.t + phase, 80)`, so
+   pedestals on the same light bob together but blink at their own moments, whatever their lights; the flicker no longer depends on
+   the setting phase (only magenta settings 0-3 flicker). The 37/53 pattern has a seam at the 80-tick wrap; it is uneven anyway.
 4. **Settings** (block states, lights and cycling unchanged): light position N, E, S, W = bob phase 0, 90, 180, 270 degrees
    (0, 10, 20, 30 ticks); colour = flicker: magenta (settings 0-3) on, yellow (4-7) off. Default setting 0 = phase 0, flicker on.
-   Action bar after a cycle: "Float phase: <side>, flicker on|off" (`pedestal.setting.flicker_on|off`, nested `pedestal.side.*`).
+   No action-bar message after a cycle (owner 2026-12-04): the lights are the display; the catalog keys `pedestal.setting.flicker_on|off` and
+   `pedestal.side.*` are gone.
 5. The fitted hold constants, the beam and the rings stay.
 
 Molang trap (game 1.26.65): `q.equipped_item_is_attachable(0)` inside `||` is a Content Log error ("Logical Or '||' expressions
@@ -437,7 +447,7 @@ may only contain query functions that return numbers"); read it into `v.att` fir
 | D3 | Support given to sneak-placed torches and buttons | none (`stair` trick) | `DECISIONS["support_shape"]`; `None` = the default full support |
 | D4 | Inventory icon | top view of the lit block | `make_icon()` in the generator |
 | D5 | Creative position | last in Starstone Devices | `DECISIONS["catalog_position"]`: `"last"` or `"after_lamp"` |
-| D6 | Action bar | only "needs power" and the setting after a cycle | messages in `hologramPedestal.js` `onPlayerInteract` (naming the item on set would add one catalog key and one `bar()` call) |
+| D6 | Action bar | only "needs power"; cycling the setting shows nothing, only the lights (owner 2026-12-04, game 1.26.65) | messages in `hologramPedestal.js` `onPlayerInteract` (naming the item on set would add one catalog key and one `bar()` call; a setting message would need catalog keys again) |
 | D7 | Sounds | `random.pop` on set, `random.pop` pitch 0.8 on clear, `random.click` on cycle | `SOUNDS` in `hologramPedestal.js` |
 | D8 | Outer-edge wraps | kept (Lamp parity): a cable on the side of the block below also connects | nothing to edit: it is the Lamp rule (`cornerTopology.wrapFaces`); dropping it means special-casing the pedestal there |
 | D9 | Lens | dark when unpowered, lit when powered | `DECISIONS["lens_dark_unpowered"]` |
@@ -480,7 +490,7 @@ All hold-style compensation lives in `tools/hologram_calibration.json` and is ba
 `v.cls` (0 block, 1 flat, 2 tool, 3 reserved for a sprite class, 4 attachable, chosen on the client by
 `q.equipped_item_is_attachable(0)`; every unlisted index falls back to flat). The entity has two int properties only
 (`starstone:setting`, `starstone:style`): no per-entity float traffic. **Contract:** the generator writes each constant as its
-own `pre_animation` line beginning exactly `v.face = `, `v.fx = `, `v.fy = `, `v.fz = `, `v.sz = `, `v.rx = `, `v.ry = `, `v.yaw = ` and
+own `pre_animation` line beginning exactly `v.face = `, `v.fx = `, `v.fy = `, `v.fz = `, `v.sz = `, `v.rx = `, `v.ry = `, `v.yaw = `, `v.seed = `, `v.tf = ` and
 `v.ts = `, so a scratch build can rewrite those lines to read entity properties. Values per unit of size in the animation frame
 at setting 0 (+x east, +z north): block fix (4.06, 0.75, -3.99) size 0.75 rot (-20, 135); flat (-2.09, -6.8, 1.78) size 0.45 rot
 (-80, 0); tool (0.12, -7.34, 2.58) size 0.42 rot (-80, 0); attachable (-0.23, -2.46, 2.26) size 0.306 rot (-80, 0)

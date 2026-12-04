@@ -302,14 +302,19 @@ def pre_animation():
     ]
     lines += [constant_line(var, key) for var, key in CONSTANT_KEYS]
     # Billboard: every client turns the item to its own camera; v.face is the per-style offset. Settings 0-3 (magenta light)
-    # flicker, 4-7 (yellow) do not; the lit light (v.s % 4) is the bob phase. v.tp is the item time, wrapped within the clock.
+    # flicker, 4-7 (yellow) do not; the lit light (v.s % 4) is the bob phase. v.tp is the bob time, wrapped within the clock.
+    # The flicker runs on v.tf = clock + a per-pedestal seed from the display entity's own position (each coordinate reduced
+    # first so huge coordinates stay exact in float32; abs guards a negative fmod), so neighbours blink at their own moments.
     # (Molang: a query that returns a non-number must not sit inside ||, hence v.att above and ternaries only.)
     lines += [
         "v.yaw = q.camera_rotation(1) - q.body_y_rotation + v.face;",
         f"v.tp = math.mod(v.t + math.mod(v.s, 4) * {flt(m['phase_ticks'])}, {flt(clock)});",
         f"v.bob = math.sin(v.tp * {flt(360 / m['bob_ticks'])}) * {flt(m['bob_amplitude'])};",
-        f"v.flick = (v.s < 4) ? (((math.mod(math.floor(v.tp), {m['flicker_every']}) == 0) || "
-        f"(math.mod(math.floor(v.tp + {m['flicker_offset']}), {m['flicker_gap']}) < {m['flicker_width']})) ? 1 : 0) : 0;",
+        f"v.seed = math.mod(math.abs(math.mod(math.floor(q.position(0)), {clock}) * {m['seed_x']} + "
+        f"math.mod(math.floor(q.position(2)), {clock}) * {m['seed_z']}), {clock});",
+        f"v.tf = math.mod(v.t + v.seed, {flt(clock)});",
+        f"v.flick = (v.s < 4) ? (((math.mod(math.floor(v.tf), {m['flicker_every']}) == 0) || "
+        f"(math.mod(math.floor(v.tf + {m['flicker_offset']}), {m['flicker_gap']}) < {m['flicker_width']})) ? 1 : 0) : 0;",
     ]
     return lines
 
@@ -581,7 +586,7 @@ def check(files):
     pre = client["minecraft:client_entity"]["description"]["scripts"]["pre_animation"]
     for var, key in CONSTANT_KEYS:
         assert sum(line.startswith(f"v.{var} = ") for line in pre) == 1, f"v.{var} must appear exactly once"
-    for prefix in ("v.ts = ", "v.yaw = ", "v.tp = ", "v.bob = ", "v.flick = ", "v.q = ", "v.step = ", "v.since = ", "v.lq = ", "v.t = "):
+    for prefix in ("v.ts = ", "v.yaw = ", "v.tp = ", "v.bob = ", "v.seed = ", "v.tf = ", "v.flick = ", "v.q = ", "v.step = ", "v.since = ", "v.lq = ", "v.t = "):
         assert sum(line.startswith(prefix) for line in pre) == 1, prefix
     for line in pre:
         var = line.split(" = ")[0]

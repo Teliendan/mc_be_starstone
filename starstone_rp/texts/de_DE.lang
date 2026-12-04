@@ -143,9 +143,3 @@ tile.starstone:hologram_pedestal.name=Hologrammsockel
 entity.starstone:hologram_pedestal_display.name=Hologramm
 starstone.message.pedestal.unpowered=Braucht Starstone-Energie
 starstone.message.diagnose.pedestals=[Starstone] Sockel=%s Hologramme=%s
-starstone.message.pedestal.setting.flicker_on=Schwebephase: %s, Flackern an
-starstone.message.pedestal.setting.flicker_off=Schwebephase: %s, Flackern aus
-starstone.message.pedestal.side.north=Norden
-starstone.message.pedestal.side.east=Osten
-starstone.message.pedestal.side.south=Süden
-starstone.message.pedestal.side.west=Westen

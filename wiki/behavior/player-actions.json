@@ -1006,7 +1006,7 @@
     ],
     "featureId": "starstone:hologram_pedestal",
     "id": "starstone:hologram_pedestal/settings",
-    "text": "Use the pedestal with the item it already shows to cycle eight settings. A light on the base marks the side that sets the bob: north, east, south or west, each a quarter cycle apart, so pedestals set to different sides bob out of step. A magenta light means the picture also flickers now and then, blinking out and jittering for a moment at uneven times; a yellow light means it does not. The action bar names the setting, for example \"Float phase: north, flicker on\"."
+    "text": "Use the pedestal with the item it already shows to cycle eight settings. A light on the base marks the side that sets the bob: north, east, south or west, each a quarter cycle apart, so pedestals set to different sides bob out of step. A magenta light means the picture also flickers now and then, blinking out and jittering for a moment at uneven times; a yellow light means it does not. Each pedestal blinks at its own moments, so neighbours do not blink together even when they are set alike. Nothing is shown in the action bar when you cycle: the lights are the display."
   },
   {
     "evidence": [
