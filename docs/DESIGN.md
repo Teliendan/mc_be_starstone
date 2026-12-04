@@ -493,7 +493,7 @@ constants above: 3D blocks centre within about 0.1 px; flat items, tools and att
 
 | Topic | Decision / limit |
 |---|---|
-| Sprite-drawn block items | Block items keep the upright block angle. Those the game draws as flat sprites (lantern, torch, flowers, doors, ladder, bell, hopper, cauldron, cake, candle, chain, rails...) lie tipped over under it. No Script API predicate separates them from 3D blocks (best rule: 24 of 79 wrong); one shared tipped angle (rx -60..-80) makes sprites stand but solid cubes tumble while spinning, so the owner chose upright cubes. No sprite class (index 3 stays reserved) |
+| Sprite-drawn block items | Block items keep the upright block angle. Those the game draws as flat sprites (lantern, torch, flowers, doors, ladder, bell, hopper, cauldron, cake, candle, chain, rails...) lie tipped over under it. No Script API predicate separates them from 3D blocks (best rule: 24 of 79 wrong); one shared tipped angle (rx -60..-80) makes sprites stand but solid cubes tumble while spinning, so the owner chose upright cubes. No sprite class (index 3 stays reserved). No list of vanilla sprite-drawn block ids either (owner, 2026-12-04): it would make vanilla and other add-ons' items (e.g. Lothlorien's) look different and need a station run after every game update; the same rule for every add-on wins |
 | Long tools | The spear (and other long hand-held tools) may poke out of the cell under the tool style (iron spear sweeps y 3.9..19.6 texels, cell 0..16); accepted instead of shrinking all tools |
 | Crossbow | Lies flat in every style (engine model); unchanged |
 

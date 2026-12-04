@@ -212,7 +212,9 @@ The former items 31-49 are settled by the suites `hardlight-panel`, `hardlight-p
 and `diagnostics` and by the probe (DESIGN.md "Hardlight Panel", "Probe results"); what still needs the game is in
 "Open in-game checks" above. Full text of the old items: git `3a36be6`.
 
-## Hologram Pedestal (`hologram_pedestal`, built 2026-12-04, Bedrock 1.26.65; NOT deployed: the probe build is in the game)
+## Hologram Pedestal (`hologram_pedestal`, built 2026-12-04, M2 constants `edbf3ca`, Bedrock 1.26.65; deployed 2026-12-04)
+
+Owner, 2026-12-04 (probe build): torches and buttons, icon, position, messages, sounds, cables and lens OK. Open: 1, 6, 7, 8, 9, 11.
 
 Design and the open decisions D1-D9 (each built with the planner's recommendation, one edit to change): DESIGN.md "Hologram Pedestal".
 Run after the probe is finished and the orchestrator has deployed this build (leave and re-enter the world; a new creative world is fine).
