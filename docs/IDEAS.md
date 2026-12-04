@@ -135,8 +135,8 @@ barrels are full cubes); a double chest reports all 54 slots; polling cost of 20
 
 Decisions, design, probe history and the open-decision table: `DESIGN.md` "Hologram Pedestal". A vanilla glow item frame covers
 much of this; the pedestal's extra value is floating, spinning, switchable with power, and showing blocks in 3D. The
-automatic measuring station (milestone M2: sprite class and predicate for lantern, torch and poppy, fitted constants) is the
-open follow-up (`TODO.md`).
+automatic measuring station (milestone M2) is done (2026-12-04, game 1.26.65): fitted constants and the accepted limits for sprite-drawn
+blocks, long tools and the crossbow are in `DESIGN.md` "Hologram Pedestal".
 
 ### Block of Starstone (owner idea, 2026-11-30) - built, accepted in game 2026-11-30 (Bedrock 1.26.65), commit `4ab4bb1`
 

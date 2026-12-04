@@ -453,7 +453,7 @@ hologram until the next tick finds no block (the native tick stops with the bloc
 unloads) and a notify-free chunk-validation removal (`chunkController.js` "stale" cells) leaves a stored key behind; both are bounded
 and harmless (a stale key is cleared by the next placement).
 
-### Baked constants and the contract with the measuring station (M2)
+### Baked constants and the contract with the measuring station (M2 done 2026-12-04)
 
 All hold-style compensation lives in `tools/hologram_calibration.json` and is baked into the client entity as Molang selects on
 `v.cls` (0 block, 1 flat, 2 tool, 3 reserved for a sprite class, 4 attachable, chosen on the client by
@@ -461,8 +461,9 @@ All hold-style compensation lives in `tools/hologram_calibration.json` and is ba
 (`starstone:setting`, `starstone:style`): no per-entity float traffic. **Contract:** the generator writes each constant as its
 own `pre_animation` line beginning exactly `v.fx = `, `v.fy = `, `v.fz = `, `v.sz = `, `v.rx = `, `v.ry = `, `v.yaw = ` and
 `v.ts = `, so a scratch build can rewrite those lines to read entity properties. Values per unit of size in the animation frame
-at setting 0 (+x east, +z north): block fix (4.0, 1.17, -3.87) size 0.75 rot (-20, 135); flat (-1.25, -5.5, 1.3) size 0.45 rot
-(-80, 0); tool (-0.6, -5.9, 2.1) size 0.42 rot (-80, 0); attachable (0, 0, 0) size 0.35 rot (-80, 0). Rig: `spin` (yaw) > `comp`
+at setting 0 (+x east, +z north): block fix (4.06, 0.75, -3.99) size 0.75 rot (-20, 135); flat (-2.09, -6.8, 1.78) size 0.45 rot
+(-80, 0); tool (0.12, -7.34, 2.58) size 0.42 rot (-80, 0); attachable (-0.23, -2.46, 2.26) size 0.306 rot (-80, 0)
+(fitted by the measuring station run 1, 2026-12-04, game 1.26.65; attachable size lowered so the trident stays in the cell). Rig: `spin` (yaw) > `comp`
 (position = fix x size) > `holder` (rotation, scale = size) > `rightItem`, all pivoted at the item centre (y 10.25).
 
 ### The spin clock (documented/inferred, NOT yet checked in game)
@@ -485,8 +486,16 @@ Chosen from the item itself, never from its id: a block item (`BlockTypes.get`) 
 shape, "drawn as a sprite" or `hand_equipped` to scripts (d.ts 2.11.0, checked 2026-12-04). Known residuals (players see them as
 slightly off): lantern, poppy and torch lie almost flat and above the centre (block items drawn as sprites), bone, blaze rod,
 stick and trident circle by about 0.5 px, bow and crossbow circle (the crossbow lies flat), spyglass sits above the centre, the
-shield turns about its handle, a spear may reach out of the cell. The measuring station (M2) is meant to propose a sprite class
-(style index 3) and a predicate; its result changes only the JSON table and `styleOf`.
+shield turns about its handle, a spear may reach out of the cell (residuals before M2; see the result below).
+
+**M2 result and owner decisions (2026-12-04, game 1.26.65).** The measuring station measured every style and fitted the
+constants above: 3D blocks centre within about 0.1 px; flat items, tools and attachables are recentred by the fitted fixes.
+
+| Topic | Decision / limit |
+|---|---|
+| Sprite-drawn block items | Block items keep the upright block angle. Those the game draws as flat sprites (lantern, torch, flowers, doors, ladder, bell, hopper, cauldron, cake, candle, chain, rails...) lie tipped over under it. No Script API predicate separates them from 3D blocks (best rule: 24 of 79 wrong); one shared tipped angle (rx -60..-80) makes sprites stand but solid cubes tumble while spinning, so the owner chose upright cubes. No sprite class (index 3 stays reserved) |
+| Long tools | The spear (and other long hand-held tools) may poke out of the cell under the tool style (iron spear sweeps y 3.9..19.6 texels, cell 0..16); accepted instead of shrinking all tools |
+| Crossbow | Lies flat in every style (engine model); unchanged |
 
 ### Art
 

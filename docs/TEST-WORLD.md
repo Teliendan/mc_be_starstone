@@ -234,8 +234,8 @@ wrap), use / cycle / clear, power off and on, adoption without doubles, removal 
 7. Break it by hand, blow it up with TNT, push the block under it with a piston: the hologram vanishes at once each time.
 8. At night the item stays readable; with Vibrant Visuals off and on.
 9. Items: a block (stone, stairs), a flower, a torch, a lantern, an apple, a diamond sword, a bow, a trident, a shield, and an item from
-   another add-on. Known: lantern, torch and flower lie almost flat and a little high, some hand-held items circle slightly, the
-   shield turns about its handle (DESIGN.md "Hold-style classification"; the measuring station, M2, is meant to fix these).
+   another add-on. Expected (M2, 2026-12-04): stone and stairs stand upright and turn about their middle; lantern, torch and flower lie tipped over
+   (accepted); the spear may poke out of the cell; the crossbow lies flat; the shield turns about its handle (DESIGN.md "Hologram Pedestal").
 10. Art: base sides, top and lens (dark off, bright on), the four lights on and off, the inventory icon (D4), the beam's brightness.
 11. Selection box feel (D2): clicking the floating item or the base both use the pedestal.
 12. Optional: a pedestal grid on the tablet (cost); a world older than 9.7 days of play for the spin clock (DESIGN.md "The spin clock").
