@@ -1,0 +1,27 @@
+{
+  "format_version": "1.8.0",
+  "render_controllers": {
+    "controller.render.starstone.hologram_pedestal": {
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "Material.additive"
+        }
+      ],
+      "textures": [
+        "Texture.default"
+      ],
+      "part_visibility": [
+        {
+          "emitter": true
+        },
+        {
+          "disc": true
+        },
+        {
+          "ring_*": true
+        }
+      ]
+    }
+  }
+}

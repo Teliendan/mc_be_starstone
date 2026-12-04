@@ -9,7 +9,7 @@ import { innerSupports, stateOfFaces, facesOfPair, pairFromPermutation, withFace
     armsFromPermutation, withArms, innerArmBits, contactedFaces, externalArms } from "./innerCorner.js";
 import { descriptorForBlock, cableDescriptor } from "./electricalBlocks.js";
 import { extendFromPlacement, captureRemovedNetworks, removeAndSplitNetwork } from "./networkController.js";
-import { CABLE_ID, INNER_CORNER_IDS, KIND_BY_ID, SURFACE_IDS, ARM_NAMES, ARM_BITS, FACE_LIST } from "./constants.js";
+import { CABLE_ID, INNER_CORNER_IDS, KIND_BY_ID, SURFACE_IDS, ARM_NAMES, ARM_BITS, FACE_LIST, FIXED_MOUNT_FACE } from "./constants.js";
 import { placementIndex } from "./persistence.js";
 import { trackInput, refreshAdapterVisuals, reactToRedstoneUpdate } from "./redstoneAdapters.js";
 import { queueMutation } from "./mutationController.js";
@@ -266,33 +266,36 @@ function cornerPlacementState(dimension, location, clickedFace) {
     const chosen=[...new Set([...contacted,...(supported.includes(clickedFace)?[clickedFace]:[])])];
     return stateOfFaces(chosen) || stateOfFaces(supported);
 }
+// The hooks every surface device shares; the Hologram Pedestal spreads them into its own component (hologramPedestal.js).
+export const surfaceHooks = {
+    beforeOnPlayerPlace(event) {
+        try {
+            // A floor-only device (FIXED_MOUNT_FACE) checks the cell below whatever face was clicked, like a carpet.
+            const face = FIXED_MOUNT_FACE[event.permutationToPlace?.type?.id] ?? String(event.face).toLowerCase();
+            const [dx,dy,dz] = supportOffset(face);
+            const { x,y,z } = event.block.location;
+            const location = { x:x+dx, y:y+dy, z:z+dz };
+            const dimension = event.dimension;
+            if (!dimension.isChunkLoaded(location)) { event.cancel = true; return; }
+            event.cancel = !isFaceSupportValid(dimension.getBlock(location), face);
+        } catch {
+            // An unreadable support is not a valid player placement.
+            event.cancel = true;
+            return;
+        }
+        // A block with a mount state (the neon letters) takes it from the clicked face and the player.
+        if (!event.cancel) applyMountOnPlace(event);
+    },
+    onPlace({ block }) { schedulePlaced(block); },
+    onPlayerBreak(event) {
+        scheduleAffected(event.block);
+        // Letters split their network here: no engine-filtered break subscription may name their ids.
+        splitOnLetterBreak(event);
+    }
+};
 export function registerCableComponent() {
     system.beforeEvents.startup.subscribe(init => {
-        const surface = {
-            beforeOnPlayerPlace(event) {
-                try {
-                    const face = String(event.face).toLowerCase();
-                    const [dx,dy,dz] = supportOffset(face);
-                    const { x,y,z } = event.block.location;
-                    const location = { x:x+dx, y:y+dy, z:z+dz };
-                    const dimension = event.dimension;
-                    if (!dimension.isChunkLoaded(location)) { event.cancel = true; return; }
-                    event.cancel = !isFaceSupportValid(dimension.getBlock(location), face);
-                } catch {
-                    // An unreadable support is not a valid player placement.
-                    event.cancel = true;
-                    return;
-                }
-                // A block with a mount state (the neon letters) takes it from the clicked face and the player.
-                if (!event.cancel) applyMountOnPlace(event);
-            },
-            onPlace({ block }) { schedulePlaced(block); },
-            onPlayerBreak(event) {
-                scheduleAffected(event.block);
-                // Letters split their network here: no engine-filtered break subscription may name their ids.
-                splitOnLetterBreak(event);
-            }
-        };
+        const surface = surfaceHooks;
         init.blockComponentRegistry.registerCustomComponent("starstone:cable", surface);
         init.blockComponentRegistry.registerCustomComponent("starstone:bridge", surface);
         init.blockComponentRegistry.registerCustomComponent("starstone:surface", surface);

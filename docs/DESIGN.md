@@ -377,6 +377,127 @@ on panel groups unchanged because it works on records and node positions.
 After the owner accepts the feature in game, delete the scratch listed in [TODO.md](TODO.md) and name the acceptance
 commit here.
 
+## Hologram Pedestal (built 2026-12-04, Bedrock 1.26.65, Script API 2.11.0; in-game check pending)
+
+A low floor device that, while powered, floats a spinning hologram of an item **type** above itself. Generator
+`tools/make_hologram_pedestal.py` (constants `tools/hologram_calibration.json`), runtime `hologramPedestal.js`, tests
+`tests/hologramPedestal*.test.mjs`. Probe history (rounds 1 and 2, scratch `temp/hologram/`) is condensed at the end.
+
+### Owner decisions (2026-12-03)
+
+Ghost display (the type is shown, the item stays in the hand; nothing is stored or lost). A short base with the item in the
+upper part of its own cell, so it fits under ceilings. Power: the **Lamp rule**. Use an item on a powered pedestal to show
+its type, use the **same item** to cycle eight settings, use an **empty hand** to clear; sneak-use places blocks as on a chest.
+Only while powered: power off hides the hologram and **remembers** the type. Type only (no glint, name or damage). A slow spin
+on the world clock (one turn 80 ticks), eight settings: clockwise phase 0, 90, 180, 270, then counterclockwise 0..270 (an exact
+mirror). Four small lights on the base edge, one lit: its position is the start side, its colour the direction (magenta
+clockwise, yellow counterclockwise), dark when unpowered; no colours near Starstone blue, red or green. Light 7 when on, 0 off;
+mined like the Lamp (0.3 s, explosion 0.3); immovable; recipe glass pane over Crystal over three smooth stone slabs, one
+pedestal. Beam **D**: emitter, glowing disc and two rising rings (additive). **No per-item tables**: nothing in the display
+logic is keyed by an item id. An item that cannot be classified may sit a little off-centre but always inside the cell.
+Rejected routes: a dropped item (pickup copies, despawn, hoppers, its own bob and clock), an armor stand or item frame, per-item
+attachables, a still mode, sizes, speeds, a bob.
+
+### Open decisions (planner's recommendation is built; the owner may change any with one edit)
+
+| | Decision | Built | Where it lives (one edit) |
+|---|---|---|---|
+| D1 | Name | "Starstone Hologram Pedestal" | `localization/catalog.json` key `tile.starstone:hologram_pedestal.name` (English `source`, then the eight translations), `.\mods localize build starstone`; the wiki name in `wiki/features.json` |
+| D2 | Selection box | 14 x 16 x 14 (the floating item is clickable) | `DECISIONS["selection_size"]` in `tools/make_hologram_pedestal.py`; `[14, 4, 14]` = base only |
+| D3 | Support given to sneak-placed torches and buttons | none (`stair` trick) | `DECISIONS["support_shape"]`; `None` = the default full support |
+| D4 | Inventory icon | top view of the lit block | `make_icon()` in the generator |
+| D5 | Creative position | last in Starstone Devices | `DECISIONS["catalog_position"]`: `"last"` or `"after_lamp"` |
+| D6 | Action bar | only "needs power" and the setting after a cycle | messages in `hologramPedestal.js` `onPlayerInteract` (naming the item on set would add one catalog key and one `bar()` call) |
+| D7 | Sounds | `random.pop` on set, `random.pop` pitch 0.8 on clear, `random.click` on cycle | `SOUNDS` in `hologramPedestal.js` |
+| D8 | Outer-edge wraps | kept (Lamp parity): a cable on the side of the block below also connects | nothing to edit: it is the Lamp rule (`cornerTopology.wrapFaces`); dropping it means special-casing the pedestal there |
+| D9 | Lens | dark when unpowered, lit when powered | `DECISIONS["lens_dark_unpowered"]` |
+
+After changing a `DECISIONS` value: run the generator, `.\mods verify starstone --suite hologram-pedestal-pack`, regen check.
+
+### Network: the Lamp rule through a fixed mount face
+
+The pedestal is kind `consumer` with the mount face **up**, fixed by block id (`constants.js` `FIXED_MOUNT_FACE`, read first
+by `mountFaceOf`). It has no mount state and no placement trait, so there are no extra permutations (16 = setting 8 x powered 2).
+Everything downstream keys on the mount face and is reused unchanged: `descriptorForBlock` (`flatDescriptor` plus the back contact
+over a Generator, a vertical Conduit or an up-facing trap), the live walk, the break split, chunk segments and the saved
+graph, pistons (`describePistonBlock`: one support below, not movable, so pushing the block below pops the pedestal),
+mutation reconcile, outer-edge wraps. It is in `SURFACE_IDS`, `support.js` `THIN_STARSTONE` (nothing Starstone mounts on it),
+`powerPropagation.js` `POWERED_CAPABLE` and `CORE_ELECTRICAL_IDS` (the engine-filtered break split). The shared surface
+`beforeOnPlayerPlace` (exported as `surfaceHooks` from `cableComponent.js`) checks the cell **below** whatever face was clicked,
+as vanilla carpets and plates do: a side click on a wall places nothing, a click on the floor beside it places it there.
+
+### Display lifecycle (no interval)
+
+The display is a transient `starstone:hologram_pedestal_display` entity, tagged `starstone:pedestal@x,y,z`, one per powered
+pedestal that has a stored type. It is equipped with `replaceitem entity @s slot.weapon.mainhand 0 <id> 1` (at spawn and one tick
+later; `setEquipment` does not work on this entity). It is created by: the powered permutation's native tick (every 40 ticks;
+`ensureDisplay` is O(1) while the display is alive, and it adopts a tagged survivor after a chunk reload), the power writer
+(`powerPropagation.applyTarget` calls `deviceSwitched` through `networkEvents.js`), and a use. It is removed at once by: power off
+(the type is kept), a placement-index "remove" notification (break, support pop, piston, mutation, validation), `blockExplode`
+and an engine-filtered break. Idle cost per powered pedestal: one Map lookup plus `world.getEntity` every 2 s; nothing runs per
+tick. An unknown item id (its add-on was removed) shows nothing and keeps the stored type.
+
+Persistence: one world dynamic property per pedestal `starstone:pedestal:<dim>|x|y|z` holding the item type id. It is cleared
+by every removal above. `onPlace` clears a stale key left at that cell by a command removal, but only when the previous block was
+not the pedestal itself (a permutation write must keep the type). Real limits: a `/setblock` or `/fill` removal leaves the
+hologram until the next tick finds no block (the native tick stops with the block, so the display lingers until the chunk
+unloads) and a notify-free chunk-validation removal (`chunkController.js` "stale" cells) leaves a stored key behind; both are bounded
+and harmless (a stale key is cleared by the next placement).
+
+### Baked constants and the contract with the measuring station (M2)
+
+All hold-style compensation lives in `tools/hologram_calibration.json` and is baked into the client entity as Molang selects on
+`v.cls` (0 block, 1 flat, 2 tool, 3 reserved for a sprite class, 4 attachable, chosen on the client by
+`q.equipped_item_is_attachable(0)`; every unlisted index falls back to flat). The entity has two int properties only
+(`starstone:setting`, `starstone:style`): no per-entity float traffic. **Contract:** the generator writes each constant as its
+own `pre_animation` line beginning exactly `v.fx = `, `v.fy = `, `v.fz = `, `v.sz = `, `v.rx = `, `v.ry = `, `v.yaw = ` and
+`v.ts = `, so a scratch build can rewrite those lines to read entity properties. Values per unit of size in the animation frame
+at setting 0 (+x east, +z north): block fix (4.0, 1.17, -3.87) size 0.75 rot (-20, 135); flat (-1.25, -5.5, 1.3) size 0.45 rot
+(-80, 0); tool (-0.6, -5.9, 2.1) size 0.42 rot (-80, 0); attachable (0, 0, 0) size 0.35 rot (-80, 0). Rig: `spin` (yaw) > `comp`
+(position = fix x size) > `holder` (rotation, scale = size) > `rightItem`, all pivoted at the item centre (y 10.25).
+
+### The spin clock (documented/inferred, NOT yet checked in game)
+
+`q.time_stamp` is a float32 tick count: exact below 2^24 ticks (about 9.7 days of play), then it steps by 2, 4, ... A plain
+`time_stamp + frame_alpha` would stutter. The entity's lines interpolate between steps: below 2^24 the result is exactly
+`mod(T, 80) + frame_alpha` (the probe's formula, seen in game); above it, every entity on a client sees `v.q` change in the same
+frame and resets `v.since` together, so equal settings stay in step and the motion is linear between steps, at most one step
+behind true time. An entity created mid-step catches up at the next step change (at most 0.8 s, and only above 2^28 ticks).
+`tests/hologramClock.test.mjs` runs a float32 mirror over 60 fps frames for two entities. Rejected: `q.time_of_day` (stops when
+`doDaylightCycle` is false), `q.life_time` plus an epoch (counted per client, so displays desync), per-entity script writes
+(cost per tick). To check in game later: a world past 2^24 ticks, or a station command that adds 2^n to `q.time_stamp` (M2).
+
+### Hold-style classification and its known residuals
+
+Chosen from the item itself, never from its id: a block item (`BlockTypes.get`) that water does not wash away
+(`BlockPermutation.canBeDestroyedByLiquidSpread`) is **block**; tagged tools (`minecraft:is_tool`, `is_sword`, `is_axe`,
+`is_pickaxe`, `is_shovel`, `is_hoe`, `is_spear`, `is_mace`, `is_trident`) are **tool**; everything else is **flat**; attachables
+(bow, crossbow, trident, shield, spyglass and other add-ons') are told apart on the client. No API exposes the collision or render
+shape, "drawn as a sprite" or `hand_equipped` to scripts (d.ts 2.11.0, checked 2026-12-04). Known residuals (players see them as
+slightly off): lantern, poppy and torch lie almost flat and above the centre (block items drawn as sprites), bone, blaze rod,
+stick and trident circle by about 0.5 px, bow and crossbow circle (the crossbow lies flat), spyglass sits above the centre, the
+shield turns about its handle, a spear may reach out of the cell. The measuring station (M2) is meant to propose a sprite class
+(style index 3) and a predicate; its result changes only the JSON table and `styleOf`.
+
+### Art
+
+Block base 14 x 4 x 14 (gunmetal plate, dished top, four edge slots with lights 2 x 1 px, round lens, rivets). Unpowered: dark
+lens, dark lights. Powered: bright lens (emissive), one light lit per setting. Entity texture 32 x 16 (glow disc, ring colour,
+emitter colour), additive. Icon: the lit top seen from above with the first setting's light, outlined (flat device icon rule).
+All art verdicts are "to check" (GRAPHICS.md).
+
+### Probe history (owner in game, Bedrock 1.26.65, scratch `temp/hologram/`)
+
+- Round 1 (2026-12-03): set, clear, cycle, lights, spin direction (`sign = 1`), power off and on, sneak placing, rejoin, 300
+  blocks away and back (no doubles), break and TNT removal all worked; 30 pedestals did not change the tick meter (PC; the tablet
+  was not run). First load failed on a `float` property with an integer default (the engine drops all properties; recorded in
+  `bedrock-mobs` anatomy.md). Problems found: the item orbits the axis (the hand transform offsets it), sizes differ per hold
+  style, the crossbow lies flat, planes in the beam hid the item. `overlay_color` does not tint the held item.
+- Round 2 (2026-12-03/04): the `spin > comp > holder > rightItem` rig with per-style compensation measured on a still rack (the
+  table above; owner chose "everything as big as the bone"), attachables detected on the client, `replaceitem` as the equip
+  route (`EntityEquippableComponent` did not work), beam **D** chosen. Manual screenshot calibration was too slow: M2 is an
+  automatic measuring station.
+
 ## Creative inventory (owner decision and acceptance 2026-12-03, `e4075fa`)
 
 Items tab, three own groups (`starstone_bp/item_catalog/crafting_item_catalog.json`, catalog order = display order):

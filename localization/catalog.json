@@ -8016,6 +8016,371 @@
               "status": "ai-draft"
             }
           }
+        },
+        "tile.starstone:hologram_pedestal.name": {
+          "source": "Starstone Hologram Pedestal",
+          "context": {
+            "meaning": "Starstone Hologram Pedestal. A low Starstone floor device that, while powered, shows a spinning hologram of an item type the player chooses by using that item on it. Named Starstone electrical component; Starstone is the mod/material brand. A pedestal is a low base, not a podium or a throne.",
+            "location": "starstone_rp: inventory/block tooltip, entity name or spawn egg",
+            "trigger": "Viewed in inventory, Creative inventory, block targeting or entity UI, as appropriate to this key.",
+            "tone": "Clear Minecraft UI",
+            "grammar": "Standalone noun phrase, no sentence punctuation.",
+            "constraints": "Preserve namespace IDs, commands, coordinates, color codes, placeholder order and lore proper names. Action-bar labels must stay short; no assumed player gender.",
+            "source_paths": [
+              "starstone_bp/blocks/hologram_pedestal.json"
+            ]
+          },
+          "placeholders": [],
+          "translations": {
+            "cs_CZ": {
+              "text": "Starstonový holografický podstavec",
+              "based_on": "b1a942bc679bf974f1ab0d1748a44dbef48e7b480a9155ca72e2337d6074787f",
+              "status": "ai-draft"
+            },
+            "es_ES": {
+              "text": "Pedestal holográfico de Starstone",
+              "based_on": "b1a942bc679bf974f1ab0d1748a44dbef48e7b480a9155ca72e2337d6074787f",
+              "status": "ai-draft"
+            },
+            "es_MX": {
+              "text": "Pedestal holográfico de Starstone",
+              "based_on": "b1a942bc679bf974f1ab0d1748a44dbef48e7b480a9155ca72e2337d6074787f",
+              "status": "ai-draft"
+            },
+            "pt_PT": {
+              "text": "Pedestal holográfico de Starstone",
+              "based_on": "b1a942bc679bf974f1ab0d1748a44dbef48e7b480a9155ca72e2337d6074787f",
+              "status": "ai-draft"
+            },
+            "pt_BR": {
+              "text": "Pedestal holográfico de Starstone",
+              "based_on": "b1a942bc679bf974f1ab0d1748a44dbef48e7b480a9155ca72e2337d6074787f",
+              "status": "ai-draft"
+            },
+            "de_DE": {
+              "text": "Starstone-Hologrammsockel",
+              "based_on": "b1a942bc679bf974f1ab0d1748a44dbef48e7b480a9155ca72e2337d6074787f",
+              "status": "ai-draft"
+            },
+            "fr_FR": {
+              "text": "Piédestal holographique de Starstone",
+              "based_on": "b1a942bc679bf974f1ab0d1748a44dbef48e7b480a9155ca72e2337d6074787f",
+              "status": "ai-draft"
+            },
+            "pl_PL": {
+              "text": "Holograficzny cokół Starstone",
+              "based_on": "b1a942bc679bf974f1ab0d1748a44dbef48e7b480a9155ca72e2337d6074787f",
+              "status": "ai-draft"
+            }
+          }
+        },
+        "entity.starstone:hologram_pedestal_display.name": {
+          "source": "Hologram",
+          "context": {
+            "meaning": "The hologram a Starstone Hologram Pedestal shows: an invisible helper entity that only carries the spinning item and its light beam. Its name appears only in commands and debug views.",
+            "location": "starstone_rp: entity name of the Hologram Pedestal display entity",
+            "trigger": "Viewed in inventory, Creative inventory, block targeting or entity UI, as appropriate to this key.",
+            "tone": "Clear Minecraft UI",
+            "grammar": "Standalone noun phrase, no sentence punctuation.",
+            "constraints": "Preserve namespace IDs, commands, coordinates, color codes, placeholder order and lore proper names. Action-bar labels must stay short; no assumed player gender.",
+            "source_paths": [
+              "starstone_bp/entities/hologram_pedestal_display.json"
+            ]
+          },
+          "placeholders": [],
+          "translations": {
+            "cs_CZ": {
+              "text": "Hologram",
+              "based_on": "8cbb837c38249c2174724f9e708e1465c516522057522d28e58aa728c979a844",
+              "status": "ai-draft"
+            },
+            "es_ES": {
+              "text": "Holograma",
+              "based_on": "8cbb837c38249c2174724f9e708e1465c516522057522d28e58aa728c979a844",
+              "status": "ai-draft"
+            },
+            "es_MX": {
+              "text": "Holograma",
+              "based_on": "8cbb837c38249c2174724f9e708e1465c516522057522d28e58aa728c979a844",
+              "status": "ai-draft"
+            },
+            "pt_PT": {
+              "text": "Holograma",
+              "based_on": "8cbb837c38249c2174724f9e708e1465c516522057522d28e58aa728c979a844",
+              "status": "ai-draft"
+            },
+            "pt_BR": {
+              "text": "Holograma",
+              "based_on": "8cbb837c38249c2174724f9e708e1465c516522057522d28e58aa728c979a844",
+              "status": "ai-draft"
+            },
+            "de_DE": {
+              "text": "Hologramm",
+              "based_on": "8cbb837c38249c2174724f9e708e1465c516522057522d28e58aa728c979a844",
+              "status": "ai-draft"
+            },
+            "fr_FR": {
+              "text": "Hologramme",
+              "based_on": "8cbb837c38249c2174724f9e708e1465c516522057522d28e58aa728c979a844",
+              "status": "ai-draft"
+            },
+            "pl_PL": {
+              "text": "Hologram",
+              "based_on": "8cbb837c38249c2174724f9e708e1465c516522057522d28e58aa728c979a844",
+              "status": "ai-draft"
+            }
+          }
+        },
+        "starstone.message.pedestal.unpowered": {
+          "source": "Needs Starstone power",
+          "context": {
+            "meaning": "Hint shown when a player uses a Starstone Hologram Pedestal that has no Starstone power: it does nothing until it is connected to a powered Starstone network.",
+            "location": "starstone_rp: action bar",
+            "trigger": "Player uses an unpowered Hologram Pedestal.",
+            "tone": "Short, neutral hint",
+            "grammar": "Short phrase, no sentence punctuation.",
+            "constraints": "Preserve namespace IDs, commands, coordinates, color codes, placeholder order and lore proper names. Action-bar labels must stay short; no assumed player gender.",
+            "source_paths": [
+              "starstone_bp/scripts/hologramPedestal.js"
+            ]
+          },
+          "placeholders": [],
+          "translations": {
+            "cs_CZ": {
+              "text": "Potřebuje energii Starstone",
+              "based_on": "9a7d6c0d5fc16e4b8a09c7cd0999d67c24bb3c902647762d7589a160e25e87d3",
+              "status": "ai-draft"
+            },
+            "es_ES": {
+              "text": "Necesita energía de Starstone",
+              "based_on": "9a7d6c0d5fc16e4b8a09c7cd0999d67c24bb3c902647762d7589a160e25e87d3",
+              "status": "ai-draft"
+            },
+            "es_MX": {
+              "text": "Necesita energía de Starstone",
+              "based_on": "9a7d6c0d5fc16e4b8a09c7cd0999d67c24bb3c902647762d7589a160e25e87d3",
+              "status": "ai-draft"
+            },
+            "pt_PT": {
+              "text": "Precisa de energia Starstone",
+              "based_on": "9a7d6c0d5fc16e4b8a09c7cd0999d67c24bb3c902647762d7589a160e25e87d3",
+              "status": "ai-draft"
+            },
+            "pt_BR": {
+              "text": "Precisa de energia Starstone",
+              "based_on": "9a7d6c0d5fc16e4b8a09c7cd0999d67c24bb3c902647762d7589a160e25e87d3",
+              "status": "ai-draft"
+            },
+            "de_DE": {
+              "text": "Braucht Starstone-Energie",
+              "based_on": "9a7d6c0d5fc16e4b8a09c7cd0999d67c24bb3c902647762d7589a160e25e87d3",
+              "status": "ai-draft"
+            },
+            "fr_FR": {
+              "text": "Nécessite de l’énergie Starstone",
+              "based_on": "9a7d6c0d5fc16e4b8a09c7cd0999d67c24bb3c902647762d7589a160e25e87d3",
+              "status": "ai-draft"
+            },
+            "pl_PL": {
+              "text": "Potrzebuje zasilania Starstone",
+              "based_on": "9a7d6c0d5fc16e4b8a09c7cd0999d67c24bb3c902647762d7589a160e25e87d3",
+              "status": "ai-draft"
+            }
+          }
+        },
+        "starstone.message.pedestal.setting.cw": {
+          "source": "Clockwise, starts at %s°",
+          "context": {
+            "meaning": "Shown after a player cycles the spin setting of a Hologram Pedestal: the hologram turns clockwise seen from above (settings 1-4, magenta light) and starts at the given compass angle in degrees (0, 90, 180 or 270).",
+            "location": "starstone_rp: action bar",
+            "trigger": "Player uses a Hologram Pedestal with the item it already shows.",
+            "tone": "Short, neutral status",
+            "grammar": "Short phrase, no sentence punctuation; the angle is a number followed by the degree sign.",
+            "constraints": "Preserve namespace IDs, commands, coordinates, color codes, placeholder order and lore proper names. Action-bar labels must stay short; no assumed player gender.",
+            "source_paths": [
+              "starstone_bp/scripts/hologramPedestal.js"
+            ]
+          },
+          "placeholders": [
+            {
+              "name": "start_angle",
+              "type": "string",
+              "meaning": "start_angle: where the spin starts, in degrees (0, 90, 180 or 270)"
+            }
+          ],
+          "translations": {
+            "cs_CZ": {
+              "text": "Po směru hodinových ručiček, začíná na %s°",
+              "based_on": "4e773034e4a68a4e5d74d506123a8fac2dfbbb05f38e80f90127106d7d40d73e",
+              "status": "ai-draft"
+            },
+            "es_ES": {
+              "text": "En sentido horario, empieza en %s°",
+              "based_on": "4e773034e4a68a4e5d74d506123a8fac2dfbbb05f38e80f90127106d7d40d73e",
+              "status": "ai-draft"
+            },
+            "es_MX": {
+              "text": "En sentido horario, empieza en %s°",
+              "based_on": "4e773034e4a68a4e5d74d506123a8fac2dfbbb05f38e80f90127106d7d40d73e",
+              "status": "ai-draft"
+            },
+            "pt_PT": {
+              "text": "Sentido horário, começa em %s°",
+              "based_on": "4e773034e4a68a4e5d74d506123a8fac2dfbbb05f38e80f90127106d7d40d73e",
+              "status": "ai-draft"
+            },
+            "pt_BR": {
+              "text": "Sentido horário, começa em %s°",
+              "based_on": "4e773034e4a68a4e5d74d506123a8fac2dfbbb05f38e80f90127106d7d40d73e",
+              "status": "ai-draft"
+            },
+            "de_DE": {
+              "text": "Im Uhrzeigersinn, Start bei %s°",
+              "based_on": "4e773034e4a68a4e5d74d506123a8fac2dfbbb05f38e80f90127106d7d40d73e",
+              "status": "ai-draft"
+            },
+            "fr_FR": {
+              "text": "Sens horaire, départ à %s°",
+              "based_on": "4e773034e4a68a4e5d74d506123a8fac2dfbbb05f38e80f90127106d7d40d73e",
+              "status": "ai-draft"
+            },
+            "pl_PL": {
+              "text": "Zgodnie z ruchem wskazówek zegara, start od %s°",
+              "based_on": "4e773034e4a68a4e5d74d506123a8fac2dfbbb05f38e80f90127106d7d40d73e",
+              "status": "ai-draft"
+            }
+          }
+        },
+        "starstone.message.pedestal.setting.ccw": {
+          "source": "Counterclockwise, starts at %s°",
+          "context": {
+            "meaning": "Shown after a player cycles the spin setting of a Hologram Pedestal: the hologram turns counterclockwise seen from above (settings 5-8, yellow light) and starts at the given compass angle in degrees (0, 90, 180 or 270).",
+            "location": "starstone_rp: action bar",
+            "trigger": "Player uses a Hologram Pedestal with the item it already shows.",
+            "tone": "Short, neutral status",
+            "grammar": "Short phrase, no sentence punctuation; the angle is a number followed by the degree sign.",
+            "constraints": "Preserve namespace IDs, commands, coordinates, color codes, placeholder order and lore proper names. Action-bar labels must stay short; no assumed player gender.",
+            "source_paths": [
+              "starstone_bp/scripts/hologramPedestal.js"
+            ]
+          },
+          "placeholders": [
+            {
+              "name": "start_angle",
+              "type": "string",
+              "meaning": "start_angle: where the spin starts, in degrees (0, 90, 180 or 270)"
+            }
+          ],
+          "translations": {
+            "cs_CZ": {
+              "text": "Proti směru hodinových ručiček, začíná na %s°",
+              "based_on": "3772025ba0354aae95151dbc2ed4d6b00f2334df75da93e20eeb459e547c5597",
+              "status": "ai-draft"
+            },
+            "es_ES": {
+              "text": "En sentido antihorario, empieza en %s°",
+              "based_on": "3772025ba0354aae95151dbc2ed4d6b00f2334df75da93e20eeb459e547c5597",
+              "status": "ai-draft"
+            },
+            "es_MX": {
+              "text": "En sentido antihorario, empieza en %s°",
+              "based_on": "3772025ba0354aae95151dbc2ed4d6b00f2334df75da93e20eeb459e547c5597",
+              "status": "ai-draft"
+            },
+            "pt_PT": {
+              "text": "Sentido anti-horário, começa em %s°",
+              "based_on": "3772025ba0354aae95151dbc2ed4d6b00f2334df75da93e20eeb459e547c5597",
+              "status": "ai-draft"
+            },
+            "pt_BR": {
+              "text": "Sentido anti-horário, começa em %s°",
+              "based_on": "3772025ba0354aae95151dbc2ed4d6b00f2334df75da93e20eeb459e547c5597",
+              "status": "ai-draft"
+            },
+            "de_DE": {
+              "text": "Gegen den Uhrzeigersinn, Start bei %s°",
+              "based_on": "3772025ba0354aae95151dbc2ed4d6b00f2334df75da93e20eeb459e547c5597",
+              "status": "ai-draft"
+            },
+            "fr_FR": {
+              "text": "Sens antihoraire, départ à %s°",
+              "based_on": "3772025ba0354aae95151dbc2ed4d6b00f2334df75da93e20eeb459e547c5597",
+              "status": "ai-draft"
+            },
+            "pl_PL": {
+              "text": "Przeciwnie do ruchu wskazówek zegara, start od %s°",
+              "based_on": "3772025ba0354aae95151dbc2ed4d6b00f2334df75da93e20eeb459e547c5597",
+              "status": "ai-draft"
+            }
+          }
+        },
+        "starstone.message.diagnose.pedestals": {
+          "source": "[Starstone] pedestals=%s displays=%s",
+          "context": {
+            "meaning": "Developer diagnostic displayed to players who invoke the relevant /scriptevent command: [Starstone] pedestals=%s displays=%s. Translate labels; retain technical tokens and commands.",
+            "location": "starstone_rp: chat or action bar",
+            "trigger": "Player runs the relevant diagnostic command or enables the debug readout.",
+            "tone": "Technical and concise",
+            "grammar": "Complete sentence; address the player without assuming gender.",
+            "constraints": "Preserve namespace IDs, commands, coordinates, color codes, placeholder order and lore proper names. Action-bar labels must stay short; no assumed player gender.",
+            "source_paths": [
+              "starstone_bp/scripts/diagnostics.js"
+            ]
+          },
+          "placeholders": [
+            {
+              "name": "registered_pedestals",
+              "type": "string",
+              "meaning": "registered_pedestals: Hologram Pedestals with a hologram currently tracked"
+            },
+            {
+              "name": "live_displays",
+              "type": "string",
+              "meaning": "live_displays: of those, how many hologram entities are alive"
+            }
+          ],
+          "translations": {
+            "cs_CZ": {
+              "text": "[Starstone] podstavce=%s hologramy=%s",
+              "based_on": "a2bf2280de23aa10b2c8f89ca26531baa320332e323ca339809fb3c351f46e46",
+              "status": "ai-draft"
+            },
+            "es_ES": {
+              "text": "[Starstone] pedestales=%s hologramas=%s",
+              "based_on": "a2bf2280de23aa10b2c8f89ca26531baa320332e323ca339809fb3c351f46e46",
+              "status": "ai-draft"
+            },
+            "es_MX": {
+              "text": "[Starstone] pedestales=%s hologramas=%s",
+              "based_on": "a2bf2280de23aa10b2c8f89ca26531baa320332e323ca339809fb3c351f46e46",
+              "status": "ai-draft"
+            },
+            "pt_PT": {
+              "text": "[Starstone] pedestais=%s hologramas=%s",
+              "based_on": "a2bf2280de23aa10b2c8f89ca26531baa320332e323ca339809fb3c351f46e46",
+              "status": "ai-draft"
+            },
+            "pt_BR": {
+              "text": "[Starstone] pedestais=%s hologramas=%s",
+              "based_on": "a2bf2280de23aa10b2c8f89ca26531baa320332e323ca339809fb3c351f46e46",
+              "status": "ai-draft"
+            },
+            "de_DE": {
+              "text": "[Starstone] Sockel=%s Hologramme=%s",
+              "based_on": "a2bf2280de23aa10b2c8f89ca26531baa320332e323ca339809fb3c351f46e46",
+              "status": "ai-draft"
+            },
+            "fr_FR": {
+              "text": "[Starstone] piédestaux=%s hologrammes=%s",
+              "based_on": "a2bf2280de23aa10b2c8f89ca26531baa320332e323ca339809fb3c351f46e46",
+              "status": "ai-draft"
+            },
+            "pl_PL": {
+              "text": "[Starstone] cokoły=%s hologramy=%s",
+              "based_on": "a2bf2280de23aa10b2c8f89ca26531baa320332e323ca339809fb3c351f46e46",
+              "status": "ai-draft"
+            }
+          }
         }
       }
     },

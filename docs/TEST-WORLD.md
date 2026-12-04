@@ -212,6 +212,34 @@ The former items 31-49 are settled by the suites `hardlight-panel`, `hardlight-p
 and `diagnostics` and by the probe (DESIGN.md "Hardlight Panel", "Probe results"); what still needs the game is in
 "Open in-game checks" above. Full text of the old items: git `3a36be6`.
 
+## Hologram Pedestal (`hologram_pedestal`, built 2026-12-04, Bedrock 1.26.65; NOT deployed: the probe build is in the game)
+
+Design and the open decisions D1-D9 (each built with the planner's recommendation, one edit to change): DESIGN.md "Hologram Pedestal".
+Run after the probe is finished and the orchestrator has deployed this build (leave and re-enter the world; a new creative world is fine).
+Already settled without you by `.\mods verify starstone`: the network rules (descriptor, walk, break split, pistons, chunk border, outer-edge
+wrap), use / cycle / clear, power off and on, adoption without doubles, removal paths, recipe, catalog position, 16 permutations, nine locales.
+
+1. The Content Log has no Starstone warning or error (watch for `hologram_pedestal` and any property line: a rejected entity property
+   would show here).
+2. Craft it (glass pane over a Crystal over three smooth stone slabs): it is in Creative at the end of "Starstone Devices" (D5), named
+   "Starstone Hologram Pedestal" (D1).
+3. It places only on a floor; clicking the side of a wall block places nothing, clicking the floor beside it places it there.
+4. Power it: a floor cable beside it, a Generator below it, a vertical Conduit end below it, a cable on the side of the block below it
+   (the outer-edge wrap, D8); two networks joined through a pedestal.
+5. Hold an item and use the pedestal: a hologram of it spins above (beam D: disc and two rising rings). Use the same item: lights go
+   magenta N, E, S, W, then yellow N, E, S, W, and the action bar names the setting. Empty hand clears it. Sneak-use places a block
+   against it. A sneak-placed torch or button does not attach to its top or sides (D3).
+6. Switch the power off: the hologram goes and the lens and lights go dark; on again: it returns with the same item and setting. Leave
+   and re-join, fly 300 blocks away and back: one hologram, no doubles.
+7. Break it by hand, blow it up with TNT, push the block under it with a piston: the hologram vanishes at once each time.
+8. At night the item stays readable; with Vibrant Visuals off and on.
+9. Items: a block (stone, stairs), a flower, a torch, a lantern, an apple, a diamond sword, a bow, a trident, a shield, and an item from
+   another add-on. Known: lantern, torch and flower lie almost flat and a little high, some hand-held items circle slightly, the
+   shield turns about its handle (DESIGN.md "Hold-style classification"; the measuring station, M2, is meant to fix these).
+10. Art: base sides, top and lens (dark off, bright on), the four lights on and off, the inventory icon (D4), the beam's brightness.
+11. Selection box feel (D2): clicking the floating item or the base both use the pedestal.
+12. Optional: a pedestal grid on the tablet (cost); a world older than 9.7 days of play for the spin clock (DESIGN.md "The spin clock").
+
 ## Owner results
 
 Bedrock 1.26.52 unless noted. Everything not listed here is unrun.

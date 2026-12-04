@@ -56,6 +56,7 @@ craftable Dust shortcut.
 | 2 `starstone:conduit_elbow` | `.C.` / `CSD` / `.D.` | as the Conduit, top Dust and right copper swapped (owner 2026-12-03) | Crafting table |
 | 1 `starstone:generator` | `CCC` / `SGS` / `CCC` | `C` copper ingot, `S` Crystal, `G` gold ingot | Crafting table |
 | 1 `starstone:lamp` | `.C.` / `.S.` / `.G.` | `S` Crystal, `G` glass, `C` copper ingot | Crafting table |
+| 1 `starstone:hologram_pedestal` | `.P.` / `.C.` / `SSS` | `P` glass pane, `C` Crystal, `S` smooth stone slab (unlocks with Crystal) | Crafting table |
 | 1 `starstone:redstone_input` | `.C.` / `RXD` / `.S.` | `S` Crystal, `D` Dust, `C` copper ingot, `R` redstone, `X` comparator | Crafting table |
 | 1 `starstone:redstone_output` | `.C.` / `DXR` / `.S.` | `S` Crystal, `D` Dust, `C` copper ingot, `R` redstone, `X` repeater | Crafting table |
 | 2 `starstone:spike_trap` | `III` / `BTB` / `BSB` | `I` iron ingot, `T` trident, `B` chiseled stone bricks, `S` Crystal | Crafting table |

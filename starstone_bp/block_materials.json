@@ -276,6 +276,17 @@
           "explosion_decay": true
         }
       }
+    },
+    "starstone:hologram_pedestal": {
+      "profile": "redstone_lamp",
+      "harvest": "Existing block/item loot; tool effectiveness does not impose a new harvest gate.",
+      "property_checks": {
+        "RP:sound": {
+          "counterpart": "minecraft:redstone_lamp",
+          "expected": "glass",
+          "source": "reference/vanilla/current/resource_packs/vanilla/blocks.json"
+        }
+      }
     }
   }
 }

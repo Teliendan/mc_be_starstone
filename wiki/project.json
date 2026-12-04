@@ -66,6 +66,10 @@
       "pattern": "starstone_bp/scripts/harvestWear.js"
     },
     {
+      "featureId": "starstone:hologram_pedestal",
+      "pattern": "starstone_bp/scripts/hologramPedestal.js"
+    },
+    {
       "featureId": "starstone:network",
       "pattern": "starstone_bp/scripts/innerCorner.js"
     },
@@ -382,6 +386,13 @@
     {
       "file": "starstone_bp/blocks/hardlight_panel.json",
       "id": "starstone:hardlight_panel/powered-light",
+      "label": "Powered light level",
+      "pointer": "/minecraft:block/permutations/0/components/minecraft:light_emission",
+      "unit": "light levels"
+    },
+    {
+      "file": "starstone_bp/blocks/hologram_pedestal.json",
+      "id": "starstone:hologram_pedestal/powered-light",
       "label": "Powered light level",
       "pointer": "/minecraft:block/permutations/0/components/minecraft:light_emission",
       "unit": "light levels"

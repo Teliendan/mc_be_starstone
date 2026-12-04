@@ -139,3 +139,9 @@ starstone:itemGroup.name.network=Starstonová síť
 starstone:itemGroup.name.devices=Starstonová zařízení
 starstone:itemGroup.name.materials=Starstonové materiály
 tile.starstone:hardlight_panel.name=Starstonové silové pole
+tile.starstone:hologram_pedestal.name=Starstonový holografický podstavec
+entity.starstone:hologram_pedestal_display.name=Hologram
+starstone.message.pedestal.unpowered=Potřebuje energii Starstone
+starstone.message.pedestal.setting.cw=Po směru hodinových ručiček, začíná na %s°
+starstone.message.pedestal.setting.ccw=Proti směru hodinových ručiček, začíná na %s°
+starstone.message.diagnose.pedestals=[Starstone] podstavce=%s hologramy=%s

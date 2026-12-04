@@ -139,3 +139,9 @@ starstone:itemGroup.name.network=Réseau de Starstone
 starstone:itemGroup.name.devices=Appareils à Starstone
 starstone:itemGroup.name.materials=Matériaux de Starstone
 tile.starstone:hardlight_panel.name=Champ de force de Starstone
+tile.starstone:hologram_pedestal.name=Piédestal holographique de Starstone
+entity.starstone:hologram_pedestal_display.name=Hologramme
+starstone.message.pedestal.unpowered=Nécessite de l’énergie Starstone
+starstone.message.pedestal.setting.cw=Sens horaire, départ à %s°
+starstone.message.pedestal.setting.ccw=Sens antihoraire, départ à %s°
+starstone.message.diagnose.pedestals=[Starstone] piédestaux=%s hologrammes=%s

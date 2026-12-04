@@ -139,3 +139,9 @@ starstone:itemGroup.name.network=Sieć Starstone
 starstone:itemGroup.name.devices=Urządzenia Starstone
 starstone:itemGroup.name.materials=Materiały Starstone
 tile.starstone:hardlight_panel.name=Pole siłowe Starstone
+tile.starstone:hologram_pedestal.name=Holograficzny cokół Starstone
+entity.starstone:hologram_pedestal_display.name=Hologram
+starstone.message.pedestal.unpowered=Potrzebuje zasilania Starstone
+starstone.message.pedestal.setting.cw=Zgodnie z ruchem wskazówek zegara, start od %s°
+starstone.message.pedestal.setting.ccw=Przeciwnie do ruchu wskazówek zegara, start od %s°
+starstone.message.diagnose.pedestals=[Starstone] cokoły=%s hologramy=%s

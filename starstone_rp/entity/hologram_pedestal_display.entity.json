@@ -1,0 +1,55 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "starstone:hologram_pedestal_display",
+      "materials": {
+        "additive": "entity_beam_additive"
+      },
+      "textures": {
+        "default": "textures/entity/hologram_pedestal"
+      },
+      "geometry": {
+        "default": "geometry.starstone.hologram_pedestal_display"
+      },
+      "animations": {
+        "spin": "animation.starstone.hologram_pedestal.spin",
+        "rings": "animation.starstone.hologram_pedestal.rings"
+      },
+      "scripts": {
+        "initialize": [
+          "v.lq = -1.0;",
+          "v.since = 0.0;"
+        ],
+        "pre_animation": [
+          "v.ts = q.time_stamp;",
+          "v.q = math.mod(v.ts, 80);",
+          "v.step = (v.ts < 16777216) ? 1 : ((v.ts < 33554432) ? 2 : ((v.ts < 67108864) ? 4 : ((v.ts < 134217728) ? 8 : ((v.ts < 268435456) ? 16 : ((v.ts < 536870912) ? 32 : 64)))));",
+          "v.since = (v.q == v.lq) ? v.since + q.delta_time * 20 : 0;",
+          "v.lq = v.q;",
+          "v.t = (v.step == 1) ? v.q + q.frame_alpha : v.q + math.min(v.since, v.step);",
+          "v.s = q.property('starstone:setting');",
+          "v.yaw = 1.0 * (math.mod(v.s, 4) * 90 + ((v.s < 4) ? 1 : -1) * v.t * 4.5);",
+          "v.ring = math.mod(v.t, 40) / 40;",
+          "v.att = q.equipped_item_is_attachable(0);",
+          "v.cls = v.att ? 4 : q.property('starstone:style');",
+          "v.fx = (v.cls == 0) ? 4.0 : ((v.cls == 2) ? -0.6 : ((v.cls == 4) ? 0.0 : -1.25));",
+          "v.fy = (v.cls == 0) ? 1.17 : ((v.cls == 2) ? -5.9 : ((v.cls == 4) ? 0.0 : -5.5));",
+          "v.fz = (v.cls == 0) ? -3.87 : ((v.cls == 2) ? 2.1 : ((v.cls == 4) ? 0.0 : 1.3));",
+          "v.sz = (v.cls == 0) ? 0.75 : ((v.cls == 2) ? 0.42 : ((v.cls == 4) ? 0.35 : 0.45));",
+          "v.rx = (v.cls == 0) ? -20.0 : ((v.cls == 2) ? -80.0 : ((v.cls == 4) ? -80.0 : -80.0));",
+          "v.ry = (v.cls == 0) ? 135.0 : ((v.cls == 2) ? 0.0 : ((v.cls == 4) ? 0.0 : 0.0));"
+        ],
+        "animate": [
+          "spin",
+          "rings"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.starstone.hologram_pedestal"
+      ],
+      "enable_attachables": true,
+      "held_item_ignores_lighting": true
+    }
+  }
+}

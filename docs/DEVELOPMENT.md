@@ -22,6 +22,10 @@
   `tools/make_hardlight_sounds.py` (the two switch sounds) generate the Hardlight Panel; each has `--check` (rebuild in memory, exit 1
   on any difference) and both are listed in `tools/generators.json`, so `.\mods regen starstone --only make_hardlight_panel`
   works for tracked files. The older Starstone generators are not in the manifest yet.
+- `tools/make_hologram_pedestal.py` (block, item, loot, recipe, display entity, models, client entity, animations, render controller,
+  textures with MERS, atlases, catalog, material policy) generates the Hologram Pedestal from `tools/hologram_calibration.json`; `--check`
+  as above, listed in `tools/generators.json` (after `make_conduit_elbow`: it merges the same shared files). Its open owner decisions are the
+  `DECISIONS` dict at the top (DESIGN.md "Hologram Pedestal"). Names are catalog entries, not generator output.
 - `tools/make_neon_letters.py` generates the whole `starstone_letters_bp/`, the letter art in `starstone_rp/`
   (merged into its atlases; no letter entries in `blocks.json`, the letters carry their sound in the BP) and the letter
   names in the catalog; then `.\mods localize build starstone`.

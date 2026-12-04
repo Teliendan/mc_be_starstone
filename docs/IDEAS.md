@@ -131,119 +131,12 @@ Open decisions:
 Probe: mounting on a chest side (the chest model is inset, and partial-block support is unvalidated;
 barrels are full cubes); a double chest reports all 54 slots; polling cost of 20 gauges on the tablet.
 
-### Hologram Pedestal
+### Hologram Pedestal (owner idea; built 2026-12-04, in-game check pending)
 
-**Feasible, and it does not need an entity per item.** One custom display entity type with an invisible
-body and one held-item bone (`rightItem`, client entity `enable_attachables: true`). The engine renders
-whatever item is in its main hand: blocks as small 3D blocks, items flat, the way mobs hold items
-(`bedrock-mobs` reference `combat.md`). A bone animation spins it. The item is set through the equippable
-component (2.11.0 lists it for all mobs; the class text still says players only) or the `replaceitem`
-command. Spawned when powered, removed when off, `minecraft:transient` (the Spike Trap display pattern).
-
-Recommended: a **ghost display**. Interacting with an item shows a picture of its type; the item stays in
-the player's hand. Nothing is stored in the pedestal, so nothing can be lost or duplicated. A pedestal
-that really holds the item needs the full ItemStack saved somewhere; dynamic properties cannot hold
-enchantments or names, and keeping it in the entity means the entity must never be removed.
-
-Honest note: a vanilla glow item frame covers much of this. The pedestal's extra value is floating,
-spinning, switchable with power, and showing blocks in 3D.
-
-Owner accepted 2026-11-30: ghost display, real item colours, hologram look from the beam below.
-
-**Look:** the item shows in full colour, because the engine draws the real
-item. Tinting the item itself holographic blue is probably not possible: render-controller colour
-overlays tint the entity's own geometry, and whether they reach a held item is unverified (probe; do not
-count on it). The hologram feel comes from the entity's own geometry instead: a translucent, glowing blue
-beam or cone rising from the pedestal to the item, scan-line rings, a flicker, and a slow spin
-of the item (no bob: owner 2026-12-03, bobbing reads as a dropped item, holograms do not bob).
-
-Probe: held-item size and orientation for blocks, items and tools; items from other add-ons; enchantment
-glint; how bright it renders in the dark; whether an overlay colour tints the held item; cost of 30
-pedestals on the tablet.
-
-**Decisions (owner 2026-12-03, Bedrock 1.26.65), before the probe:**
-
-- **Shape:** a short base standing on the floor; the item floats in the upper part of the pedestal's own cell
-  (not in the cell above), so it fits under ceilings and on shelves.
-- **Power: the Lamp rule.** A floor-mounted flat device that needs the block below (like a Lamp), takes power
-  from lanes pointing into it and from a Generator or Conduit end below, and carries it on both ways: touching
-  pedestals and cables conduct through it, and pedestals touching two networks join them (Lamp behaviour, not
-  the Force Field's one-way groups).
-- **Setting the item:** use an item on a powered pedestal to show its type (the item stays in the hand); an
-  empty hand clears it; sneak-use places blocks as on a chest. Only while powered. Power off hides the
-  hologram but **remembers** the type, which returns with the power.
-- **Shown:** the item type only, no glint, name or damage.
-- **Motion and settings:** a slow spin on the world clock (one turn about 4 s, checked in the probe), so equal
-  settings turn in step anywhere, whenever powered. Use with the **same item** as shown cycles eight settings:
-  clockwise phase 0, 90, 180, 270 degrees, then counterclockwise 0, 90, 180, 270. Counterclockwise is the exact
-  mirror of clockwise, so two rows can turn against each other. Rejected: a still "face me" mode, sizes,
-  speeds (owner 2026-12-03).
-- **Setting indicator:** four small lights on the top edge of the base, one lit: its position is the phase
-  (the side the item faces at the start of each turn), its colour the direction (magenta clockwise, yellow
-  counterclockwise). Dark when unpowered. No colours near Starstone blue, red or green (the traps' rule).
-  Rejected: four phase colours (too few safe colours), 0-3 pips (0 reads as unset), a moving light (block
-  textures cannot follow the world clock).
-- **Block:** light 7 when on, 0 off; mined like the Lamp; immovable by pistons; recipe glass pane over Crystal
-  over three smooth stone slabs, one pedestal.
-
-**Probe round 1 (owner in game 2026-12-03, Bedrock 1.26.65; scratch `temp/hologram/`, plan and build there):**
-
-- Works: setting, clearing and cycling an item (the item stays in the hand); lights N-E-S-W magenta then yellow;
-  magenta turns clockwise seen from above (`SIGN = 1`); the item faces the lit light when still; power off and on
-  restores the item; sneak places blocks; rejoining and flying 300 blocks away and back restore holograms with
-  no doubles; breaking by hand or TNT removes the hologram at once. 30 pedestals: the tick meter reads the same
-  with the grid on and off (PC; tablet not run).
-- First probe load failed: a `float` entity property with an integer default (`0`) is rejected and the engine then
-  drops all properties (recorded in `bedrock-mobs` anatomy.md).
-- Problems: the item **orbits** the axis instead of turning about its own centre (the hand transform offsets it from
-  the `rightItem` bone); items reach into the cell above; sizes are inconsistent (a block fits, a bone is far too big);
-  the crossbow lies flat while every other item stands upright; the shield and trident reach below the block; the beam
-  planes partly hide the item (translucent planes in front of it).
-- Look: "it looks beautiful". Additive beam (`holo_beam 0`) better than alpha blend, still to be tweaked. Ignoring
-  lighting or not: no visible difference. `overlay_color` does **not** tint the held item (as expected). The
-  enchanted book shows a faint glint (intrinsic, not from enchantments).
-- Also confirmed: items with their own use (ender pearl, bucket, bone meal, spawn egg) are not used, they go onto
-  the pedestal; holding use with a bow still draws and shoots it (vanilla), a click works. Rows 0 and 1 turn in
-  step and as mirrors; a pedestal powered later is in step at once and after rejoining. Test world gametime 15391,
-  far below the float precision limit of `q.time_stamp` (2^24 ticks, about 233 h of play): the real build must
-  still decide how a very old world keeps a smooth spin.
-- **No per-item tables** (owner 2026-12-03): offsets or sizes keyed by item id would break with other add-ons and
-  game updates. Any compensation must come from something general (for example the engine's hold styles). An item
-  that cannot be classified may sit **a little off-centre, but always inside the pedestal's cell** (owner accepted).
-- Rejected: a real dropped item (`minecraft:item`) as the display, although its sizes are the target. Its renderer is
-  built in and cannot be borrowed by a custom entity, and the real entity can be picked up (a free copy per pedestal),
-  despawns after 5 minutes, is pulled into hoppers, merges with dropped items and bobs and spins on its own clock (no
-  settings).
-- Owner direction: the item turns about its own axis, stays inside the pedestal's cell, one consistent size (about
-  a dropped item's); beam: lower the side planes or keep only the rings (owner undecided: compare in round 2).
-
-**Probe round 2 (owner in game 2026-12-03/04, Bedrock 1.26.65; plan `temp/hologram/plan-round2.md`):**
-
-- Rig `spin > comp > holder > rightItem`: compensation `comp.position = fix x size` outside the per-style rotation, so
-  size changes keep the centring. Hold style per item: client `q.equipped_item_is_attachable(0)` (works on our custom
-  entity: the class lamp showed red for bow, crossbow, trident, shield), script: block = `BlockTypes.get` and not
-  water-breakable, tool = item tags (`minecraft:is_tool`, `is_sword`, ...), else flat. No item id tables.
-- Equipping: `EntityEquippableComponent` did not work on the custom display entity; the probe fell back to
-  `replaceitem entity @s slot.weapon.mainhand` (Content Log "equip route: command").
-- Calibrated with a still measuring rack and screenshots (owner happy with the sizes, variant "A": everything as big as
-  the bone):
-
-  | Style | fx | fy | fz | size | rx | ry |
-  |---|---|---|---|---|---|---|
-  | block | 4.0 | 1.17 | -3.87 | 0.75 | -20 | 135 |
-  | flat | -1.25 | -5.5 | 1.3 | 0.45 | -80 | 0 |
-  | tool | -0.6 | -5.9 | 2.1 | 0.42 | -80 | 0 |
-  | att | 0 | 0 | 0 | 0.35 | -80 | 0 |
-
-  Units: per unit of size, animation frame at setting 0 (+x east, +z north, seen with the red/blue markers).
-- Spinning gallery: blocks and stairs good; mace good; shield works (it turns about its handle, not its face:
-  accepted as the price of no per-item tables); diamonds slightly off-centre (fine). Still wrong: **lantern, poppy,
-  torch** (lie almost horizontal, above the centre, circle: block items drawn as flat sprites, the classification
-  misses them); bone, blaze rod, stick and trident circle by about 0.5 px; bow and crossbow circle; spyglass above the
-  centre; spear sticks out of the cell.
-- Beam: **D** (rings and a glowing disc, no side planes) chosen.
-- Manual screenshot calibration is too slow for the owner. Next: an automatic measuring station (script-driven camera,
-  screenshots captured and measured on the PC) so the owner only starts it.
+Decisions, design, probe history and the open-decision table: `DESIGN.md` "Hologram Pedestal". A vanilla glow item frame covers
+much of this; the pedestal's extra value is floating, spinning, switchable with power, and showing blocks in 3D. The
+automatic measuring station (milestone M2: sprite class and predicate for lantern, torch and poppy, fitted constants) is the
+open follow-up (`TODO.md`).
 
 ### Block of Starstone (owner idea, 2026-11-30) - built, accepted in game 2026-11-30 (Bedrock 1.26.65), commit `4ab4bb1`
 

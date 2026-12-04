@@ -139,3 +139,9 @@ starstone:itemGroup.name.network=Starstone-Netz
 starstone:itemGroup.name.devices=Starstone-Geräte
 starstone:itemGroup.name.materials=Starstone-Materialien
 tile.starstone:hardlight_panel.name=Starstone-Kraftfeld
+tile.starstone:hologram_pedestal.name=Starstone-Hologrammsockel
+entity.starstone:hologram_pedestal_display.name=Hologramm
+starstone.message.pedestal.unpowered=Braucht Starstone-Energie
+starstone.message.pedestal.setting.cw=Im Uhrzeigersinn, Start bei %s°
+starstone.message.pedestal.setting.ccw=Gegen den Uhrzeigersinn, Start bei %s°
+starstone.message.diagnose.pedestals=[Starstone] Sockel=%s Hologramme=%s

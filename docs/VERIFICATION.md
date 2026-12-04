@@ -37,6 +37,10 @@ extended by later features.
 | Hardlight Panel: block/pack contract (12 permutations, boxes, culling, water rules, materials), one-way groups (placement, removal, two feeders, sound count, water drain) | `hardlight-panel` (`hardlightPanelPack.test.mjs`, `hardlightPanel.test.mjs`) |
 | Hardlight Panel persistence: panel segments, feeds, feed links, logical power, chunk return, random full-build equivalence | `hardlight-panel-chunks` |
 | Hardlight Panel per-call budget (400-panel wall beside a 2,024-cable network) | `hardlight-panel-budget` |
+| Hologram Pedestal: network by the Lamp rule (fixed mount face, descriptor, walk, break split, support, placement hook, pistons, chunk segments, outer-edge wrap, power-switch callback) | `hologram-pedestal-network` |
+| Hologram Pedestal: use, cycle, clear, power off and on, adoption without doubles, removal paths, stale key, unknown item, hold-style rule | `hologram-pedestal` |
+| Hologram Pedestal pack: 16 permutations, boxes, powered components, light, recipe, catalog position, display properties, client constants equal `tools/hologram_calibration.json`, geometry chain, names | `hologram-pedestal-pack` |
+| Hologram Pedestal spin clock: float32 mirror above 2^24 ticks, two entities in step (inferred, not checked in game) | `hologram-clock` |
 | Conduit Elbow: 12 bends and their textures, recipe and name; a Z route, side refusal, back contacts, cable arms, saved segments, piston identity; four-zone placement, centre fallback, click matching; the held-item hint | `conduit-elbow` |
 | Broken tests or a silently failed child process | the verifier runs the runner and fails on nonzero or timeout |
 

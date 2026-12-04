@@ -65,6 +65,11 @@ study, probe notes): git `08a2e65` and earlier. Counterparts: redstone ore, lamp
 - Hardlight Panel (owner 2026-12-01, DESIGN.md): immovable by pistons; not a support (`support: stair`, nothing mounts on
   it); not a vanilla redstone conductor (like glass); a player or mob inside a cell that turns solid is pushed out by its
   centre of mass; `one_way_collidable` has no effect; TNT breaks it and it drops itself. In-game checks: TEST-WORLD.md "Open in-game checks".
+- Hologram Pedestal (owner 2026-12-03/04, DESIGN.md "Hologram Pedestal"): material like the Lamp (0.3 s, explosion 0.3, glass sounds),
+  water as the Lamp; immovable by pistons, and a piston moving the block below pops it (the shared support-motion service); `support: stair`
+  (nothing mounts on it; sneak-placed torches and buttons do not attach); placed on a floor only (a side click places it on the floor in
+  front, like a carpet). Command removals (`/setblock`, `/fill`) leave the hologram until the chunk unloads and a stale stored type until the
+  next placement there: a real limit (no event for them), bounded and harmless.
 - Silk-Touched ore smelting gives no furnace XP (confirmed in game by the owner, 2026-11-22, Bedrock 1.26.63).
 
 ## In-game checks still worth doing
@@ -108,6 +113,7 @@ fire and explosion behavior still needs game acceptance. Policy:
 | Conduit, generator | Redstone block | 5 | 6 | pickaxe |
 | Ore | Normal redstone ore | 3 | 3 | pickaxe |
 | Lamp | Redstone lamp | 0.3 | 0.3 | any |
+| Hologram Pedestal | Redstone lamp (as the Lamp) | 0.3 | 0.3 | any |
 | Cable, bridge, inner corner, redstone input/output | Repeater / thin redstone device | 0 | 0 | any |
 | Hardlight Panel | Generator (owner 2026-12-01) | 5 | 6 | pickaxe; any tool or hand collects the self-drop; stone sounds |
 

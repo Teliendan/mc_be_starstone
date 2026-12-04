@@ -26,6 +26,7 @@ import { mutationStats } from "./mutationController.js";
 import { chunkStats } from "./chunkController.js";
 import { adapterStats } from "./redstoneAdapters.js";
 import { powerStats } from "./powerPropagation.js";
+import { pedestalStats } from "./hologramPedestal.js";
 import { message } from "./messages.js";
 import { isValidFace, worldOffset } from "./surfaceFrame.js";
 import { ARM_NAMES } from "./constants.js";
@@ -124,7 +125,8 @@ export function diagnose(player, rawMessage = "") {
         // Counts all this addon's WORLD properties, including both saved banks;
         // this is neither active-segment bytes alone nor script heap memory.
         message("diagnose.power", power.queued, power.peakQueued, power.planning, bytes),
-        message("diagnose.panels", runtime.panelGroupCount(), runtime.feederCount(), chunks.logicalPanelGroups)
+        message("diagnose.panels", runtime.panelGroupCount(), runtime.feederCount(), chunks.logicalPanelGroups),
+        message("diagnose.pedestals", pedestalStats().registered, pedestalStats().live)
     ];
     lines.push(...targetMessage(targetedElectricalBlock(player)));
     if (debugEnabled()) {

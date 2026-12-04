@@ -25,6 +25,10 @@ export const REDSTONE_OUTPUT_ID = "starstone:redstone_output";
 export const SPIKE_TRAP_ID = "starstone:spike_trap";
 export const SPIKE_DISPLAY_ID = "starstone:spike_trap_display";
 export const FLAME_JET_ID = "starstone:flame_jet";
+// Hologram Pedestal (docs/DESIGN.md "Hologram Pedestal"): a floor-only consumer powered by the Lamp rule; its display entity
+// shows the item type stored in the block's world property. The mount face is fixed (FIXED_MOUNT_FACE below).
+export const HOLOGRAM_PEDESTAL_ID = "starstone:hologram_pedestal";
+export const HOLOGRAM_DISPLAY_ID = "starstone:hologram_pedestal_display";
 // Hardlight Panel (docs/DESIGN.md): a thin switching sheet that conducts only to other panels; networks feed it, it never feeds back.
 export const HARDLIGHT_PANEL_ID = "starstone:hardlight_panel";
 export const PANEL_SOUND_ON = "starstone.hardlight_panel.on";
@@ -64,6 +68,7 @@ export const KIND_BY_ID = {
     [CONDUIT_ELBOW_ID]: KIND_CONDUIT,
     [GENERATOR_ID]: KIND_SOURCE,
     [LAMP_ID]: KIND_CONSUMER,
+    [HOLOGRAM_PEDESTAL_ID]: KIND_CONSUMER,
     [REDSTONE_INPUT_ID]: KIND_ADAPTER_IN,
     [REDSTONE_OUTPUT_ID]: KIND_ADAPTER_OUT,
     [SPIKE_TRAP_ID]: KIND_MACHINE,
@@ -90,7 +95,7 @@ export const FACE_WEST = "west";
 export const FACE_LIST = [FACE_UP, FACE_DOWN, FACE_NORTH, FACE_SOUTH, FACE_EAST, FACE_WEST];
 
 // Block ids that mount on a support face (everything with a mount face).
-export const SURFACE_IDS = new Set([CABLE_ID, INNER_CORNER_ID, INNER_TRENCH_ID, BRIDGE_ID, LAMP_ID, REDSTONE_INPUT_ID, REDSTONE_OUTPUT_ID, ...NEON_IDS]);
+export const SURFACE_IDS = new Set([CABLE_ID, INNER_CORNER_ID, INNER_TRENCH_ID, BRIDGE_ID, LAMP_ID, HOLOGRAM_PEDESTAL_ID, REDSTONE_INPUT_ID, REDSTONE_OUTPUT_ID, ...NEON_IDS]);
 
 // Local cable arms and their connection bits (plan section 5.2).
 export const ARM_NAMES = ["local_n", "local_e", "local_s", "local_w"];
@@ -147,9 +152,16 @@ export function conduitAxisOf(permutation) {
     return AXIS_FOR_FACE[facing];
 }
 
+// Blocks whose mount face is part of their identity (no block_face or mount state): block id -> face.
+export const FIXED_MOUNT_FACE = Object.freeze({ [HOLOGRAM_PEDESTAL_ID]: FACE_UP });
+
 // The support face a surface element sits on, from its permutation: the block_face trait, or the face part of
 // a neon letter's mount ("up_north" -> "up", "east" -> "east"). Undefined when the block has neither.
 export function mountFaceOf(permutation) {
+    // A block with no mount state at all sits on a fixed face (the pedestal: always on the floor).
+    let fixed;
+    try { fixed = FIXED_MOUNT_FACE[permutation?.type?.id]; } catch { fixed = undefined; }
+    if (fixed !== undefined) return fixed;
     let face;
     try { face = permutation.getState(STATE_BLOCK_FACE); } catch { face = undefined; }
     if (face !== undefined) return face;

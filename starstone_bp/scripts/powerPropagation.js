@@ -28,7 +28,7 @@
 import { system } from "@minecraft/server";
 import { parseNodeRef, chunkOf } from "./blockKeys.js";
 import { SLICE_NODES, drive } from "./slicing.js";
-import { feederPowerChanged } from "./networkEvents.js";
+import { feederPowerChanged, deviceSwitched } from "./networkEvents.js";
 import {
     CABLE_ID,
     INNER_CORNER_ID,
@@ -37,6 +37,7 @@ import {
     CONDUIT_ID,
     CONDUIT_ELBOW_ID,
     LAMP_ID,
+    HOLOGRAM_PEDESTAL_ID,
     REDSTONE_INPUT_ID,
     REDSTONE_OUTPUT_ID,
     MACHINE_IDS,
@@ -55,7 +56,7 @@ const TAG = "[Starstone]";
 // Blocks that actually own a Starstone visual power state and may be written here. The
 // generator (a source) owns `enabled`, not `powered`, so it is intentionally
 // absent and never rewritten by this module.
-const POWERED_CAPABLE = new Set([CABLE_ID, INNER_CORNER_ID, INNER_TRENCH_ID, BRIDGE_ID, CONDUIT_ID, CONDUIT_ELBOW_ID, LAMP_ID, REDSTONE_INPUT_ID, REDSTONE_OUTPUT_ID, ...MACHINE_IDS, HARDLIGHT_PANEL_ID, ...NEON_IDS]);
+const POWERED_CAPABLE = new Set([CABLE_ID, INNER_CORNER_ID, INNER_TRENCH_ID, BRIDGE_ID, CONDUIT_ID, CONDUIT_ELBOW_ID, LAMP_ID, HOLOGRAM_PEDESTAL_ID, REDSTONE_INPUT_ID, REDSTONE_OUTPUT_ID, ...MACHINE_IDS, HARDLIGHT_PANEL_ID, ...NEON_IDS]);
 
 // Pending targets, one per node and lane, in application order (consumers first):
 //   { ref, dimension, x, y, z, lane, powered, progress }
@@ -143,6 +144,8 @@ function applyTarget(target) {
         if (powered && block.typeId === HARDLIGHT_PANEL_ID) {
             try { if (block.isWaterlogged) block.setWaterlogged(false); } catch { /* the cell is gone or unreadable */ }
         }
+        // A pedestal shows or hides its hologram with its power.
+        if (block.typeId === HOLOGRAM_PEDESTAL_ID) deviceSwitched(block, powered);
         appliedWrites++;
         progress.written++;
     } catch (err) {

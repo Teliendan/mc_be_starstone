@@ -224,6 +224,15 @@ Offline bench (`temp/starstone-perf/`, slowest single call, ms, JIT / jitless), 
 | cold graph load, 2,048/chunk | ~26 / ~83 | worst step 1.1 / 2.7 |
 | validation interval | 181 reads | 72 reads |
 
+## Hologram Pedestal (2026-12-04, Bedrock 1.26.65, offline only; no tablet run yet)
+
+Per powered pedestal with a stored type: one native tick every 40 ticks (one Map lookup plus `world.getEntity`; nothing runs per
+tick and there is no interval). A spawn is one entity query, one spawn, two properties and two `replaceitem` commands (the second a
+tick later). A power flip adds one callback after the existing state write. Removals add one Map lookup and one
+`getDynamicProperty` per placement-index removal. The display is one transient entity per powered pedestal; its client cost
+(additive geometry of 3 small parts plus the held item) is **not measured**: round 1 saw no tick change with 30 pedestals on the PC.
+Still open: a tablet run with a grid of pedestals (the weakest-device target).
+
 ## Hardlight Panel walls (2026-12-02, Bedrock 1.26.65, offline only)
 
 Panel walls are runtime records like any network, so they switch through the same sliced walks. Two additions:

@@ -352,6 +352,24 @@
         },
         "starstone:hardlight_edge_off_v": {
             "textures": "textures/blocks/hardlight/hardlight_edge_off_v"
+        },
+        "starstone:hologram_side": {
+            "textures": "textures/blocks/hologram/side"
+        },
+        "starstone:hologram_top_off": {
+            "textures": "textures/blocks/hologram/top_off"
+        },
+        "starstone:hologram_top_on": {
+            "textures": "textures/blocks/hologram/top_on"
+        },
+        "starstone:hologram_light_off": {
+            "textures": "textures/blocks/hologram/light_off"
+        },
+        "starstone:hologram_light_magenta": {
+            "textures": "textures/blocks/hologram/light_magenta"
+        },
+        "starstone:hologram_light_yellow": {
+            "textures": "textures/blocks/hologram/light_yellow"
         }
     }
 }

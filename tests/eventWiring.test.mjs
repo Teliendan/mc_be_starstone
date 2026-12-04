@@ -36,7 +36,8 @@ for (const file of fs.readdirSync(`${bp}/blocks`).filter(f => f.endsWith('.json'
         for (const id of Object.keys(group || {}).filter(id => !id.startsWith('minecraft:'))) assert.ok(definitions.has(id),`${file}: ${id} must register through main startup`);
     }
 }
-for (const id of ['conduit','generator','bridge','surface','input_surface','inner_corner','cable','hardlight_panel']) assert.equal(typeof definitions.get(`starstone:${id}`).onPlace,'function',`${id} discovers its own placement`);
+assert.ok((await import('../starstone_bp/scripts/networkEvents.js')).deviceSwitchConfigured(), 'main wires the power writer to the Hologram Pedestal (power on and off shows and hides the hologram)');
+for (const id of ['conduit','generator','bridge','surface','input_surface','inner_corner','cable','hardlight_panel','hologram_pedestal']) assert.equal(typeof definitions.get(`starstone:${id}`).onPlace,'function',`${id} discovers its own placement`);
 const runtime = (await import('../starstone_bp/scripts/networkRuntime.js')).default;
 const { createPlacementIndex } = await import('../starstone_bp/scripts/persistence.js');
 const saved = () => createPlacementIndex(mc.world).positionsInChunk('minecraft:overworld',0,0);

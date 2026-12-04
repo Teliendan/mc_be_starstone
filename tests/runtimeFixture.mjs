@@ -63,6 +63,8 @@ function permutation(id, states) {
             if (!(key in states)) throw new Error(`Unknown state ${key} on ${id}`);
             return permutation(id, { ...states, [key]: value });
         },
+        // Water washes these block types away (flowers, torches): a test sets globalThis.__mcWashable (Set of ids).
+        canBeDestroyedByLiquidSpread: () => globalThis.__mcWashable?.has(id) === true,
         isLiquidBlocking: () => id === 'minecraft:stone' || id === 'starstone:generator' || id === 'starstone:conduit' ||
             id === 'starstone:conduit_elbow'
     };
@@ -130,6 +132,8 @@ export function fixture() {
             // Timed devices have no block_face: the native facing_direction carries the way the player looked.
             id === 'starstone:spike_trap' || id === 'starstone:flame_jet' ?
                 { 'minecraft:facing_direction': 'down', 'starstone:setting': 0, 'starstone:powered': false } :
+            // The Hologram Pedestal has neither block_face nor mount: its mount face is fixed (constants.js FIXED_MOUNT_FACE).
+            id === 'starstone:hologram_pedestal' ? { 'starstone:setting': 0, 'starstone:powered': false } :
             // Neon letters have no block_face: their 12-value mount carries the face (constants.js mountFaceOf).
             id.startsWith('starstone:neon_') ? { 'starstone:mount': 'up_north', 'starstone:powered': false,
                 ...(id.endsWith('_dyed') ? { 'starstone:color': 'white' } : {}) } :

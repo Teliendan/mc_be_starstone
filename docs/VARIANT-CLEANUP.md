@@ -11,6 +11,9 @@ backward compatibility needed**.
 | Redstone Output | 3,072 | 972 |
 | Starstone total | 42,293 | 16,537 (with the letters, option C: about 34,500) |
 
+Later blocks (2026-12-04): the Hologram Pedestal adds 16 (setting 8 x powered 2); the core pack is now 16,670 and the total 34,622
+of the 65,536 warning (computed from the block JSONs).
+
 Decisions (owner, 2026-11-30):
 
 - The plan assumed 12 face pairs; the code has 54 face sets (trenches, three-way corners, holes). The owner chose

@@ -1,0 +1,435 @@
+{
+  "format_version": "1.26.50",
+  "minecraft:block": {
+    "description": {
+      "identifier": "starstone:hologram_pedestal",
+      "menu_category": {
+        "category": "items",
+        "group": "starstone:itemGroup.name.devices"
+      },
+      "states": {
+        "starstone:setting": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "starstone:powered": [
+          false,
+          true
+        ]
+      }
+    },
+    "components": {
+      "minecraft:geometry": "geometry.starstone.hologram_pedestal",
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "starstone:hologram_side",
+          "face_dimming": false,
+          "ambient_occlusion": 0
+        },
+        "top": {
+          "texture": "starstone:hologram_top_off",
+          "face_dimming": false,
+          "ambient_occlusion": 0
+        },
+        "light_n": {
+          "texture": "starstone:hologram_light_off",
+          "face_dimming": false,
+          "ambient_occlusion": 0
+        },
+        "light_e": {
+          "texture": "starstone:hologram_light_off",
+          "face_dimming": false,
+          "ambient_occlusion": 0
+        },
+        "light_s": {
+          "texture": "starstone:hologram_light_off",
+          "face_dimming": false,
+          "ambient_occlusion": 0
+        },
+        "light_w": {
+          "texture": "starstone:hologram_light_off",
+          "face_dimming": false,
+          "ambient_occlusion": 0
+        }
+      },
+      "minecraft:collision_box": {
+        "origin": [
+          -7,
+          0,
+          -7
+        ],
+        "size": [
+          14,
+          4,
+          14
+        ]
+      },
+      "minecraft:selection_box": {
+        "origin": [
+          -7,
+          0,
+          -7
+        ],
+        "size": [
+          14,
+          16,
+          14
+        ]
+      },
+      "minecraft:light_dampening": 0,
+      "minecraft:light_emission": 0,
+      "minecraft:destructible_by_mining": {
+        "seconds_to_destroy": 0.3
+      },
+      "minecraft:destructible_by_explosion": {
+        "explosion_resistance": 0.3
+      },
+      "minecraft:movable": {
+        "movement_type": "immovable"
+      },
+      "minecraft:flammable": false,
+      "minecraft:liquid_detection": {
+        "detection_rules": [
+          {
+            "liquid_type": "water",
+            "can_contain_liquid": true,
+            "on_liquid_touches": "no_reaction",
+            "stops_liquid_flowing_from_direction": [],
+            "use_liquid_clipping": false
+          }
+        ]
+      },
+      "minecraft:map_color": [
+        30,
+        40,
+        60
+      ],
+      "minecraft:loot": "loot_tables/blocks/hologram_pedestal.json",
+      "starstone:hologram_pedestal": {},
+      "starstone:piston_support": {},
+      "minecraft:support": {
+        "shape": "stair"
+      }
+    },
+    "permutations": [
+      {
+        "condition": "query.block_state('starstone:powered') == true",
+        "components": {
+          "minecraft:light_emission": 7,
+          "minecraft:tick": {
+            "interval_range": [
+              40,
+              40
+            ],
+            "looping": true
+          },
+          "starstone:hologram_pedestal": {},
+          "starstone:piston_support": {},
+          "starstone:hologram_pedestal_on": {}
+        }
+      },
+      {
+        "condition": "query.block_state('starstone:powered') == true && query.block_state('starstone:setting') == 0",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "starstone:hologram_side",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "top": {
+              "texture": "starstone:hologram_top_on",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "light_n": {
+              "texture": "starstone:hologram_light_magenta",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "light_e": {
+              "texture": "starstone:hologram_light_off",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "light_s": {
+              "texture": "starstone:hologram_light_off",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "light_w": {
+              "texture": "starstone:hologram_light_off",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            }
+          }
+        }
+      },
+      {
+        "condition": "query.block_state('starstone:powered') == true && query.block_state('starstone:setting') == 1",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "starstone:hologram_side",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "top": {
+              "texture": "starstone:hologram_top_on",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "light_n": {
+              "texture": "starstone:hologram_light_off",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "light_e": {
+              "texture": "starstone:hologram_light_magenta",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "light_s": {
+              "texture": "starstone:hologram_light_off",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "light_w": {
+              "texture": "starstone:hologram_light_off",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            }
+          }
+        }
+      },
+      {
+        "condition": "query.block_state('starstone:powered') == true && query.block_state('starstone:setting') == 2",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "starstone:hologram_side",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "top": {
+              "texture": "starstone:hologram_top_on",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "light_n": {
+              "texture": "starstone:hologram_light_off",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "light_e": {
+              "texture": "starstone:hologram_light_off",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "light_s": {
+              "texture": "starstone:hologram_light_magenta",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "light_w": {
+              "texture": "starstone:hologram_light_off",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            }
+          }
+        }
+      },
+      {
+        "condition": "query.block_state('starstone:powered') == true && query.block_state('starstone:setting') == 3",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "starstone:hologram_side",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "top": {
+              "texture": "starstone:hologram_top_on",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "light_n": {
+              "texture": "starstone:hologram_light_off",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "light_e": {
+              "texture": "starstone:hologram_light_off",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "light_s": {
+              "texture": "starstone:hologram_light_off",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "light_w": {
+              "texture": "starstone:hologram_light_magenta",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            }
+          }
+        }
+      },
+      {
+        "condition": "query.block_state('starstone:powered') == true && query.block_state('starstone:setting') == 4",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "starstone:hologram_side",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "top": {
+              "texture": "starstone:hologram_top_on",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "light_n": {
+              "texture": "starstone:hologram_light_yellow",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "light_e": {
+              "texture": "starstone:hologram_light_off",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "light_s": {
+              "texture": "starstone:hologram_light_off",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "light_w": {
+              "texture": "starstone:hologram_light_off",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            }
+          }
+        }
+      },
+      {
+        "condition": "query.block_state('starstone:powered') == true && query.block_state('starstone:setting') == 5",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "starstone:hologram_side",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "top": {
+              "texture": "starstone:hologram_top_on",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "light_n": {
+              "texture": "starstone:hologram_light_off",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "light_e": {
+              "texture": "starstone:hologram_light_yellow",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "light_s": {
+              "texture": "starstone:hologram_light_off",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "light_w": {
+              "texture": "starstone:hologram_light_off",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            }
+          }
+        }
+      },
+      {
+        "condition": "query.block_state('starstone:powered') == true && query.block_state('starstone:setting') == 6",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "starstone:hologram_side",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "top": {
+              "texture": "starstone:hologram_top_on",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "light_n": {
+              "texture": "starstone:hologram_light_off",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "light_e": {
+              "texture": "starstone:hologram_light_off",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "light_s": {
+              "texture": "starstone:hologram_light_yellow",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "light_w": {
+              "texture": "starstone:hologram_light_off",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            }
+          }
+        }
+      },
+      {
+        "condition": "query.block_state('starstone:powered') == true && query.block_state('starstone:setting') == 7",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "starstone:hologram_side",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "top": {
+              "texture": "starstone:hologram_top_on",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "light_n": {
+              "texture": "starstone:hologram_light_off",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "light_e": {
+              "texture": "starstone:hologram_light_off",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "light_s": {
+              "texture": "starstone:hologram_light_off",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            },
+            "light_w": {
+              "texture": "starstone:hologram_light_yellow",
+              "face_dimming": false,
+              "ambient_occlusion": 0
+            }
+          }
+        }
+      }
+    ]
+  }
+}

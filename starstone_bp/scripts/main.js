@@ -15,6 +15,7 @@ import { registerTimedDevices } from "./timedDevices.js";
 import { registerPanelController } from "./panelComponent.js";
 import { registerNeonPickFix, registerNeonRecolor } from "./neonLetters.js";
 import { registerConduitElbow } from "./conduitElbow.js";
+import { registerHologramPedestal } from "./hologramPedestal.js";
 
 // Engine-side event filter for core blocks; neon letters report their own breaks (electricalBreak.js).
 world.afterEvents.worldLoad.subscribe(() => {
@@ -58,3 +59,6 @@ registerNeonRecolor();
 
 // Conduit Elbow: the bend from the clicked face and edge, and the held-item placement hint.
 registerConduitElbow();
+
+// Hologram Pedestal: item display, spin settings and the power-driven hologram (docs/DESIGN.md).
+registerHologramPedestal();

@@ -46,6 +46,18 @@
     "harvest-wear": [
       "harvestWear.test.mjs"
     ],
+    "hologram-clock": [
+      "hologramClock.test.mjs"
+    ],
+    "hologram-pedestal": [
+      "hologramPedestal.test.mjs"
+    ],
+    "hologram-pedestal-network": [
+      "hologramPedestalNetwork.test.mjs"
+    ],
+    "hologram-pedestal-pack": [
+      "hologramPedestalPack.test.mjs"
+    ],
     "inner-corner": [
       "innerCorner.test.mjs"
     ],

@@ -44,5 +44,8 @@
     },
     "starstone:conduit_elbow": {
         "sound": "stone"
+    },
+    "starstone:hologram_pedestal": {
+        "sound": "glass"
     }
 }

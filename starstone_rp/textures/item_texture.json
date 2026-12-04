@@ -163,6 +163,9 @@
         },
         "starstone_hardlight_panel": {
             "textures": "textures/items/starstone_hardlight_panel"
+        },
+        "starstone_hologram_pedestal": {
+            "textures": "textures/items/starstone_hologram_pedestal"
         }
     }
 }

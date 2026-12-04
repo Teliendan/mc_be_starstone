@@ -1,0 +1,22 @@
+{
+  "format_version": "1.21.120",
+  "minecraft:item": {
+    "description": {
+      "identifier": "starstone:hologram_pedestal",
+      "menu_category": {
+        "category": "items",
+        "group": "starstone:itemGroup.name.devices"
+      }
+    },
+    "components": {
+      "minecraft:icon": "starstone_hologram_pedestal",
+      "minecraft:display_name": {
+        "value": "tile.starstone:hologram_pedestal.name"
+      },
+      "minecraft:block_placer": {
+        "block": "starstone:hologram_pedestal",
+        "replace_block_item": true
+      }
+    }
+  }
+}

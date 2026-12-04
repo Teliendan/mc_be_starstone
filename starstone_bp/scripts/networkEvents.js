@@ -18,6 +18,15 @@ export const panelFeedsConfigured = () => panelFeederHandler !== undefined;
 export function feederPowerChanged(ref, dimension) {
     panelFeederHandler?.(ref, dimension);
 }
+// A device that reacts to its own power switch (the Hologram Pedestal's display): called after its powered state was written.
+let deviceSwitchHandler;
+export function configureDeviceSwitch({ switched }) {
+    deviceSwitchHandler = switched;
+}
+export const deviceSwitchConfigured = () => deviceSwitchHandler !== undefined;
+export function deviceSwitched(block, powered) {
+    deviceSwitchHandler?.(block, powered);
+}
 export function configureNetworkPersistence({ sourceChanged, resolvePower, resolvePowerSteps, topologyChanged, panelGroupsFedBy }) {
     panelGroupsHandler = panelGroupsFedBy;
     sourceHandler = sourceChanged;

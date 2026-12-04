@@ -1,0 +1,61 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.starstone.hologram_pedestal.spin": {
+      "loop": true,
+      "bones": {
+        "spin": {
+          "rotation": [
+            0,
+            "v.yaw",
+            0
+          ]
+        },
+        "comp": {
+          "position": [
+            "v.fx * v.sz",
+            "v.fy * v.sz",
+            "v.fz * v.sz"
+          ]
+        },
+        "holder": {
+          "rotation": [
+            "v.rx",
+            "v.ry",
+            0
+          ],
+          "scale": "v.sz"
+        }
+      }
+    },
+    "animation.starstone.hologram_pedestal.rings": {
+      "loop": true,
+      "bones": {
+        "ring_a": {
+          "position": [
+            0,
+            "v.ring * 9.0",
+            0
+          ],
+          "scale": [
+            "1 + v.ring * 1.5",
+            1,
+            "1 + v.ring * 1.5"
+          ]
+        },
+        "ring_b": {
+          "position": [
+            0,
+            "math.mod(v.ring + 0.5, 1) * 9.0",
+            0
+          ],
+          "scale": [
+            "1 + math.mod(v.ring + 0.5, 1) * 1.5",
+            1,
+            "1 + math.mod(v.ring + 0.5, 1) * 1.5"
+          ]
+        }
+      }
+    }
+  }
+}

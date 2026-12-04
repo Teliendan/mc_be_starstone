@@ -75,7 +75,7 @@ export const world = {
 export class BlockVolume {
     constructor(from, to) { this.from = from; this.to = to; }
 }
-export class LiquidType {}
+export class LiquidType { static Water = "Water"; }
 // Records what a script sets, for particle assertions.
 export class MolangVariableMap {
     constructor() { this.values = {}; }
@@ -86,6 +86,8 @@ export class MolangVariableMap {
 // neon letters, as in a world without the letters pack.
 export const BlockTypes = { get: id => (globalThis.__mcBlockTypes?.has(id) ? { id } : undefined) };
 export const EquipmentSlot = { Mainhand: "Mainhand" };
+// Registered item types: a test sets globalThis.__mcItemTypes (Set of ids); default = every id is known.
+export const ItemTypes = { get: id => (!globalThis.__mcItemTypes || globalThis.__mcItemTypes.has(id) ? { id } : undefined) };
 export const GameMode = { Creative: "Creative", Survival: "Survival" };
 export class BlockSourceType {}
 export class ItemStack {
@@ -93,4 +95,7 @@ export class ItemStack {
         this.typeId = typeId;
         this.amount = amount;
     }
+    // Tags a test assigns per item id: globalThis.__mcItemTags (Map id -> string[]).
+    getTags() { return globalThis.__mcItemTags?.get(this.typeId) ?? []; }
+    get localizationKey() { return `item.${this.typeId}`; }
 }
