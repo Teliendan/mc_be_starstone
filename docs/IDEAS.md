@@ -217,6 +217,34 @@ pedestals on the tablet.
 - Owner direction: the item turns about its own axis, stays inside the pedestal's cell, one consistent size (about
   a dropped item's); beam: lower the side planes or keep only the rings (owner undecided: compare in round 2).
 
+**Probe round 2 (owner in game 2026-12-03/04, Bedrock 1.26.65; plan `temp/hologram/plan-round2.md`):**
+
+- Rig `spin > comp > holder > rightItem`: compensation `comp.position = fix x size` outside the per-style rotation, so
+  size changes keep the centring. Hold style per item: client `q.equipped_item_is_attachable(0)` (works on our custom
+  entity: the class lamp showed red for bow, crossbow, trident, shield), script: block = `BlockTypes.get` and not
+  water-breakable, tool = item tags (`minecraft:is_tool`, `is_sword`, ...), else flat. No item id tables.
+- Equipping: `EntityEquippableComponent` did not work on the custom display entity; the probe fell back to
+  `replaceitem entity @s slot.weapon.mainhand` (Content Log "equip route: command").
+- Calibrated with a still measuring rack and screenshots (owner happy with the sizes, variant "A": everything as big as
+  the bone):
+
+  | Style | fx | fy | fz | size | rx | ry |
+  |---|---|---|---|---|---|---|
+  | block | 4.0 | 1.17 | -3.87 | 0.75 | -20 | 135 |
+  | flat | -1.25 | -5.5 | 1.3 | 0.45 | -80 | 0 |
+  | tool | -0.6 | -5.9 | 2.1 | 0.42 | -80 | 0 |
+  | att | 0 | 0 | 0 | 0.35 | -80 | 0 |
+
+  Units: per unit of size, animation frame at setting 0 (+x east, +z north, seen with the red/blue markers).
+- Spinning gallery: blocks and stairs good; mace good; shield works (it turns about its handle, not its face:
+  accepted as the price of no per-item tables); diamonds slightly off-centre (fine). Still wrong: **lantern, poppy,
+  torch** (lie almost horizontal, above the centre, circle: block items drawn as flat sprites, the classification
+  misses them); bone, blaze rod, stick and trident circle by about 0.5 px; bow and crossbow circle; spyglass above the
+  centre; spear sticks out of the cell.
+- Beam: **D** (rings and a glowing disc, no side planes) chosen.
+- Manual screenshot calibration is too slow for the owner. Next: an automatic measuring station (script-driven camera,
+  screenshots captured and measured on the PC) so the owner only starts it.
+
 ### Block of Starstone (owner idea, 2026-11-30) - built, accepted in game 2026-11-30 (Bedrock 1.26.65), commit `4ab4bb1`
 
 Storage block of pure Starstone, the counterpart of the Block of Redstone: 9 Starstone Dust craft one block,
