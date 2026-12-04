@@ -165,7 +165,7 @@
     "evidence": [
       {
         "path": "docs/DESIGN.md",
-        "sha256": "84ae534dd7ce1b6f6189d500c9fda84248525a9c1c4695d3440683919c7e5848"
+        "sha256": "758438e211375ad2a7dcbe47496cd76792f0523d7e8484c722c2cd60099d03e0"
       }
     ],
     "featureId": "starstone:hologram_pedestal",
@@ -176,7 +176,7 @@
     "evidence": [
       {
         "path": "docs/DESIGN.md",
-        "sha256": "84ae534dd7ce1b6f6189d500c9fda84248525a9c1c4695d3440683919c7e5848"
+        "sha256": "758438e211375ad2a7dcbe47496cd76792f0523d7e8484c722c2cd60099d03e0"
       }
     ],
     "featureId": "starstone:hologram_pedestal",
