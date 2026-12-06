@@ -1109,7 +1109,13 @@
           "id": "starstone:neon_letters/obtain",
           "kind": "crafting",
           "related": [],
-          "text": "Craft them at a crafting table, 4 at a time. Each recipe is the character written in braille: its six-dot cell in the right two columns, Starstone Dust for raised dots and Glass Panes for flat ones, with a Starstone Crystal in the bottom-left corner. Braille marks digits, + and @ with a prefix, shown by Starstone Dust above the crystal: in the top slot for @, the middle slot for +, both for digits. Digits 1 to 0 use the cells of A to J."
+          "text": "Craft them at a crafting table, 4 at a time. Each recipe is the character written in braille: its six-dot cell in the right two columns, Starstone Dust for raised dots and Glass Panes for flat ones, with a Starstone Crystal in the bottom-left corner."
+        },
+        {
+          "id": "starstone:neon_letters/obtain-prefix",
+          "kind": "crafting",
+          "related": [],
+          "text": "Braille marks digits, + and @ with a prefix, shown by Starstone Dust above the crystal: in the top slot for @, the middle slot for +, both for digits. Digits 1 to 0 use the cells of A to J."
         }
       ],
       "relations": [

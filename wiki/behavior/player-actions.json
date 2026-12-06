@@ -162,7 +162,38 @@
     ],
     "featureId": "starstone:conduit",
     "id": "starstone:conduit/use",
-    "text": "A solid block that carries power straight through, so a line can pass through a wall, floor or ceiling. Like a piston, it points toward you when you place it: stand beside it at the same height to lay it flat toward you, or stand right above or below it to make it upright. Only its two ends connect: mount a part on an end, or run a cable into it. Its sides never connect. To change its direction, break it and place it again."
+    "text": "A solid block that carries power straight through, so a line can pass through a wall, floor or ceiling. Only its two ends connect: mount a part on an end, or run a cable into it. Its sides never connect."
+  },
+  {
+    "evidence": [
+      {
+        "path": "docs/DESIGN.md",
+        "sha256": "ac5762bcf973cd0693ba050f0a10e8feba628cbd0c6936af10b0ceb4da1e117e"
+      },
+      {
+        "path": "docs/SURVIVAL.md",
+        "sha256": "b4a8814cfb5c7d871e14aed5d1ebedeed12cbc21a26c912af37657505a2092c9"
+      },
+      {
+        "path": "docs/VANILLA_PARITY.md",
+        "sha256": "41a57c15e8c45f42a0b01331cfc9cf4cde0fff7c39e00ae5dd9c05b2f71d57cd"
+      },
+      {
+        "path": "starstone_bp/blocks/conduit.json",
+        "sha256": "5eb88a85c973a00840b423f9f393defe9a167111927dfc89000b9d4242ee720d"
+      },
+      {
+        "path": "starstone_bp/scripts/cableTopology.js",
+        "sha256": "35d668f19cfa29ea3e596d5d4ee85090cc609bb4353f8652f5bdc76e02457e45"
+      },
+      {
+        "path": "starstone_bp/scripts/innerCorner.js",
+        "sha256": "eec68cba13d7397dacfd253fc30145573d1a87bd87599114db04e5c84a61dc10"
+      }
+    ],
+    "featureId": "starstone:conduit",
+    "id": "starstone:conduit/placing",
+    "text": "Like a piston, it points toward you when you place it: stand beside it at the same height to lay it flat toward you, or stand right above or below it to make it upright. To change its direction, break it and place it again."
   },
   {
     "evidence": [
@@ -185,7 +216,30 @@
     ],
     "featureId": "starstone:conduit_elbow",
     "id": "starstone:conduit_elbow/use",
-    "text": "A solid block that carries power around a corner: like a Starstone Conduit, but its two round ends sit on two neighbouring faces, so a line can run under a floor and come up through it, or turn a corner inside a wall. One end goes into the block you click. The other points toward the edge of that face you click closest to: click near the top of a wall face to turn it upward, or near the far edge of a floor block to send it forward. While you hold it, a short line of glowing dots on the block you aim at marks that edge. Only the two round ends connect: mount a part on one, run a cable into it, or join it to the end of a Starstone Conduit or another elbow. Its other faces never connect. To change its direction, break it and place it again."
+    "text": "A solid block that carries power around a corner: like a Starstone Conduit, but its two round ends sit on two neighbouring faces, so a line can run under a floor and come up through it, or turn a corner inside a wall. Only the two round ends connect: mount a part on one, run a cable into it, or join it to the end of a Starstone Conduit or another elbow. Its other faces never connect."
+  },
+  {
+    "evidence": [
+      {
+        "path": "docs/DESIGN.md",
+        "sha256": "ac5762bcf973cd0693ba050f0a10e8feba628cbd0c6936af10b0ceb4da1e117e"
+      },
+      {
+        "path": "starstone_bp/blocks/conduit_elbow.json",
+        "sha256": "1029ba2985bfeba7f9bed3a275b2dc1fe54b12064f1d0253c52dd9fe62a9b47d"
+      },
+      {
+        "path": "starstone_bp/scripts/conduitElbow.js",
+        "sha256": "57eb1dda90b24efba3c79e4b51a074bd538eadaa1ebe9f56ea3679a449af34b9"
+      },
+      {
+        "path": "starstone_bp/scripts/electricalBlocks.js",
+        "sha256": "d5f050317747cd7f958f37b598ddf0b2c3e48779233af1acbcbe1e6b5b71f134"
+      }
+    ],
+    "featureId": "starstone:conduit_elbow",
+    "id": "starstone:conduit_elbow/placing",
+    "text": "One end goes into the block you click. The other points toward the edge of that face you click closest to: click near the top of a wall face to turn it upward, or near the far edge of a floor block to send it forward. While you hold it, a short line of glowing dots on the block you aim at marks that edge. To change its direction, break it and place it again."
   },
   {
     "evidence": [
@@ -216,7 +270,100 @@
     ],
     "featureId": "starstone:generator",
     "id": "starstone:generator/use",
-    "text": "A power source that needs no fuel. A new generator starts switched on; use it to switch it off and on. Redstone switches it too, like a copper bulb: each new redstone signal flips it, so one button press turns it off and the next turns it on again, and a lever flips it each time you switch the lever on. Placing it next to a redstone signal that is already on does not flip it. Cables and parts touching any of its six faces connect to it, and so do parts around its outside edges, such as a cable on the side of the block it stands on. While it is on, its whole network has power. Mobs killed by Spike Traps and Flame Jets on its network count as killed by the player who switched the generator on by hand, or placed it: they drop experience orbs, and Looting applies. A generator switched on by redstone counts for nobody."
+    "text": "A power source that needs no fuel. A new generator starts switched on; use it to switch it off and on. While it is on, its whole network has power."
+  },
+  {
+    "evidence": [
+      {
+        "path": "docs/DESIGN.md",
+        "sha256": "ac5762bcf973cd0693ba050f0a10e8feba628cbd0c6936af10b0ceb4da1e117e"
+      },
+      {
+        "path": "docs/SURVIVAL.md",
+        "sha256": "b4a8814cfb5c7d871e14aed5d1ebedeed12cbc21a26c912af37657505a2092c9"
+      },
+      {
+        "path": "docs/VANILLA_PARITY.md",
+        "sha256": "41a57c15e8c45f42a0b01331cfc9cf4cde0fff7c39e00ae5dd9c05b2f71d57cd"
+      },
+      {
+        "path": "starstone_bp/blocks/generator.json",
+        "sha256": "f48776071a1ed971bac32e7ecb8ffbb528def9b9c30e30b090a7a07dcbce645e"
+      },
+      {
+        "path": "starstone_bp/scripts/cornerTopology.js",
+        "sha256": "bd84890a60455bd49beace7ae9b01cb21205f191ecf7f94e4666a2dabe433fce"
+      },
+      {
+        "path": "starstone_bp/scripts/killCredit.js",
+        "sha256": "eb63000104392cc3310eaaf8182bf4c4327556b6ac9a75a9e68795918314dcb5"
+      }
+    ],
+    "featureId": "starstone:generator",
+    "id": "starstone:generator/connections",
+    "text": "Cables and parts touching any of its six faces connect to it, and so do parts around its outside edges, such as a cable on the side of the block it stands on."
+  },
+  {
+    "evidence": [
+      {
+        "path": "docs/DESIGN.md",
+        "sha256": "ac5762bcf973cd0693ba050f0a10e8feba628cbd0c6936af10b0ceb4da1e117e"
+      },
+      {
+        "path": "docs/SURVIVAL.md",
+        "sha256": "b4a8814cfb5c7d871e14aed5d1ebedeed12cbc21a26c912af37657505a2092c9"
+      },
+      {
+        "path": "docs/VANILLA_PARITY.md",
+        "sha256": "41a57c15e8c45f42a0b01331cfc9cf4cde0fff7c39e00ae5dd9c05b2f71d57cd"
+      },
+      {
+        "path": "starstone_bp/blocks/generator.json",
+        "sha256": "f48776071a1ed971bac32e7ecb8ffbb528def9b9c30e30b090a7a07dcbce645e"
+      },
+      {
+        "path": "starstone_bp/scripts/cornerTopology.js",
+        "sha256": "bd84890a60455bd49beace7ae9b01cb21205f191ecf7f94e4666a2dabe433fce"
+      },
+      {
+        "path": "starstone_bp/scripts/killCredit.js",
+        "sha256": "eb63000104392cc3310eaaf8182bf4c4327556b6ac9a75a9e68795918314dcb5"
+      }
+    ],
+    "featureId": "starstone:generator",
+    "id": "starstone:generator/redstone",
+    "text": "Redstone switches it too, like a copper bulb: each new redstone signal flips it, so one button press turns it off and the next turns it on again, and a lever flips it each time you switch the lever on. Placing it next to a redstone signal that is already on does not flip it."
+  },
+  {
+    "evidence": [
+      {
+        "path": "docs/DESIGN.md",
+        "sha256": "ac5762bcf973cd0693ba050f0a10e8feba628cbd0c6936af10b0ceb4da1e117e"
+      },
+      {
+        "path": "docs/SURVIVAL.md",
+        "sha256": "b4a8814cfb5c7d871e14aed5d1ebedeed12cbc21a26c912af37657505a2092c9"
+      },
+      {
+        "path": "docs/VANILLA_PARITY.md",
+        "sha256": "41a57c15e8c45f42a0b01331cfc9cf4cde0fff7c39e00ae5dd9c05b2f71d57cd"
+      },
+      {
+        "path": "starstone_bp/blocks/generator.json",
+        "sha256": "f48776071a1ed971bac32e7ecb8ffbb528def9b9c30e30b090a7a07dcbce645e"
+      },
+      {
+        "path": "starstone_bp/scripts/cornerTopology.js",
+        "sha256": "bd84890a60455bd49beace7ae9b01cb21205f191ecf7f94e4666a2dabe433fce"
+      },
+      {
+        "path": "starstone_bp/scripts/killCredit.js",
+        "sha256": "eb63000104392cc3310eaaf8182bf4c4327556b6ac9a75a9e68795918314dcb5"
+      }
+    ],
+    "featureId": "starstone:generator",
+    "id": "starstone:generator/kills",
+    "text": "Mobs killed by Spike Traps and Flame Jets on its network count as killed by the player who switched the generator on by hand, or placed it: they drop experience orbs, and Looting applies. A generator switched on by redstone counts for nobody."
   },
   {
     "evidence": [
@@ -376,7 +523,26 @@
     ],
     "featureId": "starstone:network",
     "id": "starstone:network/check-connections",
-    "text": "If a lamp stays dark, first check that a generator is on or a Starstone Redstone Input is getting a redstone signal. Then follow the line from the source: each part needs the block behind it and must meet the next part on the same surface, around an outside edge or through a Starstone Inner Corner. A Starstone Conduit connects only at its two ends, not its sides: run the cable into an end, or break the conduit and place it again from where its end should point. A Starstone Conduit Elbow connects only at its two round ends. A Spike Trap or Flame Jet connects only through the round socket on its back. A Starstone Bridge keeps its two lines apart, so follow the powered line straight across."
+    "text": "If a lamp stays dark, first check that a generator is on or a Starstone Redstone Input is getting a redstone signal. Then follow the line from the source: each part needs the block behind it and must meet the next part on the same surface, around an outside edge or through a Starstone Inner Corner."
+  },
+  {
+    "evidence": [
+      {
+        "path": "starstone_bp/scripts/electricalBlocks.js",
+        "sha256": "d5f050317747cd7f958f37b598ddf0b2c3e48779233af1acbcbe1e6b5b71f134"
+      },
+      {
+        "path": "starstone_bp/scripts/cableTopology.js",
+        "sha256": "35d668f19cfa29ea3e596d5d4ee85090cc609bb4353f8652f5bdc76e02457e45"
+      },
+      {
+        "path": "starstone_bp/scripts/support.js",
+        "sha256": "8c7e1adb1c398a0a1c7e431b2aba3e8fd1fba7f9d2de5ea08246f6193ad16c95"
+      }
+    ],
+    "featureId": "starstone:network",
+    "id": "starstone:network/check-ends",
+    "text": "Some parts connect only at certain faces. A Starstone Conduit connects only at its two ends: run the cable into an end, or break the conduit and place it again from where its end should point. A Starstone Conduit Elbow connects only at its two round ends, and a Spike Trap or Flame Jet only through the round socket on its back. A Starstone Bridge keeps its two lines apart, so follow the powered line straight across."
   },
   {
     "evidence": [
@@ -542,7 +708,100 @@
     ],
     "featureId": "starstone:spike_trap",
     "id": "starstone:spike_trap/use",
-    "text": "A trap block that shoots iron spikes out of one face into the block in front of it. Like a piston, the spike face points toward you when you place it, upward if you stand right above it and downward if you stand right below it. Its back, opposite the spikes, has a round socket, so you can tell which way it points. It needs no block behind it. It takes power only through that socket, like the end of a Starstone Conduit: from a cable or part mounted on the back, a cable that runs up to the back, or a Conduit or Generator right behind it. Its other faces do not connect, and it never passes power on to other parts. While its network has power it strikes on a steady beat, and it stops when the power goes off. Each strike deals {{starstone:spike_trap/damage}} damage to every mob and player in front of it, including you, other players, pets and villagers. Several traps aimed at the same space hit together as one stronger blow, so a chamber walled with traps kills much faster than a single trap."
+    "text": "A trap block that shoots iron spikes out of one face into the block in front of it. While its network has power it strikes on a steady beat, and it stops when the power goes off. Each strike deals {{starstone:spike_trap/damage}} damage to every mob and player in front of it, including you, other players, pets and villagers."
+  },
+  {
+    "evidence": [
+      {
+        "path": "docs/DESIGN.md",
+        "sha256": "ac5762bcf973cd0693ba050f0a10e8feba628cbd0c6936af10b0ceb4da1e117e"
+      },
+      {
+        "path": "docs/SURVIVAL.md",
+        "sha256": "b4a8814cfb5c7d871e14aed5d1ebedeed12cbc21a26c912af37657505a2092c9"
+      },
+      {
+        "path": "starstone_bp/blocks/spike_trap.json",
+        "sha256": "7f779047e32a5d5ca641f34436d9ebd26d5ad768868fbb6eb4cd7720a162ecd3"
+      },
+      {
+        "path": "starstone_bp/scripts/timedDevices.js",
+        "sha256": "67696059133ae55cbfbb29de993ab062ed1c3ba1a56acb59233333dd37e1bbd1"
+      },
+      {
+        "path": "starstone_bp/scripts/damageStep.js",
+        "sha256": "d2983730d0f5601421058890762843da3fa7ba4441520fd93d5c19550f65b3a7"
+      },
+      {
+        "path": "starstone_bp/scripts/killCredit.js",
+        "sha256": "eb63000104392cc3310eaaf8182bf4c4327556b6ac9a75a9e68795918314dcb5"
+      }
+    ],
+    "featureId": "starstone:spike_trap",
+    "id": "starstone:spike_trap/together",
+    "text": "Several traps aimed at the same space hit together as one stronger blow, so a chamber walled with traps kills much faster than a single trap."
+  },
+  {
+    "evidence": [
+      {
+        "path": "docs/DESIGN.md",
+        "sha256": "ac5762bcf973cd0693ba050f0a10e8feba628cbd0c6936af10b0ceb4da1e117e"
+      },
+      {
+        "path": "docs/SURVIVAL.md",
+        "sha256": "b4a8814cfb5c7d871e14aed5d1ebedeed12cbc21a26c912af37657505a2092c9"
+      },
+      {
+        "path": "starstone_bp/blocks/spike_trap.json",
+        "sha256": "7f779047e32a5d5ca641f34436d9ebd26d5ad768868fbb6eb4cd7720a162ecd3"
+      },
+      {
+        "path": "starstone_bp/scripts/timedDevices.js",
+        "sha256": "67696059133ae55cbfbb29de993ab062ed1c3ba1a56acb59233333dd37e1bbd1"
+      },
+      {
+        "path": "starstone_bp/scripts/damageStep.js",
+        "sha256": "d2983730d0f5601421058890762843da3fa7ba4441520fd93d5c19550f65b3a7"
+      },
+      {
+        "path": "starstone_bp/scripts/killCredit.js",
+        "sha256": "eb63000104392cc3310eaaf8182bf4c4327556b6ac9a75a9e68795918314dcb5"
+      }
+    ],
+    "featureId": "starstone:spike_trap",
+    "id": "starstone:spike_trap/placing",
+    "text": "Like a piston, the spike face points toward you when you place it, upward if you stand right above it and downward if you stand right below it. Its back, opposite the spikes, has a round socket, so you can tell which way it points. It needs no block behind it."
+  },
+  {
+    "evidence": [
+      {
+        "path": "docs/DESIGN.md",
+        "sha256": "ac5762bcf973cd0693ba050f0a10e8feba628cbd0c6936af10b0ceb4da1e117e"
+      },
+      {
+        "path": "docs/SURVIVAL.md",
+        "sha256": "b4a8814cfb5c7d871e14aed5d1ebedeed12cbc21a26c912af37657505a2092c9"
+      },
+      {
+        "path": "starstone_bp/blocks/spike_trap.json",
+        "sha256": "7f779047e32a5d5ca641f34436d9ebd26d5ad768868fbb6eb4cd7720a162ecd3"
+      },
+      {
+        "path": "starstone_bp/scripts/timedDevices.js",
+        "sha256": "67696059133ae55cbfbb29de993ab062ed1c3ba1a56acb59233333dd37e1bbd1"
+      },
+      {
+        "path": "starstone_bp/scripts/damageStep.js",
+        "sha256": "d2983730d0f5601421058890762843da3fa7ba4441520fd93d5c19550f65b3a7"
+      },
+      {
+        "path": "starstone_bp/scripts/killCredit.js",
+        "sha256": "eb63000104392cc3310eaaf8182bf4c4327556b6ac9a75a9e68795918314dcb5"
+      }
+    ],
+    "featureId": "starstone:spike_trap",
+    "id": "starstone:spike_trap/power",
+    "text": "It takes power only through that socket, like the end of a Starstone Conduit: from a cable or part mounted on the back, a cable that runs up to the back, or a Conduit or Generator right behind it. Its other faces do not connect, and it never passes power on to other parts."
   },
   {
     "evidence": [
@@ -573,7 +832,38 @@
     ],
     "featureId": "starstone:spike_trap",
     "id": "starstone:spike_trap/settings",
-    "text": "Use any face of the trap except the spike face to change its setting. It has three speeds, one strike every {{starstone:spike_trap/quick}}, {{starstone:spike_trap/normal}} or {{starstone:spike_trap/slow}} seconds, in two timings, magenta and yellow: traps with the same setting strike together, and a yellow trap strikes halfway between the strikes of a magenta trap of the same speed. The corner lights show the setting: one corner lights magenta or yellow, and going clockwise from it one, two or three white lights mean slow, normal or quick. Each use moves on one step: quick, normal and slow magenta, then quick, normal and slow yellow. Sneak to place blocks against the trap instead."
+    "text": "Use any face of the trap except the spike face to change its setting. It has three speeds, one strike every {{starstone:spike_trap/quick}}, {{starstone:spike_trap/normal}} or {{starstone:spike_trap/slow}} seconds, in two timings, magenta and yellow: traps with the same setting strike together, and a yellow trap strikes halfway between the strikes of a magenta trap of the same speed. Sneak to place blocks against the trap instead."
+  },
+  {
+    "evidence": [
+      {
+        "path": "docs/DESIGN.md",
+        "sha256": "ac5762bcf973cd0693ba050f0a10e8feba628cbd0c6936af10b0ceb4da1e117e"
+      },
+      {
+        "path": "docs/SURVIVAL.md",
+        "sha256": "b4a8814cfb5c7d871e14aed5d1ebedeed12cbc21a26c912af37657505a2092c9"
+      },
+      {
+        "path": "starstone_bp/blocks/spike_trap.json",
+        "sha256": "7f779047e32a5d5ca641f34436d9ebd26d5ad768868fbb6eb4cd7720a162ecd3"
+      },
+      {
+        "path": "starstone_bp/scripts/timedDevices.js",
+        "sha256": "67696059133ae55cbfbb29de993ab062ed1c3ba1a56acb59233333dd37e1bbd1"
+      },
+      {
+        "path": "starstone_bp/scripts/damageStep.js",
+        "sha256": "d2983730d0f5601421058890762843da3fa7ba4441520fd93d5c19550f65b3a7"
+      },
+      {
+        "path": "starstone_bp/scripts/killCredit.js",
+        "sha256": "eb63000104392cc3310eaaf8182bf4c4327556b6ac9a75a9e68795918314dcb5"
+      }
+    ],
+    "featureId": "starstone:spike_trap",
+    "id": "starstone:spike_trap/setting-lights",
+    "text": "The corner lights show the setting: one corner lights magenta or yellow, and going clockwise from it one, two or three white lights mean slow, normal or quick. Each use moves on one step: quick, normal and slow magenta, then quick, normal and slow yellow."
   },
   {
     "evidence": [
@@ -635,7 +925,38 @@
     ],
     "featureId": "starstone:spike_trap",
     "id": "starstone:spike_trap/experience",
-    "text": "A kill by a trap counts as the kill of the player who last switched on a Starstone Generator that is still on in its network (placing one counts), while that player is online. The mob then drops experience orbs and the loot only a player kill gives, and Looting on that player's held weapon applies; anyone nearby can pick up the orbs. Struck mobs turn on that player, as with a thrown trident. When the generators were switched on by redstone, or the network is powered only through a Starstone Redstone Input, the mob drops only its ordinary loot: no experience and no Looting."
+    "text": "A kill by a trap counts as the kill of the player who last switched on a Starstone Generator that is still on in its network (placing one counts), while that player is online. The mob drops experience orbs and the loot only a player kill gives, and Looting on that player's held weapon applies; anyone nearby can pick up the orbs. Struck mobs turn on that player, as with a thrown trident."
+  },
+  {
+    "evidence": [
+      {
+        "path": "docs/DESIGN.md",
+        "sha256": "ac5762bcf973cd0693ba050f0a10e8feba628cbd0c6936af10b0ceb4da1e117e"
+      },
+      {
+        "path": "docs/SURVIVAL.md",
+        "sha256": "b4a8814cfb5c7d871e14aed5d1ebedeed12cbc21a26c912af37657505a2092c9"
+      },
+      {
+        "path": "starstone_bp/blocks/spike_trap.json",
+        "sha256": "7f779047e32a5d5ca641f34436d9ebd26d5ad768868fbb6eb4cd7720a162ecd3"
+      },
+      {
+        "path": "starstone_bp/scripts/timedDevices.js",
+        "sha256": "67696059133ae55cbfbb29de993ab062ed1c3ba1a56acb59233333dd37e1bbd1"
+      },
+      {
+        "path": "starstone_bp/scripts/damageStep.js",
+        "sha256": "d2983730d0f5601421058890762843da3fa7ba4441520fd93d5c19550f65b3a7"
+      },
+      {
+        "path": "starstone_bp/scripts/killCredit.js",
+        "sha256": "eb63000104392cc3310eaaf8182bf4c4327556b6ac9a75a9e68795918314dcb5"
+      }
+    ],
+    "featureId": "starstone:spike_trap",
+    "id": "starstone:spike_trap/no-credit",
+    "text": "When the generators were switched on by redstone, or the network is powered only through a Starstone Redstone Input, a kill counts for nobody: the mob drops only its ordinary loot, with no experience and no Looting."
   },
   {
     "evidence": [
@@ -670,7 +991,112 @@
     ],
     "featureId": "starstone:flame_jet",
     "id": "starstone:flame_jet/use",
-    "text": "A trap block that shoots a jet of fire up to two blocks out of one face. Like a piston, the nozzle face points toward you when you place it, upward if you stand right above it and downward if you stand right below it. Its back, opposite the nozzle, has a round socket, so you can tell which way it points. It needs no block behind it. It takes power only through that socket, exactly as the Spike Trap does, and never passes power on. While its network has power it fires on a steady beat, and it stops when the power goes off. Each burst deals {{starstone:flame_jet/damage}} damage and sets on fire for {{starstone:flame_jet/fire}} seconds every mob and player in the flame, including you, other players, pets and villagers. Mobs that cannot burn, such as blazes and striders, and anyone with Fire Resistance take no harm. Flame Jets and Spike Traps aimed at the same space hit together as one stronger blow."
+    "text": "A trap block that shoots a jet of fire up to two blocks out of one face. While its network has power it fires on a steady beat, and it stops when the power goes off. Each burst deals {{starstone:flame_jet/damage}} damage and sets on fire for {{starstone:flame_jet/fire}} seconds every mob and player in the flame, including you, other players, pets and villagers. Mobs that cannot burn, such as blazes and striders, and anyone with Fire Resistance take no harm."
+  },
+  {
+    "evidence": [
+      {
+        "path": "docs/DESIGN.md",
+        "sha256": "ac5762bcf973cd0693ba050f0a10e8feba628cbd0c6936af10b0ceb4da1e117e"
+      },
+      {
+        "path": "docs/SURVIVAL.md",
+        "sha256": "b4a8814cfb5c7d871e14aed5d1ebedeed12cbc21a26c912af37657505a2092c9"
+      },
+      {
+        "path": "starstone_bp/blocks/flame_jet.json",
+        "sha256": "e9eed62f4988cb6bae165e36d45140f9d92484b705313eccf64c02a5a6bcae70"
+      },
+      {
+        "path": "starstone_bp/recipes/flame_jet.json",
+        "sha256": "c10deb0edce46fa2f8984d71296af854ca866dbe88ec330a5b25d5a315761992"
+      },
+      {
+        "path": "starstone_bp/scripts/timedDevices.js",
+        "sha256": "67696059133ae55cbfbb29de993ab062ed1c3ba1a56acb59233333dd37e1bbd1"
+      },
+      {
+        "path": "starstone_bp/scripts/damageStep.js",
+        "sha256": "d2983730d0f5601421058890762843da3fa7ba4441520fd93d5c19550f65b3a7"
+      },
+      {
+        "path": "starstone_bp/scripts/killCredit.js",
+        "sha256": "eb63000104392cc3310eaaf8182bf4c4327556b6ac9a75a9e68795918314dcb5"
+      }
+    ],
+    "featureId": "starstone:flame_jet",
+    "id": "starstone:flame_jet/together",
+    "text": "Flame Jets and Spike Traps aimed at the same space hit together as one stronger blow."
+  },
+  {
+    "evidence": [
+      {
+        "path": "docs/DESIGN.md",
+        "sha256": "ac5762bcf973cd0693ba050f0a10e8feba628cbd0c6936af10b0ceb4da1e117e"
+      },
+      {
+        "path": "docs/SURVIVAL.md",
+        "sha256": "b4a8814cfb5c7d871e14aed5d1ebedeed12cbc21a26c912af37657505a2092c9"
+      },
+      {
+        "path": "starstone_bp/blocks/flame_jet.json",
+        "sha256": "e9eed62f4988cb6bae165e36d45140f9d92484b705313eccf64c02a5a6bcae70"
+      },
+      {
+        "path": "starstone_bp/recipes/flame_jet.json",
+        "sha256": "c10deb0edce46fa2f8984d71296af854ca866dbe88ec330a5b25d5a315761992"
+      },
+      {
+        "path": "starstone_bp/scripts/timedDevices.js",
+        "sha256": "67696059133ae55cbfbb29de993ab062ed1c3ba1a56acb59233333dd37e1bbd1"
+      },
+      {
+        "path": "starstone_bp/scripts/damageStep.js",
+        "sha256": "d2983730d0f5601421058890762843da3fa7ba4441520fd93d5c19550f65b3a7"
+      },
+      {
+        "path": "starstone_bp/scripts/killCredit.js",
+        "sha256": "eb63000104392cc3310eaaf8182bf4c4327556b6ac9a75a9e68795918314dcb5"
+      }
+    ],
+    "featureId": "starstone:flame_jet",
+    "id": "starstone:flame_jet/placing",
+    "text": "Like a piston, the nozzle face points toward you when you place it, upward if you stand right above it and downward if you stand right below it. Its back, opposite the nozzle, has a round socket, so you can tell which way it points. It needs no block behind it."
+  },
+  {
+    "evidence": [
+      {
+        "path": "docs/DESIGN.md",
+        "sha256": "ac5762bcf973cd0693ba050f0a10e8feba628cbd0c6936af10b0ceb4da1e117e"
+      },
+      {
+        "path": "docs/SURVIVAL.md",
+        "sha256": "b4a8814cfb5c7d871e14aed5d1ebedeed12cbc21a26c912af37657505a2092c9"
+      },
+      {
+        "path": "starstone_bp/blocks/flame_jet.json",
+        "sha256": "e9eed62f4988cb6bae165e36d45140f9d92484b705313eccf64c02a5a6bcae70"
+      },
+      {
+        "path": "starstone_bp/recipes/flame_jet.json",
+        "sha256": "c10deb0edce46fa2f8984d71296af854ca866dbe88ec330a5b25d5a315761992"
+      },
+      {
+        "path": "starstone_bp/scripts/timedDevices.js",
+        "sha256": "67696059133ae55cbfbb29de993ab062ed1c3ba1a56acb59233333dd37e1bbd1"
+      },
+      {
+        "path": "starstone_bp/scripts/damageStep.js",
+        "sha256": "d2983730d0f5601421058890762843da3fa7ba4441520fd93d5c19550f65b3a7"
+      },
+      {
+        "path": "starstone_bp/scripts/killCredit.js",
+        "sha256": "eb63000104392cc3310eaaf8182bf4c4327556b6ac9a75a9e68795918314dcb5"
+      }
+    ],
+    "featureId": "starstone:flame_jet",
+    "id": "starstone:flame_jet/power",
+    "text": "It takes power only through that socket, exactly as the Spike Trap does, and never passes power on."
   },
   {
     "evidence": [
@@ -740,7 +1166,42 @@
     ],
     "featureId": "starstone:flame_jet",
     "id": "starstone:flame_jet/front",
-    "text": "The flame burns away flowers, grass, torches and crops in its path without dropping them, and goes on through. Any other block stops it, so a block right in front of the nozzle stops it completely. Water or lava puts the flame out: it does not fire underwater, and water or lava in its path stops it there. The flame never sets blocks on fire, and items on the ground are not burnt. Cables and parts in front of the nozzle face do not connect to the jet."
+    "text": "The flame burns away flowers, grass, torches and crops in its path without dropping them, and goes on through. Any other block stops it, so a block right in front of the nozzle stops it completely. The flame never sets blocks on fire, and items on the ground are not burnt. Cables and parts in front of the nozzle face do not connect to the jet."
+  },
+  {
+    "evidence": [
+      {
+        "path": "docs/DESIGN.md",
+        "sha256": "ac5762bcf973cd0693ba050f0a10e8feba628cbd0c6936af10b0ceb4da1e117e"
+      },
+      {
+        "path": "docs/SURVIVAL.md",
+        "sha256": "b4a8814cfb5c7d871e14aed5d1ebedeed12cbc21a26c912af37657505a2092c9"
+      },
+      {
+        "path": "starstone_bp/blocks/flame_jet.json",
+        "sha256": "e9eed62f4988cb6bae165e36d45140f9d92484b705313eccf64c02a5a6bcae70"
+      },
+      {
+        "path": "starstone_bp/recipes/flame_jet.json",
+        "sha256": "c10deb0edce46fa2f8984d71296af854ca866dbe88ec330a5b25d5a315761992"
+      },
+      {
+        "path": "starstone_bp/scripts/timedDevices.js",
+        "sha256": "67696059133ae55cbfbb29de993ab062ed1c3ba1a56acb59233333dd37e1bbd1"
+      },
+      {
+        "path": "starstone_bp/scripts/damageStep.js",
+        "sha256": "d2983730d0f5601421058890762843da3fa7ba4441520fd93d5c19550f65b3a7"
+      },
+      {
+        "path": "starstone_bp/scripts/killCredit.js",
+        "sha256": "eb63000104392cc3310eaaf8182bf4c4327556b6ac9a75a9e68795918314dcb5"
+      }
+    ],
+    "featureId": "starstone:flame_jet",
+    "id": "starstone:flame_jet/water",
+    "text": "Water or lava puts the flame out: it does not fire underwater, and water or lava in its path stops it there."
   },
   {
     "evidence": [
@@ -802,7 +1263,61 @@
     ],
     "featureId": "starstone:neon_letters",
     "id": "starstone:neon_letters/use",
-    "text": "Neon letters come in the optional Starstone Neon Letters pack: switch it on for the world together with the Starstone packs. There are 44 characters: A to Z, 0 to 9 and : ! ? + - . ' @. Place one on any face of a full block. On a wall it stands upright; on the floor or ceiling its top points the way you are facing, so it reads the right way round from where you stand. The block behind shows between the tubes. A letter lights up when its Starstone network has power, like a Starstone Lamp, and letters side by side on the same surface pass the power along, so one cable can light a whole word. If the block behind a letter is removed, the letter drops."
+    "text": "Neon letters come in the optional Starstone Neon Letters pack: switch it on for the world together with the Starstone packs. There are 44 characters: A to Z, 0 to 9 and : ! ? + - . ' @."
+  },
+  {
+    "evidence": [
+      {
+        "path": "docs/NEON-LETTERS.md",
+        "sha256": "915676bd7fb256653df41da8f07b4e699e1b095cdf7ceea5aa1792743c87c01e"
+      },
+      {
+        "path": "starstone_letters_bp/blocks/neon/a.json",
+        "sha256": "142aadd9eb78e6516eba4eb365add0d4f69d0970b542c4d31c5d8d287fd96a9e"
+      },
+      {
+        "path": "starstone_letters_bp/blocks/neon/a_dyed.json",
+        "sha256": "920f73a87da71de700f5ddcd85202d5fba7c3968e5a403f72522b6caa1fbd64c"
+      },
+      {
+        "path": "starstone_letters_bp/items/neon/a.json",
+        "sha256": "0d1bc7d21c2d4682923a35ef09b84120add3f3194beb8ca33521f06a3ece10e4"
+      },
+      {
+        "path": "starstone_bp/scripts/neonLetters.js",
+        "sha256": "ce7e4cb02aa33ab637a6efe672133f07024f89cda4772a75db527e0a22e7c625"
+      }
+    ],
+    "featureId": "starstone:neon_letters",
+    "id": "starstone:neon_letters/placing",
+    "text": "Place one on any face of a full block. On a wall it stands upright; on the floor or ceiling its top points the way you are facing, so it reads the right way round from where you stand. The block behind shows between the tubes. If the block behind a letter is removed, the letter drops."
+  },
+  {
+    "evidence": [
+      {
+        "path": "docs/NEON-LETTERS.md",
+        "sha256": "915676bd7fb256653df41da8f07b4e699e1b095cdf7ceea5aa1792743c87c01e"
+      },
+      {
+        "path": "starstone_letters_bp/blocks/neon/a.json",
+        "sha256": "142aadd9eb78e6516eba4eb365add0d4f69d0970b542c4d31c5d8d287fd96a9e"
+      },
+      {
+        "path": "starstone_letters_bp/blocks/neon/a_dyed.json",
+        "sha256": "920f73a87da71de700f5ddcd85202d5fba7c3968e5a403f72522b6caa1fbd64c"
+      },
+      {
+        "path": "starstone_letters_bp/items/neon/a.json",
+        "sha256": "0d1bc7d21c2d4682923a35ef09b84120add3f3194beb8ca33521f06a3ece10e4"
+      },
+      {
+        "path": "starstone_bp/scripts/neonLetters.js",
+        "sha256": "ce7e4cb02aa33ab637a6efe672133f07024f89cda4772a75db527e0a22e7c625"
+      }
+    ],
+    "featureId": "starstone:neon_letters",
+    "id": "starstone:neon_letters/power",
+    "text": "A letter lights up when its Starstone network has power, like a Starstone Lamp, and letters side by side on the same surface pass the power along, so one cable can light a whole word."
   },
   {
     "evidence": [
@@ -852,7 +1367,30 @@
     ],
     "featureId": "starstone:hardlight_panel",
     "id": "starstone:hardlight_panel/use",
-    "text": "A glowing wall that is solid while powered and open when the power is off. Powered, it glows at light level {{starstone:hardlight_panel/powered-light}} and stops players, mobs, arrows and items; a mob or player standing in it when it switches on is pushed out unharmed. Unpowered, it is faint and everything passes through it. It is a thin panel that sits against the side of its block space nearest to you when you place it. It has no switch: it follows its power. Light passes through it whether it is powered or not."
+    "text": "A glowing wall that is solid while powered and open when the power is off. Powered, it glows at light level {{starstone:hardlight_panel/powered-light}} and stops players, mobs, arrows and items; a mob or player standing in it when it switches on is pushed out unharmed. Unpowered, it is faint and everything passes through it. It has no switch: it follows its power."
+  },
+  {
+    "evidence": [
+      {
+        "path": "docs/DESIGN.md",
+        "sha256": "ac5762bcf973cd0693ba050f0a10e8feba628cbd0c6936af10b0ceb4da1e117e"
+      },
+      {
+        "path": "docs/SURVIVAL.md",
+        "sha256": "b4a8814cfb5c7d871e14aed5d1ebedeed12cbc21a26c912af37657505a2092c9"
+      },
+      {
+        "path": "docs/VANILLA_PARITY.md",
+        "sha256": "41a57c15e8c45f42a0b01331cfc9cf4cde0fff7c39e00ae5dd9c05b2f71d57cd"
+      },
+      {
+        "path": "starstone_bp/blocks/hardlight_panel.json",
+        "sha256": "0d36e01314b47094dfd40c1959d32a1ad191f7616ec23e5b366fbfc31c3b6657"
+      }
+    ],
+    "featureId": "starstone:hardlight_panel",
+    "id": "starstone:hardlight_panel/placing",
+    "text": "It is a thin panel that sits against the side of its block space nearest to you when you place it. Light passes through it whether it is powered or not."
   },
   {
     "evidence": [
@@ -879,7 +1417,34 @@
     ],
     "featureId": "starstone:hardlight_panel",
     "id": "starstone:hardlight_panel/power",
-    "text": "Power it by pointing a Starstone Cable, the end of a Starstone Conduit or Starstone Conduit Elbow, a Starstone Generator or a Starstone Redstone Input at its block space; one touching feed is enough. Force Fields that touch pass power to each other whatever way they face, so a whole wall needs one feed. Power only flows into Force Fields: nothing next to a wall lights up from it, and a wall fed by two separate networks is on when either one is on while the networks stay separate."
+    "text": "Power it by pointing a Starstone Cable, the end of a Starstone Conduit or Starstone Conduit Elbow, a Starstone Generator or a Starstone Redstone Input at its block space; one touching feed is enough. Force Fields that touch pass power to each other whatever way they face, so a whole wall needs one feed."
+  },
+  {
+    "evidence": [
+      {
+        "path": "docs/DESIGN.md",
+        "sha256": "ac5762bcf973cd0693ba050f0a10e8feba628cbd0c6936af10b0ceb4da1e117e"
+      },
+      {
+        "path": "docs/SURVIVAL.md",
+        "sha256": "b4a8814cfb5c7d871e14aed5d1ebedeed12cbc21a26c912af37657505a2092c9"
+      },
+      {
+        "path": "docs/VANILLA_PARITY.md",
+        "sha256": "41a57c15e8c45f42a0b01331cfc9cf4cde0fff7c39e00ae5dd9c05b2f71d57cd"
+      },
+      {
+        "path": "starstone_bp/blocks/hardlight_panel.json",
+        "sha256": "0d36e01314b47094dfd40c1959d32a1ad191f7616ec23e5b366fbfc31c3b6657"
+      },
+      {
+        "path": "starstone_bp/scripts/networkPower.js",
+        "sha256": "b3e31dc867f33cb3ed85df5e6f5d2b9aaf3e5413c33de1fdc0f3cc7247bfa772"
+      }
+    ],
+    "featureId": "starstone:hardlight_panel",
+    "id": "starstone:hardlight_panel/power-inward",
+    "text": "Power only flows into Force Fields: nothing next to a wall lights up from it, and a wall fed by two separate networks is on when either one is on while the networks stay separate."
   },
   {
     "evidence": [
@@ -952,7 +1517,34 @@
     ],
     "featureId": "starstone:hologram_pedestal",
     "id": "starstone:hologram_pedestal/use",
-    "text": "A low pedestal that floats a picture of an item above itself while it has power. The picture turns to face each player who looks at it and bobs gently up and down. Hold an item and use the pedestal: the hologram shows that kind of item. The item stays in your hand, and the hologram shows no name, enchantment or damage. Use the pedestal with an empty hand to clear it. Sneak while using it to place a block against it, as you would against a chest. Items from other add-ons work too. It gives light level {{starstone:hologram_pedestal/powered-light}} while powered."
+    "text": "A low pedestal that floats a picture of an item above itself while it has power. The picture turns to face each player who looks at it and bobs gently up and down. It gives light level {{starstone:hologram_pedestal/powered-light}} while powered."
+  },
+  {
+    "evidence": [
+      {
+        "path": "docs/DESIGN.md",
+        "sha256": "ac5762bcf973cd0693ba050f0a10e8feba628cbd0c6936af10b0ceb4da1e117e"
+      },
+      {
+        "path": "docs/SURVIVAL.md",
+        "sha256": "b4a8814cfb5c7d871e14aed5d1ebedeed12cbc21a26c912af37657505a2092c9"
+      },
+      {
+        "path": "docs/VANILLA_PARITY.md",
+        "sha256": "41a57c15e8c45f42a0b01331cfc9cf4cde0fff7c39e00ae5dd9c05b2f71d57cd"
+      },
+      {
+        "path": "starstone_bp/blocks/hologram_pedestal.json",
+        "sha256": "5908333074206e69abfc2d0d6c696d42da1c550978857b67026158443bef7c9e"
+      },
+      {
+        "path": "starstone_bp/scripts/hologramPedestal.js",
+        "sha256": "9e033752772c86d1496ba322cdbe527cd2688aa82e497f92004bb813a40f2903"
+      }
+    ],
+    "featureId": "starstone:hologram_pedestal",
+    "id": "starstone:hologram_pedestal/item",
+    "text": "Hold an item and use the pedestal: the hologram shows that kind of item. The item stays in your hand, and the hologram shows no name, enchantment or damage. Items from other add-ons work too. Use the pedestal with an empty hand to clear it. Sneak while using it to place a block against it, as you would against a chest."
   },
   {
     "evidence": [
@@ -979,7 +1571,34 @@
     ],
     "featureId": "starstone:hologram_pedestal",
     "id": "starstone:hologram_pedestal/power",
-    "text": "Power it the way you power a Starstone Lamp: touch it with a cable, a Conduit end or a Generator. It also passes power on, so touching cables and pedestals carry it further, and a pedestal that touches two networks joins them. The hologram shows only while the pedestal is powered. When the power goes off the hologram disappears and the pedestal remembers its item, which comes back with the power. Using an unpowered pedestal only tells you that it needs power."
+    "text": "Power it the way you power a Starstone Lamp: touch it with a cable, a Conduit end or a Generator. It also passes power on, so touching cables and pedestals carry it further, and a pedestal that touches two networks joins them."
+  },
+  {
+    "evidence": [
+      {
+        "path": "docs/DESIGN.md",
+        "sha256": "ac5762bcf973cd0693ba050f0a10e8feba628cbd0c6936af10b0ceb4da1e117e"
+      },
+      {
+        "path": "docs/SURVIVAL.md",
+        "sha256": "b4a8814cfb5c7d871e14aed5d1ebedeed12cbc21a26c912af37657505a2092c9"
+      },
+      {
+        "path": "docs/VANILLA_PARITY.md",
+        "sha256": "41a57c15e8c45f42a0b01331cfc9cf4cde0fff7c39e00ae5dd9c05b2f71d57cd"
+      },
+      {
+        "path": "starstone_bp/blocks/hologram_pedestal.json",
+        "sha256": "5908333074206e69abfc2d0d6c696d42da1c550978857b67026158443bef7c9e"
+      },
+      {
+        "path": "starstone_bp/scripts/hologramPedestal.js",
+        "sha256": "9e033752772c86d1496ba322cdbe527cd2688aa82e497f92004bb813a40f2903"
+      }
+    ],
+    "featureId": "starstone:hologram_pedestal",
+    "id": "starstone:hologram_pedestal/unpowered",
+    "text": "The hologram shows only while the pedestal is powered. When the power goes off the hologram disappears and the pedestal remembers its item, which comes back with the power. Using an unpowered pedestal only tells you that it needs power."
   },
   {
     "evidence": [
@@ -1006,7 +1625,61 @@
     ],
     "featureId": "starstone:hologram_pedestal",
     "id": "starstone:hologram_pedestal/settings",
-    "text": "Use the pedestal with the item it already shows to cycle eight settings. A light on the base marks the side that sets the bob: north, east, south or west, each a quarter cycle apart, so pedestals set to different sides bob out of step. A magenta light means the picture also flickers now and then, blinking out and jittering for a moment at uneven times; a yellow light means it does not. Each pedestal blinks at its own moments, so neighbours do not blink together even when they are set alike. Nothing is shown in the action bar when you cycle: the lights are the display."
+    "text": "Use the pedestal with the item it already shows to cycle eight settings. Nothing is shown in the action bar when you cycle: the lights on the base are the display."
+  },
+  {
+    "evidence": [
+      {
+        "path": "docs/DESIGN.md",
+        "sha256": "ac5762bcf973cd0693ba050f0a10e8feba628cbd0c6936af10b0ceb4da1e117e"
+      },
+      {
+        "path": "docs/SURVIVAL.md",
+        "sha256": "b4a8814cfb5c7d871e14aed5d1ebedeed12cbc21a26c912af37657505a2092c9"
+      },
+      {
+        "path": "docs/VANILLA_PARITY.md",
+        "sha256": "41a57c15e8c45f42a0b01331cfc9cf4cde0fff7c39e00ae5dd9c05b2f71d57cd"
+      },
+      {
+        "path": "starstone_bp/blocks/hologram_pedestal.json",
+        "sha256": "5908333074206e69abfc2d0d6c696d42da1c550978857b67026158443bef7c9e"
+      },
+      {
+        "path": "starstone_bp/scripts/hologramPedestal.js",
+        "sha256": "9e033752772c86d1496ba322cdbe527cd2688aa82e497f92004bb813a40f2903"
+      }
+    ],
+    "featureId": "starstone:hologram_pedestal",
+    "id": "starstone:hologram_pedestal/bob",
+    "text": "A light on the base marks the side that sets the bob: north, east, south or west, each a quarter cycle apart, so pedestals set to different sides bob out of step."
+  },
+  {
+    "evidence": [
+      {
+        "path": "docs/DESIGN.md",
+        "sha256": "ac5762bcf973cd0693ba050f0a10e8feba628cbd0c6936af10b0ceb4da1e117e"
+      },
+      {
+        "path": "docs/SURVIVAL.md",
+        "sha256": "b4a8814cfb5c7d871e14aed5d1ebedeed12cbc21a26c912af37657505a2092c9"
+      },
+      {
+        "path": "docs/VANILLA_PARITY.md",
+        "sha256": "41a57c15e8c45f42a0b01331cfc9cf4cde0fff7c39e00ae5dd9c05b2f71d57cd"
+      },
+      {
+        "path": "starstone_bp/blocks/hologram_pedestal.json",
+        "sha256": "5908333074206e69abfc2d0d6c696d42da1c550978857b67026158443bef7c9e"
+      },
+      {
+        "path": "starstone_bp/scripts/hologramPedestal.js",
+        "sha256": "9e033752772c86d1496ba322cdbe527cd2688aa82e497f92004bb813a40f2903"
+      }
+    ],
+    "featureId": "starstone:hologram_pedestal",
+    "id": "starstone:hologram_pedestal/flicker",
+    "text": "A magenta light means the picture also flickers now and then, blinking out and jittering for a moment at uneven times; a yellow light means it does not. Each pedestal blinks at its own moments, so neighbours do not blink together even when they are set alike."
   },
   {
     "evidence": [
