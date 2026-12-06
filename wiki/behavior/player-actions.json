@@ -216,7 +216,7 @@
     ],
     "featureId": "starstone:generator",
     "id": "starstone:generator/use",
-    "text": "A power source that needs no fuel. A new generator starts switched on; use it to switch it off and on. Redstone switches it too, like a copper bulb: each new redstone signal flips it, so one button press turns it off and the next turns it on again, and a lever flips it each time you switch the lever on. Placing it next to a redstone signal that is already on does not flip it. Cables and parts touching any of its six faces connect to it, and so do parts around its outside edges, such as a cable on the side of the block it stands on. While it is on, its whole network has power. The player who switches a generator on by hand, or places it, gets the experience from mobs killed by Spike Traps and Flame Jets on its network; a generator switched on by redstone counts for nobody."
+    "text": "A power source that needs no fuel. A new generator starts switched on; use it to switch it off and on. Redstone switches it too, like a copper bulb: each new redstone signal flips it, so one button press turns it off and the next turns it on again, and a lever flips it each time you switch the lever on. Placing it next to a redstone signal that is already on does not flip it. Cables and parts touching any of its six faces connect to it, and so do parts around its outside edges, such as a cable on the side of the block it stands on. While it is on, its whole network has power. Mobs killed by Spike Traps and Flame Jets on its network count as killed by the player who switched the generator on by hand, or placed it: they drop experience orbs, and Looting applies. A generator switched on by redstone counts for nobody."
   },
   {
     "evidence": [
@@ -573,7 +573,7 @@
     ],
     "featureId": "starstone:spike_trap",
     "id": "starstone:spike_trap/settings",
-    "text": "Use any face of the trap except the spike face to change its setting. It has three speeds, one strike every {{starstone:spike_trap/quick}}, {{starstone:spike_trap/normal}} or {{starstone:spike_trap/slow}} seconds, in two timings, magenta and yellow: traps with the same timing strike together, and yellow traps strike halfway between magenta ones. The corner lights show the setting: one corner lights magenta or yellow, and going clockwise from it one, two or three white lights mean slow, normal or quick. Each use moves on one step: quick, normal and slow magenta, then quick, normal and slow yellow. Sneak to place blocks against the trap instead."
+    "text": "Use any face of the trap except the spike face to change its setting. It has three speeds, one strike every {{starstone:spike_trap/quick}}, {{starstone:spike_trap/normal}} or {{starstone:spike_trap/slow}} seconds, in two timings, magenta and yellow: traps with the same setting strike together, and a yellow trap strikes halfway between the strikes of a magenta trap of the same speed. The corner lights show the setting: one corner lights magenta or yellow, and going clockwise from it one, two or three white lights mean slow, normal or quick. Each use moves on one step: quick, normal and slow magenta, then quick, normal and slow yellow. Sneak to place blocks against the trap instead."
   },
   {
     "evidence": [
@@ -635,7 +635,7 @@
     ],
     "featureId": "starstone:spike_trap",
     "id": "starstone:spike_trap/experience",
-    "text": "Mobs killed by a trap drop experience and the loot only a player kill gives when a Starstone Generator powers its network: the kill counts for the player who last switched on a generator that is still on in that network (placing one counts), while that player is online. Looting on that player's held weapon applies, and struck mobs turn on that player, as with a thrown trident. A network powered only through a Starstone Redstone Input gives drops but no experience."
+    "text": "A kill by a trap counts as the kill of the player who last switched on a Starstone Generator that is still on in its network (placing one counts), while that player is online. The mob then drops experience orbs and the loot only a player kill gives, and Looting on that player's held weapon applies; anyone nearby can pick up the orbs. Struck mobs turn on that player, as with a thrown trident. When the generators were switched on by redstone, or the network is powered only through a Starstone Redstone Input, the mob drops only its ordinary loot: no experience and no Looting."
   },
   {
     "evidence": [
@@ -740,7 +740,7 @@
     ],
     "featureId": "starstone:flame_jet",
     "id": "starstone:flame_jet/front",
-    "text": "The flame burns away flowers, grass, torches and crops in its path without dropping them, and goes on through. Any other block stops it, so a block right in front of the nozzle stops it completely. Water puts the flame out: it does not fire underwater. The flame never sets blocks on fire, and items on the ground are not burnt. Cables and parts in front of the nozzle face do not connect to the jet."
+    "text": "The flame burns away flowers, grass, torches and crops in its path without dropping them, and goes on through. Any other block stops it, so a block right in front of the nozzle stops it completely. Water or lava puts the flame out: it does not fire underwater, and water or lava in its path stops it there. The flame never sets blocks on fire, and items on the ground are not burnt. Cables and parts in front of the nozzle face do not connect to the jet."
   },
   {
     "evidence": [
@@ -775,7 +775,7 @@
     ],
     "featureId": "starstone:flame_jet",
     "id": "starstone:flame_jet/experience",
-    "text": "Kills count as for the Spike Trap: when a Starstone Generator powers the network, mobs drop experience and the loot only a player kill gives, for the player who last switched on a generator that is still on in that network, while that player is online. Mobs that burn to death drop cooked meat."
+    "text": "Kills count as for the Spike Trap: they count for the player who last switched on a Starstone Generator that is still on in that network, while that player is online, so mobs drop experience orbs and Looting applies. With power only from redstone they drop only ordinary loot. Mobs that burn to death drop cooked meat."
   },
   {
     "evidence": [
@@ -879,7 +879,7 @@
     ],
     "featureId": "starstone:hardlight_panel",
     "id": "starstone:hardlight_panel/power",
-    "text": "Power it by pointing a Starstone Cable, the end of a Starstone Conduit or Starstone Conduit Elbow, a Starstone Generator or a Starstone Redstone Input at its block space; one touching feed is enough. Panels that touch pass power to each other whatever way they face, so a whole wall needs one feed. Power only flows into panels: nothing next to a wall lights up from it, and a wall fed by two separate networks is on when either one is on while the networks stay separate."
+    "text": "Power it by pointing a Starstone Cable, the end of a Starstone Conduit or Starstone Conduit Elbow, a Starstone Generator or a Starstone Redstone Input at its block space; one touching feed is enough. Force Fields that touch pass power to each other whatever way they face, so a whole wall needs one feed. Power only flows into Force Fields: nothing next to a wall lights up from it, and a wall fed by two separate networks is on when either one is on while the networks stay separate."
   },
   {
     "evidence": [
@@ -902,7 +902,7 @@
     ],
     "featureId": "starstone:hardlight_panel",
     "id": "starstone:hardlight_panel/water",
-    "text": "Water flows in and through an unpowered panel and is stopped by a powered one on every side. A panel that switches on clears the water inside it. Each switch of a wall makes one short sound, not one per panel."
+    "text": "Water flows in and through an unpowered Force Field and is stopped by a powered one on every side. A Force Field that switches on clears the water inside it. Each switch of a wall makes one short sound, not one per block."
   },
   {
     "evidence": [
@@ -925,7 +925,7 @@
     ],
     "featureId": "starstone:hardlight_panel",
     "id": "starstone:hardlight_panel/mounting",
-    "text": "Nothing mounts on a panel, on or off: it is not a support for cables, torches, buttons, levers, signs or lanterns. Full blocks and other panels can still be placed against it. Pistons cannot move it. It takes as long to mine as a Starstone Generator and drops itself with any tool; TNT breaks it and it drops too."
+    "text": "Nothing mounts on a Force Field, on or off: it is not a support for cables, torches, buttons, levers, signs or lanterns. Full blocks and other Force Fields can still be placed against it. Pistons cannot move it. It takes as long to mine as a Starstone Generator and drops itself with any tool; TNT breaks it and it drops too."
   },
   {
     "evidence": [

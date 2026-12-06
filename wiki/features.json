@@ -467,7 +467,7 @@
           "id": "starstone:hardlight_panel/obtain",
           "kind": "crafting",
           "related": [],
-          "text": "Craft it at a crafting table from 8 Glass Panes around a Starstone Crystal; one craft gives 8 panels. Smelt Compressed Starstone Dust in a furnace for the crystal."
+          "text": "Craft it at a crafting table from 8 Glass Panes around a Starstone Crystal; one craft gives 8. Smelt Compressed Starstone Dust in a furnace for the crystal."
         }
       ],
       "relations": [
