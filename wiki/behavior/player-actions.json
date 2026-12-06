@@ -62,7 +62,7 @@
     ],
     "featureId": "starstone:crystal",
     "id": "starstone:crystal/use",
-    "text": "The material for the Starstone Generator, the Starstone Lamp and both redstone adapters."
+    "text": "The material for the Starstone Generator, the Starstone Lamp, both redstone adapters, the Spike Trap, the Flame Jet, the Force Field, the Hologram Pedestal and Neon Letters."
   },
   {
     "evidence": [
@@ -81,7 +81,7 @@
     ],
     "featureId": "starstone:dust",
     "id": "starstone:dust/use",
-    "text": "Craft it into Starstone Cable, Starstone Conduit, Starstone Conduit Elbow, Compressed Starstone Dust and both redstone adapters."
+    "text": "Craft it into Starstone Cable, Starstone Conduit, Starstone Conduit Elbow, Compressed Starstone Dust, both redstone adapters, Block of Starstone and Neon Letters. Use it on a dyed neon letter to turn it back to Starstone blue."
   },
   {
     "evidence": [
