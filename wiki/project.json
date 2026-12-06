@@ -312,7 +312,8 @@
       "id": "starstone:lamp/powered-light",
       "label": "Powered light level",
       "pointer": "/minecraft:block/permutations/6/components/minecraft:light_emission",
-      "unit": "light levels"
+      "unit": "light levels",
+      "featureId": "starstone:lamp"
     },
     {
       "file": "starstone_bp/blocks/starstone_block.json",
@@ -388,13 +389,23 @@
       "id": "starstone:hardlight_panel/powered-light",
       "label": "Powered light level",
       "pointer": "/minecraft:block/permutations/0/components/minecraft:light_emission",
-      "unit": "light levels"
+      "unit": "light levels",
+      "featureId": "starstone:hardlight_panel"
     },
     {
       "file": "starstone_bp/blocks/hologram_pedestal.json",
       "id": "starstone:hologram_pedestal/powered-light",
       "label": "Powered light level",
       "pointer": "/minecraft:block/permutations/0/components/minecraft:light_emission",
+      "unit": "light levels",
+      "featureId": "starstone:hologram_pedestal"
+    },
+    {
+      "featureId": "starstone:neon_letters",
+      "file": "starstone_letters_bp/blocks/neon/a.json",
+      "id": "starstone:neon_letters/powered-light",
+      "label": "Powered light level",
+      "pointer": "/minecraft:block/permutations/13/components/minecraft:light_emission",
       "unit": "light levels"
     }
   ],
