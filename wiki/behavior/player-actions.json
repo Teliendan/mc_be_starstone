@@ -386,7 +386,7 @@
     ],
     "featureId": "starstone:lamp",
     "id": "starstone:lamp/use",
-    "text": "A thin light panel. Mount it on any face of a block and connect it to Starstone power; it shines at light level {{starstone:lamp/powered-light}} while powered. Quickest test: place it straight on a Starstone Generator."
+    "text": "A thin light panel. Mount it on any face of a block and connect it to Starstone power; it shines at light level {{starstone:lamp/powered-light}} while powered. It also passes the power on: cables and other lamps beside it on the same surface, or around the outside edge of its block, carry it further. If the block behind a lamp is removed, the lamp drops."
   },
   {
     "evidence": [
@@ -443,7 +443,7 @@
     ],
     "featureId": "starstone:redstone_input",
     "id": "starstone:redstone_input/use",
-    "text": "Turns redstone into Starstone power. Mount it on a block, then power that block (a lever or button on it, or a repeater leading into it), or put redstone dust or a redstone device right next to the input. Any signal switches the network on, even strength 1; the strength itself is not passed on."
+    "text": "Turns redstone into Starstone power. Mount it on a block, then power that block (a lever or button on it, or a repeater leading into it), or put redstone dust or a redstone device right next to the input. Any signal switches the network on, even strength 1; the strength itself is not passed on. If the block behind it is removed, it drops."
   },
   {
     "evidence": [
@@ -470,7 +470,7 @@
     ],
     "featureId": "starstone:redstone_output",
     "id": "starstone:redstone_output/use",
-    "text": "Turns Starstone power back into redstone. While its network is on, it gives a full-strength signal (15) to redstone parts touching it and strongly powers the block it is mounted on, so it can drive pistons, doors and redstone lamps."
+    "text": "Turns Starstone power back into redstone. While its network is on, it gives a full-strength signal (15) to redstone parts touching it and strongly powers the block it is mounted on, so it can drive pistons, doors and redstone lamps. If the block behind it is removed, it drops."
   },
   {
     "evidence": [
@@ -1131,7 +1131,7 @@
     ],
     "featureId": "starstone:flame_jet",
     "id": "starstone:flame_jet/settings",
-    "text": "Use any face of the jet except the nozzle face to change its setting, exactly as on the Spike Trap: three speeds, one burst every {{starstone:spike_trap/quick}}, {{starstone:spike_trap/normal}} or {{starstone:spike_trap/slow}} seconds, in two timings, magenta and yellow, shown by the same corner lights. Jets and traps with the same setting fire together. Sneak to place blocks against the jet instead."
+    "text": "Use any face of the jet except the nozzle face to change its setting, exactly as on the Spike Trap: three speeds, one burst every {{starstone:flame_jet/quick}}, {{starstone:flame_jet/normal}} or {{starstone:flame_jet/slow}} seconds, in two timings, magenta and yellow, shown by the same corner lights. Jets and traps with the same setting fire together. Sneak to place blocks against the jet instead."
   },
   {
     "evidence": [
@@ -1467,7 +1467,7 @@
     ],
     "featureId": "starstone:hardlight_panel",
     "id": "starstone:hardlight_panel/water",
-    "text": "Water flows in and through an unpowered Force Field and is stopped by a powered one on every side. A Force Field that switches on clears the water inside it. Each switch of a wall makes one short sound, not one per block."
+    "text": "Water flows in and through an unpowered Force Field and is stopped by a powered one on every side. A Force Field that switches on clears the water inside it."
   },
   {
     "evidence": [
@@ -1625,7 +1625,7 @@
     ],
     "featureId": "starstone:hologram_pedestal",
     "id": "starstone:hologram_pedestal/settings",
-    "text": "Use the pedestal with the item it already shows to cycle eight settings. Nothing is shown in the action bar when you cycle: the lights on the base are the display."
+    "text": "Use the pedestal with the item it already shows to cycle eight settings, shown by the lights on its base."
   },
   {
     "evidence": [
@@ -1706,6 +1706,6 @@
     ],
     "featureId": "starstone:hologram_pedestal",
     "id": "starstone:hologram_pedestal/mounting",
-    "text": "It stands on the top of a block only: clicking the side of a block places it on the floor in front of that block. It breaks quickly and drops itself. Pistons cannot push it, and when a piston moves the block under it, the pedestal pops off. Breaking it or blowing it up removes the hologram at once. Nothing can be mounted on it."
+    "text": "It stands on the top of a block only: clicking the side of a block places it on the floor in front of that block. It breaks quickly and drops itself. Pistons cannot push it, and when a piston moves the block under it, the pedestal pops off. Nothing can be mounted on it."
   }
 ]

@@ -385,6 +385,36 @@
       "featureId": "starstone:flame_jet"
     },
     {
+      "file": "starstone_bp/scripts/timedDevices.js",
+      "id": "starstone:flame_jet/quick",
+      "constant": "PERIODS",
+      "member": "/0",
+      "scale": 0.05,
+      "label": "Quick: time between bursts",
+      "unit": "seconds",
+      "featureId": "starstone:flame_jet"
+    },
+    {
+      "file": "starstone_bp/scripts/timedDevices.js",
+      "id": "starstone:flame_jet/normal",
+      "constant": "PERIODS",
+      "member": "/1",
+      "scale": 0.05,
+      "label": "Normal: time between bursts",
+      "unit": "seconds",
+      "featureId": "starstone:flame_jet"
+    },
+    {
+      "file": "starstone_bp/scripts/timedDevices.js",
+      "id": "starstone:flame_jet/slow",
+      "constant": "PERIODS",
+      "member": "/2",
+      "scale": 0.05,
+      "label": "Slow: time between bursts",
+      "unit": "seconds",
+      "featureId": "starstone:flame_jet"
+    },
+    {
       "file": "starstone_bp/blocks/hardlight_panel.json",
       "id": "starstone:hardlight_panel/powered-light",
       "label": "Powered light level",
