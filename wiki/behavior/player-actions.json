@@ -1543,6 +1543,33 @@
       }
     ],
     "featureId": "starstone:hologram_pedestal",
+    "id": "starstone:hologram_pedestal/mounting",
+    "text": "It stands on the top of a block only: clicking the side of a block places it on the floor in front of that block. It breaks quickly and drops itself. Pistons cannot push it, and when a piston moves the block under it, the pedestal pops off. Nothing can be mounted on it."
+  },
+  {
+    "evidence": [
+      {
+        "path": "docs/DESIGN.md",
+        "sha256": "ac5762bcf973cd0693ba050f0a10e8feba628cbd0c6936af10b0ceb4da1e117e"
+      },
+      {
+        "path": "docs/SURVIVAL.md",
+        "sha256": "b4a8814cfb5c7d871e14aed5d1ebedeed12cbc21a26c912af37657505a2092c9"
+      },
+      {
+        "path": "docs/VANILLA_PARITY.md",
+        "sha256": "41a57c15e8c45f42a0b01331cfc9cf4cde0fff7c39e00ae5dd9c05b2f71d57cd"
+      },
+      {
+        "path": "starstone_bp/blocks/hologram_pedestal.json",
+        "sha256": "5908333074206e69abfc2d0d6c696d42da1c550978857b67026158443bef7c9e"
+      },
+      {
+        "path": "starstone_bp/scripts/hologramPedestal.js",
+        "sha256": "9e033752772c86d1496ba322cdbe527cd2688aa82e497f92004bb813a40f2903"
+      }
+    ],
+    "featureId": "starstone:hologram_pedestal",
     "id": "starstone:hologram_pedestal/item",
     "text": "Hold an item and use the pedestal: the hologram shows that kind of item. The item stays in your hand, and the hologram shows no name, enchantment or damage. Items from other add-ons work too. Use the pedestal with an empty hand to clear it. Sneak while using it to place a block against it, as you would against a chest."
   },
@@ -1680,32 +1707,5 @@
     "featureId": "starstone:hologram_pedestal",
     "id": "starstone:hologram_pedestal/flicker",
     "text": "A magenta light means the picture also flickers now and then, blinking out and jittering for a moment at uneven times; a yellow light means it does not. Each pedestal blinks at its own moments, so neighbours do not blink together even when they are set alike."
-  },
-  {
-    "evidence": [
-      {
-        "path": "docs/DESIGN.md",
-        "sha256": "ac5762bcf973cd0693ba050f0a10e8feba628cbd0c6936af10b0ceb4da1e117e"
-      },
-      {
-        "path": "docs/SURVIVAL.md",
-        "sha256": "b4a8814cfb5c7d871e14aed5d1ebedeed12cbc21a26c912af37657505a2092c9"
-      },
-      {
-        "path": "docs/VANILLA_PARITY.md",
-        "sha256": "41a57c15e8c45f42a0b01331cfc9cf4cde0fff7c39e00ae5dd9c05b2f71d57cd"
-      },
-      {
-        "path": "starstone_bp/blocks/hologram_pedestal.json",
-        "sha256": "5908333074206e69abfc2d0d6c696d42da1c550978857b67026158443bef7c9e"
-      },
-      {
-        "path": "starstone_bp/scripts/hologramPedestal.js",
-        "sha256": "9e033752772c86d1496ba322cdbe527cd2688aa82e497f92004bb813a40f2903"
-      }
-    ],
-    "featureId": "starstone:hologram_pedestal",
-    "id": "starstone:hologram_pedestal/mounting",
-    "text": "It stands on the top of a block only: clicking the side of a block places it on the floor in front of that block. It breaks quickly and drops itself. Pistons cannot push it, and when a piston moves the block under it, the pedestal pops off. Nothing can be mounted on it."
   }
 ]
