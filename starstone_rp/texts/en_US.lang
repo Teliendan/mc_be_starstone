@@ -86,7 +86,7 @@ starstone.message.corner.support=[Starstone] Inner Corner needs two perpendicula
 ## Context: Pack title or description for starstone_rp. BP means behavior pack; RP means resource pack. Keep mod brands unchanged.
 pack.name=Starstone — Resource Pack
 ## Context: Pack title or description for starstone_rp. BP means behavior pack; RP means resource pack. Keep mod brands unchanged.
-pack.description=v0.5.0 · Starstone resource pack: textures, models and text.
+pack.description=v0.6.0 · Starstone resource pack: textures, models and text.
 ## Context: Spike Trap. Device name without the Starstone prefix (owner naming rule 2026-12-04; Starstone stays only on materials and generic parts): a full block that, while its Starstone network is powered, shoots iron spikes out of one face on a timed beat and damages mobs and players in the block in front of it. Crafted with a trident. Starstone is the mod/material brand.
 tile.starstone:spike_trap.name=Spike Trap
 ## Context: Flame Jet. Device name without the Starstone prefix (owner naming rule 2026-12-04; Starstone stays only on materials and generic parts): a full block that, while its Starstone network is powered, shoots a two-block jet of fire out of one face on a timed beat, hurting mobs and players in front of it and setting them on fire. Crafted with a blaze rod; a sibling of the Spike Trap. Starstone is the mod/material brand.
