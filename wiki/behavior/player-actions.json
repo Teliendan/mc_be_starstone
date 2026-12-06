@@ -185,7 +185,7 @@
     ],
     "featureId": "starstone:conduit_elbow",
     "id": "starstone:conduit_elbow/use",
-    "text": "A solid block that carries power around a corner: like a Starstone Conduit, but its two round ends sit on two neighbouring faces, so a line can rise out of a floor into the floor itself or turn inside a wall. One end goes into the block you click. The other points toward the edge of that face you click closest to: click near the top of a wall face to turn it upward, or near the far edge of a floor block to send it forward. While you hold it, a short line of glowing dots on the block you aim at marks that edge. Only the two round ends connect: mount a part on one, run a cable into it, or join it to the end of a Starstone Conduit or another elbow. Its other faces never connect. To change its direction, break it and place it again."
+    "text": "A solid block that carries power around a corner: like a Starstone Conduit, but its two round ends sit on two neighbouring faces, so a line can run under a floor and come up through it, or turn a corner inside a wall. One end goes into the block you click. The other points toward the edge of that face you click closest to: click near the top of a wall face to turn it upward, or near the far edge of a floor block to send it forward. While you hold it, a short line of glowing dots on the block you aim at marks that edge. Only the two round ends connect: mount a part on one, run a cable into it, or join it to the end of a Starstone Conduit or another elbow. Its other faces never connect. To change its direction, break it and place it again."
   },
   {
     "evidence": [
@@ -216,7 +216,7 @@
     ],
     "featureId": "starstone:generator",
     "id": "starstone:generator/use",
-    "text": "A power source that needs no fuel. A new generator starts switched on; use it to switch it off and on. Redstone switches it too, like a copper bulb: each new redstone signal flips it, so one button press turns it off and the next turns it on again, and a lever flips it each time you switch the lever on. Placing it next to a redstone signal that is already on does not flip it. Cables and parts touching any of its six faces connect to it, and so do parts around its outside edges, such as a cable on the side of the block it stands on. While it is on, its whole network has power. The player who switches a generator on by hand, or places it, gets the experience from mobs killed by Spike Traps on its network; a generator switched on by redstone counts for nobody."
+    "text": "A power source that needs no fuel. A new generator starts switched on; use it to switch it off and on. Redstone switches it too, like a copper bulb: each new redstone signal flips it, so one button press turns it off and the next turns it on again, and a lever flips it each time you switch the lever on. Placing it next to a redstone signal that is already on does not flip it. Cables and parts touching any of its six faces connect to it, and so do parts around its outside edges, such as a cable on the side of the block it stands on. While it is on, its whole network has power. The player who switches a generator on by hand, or places it, gets the experience from mobs killed by Spike Traps and Flame Jets on its network; a generator switched on by redstone counts for nobody."
   },
   {
     "evidence": [
@@ -852,7 +852,7 @@
     ],
     "featureId": "starstone:hardlight_panel",
     "id": "starstone:hardlight_panel/use",
-    "text": "A thin glowing field, 3 pixels thick, that sits against the side of its block space nearest to you. While powered it is solid, glows at light level {{starstone:hardlight_panel/powered-light}} and stops arrows, items and mobs; while unpowered it is faint and everything passes through it. It has no switch: it follows its power. Light passes through it whether it is powered or not."
+    "text": "A glowing wall that is solid while powered and open when the power is off. Powered, it glows at light level {{starstone:hardlight_panel/powered-light}} and stops players, mobs, arrows and items; a mob or player standing in it when it switches on is pushed out unharmed. Unpowered, it is faint and everything passes through it. It is a thin panel that sits against the side of its block space nearest to you when you place it. It has no switch: it follows its power. Light passes through it whether it is powered or not."
   },
   {
     "evidence": [

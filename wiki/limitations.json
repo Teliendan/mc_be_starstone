@@ -181,6 +181,6 @@
     ],
     "featureId": "starstone:hologram_pedestal",
     "id": "starstone:hologram_pedestal/hand-held",
-    "text": "Long items such as the spear can reach past the pedestal's space above and below. The crossbow is shown lying flat. Every item turns to face the player looking at it rather than spinning."
+    "text": "Long items such as the spear can reach past the pedestal's space above and below. The crossbow is shown lying flat."
   }
 ]
