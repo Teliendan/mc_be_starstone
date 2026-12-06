@@ -405,7 +405,7 @@
     ],
     "featureId": "starstone:ore",
     "id": "starstone:ore/use",
-    "text": "Mine it with an iron, diamond or netherite pickaxe for Starstone Dust; Fortune gives more. Silk Touch keeps the ore block, which you can smelt into dust later. It glows faintly, which helps you spot it underground."
+    "text": "Mine it with an iron, diamond or netherite pickaxe for Starstone Dust and 1 to 5 experience; Fortune gives more dust. Silk Touch keeps the ore block, with no experience,, which you can smelt into dust later. It glows faintly, which helps you spot it underground."
   },
   {
     "evidence": [
