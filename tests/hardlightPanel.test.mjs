@@ -101,11 +101,14 @@ assert.ok(CORE_ELECTRICAL_IDS.includes(HARDLIGHT_PANEL_ID), 'breaks and rebuilds
         'lothlorien:elven_lantern', 'minecraft:torch', 'minecraft:redstone_torch', 'minecraft:soul_lantern', 'minecraft:lantern',
         'minecraft:oak_sign', 'minecraft:oak_hanging_sign', 'minecraft:banner', 'minecraft:redstone', 'minecraft:string',
         'minecraft:lever', 'minecraft:ladder', 'minecraft:frame', 'minecraft:rail', 'minecraft:golden_rail',
-        'minecraft:stone_pressure_plate', 'minecraft:white_carpet', 'minecraft:candle', 'minecraft:oak_door', 'minecraft:vine'])
+        'minecraft:stone_pressure_plate', 'minecraft:white_carpet', 'minecraft:candle', 'minecraft:oak_door', 'minecraft:vine',
+        'minecraft:icicle', 'minecraft:ice_crystal', 'minecraft:amethyst_cluster', 'minecraft:small_amethyst_bud',
+        'minecraft:large_amethyst_bud', 'minecraft:pointed_dripstone', 'minecraft:sulfur_spike', 'minecraft:sign',
+        'minecraft:bell', 'minecraft:tube_coral_fan', 'minecraft:zombie_head', 'minecraft:skeleton_skull'])
         assert.equal(refusesPlacementOn(panel, item(id)), true, `${id} is refused on a panel`);
     for (const id of ['starstone:hardlight_panel', 'minecraft:stone', 'minecraft:glass', 'minecraft:sea_lantern',
         'minecraft:redstone_block', 'minecraft:redstone_lamp', 'minecraft:oak_planks', 'minecraft:oak_stairs',
-        'minecraft:oak_fence', 'minecraft:torchflower_seeds', 'lothlorien:mallorn_planks', 'minecraft:diamond_sword'])
+        'minecraft:oak_fence', 'minecraft:torchflower_seeds', 'minecraft:amethyst_block', 'minecraft:dripstone_block', 'minecraft:sulfur', 'lothlorien:mallorn_planks', 'minecraft:diamond_sword'])
         assert.equal(refusesPlacementOn(panel, item(id)), false, `${id} is left alone`);
     assert.equal(refusesPlacementOn(panel, undefined), false, 'empty hand');
     assert.equal(refusesPlacementOn({ typeId: 'minecraft:stone' }, item('minecraft:stone_button')), false, 'other blocks untouched');

@@ -13,8 +13,10 @@ import { panelFeederChanged } from "./networkController.js";
 // Held items whose block needs support from the face it is placed against: vanilla families and the Lothlorien
 // mounted blocks. Item ids, not block ids (signs, banners, redstone dust and string place blocks of other ids).
 const NEEDS_SUPPORT = new RegExp([
-    '^minecraft:(redstone|string|frame|glow_frame|ladder|lever|rail|repeater|comparator|tripwire_hook|vine|glow_lichen|sculk_vein)$',
-    '_button$', 'torch$', '_sign$', 'banner$', '_rail$', 'pressure_plate$', 'carpet$', 'candle$', '_door$',
+    '^minecraft:(redstone|string|frame|glow_frame|ladder|lever|rail|repeater|comparator|tripwire_hook|vine|glow_lichen|sculk_vein|sign|bell|skull|dragon_head)$',
+    // Face-attached growths (icicles, ice crystals, amethyst buds, dripstone, sulfur spikes) and wall-mounted fans and heads.
+    '^minecraft:(icicle|ice_crystal|amethyst_cluster|small_amethyst_bud|medium_amethyst_bud|large_amethyst_bud|pointed_dripstone|sulfur_spike)$',
+    '_coral_fan$', '_head$', '_skull$', '_button$', 'torch$', '_sign$', 'banner$', '_rail$', 'pressure_plate$', 'carpet$', 'candle$', '_door$',
     '^minecraft:(soul_|copper_|exposed_copper_|weathered_copper_|oxidized_copper_|waxed_[a-z_]*)?lantern$',
     '^lothlorien:(deer_antler|elven_chandelier|elven_lantern|elven_lantern_heartwood|elven_rope|firefly_jar|chrysalis)$'
 ].join('|'));
@@ -22,7 +24,9 @@ const NEEDS_SUPPORT = new RegExp([
 // A click on a panel with an item whose block needs support is refused, as a torch is. Reason: `support: stair`
 // without stair states gives no support on other blocks, but with the panel's facing_direction state buttons and
 // Lothlorien antlers still attached (owner in game 2026-12-02, Bedrock 1.26.65). Full blocks and other panels place
-// against a panel as against any block (owner decision 2026-12-03).
+// against a panel as against any block (owner decision 2026-12-03). The list is kept and extended with the 1.26.70
+// face-attached items (owner 2026-12-10: a `minecraft:block_face` placement probe was rejected because the panel then
+// places against the clicked face instead of the near-edge placement the owner is used to).
 export function refusesPlacementOn(block, itemStack) {
     if (block?.typeId !== HARDLIGHT_PANEL_ID || !itemStack) return false;
     return NEEDS_SUPPORT.test(itemStack.typeId);
