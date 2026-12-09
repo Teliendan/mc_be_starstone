@@ -13,10 +13,11 @@ import { panelFeederChanged } from "./networkController.js";
 // Held items whose block needs support from the face it is placed against: vanilla families and the Lothlorien
 // mounted blocks. Item ids, not block ids (signs, banners, redstone dust and string place blocks of other ids).
 const NEEDS_SUPPORT = new RegExp([
-    '^minecraft:(redstone|string|frame|glow_frame|ladder|lever|rail|repeater|comparator|tripwire_hook|vine|glow_lichen|sculk_vein|sign|bell|skull|dragon_head)$',
-    // Face-attached growths (icicles, ice crystals, amethyst buds, dripstone, sulfur spikes) and wall-mounted fans and heads.
+    '^minecraft:(redstone|string|frame|glow_frame|ladder|lever|rail|repeater|comparator|tripwire_hook|vine|glow_lichen|sculk_vein|sign|bell)$',
+    // Face-attached growths (icicles, ice crystals, amethyst buds, dripstone, sulfur spikes) and coral fans. Mob heads stay
+    // allowed: in vanilla a head needs no support (it stays when its block is removed).
     '^minecraft:(icicle|ice_crystal|amethyst_cluster|small_amethyst_bud|medium_amethyst_bud|large_amethyst_bud|pointed_dripstone|sulfur_spike)$',
-    '_coral_fan$', '_head$', '_skull$', '_button$', 'torch$', '_sign$', 'banner$', '_rail$', 'pressure_plate$', 'carpet$', 'candle$', '_door$',
+    '_coral_fan$', '_button$', 'torch$', '_sign$', 'banner$', '_rail$', 'pressure_plate$', 'carpet$', 'candle$', '_door$',
     '^minecraft:(soul_|copper_|exposed_copper_|weathered_copper_|oxidized_copper_|waxed_[a-z_]*)?lantern$',
     '^lothlorien:(deer_antler|elven_chandelier|elven_lantern|elven_lantern_heartwood|elven_rope|firefly_jar|chrysalis)$'
 ].join('|'));
