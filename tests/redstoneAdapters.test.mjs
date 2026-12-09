@@ -109,7 +109,7 @@ const base=output.components['minecraft:redstone_producer'];
 const on=output.permutations.find(p=>p.components['minecraft:redstone_producer']).components['minecraft:redstone_producer'];
 for(const [component,power] of [[base,0],[on,15]])assert.deepEqual(component,{power,connected_faces:['down','up','north','south','west','east'],strongly_powered_face:'down',transform_relative:true});
 const input=JSON.parse(fs.readFileSync('starstone_bp/blocks/redstone_input.json','utf8'));
-assert.equal(input.format_version,'1.26.0');
+assert.equal(input.format_version,'1.26.70');
 assert.deepEqual(input['minecraft:block'].components['minecraft:redstone_consumer'],{min_power:0,propagates_power:false});
 assert.ok(input['minecraft:block'].components['minecraft:liquid_detection'].detection_rules.every(r=>r.use_liquid_clipping===true));
 console.log('native inputs: six mounts, dispatched pulse phases, analog dedup, source ownership, initial read and bounded work passed');

@@ -1,5 +1,5 @@
 {
-  "format_version": "1.26.50",
+  "format_version": "1.26.70",
   "minecraft:block": {
     "description": {
       "identifier": "starstone:hardlight_panel",
@@ -30,7 +30,7 @@
         "explosion_resistance": 6
       },
       "minecraft:destructible_by_mining": {
-        "seconds_to_destroy": 5
+        "base_time_to_destroy": 5
       },
       "minecraft:liquid_detection": {
         "detection_rules": [
@@ -106,18 +106,20 @@
             "culling": "starstone:culling.hardlight_panel_up",
             "culling_layer": "starstone:culling_layer.hardlight_panel_up"
           },
-          "minecraft:collision_box": {
-            "origin": [
-              -8,
-              13,
-              -8
-            ],
-            "size": [
-              16,
-              3,
-              16
-            ]
-          },
+          "minecraft:collision_box": [
+            {
+              "min": [
+                0,
+                13,
+                0
+              ],
+              "max": [
+                16,
+                16,
+                16
+              ]
+            }
+          ],
           "minecraft:selection_box": {
             "origin": [
               -8,
@@ -234,18 +236,20 @@
             "culling": "starstone:culling.hardlight_panel_down",
             "culling_layer": "starstone:culling_layer.hardlight_panel_down"
           },
-          "minecraft:collision_box": {
-            "origin": [
-              -8,
-              0,
-              -8
-            ],
-            "size": [
-              16,
-              3,
-              16
-            ]
-          },
+          "minecraft:collision_box": [
+            {
+              "min": [
+                0,
+                0,
+                0
+              ],
+              "max": [
+                16,
+                3,
+                16
+              ]
+            }
+          ],
           "minecraft:selection_box": {
             "origin": [
               -8,
@@ -362,18 +366,20 @@
             "culling": "starstone:culling.hardlight_panel_south",
             "culling_layer": "starstone:culling_layer.hardlight_panel_south"
           },
-          "minecraft:collision_box": {
-            "origin": [
-              -8,
-              0,
-              5
-            ],
-            "size": [
-              16,
-              16,
-              3
-            ]
-          },
+          "minecraft:collision_box": [
+            {
+              "min": [
+                0,
+                0,
+                13
+              ],
+              "max": [
+                16,
+                16,
+                16
+              ]
+            }
+          ],
           "minecraft:selection_box": {
             "origin": [
               -8,
@@ -490,18 +496,20 @@
             "culling": "starstone:culling.hardlight_panel_north",
             "culling_layer": "starstone:culling_layer.hardlight_panel_north"
           },
-          "minecraft:collision_box": {
-            "origin": [
-              -8,
-              0,
-              -8
-            ],
-            "size": [
-              16,
-              16,
-              3
-            ]
-          },
+          "minecraft:collision_box": [
+            {
+              "min": [
+                0,
+                0,
+                0
+              ],
+              "max": [
+                16,
+                16,
+                3
+              ]
+            }
+          ],
           "minecraft:selection_box": {
             "origin": [
               -8,
@@ -618,18 +626,20 @@
             "culling": "starstone:culling.hardlight_panel_east",
             "culling_layer": "starstone:culling_layer.hardlight_panel_east"
           },
-          "minecraft:collision_box": {
-            "origin": [
-              -8,
-              0,
-              -8
-            ],
-            "size": [
-              3,
-              16,
-              16
-            ]
-          },
+          "minecraft:collision_box": [
+            {
+              "min": [
+                13,
+                0,
+                0
+              ],
+              "max": [
+                16,
+                16,
+                16
+              ]
+            }
+          ],
           "minecraft:selection_box": {
             "origin": [
               -8,
@@ -746,18 +756,20 @@
             "culling": "starstone:culling.hardlight_panel_west",
             "culling_layer": "starstone:culling_layer.hardlight_panel_west"
           },
-          "minecraft:collision_box": {
-            "origin": [
-              5,
-              0,
-              -8
-            ],
-            "size": [
-              3,
-              16,
-              16
-            ]
-          },
+          "minecraft:collision_box": [
+            {
+              "min": [
+                0,
+                0,
+                0
+              ],
+              "max": [
+                3,
+                16,
+                16
+              ]
+            }
+          ],
           "minecraft:selection_box": {
             "origin": [
               5,

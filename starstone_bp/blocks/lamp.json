@@ -1,168 +1,182 @@
 {
-    "format_version": "1.21.120",
-    "minecraft:block": {
-        "description": {
-            "identifier": "starstone:lamp",
-            "menu_category": {
-                "category": "items",
-                "group": "starstone:itemGroup.name.devices"
-            },
-            "traits": {
-                "minecraft:placement_position": {
-                    "enabled_states": [
-                        "minecraft:block_face"
-                    ]
-                }
-            },
-            "states": {
-                "starstone:powered": [
-                    false,
-                    true
-                ]
-            }
-        },
-        "components": {
-            "minecraft:flammable": false,
-            "minecraft:destructible_by_explosion": {"explosion_resistance": 0.3},
-            "minecraft:liquid_detection": {"detection_rules": [{"liquid_type": "water", "can_contain_liquid": true, "on_liquid_touches": "no_reaction", "stops_liquid_flowing_from_direction": []}]},
-            "starstone:piston_support": {},
-          "minecraft:light_dampening": 0,
-            "starstone:surface": {},
-            "minecraft:selection_box": {
-                "origin": [
-                    -8,
-                    0,
-                    -8
-                ],
-                "size": [
-                    16,
-                    2,
-                    16
-                ]
-            },
-            "minecraft:collision_box": {
-                "origin": [
-                    -8,
-                    0,
-                    -8
-                ],
-                "size": [
-                    16,
-                    2,
-                    16
-                ]
-            },
-            "minecraft:map_color": [
-                30,
-                40,
-                60
-            ],
-            "minecraft:destructible_by_mining": {
-              "seconds_to_destroy": 0.3
-            },
-            "minecraft:loot": "loot_tables/blocks/lamp.json",
-            "minecraft:geometry": {
-                "identifier": "geometry.starstone_surface_device"
-            },
-            "minecraft:material_instances": {
-                "*": {
-                    "texture": "starstone:lamp_off",
-                    "render_method": "alpha_test",
-                    "face_dimming": false,
-                    "ambient_occlusion": false
-                }
-            },
-            "minecraft:movable": {
-                "movement_type": "popped"
-            }
-        },
-        "permutations": [
-            {
-                "condition": "query.block_state('minecraft:block_face') == 'up'",
-                "components": {
-                    "minecraft:transformation": {
-                        "rotation": [
-                            0,
-                            0,
-                            0
-                        ]
-                    }
-                }
-            },
-            {
-                "condition": "query.block_state('minecraft:block_face') == 'down'",
-                "components": {
-                    "minecraft:transformation": {
-                        "rotation": [
-                            180,
-                            0,
-                            0
-                        ]
-                    }
-                }
-            },
-            {
-                "condition": "query.block_state('minecraft:block_face') == 'south'",
-                "components": {
-                    "minecraft:transformation": {
-                        "rotation": [
-                            90,
-                            0,
-                            0
-                        ]
-                    }
-                }
-            },
-            {
-                "condition": "query.block_state('minecraft:block_face') == 'north'",
-                "components": {
-                    "minecraft:transformation": {
-                        "rotation": [
-                            90,
-                            180,
-                            0
-                        ]
-                    }
-                }
-            },
-            {
-                "condition": "query.block_state('minecraft:block_face') == 'east'",
-                "components": {
-                    "minecraft:transformation": {
-                        "rotation": [
-                            90,
-                            90,
-                            0
-                        ]
-                    }
-                }
-            },
-            {
-                "condition": "query.block_state('minecraft:block_face') == 'west'",
-                "components": {
-                    "minecraft:transformation": {
-                        "rotation": [
-                            90,
-                            -90,
-                            0
-                        ]
-                    }
-                }
-            },
-            {
-                "condition": "query.block_state('starstone:powered') == true",
-                "components": {
-                    "minecraft:material_instances": {
-                        "*": {
-                            "texture": "starstone:lamp_on",
-                            "render_method": "alpha_test",
-                            "face_dimming": false,
-                            "ambient_occlusion": false
-                        }
-                    },
-                    "minecraft:light_emission": 15
-                }
-            }
+  "format_version": "1.26.70",
+  "minecraft:block": {
+    "description": {
+      "identifier": "starstone:lamp",
+      "menu_category": {
+        "category": "items",
+        "group": "starstone:itemGroup.name.devices"
+      },
+      "traits": {
+        "minecraft:placement_position": {
+          "enabled_states": [
+            "minecraft:block_face"
+          ]
+        }
+      },
+      "states": {
+        "starstone:powered": [
+          false,
+          true
         ]
-    }
+      }
+    },
+    "components": {
+      "minecraft:flammable": false,
+      "minecraft:destructible_by_explosion": {
+        "explosion_resistance": 0.3
+      },
+      "minecraft:liquid_detection": {
+        "detection_rules": [
+          {
+            "liquid_type": "water",
+            "can_contain_liquid": true,
+            "on_liquid_touches": "no_reaction",
+            "stops_liquid_flowing_from_direction": [],
+            "use_liquid_clipping": true
+          }
+        ]
+      },
+      "starstone:piston_support": {},
+      "minecraft:light_dampening": 0,
+      "starstone:surface": {},
+      "minecraft:selection_box": {
+        "origin": [
+          -8,
+          0,
+          -8
+        ],
+        "size": [
+          16,
+          2,
+          16
+        ]
+      },
+      "minecraft:collision_box": [
+        {
+          "min": [
+            0,
+            0,
+            0
+          ],
+          "max": [
+            16,
+            2,
+            16
+          ]
+        }
+      ],
+      "minecraft:map_color": [
+        30,
+        40,
+        60
+      ],
+      "minecraft:destructible_by_mining": {
+        "base_time_to_destroy": 0.3
+      },
+      "minecraft:loot": "loot_tables/blocks/lamp.json",
+      "minecraft:geometry": {
+        "identifier": "geometry.starstone_surface_device"
+      },
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "starstone:lamp_off",
+          "render_method": "alpha_test",
+          "face_dimming": false,
+          "ambient_occlusion": 0.0
+        }
+      },
+      "minecraft:movable": {
+        "movement_type": "popped"
+      }
+    },
+    "permutations": [
+      {
+        "condition": "query.block_state('minecraft:block_face') == 'up'",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "condition": "query.block_state('minecraft:block_face') == 'down'",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              180,
+              0,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "condition": "query.block_state('minecraft:block_face') == 'south'",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              90,
+              0,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "condition": "query.block_state('minecraft:block_face') == 'north'",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              90,
+              180,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "condition": "query.block_state('minecraft:block_face') == 'east'",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              90,
+              90,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "condition": "query.block_state('minecraft:block_face') == 'west'",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              90,
+              -90,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "condition": "query.block_state('starstone:powered') == true",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "starstone:lamp_on",
+              "render_method": "alpha_test",
+              "face_dimming": false,
+              "ambient_occlusion": 0.0
+            }
+          },
+          "minecraft:light_emission": 15
+        }
+      }
+    ]
+  }
 }

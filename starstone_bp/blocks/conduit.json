@@ -1,5 +1,5 @@
 {
-    "format_version": "1.26.50",
+    "format_version": "1.26.70",
     "minecraft:block": {
         "description": {
             "identifier": "starstone:conduit",
@@ -50,7 +50,7 @@
                 60
             ],
             "minecraft:destructible_by_mining": {
-                "seconds_to_destroy": 5
+                "base_time_to_destroy": 5
             },
             "minecraft:loot": "loot_tables/blocks/conduit.json",
             "minecraft:geometry": {

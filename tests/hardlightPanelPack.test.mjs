@@ -23,6 +23,8 @@ const sideOf = ({ origin: [x, y, z], size: [sx, sy, sz] }) =>
     sx === 3 ? (x === 5 ? 'west' : x === -8 ? 'east' : '?') :
     sy === 3 ? (y === 0 ? 'down' : y === 13 ? 'up' : '?') :
     sz === 3 ? (z === -8 ? 'north' : z === 5 ? 'south' : '?') : '?';
+// min/max collision (format 1.26.70) back to origin/size: the engine's formula inverted (block_format.to_origin_size).
+const toOriginSize = ({ min, max }) => ({ origin: [8 - max[0], min[1], min[2] - 8], size: [max[0] - min[0], max[1] - min[1], max[2] - min[2]] });
 const sameBox = (box, cube) => box && JSON.stringify(box.origin) === JSON.stringify(cube.origin) && JSON.stringify(box.size) === JSON.stringify(cube.size);
 
 assert.equal(block.permutations.length, 12);
@@ -36,7 +38,10 @@ for (const { condition, components: c } of block.permutations) {
     assert.ok(cube, `${condition}: geometry exists`);
     assert.equal(sideOf(cube), OPP[facing], `${facing}: the sheet lies on the near side (opposite the facing)`);
     assert.ok(sameBox(c['minecraft:selection_box'], cube), `${facing}: selection box is the geometry cube`);
-    if (on) assert.ok(sameBox(c['minecraft:collision_box'], cube), `${facing}: collision is the geometry cube`);
+    if (on) {
+        assert.equal(c['minecraft:collision_box'].length, 1);
+        assert.ok(sameBox(toOriginSize(c['minecraft:collision_box'][0]), cube), `${facing}: collision is the geometry cube`);
+    }
     else assert.equal(c['minecraft:collision_box'], false, `${facing}: off has no collision`);
     assert.equal(c['minecraft:geometry'].culling_layer, `starstone:culling_layer.hardlight_panel_${OPP[facing]}`);
     assert.equal(c['minecraft:geometry'].culling, `starstone:culling.hardlight_panel_${OPP[facing]}`);
@@ -83,7 +88,7 @@ assert.deepEqual(base[ID], {}, 'the custom component sits in the base only');
 assert.deepEqual(Object.keys(base).filter(k => !k.startsWith('minecraft:')), [ID]);
 assert.deepEqual(base['minecraft:tags'], ['minecraft:is_pickaxe_item_destructible']);
 assert.equal(base['minecraft:destructible_by_explosion'].explosion_resistance, 6);
-assert.equal(base['minecraft:destructible_by_mining'].seconds_to_destroy, 5);
+assert.equal(base['minecraft:destructible_by_mining'].base_time_to_destroy, 5);
 assert.equal(base['minecraft:flammable'], false);
 assert.equal(base['minecraft:loot'], 'loot_tables/blocks/hardlight_panel.json');
 

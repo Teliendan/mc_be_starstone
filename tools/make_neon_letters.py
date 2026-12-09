@@ -22,6 +22,8 @@ MOD = Path(__file__).resolve().parents[1]
 WORKSPACE = MOD.parents[1]
 sys.path.insert(0, str(WORKSPACE / "tools"))
 sys.path.insert(0, str(WORKSPACE / "tools" / "formats"))
+sys.path.insert(0, str(WORKSPACE / ".claude" / "skills" / "bedrock-blocks" / "scripts"))
+import block_format  # noqa: E402
 from localization import revision  # noqa: E402
 from json_files import write_json  # noqa: E402  (the one JSON writer)
 
@@ -393,16 +395,16 @@ def block_json(ident, key, colors, hidden):
             permutations.append({"condition": test, "components": comps})
     category = {"category": "none"} if hidden else {"category": "items", "group": GROUP}
     return {
-        "format_version": "1.26.50",
+        "format_version": block_format.CURRENT_FORMAT,
         "minecraft:block": {
             "description": {"identifier": ident, "menu_category": category, "states": states},
             "components": {
                 "minecraft:geometry": f"geometry.starstone_neon_{key}",
                 "minecraft:material_instances": material(colors[0], False),
                 "minecraft:selection_box": {"origin": [-8, 0, -8], "size": [16, 2, 16]},
-                "minecraft:collision_box": {"origin": [-8, 0, -8], "size": [16, 2, 16]},
+                "minecraft:collision_box": block_format.collision([([-8, 0, -8], [16, 2, 16])], block_format.CURRENT_FORMAT),
                 "minecraft:light_dampening": 0,
-                "minecraft:destructible_by_mining": {"seconds_to_destroy": 0.3},
+                "minecraft:destructible_by_mining": block_format.mining(0.3, block_format.CURRENT_FORMAT),
                 "minecraft:destructible_by_explosion": {"explosion_resistance": 0.3},
                 "minecraft:flammable": False,
                 "minecraft:liquid_detection": {"detection_rules": [{
@@ -450,7 +452,7 @@ def write_bp():
         write(BP / "loot_tables" / "blocks" / "neon" / f"{key}.json", {"pools": [
             {"rolls": 1, "entries": [{"type": "item", "name": plain}]}]})
         write(BP / "items" / "neon" / f"{key}.json", {
-            "format_version": "1.21.120",
+            "format_version": block_format.CURRENT_FORMAT,
             "minecraft:item": {
                 "description": {"identifier": plain, "menu_category": {"category": "items", "group": GROUP}},
                 "components": {

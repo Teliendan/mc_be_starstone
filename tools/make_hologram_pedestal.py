@@ -20,6 +20,8 @@ ROOT = MOD.parents[1]
 sys.path.insert(0, str(ROOT / "tools" / "formats"))
 sys.path.insert(0, str(ROOT / "tools" / "render"))
 sys.path.insert(0, str(MOD / "tools"))
+sys.path.insert(0, str(ROOT / ".claude" / "skills" / "bedrock-blocks" / "scripts"))
+import block_format  # noqa: E402
 from json_files import dumps  # noqa: E402  (the one JSON writer)
 import starstone_art as art  # noqa: E402
 BP = MOD / "starstone_bp"
@@ -115,11 +117,11 @@ def block_file():
     components = {
         "minecraft:geometry": GEO_BLOCK,
         "minecraft:material_instances": materials(off_top),
-        "minecraft:collision_box": {"origin": [-7, 0, -7], "size": COLLISION_SIZE},
+        "minecraft:collision_box": block_format.collision([([-7, 0, -7], COLLISION_SIZE)], block_format.CURRENT_FORMAT),
         "minecraft:selection_box": {"origin": [-7, 0, -7], "size": DECISIONS["selection_size"]},
         "minecraft:light_dampening": 0,
         "minecraft:light_emission": 0,
-        "minecraft:destructible_by_mining": {"seconds_to_destroy": 0.3},
+        "minecraft:destructible_by_mining": block_format.mining(0.3, block_format.CURRENT_FORMAT),
         "minecraft:destructible_by_explosion": {"explosion_resistance": 0.3},
         "minecraft:movable": {"movement_type": "immovable"},
         "minecraft:flammable": False,
@@ -148,7 +150,7 @@ def block_file():
             "components": {"minecraft:material_instances": materials("top_on", LIGHT_FACE[s % 4], "magenta" if s < 4 else "yellow")},
         })
     return {
-        "format_version": "1.26.50",
+        "format_version": block_format.CURRENT_FORMAT,
         "minecraft:block": {
             "description": {
                 "identifier": ID,
@@ -163,7 +165,7 @@ def block_file():
 
 
 def item_file():
-    return {"format_version": "1.21.120", "minecraft:item": {
+    return {"format_version": block_format.CURRENT_FORMAT, "minecraft:item": {
         "description": {"identifier": ID, "menu_category": {"category": "items", "group": "starstone:itemGroup.name.devices"}},
         "components": {"minecraft:icon": ICON, "minecraft:display_name": {"value": f"tile.{ID}.name"},
                        "minecraft:block_placer": {"block": ID, "replace_block_item": True}}}}
@@ -191,7 +193,7 @@ def entity_bp():
         "starstone:style": {"type": "int", "range": [0, 7], "default": 1, "client_sync": True},
     }
     return {
-        "format_version": "1.26.50",
+        "format_version": block_format.CURRENT_FORMAT,
         "minecraft:entity": {
             "description": {"identifier": DISPLAY_ID, "is_spawnable": False, "is_summonable": True, "properties": props},
             "components": {

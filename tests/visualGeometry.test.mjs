@@ -143,7 +143,8 @@ for (const file of ['redstone_input.json', 'redstone_output.json']) {
   const block = readJson(bp, 'blocks', file)['minecraft:block'];
   assert.deepEqual(block.description.states['starstone:powered'], [false, true], `${file} preserves its powered state`);
   assert.equal(block.components['minecraft:selection_box'].size[1], 3, `${file} selection matches adapter height`);
-  assert.equal(block.components['minecraft:collision_box'].size[1], 3, `${file} collision matches adapter height`);
+  const [collision] = block.components['minecraft:collision_box'];
+  assert.equal(collision.max[1] - collision.min[1], 3, `${file} collision matches adapter height`);
 }
 
 const output = readJson(bp, 'blocks', 'redstone_output.json')['minecraft:block'];

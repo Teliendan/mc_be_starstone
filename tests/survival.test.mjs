@@ -30,7 +30,7 @@ assert.equal(ore.components['minecraft:geometry'], 'minecraft:geometry.full_bloc
 assert.equal(ore.components['minecraft:loot'], 'loot_tables/blocks/ore.json');
 assert.equal(ore.components['minecraft:material_instances']['*'].texture, 'starstone:ore');
 const mining = ore.components['minecraft:destructible_by_mining'];
-assert.equal(mining.seconds_to_destroy, 3);
+assert.equal(mining.base_time_to_destroy, 3);
 assert.equal(mining.item_specific_speeds, undefined,
   'native pickaxe effectiveness replaces the old hand-tuned tier times');
 assert.ok(ore.components['minecraft:tags'].includes('minecraft:is_pickaxe_item_destructible'));

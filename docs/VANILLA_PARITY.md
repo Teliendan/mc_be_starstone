@@ -9,7 +9,7 @@ study, probe notes): git `08a2e65` and earlier. Counterparts: redstone ore, lamp
 - Separate **binary** electrical network, six-face mounting, bridge lanes, axial conduits,
   growing inner corners, manual generator; adapters convert native redstone to/from 0/15.
   A redstone-block material profile does not make generator/conduit a native redstone source.
-- **Input** (`redstone_input.json`, format 1.26.0, `redstone_consumer {min_power:0,
+- **Input** (`redstone_input.json`, format 1.26.70, `redstone_consumer {min_power:0,
   propagates_power:false}`, explicit `use_liquid_clipping:true`): the `starstone:surface`
   `onRedstoneUpdate` hook commits `powerLevel > 0` synchronously. Callbacks are the only
   power authority; deduplication is against committed state, not `previousPowerLevel`
@@ -235,8 +235,9 @@ fixes repeaters/comparators disrupting flow during power switches (MCPE-157055).
 [Component docs](https://learn.microsoft.com/en-us/minecraft/creator/reference/content/blockreference/examples/blockcomponents/minecraftblock_liquid_detection?view=minecraft-bedrock-stable)
 document containment and incoming flow separately.
 
-Blocks retain format 1.21.120, so liquid clipping uses the pre-1.26 default true.
-Do not insert the newer clipping field without a deliberate format migration. Thin
+Blocks moved to format 1.26.70 on 2026-12-10 (documented, not checked in game): the six waterloggable blocks that
+were at 1.21.120 now carry an explicit `use_liquid_clipping: true`, the pre-1.26 default they had before, so behaviour is
+kept. Do not drop the field again. Thin
 non-colliding shapes need rendering checks; Lothlorien's newer-format unclipped rule
 is not a universal recipe.
 

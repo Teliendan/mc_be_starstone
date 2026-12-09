@@ -7,7 +7,7 @@
       },
       {
         "path": "docs/VANILLA_PARITY.md",
-        "sha256": "41a57c15e8c45f42a0b01331cfc9cf4cde0fff7c39e00ae5dd9c05b2f71d57cd"
+        "sha256": "9be88222427a282f0db882ac0474536b81dccbcf50bdc2a412cc02f255560ffe"
       },
       {
         "path": "starstone_bp/scripts/blockKeys.js",
@@ -150,11 +150,11 @@
       },
       {
         "path": "docs/VANILLA_PARITY.md",
-        "sha256": "41a57c15e8c45f42a0b01331cfc9cf4cde0fff7c39e00ae5dd9c05b2f71d57cd"
+        "sha256": "9be88222427a282f0db882ac0474536b81dccbcf50bdc2a412cc02f255560ffe"
       },
       {
         "path": "starstone_bp/blocks/ore.json",
-        "sha256": "71b3658e970603963da8778d43f47d5c4ff4907209948ab858f920eb31a2d62b"
+        "sha256": "82304b8d36d8058f62675d8c619c6ea571217611a118b1369f191888096bc8c6"
       }
     ],
     "featureId": "starstone:ore",

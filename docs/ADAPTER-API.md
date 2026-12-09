@@ -1,7 +1,7 @@
 # Redstone adapter API and behavior
 
-Owner-approved native input, 2026-10-21. Bedrock1.26.52; written against server API 2.8.0 (the manifest now uses 2.11.0).
-Input block format1.26.0; output format1.21.120. No experimental features.
+Owner-approved native input, 2026-10-21. Bedrock1.26.52; written against server API 2.8.0 (the manifest now uses 2.12.0, Bedrock 1.26.70).
+Input and output block format 1.26.70 (moved 2026-12-10 from 1.26.0 and 1.21.120), both with explicit `use_liquid_clipping:true`. No experimental features.
 
 ## Output
 

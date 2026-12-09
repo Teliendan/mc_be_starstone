@@ -11,9 +11,13 @@ Design: docs/DESIGN.md "Timed devices and the Spike Trap", "Flame Jet".
 """
 import json
 import random
+import sys
 from pathlib import Path
 
 from PIL import Image
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[3] / '.claude' / 'skills' / 'bedrock-blocks' / 'scripts'))
+import block_format  # noqa: E402
 
 MOD = Path(__file__).resolve().parents[1]
 BP, RP = MOD / 'starstone_bp', MOD / 'starstone_rp'
@@ -82,7 +86,7 @@ def trap_block(block_id, casing, face_texture, back):
         },
     })
     return {
-        'format_version': '1.26.50',
+        'format_version': block_format.CURRENT_FORMAT,
         'minecraft:block': {
             'description': {
                 'identifier': block_id,
@@ -94,7 +98,7 @@ def trap_block(block_id, casing, face_texture, back):
                 'minecraft:tags': ['minecraft:is_pickaxe_item_destructible'],
                 'minecraft:flammable': False,
                 'minecraft:destructible_by_explosion': {'explosion_resistance': 6},
-                'minecraft:destructible_by_mining': {'seconds_to_destroy': 5},
+                'minecraft:destructible_by_mining': block_format.mining(5, block_format.CURRENT_FORMAT),
                 'minecraft:liquid_detection': {'detection_rules': [
                     {'liquid_type': 'water', 'can_contain_liquid': False, 'on_liquid_touches': 'blocking'}]},
                 'minecraft:map_color': [30, 40, 60],
@@ -133,7 +137,7 @@ def flame_jet():
 
 def display_entity():
     return {
-        'format_version': '1.26.50',
+        'format_version': block_format.CURRENT_FORMAT,
         'minecraft:entity': {
             'description': {
                 'identifier': DISPLAY_ID,

@@ -1,13 +1,18 @@
 {
-  "format_version": "1.21.120",
+  "format_version": "1.26.70",
   "minecraft:item": {
     "description": {
       "identifier": "starstone:redstone_input",
-      "menu_category": { "category": "items", "group": "starstone:itemGroup.name.network" }
+      "menu_category": {
+        "category": "items",
+        "group": "starstone:itemGroup.name.network"
+      }
     },
     "components": {
       "minecraft:icon": "starstone_redstone_input",
-      "minecraft:display_name": { "value": "tile.starstone:redstone_input.name" },
+      "minecraft:display_name": {
+        "value": "tile.starstone:redstone_input.name"
+      },
       "minecraft:block_placer": {
         "block": "starstone:redstone_input",
         "replace_block_item": true

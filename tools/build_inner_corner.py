@@ -25,6 +25,9 @@ from pathlib import Path
 
 from make_block_models import assign_uvs
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[3] / '.claude' / 'skills' / 'bedrock-blocks' / 'scripts'))
+import block_format  # noqa: E402
+
 BP = Path(__file__).resolve().parents[1] / 'starstone_bp'
 RP = Path(__file__).resolve().parents[1] / 'starstone_rp'
 FACES = {'up': (0,1,0), 'down': (0,-1,0), 'north': (0,0,-1),
@@ -173,7 +176,7 @@ if '--model-only' in sys.argv:
     sys.exit(0)
 
 def material(state):
-    base = {'render_method':'alpha_test','face_dimming':False,'ambient_occlusion':False}
+    base = {'render_method':'alpha_test','face_dimming':False,'ambient_occlusion':0.0}
     return {'*': {'texture': f'starstone:cable_arm_{state}', **base},
             'hub': {'texture': f'starstone:cable_hub_{state}', **base}}
 
@@ -183,17 +186,17 @@ def block(identifier):
     states['starstone:arms_low'] = list(range(1 << layout['arm_shift']))
     states['starstone:arms_high'] = list(range(1 << layout['arm_shift']))
     states['starstone:powered'] = [False, True]
-    return {'format_version':'1.21.120','minecraft:block':{
+    return {'format_version':block_format.CURRENT_FORMAT,'minecraft:block':{
         'description':{'identifier':identifier,'menu_category':{'category':'none'},'states':states},
         'components':{'minecraft:flammable':False,
             'minecraft:destructible_by_explosion':{'explosion_resistance':0},
             'minecraft:liquid_detection':{'detection_rules':[{
                 'liquid_type':'water','can_contain_liquid':True,'on_liquid_touches':'no_reaction',
-                'stops_liquid_flowing_from_direction':[]}]},
+                'stops_liquid_flowing_from_direction':[],'use_liquid_clipping':True}]},
             'starstone:piston_support':{},'minecraft:light_dampening':0,
             'minecraft:selection_box':{'origin':[-8,0,-8],'size':[16,16,16]},
             'minecraft:collision_box':False,'minecraft:map_color':[30,40,60],
-            'minecraft:destructible_by_mining':{'seconds_to_destroy':0},
+            'minecraft:destructible_by_mining':block_format.mining(0,block_format.CURRENT_FORMAT),
             'minecraft:loot':'loot_tables/blocks/inner_corner.json',
             'minecraft:geometry':{'identifier':'geometry.starstone_inner_corner',
                                   'bone_visibility':visibility(layout)},
@@ -208,7 +211,7 @@ def block(identifier):
 
 write(BP/'blocks/inner_corner.json', block('starstone:inner_corner'))
 write(BP/'blocks/inner_corner_trench.json', block('starstone:inner_corner_trench'))
-write(BP/'items/inner_corner_item.json',{'format_version':'1.21.120','minecraft:item':{
+write(BP/'items/inner_corner_item.json',{'format_version':block_format.CURRENT_FORMAT,'minecraft:item':{
     'description':{'identifier':'starstone:inner_corner_item','menu_category':{'category':'items','group':'starstone:itemGroup.name.network'}},
     'components':{'minecraft:max_stack_size':64,'minecraft:icon':'starstone_inner_corner',
         'minecraft:block_placer':{'block':'starstone:inner_corner'},

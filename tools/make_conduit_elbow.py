@@ -101,7 +101,7 @@ def block_file():
         "components": {"minecraft:material_instances": materials(bend, on), "minecraft:light_emission": 1 if on else 0},
     } for bend in BENDS for on in (False, True)]
     return {
-        "format_version": "1.26.50",
+        "format_version": "1.26.70",
         "minecraft:block": {
             "description": {
                 "identifier": ID,

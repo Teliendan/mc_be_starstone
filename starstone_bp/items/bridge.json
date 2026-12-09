@@ -1,13 +1,18 @@
 {
-  "format_version": "1.21.120",
+  "format_version": "1.26.70",
   "minecraft:item": {
     "description": {
       "identifier": "starstone:bridge",
-      "menu_category": { "category": "items", "group": "starstone:itemGroup.name.network" }
+      "menu_category": {
+        "category": "items",
+        "group": "starstone:itemGroup.name.network"
+      }
     },
     "components": {
       "minecraft:icon": "starstone_bridge",
-      "minecraft:display_name": { "value": "tile.starstone:bridge.name" },
+      "minecraft:display_name": {
+        "value": "tile.starstone:bridge.name"
+      },
       "minecraft:block_placer": {
         "block": "starstone:bridge",
         "replace_block_item": true

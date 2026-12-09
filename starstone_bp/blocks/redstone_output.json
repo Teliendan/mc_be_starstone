@@ -1,5 +1,5 @@
 {
-    "format_version": "1.21.120",
+    "format_version": "1.26.70",
     "minecraft:block": {
         "description": {
             "identifier": "starstone:redstone_output",
@@ -54,7 +54,8 @@
                         "liquid_type": "water",
                         "can_contain_liquid": true,
                         "on_liquid_touches": "no_reaction",
-                        "stops_liquid_flowing_from_direction": []
+                        "stops_liquid_flowing_from_direction": [],
+                        "use_liquid_clipping": true
                     }
                 ]
             },
@@ -73,25 +74,27 @@
                     16
                 ]
             },
-            "minecraft:collision_box": {
-                "origin": [
-                    -8,
-                    0,
-                    -8
-                ],
-                "size": [
-                    16,
-                    3,
-                    16
-                ]
-            },
+            "minecraft:collision_box": [
+                {
+                    "min": [
+                        0,
+                        0,
+                        0
+                    ],
+                    "max": [
+                        16,
+                        3,
+                        16
+                    ]
+                }
+            ],
             "minecraft:map_color": [
                 30,
                 40,
                 60
             ],
             "minecraft:destructible_by_mining": {
-                "seconds_to_destroy": 0
+                "base_time_to_destroy": 0
             },
             "minecraft:loot": "loot_tables/blocks/redstone_output.json",
             "minecraft:geometry": {
@@ -113,25 +116,25 @@
                     "texture": "starstone:redstone_output",
                     "render_method": "alpha_test",
                     "face_dimming": false,
-                    "ambient_occlusion": false
+                    "ambient_occlusion": 0.0
                 },
                 "blue": {
                     "texture": "starstone:cable_arm_off",
                     "render_method": "alpha_test",
                     "face_dimming": false,
-                    "ambient_occlusion": false
+                    "ambient_occlusion": 0.0
                 },
                 "red": {
                     "texture": "starstone:redstone_arm_off",
                     "render_method": "alpha_test",
                     "face_dimming": false,
-                    "ambient_occlusion": false
+                    "ambient_occlusion": 0.0
                 },
                 "*": {
                     "texture": "starstone:redstone_output",
                     "render_method": "alpha_test",
                     "face_dimming": false,
-                    "ambient_occlusion": false
+                    "ambient_occlusion": 0.0
                 }
             },
             "minecraft:movable": {
@@ -251,25 +254,25 @@
                             "texture": "starstone:redstone_output",
                             "render_method": "alpha_test",
                             "face_dimming": false,
-                            "ambient_occlusion": false
+                            "ambient_occlusion": 0.0
                         },
                         "blue": {
                             "texture": "starstone:cable_arm_on",
                             "render_method": "alpha_test",
                             "face_dimming": false,
-                            "ambient_occlusion": false
+                            "ambient_occlusion": 0.0
                         },
                         "red": {
                             "texture": "starstone:redstone_arm_on",
                             "render_method": "alpha_test",
                             "face_dimming": false,
-                            "ambient_occlusion": false
+                            "ambient_occlusion": 0.0
                         },
                         "*": {
                             "texture": "starstone:redstone_output",
                             "render_method": "alpha_test",
                             "face_dimming": false,
-                            "ambient_occlusion": false
+                            "ambient_occlusion": 0.0
                         }
                     },
                     "minecraft:light_emission": 1

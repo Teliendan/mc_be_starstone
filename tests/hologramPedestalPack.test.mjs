@@ -19,14 +19,15 @@ assert.equal(states, 16, 'docs/VARIANT-CLEANUP.md budget: 16 permutations');
 
 // Boxes: a low base to walk on, a taller selection (owner decision D2: the floating item is clickable)
 const c = block.components;
-assert.deepEqual(c['minecraft:collision_box'], { origin: [-7, 0, -7], size: [14, 4, 14] });
+// min/max at format 1.26.70: origin [-7,0,-7] size [14,4,14] -> x 16-(1+14)..16-1, z 1..15
+assert.deepEqual(c['minecraft:collision_box'], [{ min: [1, 0, 1], max: [15, 4, 15] }]);
 assert.deepEqual(c['minecraft:selection_box'].origin, [-7, 0, -7]);
 assert.equal(c['minecraft:selection_box'].size[0], 14);
 assert.ok(c['minecraft:selection_box'].size[1] >= 4 && c['minecraft:selection_box'].size[1] <= 16);
 // Light, mining, explosions, pistons, water, support
 assert.equal(c['minecraft:light_emission'], 0);
 assert.equal(c['minecraft:light_dampening'], 0);
-assert.deepEqual(c['minecraft:destructible_by_mining'], { seconds_to_destroy: 0.3 });
+assert.deepEqual(c['minecraft:destructible_by_mining'], { base_time_to_destroy: 0.3 });
 assert.deepEqual(c['minecraft:destructible_by_explosion'], { explosion_resistance: 0.3 });
 assert.deepEqual(c['minecraft:movable'], { movement_type: 'immovable' }, 'pistons move the support, which pops it');
 assert.equal(c['minecraft:flammable'], false);

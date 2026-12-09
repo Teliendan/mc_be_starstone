@@ -20,6 +20,8 @@ MOD = Path(__file__).resolve().parents[1]
 WORKSPACE = MOD.parents[1]
 sys.path.insert(0, str(MOD / "tools"))
 sys.path.insert(0, str(WORKSPACE / "tools" / "formats"))
+sys.path.insert(0, str(WORKSPACE / ".claude" / "skills" / "bedrock-blocks" / "scripts"))
+import block_format  # noqa: E402
 from json_files import dumps  # noqa: E402  (the one JSON writer)
 from starstone_art import CRYSTAL as CR, ENERGY_OFF as OFF, ENERGY_ON as ON  # noqa: E402
 
@@ -222,12 +224,12 @@ def material(on):
 
 def shape(side, on):
     origin, size = GEO_BOX[side]
-    box = {"origin": origin, "size": size}
+    box = block_format.selection(origin, size)
     return {
         "minecraft:geometry": {"identifier": f"geometry.starstone_hardlight_panel_{side}",
                                "culling": f"starstone:culling.hardlight_panel_{side}",
                                "culling_layer": LAYER.format(side=side)},
-        "minecraft:collision_box": box if on else False,
+        "minecraft:collision_box": block_format.collision([(origin, size)], block_format.CURRENT_FORMAT) if on else False,
         "minecraft:selection_box": box,
         "minecraft:material_instances": material(on),
         "minecraft:light_emission": LIGHT_ON if on else 0,
@@ -270,7 +272,7 @@ def block_file():
         "minecraft:tags": ["minecraft:is_pickaxe_item_destructible"],
         "minecraft:flammable": False,
         "minecraft:destructible_by_explosion": {"explosion_resistance": 6},
-        "minecraft:destructible_by_mining": {"seconds_to_destroy": 5},
+        "minecraft:destructible_by_mining": block_format.mining(5, block_format.CURRENT_FORMAT),
         "minecraft:liquid_detection": {"detection_rules": [dict(WATER_OFF)]},
         "minecraft:map_color": [70, 205, 255],
         "minecraft:loot": "loot_tables/blocks/hardlight_panel.json",
@@ -282,7 +284,7 @@ def block_file():
         ID: {},
     }
     return {
-        "format_version": "1.26.50",
+        "format_version": block_format.CURRENT_FORMAT,
         "minecraft:block": {
             "description": {
                 "identifier": ID,
@@ -337,7 +339,7 @@ def build():
     out["starstone_bp/blocks/hardlight_panel.json"] = text(block_file())
     out["starstone_bp/loot_tables/blocks/hardlight_panel.json"] = text({"format_version": "1.0.0", "pools": [{
         "name": "main", "rolls": 1, "entries": [{"type": "item", "name": ID, "functions": [{"function": "explosion_decay"}]}]}]})
-    out["starstone_bp/items/hardlight_panel.json"] = text({"format_version": "1.21.120", "minecraft:item": {
+    out["starstone_bp/items/hardlight_panel.json"] = text({"format_version": block_format.CURRENT_FORMAT, "minecraft:item": {
         "description": {"identifier": ID, "menu_category": {"category": "items", "group": "starstone:itemGroup.name.devices"}},
         "components": {"minecraft:icon": "starstone_hardlight_panel",
                        "minecraft:display_name": {"value": f"tile.{ID}.name"},

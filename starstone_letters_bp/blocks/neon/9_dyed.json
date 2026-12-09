@@ -1,5 +1,5 @@
 {
-  "format_version": "1.26.50",
+  "format_version": "1.26.70",
   "minecraft:block": {
     "description": {
       "identifier": "starstone:neon_9_dyed",
@@ -67,21 +67,23 @@
           16
         ]
       },
-      "minecraft:collision_box": {
-        "origin": [
-          -8,
-          0,
-          -8
-        ],
-        "size": [
-          16,
-          2,
-          16
-        ]
-      },
+      "minecraft:collision_box": [
+        {
+          "min": [
+            0,
+            0,
+            0
+          ],
+          "max": [
+            16,
+            2,
+            16
+          ]
+        }
+      ],
       "minecraft:light_dampening": 0,
       "minecraft:destructible_by_mining": {
-        "seconds_to_destroy": 0.3
+        "base_time_to_destroy": 0.3
       },
       "minecraft:destructible_by_explosion": {
         "explosion_resistance": 0.3
