@@ -143,6 +143,10 @@
     },
     {
       "featureId": "starstone:network",
+      "pattern": "starstone_bp/scripts/pistonRepair.js"
+    },
+    {
+      "featureId": "starstone:network",
       "pattern": "starstone_bp/scripts/portDirections.js"
     },
     {
@@ -175,7 +179,7 @@
     },
     {
       "featureId": "starstone:network",
-      "pattern": "starstone_bp/scripts/support_motion_service.js"
+      "pattern": "starstone_bp/scripts/support_neighbor.js"
     },
     {
       "featureId": "starstone:network",

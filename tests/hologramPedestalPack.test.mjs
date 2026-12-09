@@ -36,6 +36,7 @@ assert.deepEqual(c['minecraft:liquid_detection'].detection_rules[0], { liquid_ty
 assert.deepEqual(c['minecraft:support'], { shape: 'stair' }, 'gives no support to sneak-placed torches and buttons (owner decision D3)');
 assert.equal(c['minecraft:loot'], 'loot_tables/blocks/hologram_pedestal.json');
 assert.deepEqual(Object.keys(c).filter(k => !k.startsWith('minecraft:')).sort(), ['starstone:hologram_pedestal', 'starstone:piston_support']);
+assert.deepEqual(c['minecraft:neighbor_change'], { neighbor_directions: ['down'] }, 'listens to the block below only (fixed face up)');
 
 // Powered permutation: light 7, the native tick, and EVERY custom component (a permutation's components replace the base list)
 assert.equal(block.permutations.length, 9);

@@ -415,6 +415,7 @@ def block_json(ident, key, colors, hidden):
                 "minecraft:sound": {"sound": "glass"},
                 "minecraft:loot": f"loot_tables/blocks/neon/{key}.json",
                 "starstone:surface": {},
+                "minecraft:neighbor_change": {"neighbor_directions": ["all"]},
                 "starstone:piston_support": {},
             },
             "permutations": permutations,

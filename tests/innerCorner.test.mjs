@@ -66,6 +66,7 @@ for (const [id,block] of Object.entries(blocks)) {
     assert.equal(powered.hub.texture,'starstone:cable_hub_on');
     assert.equal(block.components['minecraft:material_instances'].hub.texture,'starstone:cable_hub_off');
     assert.ok(block.components['starstone:inner_corner'] && block.components['starstone:piston_support'],`${id} runs the corner components`);
+    assert.deepEqual(block.components['minecraft:neighbor_change'],{neighbor_directions:['all']},`${id} listens to its support cells`);
     assert.equal(block.components['minecraft:loot'],'loot_tables/blocks/inner_corner.json',`${id} drops the Inner Corner item`);
     const visibility=block.components['minecraft:geometry'].bone_visibility;
     const compiled=compiledBy[id]=Object.fromEntries(Object.entries(visibility).map(([bone,expr])=>{

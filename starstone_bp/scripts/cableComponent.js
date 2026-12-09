@@ -13,7 +13,7 @@ import { CABLE_ID, INNER_CORNER_IDS, KIND_BY_ID, SURFACE_IDS, ARM_NAMES, ARM_BIT
 import { placementIndex } from "./persistence.js";
 import { trackInput, refreshAdapterVisuals, reactToRedstoneUpdate } from "./redstoneAdapters.js";
 import { queueMutation } from "./mutationController.js";
-import { pistonSupport } from "./pistonController.js";
+import { isPending } from "./pistonRepair.js";
 import { topologyChanged } from "./networkEvents.js";
 import { readBlock, chunkOf, NEIGHBOR_OFFSETS_18 } from "./blockKeys.js";
 
@@ -175,7 +175,7 @@ export function cornerPermutation(permutation, pair) {
 }
 export function refreshInnerCorner(block, { notify = true } = {}) {
     if (!block?.isValid || !INNER_CORNER_IDS.has(block.type.id)) return;
-    if (pistonSupport.isPending(block.dimension, block.location)) return;
+    if (isPending(block.dimension, block.location)) return;
     const next = computeInnerCornerState(block);
     if (next === null) return;
     if (next === undefined) { removeUnsupported(block); return; }
@@ -203,7 +203,7 @@ export function refreshCable(block) {
     }
 }
 function refreshSurface(dim, block, x, y, z) {
-    if (pistonSupport.isPending(dim, block.location)) return;
+    if (isPending(dim, block.location)) return;
     try {
         let supports;
         if (INNER_CORNER_IDS.has(block.type.id)) {

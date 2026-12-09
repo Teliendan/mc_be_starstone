@@ -9,7 +9,7 @@ import { computeCableMask, refreshCable, computeInnerCornerState } from "./cable
 import { isSupportValid, supportBlock } from "./support.js";
 import { KIND_BY_ID, CABLE_ID, INNER_CORNER_IDS, REDSTONE_INPUT_ID, SURFACE_IDS, mountFaceOf } from "./constants.js";
 import { innerSupports, pairFromPermutation, armsFromPermutation } from "./innerCorner.js";
-import { pistonSupport } from "./pistonController.js";
+import { isPending } from "./pistonRepair.js";
 import { topologyChanged } from "./networkEvents.js";
 import { nodeRef, parseNodeRef, readBlock, LANE_IDS } from "./blockKeys.js";
 
@@ -17,7 +17,7 @@ export const VALIDATION_INTERVAL_TICKS = 100;
 export const VALIDATION_POSITION_BUDGET = 6;
 export const PISTON_POLICY = Object.freeze({ standalone: "push_pull", supported: "popped" });
 function unsupported(block) {
-    if (pistonSupport.isPending(block.dimension, block.location)) return false;
+    if (isPending(block.dimension, block.location)) return false;
     if (INNER_CORNER_IDS.has(block.type.id)) {
         const supports=innerSupports(block.location,pairFromPermutation(block.permutation));
         return Boolean(supports?.every(({position})=> {

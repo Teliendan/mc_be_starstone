@@ -205,7 +205,7 @@ cost; a Starstone DIAG build (`.\mods diag starstone <version>`, `tools/diag/`) 
 - S4 cold start: the graph is loaded (sweep, load + validate + freeze saved chunks, build) by the rebuild job
   (`loadGraphSteps`); until it is ready callers get "no logical data" and use the live walk. A source toggle
   before that queues the chunk rebuild instead.
-- S5 the world-load support warm-up is gone (see SUPPORT-MOTION.md). S6 validation budget 6. S7 the placement
+- S5 support survival is native `minecraft:neighbor_change` since 2026-12-10: no support records, no world-load warm-up, no random tick, no unfiltered edit subscriptions; the only piston subscription is the cube index repair (see SUPPORT-MOTION.md). A change beside a cable that is not at its support costs one event and no block read (test: 1,000 cables). S6 validation budget 6. S7 the placement
   index keeps decoded shards in a 64-entry LRU keyed by the stored text, sorts with a typed array.
 - Test: `tests/sliceBudget.test.mjs` (suite `slice-budget`): counting mock, 2,048-cable chunk, per-call
   reads/writes, O(1) toggle callback, superseding toggles, split, cold load.

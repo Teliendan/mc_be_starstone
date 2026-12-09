@@ -17,8 +17,15 @@ for (const registry of [terrain,items]) for (const entry of Object.values(regist
 const evaluate = (expression, states) => Function(`return (${expression.replace(/query.block_state\('([^']+)'\)/g,(_,key) => JSON.stringify(states[key]))});`)();
 for (const name of fs.readdirSync(`${bp}/blocks`)) {
     const block = read(`${bp}/blocks/${name}`)['minecraft:block'];
-    if (block.components['starstone:piston_support'])
+    if (block.components['starstone:piston_support']) {
         assert.equal(block.components['minecraft:tick'],undefined,`${name}: no scheduled support polling`);
+        // Mounted devices hear their support through the engine's neighbour change (26.70); the pedestal stands on
+        // its block below only, every other mount may face any side.
+        assert.deepEqual(block.components['minecraft:neighbor_change'],
+            {neighbor_directions:name==='hologram_pedestal.json'?['down']:['all']},`${name}: neighbour directions`);
+    } else assert.equal(block.components['minecraft:neighbor_change'],undefined,`${name}: no listener without the support component`);
+    if (['generator.json','conduit.json','conduit_elbow.json'].includes(name))
+        assert.equal(block.components['starstone:piston_support'],undefined,`${name}: a push/pull cube has no support component`);
     for (const [state,definition] of Object.entries(block.description.states || {})) {
         const values = Array.isArray(definition) ? definition : definition?.values;
         if (Array.isArray(values)) assert.ok(values.length<=16,`${name}: ${state} exceeds Bedrock's 16 values per state`);

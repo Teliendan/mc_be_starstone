@@ -149,7 +149,6 @@ assert.equal(mountFaceOf({ getState: () => undefined }), undefined);
     const pedestal = f.put(ID, 0, 0, 0);
     const info = describePistonBlock(pedestal);
     assert.equal(info.identity, `${ID}|up`);
-    assert.equal(info.movable, false);
     assert.equal(info.supports.length, 1);
     assert.deepEqual(info.supports[0].position, { x: 0, y: -1, z: 0 });
     assert.equal(info.supports[0].valid(f.dim.getBlock({ x: 0, y: -1, z: 0 })), true);

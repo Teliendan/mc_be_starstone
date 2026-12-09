@@ -151,3 +151,11 @@ assert.equal(output.permutation.getState('starstone:powered'),true,'native hook 
 input.redstonePower=0;nativeInput({block:input,powerLevel:0,previousPowerLevel:15});await tick();
 assert.equal(output.permutation.getState('starstone:powered'),false,'native zero reaches output');
 console.log('event wiring: real startup, placement, toggles, support, commands, ore XP and native input on/off passed');
+// Support survival is the engine's neighbour change (26.70): the support component hears neighbours only and main wires
+// one piston subscription, the index repair of moved cubes (pistonRepair.js).
+{
+    const support = definitions.get('starstone:piston_support');
+    assert.equal(typeof support.onNeighborChanged, 'function');
+    for (const hook of ['onPlace', 'onRandomTick', 'onTick', 'onPlayerBreak']) assert.equal(support[hook], undefined, hook);
+    assert.equal((globalThis.__mcWorldSubscribers.pistonActivate || []).length, 1, 'one piston subscription: the cube index repair');
+}

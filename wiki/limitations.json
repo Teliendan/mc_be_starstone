@@ -7,7 +7,7 @@
       },
       {
         "path": "docs/VANILLA_PARITY.md",
-        "sha256": "9be88222427a282f0db882ac0474536b81dccbcf50bdc2a412cc02f255560ffe"
+        "sha256": "c0a2bb1fdd6b04af167b24c8a719c9082ca1a7b7dcfeff98a652734f94c83997"
       },
       {
         "path": "starstone_bp/scripts/blockKeys.js",
@@ -15,7 +15,7 @@
       },
       {
         "path": "starstone_bp/scripts/cableComponent.js",
-        "sha256": "6b5478d09de5fc9f7496189a1570f630547f3deb1230acec627b11595558697d"
+        "sha256": "e40d4ed86533db495625523eb0c63c4323288bbe8cefb632538c9f97e4fe6c32"
       },
       {
         "path": "starstone_bp/scripts/cableTopology.js",
@@ -71,7 +71,7 @@
       },
       {
         "path": "starstone_bp/scripts/mutationController.js",
-        "sha256": "14bfa1f9dbfbe85f56b7ef347aba8021c987e9ac972da6f4fa6163072b0ef113"
+        "sha256": "ccb2e9d0895de711bde3e46edb7f50c5ba431a6d8b3487a50745a44000ec61c6"
       },
       {
         "path": "starstone_bp/scripts/networkController.js",
@@ -99,7 +99,11 @@
       },
       {
         "path": "starstone_bp/scripts/pistonController.js",
-        "sha256": "b0e112bd5355417924ed3c8398c91acfcf4361fb397ba80b76b5308b27df2510"
+        "sha256": "82166fc3a44d93462ce9a07b2e4f7bbe8692cc7b307b9c1c7c87bd5a403b8b12"
+      },
+      {
+        "path": "starstone_bp/scripts/pistonRepair.js",
+        "sha256": "842065975182149210593188d2cead14f7624de6aeca947b48fc3b2d82018cd7"
       },
       {
         "path": "starstone_bp/scripts/portDirections.js",
@@ -130,8 +134,8 @@
         "sha256": "1a9dbc9db01d4ff0be40ff2deb68eba596f7c7dc93586d8592c2e0f01305c075"
       },
       {
-        "path": "starstone_bp/scripts/support_motion_service.js",
-        "sha256": "0b855c0a28bd5d2ed46fee6c010a507223e4f034768604d6f1b076ce97a20bfa"
+        "path": "starstone_bp/scripts/support_neighbor.js",
+        "sha256": "7dc03a4f157ba2eb86fa7983eef623337d557138c112b3f109e9b44fb22bbca7"
       },
       {
         "path": "starstone_bp/scripts/surfaceFrame.js",
@@ -150,7 +154,7 @@
       },
       {
         "path": "docs/VANILLA_PARITY.md",
-        "sha256": "9be88222427a282f0db882ac0474536b81dccbcf50bdc2a412cc02f255560ffe"
+        "sha256": "c0a2bb1fdd6b04af167b24c8a719c9082ca1a7b7dcfeff98a652734f94c83997"
       },
       {
         "path": "starstone_bp/blocks/ore.json",

@@ -113,6 +113,11 @@
       },
       "minecraft:loot": "loot_tables/blocks/neon/7.json",
       "starstone:surface": {},
+      "minecraft:neighbor_change": {
+        "neighbor_directions": [
+          "all"
+        ]
+      },
       "starstone:piston_support": {}
     },
     "permutations": [

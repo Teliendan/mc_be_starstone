@@ -37,6 +37,7 @@ assert.equal(permutations, 17952, 'docs/NEON-LETTERS.md budget');
 for (const block of blocks.values()) {
     // No letter-only component (the core would register it with the pack off: Content Log warning, 1.26.65, 2026-12-03).
     assert.ok('starstone:surface' in block.components && 'starstone:piston_support' in block.components);
+    assert.deepEqual(block.components['minecraft:neighbor_change'], { neighbor_directions: ['all'] });
     assert.ok(!('starstone:neon_letter' in block.components));
     // The glass sound is the block's own: a shared-RP blocks.json entry warns "does not exist in the registry" with the pack off.
     assert.deepEqual(block.components['minecraft:sound'], { sound: 'glass' });

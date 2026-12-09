@@ -85,7 +85,7 @@ console.log('conduit elbow: 12 bends, end textures on the ports, casing vents, r
     assert.equal(powered.length, 1);
     assert.ok(powered[0].nodes.has(`${f.dim.id}|0|0|5#main`), 'saved segments carry the power through both elbows');
     assert.ok(!powered[0].nodes.has(`${f.dim.id}|1|-1|3#main`), 'saved segments refuse the side contact too');
-    assert.deepEqual(describePistonBlock(upper), { identity: 'starstone:conduit_elbow', supports: [], movable: true });
+    assert.equal(describePistonBlock(upper), undefined, 'a push/pull cube has no support to track (pistonRepair.js repairs its index)');
 }
 // Back contacts: a device mounted on a port face connects, on any other face it does not. One lamp per world: lamps
 // on neighbouring faces of one block join around its edge.

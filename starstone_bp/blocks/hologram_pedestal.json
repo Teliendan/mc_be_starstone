@@ -113,6 +113,11 @@
         60
       ],
       "minecraft:loot": "loot_tables/blocks/hologram_pedestal.json",
+      "minecraft:neighbor_change": {
+        "neighbor_directions": [
+          "down"
+        ]
+      },
       "starstone:hologram_pedestal": {},
       "starstone:piston_support": {},
       "minecraft:support": {
