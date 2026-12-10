@@ -56,6 +56,7 @@ Made by [Teliendan](https://teliendan.com/?utm_source=github&utm_medium=referral
 - Code written with AI coding agents, directed and tested by Teliendan.
 - Every texture, icon and block model is drawn by scripts written for this mod.
 - Block sounds are Minecraft's own, except the two Force Field switch sounds, which are synthesized by a script.
+- **Translations** into Czech, German, French, Spanish, Portuguese and Polish are made with AI and are not word for word. Anything Minecraft already names keeps the game's own word in your language, and new names follow vanilla patterns: Starstone Redstone Input becomes *Starstonový ruditový vstup* in Czech, with the game's own Czech word for redstone (*Ruditový prášek*, Redstone Dust). The rest is written to read naturally. Corrections from native speakers are welcome through the [report form](https://teliendan.com/contact/?project=starstone&type=translation&utm_source=github&utm_medium=referral&utm_campaign=profile&utm_content=readme#report).
 
 ## Disclaimer
 
