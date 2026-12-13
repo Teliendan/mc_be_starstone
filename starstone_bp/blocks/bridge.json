@@ -116,7 +116,10 @@
       "minecraft:movable": {
         "movement_type": "popped"
       },
-      "minecraft:light_emission": 0
+      "minecraft:light_emission": 0,
+      "minecraft:support": {
+        "shape": "stair"
+      }
     },
     "permutations": [
       {

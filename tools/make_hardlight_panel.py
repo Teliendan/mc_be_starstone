@@ -4,8 +4,8 @@ Run from the workspace root:  python -I mods/starstone/tools/make_hardlight_pane
 Writes every file listed in build() (path -> bytes). --check builds all of them in memory, compares with disk and exits 1
 on any difference, without writing. The sounds come from make_hardlight_sounds.py.
 
-Design (IDEAS/DESIGN.md "Hardlight Panel", owner picks 2026-12-01): thin 3 px sheet flush with one cell side, placed with the
-native placement_direction trait (6 facings x on/off = 12 permutations); on = solid and lit, off = no collision. The art is
+Design (IDEAS/DESIGN.md "Hardlight Panel", owner picks 2026-12-01): thin 3 px sheet flush with one cell side, placed with its own
+starstone:facing state (6 facings x on/off = 12 permutations); on = solid and lit, off = no collision. The art is
 the owner's A2b (on, fill scaled to 50 %) and Off 1; only the lines glow (MERS). Box numbers come from the probe rounds.
 """
 import io
@@ -29,6 +29,8 @@ BP, RP = MOD / "starstone_bp", MOD / "starstone_rp"
 ID = "starstone:hardlight_panel"
 STATE = "starstone:powered"
 FACINGS = ["down", "up", "north", "south", "west", "east"]
+FACING_STATE = "starstone:facing"
+FACING_VALUES = ["south", "down", "up", "north", "west", "east"]  # own state, south first (the old trait's default)
 OPPOSITE = {"down": "up", "up": "down", "north": "south", "south": "north", "west": "east", "east": "west"}
 ALL_STOPPED = ["up", "down", "north", "south", "east", "west"]
 LIGHT_ON = 6
@@ -265,7 +267,7 @@ def block_file():
         for on in (True, False):
             comps = shape(OPPOSITE[facing], on)
             comps["minecraft:liquid_detection"] = {"detection_rules": [dict(WATER_ON_CONTAIN if on else WATER_OFF)]}
-            permutations.append({"condition": f"query.block_state('minecraft:facing_direction') == '{facing}' && "
+            permutations.append({"condition": f"query.block_state('{FACING_STATE}') == '{facing}' && "
                                               f"query.block_state('{STATE}') == {str(on).lower()}",
                                  "components": comps})
     base = {
@@ -289,8 +291,10 @@ def block_file():
             "description": {
                 "identifier": ID,
                 "menu_category": {"category": "items", "group": "starstone:itemGroup.name.devices"},
-                "traits": {"minecraft:placement_direction": {"enabled_states": ["minecraft:facing_direction"]}},
-                "states": {STATE: [False, True]},  # a placed panel starts off and switches on when its group is evaluated
+                # Own facing state, set by panelComponent.js beforeOnPlayerPlace (piston-style rule). The native
+                # placement_direction trait is not used: with it the engine gave full support to vanilla attachments
+                # even with `support: stair` (owner probe 2026-12-10, Bedrock 1.26.70).
+                "states": {FACING_STATE: list(FACING_VALUES), STATE: [False, True]},  # a placed panel starts off and switches on when its group is evaluated
             },
             "components": base,
             "permutations": permutations,

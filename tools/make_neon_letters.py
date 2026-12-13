@@ -416,6 +416,9 @@ def block_json(ident, key, colors, hidden):
                 "minecraft:loot": f"loot_tables/blocks/neon/{key}.json",
                 "starstone:surface": {},
                 "minecraft:neighbor_change": {"neighbor_directions": ["all"]},
+                # Gives no support to vanilla attachments (bedrock-blocks support-collision-properties.md, `stair`
+                # shape; verified to hold with no traits).
+                "minecraft:support": {"shape": "stair"},
                 "starstone:piston_support": {},
             },
             "permutations": permutations,

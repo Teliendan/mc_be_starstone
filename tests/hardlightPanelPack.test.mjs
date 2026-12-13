@@ -11,8 +11,9 @@ const OPP = { down: 'up', up: 'down', north: 'south', south: 'north', west: 'eas
 
 const block = read(`${bp}/blocks/hardlight_panel.json`)['minecraft:block'];
 assert.equal(block.description.identifier, ID);
-assert.deepEqual(block.description.states, { 'starstone:powered': [false, true] }, 'default off');
-assert.deepEqual(block.description.traits, { 'minecraft:placement_direction': { enabled_states: ['minecraft:facing_direction'] } });
+assert.deepEqual(block.description.states, { 'starstone:facing': ['south', 'down', 'up', 'north', 'west', 'east'], 'starstone:powered': [false, true] }, 'default off');
+assert.equal(block.description.traits, undefined, 'own facing state: the placement_direction trait leaks support');
+assert.deepEqual(block.components['minecraft:support'], { shape: 'stair' });
 assert.deepEqual(block.description.menu_category, { category: 'items', group: 'starstone:itemGroup.name.devices' });
 
 // The geometry cube of each side, in geometry coordinates (x mirrored: geo x in [5, 8] is the world west side).
@@ -31,7 +32,7 @@ assert.equal(block.permutations.length, 12);
 const layers = new Set();
 const seen = new Set();
 for (const { condition, components: c } of block.permutations) {
-    const facing = /facing_direction'\) == '(\w+)'/.exec(condition)[1];
+    const facing = /starstone:facing'\) == '(\w+)'/.exec(condition)[1];
     const on = /starstone:powered'\) == (true|false)/.exec(condition)[1] === 'true';
     seen.add(`${facing}/${on}`);
     const cube = cubes[c['minecraft:geometry'].identifier];

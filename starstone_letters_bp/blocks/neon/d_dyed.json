@@ -118,6 +118,9 @@
           "all"
         ]
       },
+      "minecraft:support": {
+        "shape": "stair"
+      },
       "starstone:piston_support": {}
     },
     "permutations": [

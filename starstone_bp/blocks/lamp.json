@@ -93,6 +93,9 @@
       },
       "minecraft:movable": {
         "movement_type": "popped"
+      },
+      "minecraft:support": {
+        "shape": "stair"
       }
     },
     "permutations": [

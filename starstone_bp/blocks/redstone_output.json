@@ -158,7 +158,10 @@
                 "strongly_powered_face": "down",
                 "transform_relative": true
             },
-            "minecraft:light_emission": 0
+            "minecraft:light_emission": 0,
+            "minecraft:support": {
+                "shape": "stair"
+            }
         },
         "permutations": [
             {

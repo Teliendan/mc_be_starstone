@@ -194,6 +194,8 @@ def block(identifier):
                 'liquid_type':'water','can_contain_liquid':True,'on_liquid_touches':'no_reaction',
                 'stops_liquid_flowing_from_direction':[],'use_liquid_clipping':True}]},
             'minecraft:neighbor_change':{'neighbor_directions':['all']},
+            # Gives no support to vanilla attachments (bedrock-blocks support-collision-properties.md, `stair` shape, no traits).
+            'minecraft:support':{'shape':'stair'},
             'starstone:piston_support':{},'minecraft:light_dampening':0,
             'minecraft:selection_box':{'origin':[-8,0,-8],'size':[16,16,16]},
             'minecraft:collision_box':False,'minecraft:map_color':[30,40,60],

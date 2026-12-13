@@ -88,6 +88,9 @@
           "all"
         ]
       },
+      "minecraft:support": {
+        "shape": "stair"
+      },
       "starstone:piston_support": {},
       "minecraft:light_dampening": 0,
       "minecraft:selection_box": {

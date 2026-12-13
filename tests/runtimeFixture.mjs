@@ -128,7 +128,7 @@ export function fixture() {
             id === 'starstone:bridge' ? { 'minecraft:block_face': 'up', 'starstone:powered_ns': false, 'starstone:powered_ew': false } :
             id === 'starstone:conduit' ? { 'minecraft:facing_direction': 'up', 'starstone:powered': false } :
             id === 'starstone:conduit_elbow' ? { 'starstone:bend': 'up_south', 'starstone:powered': false } :
-            id === 'starstone:hardlight_panel' ? { 'minecraft:facing_direction': 'north', 'starstone:powered': false } :
+            id === 'starstone:hardlight_panel' ? { 'starstone:facing': 'north', 'starstone:powered': false } :
             // Timed devices have no block_face: the native facing_direction carries the way the player looked.
             id === 'starstone:spike_trap' || id === 'starstone:flame_jet' ?
                 { 'minecraft:facing_direction': 'down', 'starstone:setting': 0, 'starstone:powered': false } :

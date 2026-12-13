@@ -103,7 +103,7 @@ function world() {
 controller.registerChunkController();
 const on = b => Boolean(b.permutation.getState('starstone:powered'));
 const rf = (f, x, y = 0, z = 0) => `${f.dim.id}|${x}|${y}|${z}#main`;
-const panelAt = (f, x, z = 0) => f.put(P, x, 0, z, { 'minecraft:facing_direction': 'north', 'starstone:powered': false });
+const panelAt = (f, x, z = 0) => f.put(P, x, 0, z, { 'starstone:facing': 'north', 'starstone:powered': false });
 const wire = (f, x) => { f.put('minecraft:stone', x, -1, 0); return f.put('starstone:cable', x, 0, 0); };
 async function place(...blocks) { for (const b of blocks) cable.schedulePlaced(b); cable.flushPending(); await drain(); }
 async function toggle(f, gen, enabled) {

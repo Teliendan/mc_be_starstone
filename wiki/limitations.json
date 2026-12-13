@@ -7,7 +7,7 @@
       },
       {
         "path": "docs/VANILLA_PARITY.md",
-        "sha256": "c0a2bb1fdd6b04af167b24c8a719c9082ca1a7b7dcfeff98a652734f94c83997"
+        "sha256": "966df51525624ce9ba67752b1522896cd5848ed4736ccaa99e4302894394d80f"
       },
       {
         "path": "starstone_bp/scripts/blockKeys.js",
@@ -63,7 +63,7 @@
       },
       {
         "path": "starstone_bp/scripts/main.js",
-        "sha256": "caeb051f039be49dc3878c9a658bc993bada30a6cdd4c0aecdf60251ae612cbe"
+        "sha256": "0b729773f67690097812c7d703c411186d83e043501f09e585e771487de785f0"
       },
       {
         "path": "starstone_bp/scripts/messages.js",
@@ -71,7 +71,7 @@
       },
       {
         "path": "starstone_bp/scripts/mutationController.js",
-        "sha256": "ccb2e9d0895de711bde3e46edb7f50c5ba431a6d8b3487a50745a44000ec61c6"
+        "sha256": "fdb73a9c1d27c2776c46de9de83916012bfc3f98c7e757c5162e5030416c16d6"
       },
       {
         "path": "starstone_bp/scripts/networkController.js",
@@ -154,7 +154,7 @@
       },
       {
         "path": "docs/VANILLA_PARITY.md",
-        "sha256": "c0a2bb1fdd6b04af167b24c8a719c9082ca1a7b7dcfeff98a652734f94c83997"
+        "sha256": "966df51525624ce9ba67752b1522896cd5848ed4736ccaa99e4302894394d80f"
       },
       {
         "path": "starstone_bp/blocks/ore.json",
@@ -169,7 +169,7 @@
     "evidence": [
       {
         "path": "docs/DESIGN.md",
-        "sha256": "ac5762bcf973cd0693ba050f0a10e8feba628cbd0c6936af10b0ceb4da1e117e"
+        "sha256": "66d353bf6adcdd82af8947e33e68bfbff8f58e73d3941422c75a884ec24c2062"
       }
     ],
     "featureId": "starstone:hologram_pedestal",
@@ -180,7 +180,7 @@
     "evidence": [
       {
         "path": "docs/DESIGN.md",
-        "sha256": "ac5762bcf973cd0693ba050f0a10e8feba628cbd0c6936af10b0ceb4da1e117e"
+        "sha256": "66d353bf6adcdd82af8947e33e68bfbff8f58e73d3941422c75a884ec24c2062"
       }
     ],
     "featureId": "starstone:hologram_pedestal",

@@ -91,27 +91,20 @@ assert.ok(CORE_ELECTRICAL_IDS.includes(HARDLIGHT_PANEL_ID), 'breaks and rebuilds
     assert.equal(lane(bridge, NORTH), 'ns');
     assert.equal(lane(bridge, EAST), 'ew');
 }
-// Nothing that needs support attaches to a panel (owner in game 2026-12-02: buttons and Lothlorien antlers did); full
-// blocks and another panel place against it as against any block (owner 2026-12-03); an empty hand is left alone.
+// Facing is the panel's own state set on placement (piston-style rule); vanilla attachments are refused by the engine
+// (`support: stair`), not by script.
 {
-    const { refusesPlacementOn } = await import('../starstone_bp/scripts/panelComponent.js');
-    const panel = { typeId: 'starstone:hardlight_panel' };
-    const item = typeId => ({ typeId });
-    for (const id of ['minecraft:stone_button', 'lothlorien:mallorn_button', 'lothlorien:deer_antler',
-        'lothlorien:elven_lantern', 'minecraft:torch', 'minecraft:redstone_torch', 'minecraft:soul_lantern', 'minecraft:lantern',
-        'minecraft:oak_sign', 'minecraft:oak_hanging_sign', 'minecraft:banner', 'minecraft:redstone', 'minecraft:string',
-        'minecraft:lever', 'minecraft:ladder', 'minecraft:frame', 'minecraft:rail', 'minecraft:golden_rail',
-        'minecraft:stone_pressure_plate', 'minecraft:white_carpet', 'minecraft:candle', 'minecraft:oak_door', 'minecraft:vine',
-        'minecraft:icicle', 'minecraft:ice_crystal', 'minecraft:amethyst_cluster', 'minecraft:small_amethyst_bud',
-        'minecraft:large_amethyst_bud', 'minecraft:pointed_dripstone', 'minecraft:sulfur_spike', 'minecraft:sign',
-        'minecraft:bell', 'minecraft:tube_coral_fan'])
-        assert.equal(refusesPlacementOn(panel, item(id)), true, `${id} is refused on a panel`);
-    for (const id of ['starstone:hardlight_panel', 'minecraft:stone', 'minecraft:glass', 'minecraft:sea_lantern',
-        'minecraft:redstone_block', 'minecraft:redstone_lamp', 'minecraft:oak_planks', 'minecraft:oak_stairs',
-        'minecraft:oak_fence', 'minecraft:torchflower_seeds', 'minecraft:amethyst_block', 'minecraft:dripstone_block', 'minecraft:sulfur', 'minecraft:zombie_head', 'minecraft:skeleton_skull', 'lothlorien:mallorn_planks', 'minecraft:diamond_sword'])
-        assert.equal(refusesPlacementOn(panel, item(id)), false, `${id} is left alone`);
-    assert.equal(refusesPlacementOn(panel, undefined), false, 'empty hand');
-    assert.equal(refusesPlacementOn({ typeId: 'minecraft:stone' }, item('minecraft:stone_button')), false, 'other blocks untouched');
+    const { panelFacingFor } = await import('../starstone_bp/scripts/panelComponent.js');
+    const player = (head, look) => ({ getHeadLocation: () => head, getViewDirection: () => look });
+    const block = { x: 10, y: 64, z: 10 };
+    const at = (eye, look) => panelFacingFor(block, player(eye, look));
+    assert.equal(at({ x: 10.5, y: 67.6, z: 10.5 }, { x: 0, y: -1, z: 0 }), 'down', 'looked down from above');
+    assert.equal(at({ x: 10.5, y: 62.6, z: 10.5 }, { x: 0, y: 1, z: 0 }), 'up', 'looked up from below');
+    assert.equal(at({ x: 5.5, y: 65.6, z: 10.5 }, { x: 1, y: 0, z: 0.1 }), 'east');
+    assert.equal(at({ x: 15.5, y: 65.6, z: 10.5 }, { x: -1, y: 0, z: 0.1 }), 'west');
+    assert.equal(at({ x: 10.5, y: 65.6, z: 5.5 }, { x: 0.1, y: 0, z: 1 }), 'south');
+    assert.equal(at({ x: 10.5, y: 65.6, z: 15.5 }, { x: 0.1, y: 0, z: -1 }), 'north');
+    assert.equal(at({ x: 5.5, y: 67.6, z: 10.5 }, { x: 1, y: -1, z: 0 }), 'east', 'far above: horizontal look wins');
 }
 // Support, pistons and chunk snapshots.
 {
@@ -138,7 +131,7 @@ console.log('hardlight panel: part A ok');
 // --- shared helpers for parts B and C -------------------------------------------------------------------------
 const P = HARDLIGHT_PANEL_ID;
 const ref = (f, x, y, z, lane = 'main') => `${f.dim.id}|${x}|${y}|${z}#${lane}`;
-const panelAt = (f, x, y, z, facing = 'north', powered = false) => f.put(P, x, y, z, { 'minecraft:facing_direction': facing, 'starstone:powered': powered });
+const panelAt = (f, x, y, z, facing = 'north', powered = false) => f.put(P, x, y, z, { 'starstone:facing': facing, 'starstone:powered': powered });
 const wire = (f, x, z) => { stone(f, x, z); return f.put('starstone:cable', x, 0, z); };
 async function place(f, ...blocks) {
     for (const b of blocks) cable.schedulePlaced(b);

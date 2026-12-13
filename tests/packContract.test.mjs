@@ -163,3 +163,19 @@ assert.deepEqual(read(`${bp}/blocks/ore.json`)['minecraft:block'].description.me
         `${def.identifier}: listed in the catalog and in its group`);
     for (const id of groupOf.keys()) assert.ok(defs.some(d => d.identifier === id), `${id}: catalog entry is a visible item`);
 }
+
+// Thin Starstone blocks give no support to vanilla attachments (`support: stair`, verified in game 2026-12-13 to hold only
+// without the placement_direction facing_direction trait); full cubes keep the default full support.
+{
+    const thin = ['cable','bridge','lamp','redstone_input','redstone_output','inner_corner','inner_corner_trench','hardlight_panel'].map(id => `${bp}/blocks/${id}.json`);
+    for (const dir of ['starstone_letters_bp/blocks/neon']) for (const f of fs.readdirSync(dir)) thin.push(`${dir}/${f}`);
+    for (const file of thin) {
+        const node = read(file)['minecraft:block'];
+        assert.deepEqual(node.components['minecraft:support'],{shape:'stair'},`${file} gives no support`);
+        assert.equal(node.description.traits?.['minecraft:placement_direction'],undefined,`${file}: placement_direction facing_direction leaks support`);
+    }
+    for (const id of ['ore','starstone_block','generator','conduit','conduit_elbow','spike_trap','flame_jet']) {
+        const file = `${bp}/blocks/${id}.json`;
+        if (fs.existsSync(file)) assert.equal(read(file)['minecraft:block'].components['minecraft:support'],undefined,`${file} stays a full cube`);
+    }
+}

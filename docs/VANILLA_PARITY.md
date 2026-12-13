@@ -55,6 +55,11 @@ study, probe notes): git `08a2e65` and earlier. Counterparts: redstone ore, lamp
 
 ## Known limits
 
+- Thin Starstone blocks (cable, bridge, lamp, Redstone Input and Output, inner corners, neon letters, Hardlight Panel) carry
+  `minecraft:support {"shape": "stair"}` (owner 2026-12-13, 1.26.70; the support sweep showed full support for every vanilla
+  attachment before): vanilla torches, buttons, lanterns and the like no longer attach to them. Custom blocks from other mods can
+  still attach, and carpets and signs still place against a panel. Starstone's own mounting stays script policy (`support.js`:
+  thin Starstone blocks never support another part), unaffected. The Hologram Pedestal already had the line.
 - The `doTileDrops:false` -> no XP gate is a guess (Java does it), not verified Bedrock parity.
 - Output writes are budgeted and coalesce newer levels: no pulse-fidelity promise through
   large networks.
@@ -62,8 +67,9 @@ study, probe notes): git `08a2e65` and earlier. Counterparts: redstone ore, lamp
   `_item` placers; no saved-item migration.
 - Lamp is a thin panel, not a full-cube lamp (no 6-tick off delay, no opacity); lamp/devices
   do not copy redstone ore's contact glow.
-- Hardlight Panel (owner 2026-12-01, DESIGN.md): immovable by pistons; not a support (`support: stair`, nothing mounts on
-  it); not a vanilla redstone conductor (like glass); a player or mob inside a cell that turns solid is pushed out by its
+- Hardlight Panel (owner 2026-12-01, DESIGN.md): immovable by pistons; not a support (`support: stair` with its own `starstone:facing`
+  state, so the engine refuses vanilla buttons, torches, lanterns and the like; carpets and signs still place, and custom blocks of other mods
+  still attach until beta `Block.canPlace` is stable, owner 2026-12-13); not a vanilla redstone conductor (like glass); a player or mob inside a cell that turns solid is pushed out by its
   centre of mass; `one_way_collidable` has no effect; TNT breaks it and it drops itself. In-game checks: TEST-WORLD.md "Open in-game checks".
 - Hologram Pedestal (owner 2026-12-03/04, DESIGN.md "Hologram Pedestal"): material like the Lamp (0.3 s, explosion 0.3, glass sounds),
   water as the Lamp; immovable by pistons, and a piston moving the block below pops it (the shared support-motion service); `support: stair`

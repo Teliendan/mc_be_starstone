@@ -77,7 +77,7 @@ for (let x = 0; x < 45; x++) for (let z = 0; z < 45; z++) {
 }
 const wall = [];
 for (let x = 0; x < 20; x++) for (let y = 64; y < 84; y++) {
-    const b = writeCounter2(f.put(P, x, y, -1, { 'minecraft:facing_direction': 'north', 'starstone:powered': false }));
+    const b = writeCounter2(f.put(P, x, y, -1, { 'starstone:facing': 'north', 'starstone:powered': false }));
     if ((x + y) % 5 === 0) b.isWaterlogged = true;
     placementIndex.record(b); wall.push(b);
 }
@@ -121,7 +121,7 @@ for (const enabled of [false, true]) {
 // W2: placing and removing a wall panel stays within budget.
 reset();
 {
-    const extra = writeCounter2(f.put(P, 20, 64, -1, { 'minecraft:facing_direction': 'north', 'starstone:powered': false }));
+    const extra = writeCounter2(f.put(P, 20, 64, -1, { 'starstone:facing': 'north', 'starstone:powered': false }));
     call(() => { schedulePlaced(extra); });
     await drain();
     report('W2 place one panel into the wall');
