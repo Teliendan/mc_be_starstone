@@ -17,15 +17,11 @@ import { registerNeonPickFix, registerNeonRecolor } from "./neonLetters.js";
 import { registerConduitElbow } from "./conduitElbow.js";
 import { registerHologramPedestal } from "./hologramPedestal.js";
 
-// Engine-side event filter for core blocks; neon letters report their own breaks (electricalBreak.js).
-world.afterEvents.worldLoad.subscribe(() => {
-    console.log("[Starstone] Starstone active.");
-});
-
 // Placement discovery runs from each block component's onPlace hook (cableComponent.js,
 // generatorComponent.js): the new node is discovered and merged into the runtime
 // index, while unrelated cached networks stay untouched.
 
+// Engine-side event filter for core blocks; neon letters report their own breaks (electricalBreak.js).
 world.afterEvents.playerBreakBlock.subscribe(handleElectricalBreak, { blockTypes: CORE_ELECTRICAL_IDS });
 
 // The only gated block is the ore, which is not electrical but may support a cable.
