@@ -2,6 +2,16 @@
 
 Player-facing changes of each published release, newest first.
 
+## 0.7.0 (2026-12-14)
+
+> ⚠ Changes marked ⚠ change or remove content in existing worlds. Back up your worlds first.
+
+### Changed
+
+- Torches, buttons, lanterns, levers and other blocks that need support no longer attach to cables, bridges, lamps, Redstone Inputs and Outputs, inner corners, neon letters or Force Fields. Force Fields placed before this lose their direction once and must be placed again. ⚠
+- Now needs Minecraft Bedrock 1.26.70 or newer.
+- Cables, lamps, adapters, Neon Letters, Inner Corners, Bridges and Hologram Pedestals now pop the moment their support is pushed away, removed or replaced, including by a piston, instead of a moment later. It uses the new block-change detection from Minecraft 1.26.70, so the add-on also does less work in the background.
+
 ## 0.6.0 (2026-12-06)
 
 > ⚠ Changes marked ⚠ change or remove content in existing worlds. Back up your worlds first.
