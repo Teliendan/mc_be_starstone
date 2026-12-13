@@ -42,7 +42,7 @@ Requirements: needs Minecraft Bedrock 1.26.70 or newer (tested on 1.26.70). No e
 
 ## Known issues
 
-- Force Fields placed in an older version lose their direction once and need to be placed again. Carpets and signs can still be placed against a Force Field. Blocks from other add-ons (such as wall decorations) can still attach to Force Fields, cables, lamps and neon letters; the game gives add-ons no way to stop that yet.
+- Carpets and signs can still be placed against a Force Field. Blocks from other add-ons (such as wall decorations) can still attach to Force Fields, cables, lamps and neon letters; the game gives add-ons no way to stop that yet.
 - Very large networks may take a moment to update and can swallow very short redstone pulses.
 - There is no in-game manual. Look blocks and recipes up in the [wiki](https://teliendan.com/wiki/starstone/?utm_source=github&utm_medium=referral&utm_campaign=profile&utm_content=readme).
 

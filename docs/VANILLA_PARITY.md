@@ -59,7 +59,8 @@ study, probe notes): git `08a2e65` and earlier. Counterparts: redstone ore, lamp
   `minecraft:support {"shape": "stair"}` (owner 2026-12-13, 1.26.70; the support sweep showed full support for every vanilla
   attachment before): vanilla torches, buttons, lanterns and the like no longer attach to them. Custom blocks from other mods can
   still attach, and carpets and signs still place against a panel. Starstone's own mounting stays script policy (`support.js`:
-  thin Starstone blocks never support another part), unaffected. The Hologram Pedestal already had the line.
+  thin Starstone blocks never support another part), unaffected. The Hologram Pedestal already had the line. Verified in game by the owner (1.26.70, 2026-12-13, c7d1f70):
+  panel placement as before, vanilla attachments refused on all these blocks, cables still mount and power.
 - The `doTileDrops:false` -> no XP gate is a guess (Java does it), not verified Bedrock parity.
 - Output writes are budgeted and coalesce newer levels: no pulse-fidelity promise through
   large networks.
