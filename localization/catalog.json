@@ -71,9 +71,9 @@
           }
         },
         "pack.description": {
-          "source": "Starstone behavior pack: electrical networks and crafting.",
+          "source": "Updates & wiki: teliendan.com · Starstone behavior pack: electrical networks and crafting.",
           "context": {
-            "meaning": "Pack title or description for starstone_bp. BP means behavior pack; RP means resource pack. Keep mod brands unchanged.",
+            "meaning": "Pack title or description for starstone_bp. BP means behavior pack; RP means resource pack. Keep mod brands unchanged. Starts with where to find updates and the wiki: keep the domain teliendan.com exactly as written, translate only the words before it.",
             "location": "starstone_bp: pack selection screen",
             "trigger": "Shown when the player views or uses this content.",
             "tone": "Clear Minecraft UI",
@@ -83,43 +83,43 @@
           "placeholders": [],
           "translations": {
             "cs_CZ": {
-              "text": "Balíček chování Starstone: elektrické sítě a recepty.",
-              "based_on": "72018648535ef5e94a6d1d813c5c0359ce38fec31818d419b0adaebca9aff28c",
+              "text": "Aktualizace a wiki: teliendan.com · Balíček chování Starstone: elektrické sítě a recepty.",
+              "based_on": "613cba643dff21de8388669914351ed5f2d933fbaeedc924114f016d7ac205b9",
               "status": "ai-draft"
             },
             "es_ES": {
-              "text": "Pack de comportamientos de Starstone: redes eléctricas y fabricación.",
-              "based_on": "72018648535ef5e94a6d1d813c5c0359ce38fec31818d419b0adaebca9aff28c",
+              "text": "Actualizaciones y wiki: teliendan.com · Pack de comportamientos de Starstone: redes eléctricas y fabricación.",
+              "based_on": "613cba643dff21de8388669914351ed5f2d933fbaeedc924114f016d7ac205b9",
               "status": "ai-draft"
             },
             "es_MX": {
-              "text": "Pack de comportamiento de Starstone: redes eléctricas y fabricación.",
-              "based_on": "72018648535ef5e94a6d1d813c5c0359ce38fec31818d419b0adaebca9aff28c",
+              "text": "Actualizaciones y wiki: teliendan.com · Pack de comportamiento de Starstone: redes eléctricas y fabricación.",
+              "based_on": "613cba643dff21de8388669914351ed5f2d933fbaeedc924114f016d7ac205b9",
               "status": "ai-draft"
             },
             "pt_PT": {
-              "text": "Pack de comportamento do Starstone: redes elétricas e receitas.",
-              "based_on": "72018648535ef5e94a6d1d813c5c0359ce38fec31818d419b0adaebca9aff28c",
+              "text": "Atualizações e wiki: teliendan.com · Pack de comportamento do Starstone: redes elétricas e receitas.",
+              "based_on": "613cba643dff21de8388669914351ed5f2d933fbaeedc924114f016d7ac205b9",
               "status": "ai-draft"
             },
             "pt_BR": {
-              "text": "Pacote de comportamento de Starstone: redes elétricas e fabricação.",
-              "based_on": "72018648535ef5e94a6d1d813c5c0359ce38fec31818d419b0adaebca9aff28c",
+              "text": "Atualizações e wiki: teliendan.com · Pacote de comportamento de Starstone: redes elétricas e fabricação.",
+              "based_on": "613cba643dff21de8388669914351ed5f2d933fbaeedc924114f016d7ac205b9",
               "status": "ai-draft"
             },
             "de_DE": {
-              "text": "Verhaltenspaket für Starstone: Stromnetze und Herstellung.",
-              "based_on": "72018648535ef5e94a6d1d813c5c0359ce38fec31818d419b0adaebca9aff28c",
+              "text": "Updates und Wiki: teliendan.com · Verhaltenspaket für Starstone: Stromnetze und Herstellung.",
+              "based_on": "613cba643dff21de8388669914351ed5f2d933fbaeedc924114f016d7ac205b9",
               "status": "ai-draft"
             },
             "fr_FR": {
-              "text": "Pack de comportement de Starstone : réseaux électriques et fabrication.",
-              "based_on": "72018648535ef5e94a6d1d813c5c0359ce38fec31818d419b0adaebca9aff28c",
+              "text": "Mises à jour et wiki : teliendan.com · Pack de comportement de Starstone : réseaux électriques et fabrication.",
+              "based_on": "613cba643dff21de8388669914351ed5f2d933fbaeedc924114f016d7ac205b9",
               "status": "ai-draft"
             },
             "pl_PL": {
-              "text": "Paczka zachowań Starstone: sieci elektryczne i wytwarzanie.",
-              "based_on": "72018648535ef5e94a6d1d813c5c0359ce38fec31818d419b0adaebca9aff28c",
+              "text": "Aktualizacje i wiki: teliendan.com · Paczka zachowań Starstone: sieci elektryczne i wytwarzanie.",
+              "based_on": "613cba643dff21de8388669914351ed5f2d933fbaeedc924114f016d7ac205b9",
               "status": "ai-draft"
             }
           }
@@ -2780,9 +2780,9 @@
           }
         },
         "pack.description": {
-          "source": "Starstone resource pack: textures, models and text.",
+          "source": "Updates & wiki: teliendan.com · Starstone resource pack: textures, models and text.",
           "context": {
-            "meaning": "Pack title or description for starstone_rp. BP means behavior pack; RP means resource pack. Keep mod brands unchanged.",
+            "meaning": "Pack title or description for starstone_rp. BP means behavior pack; RP means resource pack. Keep mod brands unchanged. Starts with where to find updates and the wiki: keep the domain teliendan.com exactly as written, translate only the words before it.",
             "location": "starstone_rp: pack selection screen",
             "trigger": "Shown when the player views or uses this content.",
             "tone": "Clear Minecraft UI",
@@ -2792,43 +2792,43 @@
           "placeholders": [],
           "translations": {
             "cs_CZ": {
-              "text": "Balíček zdrojů Starstone: textury, modely a texty.",
-              "based_on": "c2eea5bea4ee8f5926dc2018d0bee40395d7bf1f1d4de7e39223bef7aaacb90b",
+              "text": "Aktualizace a wiki: teliendan.com · Balíček zdrojů Starstone: textury, modely a texty.",
+              "based_on": "49392ff0f5b65e6e9bc710a14946f02cffc283921930035fdf45bbb46187bcbd",
               "status": "ai-draft"
             },
             "es_ES": {
-              "text": "Paquete de recursos de Starstone: texturas, modelos y textos.",
-              "based_on": "c2eea5bea4ee8f5926dc2018d0bee40395d7bf1f1d4de7e39223bef7aaacb90b",
+              "text": "Actualizaciones y wiki: teliendan.com · Paquete de recursos de Starstone: texturas, modelos y textos.",
+              "based_on": "49392ff0f5b65e6e9bc710a14946f02cffc283921930035fdf45bbb46187bcbd",
               "status": "ai-draft"
             },
             "es_MX": {
-              "text": "Pack de recursos de Starstone: texturas, modelos y textos.",
-              "based_on": "c2eea5bea4ee8f5926dc2018d0bee40395d7bf1f1d4de7e39223bef7aaacb90b",
+              "text": "Actualizaciones y wiki: teliendan.com · Pack de recursos de Starstone: texturas, modelos y textos.",
+              "based_on": "49392ff0f5b65e6e9bc710a14946f02cffc283921930035fdf45bbb46187bcbd",
               "status": "ai-draft"
             },
             "pt_PT": {
-              "text": "Pack de recursos do Starstone: texturas, modelos e textos.",
-              "based_on": "c2eea5bea4ee8f5926dc2018d0bee40395d7bf1f1d4de7e39223bef7aaacb90b",
+              "text": "Atualizações e wiki: teliendan.com · Pack de recursos do Starstone: texturas, modelos e textos.",
+              "based_on": "49392ff0f5b65e6e9bc710a14946f02cffc283921930035fdf45bbb46187bcbd",
               "status": "ai-draft"
             },
             "pt_BR": {
-              "text": "Pacote de recursos de Starstone: texturas, modelos e textos.",
-              "based_on": "c2eea5bea4ee8f5926dc2018d0bee40395d7bf1f1d4de7e39223bef7aaacb90b",
+              "text": "Atualizações e wiki: teliendan.com · Pacote de recursos de Starstone: texturas, modelos e textos.",
+              "based_on": "49392ff0f5b65e6e9bc710a14946f02cffc283921930035fdf45bbb46187bcbd",
               "status": "ai-draft"
             },
             "de_DE": {
-              "text": "Ressourcenpaket für Starstone: Texturen, Modelle und Texte.",
-              "based_on": "c2eea5bea4ee8f5926dc2018d0bee40395d7bf1f1d4de7e39223bef7aaacb90b",
+              "text": "Updates und Wiki: teliendan.com · Ressourcenpaket für Starstone: Texturen, Modelle und Texte.",
+              "based_on": "49392ff0f5b65e6e9bc710a14946f02cffc283921930035fdf45bbb46187bcbd",
               "status": "ai-draft"
             },
             "fr_FR": {
-              "text": "Pack de ressources de Starstone : textures, modèles et textes.",
-              "based_on": "c2eea5bea4ee8f5926dc2018d0bee40395d7bf1f1d4de7e39223bef7aaacb90b",
+              "text": "Mises à jour et wiki : teliendan.com · Pack de ressources de Starstone : textures, modèles et textes.",
+              "based_on": "49392ff0f5b65e6e9bc710a14946f02cffc283921930035fdf45bbb46187bcbd",
               "status": "ai-draft"
             },
             "pl_PL": {
-              "text": "Paczka zasobów Starstone: tekstury, modele i teksty.",
-              "based_on": "c2eea5bea4ee8f5926dc2018d0bee40395d7bf1f1d4de7e39223bef7aaacb90b",
+              "text": "Aktualizacje i wiki: teliendan.com · Paczka zasobów Starstone: tekstury, modele i teksty.",
+              "based_on": "49392ff0f5b65e6e9bc710a14946f02cffc283921930035fdf45bbb46187bcbd",
               "status": "ai-draft"
             }
           }
@@ -8316,9 +8316,9 @@
           }
         },
         "pack.description": {
-          "source": "Optional neon letters, digits and symbols that light up on a Starstone network. Requires the Starstone packs.",
+          "source": "Updates & wiki: teliendan.com · Optional neon letters, digits and symbols that light up on a Starstone network. Requires the Starstone packs.",
           "context": {
-            "meaning": "Pack title or description for starstone_letters_bp, the optional neon letters pack of Starstone. BP means behavior pack. Keep mod brands unchanged.",
+            "meaning": "Pack title or description for starstone_letters_bp, the optional neon letters pack of Starstone. BP means behavior pack. Keep mod brands unchanged. Starts with where to find updates and the wiki: keep the domain teliendan.com exactly as written, translate only the words before it.",
             "location": "starstone_letters_bp: pack selection screen",
             "trigger": "Shown when the player views or uses this content.",
             "tone": "Clear Minecraft UI",
@@ -8328,43 +8328,43 @@
           "placeholders": [],
           "translations": {
             "cs_CZ": {
-              "text": "Volitelná neonová písmena, číslice a symboly, které svítí na síti Starstonu. Vyžaduje balíčky Starstone.",
-              "based_on": "bd4aa5be31a5774537931140660ced3e19f0910223083a054e9098472b89b401",
+              "text": "Aktualizace a wiki: teliendan.com · Volitelná neonová písmena, číslice a symboly, které svítí na síti Starstonu. Vyžaduje balíčky Starstone.",
+              "based_on": "b6a3e5d86a18716207a5054c56a0015459608550612c5d76def0fc4cc29e89b5",
               "status": "ai-draft"
             },
             "es_ES": {
-              "text": "Letras, dígitos y símbolos de neón opcionales que se encienden en una red de Starstone. Requiere los paquetes de Starstone.",
-              "based_on": "bd4aa5be31a5774537931140660ced3e19f0910223083a054e9098472b89b401",
+              "text": "Actualizaciones y wiki: teliendan.com · Letras, dígitos y símbolos de neón opcionales que se encienden en una red de Starstone. Requiere los paquetes de Starstone.",
+              "based_on": "b6a3e5d86a18716207a5054c56a0015459608550612c5d76def0fc4cc29e89b5",
               "status": "ai-draft"
             },
             "es_MX": {
-              "text": "Letras, dígitos y símbolos de neón opcionales que se encienden en una red de Starstone. Requiere los paquetes de Starstone.",
-              "based_on": "bd4aa5be31a5774537931140660ced3e19f0910223083a054e9098472b89b401",
+              "text": "Actualizaciones y wiki: teliendan.com · Letras, dígitos y símbolos de neón opcionales que se encienden en una red de Starstone. Requiere los paquetes de Starstone.",
+              "based_on": "b6a3e5d86a18716207a5054c56a0015459608550612c5d76def0fc4cc29e89b5",
               "status": "ai-draft"
             },
             "pt_PT": {
-              "text": "Letras, algarismos e símbolos de néon opcionais que acendem numa rede de Starstone. Requer os pacotes Starstone.",
-              "based_on": "bd4aa5be31a5774537931140660ced3e19f0910223083a054e9098472b89b401",
+              "text": "Atualizações e wiki: teliendan.com · Letras, algarismos e símbolos de néon opcionais que acendem numa rede de Starstone. Requer os pacotes Starstone.",
+              "based_on": "b6a3e5d86a18716207a5054c56a0015459608550612c5d76def0fc4cc29e89b5",
               "status": "ai-draft"
             },
             "pt_BR": {
-              "text": "Letras, algarismos e símbolos de neon opcionais que acendem em uma rede de Starstone. Requer os pacotes Starstone.",
-              "based_on": "bd4aa5be31a5774537931140660ced3e19f0910223083a054e9098472b89b401",
+              "text": "Atualizações e wiki: teliendan.com · Letras, algarismos e símbolos de neon opcionais que acendem em uma rede de Starstone. Requer os pacotes Starstone.",
+              "based_on": "b6a3e5d86a18716207a5054c56a0015459608550612c5d76def0fc4cc29e89b5",
               "status": "ai-draft"
             },
             "de_DE": {
-              "text": "Optionale Neonbuchstaben, -ziffern und -symbole, die an einem Starstone-Netz leuchten. Benötigt die Starstone-Pakete.",
-              "based_on": "bd4aa5be31a5774537931140660ced3e19f0910223083a054e9098472b89b401",
+              "text": "Updates und Wiki: teliendan.com · Optionale Neonbuchstaben, -ziffern und -symbole, die an einem Starstone-Netz leuchten. Benötigt die Starstone-Pakete.",
+              "based_on": "b6a3e5d86a18716207a5054c56a0015459608550612c5d76def0fc4cc29e89b5",
               "status": "ai-draft"
             },
             "fr_FR": {
-              "text": "Lettres, chiffres et symboles néon facultatifs qui s'allument sur un réseau Starstone. Nécessite les packs Starstone.",
-              "based_on": "bd4aa5be31a5774537931140660ced3e19f0910223083a054e9098472b89b401",
+              "text": "Mises à jour et wiki : teliendan.com · Lettres, chiffres et symboles néon facultatifs qui s'allument sur un réseau Starstone. Nécessite les packs Starstone.",
+              "based_on": "b6a3e5d86a18716207a5054c56a0015459608550612c5d76def0fc4cc29e89b5",
               "status": "ai-draft"
             },
             "pl_PL": {
-              "text": "Opcjonalne neonowe litery, cyfry i symbole, które świecą w sieci Starstone. Wymaga pakietów Starstone.",
-              "based_on": "bd4aa5be31a5774537931140660ced3e19f0910223083a054e9098472b89b401",
+              "text": "Aktualizacje i wiki: teliendan.com · Opcjonalne neonowe litery, cyfry i symbole, które świecą w sieci Starstone. Wymaga pakietów Starstone.",
+              "based_on": "b6a3e5d86a18716207a5054c56a0015459608550612c5d76def0fc4cc29e89b5",
               "status": "ai-draft"
             }
           }
