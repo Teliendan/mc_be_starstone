@@ -198,7 +198,7 @@ def block(identifier):
             'minecraft:support':{'shape':'stair'},
             'starstone:piston_support':{},'minecraft:light_dampening':0,
             'minecraft:selection_box':{'origin':[-8,0,-8],'size':[16,16,16]},
-            'minecraft:collision_box':False,'minecraft:map_color':[30,40,60],
+            'minecraft:collision_box':False,
             'minecraft:destructible_by_mining':block_format.mining(0,block_format.CURRENT_FORMAT),
             'minecraft:loot':'loot_tables/blocks/inner_corner.json',
             'minecraft:geometry':{'identifier':'geometry.starstone_inner_corner',

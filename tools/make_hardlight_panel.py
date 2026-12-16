@@ -276,7 +276,6 @@ def block_file():
         "minecraft:destructible_by_explosion": {"explosion_resistance": 6},
         "minecraft:destructible_by_mining": block_format.mining(5, block_format.CURRENT_FORMAT),
         "minecraft:liquid_detection": {"detection_rules": [dict(WATER_OFF)]},
-        "minecraft:map_color": [70, 205, 255],
         "minecraft:loot": "loot_tables/blocks/hardlight_panel.json",
         "minecraft:movable": {"movement_type": "immovable"},
         "minecraft:light_dampening": 0,
@@ -359,6 +358,9 @@ def build():
         entry["harvest"] = ("Same as the Generator (owner 2026-12-01, Hardlight Panel): any tool or hand collects the native "
                             "self-drop; pickaxe effectiveness changes breaking speed without imposing a collection gate.")
         entry["loot_checks"] = {"loot_tables/blocks/hardlight_panel.json": entry["loot_checks"]["loot_tables/blocks/generator.json"]}
+        entry.setdefault("property_checks", {})["minecraft:map_color"] = {
+            "counterpart": "minecraft:glass_pane", "absent": True,
+            "source": "AllayMC BedrockData 1.21.0.03 dump, bedrock-blocks remaining-block-properties.md"}
         data["blocks"][ID] = entry
     out["starstone_bp/block_materials.json"] = merged(BP / "block_materials.json", policy, 2)
     return out

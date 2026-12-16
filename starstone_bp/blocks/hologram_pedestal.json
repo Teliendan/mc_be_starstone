@@ -107,11 +107,6 @@
           }
         ]
       },
-      "minecraft:map_color": [
-        30,
-        40,
-        60
-      ],
       "minecraft:loot": "loot_tables/blocks/hologram_pedestal.json",
       "minecraft:neighbor_change": {
         "neighbor_directions": [

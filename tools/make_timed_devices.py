@@ -101,7 +101,7 @@ def trap_block(block_id, casing, face_texture, back):
                 'minecraft:destructible_by_mining': block_format.mining(5, block_format.CURRENT_FORMAT),
                 'minecraft:liquid_detection': {'detection_rules': [
                     {'liquid_type': 'water', 'can_contain_liquid': False, 'on_liquid_touches': 'blocking'}]},
-                'minecraft:map_color': [30, 40, 60],
+                'minecraft:map_color': '#4c3e5c',
                 'minecraft:loot': f'loot_tables/blocks/{block_id.split(":")[1]}.json',
                 'minecraft:geometry': 'minecraft:geometry.full_block',
                 'minecraft:redstone_conductivity': {'redstone_conductor': True},

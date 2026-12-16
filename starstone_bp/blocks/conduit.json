@@ -43,11 +43,7 @@
                 ]
             },
             "starstone:conduit": {},
-            "minecraft:map_color": [
-                30,
-                40,
-                60
-            ],
+            "minecraft:map_color": "#4c3e5c",
             "minecraft:destructible_by_mining": {
                 "base_time_to_destroy": 5
             },

@@ -380,3 +380,7 @@ If exact native wrong-tool statistics/effects or custom-tool wear are required,
 the script replacement's documented limits need an explicit decision after the
 in-game comparison. Ore access for custom/modded or future pickaxe IDs remains a
 separate tier-design decision; no new IDs are silently assigned iron-tier ability.
+
+## Maps (owner, 2026-12-16)
+
+Colours from the vanilla map palette. Surface devices are not drawn, like their counterparts (recorded in `block_materials.json`): cables, inner corners, bridge (redstone wire), adapters (repeater), lamp, neon letters, pedestal (redstone lamp), hardlight panel (glass pane). Drawn: ore `#646464` (deepslate ores, owner), Block of Starstone `#4a80ff` (lapis block), conduits, generator, flame jet, spike trap `#4c3e5c` (nearest to the dark casing).

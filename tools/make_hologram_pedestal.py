@@ -128,7 +128,6 @@ def block_file():
         "minecraft:liquid_detection": {"detection_rules": [{
             "liquid_type": "water", "can_contain_liquid": True, "on_liquid_touches": "no_reaction",
             "stops_liquid_flowing_from_direction": [], "use_liquid_clipping": False}]},
-        "minecraft:map_color": [30, 40, 60],
         "minecraft:loot": "loot_tables/blocks/hologram_pedestal.json",
         # The pedestal stands on its block below only (fixed face up): listen to that direction, not all six.
         "minecraft:neighbor_change": {"neighbor_directions": ["down"]},

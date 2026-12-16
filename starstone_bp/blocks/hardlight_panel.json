@@ -44,11 +44,6 @@
           }
         ]
       },
-      "minecraft:map_color": [
-        70,
-        205,
-        255
-      ],
       "minecraft:loot": "loot_tables/blocks/hardlight_panel.json",
       "minecraft:movable": {
         "movement_type": "immovable"

@@ -411,7 +411,6 @@ def block_json(ident, key, colors, hidden):
                     "liquid_type": "water", "can_contain_liquid": True, "on_liquid_touches": "no_reaction",
                     "stops_liquid_flowing_from_direction": [], "use_liquid_clipping": False}]},
                 "minecraft:movable": {"movement_type": "popped"},
-                "minecraft:map_color": [42, 166, 255],
                 "minecraft:sound": {"sound": "glass"},
                 "minecraft:loot": f"loot_tables/blocks/neon/{key}.json",
                 "starstone:surface": {},
@@ -599,10 +598,11 @@ def write_catalog():
         "constraints": "Preserve namespace IDs, commands, coordinates, color codes, placeholder order and lore "
                        "proper names. Action-bar labels must stay short; no assumed player gender.",
     }
-    set_entries(catalog, "starstone_letters_bp", {
-        "pack.name": entry(PACK_NAME[0], PACK_NAME[1:], pack_context),
-        "pack.description": entry(PACK_DESCRIPTION[0], PACK_DESCRIPTION[1:], pack_context),
-    })
+    texts = {"pack.name": entry(PACK_NAME[0], PACK_NAME[1:], pack_context)}
+    # The catalog owns an existing description (it gained the wiki line in 2026-12); only a new pack takes this one.
+    if "pack.description" not in catalog["packs"].get("starstone_letters_bp", {}).get("entries", {}):
+        texts["pack.description"] = entry(PACK_DESCRIPTION[0], PACK_DESCRIPTION[1:], pack_context)
+    set_entries(catalog, "starstone_letters_bp", texts)
     # The group name is shown from the RP; packs keep their keys in catalog order (letters pack after the core).
     write(path, catalog)
 

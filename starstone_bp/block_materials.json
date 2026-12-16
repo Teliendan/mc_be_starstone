@@ -9,6 +9,11 @@
           "counterpart": "minecraft:unpowered_repeater",
           "expected": "wood",
           "source": "reference/vanilla/current/resource_packs/vanilla/blocks.json"
+        },
+        "minecraft:map_color": {
+          "counterpart": "minecraft:redstone_wire",
+          "absent": true,
+          "source": "AllayMC BedrockData 1.21.0.03 dump, bedrock-blocks remaining-block-properties.md"
         }
       }
     },
@@ -20,6 +25,11 @@
           "counterpart": "minecraft:unpowered_repeater",
           "expected": "wood",
           "source": "reference/vanilla/current/resource_packs/vanilla/blocks.json"
+        },
+        "minecraft:map_color": {
+          "counterpart": "minecraft:redstone_wire",
+          "absent": true,
+          "source": "AllayMC BedrockData 1.21.0.03 dump, bedrock-blocks remaining-block-properties.md"
         }
       }
     },
@@ -101,6 +111,11 @@
           "counterpart": "minecraft:unpowered_repeater",
           "expected": "wood",
           "source": "reference/vanilla/current/resource_packs/vanilla/blocks.json"
+        },
+        "minecraft:map_color": {
+          "counterpart": "minecraft:redstone_wire",
+          "absent": true,
+          "source": "AllayMC BedrockData 1.21.0.03 dump, bedrock-blocks remaining-block-properties.md"
         }
       }
     },
@@ -112,6 +127,11 @@
           "counterpart": "minecraft:unpowered_repeater",
           "expected": "wood",
           "source": "reference/vanilla/current/resource_packs/vanilla/blocks.json"
+        },
+        "minecraft:map_color": {
+          "counterpart": "minecraft:redstone_wire",
+          "absent": true,
+          "source": "AllayMC BedrockData 1.21.0.03 dump, bedrock-blocks remaining-block-properties.md"
         }
       }
     },
@@ -123,6 +143,11 @@
           "counterpart": "minecraft:redstone_lamp",
           "expected": "glass",
           "source": "reference/vanilla/current/resource_packs/vanilla/blocks.json"
+        },
+        "minecraft:map_color": {
+          "counterpart": "minecraft:redstone_lamp",
+          "absent": true,
+          "source": "AllayMC BedrockData 1.21.0.03 dump, bedrock-blocks remaining-block-properties.md"
         }
       }
     },
@@ -193,6 +218,11 @@
           "counterpart": "minecraft:unpowered_repeater",
           "expected": "wood",
           "source": "reference/vanilla/current/resource_packs/vanilla/blocks.json"
+        },
+        "minecraft:map_color": {
+          "counterpart": "minecraft:unpowered_repeater",
+          "absent": true,
+          "source": "AllayMC BedrockData 1.21.0.03 dump, bedrock-blocks remaining-block-properties.md"
         }
       }
     },
@@ -204,6 +234,11 @@
           "counterpart": "minecraft:unpowered_repeater",
           "expected": "wood",
           "source": "reference/vanilla/current/resource_packs/vanilla/blocks.json"
+        },
+        "minecraft:map_color": {
+          "counterpart": "minecraft:unpowered_repeater",
+          "absent": true,
+          "source": "AllayMC BedrockData 1.21.0.03 dump, bedrock-blocks remaining-block-properties.md"
         }
       }
     },
@@ -234,6 +269,11 @@
           "counterpart": "minecraft:redstone_block",
           "expected": "stone",
           "source": "reference/vanilla/current/resource_packs/vanilla/blocks.json"
+        },
+        "minecraft:map_color": {
+          "counterpart": "minecraft:glass_pane",
+          "absent": true,
+          "source": "AllayMC BedrockData 1.21.0.03 dump, bedrock-blocks remaining-block-properties.md"
         }
       },
       "loot_checks": {
@@ -285,6 +325,11 @@
           "counterpart": "minecraft:redstone_lamp",
           "expected": "glass",
           "source": "reference/vanilla/current/resource_packs/vanilla/blocks.json"
+        },
+        "minecraft:map_color": {
+          "counterpart": "minecraft:redstone_lamp",
+          "absent": true,
+          "source": "AllayMC BedrockData 1.21.0.03 dump, bedrock-blocks remaining-block-properties.md"
         }
       }
     }

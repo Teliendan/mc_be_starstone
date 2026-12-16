@@ -31,11 +31,7 @@
       "minecraft:movable": {
         "movement_type": "push_pull"
       },
-      "minecraft:map_color": [
-        24,
-        60,
-        171
-      ],
+      "minecraft:map_color": "#4a80ff",
       "minecraft:loot": "loot_tables/blocks/starstone_block.json",
       "minecraft:geometry": "minecraft:geometry.full_block",
       "minecraft:redstone_conductivity": {

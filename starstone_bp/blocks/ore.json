@@ -28,11 +28,7 @@
       "minecraft:movable": {
         "movement_type": "push_pull"
       },
-      "minecraft:map_color": [
-        46,
-        55,
-        80
-      ],
+      "minecraft:map_color": "#646464",
       "minecraft:destructible_by_mining": {
         "base_time_to_destroy": 3
       },

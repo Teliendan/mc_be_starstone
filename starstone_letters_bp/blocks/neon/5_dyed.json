@@ -103,11 +103,6 @@
       "minecraft:movable": {
         "movement_type": "popped"
       },
-      "minecraft:map_color": [
-        42,
-        166,
-        255
-      ],
       "minecraft:sound": {
         "sound": "glass"
       },

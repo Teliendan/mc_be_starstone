@@ -106,11 +106,6 @@
         ]
       },
       "minecraft:collision_box": false,
-      "minecraft:map_color": [
-        30,
-        40,
-        60
-      ],
       "minecraft:destructible_by_mining": {
         "base_time_to_destroy": 0
       },
