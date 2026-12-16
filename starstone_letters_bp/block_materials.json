@@ -21,6 +21,11 @@
             "sound": "glass"
           },
           "source": "reference/vanilla/current/resource_packs/vanilla/blocks.json"
+        },
+        "RP:local_light": {
+          "counterpart": "minecraft:redstone_lamp",
+          "absent": true,
+          "source": "local_lighting.json takes a block id, not a state, so a dyed letter cannot match its dye; plain and dyed letters keep the standard colour alike (owner 2026-12-16, 1.26.70; Microsoft Learn 'Light Sources')."
         }
       }
     },
@@ -44,6 +49,11 @@
             "sound": "glass"
           },
           "source": "reference/vanilla/current/resource_packs/vanilla/blocks.json"
+        },
+        "RP:local_light": {
+          "counterpart": "minecraft:redstone_lamp",
+          "absent": true,
+          "source": "local_lighting.json takes a block id, not a state, so a dyed letter cannot match its dye; plain and dyed letters keep the standard colour alike (owner 2026-12-16, 1.26.70; Microsoft Learn 'Light Sources')."
         }
       }
     },
@@ -67,6 +77,11 @@
             "sound": "glass"
           },
           "source": "reference/vanilla/current/resource_packs/vanilla/blocks.json"
+        },
+        "RP:local_light": {
+          "counterpart": "minecraft:redstone_lamp",
+          "absent": true,
+          "source": "local_lighting.json takes a block id, not a state, so a dyed letter cannot match its dye; plain and dyed letters keep the standard colour alike (owner 2026-12-16, 1.26.70; Microsoft Learn 'Light Sources')."
         }
       }
     },
@@ -90,6 +105,11 @@
             "sound": "glass"
           },
           "source": "reference/vanilla/current/resource_packs/vanilla/blocks.json"
+        },
+        "RP:local_light": {
+          "counterpart": "minecraft:redstone_lamp",
+          "absent": true,
+          "source": "local_lighting.json takes a block id, not a state, so a dyed letter cannot match its dye; plain and dyed letters keep the standard colour alike (owner 2026-12-16, 1.26.70; Microsoft Learn 'Light Sources')."
         }
       }
     },
@@ -113,6 +133,11 @@
             "sound": "glass"
           },
           "source": "reference/vanilla/current/resource_packs/vanilla/blocks.json"
+        },
+        "RP:local_light": {
+          "counterpart": "minecraft:redstone_lamp",
+          "absent": true,
+          "source": "local_lighting.json takes a block id, not a state, so a dyed letter cannot match its dye; plain and dyed letters keep the standard colour alike (owner 2026-12-16, 1.26.70; Microsoft Learn 'Light Sources')."
         }
       }
     },
@@ -136,6 +161,11 @@
             "sound": "glass"
           },
           "source": "reference/vanilla/current/resource_packs/vanilla/blocks.json"
+        },
+        "RP:local_light": {
+          "counterpart": "minecraft:redstone_lamp",
+          "absent": true,
+          "source": "local_lighting.json takes a block id, not a state, so a dyed letter cannot match its dye; plain and dyed letters keep the standard colour alike (owner 2026-12-16, 1.26.70; Microsoft Learn 'Light Sources')."
         }
       }
     },
@@ -159,6 +189,11 @@
             "sound": "glass"
           },
           "source": "reference/vanilla/current/resource_packs/vanilla/blocks.json"
+        },
+        "RP:local_light": {
+          "counterpart": "minecraft:redstone_lamp",
+          "absent": true,
+          "source": "local_lighting.json takes a block id, not a state, so a dyed letter cannot match its dye; plain and dyed letters keep the standard colour alike (owner 2026-12-16, 1.26.70; Microsoft Learn 'Light Sources')."
         }
       }
     },
@@ -182,6 +217,11 @@
             "sound": "glass"
           },
           "source": "reference/vanilla/current/resource_packs/vanilla/blocks.json"
+        },
+        "RP:local_light": {
+          "counterpart": "minecraft:redstone_lamp",
+          "absent": true,
+          "source": "local_lighting.json takes a block id, not a state, so a dyed letter cannot match its dye; plain and dyed letters keep the standard colour alike (owner 2026-12-16, 1.26.70; Microsoft Learn 'Light Sources')."
         }
       }
     },
@@ -205,6 +245,11 @@
             "sound": "glass"
           },
           "source": "reference/vanilla/current/resource_packs/vanilla/blocks.json"
+        },
+        "RP:local_light": {
+          "counterpart": "minecraft:redstone_lamp",
+          "absent": true,
+          "source": "local_lighting.json takes a block id, not a state, so a dyed letter cannot match its dye; plain and dyed letters keep the standard colour alike (owner 2026-12-16, 1.26.70; Microsoft Learn 'Light Sources')."
         }
       }
     },
@@ -228,6 +273,11 @@
             "sound": "glass"
           },
           "source": "reference/vanilla/current/resource_packs/vanilla/blocks.json"
+        },
+        "RP:local_light": {
+          "counterpart": "minecraft:redstone_lamp",
+          "absent": true,
+          "source": "local_lighting.json takes a block id, not a state, so a dyed letter cannot match its dye; plain and dyed letters keep the standard colour alike (owner 2026-12-16, 1.26.70; Microsoft Learn 'Light Sources')."
         }
       }
     },
@@ -251,6 +301,11 @@
             "sound": "glass"
           },
           "source": "reference/vanilla/current/resource_packs/vanilla/blocks.json"
+        },
+        "RP:local_light": {
+          "counterpart": "minecraft:redstone_lamp",
+          "absent": true,
+          "source": "local_lighting.json takes a block id, not a state, so a dyed letter cannot match its dye; plain and dyed letters keep the standard colour alike (owner 2026-12-16, 1.26.70; Microsoft Learn 'Light Sources')."
         }
       }
     },
@@ -274,6 +329,11 @@
             "sound": "glass"
           },
           "source": "reference/vanilla/current/resource_packs/vanilla/blocks.json"
+        },
+        "RP:local_light": {
+          "counterpart": "minecraft:redstone_lamp",
+          "absent": true,
+          "source": "local_lighting.json takes a block id, not a state, so a dyed letter cannot match its dye; plain and dyed letters keep the standard colour alike (owner 2026-12-16, 1.26.70; Microsoft Learn 'Light Sources')."
         }
       }
     },
@@ -297,6 +357,11 @@
             "sound": "glass"
           },
           "source": "reference/vanilla/current/resource_packs/vanilla/blocks.json"
+        },
+        "RP:local_light": {
+          "counterpart": "minecraft:redstone_lamp",
+          "absent": true,
+          "source": "local_lighting.json takes a block id, not a state, so a dyed letter cannot match its dye; plain and dyed letters keep the standard colour alike (owner 2026-12-16, 1.26.70; Microsoft Learn 'Light Sources')."
         }
       }
     },
@@ -320,6 +385,11 @@
             "sound": "glass"
           },
           "source": "reference/vanilla/current/resource_packs/vanilla/blocks.json"
+        },
+        "RP:local_light": {
+          "counterpart": "minecraft:redstone_lamp",
+          "absent": true,
+          "source": "local_lighting.json takes a block id, not a state, so a dyed letter cannot match its dye; plain and dyed letters keep the standard colour alike (owner 2026-12-16, 1.26.70; Microsoft Learn 'Light Sources')."
         }
       }
     },
@@ -343,6 +413,11 @@
             "sound": "glass"
           },
           "source": "reference/vanilla/current/resource_packs/vanilla/blocks.json"
+        },
+        "RP:local_light": {
+          "counterpart": "minecraft:redstone_lamp",
+          "absent": true,
+          "source": "local_lighting.json takes a block id, not a state, so a dyed letter cannot match its dye; plain and dyed letters keep the standard colour alike (owner 2026-12-16, 1.26.70; Microsoft Learn 'Light Sources')."
         }
       }
     },
@@ -366,6 +441,11 @@
             "sound": "glass"
           },
           "source": "reference/vanilla/current/resource_packs/vanilla/blocks.json"
+        },
+        "RP:local_light": {
+          "counterpart": "minecraft:redstone_lamp",
+          "absent": true,
+          "source": "local_lighting.json takes a block id, not a state, so a dyed letter cannot match its dye; plain and dyed letters keep the standard colour alike (owner 2026-12-16, 1.26.70; Microsoft Learn 'Light Sources')."
         }
       }
     },
@@ -389,6 +469,11 @@
             "sound": "glass"
           },
           "source": "reference/vanilla/current/resource_packs/vanilla/blocks.json"
+        },
+        "RP:local_light": {
+          "counterpart": "minecraft:redstone_lamp",
+          "absent": true,
+          "source": "local_lighting.json takes a block id, not a state, so a dyed letter cannot match its dye; plain and dyed letters keep the standard colour alike (owner 2026-12-16, 1.26.70; Microsoft Learn 'Light Sources')."
         }
       }
     },
@@ -412,6 +497,11 @@
             "sound": "glass"
           },
           "source": "reference/vanilla/current/resource_packs/vanilla/blocks.json"
+        },
+        "RP:local_light": {
+          "counterpart": "minecraft:redstone_lamp",
+          "absent": true,
+          "source": "local_lighting.json takes a block id, not a state, so a dyed letter cannot match its dye; plain and dyed letters keep the standard colour alike (owner 2026-12-16, 1.26.70; Microsoft Learn 'Light Sources')."
         }
       }
     },
@@ -435,6 +525,11 @@
             "sound": "glass"
           },
           "source": "reference/vanilla/current/resource_packs/vanilla/blocks.json"
+        },
+        "RP:local_light": {
+          "counterpart": "minecraft:redstone_lamp",
+          "absent": true,
+          "source": "local_lighting.json takes a block id, not a state, so a dyed letter cannot match its dye; plain and dyed letters keep the standard colour alike (owner 2026-12-16, 1.26.70; Microsoft Learn 'Light Sources')."
         }
       }
     },
@@ -458,6 +553,11 @@
             "sound": "glass"
           },
           "source": "reference/vanilla/current/resource_packs/vanilla/blocks.json"
+        },
+        "RP:local_light": {
+          "counterpart": "minecraft:redstone_lamp",
+          "absent": true,
+          "source": "local_lighting.json takes a block id, not a state, so a dyed letter cannot match its dye; plain and dyed letters keep the standard colour alike (owner 2026-12-16, 1.26.70; Microsoft Learn 'Light Sources')."
         }
       }
     },
@@ -481,6 +581,11 @@
             "sound": "glass"
           },
           "source": "reference/vanilla/current/resource_packs/vanilla/blocks.json"
+        },
+        "RP:local_light": {
+          "counterpart": "minecraft:redstone_lamp",
+          "absent": true,
+          "source": "local_lighting.json takes a block id, not a state, so a dyed letter cannot match its dye; plain and dyed letters keep the standard colour alike (owner 2026-12-16, 1.26.70; Microsoft Learn 'Light Sources')."
         }
       }
     },
@@ -504,6 +609,11 @@
             "sound": "glass"
           },
           "source": "reference/vanilla/current/resource_packs/vanilla/blocks.json"
+        },
+        "RP:local_light": {
+          "counterpart": "minecraft:redstone_lamp",
+          "absent": true,
+          "source": "local_lighting.json takes a block id, not a state, so a dyed letter cannot match its dye; plain and dyed letters keep the standard colour alike (owner 2026-12-16, 1.26.70; Microsoft Learn 'Light Sources')."
         }
       }
     },
@@ -527,6 +637,11 @@
             "sound": "glass"
           },
           "source": "reference/vanilla/current/resource_packs/vanilla/blocks.json"
+        },
+        "RP:local_light": {
+          "counterpart": "minecraft:redstone_lamp",
+          "absent": true,
+          "source": "local_lighting.json takes a block id, not a state, so a dyed letter cannot match its dye; plain and dyed letters keep the standard colour alike (owner 2026-12-16, 1.26.70; Microsoft Learn 'Light Sources')."
         }
       }
     },
@@ -550,6 +665,11 @@
             "sound": "glass"
           },
           "source": "reference/vanilla/current/resource_packs/vanilla/blocks.json"
+        },
+        "RP:local_light": {
+          "counterpart": "minecraft:redstone_lamp",
+          "absent": true,
+          "source": "local_lighting.json takes a block id, not a state, so a dyed letter cannot match its dye; plain and dyed letters keep the standard colour alike (owner 2026-12-16, 1.26.70; Microsoft Learn 'Light Sources')."
         }
       }
     },
@@ -573,6 +693,11 @@
             "sound": "glass"
           },
           "source": "reference/vanilla/current/resource_packs/vanilla/blocks.json"
+        },
+        "RP:local_light": {
+          "counterpart": "minecraft:redstone_lamp",
+          "absent": true,
+          "source": "local_lighting.json takes a block id, not a state, so a dyed letter cannot match its dye; plain and dyed letters keep the standard colour alike (owner 2026-12-16, 1.26.70; Microsoft Learn 'Light Sources')."
         }
       }
     },
@@ -596,6 +721,11 @@
             "sound": "glass"
           },
           "source": "reference/vanilla/current/resource_packs/vanilla/blocks.json"
+        },
+        "RP:local_light": {
+          "counterpart": "minecraft:redstone_lamp",
+          "absent": true,
+          "source": "local_lighting.json takes a block id, not a state, so a dyed letter cannot match its dye; plain and dyed letters keep the standard colour alike (owner 2026-12-16, 1.26.70; Microsoft Learn 'Light Sources')."
         }
       }
     },
@@ -619,6 +749,11 @@
             "sound": "glass"
           },
           "source": "reference/vanilla/current/resource_packs/vanilla/blocks.json"
+        },
+        "RP:local_light": {
+          "counterpart": "minecraft:redstone_lamp",
+          "absent": true,
+          "source": "local_lighting.json takes a block id, not a state, so a dyed letter cannot match its dye; plain and dyed letters keep the standard colour alike (owner 2026-12-16, 1.26.70; Microsoft Learn 'Light Sources')."
         }
       }
     },
@@ -642,6 +777,11 @@
             "sound": "glass"
           },
           "source": "reference/vanilla/current/resource_packs/vanilla/blocks.json"
+        },
+        "RP:local_light": {
+          "counterpart": "minecraft:redstone_lamp",
+          "absent": true,
+          "source": "local_lighting.json takes a block id, not a state, so a dyed letter cannot match its dye; plain and dyed letters keep the standard colour alike (owner 2026-12-16, 1.26.70; Microsoft Learn 'Light Sources')."
         }
       }
     },
@@ -665,6 +805,11 @@
             "sound": "glass"
           },
           "source": "reference/vanilla/current/resource_packs/vanilla/blocks.json"
+        },
+        "RP:local_light": {
+          "counterpart": "minecraft:redstone_lamp",
+          "absent": true,
+          "source": "local_lighting.json takes a block id, not a state, so a dyed letter cannot match its dye; plain and dyed letters keep the standard colour alike (owner 2026-12-16, 1.26.70; Microsoft Learn 'Light Sources')."
         }
       }
     },
@@ -688,6 +833,11 @@
             "sound": "glass"
           },
           "source": "reference/vanilla/current/resource_packs/vanilla/blocks.json"
+        },
+        "RP:local_light": {
+          "counterpart": "minecraft:redstone_lamp",
+          "absent": true,
+          "source": "local_lighting.json takes a block id, not a state, so a dyed letter cannot match its dye; plain and dyed letters keep the standard colour alike (owner 2026-12-16, 1.26.70; Microsoft Learn 'Light Sources')."
         }
       }
     },
@@ -711,6 +861,11 @@
             "sound": "glass"
           },
           "source": "reference/vanilla/current/resource_packs/vanilla/blocks.json"
+        },
+        "RP:local_light": {
+          "counterpart": "minecraft:redstone_lamp",
+          "absent": true,
+          "source": "local_lighting.json takes a block id, not a state, so a dyed letter cannot match its dye; plain and dyed letters keep the standard colour alike (owner 2026-12-16, 1.26.70; Microsoft Learn 'Light Sources')."
         }
       }
     },
@@ -734,6 +889,11 @@
             "sound": "glass"
           },
           "source": "reference/vanilla/current/resource_packs/vanilla/blocks.json"
+        },
+        "RP:local_light": {
+          "counterpart": "minecraft:redstone_lamp",
+          "absent": true,
+          "source": "local_lighting.json takes a block id, not a state, so a dyed letter cannot match its dye; plain and dyed letters keep the standard colour alike (owner 2026-12-16, 1.26.70; Microsoft Learn 'Light Sources')."
         }
       }
     },
@@ -757,6 +917,11 @@
             "sound": "glass"
           },
           "source": "reference/vanilla/current/resource_packs/vanilla/blocks.json"
+        },
+        "RP:local_light": {
+          "counterpart": "minecraft:redstone_lamp",
+          "absent": true,
+          "source": "local_lighting.json takes a block id, not a state, so a dyed letter cannot match its dye; plain and dyed letters keep the standard colour alike (owner 2026-12-16, 1.26.70; Microsoft Learn 'Light Sources')."
         }
       }
     },
@@ -780,6 +945,11 @@
             "sound": "glass"
           },
           "source": "reference/vanilla/current/resource_packs/vanilla/blocks.json"
+        },
+        "RP:local_light": {
+          "counterpart": "minecraft:redstone_lamp",
+          "absent": true,
+          "source": "local_lighting.json takes a block id, not a state, so a dyed letter cannot match its dye; plain and dyed letters keep the standard colour alike (owner 2026-12-16, 1.26.70; Microsoft Learn 'Light Sources')."
         }
       }
     },
@@ -803,6 +973,11 @@
             "sound": "glass"
           },
           "source": "reference/vanilla/current/resource_packs/vanilla/blocks.json"
+        },
+        "RP:local_light": {
+          "counterpart": "minecraft:redstone_lamp",
+          "absent": true,
+          "source": "local_lighting.json takes a block id, not a state, so a dyed letter cannot match its dye; plain and dyed letters keep the standard colour alike (owner 2026-12-16, 1.26.70; Microsoft Learn 'Light Sources')."
         }
       }
     },
@@ -826,6 +1001,11 @@
             "sound": "glass"
           },
           "source": "reference/vanilla/current/resource_packs/vanilla/blocks.json"
+        },
+        "RP:local_light": {
+          "counterpart": "minecraft:redstone_lamp",
+          "absent": true,
+          "source": "local_lighting.json takes a block id, not a state, so a dyed letter cannot match its dye; plain and dyed letters keep the standard colour alike (owner 2026-12-16, 1.26.70; Microsoft Learn 'Light Sources')."
         }
       }
     },
@@ -849,6 +1029,11 @@
             "sound": "glass"
           },
           "source": "reference/vanilla/current/resource_packs/vanilla/blocks.json"
+        },
+        "RP:local_light": {
+          "counterpart": "minecraft:redstone_lamp",
+          "absent": true,
+          "source": "local_lighting.json takes a block id, not a state, so a dyed letter cannot match its dye; plain and dyed letters keep the standard colour alike (owner 2026-12-16, 1.26.70; Microsoft Learn 'Light Sources')."
         }
       }
     },
@@ -872,6 +1057,11 @@
             "sound": "glass"
           },
           "source": "reference/vanilla/current/resource_packs/vanilla/blocks.json"
+        },
+        "RP:local_light": {
+          "counterpart": "minecraft:redstone_lamp",
+          "absent": true,
+          "source": "local_lighting.json takes a block id, not a state, so a dyed letter cannot match its dye; plain and dyed letters keep the standard colour alike (owner 2026-12-16, 1.26.70; Microsoft Learn 'Light Sources')."
         }
       }
     },
@@ -895,6 +1085,11 @@
             "sound": "glass"
           },
           "source": "reference/vanilla/current/resource_packs/vanilla/blocks.json"
+        },
+        "RP:local_light": {
+          "counterpart": "minecraft:redstone_lamp",
+          "absent": true,
+          "source": "local_lighting.json takes a block id, not a state, so a dyed letter cannot match its dye; plain and dyed letters keep the standard colour alike (owner 2026-12-16, 1.26.70; Microsoft Learn 'Light Sources')."
         }
       }
     },
@@ -918,6 +1113,11 @@
             "sound": "glass"
           },
           "source": "reference/vanilla/current/resource_packs/vanilla/blocks.json"
+        },
+        "RP:local_light": {
+          "counterpart": "minecraft:redstone_lamp",
+          "absent": true,
+          "source": "local_lighting.json takes a block id, not a state, so a dyed letter cannot match its dye; plain and dyed letters keep the standard colour alike (owner 2026-12-16, 1.26.70; Microsoft Learn 'Light Sources')."
         }
       }
     },
@@ -941,6 +1141,11 @@
             "sound": "glass"
           },
           "source": "reference/vanilla/current/resource_packs/vanilla/blocks.json"
+        },
+        "RP:local_light": {
+          "counterpart": "minecraft:redstone_lamp",
+          "absent": true,
+          "source": "local_lighting.json takes a block id, not a state, so a dyed letter cannot match its dye; plain and dyed letters keep the standard colour alike (owner 2026-12-16, 1.26.70; Microsoft Learn 'Light Sources')."
         }
       }
     },
@@ -964,6 +1169,11 @@
             "sound": "glass"
           },
           "source": "reference/vanilla/current/resource_packs/vanilla/blocks.json"
+        },
+        "RP:local_light": {
+          "counterpart": "minecraft:redstone_lamp",
+          "absent": true,
+          "source": "local_lighting.json takes a block id, not a state, so a dyed letter cannot match its dye; plain and dyed letters keep the standard colour alike (owner 2026-12-16, 1.26.70; Microsoft Learn 'Light Sources')."
         }
       }
     },
@@ -987,6 +1197,11 @@
             "sound": "glass"
           },
           "source": "reference/vanilla/current/resource_packs/vanilla/blocks.json"
+        },
+        "RP:local_light": {
+          "counterpart": "minecraft:redstone_lamp",
+          "absent": true,
+          "source": "local_lighting.json takes a block id, not a state, so a dyed letter cannot match its dye; plain and dyed letters keep the standard colour alike (owner 2026-12-16, 1.26.70; Microsoft Learn 'Light Sources')."
         }
       }
     },
@@ -1010,6 +1225,11 @@
             "sound": "glass"
           },
           "source": "reference/vanilla/current/resource_packs/vanilla/blocks.json"
+        },
+        "RP:local_light": {
+          "counterpart": "minecraft:redstone_lamp",
+          "absent": true,
+          "source": "local_lighting.json takes a block id, not a state, so a dyed letter cannot match its dye; plain and dyed letters keep the standard colour alike (owner 2026-12-16, 1.26.70; Microsoft Learn 'Light Sources')."
         }
       }
     },
@@ -1033,6 +1253,11 @@
             "sound": "glass"
           },
           "source": "reference/vanilla/current/resource_packs/vanilla/blocks.json"
+        },
+        "RP:local_light": {
+          "counterpart": "minecraft:redstone_lamp",
+          "absent": true,
+          "source": "local_lighting.json takes a block id, not a state, so a dyed letter cannot match its dye; plain and dyed letters keep the standard colour alike (owner 2026-12-16, 1.26.70; Microsoft Learn 'Light Sources')."
         }
       }
     },
@@ -1056,6 +1281,11 @@
             "sound": "glass"
           },
           "source": "reference/vanilla/current/resource_packs/vanilla/blocks.json"
+        },
+        "RP:local_light": {
+          "counterpart": "minecraft:redstone_lamp",
+          "absent": true,
+          "source": "local_lighting.json takes a block id, not a state, so a dyed letter cannot match its dye; plain and dyed letters keep the standard colour alike (owner 2026-12-16, 1.26.70; Microsoft Learn 'Light Sources')."
         }
       }
     },
@@ -1079,6 +1309,11 @@
             "sound": "glass"
           },
           "source": "reference/vanilla/current/resource_packs/vanilla/blocks.json"
+        },
+        "RP:local_light": {
+          "counterpart": "minecraft:redstone_lamp",
+          "absent": true,
+          "source": "local_lighting.json takes a block id, not a state, so a dyed letter cannot match its dye; plain and dyed letters keep the standard colour alike (owner 2026-12-16, 1.26.70; Microsoft Learn 'Light Sources')."
         }
       }
     },
@@ -1102,6 +1337,11 @@
             "sound": "glass"
           },
           "source": "reference/vanilla/current/resource_packs/vanilla/blocks.json"
+        },
+        "RP:local_light": {
+          "counterpart": "minecraft:redstone_lamp",
+          "absent": true,
+          "source": "local_lighting.json takes a block id, not a state, so a dyed letter cannot match its dye; plain and dyed letters keep the standard colour alike (owner 2026-12-16, 1.26.70; Microsoft Learn 'Light Sources')."
         }
       }
     },
@@ -1125,6 +1365,11 @@
             "sound": "glass"
           },
           "source": "reference/vanilla/current/resource_packs/vanilla/blocks.json"
+        },
+        "RP:local_light": {
+          "counterpart": "minecraft:redstone_lamp",
+          "absent": true,
+          "source": "local_lighting.json takes a block id, not a state, so a dyed letter cannot match its dye; plain and dyed letters keep the standard colour alike (owner 2026-12-16, 1.26.70; Microsoft Learn 'Light Sources')."
         }
       }
     },
@@ -1148,6 +1393,11 @@
             "sound": "glass"
           },
           "source": "reference/vanilla/current/resource_packs/vanilla/blocks.json"
+        },
+        "RP:local_light": {
+          "counterpart": "minecraft:redstone_lamp",
+          "absent": true,
+          "source": "local_lighting.json takes a block id, not a state, so a dyed letter cannot match its dye; plain and dyed letters keep the standard colour alike (owner 2026-12-16, 1.26.70; Microsoft Learn 'Light Sources')."
         }
       }
     },
@@ -1171,6 +1421,11 @@
             "sound": "glass"
           },
           "source": "reference/vanilla/current/resource_packs/vanilla/blocks.json"
+        },
+        "RP:local_light": {
+          "counterpart": "minecraft:redstone_lamp",
+          "absent": true,
+          "source": "local_lighting.json takes a block id, not a state, so a dyed letter cannot match its dye; plain and dyed letters keep the standard colour alike (owner 2026-12-16, 1.26.70; Microsoft Learn 'Light Sources')."
         }
       }
     },
@@ -1194,6 +1449,11 @@
             "sound": "glass"
           },
           "source": "reference/vanilla/current/resource_packs/vanilla/blocks.json"
+        },
+        "RP:local_light": {
+          "counterpart": "minecraft:redstone_lamp",
+          "absent": true,
+          "source": "local_lighting.json takes a block id, not a state, so a dyed letter cannot match its dye; plain and dyed letters keep the standard colour alike (owner 2026-12-16, 1.26.70; Microsoft Learn 'Light Sources')."
         }
       }
     },
@@ -1217,6 +1477,11 @@
             "sound": "glass"
           },
           "source": "reference/vanilla/current/resource_packs/vanilla/blocks.json"
+        },
+        "RP:local_light": {
+          "counterpart": "minecraft:redstone_lamp",
+          "absent": true,
+          "source": "local_lighting.json takes a block id, not a state, so a dyed letter cannot match its dye; plain and dyed letters keep the standard colour alike (owner 2026-12-16, 1.26.70; Microsoft Learn 'Light Sources')."
         }
       }
     },
@@ -1240,6 +1505,11 @@
             "sound": "glass"
           },
           "source": "reference/vanilla/current/resource_packs/vanilla/blocks.json"
+        },
+        "RP:local_light": {
+          "counterpart": "minecraft:redstone_lamp",
+          "absent": true,
+          "source": "local_lighting.json takes a block id, not a state, so a dyed letter cannot match its dye; plain and dyed letters keep the standard colour alike (owner 2026-12-16, 1.26.70; Microsoft Learn 'Light Sources')."
         }
       }
     },
@@ -1263,6 +1533,11 @@
             "sound": "glass"
           },
           "source": "reference/vanilla/current/resource_packs/vanilla/blocks.json"
+        },
+        "RP:local_light": {
+          "counterpart": "minecraft:redstone_lamp",
+          "absent": true,
+          "source": "local_lighting.json takes a block id, not a state, so a dyed letter cannot match its dye; plain and dyed letters keep the standard colour alike (owner 2026-12-16, 1.26.70; Microsoft Learn 'Light Sources')."
         }
       }
     },
@@ -1286,6 +1561,11 @@
             "sound": "glass"
           },
           "source": "reference/vanilla/current/resource_packs/vanilla/blocks.json"
+        },
+        "RP:local_light": {
+          "counterpart": "minecraft:redstone_lamp",
+          "absent": true,
+          "source": "local_lighting.json takes a block id, not a state, so a dyed letter cannot match its dye; plain and dyed letters keep the standard colour alike (owner 2026-12-16, 1.26.70; Microsoft Learn 'Light Sources')."
         }
       }
     },
@@ -1309,6 +1589,11 @@
             "sound": "glass"
           },
           "source": "reference/vanilla/current/resource_packs/vanilla/blocks.json"
+        },
+        "RP:local_light": {
+          "counterpart": "minecraft:redstone_lamp",
+          "absent": true,
+          "source": "local_lighting.json takes a block id, not a state, so a dyed letter cannot match its dye; plain and dyed letters keep the standard colour alike (owner 2026-12-16, 1.26.70; Microsoft Learn 'Light Sources')."
         }
       }
     },
@@ -1332,6 +1617,11 @@
             "sound": "glass"
           },
           "source": "reference/vanilla/current/resource_packs/vanilla/blocks.json"
+        },
+        "RP:local_light": {
+          "counterpart": "minecraft:redstone_lamp",
+          "absent": true,
+          "source": "local_lighting.json takes a block id, not a state, so a dyed letter cannot match its dye; plain and dyed letters keep the standard colour alike (owner 2026-12-16, 1.26.70; Microsoft Learn 'Light Sources')."
         }
       }
     },
@@ -1355,6 +1645,11 @@
             "sound": "glass"
           },
           "source": "reference/vanilla/current/resource_packs/vanilla/blocks.json"
+        },
+        "RP:local_light": {
+          "counterpart": "minecraft:redstone_lamp",
+          "absent": true,
+          "source": "local_lighting.json takes a block id, not a state, so a dyed letter cannot match its dye; plain and dyed letters keep the standard colour alike (owner 2026-12-16, 1.26.70; Microsoft Learn 'Light Sources')."
         }
       }
     },
@@ -1378,6 +1673,11 @@
             "sound": "glass"
           },
           "source": "reference/vanilla/current/resource_packs/vanilla/blocks.json"
+        },
+        "RP:local_light": {
+          "counterpart": "minecraft:redstone_lamp",
+          "absent": true,
+          "source": "local_lighting.json takes a block id, not a state, so a dyed letter cannot match its dye; plain and dyed letters keep the standard colour alike (owner 2026-12-16, 1.26.70; Microsoft Learn 'Light Sources')."
         }
       }
     },
@@ -1401,6 +1701,11 @@
             "sound": "glass"
           },
           "source": "reference/vanilla/current/resource_packs/vanilla/blocks.json"
+        },
+        "RP:local_light": {
+          "counterpart": "minecraft:redstone_lamp",
+          "absent": true,
+          "source": "local_lighting.json takes a block id, not a state, so a dyed letter cannot match its dye; plain and dyed letters keep the standard colour alike (owner 2026-12-16, 1.26.70; Microsoft Learn 'Light Sources')."
         }
       }
     },
@@ -1424,6 +1729,11 @@
             "sound": "glass"
           },
           "source": "reference/vanilla/current/resource_packs/vanilla/blocks.json"
+        },
+        "RP:local_light": {
+          "counterpart": "minecraft:redstone_lamp",
+          "absent": true,
+          "source": "local_lighting.json takes a block id, not a state, so a dyed letter cannot match its dye; plain and dyed letters keep the standard colour alike (owner 2026-12-16, 1.26.70; Microsoft Learn 'Light Sources')."
         }
       }
     },
@@ -1447,6 +1757,11 @@
             "sound": "glass"
           },
           "source": "reference/vanilla/current/resource_packs/vanilla/blocks.json"
+        },
+        "RP:local_light": {
+          "counterpart": "minecraft:redstone_lamp",
+          "absent": true,
+          "source": "local_lighting.json takes a block id, not a state, so a dyed letter cannot match its dye; plain and dyed letters keep the standard colour alike (owner 2026-12-16, 1.26.70; Microsoft Learn 'Light Sources')."
         }
       }
     },
@@ -1470,6 +1785,11 @@
             "sound": "glass"
           },
           "source": "reference/vanilla/current/resource_packs/vanilla/blocks.json"
+        },
+        "RP:local_light": {
+          "counterpart": "minecraft:redstone_lamp",
+          "absent": true,
+          "source": "local_lighting.json takes a block id, not a state, so a dyed letter cannot match its dye; plain and dyed letters keep the standard colour alike (owner 2026-12-16, 1.26.70; Microsoft Learn 'Light Sources')."
         }
       }
     },
@@ -1493,6 +1813,11 @@
             "sound": "glass"
           },
           "source": "reference/vanilla/current/resource_packs/vanilla/blocks.json"
+        },
+        "RP:local_light": {
+          "counterpart": "minecraft:redstone_lamp",
+          "absent": true,
+          "source": "local_lighting.json takes a block id, not a state, so a dyed letter cannot match its dye; plain and dyed letters keep the standard colour alike (owner 2026-12-16, 1.26.70; Microsoft Learn 'Light Sources')."
         }
       }
     },
@@ -1516,6 +1841,11 @@
             "sound": "glass"
           },
           "source": "reference/vanilla/current/resource_packs/vanilla/blocks.json"
+        },
+        "RP:local_light": {
+          "counterpart": "minecraft:redstone_lamp",
+          "absent": true,
+          "source": "local_lighting.json takes a block id, not a state, so a dyed letter cannot match its dye; plain and dyed letters keep the standard colour alike (owner 2026-12-16, 1.26.70; Microsoft Learn 'Light Sources')."
         }
       }
     },
@@ -1539,6 +1869,11 @@
             "sound": "glass"
           },
           "source": "reference/vanilla/current/resource_packs/vanilla/blocks.json"
+        },
+        "RP:local_light": {
+          "counterpart": "minecraft:redstone_lamp",
+          "absent": true,
+          "source": "local_lighting.json takes a block id, not a state, so a dyed letter cannot match its dye; plain and dyed letters keep the standard colour alike (owner 2026-12-16, 1.26.70; Microsoft Learn 'Light Sources')."
         }
       }
     },
@@ -1562,6 +1897,11 @@
             "sound": "glass"
           },
           "source": "reference/vanilla/current/resource_packs/vanilla/blocks.json"
+        },
+        "RP:local_light": {
+          "counterpart": "minecraft:redstone_lamp",
+          "absent": true,
+          "source": "local_lighting.json takes a block id, not a state, so a dyed letter cannot match its dye; plain and dyed letters keep the standard colour alike (owner 2026-12-16, 1.26.70; Microsoft Learn 'Light Sources')."
         }
       }
     },
@@ -1585,6 +1925,11 @@
             "sound": "glass"
           },
           "source": "reference/vanilla/current/resource_packs/vanilla/blocks.json"
+        },
+        "RP:local_light": {
+          "counterpart": "minecraft:redstone_lamp",
+          "absent": true,
+          "source": "local_lighting.json takes a block id, not a state, so a dyed letter cannot match its dye; plain and dyed letters keep the standard colour alike (owner 2026-12-16, 1.26.70; Microsoft Learn 'Light Sources')."
         }
       }
     },
@@ -1608,6 +1953,11 @@
             "sound": "glass"
           },
           "source": "reference/vanilla/current/resource_packs/vanilla/blocks.json"
+        },
+        "RP:local_light": {
+          "counterpart": "minecraft:redstone_lamp",
+          "absent": true,
+          "source": "local_lighting.json takes a block id, not a state, so a dyed letter cannot match its dye; plain and dyed letters keep the standard colour alike (owner 2026-12-16, 1.26.70; Microsoft Learn 'Light Sources')."
         }
       }
     },
@@ -1631,6 +1981,11 @@
             "sound": "glass"
           },
           "source": "reference/vanilla/current/resource_packs/vanilla/blocks.json"
+        },
+        "RP:local_light": {
+          "counterpart": "minecraft:redstone_lamp",
+          "absent": true,
+          "source": "local_lighting.json takes a block id, not a state, so a dyed letter cannot match its dye; plain and dyed letters keep the standard colour alike (owner 2026-12-16, 1.26.70; Microsoft Learn 'Light Sources')."
         }
       }
     },
@@ -1654,6 +2009,11 @@
             "sound": "glass"
           },
           "source": "reference/vanilla/current/resource_packs/vanilla/blocks.json"
+        },
+        "RP:local_light": {
+          "counterpart": "minecraft:redstone_lamp",
+          "absent": true,
+          "source": "local_lighting.json takes a block id, not a state, so a dyed letter cannot match its dye; plain and dyed letters keep the standard colour alike (owner 2026-12-16, 1.26.70; Microsoft Learn 'Light Sources')."
         }
       }
     },
@@ -1677,6 +2037,11 @@
             "sound": "glass"
           },
           "source": "reference/vanilla/current/resource_packs/vanilla/blocks.json"
+        },
+        "RP:local_light": {
+          "counterpart": "minecraft:redstone_lamp",
+          "absent": true,
+          "source": "local_lighting.json takes a block id, not a state, so a dyed letter cannot match its dye; plain and dyed letters keep the standard colour alike (owner 2026-12-16, 1.26.70; Microsoft Learn 'Light Sources')."
         }
       }
     },
@@ -1700,6 +2065,11 @@
             "sound": "glass"
           },
           "source": "reference/vanilla/current/resource_packs/vanilla/blocks.json"
+        },
+        "RP:local_light": {
+          "counterpart": "minecraft:redstone_lamp",
+          "absent": true,
+          "source": "local_lighting.json takes a block id, not a state, so a dyed letter cannot match its dye; plain and dyed letters keep the standard colour alike (owner 2026-12-16, 1.26.70; Microsoft Learn 'Light Sources')."
         }
       }
     },
@@ -1723,6 +2093,11 @@
             "sound": "glass"
           },
           "source": "reference/vanilla/current/resource_packs/vanilla/blocks.json"
+        },
+        "RP:local_light": {
+          "counterpart": "minecraft:redstone_lamp",
+          "absent": true,
+          "source": "local_lighting.json takes a block id, not a state, so a dyed letter cannot match its dye; plain and dyed letters keep the standard colour alike (owner 2026-12-16, 1.26.70; Microsoft Learn 'Light Sources')."
         }
       }
     },
@@ -1746,6 +2121,11 @@
             "sound": "glass"
           },
           "source": "reference/vanilla/current/resource_packs/vanilla/blocks.json"
+        },
+        "RP:local_light": {
+          "counterpart": "minecraft:redstone_lamp",
+          "absent": true,
+          "source": "local_lighting.json takes a block id, not a state, so a dyed letter cannot match its dye; plain and dyed letters keep the standard colour alike (owner 2026-12-16, 1.26.70; Microsoft Learn 'Light Sources')."
         }
       }
     },
@@ -1769,6 +2149,11 @@
             "sound": "glass"
           },
           "source": "reference/vanilla/current/resource_packs/vanilla/blocks.json"
+        },
+        "RP:local_light": {
+          "counterpart": "minecraft:redstone_lamp",
+          "absent": true,
+          "source": "local_lighting.json takes a block id, not a state, so a dyed letter cannot match its dye; plain and dyed letters keep the standard colour alike (owner 2026-12-16, 1.26.70; Microsoft Learn 'Light Sources')."
         }
       }
     },
@@ -1792,6 +2177,11 @@
             "sound": "glass"
           },
           "source": "reference/vanilla/current/resource_packs/vanilla/blocks.json"
+        },
+        "RP:local_light": {
+          "counterpart": "minecraft:redstone_lamp",
+          "absent": true,
+          "source": "local_lighting.json takes a block id, not a state, so a dyed letter cannot match its dye; plain and dyed letters keep the standard colour alike (owner 2026-12-16, 1.26.70; Microsoft Learn 'Light Sources')."
         }
       }
     },
@@ -1815,6 +2205,11 @@
             "sound": "glass"
           },
           "source": "reference/vanilla/current/resource_packs/vanilla/blocks.json"
+        },
+        "RP:local_light": {
+          "counterpart": "minecraft:redstone_lamp",
+          "absent": true,
+          "source": "local_lighting.json takes a block id, not a state, so a dyed letter cannot match its dye; plain and dyed letters keep the standard colour alike (owner 2026-12-16, 1.26.70; Microsoft Learn 'Light Sources')."
         }
       }
     },
@@ -1838,6 +2233,11 @@
             "sound": "glass"
           },
           "source": "reference/vanilla/current/resource_packs/vanilla/blocks.json"
+        },
+        "RP:local_light": {
+          "counterpart": "minecraft:redstone_lamp",
+          "absent": true,
+          "source": "local_lighting.json takes a block id, not a state, so a dyed letter cannot match its dye; plain and dyed letters keep the standard colour alike (owner 2026-12-16, 1.26.70; Microsoft Learn 'Light Sources')."
         }
       }
     },
@@ -1861,6 +2261,11 @@
             "sound": "glass"
           },
           "source": "reference/vanilla/current/resource_packs/vanilla/blocks.json"
+        },
+        "RP:local_light": {
+          "counterpart": "minecraft:redstone_lamp",
+          "absent": true,
+          "source": "local_lighting.json takes a block id, not a state, so a dyed letter cannot match its dye; plain and dyed letters keep the standard colour alike (owner 2026-12-16, 1.26.70; Microsoft Learn 'Light Sources')."
         }
       }
     },
@@ -1884,6 +2289,11 @@
             "sound": "glass"
           },
           "source": "reference/vanilla/current/resource_packs/vanilla/blocks.json"
+        },
+        "RP:local_light": {
+          "counterpart": "minecraft:redstone_lamp",
+          "absent": true,
+          "source": "local_lighting.json takes a block id, not a state, so a dyed letter cannot match its dye; plain and dyed letters keep the standard colour alike (owner 2026-12-16, 1.26.70; Microsoft Learn 'Light Sources')."
         }
       }
     },
@@ -1907,6 +2317,11 @@
             "sound": "glass"
           },
           "source": "reference/vanilla/current/resource_packs/vanilla/blocks.json"
+        },
+        "RP:local_light": {
+          "counterpart": "minecraft:redstone_lamp",
+          "absent": true,
+          "source": "local_lighting.json takes a block id, not a state, so a dyed letter cannot match its dye; plain and dyed letters keep the standard colour alike (owner 2026-12-16, 1.26.70; Microsoft Learn 'Light Sources')."
         }
       }
     },
@@ -1930,6 +2345,11 @@
             "sound": "glass"
           },
           "source": "reference/vanilla/current/resource_packs/vanilla/blocks.json"
+        },
+        "RP:local_light": {
+          "counterpart": "minecraft:redstone_lamp",
+          "absent": true,
+          "source": "local_lighting.json takes a block id, not a state, so a dyed letter cannot match its dye; plain and dyed letters keep the standard colour alike (owner 2026-12-16, 1.26.70; Microsoft Learn 'Light Sources')."
         }
       }
     },
@@ -1953,6 +2373,11 @@
             "sound": "glass"
           },
           "source": "reference/vanilla/current/resource_packs/vanilla/blocks.json"
+        },
+        "RP:local_light": {
+          "counterpart": "minecraft:redstone_lamp",
+          "absent": true,
+          "source": "local_lighting.json takes a block id, not a state, so a dyed letter cannot match its dye; plain and dyed letters keep the standard colour alike (owner 2026-12-16, 1.26.70; Microsoft Learn 'Light Sources')."
         }
       }
     },
@@ -1976,6 +2401,11 @@
             "sound": "glass"
           },
           "source": "reference/vanilla/current/resource_packs/vanilla/blocks.json"
+        },
+        "RP:local_light": {
+          "counterpart": "minecraft:redstone_lamp",
+          "absent": true,
+          "source": "local_lighting.json takes a block id, not a state, so a dyed letter cannot match its dye; plain and dyed letters keep the standard colour alike (owner 2026-12-16, 1.26.70; Microsoft Learn 'Light Sources')."
         }
       }
     },
@@ -1999,6 +2429,11 @@
             "sound": "glass"
           },
           "source": "reference/vanilla/current/resource_packs/vanilla/blocks.json"
+        },
+        "RP:local_light": {
+          "counterpart": "minecraft:redstone_lamp",
+          "absent": true,
+          "source": "local_lighting.json takes a block id, not a state, so a dyed letter cannot match its dye; plain and dyed letters keep the standard colour alike (owner 2026-12-16, 1.26.70; Microsoft Learn 'Light Sources')."
         }
       }
     },
@@ -2022,6 +2457,11 @@
             "sound": "glass"
           },
           "source": "reference/vanilla/current/resource_packs/vanilla/blocks.json"
+        },
+        "RP:local_light": {
+          "counterpart": "minecraft:redstone_lamp",
+          "absent": true,
+          "source": "local_lighting.json takes a block id, not a state, so a dyed letter cannot match its dye; plain and dyed letters keep the standard colour alike (owner 2026-12-16, 1.26.70; Microsoft Learn 'Light Sources')."
         }
       }
     }

@@ -1,0 +1,25 @@
+{
+  "format_version": "1.21.120",
+  "minecraft:local_light_settings": {
+    "starstone:lamp": {
+      "light_color": "#67C5EE",
+      "light_type": "static_light"
+    },
+    "starstone:starstone_block": {
+      "light_color": "#49B2EE",
+      "light_type": "static_light"
+    },
+    "starstone:ore": {
+      "light_color": "#89C8EE",
+      "light_type": "static_light"
+    },
+    "starstone:hologram_pedestal": {
+      "light_color": "#3C91EE",
+      "light_type": "static_light"
+    },
+    "starstone:hardlight_panel": {
+      "light_color": "#58CDEE",
+      "light_type": "static_light"
+    }
+  }
+}

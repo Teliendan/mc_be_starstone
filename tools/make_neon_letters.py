@@ -444,6 +444,11 @@ def write_bp():
     lamp["property_checks"]["minecraft:sound"] = {
         "counterpart": "minecraft:redstone_lamp", "expected": {"sound": "glass"},
         "source": "reference/vanilla/current/resource_packs/vanilla/blocks.json"}
+    # Vibrant Visuals light colour is set per block id (RP local_lighting.json), and a dyed letter's colour is a state.
+    lamp["property_checks"]["RP:local_light"] = {
+        "counterpart": "minecraft:redstone_lamp", "absent": True,
+        "source": "local_lighting.json takes a block id, not a state, so a dyed letter cannot match its dye; plain and dyed letters "
+                  "keep the standard colour alike (owner 2026-12-16, 1.26.70; Microsoft Learn 'Light Sources')."}
     policy["blocks"] = {}
     seen = {}
     for key, shown, kind, cells in GLYPHS:

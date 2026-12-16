@@ -412,11 +412,15 @@
       {
         "path": "starstone_bp/blocks/lamp.json",
         "sha256": "701df961fafee7ccb0c9d9b7ae834e103e61f312e3772033b336b9e379772367"
+      },
+      {
+        "path": "starstone_rp/local_lighting/local_lighting.json",
+        "sha256": "7e6393cf892a5fb28db98dc640518594044c4c99c0d31c273986e9448dc0b40f"
       }
     ],
     "featureId": "starstone:lamp",
     "id": "starstone:lamp/use",
-    "text": "A thin light panel. Mount it on any face of a block and connect it to Starstone power; it shines at light level {{starstone:lamp/powered-light}} while powered. It also passes the power on: cables and other lamps beside it on the same surface, or around the outside edge of its block, carry it further. If the block behind a lamp is removed, the lamp drops."
+    "text": "A thin light panel. Mount it on any face of a block and connect it to Starstone power; it shines at light level {{starstone:lamp/powered-light}} while powered. It also passes the power on: cables and other lamps beside it on the same surface, or around the outside edge of its block, carry it further. If the block behind a lamp is removed, the lamp drops. With Vibrant Visuals on, its light is Starstone blue."
   },
   {
     "evidence": [
@@ -431,22 +435,30 @@
       {
         "path": "starstone_bp/blocks/ore.json",
         "sha256": "1bacee4227a0f1ba2edd10ac8b768490d4776ad7557c93e6a6f65edcba65a2e5"
+      },
+      {
+        "path": "starstone_rp/local_lighting/local_lighting.json",
+        "sha256": "7e6393cf892a5fb28db98dc640518594044c4c99c0d31c273986e9448dc0b40f"
       }
     ],
     "featureId": "starstone:ore",
     "id": "starstone:ore/use",
-    "text": "Mine it with an iron, diamond or netherite pickaxe for Starstone Dust and 1 to 5 experience; Fortune gives more dust. Silk Touch keeps the ore block, with no experience,, which you can smelt into dust later. It glows faintly, which helps you spot it underground."
+    "text": "Mine it with an iron, diamond or netherite pickaxe for Starstone Dust and 1 to 5 experience; Fortune gives more dust. Silk Touch keeps the ore block, with no experience,, which you can smelt into dust later. It glows faintly, which helps you spot it underground. With Vibrant Visuals on, its glow is pale blue."
   },
   {
     "evidence": [
       {
         "path": "starstone_bp/blocks/starstone_block.json",
         "sha256": "67e27aa66353163ad43fcaf7628ae3a029bb8be5e7f05da8d7f5dac562b4216b"
+      },
+      {
+        "path": "starstone_rp/local_lighting/local_lighting.json",
+        "sha256": "7e6393cf892a5fb28db98dc640518594044c4c99c0d31c273986e9448dc0b40f"
       }
     ],
     "featureId": "starstone:starstone_block",
     "id": "starstone:starstone_block/use",
-    "text": "Compact storage for Starstone Dust, and a building block of pure Starstone. It glows softly at light level {{starstone:starstone_block/light}}: brighter than the ore, far dimmer than a Starstone Lamp. It is not a power source and does not carry Starstone power."
+    "text": "Compact storage for Starstone Dust, and a building block of pure Starstone. It glows softly at light level {{starstone:starstone_block/light}}: brighter than the ore, far dimmer than a Starstone Lamp. It is not a power source and does not carry Starstone power. With Vibrant Visuals on, its light is Starstone blue."
   },
   {
     "evidence": [
@@ -1397,11 +1409,15 @@
       {
         "path": "starstone_bp/blocks/hardlight_panel.json",
         "sha256": "82f6ece0f9e016e5a46b3d31e4410f3c7c768b469c36f60995b745360c7579d0"
+      },
+      {
+        "path": "starstone_rp/local_lighting/local_lighting.json",
+        "sha256": "7e6393cf892a5fb28db98dc640518594044c4c99c0d31c273986e9448dc0b40f"
       }
     ],
     "featureId": "starstone:hardlight_panel",
     "id": "starstone:hardlight_panel/use",
-    "text": "A glowing wall that is solid while powered and open when the power is off. Powered, it glows at light level {{starstone:hardlight_panel/powered-light}} and stops players, mobs, arrows and items; a mob or player standing in it when it switches on is pushed out unharmed. Unpowered, it is faint and everything passes through it. It has no switch: it follows its power."
+    "text": "A glowing wall that is solid while powered and open when the power is off. Powered, it glows at light level {{starstone:hardlight_panel/powered-light}} and stops players, mobs, arrows and items; a mob or player standing in it when it switches on is pushed out unharmed. Unpowered, it is faint and everything passes through it. It has no switch: it follows its power. With Vibrant Visuals on, its light is Starstone blue."
   },
   {
     "evidence": [
@@ -1547,11 +1563,15 @@
       {
         "path": "starstone_bp/scripts/hologramPedestal.js",
         "sha256": "9e033752772c86d1496ba322cdbe527cd2688aa82e497f92004bb813a40f2903"
+      },
+      {
+        "path": "starstone_rp/local_lighting/local_lighting.json",
+        "sha256": "7e6393cf892a5fb28db98dc640518594044c4c99c0d31c273986e9448dc0b40f"
       }
     ],
     "featureId": "starstone:hologram_pedestal",
     "id": "starstone:hologram_pedestal/use",
-    "text": "A low pedestal that floats a picture of an item above itself while it has power. The picture turns to face each player who looks at it and bobs gently up and down. It gives light level {{starstone:hologram_pedestal/powered-light}} while powered."
+    "text": "A low pedestal that floats a picture of an item above itself while it has power. The picture turns to face each player who looks at it and bobs gently up and down. It gives light level {{starstone:hologram_pedestal/powered-light}} while powered. With Vibrant Visuals on, its light is Starstone blue."
   },
   {
     "evidence": [

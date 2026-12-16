@@ -361,6 +361,7 @@ def build():
         entry.setdefault("property_checks", {})["minecraft:map_color"] = {
             "counterpart": "minecraft:glass_pane", "absent": True,
             "source": "AllayMC BedrockData 1.21.0.03 dump, bedrock-blocks remaining-block-properties.md"}
+        entry["property_checks"].pop("RP:local_light", None)  # the panel has its own Vibrant Visuals light colour (RP local_lighting.json)
         data["blocks"][ID] = entry
     out["starstone_bp/block_materials.json"] = merged(BP / "block_materials.json", policy, 2)
     return out

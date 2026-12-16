@@ -19,6 +19,11 @@
           "counterpart": "minecraft:redstone_wire",
           "absent": true,
           "source": "Default harp: not among the note block instrument blocks (CloudburstMC/Nukkit BlockNoteblock.java, PowerNukkitX BlockNoteblock.java, AllayMC/Allay Instrument.fromBlockBelow, read 2026-12-16)."
+        },
+        "RP:local_light": {
+          "counterpart": "minecraft:redstone_wire",
+          "absent": true,
+          "source": "Light level 1 only (a powered indicator): Vibrant Visuals shows it as static light in the standard colour, too faint for a colour to show (owner 2026-12-16, 1.26.70)."
         }
       }
     },
@@ -40,6 +45,11 @@
           "counterpart": "minecraft:redstone_wire",
           "absent": true,
           "source": "Default harp: not among the note block instrument blocks (CloudburstMC/Nukkit BlockNoteblock.java, PowerNukkitX BlockNoteblock.java, AllayMC/Allay Instrument.fromBlockBelow, read 2026-12-16)."
+        },
+        "RP:local_light": {
+          "counterpart": "minecraft:redstone_wire",
+          "absent": true,
+          "source": "Light level 1 only (a powered indicator): Vibrant Visuals shows it as static light in the standard colour, too faint for a colour to show (owner 2026-12-16, 1.26.70)."
         }
       }
     },
@@ -69,6 +79,11 @@
           "counterpart": "minecraft:redstone_block",
           "absent": true,
           "source": "Default harp: not among the note block instrument blocks (CloudburstMC/Nukkit BlockNoteblock.java, PowerNukkitX BlockNoteblock.java, AllayMC/Allay Instrument.fromBlockBelow, read 2026-12-16)."
+        },
+        "RP:local_light": {
+          "counterpart": "minecraft:redstone_block",
+          "absent": true,
+          "source": "Light level 1 only (a powered indicator): Vibrant Visuals shows it as static light in the standard colour, too faint for a colour to show (owner 2026-12-16, 1.26.70)."
         }
       },
       "loot_checks": {
@@ -93,6 +108,11 @@
           "counterpart": "minecraft:redstone_block",
           "absent": true,
           "source": "Default harp: not among the note block instrument blocks (CloudburstMC/Nukkit BlockNoteblock.java, PowerNukkitX BlockNoteblock.java, AllayMC/Allay Instrument.fromBlockBelow, read 2026-12-16)."
+        },
+        "RP:local_light": {
+          "counterpart": "minecraft:redstone_block",
+          "absent": true,
+          "source": "Light level 1 only (a powered indicator): Vibrant Visuals shows it as static light in the standard colour, too faint for a colour to show (owner 2026-12-16, 1.26.70)."
         }
       },
       "loot_checks": {
@@ -117,6 +137,11 @@
           "counterpart": "minecraft:redstone_block",
           "absent": true,
           "source": "Default harp: not among the note block instrument blocks (CloudburstMC/Nukkit BlockNoteblock.java, PowerNukkitX BlockNoteblock.java, AllayMC/Allay Instrument.fromBlockBelow, read 2026-12-16)."
+        },
+        "RP:local_light": {
+          "counterpart": "minecraft:redstone_block",
+          "absent": true,
+          "source": "Light level 1 only (a powered indicator): Vibrant Visuals shows it as static light in the standard colour, too faint for a colour to show (owner 2026-12-16, 1.26.70)."
         }
       },
       "loot_checks": {
@@ -146,6 +171,11 @@
           "counterpart": "minecraft:redstone_wire",
           "absent": true,
           "source": "Default harp: not among the note block instrument blocks (CloudburstMC/Nukkit BlockNoteblock.java, PowerNukkitX BlockNoteblock.java, AllayMC/Allay Instrument.fromBlockBelow, read 2026-12-16)."
+        },
+        "RP:local_light": {
+          "counterpart": "minecraft:redstone_wire",
+          "absent": true,
+          "source": "Light level 1 only (a powered indicator): Vibrant Visuals shows it as static light in the standard colour, too faint for a colour to show (owner 2026-12-16, 1.26.70)."
         }
       }
     },
@@ -167,6 +197,11 @@
           "counterpart": "minecraft:redstone_wire",
           "absent": true,
           "source": "Default harp: not among the note block instrument blocks (CloudburstMC/Nukkit BlockNoteblock.java, PowerNukkitX BlockNoteblock.java, AllayMC/Allay Instrument.fromBlockBelow, read 2026-12-16)."
+        },
+        "RP:local_light": {
+          "counterpart": "minecraft:redstone_wire",
+          "absent": true,
+          "source": "Light level 1 only (a powered indicator): Vibrant Visuals shows it as static light in the standard colour, too faint for a colour to show (owner 2026-12-16, 1.26.70)."
         }
       }
     },
@@ -273,6 +308,11 @@
           "counterpart": "minecraft:unpowered_repeater",
           "absent": true,
           "source": "Default harp: not among the note block instrument blocks (CloudburstMC/Nukkit BlockNoteblock.java, PowerNukkitX BlockNoteblock.java, AllayMC/Allay Instrument.fromBlockBelow, read 2026-12-16)."
+        },
+        "RP:local_light": {
+          "counterpart": "minecraft:unpowered_repeater",
+          "absent": true,
+          "source": "Light level 1 only (a powered indicator): Vibrant Visuals shows it as static light in the standard colour, too faint for a colour to show (owner 2026-12-16, 1.26.70)."
         }
       }
     },
@@ -294,6 +334,11 @@
           "counterpart": "minecraft:unpowered_repeater",
           "absent": true,
           "source": "Default harp: not among the note block instrument blocks (CloudburstMC/Nukkit BlockNoteblock.java, PowerNukkitX BlockNoteblock.java, AllayMC/Allay Instrument.fromBlockBelow, read 2026-12-16)."
+        },
+        "RP:local_light": {
+          "counterpart": "minecraft:unpowered_repeater",
+          "absent": true,
+          "source": "Light level 1 only (a powered indicator): Vibrant Visuals shows it as static light in the standard colour, too faint for a colour to show (owner 2026-12-16, 1.26.70)."
         }
       }
     },
@@ -310,6 +355,11 @@
           "counterpart": "minecraft:redstone_block",
           "absent": true,
           "source": "Default harp: not among the note block instrument blocks (CloudburstMC/Nukkit BlockNoteblock.java, PowerNukkitX BlockNoteblock.java, AllayMC/Allay Instrument.fromBlockBelow, read 2026-12-16)."
+        },
+        "RP:local_light": {
+          "counterpart": "minecraft:redstone_block",
+          "absent": true,
+          "source": "Light level 1 only (a powered indicator): Vibrant Visuals shows it as static light in the standard colour, too faint for a colour to show (owner 2026-12-16, 1.26.70)."
         }
       },
       "loot_checks": {
@@ -376,6 +426,11 @@
           "counterpart": "minecraft:redstone_block",
           "absent": true,
           "source": "Default harp: not among the note block instrument blocks (CloudburstMC/Nukkit BlockNoteblock.java, PowerNukkitX BlockNoteblock.java, AllayMC/Allay Instrument.fromBlockBelow, read 2026-12-16)."
+        },
+        "RP:local_light": {
+          "counterpart": "minecraft:redstone_block",
+          "absent": true,
+          "source": "Light level 1 only (a powered indicator): Vibrant Visuals shows it as static light in the standard colour, too faint for a colour to show (owner 2026-12-16, 1.26.70)."
         }
       },
       "loot_checks": {
