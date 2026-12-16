@@ -336,8 +336,9 @@ def build():
         out[f"starstone_rp/block_culling/hardlight_panel_{side}.json"] = text(culling_file(side))
     out["starstone_rp/blocks.json"] = merged(RP / "blocks.json", lambda d: d.__setitem__(ID, {"sound": "stone"}), 4)
     out["starstone_rp/sounds/sound_definitions.json"] = text({"format_version": "1.14.0", "sound_definitions": {
-        f"starstone.hardlight_panel.{kind}": {"category": "block", "sounds": [
-            {"name": f"sounds/hardlight_panel/{kind}", "volume": 0.6}]} for kind in ("on", "off")}})
+        f"starstone.{name}.{kind}": {"category": "block", "sounds": [
+            {"name": f"sounds/{name}/{kind}", "volume": 0.6}]}
+        for name in ("hardlight_panel", "generator") for kind in ("on", "off")}})  # generator: make_generator_sounds.py
 
     out["starstone_bp/blocks/hardlight_panel.json"] = text(block_file())
     out["starstone_bp/loot_tables/blocks/hardlight_panel.json"] = text({"format_version": "1.0.0", "pools": [{

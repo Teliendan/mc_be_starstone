@@ -33,6 +33,8 @@ export const HOLOGRAM_DISPLAY_ID = "starstone:hologram_pedestal_display";
 export const HARDLIGHT_PANEL_ID = "starstone:hardlight_panel";
 export const PANEL_SOUND_ON = "starstone.hardlight_panel.on";
 export const PANEL_SOUND_OFF = "starstone.hardlight_panel.off";
+export const GENERATOR_SOUND_ON = "starstone.generator.on";
+export const GENERATOR_SOUND_OFF = "starstone.generator.off";
 // Full-cube timed devices (docs/DESIGN.md "Timed devices"): kind "machine", contacts on all but the working face.
 export const MACHINE_IDS = new Set([SPIKE_TRAP_ID, FLAME_JET_ID]);
 // Neon letters (optional pack starstone_letters_bp, docs/NEON-LETTERS.md): a plain Starstone-blue block and a

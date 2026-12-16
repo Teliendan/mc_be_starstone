@@ -141,3 +141,8 @@ Dust, `g` = glass pane. All 43 patterns are unique (checked by script).
 
 In the digit, `+` and `@` recipes, the top and bottom slots of column 3 are empty. Column 3 can't be
 mirrored, because `assume_symmetry` is false.
+
+**Vibrant Visuals light (owner 2026-12-16, 1.26.70):** no coloured light, a known limitation (wiki `starstone:neon_letters/vv-light`).
+`local_lighting.json` takes a block id, never a state, and the 16 dyes are a state of one `_dyed` block; 16 ids per glyph (704
+more block types) was rejected for load cost. Plain and dyed letters both keep the standard colour (absent records written by
+`tools/make_neon_letters.py`).

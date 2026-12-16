@@ -18,6 +18,24 @@
           "volume": 0.6
         }
       ]
+    },
+    "starstone.generator.on": {
+      "category": "block",
+      "sounds": [
+        {
+          "name": "sounds/generator/on",
+          "volume": 0.6
+        }
+      ]
+    },
+    "starstone.generator.off": {
+      "category": "block",
+      "sounds": [
+        {
+          "name": "sounds/generator/off",
+          "volume": 0.6
+        }
+      ]
     }
   }
 }

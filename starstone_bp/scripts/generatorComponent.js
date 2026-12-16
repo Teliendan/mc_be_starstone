@@ -14,7 +14,7 @@
 import { system, world } from "@minecraft/server";
 import runtime from "./networkRuntime.js";
 import { scheduleNetworkRefresh } from "./networkController.js";
-import { STATE_ENABLED, STATE_REDSTONE_POWERED, GENERATOR_ID } from "./constants.js";
+import { STATE_ENABLED, STATE_REDSTONE_POWERED, GENERATOR_ID, GENERATOR_SOUND_ON, GENERATOR_SOUND_OFF } from "./constants.js";
 import { nodeRef } from "./blockKeys.js";
 import { sourceChanged } from "./networkEvents.js";
 import { schedulePlaced } from "./cableComponent.js";
@@ -100,8 +100,8 @@ export function registerGeneratorController() {
                     else creditGenerator(block.dimension, block.location, player);
                     const { x, y, z } = block.location;
                     reactToGeneratorToggle(block.dimension, x, y, z);
-                    // A lever's click and pitches (vanilla sounds.json power.on / power.off).
-                    block.dimension.playSound("random.click", block.center(), { volume: 0.6, pitch: enabled ? 0.5 : 0.6 });
+                    // Generated relay clunk with a hum: rising for on, falling for off (make_generator_sounds.py).
+                    block.dimension.playSound(enabled ? GENERATOR_SOUND_OFF : GENERATOR_SOUND_ON, block.center());
                 } catch (err) {
                     console.warn(`${TAG} Could not toggle generator: ${err.message}`);
                 }
