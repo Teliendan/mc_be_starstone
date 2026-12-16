@@ -1,12 +1,11 @@
-"""Generator switch sounds: original synthesis of a relay/breaker clunk with an electrical hum (on rises, off falls).
+"""Generator switch sounds: original synthesis of a heavy breaker clunk with an electrical hum (on rises, off falls).
 
-Run from the workspace root:  python -I mods/starstone/tools/make_generator_sounds.py [--check] [--variants]
-Writes starstone_rp/sounds/generator/on.ogg and off.ogg (variant 1), mono, 44.1 kHz, peak -6 dBFS.
---variants also writes the three candidate pairs as wav into temp/generator-sound/ (v1_on.wav ... v3_off.wav) for the owner.
-The intermediate wav files go to temp/starstone-sound-build/ (deleted afterwards). Deterministic: fixed seeds and ffmpeg
-with bitexact flags, so a rerun gives the same bytes. --check rebuilds in scratch and exits 1 if a file on disk differs.
+Run from the workspace root:  python -I mods/starstone/tools/make_generator_sounds.py [--check]
+Writes starstone_rp/sounds/generator/on.ogg and off.ogg, mono, 44.1 kHz, peak -6 dBFS.
+The intermediate wav files go to temp/starstone-sound-build-generator/ (deleted afterwards). Deterministic: fixed seeds and
+ffmpeg with bitexact flags, so a rerun gives the same bytes. --check rebuilds in scratch and exits 1 if a file on disk differs.
 No sampled audio: oscillators, noise and envelopes only. Owner 2026-12-16: random.click was too cold, wanted a generated,
-technical sound. Variant 1 is the recommendation and what the pack plays until the owner picks.
+technical sound; of three candidates he chose variant 1 by ear (the other two are dropped). Commit 0b1728a.
 """
 import shutil
 import subprocess
@@ -73,13 +72,6 @@ def sweep(f_a, f_b, dur, curve=1.0, tau=None):
     return y * env * (decay(n, tau) if tau else 1.0)
 
 
-def arc_crackle(rng, n, rate, width):
-    out = np.zeros(n)
-    for start in rng.integers(0, max(1, n - width), size=rng.poisson(rate * n / SR)):
-        out[start:start + width] += rng.standard_normal(width) * np.hanning(width) * rng.uniform(0.3, 1)
-    return high_pass(out, 2500)
-
-
 def v1(on, rng):
     """Breaker clunk, then a hum that climbs (on) or sags (off). Heavy, warm, mechanical."""
     buf = np.zeros(int(0.62 * SR))
@@ -95,42 +87,6 @@ def v1(on, rng):
     return buf
 
 
-def v2(on, rng):
-    """Electronic power-up / power-down: soft latch tick and a clean synthetic sweep, no heavy clunk."""
-    buf = np.zeros(int(0.7 * SR))
-    place(buf, 0.45 * tick(rng, 0.02, 3200, 4.0, 0.003), 0)
-    place(buf, 0.5 * thump(220, 110, 0.09, 0.025), 0)
-    if on:
-        place(buf, 0.6 * sweep(180, 1400, 0.5, 1.6), 0.03)
-        place(buf, 0.3 * sweep(360, 2800, 0.5, 1.6), 0.03)
-        place(buf, 0.25 * ring([1760, 2640], 0.3, 0.12), 0.5 * 0.55)
-    else:
-        place(buf, 0.6 * sweep(1300, 130, 0.55, 0.7), 0.03)
-        place(buf, 0.3 * sweep(2600, 260, 0.55, 0.7), 0.03)
-    return buf
-
-
-def v3(on, rng):
-    """Industrial contactor: two-stage clunk (relay, then main contactor), mains buzz and arc crackle."""
-    buf = np.zeros(int(0.7 * SR))
-    place(buf, 0.6 * thump(180, 80, 0.08, 0.025), 0)
-    place(buf, 0.5 * tick(rng, 0.02, 3000, 3.0, 0.004), 0)
-    place(buf, 1.0 * thump(110, 42, 0.2, 0.07), 0.07)
-    place(buf, 0.5 * tick(rng, 0.03, 1700, 2.5, 0.008), 0.07)
-    place(buf, 0.25 * ring([420, 980, 1760], 0.3, 0.08), 0.07)
-    n = int(0.5 * SR)
-    if on:
-        place(buf, 0.35 * hum(50, 100, 0.5, 14, 2200, 0.1, 0.1), 0.12)
-        place(buf, 0.25 * arc_crackle(rng, n, 90, 28) * np.linspace(0.2, 1, n), 0.12)
-    else:
-        place(buf, 0.35 * hum(100, 40, 0.4, 14, 1800, 0.02, 0.2), 0.12)
-        place(buf, 0.25 * arc_crackle(rng, n, 70, 28) * np.linspace(1, 0, n) ** 2, 0.12)
-    return buf
-
-
-VARIANTS = {1: v1, 2: v2, 3: v3}
-
-
 def finish(signal):
     signal = one_pole_lowpass(signal, 9000)
     signal = signal - np.mean(signal)
@@ -141,16 +97,14 @@ def finish(signal):
     return signal / np.max(np.abs(signal)) * PEAK
 
 
-def make(variant, kind):
-    rng = np.random.default_rng(5000 + variant * 10 + (kind == "on"))
-    gain = 0.5 if variant == 2 else 1.0  # v2 is two sustained sweeps: same peak but much louder to the ear
-    return finish(VARIANTS[variant](kind == "on", rng)) * gain
+def make(kind):
+    rng = np.random.default_rng(5000 + 10 + (kind == "on"))  # seed of the chosen variant 1: keeps the bytes
+    return finish(v1(kind == "on", rng))
 
 
 WORKSPACE = Path(__file__).resolve().parents[3]
 TARGET = WORKSPACE / "mods" / "starstone" / "starstone_rp" / "sounds" / "generator"
 SCRATCH = WORKSPACE / "temp" / "starstone-sound-build-generator"
-VARIANT_DIR = WORKSPACE / "temp" / "generator-sound"
 KINDS = ("on", "off")
 
 
@@ -158,7 +112,7 @@ def build(directory):
     directory.mkdir(parents=True, exist_ok=True)
     for kind in KINDS:
         wav = directory / f"{kind}.wav"
-        write_wav(wav, make(1, kind))
+        write_wav(wav, make(kind))
         subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-i", str(wav),
                         "-fflags", "+bitexact", "-flags:a", "+bitexact", "-map_metadata", "-1",
                         "-c:a", "libvorbis", "-q:a", "5", "-ac", "1", str(directory / f"{kind}.ogg")], check=True)
@@ -168,12 +122,6 @@ def main():
     args = sys.argv[1:]
     shutil.rmtree(SCRATCH, ignore_errors=True)
     try:
-        if "--variants" in args:
-            VARIANT_DIR.mkdir(parents=True, exist_ok=True)
-            for v in VARIANTS:
-                for kind in KINDS:
-                    write_wav(VARIANT_DIR / f"v{v}_{kind}.wav", make(v, kind))
-            print(f"variants written to {VARIANT_DIR}")
         build(SCRATCH)
         if "--check" in args:
             bad = [k for k in KINDS if not (TARGET / f"{k}.ogg").is_file()
