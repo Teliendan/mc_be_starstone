@@ -13,7 +13,7 @@ import { registerOreExperience } from "./oreExperience.js";
 import { registerPistonController } from "./pistonController.js";
 import { registerTimedDevices } from "./timedDevices.js";
 import { registerPanelController } from "./panelComponent.js";
-import { registerNeonPickFix, registerNeonRecolor } from "./neonLetters.js";
+import { registerNeonRecolor, registerPickFix } from "./neonLetters.js";
 import { registerConduitElbow } from "./conduitElbow.js";
 import { registerHologramPedestal } from "./hologramPedestal.js";
 
@@ -49,8 +49,8 @@ registerTimedDevices();
 // Hardlight Panel: placement discovery; panel groups follow their feeding networks (docs/DESIGN.md).
 registerPanelController();
 
-// Neon letters: a picked dyed letter becomes the plain letter item; dye and Dust recolour a letter.
-registerNeonPickFix();
+// Creative pick-block on a dyed letter, cable or inner corner gives the normal item; dye and Dust recolour a letter.
+registerPickFix();
 registerNeonRecolor();
 
 // Conduit Elbow: the bend from the clicked face and edge, and the held-item placement hint.

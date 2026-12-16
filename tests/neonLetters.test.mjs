@@ -6,7 +6,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { mc, fixture, drain } from './runtimeFixture.mjs';
 const { NEON_KEYS, NEON_PLAIN_IDS, NEON_DYED_IDS, NEON_IDS, KIND_BY_ID, CORE_ELECTRICAL_IDS, SURFACE_IDS, mountFaceOf } =
     await import('../starstone_bp/scripts/constants.js');
-const { mountFor, facingOfYaw, neonRecolor, presentIds, applyMountOnPlace, splitOnLetterBreak, recolorGate, NEON_DYES, plainLetterOf, replaceDyedLetterItem } =
+const { mountFor, facingOfYaw, neonRecolor, presentIds, applyMountOnPlace, splitOnLetterBreak, recolorGate, NEON_DYES, pickedItemOf, replacePickedItem } =
     await import('../starstone_bp/scripts/neonLetters.js');
 const { descriptorForBlock } = await import('../starstone_bp/scripts/electricalBlocks.js');
 const cable = await import('../starstone_bp/scripts/cableComponent.js');
@@ -123,6 +123,8 @@ function holder(typeId, amount, mode = 'Survival') {
     let held = typeId ? new mc.ItemStack(typeId, amount) : undefined;
     return {
         isValid: true,
+        swings: 0,
+        playAnimation(name) { assert.equal(name, 'animation.starstone.swing'); this.swings++; },
         held: () => held,
         set: (id, n) => { held = new mc.ItemStack(id, n); },
         getGameMode: () => mode,
@@ -145,7 +147,9 @@ const interact = (block, player, isFirstEvent = true) => recolorGate({ block, pl
         { 'starstone:mount': 'up_east', 'starstone:powered': true, 'starstone:color': 'red' }, 'mount and power kept');
     assert.equal(dyer.held().amount, 1, 'one dye used');
     assert.deepEqual(sounds, ['sign.dye.use']);
+    assert.equal(dyer.swings, 1, 'one arm swing per recolour');
     interact(letter, dyer); await drain();
+    assert.equal(dyer.swings, 1, 'no swing when nothing happens');
     assert.equal(dyer.held().amount, 1, 'same colour: nothing used');
     const duster = holder('starstone:dust', 1);
     interact(letter, duster); await drain();
@@ -224,17 +228,23 @@ for (const [mount, support, step] of [['up_north', [0, -1, 0], [1, 0, 0]], ['nor
     cable.flushPending(); await drain(); await drain();
     assert.equal(second.permutation.getState('starstone:powered'), false, 'a directly broken letter cuts the row');
 }
-// Creative pick-block on a dyed letter: the dyed block's auto item becomes the plain letter (owner 2026-12-02).
+// Creative pick-block: the auto item of a dyed letter, a cable or an inner corner becomes the item the block drops.
 {
-    assert.equal(plainLetterOf('starstone:neon_q_dyed'), 'starstone:neon_q');
-    assert.equal(plainLetterOf('starstone:neon_q'), undefined);
-    assert.equal(plainLetterOf('minecraft:stone_dyed'), undefined, 'only letter ids');
+    const dropOf = file => JSON.parse(readFileSync(new URL(`../starstone_bp/loot_tables/blocks/${file}.json`, import.meta.url), 'utf8'))
+        .pools[0].entries[0].name;
+    assert.equal(pickedItemOf('starstone:neon_q_dyed'), 'starstone:neon_q');
+    assert.equal(pickedItemOf('starstone:neon_q'), undefined);
+    assert.equal(pickedItemOf('minecraft:stone_dyed'), undefined, 'only listed ids');
+    assert.equal(pickedItemOf('starstone:cable'), dropOf('cable'));
+    assert.equal(pickedItemOf('starstone:inner_corner'), dropOf('inner_corner'));
+    assert.equal(pickedItemOf('starstone:inner_corner_trench'), dropOf('inner_corner'));
+    for (const id of ['starstone:cable_item', 'starstone:inner_corner_item']) assert.equal(pickedItemOf(id), undefined, 'no loop');
     const slots = new Map();
     const player = { getComponent: () => ({ container: { setItem: (slot, item) => slots.set(slot, item) } }) };
-    replaceDyedLetterItem({ player, slot: 4, itemStack: { typeId: 'starstone:neon_at_dyed', amount: 1 } });
+    replacePickedItem({ player, slot: 4, itemStack: { typeId: 'starstone:neon_at_dyed', amount: 1 } });
     assert.deepEqual([slots.get(4).typeId, slots.get(4).amount], ['starstone:neon_at', 1]);
-    replaceDyedLetterItem({ player, slot: 5, itemStack: { typeId: 'starstone:neon_at', amount: 1 } });
-    replaceDyedLetterItem({ player, slot: 6, itemStack: undefined });
+    replacePickedItem({ player, slot: 5, itemStack: { typeId: 'starstone:neon_at', amount: 1 } });
+    replacePickedItem({ player, slot: 6, itemStack: undefined });
     assert.equal(slots.size, 1, 'plain letters and emptied slots are left alone');
 }
 console.log('neon letters ok');

@@ -384,3 +384,16 @@ separate tier-design decision; no new IDs are silently assigned iron-tier abilit
 ## Maps (owner, 2026-12-16)
 
 Colours from the vanilla map palette. Surface devices are not drawn, like their counterparts (recorded in `block_materials.json`): cables, inner corners, bridge (redstone wire), adapters (repeater), lamp, neon letters, pedestal (redstone lamp), hardlight panel (glass pane). Drawn: ore `#646464` (deepslate ores, owner), Block of Starstone `#4a80ff` (lapis block), conduits, generator, flame jet, spike trap `#4c3e5c` (nearest to the dark casing).
+
+## Gaps found in the vanilla audit (2026-12-16, game 1.26.70; offline tests only, not seen in game)
+
+- **Note block instruments:** only the ore sets one (`note.bd`). Every other counterpart plays the default harp: redstone block (conduit, elbow, generator,
+  traps, Block of Starstone, Hardlight Panel), redstone lamp (lamp, pedestal, neon letters: the lamp has the glass *sound* but is not in the glass
+  instrument group), redstone wire and repeater (cable, corners, bridge, adapters). Recorded as `"absent": true` in both `block_materials.json` files.
+  Source: the instrument tables of three Bedrock server projects (Nukkit, PowerNukkitX, Allay); vanilla's own data covers newer blocks only.
+- **Creative pick-block:** a cable and both inner corner blocks give their own raw block item, which neither stacks with the crafted item nor fits
+  recipes. `registerPickFix` (`neonLetters.js`, formerly only for dyed letters) turns it into the item the block drops. Item ids stay.
+- **Generator by hand:** clicks like a lever (`random.click`, pitch 0.6 on, 0.5 off). Switched by redstone it stays silent.
+- **Arm swing:** recolouring a letter plays `animation.starstone.swing` (RP `animations/swing.animation.json`, written by
+  `.claude/skills/bedrock-scripting/scripts/gen_swing_animation.py`): other players and F5 see it, the own first-person view does not.
+- Spike and hologram display entities: no sounds or poses needed. They take no damage, cannot be attacked and are never saved.

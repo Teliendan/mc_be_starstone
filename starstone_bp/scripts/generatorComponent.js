@@ -100,6 +100,8 @@ export function registerGeneratorController() {
                     else creditGenerator(block.dimension, block.location, player);
                     const { x, y, z } = block.location;
                     reactToGeneratorToggle(block.dimension, x, y, z);
+                    // A lever's click and pitches (vanilla sounds.json power.on / power.off).
+                    block.dimension.playSound("random.click", block.center(), { volume: 0.6, pitch: enabled ? 0.5 : 0.6 });
                 } catch (err) {
                     console.warn(`${TAG} Could not toggle generator: ${err.message}`);
                 }

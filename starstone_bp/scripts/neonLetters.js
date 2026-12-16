@@ -9,13 +9,18 @@
 // adds the 12-value mount: a wall face, or up_/down_ plus the direction the player faced.
 
 import { BlockPermutation, BlockTypes, EquipmentSlot, GameMode, ItemStack, system, world } from "@minecraft/server";
-import { STATE_MOUNT, STATE_COLOR, STATE_POWERED, NEON_DYED_IDS, NEON_IDS } from "./constants.js";
+import { STATE_MOUNT, STATE_COLOR, STATE_POWERED, NEON_DYED_IDS, NEON_IDS, CABLE_ID, INNER_CORNER_IDS } from "./constants.js";
 import { handleElectricalBreak } from "./electricalBreak.js";
 
 export const NEON_DYES = ["white", "light_gray", "gray", "black", "brown", "red", "orange", "yellow", "lime",
     "green", "cyan", "light_blue", "blue", "purple", "magenta", "pink"];
 const DUST_ID = "starstone:dust";
 const DYED_SUFFIX = "_dyed";
+
+// Scripted arm swing (RP animations/swing.animation.json): the engine does not swing for dye or Dust on a letter. Others
+// and F5 see it, the player's own first-person view does not (bedrock-scripting arm-swing.md).
+const SWING = "animation.starstone.swing";
+const SWING_OPTIONS = { controller: "starstone.swing", stopExpression: "query.all_animations_finished", blendOutTime: 0 };
 
 // The ids of `ids` that this world registers: letter ids exist only while the letters pack is on, and engine
 // filters are given registered types only.
@@ -82,6 +87,7 @@ function recolor({ block, player }, itemTypeId) {
     block.setPermutation(BlockPermutation.resolve(result.id, states));
     block.dimension.playSound("sign.dye.use", block.center());
     useOne(player, equippable, item);
+    player.playAnimation(SWING, SWING_OPTIONS);
 }
 
 // Letters have no component of their own (the core would register it whether or not the optional pack is on, and
@@ -128,19 +134,24 @@ export function registerNeonRecolor() {
     world.beforeEvents.playerInteractWithBlock.subscribe(recolorGate);
 }
 
-// Creative pick-block on a dyed letter gives the hidden dyed block's own grey auto item (owner in game 2026-12-02);
-// nothing else can put one in an inventory but /give. It becomes the plain letter, the item a dyed letter drops.
-// No includeItems filter: engine filters never name letter ids (the pack may be off); the check is one Set lookup.
-const DYED = new Set(NEON_DYED_IDS);
-export function plainLetterOf(typeId) {
-    return DYED.has(typeId) ? typeId.slice(0, -DYED_SUFFIX.length) : undefined;
+// Creative pick-block gives a block's own auto item. For the hidden dyed letter that is a grey raw item (owner in game
+// 2026-12-02); for a cable and an inner corner it is a second item beside the crafted one, which does not stack with it
+// and fits no recipe. Nothing else can put one in an inventory but /give. It becomes the item the block drops.
+// No includeItems filter: engine filters never name letter ids (the pack may be off); the check is one Map lookup.
+const PICKED_ITEM = new Map([
+    [CABLE_ID, "starstone:cable_item"],
+    ...[...INNER_CORNER_IDS].map(id => [id, "starstone:inner_corner_item"]),
+    ...NEON_DYED_IDS.map(id => [id, id.slice(0, -DYED_SUFFIX.length)])
+]);
+export function pickedItemOf(typeId) {
+    return PICKED_ITEM.get(typeId);
 }
-export function replaceDyedLetterItem({ player, slot, itemStack }) {
-    const plain = plainLetterOf(itemStack?.typeId);
-    if (!plain) return;
-    try { player.getComponent("minecraft:inventory").container.setItem(slot, new ItemStack(plain, itemStack.amount)); }
+export function replacePickedItem({ player, slot, itemStack }) {
+    const item = pickedItemOf(itemStack?.typeId);
+    if (!item) return;
+    try { player.getComponent("minecraft:inventory").container.setItem(slot, new ItemStack(item, itemStack.amount)); }
     catch { /* player gone or slot changed meanwhile */ }
 }
-export function registerNeonPickFix() {
-    world.afterEvents.playerInventoryItemChange.subscribe(replaceDyedLetterItem, { ignoreQuantityChange: true });
+export function registerPickFix() {
+    world.afterEvents.playerInventoryItemChange.subscribe(replacePickedItem, { ignoreQuantityChange: true });
 }

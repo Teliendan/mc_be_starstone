@@ -10,6 +10,11 @@
           "absent": true,
           "source": "AllayMC BedrockData 1.21.0.03 dump, bedrock-blocks remaining-block-properties.md"
         },
+        "minecraft:instrument_sound": {
+          "counterpart": "minecraft:redstone_lamp",
+          "absent": true,
+          "source": "Default harp: not among the note block instrument blocks (CloudburstMC/Nukkit BlockNoteblock.java, PowerNukkitX BlockNoteblock.java, AllayMC/Allay Instrument.fromBlockBelow, read 2026-12-16)."
+        },
         "minecraft:sound": {
           "counterpart": "minecraft:redstone_lamp",
           "expected": {
@@ -27,6 +32,11 @@
           "counterpart": "minecraft:redstone_lamp",
           "absent": true,
           "source": "AllayMC BedrockData 1.21.0.03 dump, bedrock-blocks remaining-block-properties.md"
+        },
+        "minecraft:instrument_sound": {
+          "counterpart": "minecraft:redstone_lamp",
+          "absent": true,
+          "source": "Default harp: not among the note block instrument blocks (CloudburstMC/Nukkit BlockNoteblock.java, PowerNukkitX BlockNoteblock.java, AllayMC/Allay Instrument.fromBlockBelow, read 2026-12-16)."
         },
         "minecraft:sound": {
           "counterpart": "minecraft:redstone_lamp",
@@ -46,6 +56,11 @@
           "absent": true,
           "source": "AllayMC BedrockData 1.21.0.03 dump, bedrock-blocks remaining-block-properties.md"
         },
+        "minecraft:instrument_sound": {
+          "counterpart": "minecraft:redstone_lamp",
+          "absent": true,
+          "source": "Default harp: not among the note block instrument blocks (CloudburstMC/Nukkit BlockNoteblock.java, PowerNukkitX BlockNoteblock.java, AllayMC/Allay Instrument.fromBlockBelow, read 2026-12-16)."
+        },
         "minecraft:sound": {
           "counterpart": "minecraft:redstone_lamp",
           "expected": {
@@ -63,6 +78,11 @@
           "counterpart": "minecraft:redstone_lamp",
           "absent": true,
           "source": "AllayMC BedrockData 1.21.0.03 dump, bedrock-blocks remaining-block-properties.md"
+        },
+        "minecraft:instrument_sound": {
+          "counterpart": "minecraft:redstone_lamp",
+          "absent": true,
+          "source": "Default harp: not among the note block instrument blocks (CloudburstMC/Nukkit BlockNoteblock.java, PowerNukkitX BlockNoteblock.java, AllayMC/Allay Instrument.fromBlockBelow, read 2026-12-16)."
         },
         "minecraft:sound": {
           "counterpart": "minecraft:redstone_lamp",
@@ -82,6 +102,11 @@
           "absent": true,
           "source": "AllayMC BedrockData 1.21.0.03 dump, bedrock-blocks remaining-block-properties.md"
         },
+        "minecraft:instrument_sound": {
+          "counterpart": "minecraft:redstone_lamp",
+          "absent": true,
+          "source": "Default harp: not among the note block instrument blocks (CloudburstMC/Nukkit BlockNoteblock.java, PowerNukkitX BlockNoteblock.java, AllayMC/Allay Instrument.fromBlockBelow, read 2026-12-16)."
+        },
         "minecraft:sound": {
           "counterpart": "minecraft:redstone_lamp",
           "expected": {
@@ -99,6 +124,11 @@
           "counterpart": "minecraft:redstone_lamp",
           "absent": true,
           "source": "AllayMC BedrockData 1.21.0.03 dump, bedrock-blocks remaining-block-properties.md"
+        },
+        "minecraft:instrument_sound": {
+          "counterpart": "minecraft:redstone_lamp",
+          "absent": true,
+          "source": "Default harp: not among the note block instrument blocks (CloudburstMC/Nukkit BlockNoteblock.java, PowerNukkitX BlockNoteblock.java, AllayMC/Allay Instrument.fromBlockBelow, read 2026-12-16)."
         },
         "minecraft:sound": {
           "counterpart": "minecraft:redstone_lamp",
@@ -118,6 +148,11 @@
           "absent": true,
           "source": "AllayMC BedrockData 1.21.0.03 dump, bedrock-blocks remaining-block-properties.md"
         },
+        "minecraft:instrument_sound": {
+          "counterpart": "minecraft:redstone_lamp",
+          "absent": true,
+          "source": "Default harp: not among the note block instrument blocks (CloudburstMC/Nukkit BlockNoteblock.java, PowerNukkitX BlockNoteblock.java, AllayMC/Allay Instrument.fromBlockBelow, read 2026-12-16)."
+        },
         "minecraft:sound": {
           "counterpart": "minecraft:redstone_lamp",
           "expected": {
@@ -135,6 +170,11 @@
           "counterpart": "minecraft:redstone_lamp",
           "absent": true,
           "source": "AllayMC BedrockData 1.21.0.03 dump, bedrock-blocks remaining-block-properties.md"
+        },
+        "minecraft:instrument_sound": {
+          "counterpart": "minecraft:redstone_lamp",
+          "absent": true,
+          "source": "Default harp: not among the note block instrument blocks (CloudburstMC/Nukkit BlockNoteblock.java, PowerNukkitX BlockNoteblock.java, AllayMC/Allay Instrument.fromBlockBelow, read 2026-12-16)."
         },
         "minecraft:sound": {
           "counterpart": "minecraft:redstone_lamp",
@@ -154,6 +194,11 @@
           "absent": true,
           "source": "AllayMC BedrockData 1.21.0.03 dump, bedrock-blocks remaining-block-properties.md"
         },
+        "minecraft:instrument_sound": {
+          "counterpart": "minecraft:redstone_lamp",
+          "absent": true,
+          "source": "Default harp: not among the note block instrument blocks (CloudburstMC/Nukkit BlockNoteblock.java, PowerNukkitX BlockNoteblock.java, AllayMC/Allay Instrument.fromBlockBelow, read 2026-12-16)."
+        },
         "minecraft:sound": {
           "counterpart": "minecraft:redstone_lamp",
           "expected": {
@@ -171,6 +216,11 @@
           "counterpart": "minecraft:redstone_lamp",
           "absent": true,
           "source": "AllayMC BedrockData 1.21.0.03 dump, bedrock-blocks remaining-block-properties.md"
+        },
+        "minecraft:instrument_sound": {
+          "counterpart": "minecraft:redstone_lamp",
+          "absent": true,
+          "source": "Default harp: not among the note block instrument blocks (CloudburstMC/Nukkit BlockNoteblock.java, PowerNukkitX BlockNoteblock.java, AllayMC/Allay Instrument.fromBlockBelow, read 2026-12-16)."
         },
         "minecraft:sound": {
           "counterpart": "minecraft:redstone_lamp",
@@ -190,6 +240,11 @@
           "absent": true,
           "source": "AllayMC BedrockData 1.21.0.03 dump, bedrock-blocks remaining-block-properties.md"
         },
+        "minecraft:instrument_sound": {
+          "counterpart": "minecraft:redstone_lamp",
+          "absent": true,
+          "source": "Default harp: not among the note block instrument blocks (CloudburstMC/Nukkit BlockNoteblock.java, PowerNukkitX BlockNoteblock.java, AllayMC/Allay Instrument.fromBlockBelow, read 2026-12-16)."
+        },
         "minecraft:sound": {
           "counterpart": "minecraft:redstone_lamp",
           "expected": {
@@ -207,6 +262,11 @@
           "counterpart": "minecraft:redstone_lamp",
           "absent": true,
           "source": "AllayMC BedrockData 1.21.0.03 dump, bedrock-blocks remaining-block-properties.md"
+        },
+        "minecraft:instrument_sound": {
+          "counterpart": "minecraft:redstone_lamp",
+          "absent": true,
+          "source": "Default harp: not among the note block instrument blocks (CloudburstMC/Nukkit BlockNoteblock.java, PowerNukkitX BlockNoteblock.java, AllayMC/Allay Instrument.fromBlockBelow, read 2026-12-16)."
         },
         "minecraft:sound": {
           "counterpart": "minecraft:redstone_lamp",
@@ -226,6 +286,11 @@
           "absent": true,
           "source": "AllayMC BedrockData 1.21.0.03 dump, bedrock-blocks remaining-block-properties.md"
         },
+        "minecraft:instrument_sound": {
+          "counterpart": "minecraft:redstone_lamp",
+          "absent": true,
+          "source": "Default harp: not among the note block instrument blocks (CloudburstMC/Nukkit BlockNoteblock.java, PowerNukkitX BlockNoteblock.java, AllayMC/Allay Instrument.fromBlockBelow, read 2026-12-16)."
+        },
         "minecraft:sound": {
           "counterpart": "minecraft:redstone_lamp",
           "expected": {
@@ -243,6 +308,11 @@
           "counterpart": "minecraft:redstone_lamp",
           "absent": true,
           "source": "AllayMC BedrockData 1.21.0.03 dump, bedrock-blocks remaining-block-properties.md"
+        },
+        "minecraft:instrument_sound": {
+          "counterpart": "minecraft:redstone_lamp",
+          "absent": true,
+          "source": "Default harp: not among the note block instrument blocks (CloudburstMC/Nukkit BlockNoteblock.java, PowerNukkitX BlockNoteblock.java, AllayMC/Allay Instrument.fromBlockBelow, read 2026-12-16)."
         },
         "minecraft:sound": {
           "counterpart": "minecraft:redstone_lamp",
@@ -262,6 +332,11 @@
           "absent": true,
           "source": "AllayMC BedrockData 1.21.0.03 dump, bedrock-blocks remaining-block-properties.md"
         },
+        "minecraft:instrument_sound": {
+          "counterpart": "minecraft:redstone_lamp",
+          "absent": true,
+          "source": "Default harp: not among the note block instrument blocks (CloudburstMC/Nukkit BlockNoteblock.java, PowerNukkitX BlockNoteblock.java, AllayMC/Allay Instrument.fromBlockBelow, read 2026-12-16)."
+        },
         "minecraft:sound": {
           "counterpart": "minecraft:redstone_lamp",
           "expected": {
@@ -279,6 +354,11 @@
           "counterpart": "minecraft:redstone_lamp",
           "absent": true,
           "source": "AllayMC BedrockData 1.21.0.03 dump, bedrock-blocks remaining-block-properties.md"
+        },
+        "minecraft:instrument_sound": {
+          "counterpart": "minecraft:redstone_lamp",
+          "absent": true,
+          "source": "Default harp: not among the note block instrument blocks (CloudburstMC/Nukkit BlockNoteblock.java, PowerNukkitX BlockNoteblock.java, AllayMC/Allay Instrument.fromBlockBelow, read 2026-12-16)."
         },
         "minecraft:sound": {
           "counterpart": "minecraft:redstone_lamp",
@@ -298,6 +378,11 @@
           "absent": true,
           "source": "AllayMC BedrockData 1.21.0.03 dump, bedrock-blocks remaining-block-properties.md"
         },
+        "minecraft:instrument_sound": {
+          "counterpart": "minecraft:redstone_lamp",
+          "absent": true,
+          "source": "Default harp: not among the note block instrument blocks (CloudburstMC/Nukkit BlockNoteblock.java, PowerNukkitX BlockNoteblock.java, AllayMC/Allay Instrument.fromBlockBelow, read 2026-12-16)."
+        },
         "minecraft:sound": {
           "counterpart": "minecraft:redstone_lamp",
           "expected": {
@@ -315,6 +400,11 @@
           "counterpart": "minecraft:redstone_lamp",
           "absent": true,
           "source": "AllayMC BedrockData 1.21.0.03 dump, bedrock-blocks remaining-block-properties.md"
+        },
+        "minecraft:instrument_sound": {
+          "counterpart": "minecraft:redstone_lamp",
+          "absent": true,
+          "source": "Default harp: not among the note block instrument blocks (CloudburstMC/Nukkit BlockNoteblock.java, PowerNukkitX BlockNoteblock.java, AllayMC/Allay Instrument.fromBlockBelow, read 2026-12-16)."
         },
         "minecraft:sound": {
           "counterpart": "minecraft:redstone_lamp",
@@ -334,6 +424,11 @@
           "absent": true,
           "source": "AllayMC BedrockData 1.21.0.03 dump, bedrock-blocks remaining-block-properties.md"
         },
+        "minecraft:instrument_sound": {
+          "counterpart": "minecraft:redstone_lamp",
+          "absent": true,
+          "source": "Default harp: not among the note block instrument blocks (CloudburstMC/Nukkit BlockNoteblock.java, PowerNukkitX BlockNoteblock.java, AllayMC/Allay Instrument.fromBlockBelow, read 2026-12-16)."
+        },
         "minecraft:sound": {
           "counterpart": "minecraft:redstone_lamp",
           "expected": {
@@ -351,6 +446,11 @@
           "counterpart": "minecraft:redstone_lamp",
           "absent": true,
           "source": "AllayMC BedrockData 1.21.0.03 dump, bedrock-blocks remaining-block-properties.md"
+        },
+        "minecraft:instrument_sound": {
+          "counterpart": "minecraft:redstone_lamp",
+          "absent": true,
+          "source": "Default harp: not among the note block instrument blocks (CloudburstMC/Nukkit BlockNoteblock.java, PowerNukkitX BlockNoteblock.java, AllayMC/Allay Instrument.fromBlockBelow, read 2026-12-16)."
         },
         "minecraft:sound": {
           "counterpart": "minecraft:redstone_lamp",
@@ -370,6 +470,11 @@
           "absent": true,
           "source": "AllayMC BedrockData 1.21.0.03 dump, bedrock-blocks remaining-block-properties.md"
         },
+        "minecraft:instrument_sound": {
+          "counterpart": "minecraft:redstone_lamp",
+          "absent": true,
+          "source": "Default harp: not among the note block instrument blocks (CloudburstMC/Nukkit BlockNoteblock.java, PowerNukkitX BlockNoteblock.java, AllayMC/Allay Instrument.fromBlockBelow, read 2026-12-16)."
+        },
         "minecraft:sound": {
           "counterpart": "minecraft:redstone_lamp",
           "expected": {
@@ -387,6 +492,11 @@
           "counterpart": "minecraft:redstone_lamp",
           "absent": true,
           "source": "AllayMC BedrockData 1.21.0.03 dump, bedrock-blocks remaining-block-properties.md"
+        },
+        "minecraft:instrument_sound": {
+          "counterpart": "minecraft:redstone_lamp",
+          "absent": true,
+          "source": "Default harp: not among the note block instrument blocks (CloudburstMC/Nukkit BlockNoteblock.java, PowerNukkitX BlockNoteblock.java, AllayMC/Allay Instrument.fromBlockBelow, read 2026-12-16)."
         },
         "minecraft:sound": {
           "counterpart": "minecraft:redstone_lamp",
@@ -406,6 +516,11 @@
           "absent": true,
           "source": "AllayMC BedrockData 1.21.0.03 dump, bedrock-blocks remaining-block-properties.md"
         },
+        "minecraft:instrument_sound": {
+          "counterpart": "minecraft:redstone_lamp",
+          "absent": true,
+          "source": "Default harp: not among the note block instrument blocks (CloudburstMC/Nukkit BlockNoteblock.java, PowerNukkitX BlockNoteblock.java, AllayMC/Allay Instrument.fromBlockBelow, read 2026-12-16)."
+        },
         "minecraft:sound": {
           "counterpart": "minecraft:redstone_lamp",
           "expected": {
@@ -423,6 +538,11 @@
           "counterpart": "minecraft:redstone_lamp",
           "absent": true,
           "source": "AllayMC BedrockData 1.21.0.03 dump, bedrock-blocks remaining-block-properties.md"
+        },
+        "minecraft:instrument_sound": {
+          "counterpart": "minecraft:redstone_lamp",
+          "absent": true,
+          "source": "Default harp: not among the note block instrument blocks (CloudburstMC/Nukkit BlockNoteblock.java, PowerNukkitX BlockNoteblock.java, AllayMC/Allay Instrument.fromBlockBelow, read 2026-12-16)."
         },
         "minecraft:sound": {
           "counterpart": "minecraft:redstone_lamp",
@@ -442,6 +562,11 @@
           "absent": true,
           "source": "AllayMC BedrockData 1.21.0.03 dump, bedrock-blocks remaining-block-properties.md"
         },
+        "minecraft:instrument_sound": {
+          "counterpart": "minecraft:redstone_lamp",
+          "absent": true,
+          "source": "Default harp: not among the note block instrument blocks (CloudburstMC/Nukkit BlockNoteblock.java, PowerNukkitX BlockNoteblock.java, AllayMC/Allay Instrument.fromBlockBelow, read 2026-12-16)."
+        },
         "minecraft:sound": {
           "counterpart": "minecraft:redstone_lamp",
           "expected": {
@@ -459,6 +584,11 @@
           "counterpart": "minecraft:redstone_lamp",
           "absent": true,
           "source": "AllayMC BedrockData 1.21.0.03 dump, bedrock-blocks remaining-block-properties.md"
+        },
+        "minecraft:instrument_sound": {
+          "counterpart": "minecraft:redstone_lamp",
+          "absent": true,
+          "source": "Default harp: not among the note block instrument blocks (CloudburstMC/Nukkit BlockNoteblock.java, PowerNukkitX BlockNoteblock.java, AllayMC/Allay Instrument.fromBlockBelow, read 2026-12-16)."
         },
         "minecraft:sound": {
           "counterpart": "minecraft:redstone_lamp",
@@ -478,6 +608,11 @@
           "absent": true,
           "source": "AllayMC BedrockData 1.21.0.03 dump, bedrock-blocks remaining-block-properties.md"
         },
+        "minecraft:instrument_sound": {
+          "counterpart": "minecraft:redstone_lamp",
+          "absent": true,
+          "source": "Default harp: not among the note block instrument blocks (CloudburstMC/Nukkit BlockNoteblock.java, PowerNukkitX BlockNoteblock.java, AllayMC/Allay Instrument.fromBlockBelow, read 2026-12-16)."
+        },
         "minecraft:sound": {
           "counterpart": "minecraft:redstone_lamp",
           "expected": {
@@ -495,6 +630,11 @@
           "counterpart": "minecraft:redstone_lamp",
           "absent": true,
           "source": "AllayMC BedrockData 1.21.0.03 dump, bedrock-blocks remaining-block-properties.md"
+        },
+        "minecraft:instrument_sound": {
+          "counterpart": "minecraft:redstone_lamp",
+          "absent": true,
+          "source": "Default harp: not among the note block instrument blocks (CloudburstMC/Nukkit BlockNoteblock.java, PowerNukkitX BlockNoteblock.java, AllayMC/Allay Instrument.fromBlockBelow, read 2026-12-16)."
         },
         "minecraft:sound": {
           "counterpart": "minecraft:redstone_lamp",
@@ -514,6 +654,11 @@
           "absent": true,
           "source": "AllayMC BedrockData 1.21.0.03 dump, bedrock-blocks remaining-block-properties.md"
         },
+        "minecraft:instrument_sound": {
+          "counterpart": "minecraft:redstone_lamp",
+          "absent": true,
+          "source": "Default harp: not among the note block instrument blocks (CloudburstMC/Nukkit BlockNoteblock.java, PowerNukkitX BlockNoteblock.java, AllayMC/Allay Instrument.fromBlockBelow, read 2026-12-16)."
+        },
         "minecraft:sound": {
           "counterpart": "minecraft:redstone_lamp",
           "expected": {
@@ -531,6 +676,11 @@
           "counterpart": "minecraft:redstone_lamp",
           "absent": true,
           "source": "AllayMC BedrockData 1.21.0.03 dump, bedrock-blocks remaining-block-properties.md"
+        },
+        "minecraft:instrument_sound": {
+          "counterpart": "minecraft:redstone_lamp",
+          "absent": true,
+          "source": "Default harp: not among the note block instrument blocks (CloudburstMC/Nukkit BlockNoteblock.java, PowerNukkitX BlockNoteblock.java, AllayMC/Allay Instrument.fromBlockBelow, read 2026-12-16)."
         },
         "minecraft:sound": {
           "counterpart": "minecraft:redstone_lamp",
@@ -550,6 +700,11 @@
           "absent": true,
           "source": "AllayMC BedrockData 1.21.0.03 dump, bedrock-blocks remaining-block-properties.md"
         },
+        "minecraft:instrument_sound": {
+          "counterpart": "minecraft:redstone_lamp",
+          "absent": true,
+          "source": "Default harp: not among the note block instrument blocks (CloudburstMC/Nukkit BlockNoteblock.java, PowerNukkitX BlockNoteblock.java, AllayMC/Allay Instrument.fromBlockBelow, read 2026-12-16)."
+        },
         "minecraft:sound": {
           "counterpart": "minecraft:redstone_lamp",
           "expected": {
@@ -567,6 +722,11 @@
           "counterpart": "minecraft:redstone_lamp",
           "absent": true,
           "source": "AllayMC BedrockData 1.21.0.03 dump, bedrock-blocks remaining-block-properties.md"
+        },
+        "minecraft:instrument_sound": {
+          "counterpart": "minecraft:redstone_lamp",
+          "absent": true,
+          "source": "Default harp: not among the note block instrument blocks (CloudburstMC/Nukkit BlockNoteblock.java, PowerNukkitX BlockNoteblock.java, AllayMC/Allay Instrument.fromBlockBelow, read 2026-12-16)."
         },
         "minecraft:sound": {
           "counterpart": "minecraft:redstone_lamp",
@@ -586,6 +746,11 @@
           "absent": true,
           "source": "AllayMC BedrockData 1.21.0.03 dump, bedrock-blocks remaining-block-properties.md"
         },
+        "minecraft:instrument_sound": {
+          "counterpart": "minecraft:redstone_lamp",
+          "absent": true,
+          "source": "Default harp: not among the note block instrument blocks (CloudburstMC/Nukkit BlockNoteblock.java, PowerNukkitX BlockNoteblock.java, AllayMC/Allay Instrument.fromBlockBelow, read 2026-12-16)."
+        },
         "minecraft:sound": {
           "counterpart": "minecraft:redstone_lamp",
           "expected": {
@@ -603,6 +768,11 @@
           "counterpart": "minecraft:redstone_lamp",
           "absent": true,
           "source": "AllayMC BedrockData 1.21.0.03 dump, bedrock-blocks remaining-block-properties.md"
+        },
+        "minecraft:instrument_sound": {
+          "counterpart": "minecraft:redstone_lamp",
+          "absent": true,
+          "source": "Default harp: not among the note block instrument blocks (CloudburstMC/Nukkit BlockNoteblock.java, PowerNukkitX BlockNoteblock.java, AllayMC/Allay Instrument.fromBlockBelow, read 2026-12-16)."
         },
         "minecraft:sound": {
           "counterpart": "minecraft:redstone_lamp",
@@ -622,6 +792,11 @@
           "absent": true,
           "source": "AllayMC BedrockData 1.21.0.03 dump, bedrock-blocks remaining-block-properties.md"
         },
+        "minecraft:instrument_sound": {
+          "counterpart": "minecraft:redstone_lamp",
+          "absent": true,
+          "source": "Default harp: not among the note block instrument blocks (CloudburstMC/Nukkit BlockNoteblock.java, PowerNukkitX BlockNoteblock.java, AllayMC/Allay Instrument.fromBlockBelow, read 2026-12-16)."
+        },
         "minecraft:sound": {
           "counterpart": "minecraft:redstone_lamp",
           "expected": {
@@ -639,6 +814,11 @@
           "counterpart": "minecraft:redstone_lamp",
           "absent": true,
           "source": "AllayMC BedrockData 1.21.0.03 dump, bedrock-blocks remaining-block-properties.md"
+        },
+        "minecraft:instrument_sound": {
+          "counterpart": "minecraft:redstone_lamp",
+          "absent": true,
+          "source": "Default harp: not among the note block instrument blocks (CloudburstMC/Nukkit BlockNoteblock.java, PowerNukkitX BlockNoteblock.java, AllayMC/Allay Instrument.fromBlockBelow, read 2026-12-16)."
         },
         "minecraft:sound": {
           "counterpart": "minecraft:redstone_lamp",
@@ -658,6 +838,11 @@
           "absent": true,
           "source": "AllayMC BedrockData 1.21.0.03 dump, bedrock-blocks remaining-block-properties.md"
         },
+        "minecraft:instrument_sound": {
+          "counterpart": "minecraft:redstone_lamp",
+          "absent": true,
+          "source": "Default harp: not among the note block instrument blocks (CloudburstMC/Nukkit BlockNoteblock.java, PowerNukkitX BlockNoteblock.java, AllayMC/Allay Instrument.fromBlockBelow, read 2026-12-16)."
+        },
         "minecraft:sound": {
           "counterpart": "minecraft:redstone_lamp",
           "expected": {
@@ -675,6 +860,11 @@
           "counterpart": "minecraft:redstone_lamp",
           "absent": true,
           "source": "AllayMC BedrockData 1.21.0.03 dump, bedrock-blocks remaining-block-properties.md"
+        },
+        "minecraft:instrument_sound": {
+          "counterpart": "minecraft:redstone_lamp",
+          "absent": true,
+          "source": "Default harp: not among the note block instrument blocks (CloudburstMC/Nukkit BlockNoteblock.java, PowerNukkitX BlockNoteblock.java, AllayMC/Allay Instrument.fromBlockBelow, read 2026-12-16)."
         },
         "minecraft:sound": {
           "counterpart": "minecraft:redstone_lamp",
@@ -694,6 +884,11 @@
           "absent": true,
           "source": "AllayMC BedrockData 1.21.0.03 dump, bedrock-blocks remaining-block-properties.md"
         },
+        "minecraft:instrument_sound": {
+          "counterpart": "minecraft:redstone_lamp",
+          "absent": true,
+          "source": "Default harp: not among the note block instrument blocks (CloudburstMC/Nukkit BlockNoteblock.java, PowerNukkitX BlockNoteblock.java, AllayMC/Allay Instrument.fromBlockBelow, read 2026-12-16)."
+        },
         "minecraft:sound": {
           "counterpart": "minecraft:redstone_lamp",
           "expected": {
@@ -711,6 +906,11 @@
           "counterpart": "minecraft:redstone_lamp",
           "absent": true,
           "source": "AllayMC BedrockData 1.21.0.03 dump, bedrock-blocks remaining-block-properties.md"
+        },
+        "minecraft:instrument_sound": {
+          "counterpart": "minecraft:redstone_lamp",
+          "absent": true,
+          "source": "Default harp: not among the note block instrument blocks (CloudburstMC/Nukkit BlockNoteblock.java, PowerNukkitX BlockNoteblock.java, AllayMC/Allay Instrument.fromBlockBelow, read 2026-12-16)."
         },
         "minecraft:sound": {
           "counterpart": "minecraft:redstone_lamp",
@@ -730,6 +930,11 @@
           "absent": true,
           "source": "AllayMC BedrockData 1.21.0.03 dump, bedrock-blocks remaining-block-properties.md"
         },
+        "minecraft:instrument_sound": {
+          "counterpart": "minecraft:redstone_lamp",
+          "absent": true,
+          "source": "Default harp: not among the note block instrument blocks (CloudburstMC/Nukkit BlockNoteblock.java, PowerNukkitX BlockNoteblock.java, AllayMC/Allay Instrument.fromBlockBelow, read 2026-12-16)."
+        },
         "minecraft:sound": {
           "counterpart": "minecraft:redstone_lamp",
           "expected": {
@@ -747,6 +952,11 @@
           "counterpart": "minecraft:redstone_lamp",
           "absent": true,
           "source": "AllayMC BedrockData 1.21.0.03 dump, bedrock-blocks remaining-block-properties.md"
+        },
+        "minecraft:instrument_sound": {
+          "counterpart": "minecraft:redstone_lamp",
+          "absent": true,
+          "source": "Default harp: not among the note block instrument blocks (CloudburstMC/Nukkit BlockNoteblock.java, PowerNukkitX BlockNoteblock.java, AllayMC/Allay Instrument.fromBlockBelow, read 2026-12-16)."
         },
         "minecraft:sound": {
           "counterpart": "minecraft:redstone_lamp",
@@ -766,6 +976,11 @@
           "absent": true,
           "source": "AllayMC BedrockData 1.21.0.03 dump, bedrock-blocks remaining-block-properties.md"
         },
+        "minecraft:instrument_sound": {
+          "counterpart": "minecraft:redstone_lamp",
+          "absent": true,
+          "source": "Default harp: not among the note block instrument blocks (CloudburstMC/Nukkit BlockNoteblock.java, PowerNukkitX BlockNoteblock.java, AllayMC/Allay Instrument.fromBlockBelow, read 2026-12-16)."
+        },
         "minecraft:sound": {
           "counterpart": "minecraft:redstone_lamp",
           "expected": {
@@ -783,6 +998,11 @@
           "counterpart": "minecraft:redstone_lamp",
           "absent": true,
           "source": "AllayMC BedrockData 1.21.0.03 dump, bedrock-blocks remaining-block-properties.md"
+        },
+        "minecraft:instrument_sound": {
+          "counterpart": "minecraft:redstone_lamp",
+          "absent": true,
+          "source": "Default harp: not among the note block instrument blocks (CloudburstMC/Nukkit BlockNoteblock.java, PowerNukkitX BlockNoteblock.java, AllayMC/Allay Instrument.fromBlockBelow, read 2026-12-16)."
         },
         "minecraft:sound": {
           "counterpart": "minecraft:redstone_lamp",
@@ -802,6 +1022,11 @@
           "absent": true,
           "source": "AllayMC BedrockData 1.21.0.03 dump, bedrock-blocks remaining-block-properties.md"
         },
+        "minecraft:instrument_sound": {
+          "counterpart": "minecraft:redstone_lamp",
+          "absent": true,
+          "source": "Default harp: not among the note block instrument blocks (CloudburstMC/Nukkit BlockNoteblock.java, PowerNukkitX BlockNoteblock.java, AllayMC/Allay Instrument.fromBlockBelow, read 2026-12-16)."
+        },
         "minecraft:sound": {
           "counterpart": "minecraft:redstone_lamp",
           "expected": {
@@ -819,6 +1044,11 @@
           "counterpart": "minecraft:redstone_lamp",
           "absent": true,
           "source": "AllayMC BedrockData 1.21.0.03 dump, bedrock-blocks remaining-block-properties.md"
+        },
+        "minecraft:instrument_sound": {
+          "counterpart": "minecraft:redstone_lamp",
+          "absent": true,
+          "source": "Default harp: not among the note block instrument blocks (CloudburstMC/Nukkit BlockNoteblock.java, PowerNukkitX BlockNoteblock.java, AllayMC/Allay Instrument.fromBlockBelow, read 2026-12-16)."
         },
         "minecraft:sound": {
           "counterpart": "minecraft:redstone_lamp",
@@ -838,6 +1068,11 @@
           "absent": true,
           "source": "AllayMC BedrockData 1.21.0.03 dump, bedrock-blocks remaining-block-properties.md"
         },
+        "minecraft:instrument_sound": {
+          "counterpart": "minecraft:redstone_lamp",
+          "absent": true,
+          "source": "Default harp: not among the note block instrument blocks (CloudburstMC/Nukkit BlockNoteblock.java, PowerNukkitX BlockNoteblock.java, AllayMC/Allay Instrument.fromBlockBelow, read 2026-12-16)."
+        },
         "minecraft:sound": {
           "counterpart": "minecraft:redstone_lamp",
           "expected": {
@@ -855,6 +1090,11 @@
           "counterpart": "minecraft:redstone_lamp",
           "absent": true,
           "source": "AllayMC BedrockData 1.21.0.03 dump, bedrock-blocks remaining-block-properties.md"
+        },
+        "minecraft:instrument_sound": {
+          "counterpart": "minecraft:redstone_lamp",
+          "absent": true,
+          "source": "Default harp: not among the note block instrument blocks (CloudburstMC/Nukkit BlockNoteblock.java, PowerNukkitX BlockNoteblock.java, AllayMC/Allay Instrument.fromBlockBelow, read 2026-12-16)."
         },
         "minecraft:sound": {
           "counterpart": "minecraft:redstone_lamp",
@@ -874,6 +1114,11 @@
           "absent": true,
           "source": "AllayMC BedrockData 1.21.0.03 dump, bedrock-blocks remaining-block-properties.md"
         },
+        "minecraft:instrument_sound": {
+          "counterpart": "minecraft:redstone_lamp",
+          "absent": true,
+          "source": "Default harp: not among the note block instrument blocks (CloudburstMC/Nukkit BlockNoteblock.java, PowerNukkitX BlockNoteblock.java, AllayMC/Allay Instrument.fromBlockBelow, read 2026-12-16)."
+        },
         "minecraft:sound": {
           "counterpart": "minecraft:redstone_lamp",
           "expected": {
@@ -891,6 +1136,11 @@
           "counterpart": "minecraft:redstone_lamp",
           "absent": true,
           "source": "AllayMC BedrockData 1.21.0.03 dump, bedrock-blocks remaining-block-properties.md"
+        },
+        "minecraft:instrument_sound": {
+          "counterpart": "minecraft:redstone_lamp",
+          "absent": true,
+          "source": "Default harp: not among the note block instrument blocks (CloudburstMC/Nukkit BlockNoteblock.java, PowerNukkitX BlockNoteblock.java, AllayMC/Allay Instrument.fromBlockBelow, read 2026-12-16)."
         },
         "minecraft:sound": {
           "counterpart": "minecraft:redstone_lamp",
@@ -910,6 +1160,11 @@
           "absent": true,
           "source": "AllayMC BedrockData 1.21.0.03 dump, bedrock-blocks remaining-block-properties.md"
         },
+        "minecraft:instrument_sound": {
+          "counterpart": "minecraft:redstone_lamp",
+          "absent": true,
+          "source": "Default harp: not among the note block instrument blocks (CloudburstMC/Nukkit BlockNoteblock.java, PowerNukkitX BlockNoteblock.java, AllayMC/Allay Instrument.fromBlockBelow, read 2026-12-16)."
+        },
         "minecraft:sound": {
           "counterpart": "minecraft:redstone_lamp",
           "expected": {
@@ -927,6 +1182,11 @@
           "counterpart": "minecraft:redstone_lamp",
           "absent": true,
           "source": "AllayMC BedrockData 1.21.0.03 dump, bedrock-blocks remaining-block-properties.md"
+        },
+        "minecraft:instrument_sound": {
+          "counterpart": "minecraft:redstone_lamp",
+          "absent": true,
+          "source": "Default harp: not among the note block instrument blocks (CloudburstMC/Nukkit BlockNoteblock.java, PowerNukkitX BlockNoteblock.java, AllayMC/Allay Instrument.fromBlockBelow, read 2026-12-16)."
         },
         "minecraft:sound": {
           "counterpart": "minecraft:redstone_lamp",
@@ -946,6 +1206,11 @@
           "absent": true,
           "source": "AllayMC BedrockData 1.21.0.03 dump, bedrock-blocks remaining-block-properties.md"
         },
+        "minecraft:instrument_sound": {
+          "counterpart": "minecraft:redstone_lamp",
+          "absent": true,
+          "source": "Default harp: not among the note block instrument blocks (CloudburstMC/Nukkit BlockNoteblock.java, PowerNukkitX BlockNoteblock.java, AllayMC/Allay Instrument.fromBlockBelow, read 2026-12-16)."
+        },
         "minecraft:sound": {
           "counterpart": "minecraft:redstone_lamp",
           "expected": {
@@ -963,6 +1228,11 @@
           "counterpart": "minecraft:redstone_lamp",
           "absent": true,
           "source": "AllayMC BedrockData 1.21.0.03 dump, bedrock-blocks remaining-block-properties.md"
+        },
+        "minecraft:instrument_sound": {
+          "counterpart": "minecraft:redstone_lamp",
+          "absent": true,
+          "source": "Default harp: not among the note block instrument blocks (CloudburstMC/Nukkit BlockNoteblock.java, PowerNukkitX BlockNoteblock.java, AllayMC/Allay Instrument.fromBlockBelow, read 2026-12-16)."
         },
         "minecraft:sound": {
           "counterpart": "minecraft:redstone_lamp",
@@ -982,6 +1252,11 @@
           "absent": true,
           "source": "AllayMC BedrockData 1.21.0.03 dump, bedrock-blocks remaining-block-properties.md"
         },
+        "minecraft:instrument_sound": {
+          "counterpart": "minecraft:redstone_lamp",
+          "absent": true,
+          "source": "Default harp: not among the note block instrument blocks (CloudburstMC/Nukkit BlockNoteblock.java, PowerNukkitX BlockNoteblock.java, AllayMC/Allay Instrument.fromBlockBelow, read 2026-12-16)."
+        },
         "minecraft:sound": {
           "counterpart": "minecraft:redstone_lamp",
           "expected": {
@@ -999,6 +1274,11 @@
           "counterpart": "minecraft:redstone_lamp",
           "absent": true,
           "source": "AllayMC BedrockData 1.21.0.03 dump, bedrock-blocks remaining-block-properties.md"
+        },
+        "minecraft:instrument_sound": {
+          "counterpart": "minecraft:redstone_lamp",
+          "absent": true,
+          "source": "Default harp: not among the note block instrument blocks (CloudburstMC/Nukkit BlockNoteblock.java, PowerNukkitX BlockNoteblock.java, AllayMC/Allay Instrument.fromBlockBelow, read 2026-12-16)."
         },
         "minecraft:sound": {
           "counterpart": "minecraft:redstone_lamp",
@@ -1018,6 +1298,11 @@
           "absent": true,
           "source": "AllayMC BedrockData 1.21.0.03 dump, bedrock-blocks remaining-block-properties.md"
         },
+        "minecraft:instrument_sound": {
+          "counterpart": "minecraft:redstone_lamp",
+          "absent": true,
+          "source": "Default harp: not among the note block instrument blocks (CloudburstMC/Nukkit BlockNoteblock.java, PowerNukkitX BlockNoteblock.java, AllayMC/Allay Instrument.fromBlockBelow, read 2026-12-16)."
+        },
         "minecraft:sound": {
           "counterpart": "minecraft:redstone_lamp",
           "expected": {
@@ -1035,6 +1320,11 @@
           "counterpart": "minecraft:redstone_lamp",
           "absent": true,
           "source": "AllayMC BedrockData 1.21.0.03 dump, bedrock-blocks remaining-block-properties.md"
+        },
+        "minecraft:instrument_sound": {
+          "counterpart": "minecraft:redstone_lamp",
+          "absent": true,
+          "source": "Default harp: not among the note block instrument blocks (CloudburstMC/Nukkit BlockNoteblock.java, PowerNukkitX BlockNoteblock.java, AllayMC/Allay Instrument.fromBlockBelow, read 2026-12-16)."
         },
         "minecraft:sound": {
           "counterpart": "minecraft:redstone_lamp",
@@ -1054,6 +1344,11 @@
           "absent": true,
           "source": "AllayMC BedrockData 1.21.0.03 dump, bedrock-blocks remaining-block-properties.md"
         },
+        "minecraft:instrument_sound": {
+          "counterpart": "minecraft:redstone_lamp",
+          "absent": true,
+          "source": "Default harp: not among the note block instrument blocks (CloudburstMC/Nukkit BlockNoteblock.java, PowerNukkitX BlockNoteblock.java, AllayMC/Allay Instrument.fromBlockBelow, read 2026-12-16)."
+        },
         "minecraft:sound": {
           "counterpart": "minecraft:redstone_lamp",
           "expected": {
@@ -1071,6 +1366,11 @@
           "counterpart": "minecraft:redstone_lamp",
           "absent": true,
           "source": "AllayMC BedrockData 1.21.0.03 dump, bedrock-blocks remaining-block-properties.md"
+        },
+        "minecraft:instrument_sound": {
+          "counterpart": "minecraft:redstone_lamp",
+          "absent": true,
+          "source": "Default harp: not among the note block instrument blocks (CloudburstMC/Nukkit BlockNoteblock.java, PowerNukkitX BlockNoteblock.java, AllayMC/Allay Instrument.fromBlockBelow, read 2026-12-16)."
         },
         "minecraft:sound": {
           "counterpart": "minecraft:redstone_lamp",
@@ -1090,6 +1390,11 @@
           "absent": true,
           "source": "AllayMC BedrockData 1.21.0.03 dump, bedrock-blocks remaining-block-properties.md"
         },
+        "minecraft:instrument_sound": {
+          "counterpart": "minecraft:redstone_lamp",
+          "absent": true,
+          "source": "Default harp: not among the note block instrument blocks (CloudburstMC/Nukkit BlockNoteblock.java, PowerNukkitX BlockNoteblock.java, AllayMC/Allay Instrument.fromBlockBelow, read 2026-12-16)."
+        },
         "minecraft:sound": {
           "counterpart": "minecraft:redstone_lamp",
           "expected": {
@@ -1107,6 +1412,11 @@
           "counterpart": "minecraft:redstone_lamp",
           "absent": true,
           "source": "AllayMC BedrockData 1.21.0.03 dump, bedrock-blocks remaining-block-properties.md"
+        },
+        "minecraft:instrument_sound": {
+          "counterpart": "minecraft:redstone_lamp",
+          "absent": true,
+          "source": "Default harp: not among the note block instrument blocks (CloudburstMC/Nukkit BlockNoteblock.java, PowerNukkitX BlockNoteblock.java, AllayMC/Allay Instrument.fromBlockBelow, read 2026-12-16)."
         },
         "minecraft:sound": {
           "counterpart": "minecraft:redstone_lamp",
@@ -1126,6 +1436,11 @@
           "absent": true,
           "source": "AllayMC BedrockData 1.21.0.03 dump, bedrock-blocks remaining-block-properties.md"
         },
+        "minecraft:instrument_sound": {
+          "counterpart": "minecraft:redstone_lamp",
+          "absent": true,
+          "source": "Default harp: not among the note block instrument blocks (CloudburstMC/Nukkit BlockNoteblock.java, PowerNukkitX BlockNoteblock.java, AllayMC/Allay Instrument.fromBlockBelow, read 2026-12-16)."
+        },
         "minecraft:sound": {
           "counterpart": "minecraft:redstone_lamp",
           "expected": {
@@ -1143,6 +1458,11 @@
           "counterpart": "minecraft:redstone_lamp",
           "absent": true,
           "source": "AllayMC BedrockData 1.21.0.03 dump, bedrock-blocks remaining-block-properties.md"
+        },
+        "minecraft:instrument_sound": {
+          "counterpart": "minecraft:redstone_lamp",
+          "absent": true,
+          "source": "Default harp: not among the note block instrument blocks (CloudburstMC/Nukkit BlockNoteblock.java, PowerNukkitX BlockNoteblock.java, AllayMC/Allay Instrument.fromBlockBelow, read 2026-12-16)."
         },
         "minecraft:sound": {
           "counterpart": "minecraft:redstone_lamp",
@@ -1162,6 +1482,11 @@
           "absent": true,
           "source": "AllayMC BedrockData 1.21.0.03 dump, bedrock-blocks remaining-block-properties.md"
         },
+        "minecraft:instrument_sound": {
+          "counterpart": "minecraft:redstone_lamp",
+          "absent": true,
+          "source": "Default harp: not among the note block instrument blocks (CloudburstMC/Nukkit BlockNoteblock.java, PowerNukkitX BlockNoteblock.java, AllayMC/Allay Instrument.fromBlockBelow, read 2026-12-16)."
+        },
         "minecraft:sound": {
           "counterpart": "minecraft:redstone_lamp",
           "expected": {
@@ -1179,6 +1504,11 @@
           "counterpart": "minecraft:redstone_lamp",
           "absent": true,
           "source": "AllayMC BedrockData 1.21.0.03 dump, bedrock-blocks remaining-block-properties.md"
+        },
+        "minecraft:instrument_sound": {
+          "counterpart": "minecraft:redstone_lamp",
+          "absent": true,
+          "source": "Default harp: not among the note block instrument blocks (CloudburstMC/Nukkit BlockNoteblock.java, PowerNukkitX BlockNoteblock.java, AllayMC/Allay Instrument.fromBlockBelow, read 2026-12-16)."
         },
         "minecraft:sound": {
           "counterpart": "minecraft:redstone_lamp",
@@ -1198,6 +1528,11 @@
           "absent": true,
           "source": "AllayMC BedrockData 1.21.0.03 dump, bedrock-blocks remaining-block-properties.md"
         },
+        "minecraft:instrument_sound": {
+          "counterpart": "minecraft:redstone_lamp",
+          "absent": true,
+          "source": "Default harp: not among the note block instrument blocks (CloudburstMC/Nukkit BlockNoteblock.java, PowerNukkitX BlockNoteblock.java, AllayMC/Allay Instrument.fromBlockBelow, read 2026-12-16)."
+        },
         "minecraft:sound": {
           "counterpart": "minecraft:redstone_lamp",
           "expected": {
@@ -1215,6 +1550,11 @@
           "counterpart": "minecraft:redstone_lamp",
           "absent": true,
           "source": "AllayMC BedrockData 1.21.0.03 dump, bedrock-blocks remaining-block-properties.md"
+        },
+        "minecraft:instrument_sound": {
+          "counterpart": "minecraft:redstone_lamp",
+          "absent": true,
+          "source": "Default harp: not among the note block instrument blocks (CloudburstMC/Nukkit BlockNoteblock.java, PowerNukkitX BlockNoteblock.java, AllayMC/Allay Instrument.fromBlockBelow, read 2026-12-16)."
         },
         "minecraft:sound": {
           "counterpart": "minecraft:redstone_lamp",
@@ -1234,6 +1574,11 @@
           "absent": true,
           "source": "AllayMC BedrockData 1.21.0.03 dump, bedrock-blocks remaining-block-properties.md"
         },
+        "minecraft:instrument_sound": {
+          "counterpart": "minecraft:redstone_lamp",
+          "absent": true,
+          "source": "Default harp: not among the note block instrument blocks (CloudburstMC/Nukkit BlockNoteblock.java, PowerNukkitX BlockNoteblock.java, AllayMC/Allay Instrument.fromBlockBelow, read 2026-12-16)."
+        },
         "minecraft:sound": {
           "counterpart": "minecraft:redstone_lamp",
           "expected": {
@@ -1251,6 +1596,11 @@
           "counterpart": "minecraft:redstone_lamp",
           "absent": true,
           "source": "AllayMC BedrockData 1.21.0.03 dump, bedrock-blocks remaining-block-properties.md"
+        },
+        "minecraft:instrument_sound": {
+          "counterpart": "minecraft:redstone_lamp",
+          "absent": true,
+          "source": "Default harp: not among the note block instrument blocks (CloudburstMC/Nukkit BlockNoteblock.java, PowerNukkitX BlockNoteblock.java, AllayMC/Allay Instrument.fromBlockBelow, read 2026-12-16)."
         },
         "minecraft:sound": {
           "counterpart": "minecraft:redstone_lamp",
@@ -1270,6 +1620,11 @@
           "absent": true,
           "source": "AllayMC BedrockData 1.21.0.03 dump, bedrock-blocks remaining-block-properties.md"
         },
+        "minecraft:instrument_sound": {
+          "counterpart": "minecraft:redstone_lamp",
+          "absent": true,
+          "source": "Default harp: not among the note block instrument blocks (CloudburstMC/Nukkit BlockNoteblock.java, PowerNukkitX BlockNoteblock.java, AllayMC/Allay Instrument.fromBlockBelow, read 2026-12-16)."
+        },
         "minecraft:sound": {
           "counterpart": "minecraft:redstone_lamp",
           "expected": {
@@ -1287,6 +1642,11 @@
           "counterpart": "minecraft:redstone_lamp",
           "absent": true,
           "source": "AllayMC BedrockData 1.21.0.03 dump, bedrock-blocks remaining-block-properties.md"
+        },
+        "minecraft:instrument_sound": {
+          "counterpart": "minecraft:redstone_lamp",
+          "absent": true,
+          "source": "Default harp: not among the note block instrument blocks (CloudburstMC/Nukkit BlockNoteblock.java, PowerNukkitX BlockNoteblock.java, AllayMC/Allay Instrument.fromBlockBelow, read 2026-12-16)."
         },
         "minecraft:sound": {
           "counterpart": "minecraft:redstone_lamp",
@@ -1306,6 +1666,11 @@
           "absent": true,
           "source": "AllayMC BedrockData 1.21.0.03 dump, bedrock-blocks remaining-block-properties.md"
         },
+        "minecraft:instrument_sound": {
+          "counterpart": "minecraft:redstone_lamp",
+          "absent": true,
+          "source": "Default harp: not among the note block instrument blocks (CloudburstMC/Nukkit BlockNoteblock.java, PowerNukkitX BlockNoteblock.java, AllayMC/Allay Instrument.fromBlockBelow, read 2026-12-16)."
+        },
         "minecraft:sound": {
           "counterpart": "minecraft:redstone_lamp",
           "expected": {
@@ -1323,6 +1688,11 @@
           "counterpart": "minecraft:redstone_lamp",
           "absent": true,
           "source": "AllayMC BedrockData 1.21.0.03 dump, bedrock-blocks remaining-block-properties.md"
+        },
+        "minecraft:instrument_sound": {
+          "counterpart": "minecraft:redstone_lamp",
+          "absent": true,
+          "source": "Default harp: not among the note block instrument blocks (CloudburstMC/Nukkit BlockNoteblock.java, PowerNukkitX BlockNoteblock.java, AllayMC/Allay Instrument.fromBlockBelow, read 2026-12-16)."
         },
         "minecraft:sound": {
           "counterpart": "minecraft:redstone_lamp",
@@ -1342,6 +1712,11 @@
           "absent": true,
           "source": "AllayMC BedrockData 1.21.0.03 dump, bedrock-blocks remaining-block-properties.md"
         },
+        "minecraft:instrument_sound": {
+          "counterpart": "minecraft:redstone_lamp",
+          "absent": true,
+          "source": "Default harp: not among the note block instrument blocks (CloudburstMC/Nukkit BlockNoteblock.java, PowerNukkitX BlockNoteblock.java, AllayMC/Allay Instrument.fromBlockBelow, read 2026-12-16)."
+        },
         "minecraft:sound": {
           "counterpart": "minecraft:redstone_lamp",
           "expected": {
@@ -1359,6 +1734,11 @@
           "counterpart": "minecraft:redstone_lamp",
           "absent": true,
           "source": "AllayMC BedrockData 1.21.0.03 dump, bedrock-blocks remaining-block-properties.md"
+        },
+        "minecraft:instrument_sound": {
+          "counterpart": "minecraft:redstone_lamp",
+          "absent": true,
+          "source": "Default harp: not among the note block instrument blocks (CloudburstMC/Nukkit BlockNoteblock.java, PowerNukkitX BlockNoteblock.java, AllayMC/Allay Instrument.fromBlockBelow, read 2026-12-16)."
         },
         "minecraft:sound": {
           "counterpart": "minecraft:redstone_lamp",
@@ -1378,6 +1758,11 @@
           "absent": true,
           "source": "AllayMC BedrockData 1.21.0.03 dump, bedrock-blocks remaining-block-properties.md"
         },
+        "minecraft:instrument_sound": {
+          "counterpart": "minecraft:redstone_lamp",
+          "absent": true,
+          "source": "Default harp: not among the note block instrument blocks (CloudburstMC/Nukkit BlockNoteblock.java, PowerNukkitX BlockNoteblock.java, AllayMC/Allay Instrument.fromBlockBelow, read 2026-12-16)."
+        },
         "minecraft:sound": {
           "counterpart": "minecraft:redstone_lamp",
           "expected": {
@@ -1395,6 +1780,11 @@
           "counterpart": "minecraft:redstone_lamp",
           "absent": true,
           "source": "AllayMC BedrockData 1.21.0.03 dump, bedrock-blocks remaining-block-properties.md"
+        },
+        "minecraft:instrument_sound": {
+          "counterpart": "minecraft:redstone_lamp",
+          "absent": true,
+          "source": "Default harp: not among the note block instrument blocks (CloudburstMC/Nukkit BlockNoteblock.java, PowerNukkitX BlockNoteblock.java, AllayMC/Allay Instrument.fromBlockBelow, read 2026-12-16)."
         },
         "minecraft:sound": {
           "counterpart": "minecraft:redstone_lamp",
@@ -1414,6 +1804,11 @@
           "absent": true,
           "source": "AllayMC BedrockData 1.21.0.03 dump, bedrock-blocks remaining-block-properties.md"
         },
+        "minecraft:instrument_sound": {
+          "counterpart": "minecraft:redstone_lamp",
+          "absent": true,
+          "source": "Default harp: not among the note block instrument blocks (CloudburstMC/Nukkit BlockNoteblock.java, PowerNukkitX BlockNoteblock.java, AllayMC/Allay Instrument.fromBlockBelow, read 2026-12-16)."
+        },
         "minecraft:sound": {
           "counterpart": "minecraft:redstone_lamp",
           "expected": {
@@ -1431,6 +1826,11 @@
           "counterpart": "minecraft:redstone_lamp",
           "absent": true,
           "source": "AllayMC BedrockData 1.21.0.03 dump, bedrock-blocks remaining-block-properties.md"
+        },
+        "minecraft:instrument_sound": {
+          "counterpart": "minecraft:redstone_lamp",
+          "absent": true,
+          "source": "Default harp: not among the note block instrument blocks (CloudburstMC/Nukkit BlockNoteblock.java, PowerNukkitX BlockNoteblock.java, AllayMC/Allay Instrument.fromBlockBelow, read 2026-12-16)."
         },
         "minecraft:sound": {
           "counterpart": "minecraft:redstone_lamp",
@@ -1450,6 +1850,11 @@
           "absent": true,
           "source": "AllayMC BedrockData 1.21.0.03 dump, bedrock-blocks remaining-block-properties.md"
         },
+        "minecraft:instrument_sound": {
+          "counterpart": "minecraft:redstone_lamp",
+          "absent": true,
+          "source": "Default harp: not among the note block instrument blocks (CloudburstMC/Nukkit BlockNoteblock.java, PowerNukkitX BlockNoteblock.java, AllayMC/Allay Instrument.fromBlockBelow, read 2026-12-16)."
+        },
         "minecraft:sound": {
           "counterpart": "minecraft:redstone_lamp",
           "expected": {
@@ -1467,6 +1872,11 @@
           "counterpart": "minecraft:redstone_lamp",
           "absent": true,
           "source": "AllayMC BedrockData 1.21.0.03 dump, bedrock-blocks remaining-block-properties.md"
+        },
+        "minecraft:instrument_sound": {
+          "counterpart": "minecraft:redstone_lamp",
+          "absent": true,
+          "source": "Default harp: not among the note block instrument blocks (CloudburstMC/Nukkit BlockNoteblock.java, PowerNukkitX BlockNoteblock.java, AllayMC/Allay Instrument.fromBlockBelow, read 2026-12-16)."
         },
         "minecraft:sound": {
           "counterpart": "minecraft:redstone_lamp",
@@ -1486,6 +1896,11 @@
           "absent": true,
           "source": "AllayMC BedrockData 1.21.0.03 dump, bedrock-blocks remaining-block-properties.md"
         },
+        "minecraft:instrument_sound": {
+          "counterpart": "minecraft:redstone_lamp",
+          "absent": true,
+          "source": "Default harp: not among the note block instrument blocks (CloudburstMC/Nukkit BlockNoteblock.java, PowerNukkitX BlockNoteblock.java, AllayMC/Allay Instrument.fromBlockBelow, read 2026-12-16)."
+        },
         "minecraft:sound": {
           "counterpart": "minecraft:redstone_lamp",
           "expected": {
@@ -1503,6 +1918,11 @@
           "counterpart": "minecraft:redstone_lamp",
           "absent": true,
           "source": "AllayMC BedrockData 1.21.0.03 dump, bedrock-blocks remaining-block-properties.md"
+        },
+        "minecraft:instrument_sound": {
+          "counterpart": "minecraft:redstone_lamp",
+          "absent": true,
+          "source": "Default harp: not among the note block instrument blocks (CloudburstMC/Nukkit BlockNoteblock.java, PowerNukkitX BlockNoteblock.java, AllayMC/Allay Instrument.fromBlockBelow, read 2026-12-16)."
         },
         "minecraft:sound": {
           "counterpart": "minecraft:redstone_lamp",
@@ -1522,6 +1942,11 @@
           "absent": true,
           "source": "AllayMC BedrockData 1.21.0.03 dump, bedrock-blocks remaining-block-properties.md"
         },
+        "minecraft:instrument_sound": {
+          "counterpart": "minecraft:redstone_lamp",
+          "absent": true,
+          "source": "Default harp: not among the note block instrument blocks (CloudburstMC/Nukkit BlockNoteblock.java, PowerNukkitX BlockNoteblock.java, AllayMC/Allay Instrument.fromBlockBelow, read 2026-12-16)."
+        },
         "minecraft:sound": {
           "counterpart": "minecraft:redstone_lamp",
           "expected": {
@@ -1539,6 +1964,11 @@
           "counterpart": "minecraft:redstone_lamp",
           "absent": true,
           "source": "AllayMC BedrockData 1.21.0.03 dump, bedrock-blocks remaining-block-properties.md"
+        },
+        "minecraft:instrument_sound": {
+          "counterpart": "minecraft:redstone_lamp",
+          "absent": true,
+          "source": "Default harp: not among the note block instrument blocks (CloudburstMC/Nukkit BlockNoteblock.java, PowerNukkitX BlockNoteblock.java, AllayMC/Allay Instrument.fromBlockBelow, read 2026-12-16)."
         },
         "minecraft:sound": {
           "counterpart": "minecraft:redstone_lamp",
@@ -1558,6 +1988,11 @@
           "absent": true,
           "source": "AllayMC BedrockData 1.21.0.03 dump, bedrock-blocks remaining-block-properties.md"
         },
+        "minecraft:instrument_sound": {
+          "counterpart": "minecraft:redstone_lamp",
+          "absent": true,
+          "source": "Default harp: not among the note block instrument blocks (CloudburstMC/Nukkit BlockNoteblock.java, PowerNukkitX BlockNoteblock.java, AllayMC/Allay Instrument.fromBlockBelow, read 2026-12-16)."
+        },
         "minecraft:sound": {
           "counterpart": "minecraft:redstone_lamp",
           "expected": {
@@ -1575,6 +2010,11 @@
           "counterpart": "minecraft:redstone_lamp",
           "absent": true,
           "source": "AllayMC BedrockData 1.21.0.03 dump, bedrock-blocks remaining-block-properties.md"
+        },
+        "minecraft:instrument_sound": {
+          "counterpart": "minecraft:redstone_lamp",
+          "absent": true,
+          "source": "Default harp: not among the note block instrument blocks (CloudburstMC/Nukkit BlockNoteblock.java, PowerNukkitX BlockNoteblock.java, AllayMC/Allay Instrument.fromBlockBelow, read 2026-12-16)."
         },
         "minecraft:sound": {
           "counterpart": "minecraft:redstone_lamp",

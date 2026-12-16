@@ -14,6 +14,11 @@
           "counterpart": "minecraft:redstone_wire",
           "absent": true,
           "source": "AllayMC BedrockData 1.21.0.03 dump, bedrock-blocks remaining-block-properties.md"
+        },
+        "minecraft:instrument_sound": {
+          "counterpart": "minecraft:redstone_wire",
+          "absent": true,
+          "source": "Default harp: not among the note block instrument blocks (CloudburstMC/Nukkit BlockNoteblock.java, PowerNukkitX BlockNoteblock.java, AllayMC/Allay Instrument.fromBlockBelow, read 2026-12-16)."
         }
       }
     },
@@ -30,6 +35,11 @@
           "counterpart": "minecraft:redstone_wire",
           "absent": true,
           "source": "AllayMC BedrockData 1.21.0.03 dump, bedrock-blocks remaining-block-properties.md"
+        },
+        "minecraft:instrument_sound": {
+          "counterpart": "minecraft:redstone_wire",
+          "absent": true,
+          "source": "Default harp: not among the note block instrument blocks (CloudburstMC/Nukkit BlockNoteblock.java, PowerNukkitX BlockNoteblock.java, AllayMC/Allay Instrument.fromBlockBelow, read 2026-12-16)."
         }
       }
     },
@@ -54,6 +64,11 @@
           },
           "reason": "Owner approved native redstone conduction through the solid casing, 2026-10-10.",
           "source": "Owner decision docs/block-property-questions.md; references/light-redstone-movement.md ordinary opaque conductor."
+        },
+        "minecraft:instrument_sound": {
+          "counterpart": "minecraft:redstone_block",
+          "absent": true,
+          "source": "Default harp: not among the note block instrument blocks (CloudburstMC/Nukkit BlockNoteblock.java, PowerNukkitX BlockNoteblock.java, AllayMC/Allay Instrument.fromBlockBelow, read 2026-12-16)."
         }
       },
       "loot_checks": {
@@ -73,6 +88,11 @@
           "counterpart": "minecraft:redstone_block",
           "expected": "stone",
           "source": "reference/vanilla/current/resource_packs/vanilla/blocks.json"
+        },
+        "minecraft:instrument_sound": {
+          "counterpart": "minecraft:redstone_block",
+          "absent": true,
+          "source": "Default harp: not among the note block instrument blocks (CloudburstMC/Nukkit BlockNoteblock.java, PowerNukkitX BlockNoteblock.java, AllayMC/Allay Instrument.fromBlockBelow, read 2026-12-16)."
         }
       },
       "loot_checks": {
@@ -92,6 +112,11 @@
           "counterpart": "minecraft:redstone_block",
           "expected": "stone",
           "source": "reference/vanilla/current/resource_packs/vanilla/blocks.json"
+        },
+        "minecraft:instrument_sound": {
+          "counterpart": "minecraft:redstone_block",
+          "absent": true,
+          "source": "Default harp: not among the note block instrument blocks (CloudburstMC/Nukkit BlockNoteblock.java, PowerNukkitX BlockNoteblock.java, AllayMC/Allay Instrument.fromBlockBelow, read 2026-12-16)."
         }
       },
       "loot_checks": {
@@ -116,6 +141,11 @@
           "counterpart": "minecraft:redstone_wire",
           "absent": true,
           "source": "AllayMC BedrockData 1.21.0.03 dump, bedrock-blocks remaining-block-properties.md"
+        },
+        "minecraft:instrument_sound": {
+          "counterpart": "minecraft:redstone_wire",
+          "absent": true,
+          "source": "Default harp: not among the note block instrument blocks (CloudburstMC/Nukkit BlockNoteblock.java, PowerNukkitX BlockNoteblock.java, AllayMC/Allay Instrument.fromBlockBelow, read 2026-12-16)."
         }
       }
     },
@@ -132,6 +162,11 @@
           "counterpart": "minecraft:redstone_wire",
           "absent": true,
           "source": "AllayMC BedrockData 1.21.0.03 dump, bedrock-blocks remaining-block-properties.md"
+        },
+        "minecraft:instrument_sound": {
+          "counterpart": "minecraft:redstone_wire",
+          "absent": true,
+          "source": "Default harp: not among the note block instrument blocks (CloudburstMC/Nukkit BlockNoteblock.java, PowerNukkitX BlockNoteblock.java, AllayMC/Allay Instrument.fromBlockBelow, read 2026-12-16)."
         }
       }
     },
@@ -148,6 +183,11 @@
           "counterpart": "minecraft:redstone_lamp",
           "absent": true,
           "source": "AllayMC BedrockData 1.21.0.03 dump, bedrock-blocks remaining-block-properties.md"
+        },
+        "minecraft:instrument_sound": {
+          "counterpart": "minecraft:redstone_lamp",
+          "absent": true,
+          "source": "Default harp: not among the note block instrument blocks (CloudburstMC/Nukkit BlockNoteblock.java, PowerNukkitX BlockNoteblock.java, AllayMC/Allay Instrument.fromBlockBelow, read 2026-12-16)."
         }
       }
     },
@@ -199,6 +239,11 @@
           "counterpart": "minecraft:redstone_block",
           "expected": "stone",
           "source": "reference/vanilla/current/resource_packs/vanilla/blocks.json"
+        },
+        "minecraft:instrument_sound": {
+          "counterpart": "minecraft:redstone_block",
+          "absent": true,
+          "source": "Default harp: not among the note block instrument blocks (CloudburstMC/Nukkit BlockNoteblock.java, PowerNukkitX BlockNoteblock.java, AllayMC/Allay Instrument.fromBlockBelow, read 2026-12-16)."
         }
       },
       "loot_checks": {
@@ -223,6 +268,11 @@
           "counterpart": "minecraft:unpowered_repeater",
           "absent": true,
           "source": "AllayMC BedrockData 1.21.0.03 dump, bedrock-blocks remaining-block-properties.md"
+        },
+        "minecraft:instrument_sound": {
+          "counterpart": "minecraft:unpowered_repeater",
+          "absent": true,
+          "source": "Default harp: not among the note block instrument blocks (CloudburstMC/Nukkit BlockNoteblock.java, PowerNukkitX BlockNoteblock.java, AllayMC/Allay Instrument.fromBlockBelow, read 2026-12-16)."
         }
       }
     },
@@ -239,6 +289,11 @@
           "counterpart": "minecraft:unpowered_repeater",
           "absent": true,
           "source": "AllayMC BedrockData 1.21.0.03 dump, bedrock-blocks remaining-block-properties.md"
+        },
+        "minecraft:instrument_sound": {
+          "counterpart": "minecraft:unpowered_repeater",
+          "absent": true,
+          "source": "Default harp: not among the note block instrument blocks (CloudburstMC/Nukkit BlockNoteblock.java, PowerNukkitX BlockNoteblock.java, AllayMC/Allay Instrument.fromBlockBelow, read 2026-12-16)."
         }
       }
     },
@@ -250,6 +305,11 @@
           "counterpart": "minecraft:redstone_block",
           "expected": "stone",
           "source": "reference/vanilla/current/resource_packs/vanilla/blocks.json"
+        },
+        "minecraft:instrument_sound": {
+          "counterpart": "minecraft:redstone_block",
+          "absent": true,
+          "source": "Default harp: not among the note block instrument blocks (CloudburstMC/Nukkit BlockNoteblock.java, PowerNukkitX BlockNoteblock.java, AllayMC/Allay Instrument.fromBlockBelow, read 2026-12-16)."
         }
       },
       "loot_checks": {
@@ -269,6 +329,11 @@
           "counterpart": "minecraft:redstone_block",
           "expected": "stone",
           "source": "reference/vanilla/current/resource_packs/vanilla/blocks.json"
+        },
+        "minecraft:instrument_sound": {
+          "counterpart": "minecraft:redstone_block",
+          "absent": true,
+          "source": "Default harp: not among the note block instrument blocks (CloudburstMC/Nukkit BlockNoteblock.java, PowerNukkitX BlockNoteblock.java, AllayMC/Allay Instrument.fromBlockBelow, read 2026-12-16)."
         },
         "minecraft:map_color": {
           "counterpart": "minecraft:glass_pane",
@@ -306,6 +371,11 @@
           },
           "reason": "Owner approved native redstone conduction through the solid casing, 2026-10-10.",
           "source": "Owner decision docs/block-property-questions.md; references/light-redstone-movement.md ordinary opaque conductor."
+        },
+        "minecraft:instrument_sound": {
+          "counterpart": "minecraft:redstone_block",
+          "absent": true,
+          "source": "Default harp: not among the note block instrument blocks (CloudburstMC/Nukkit BlockNoteblock.java, PowerNukkitX BlockNoteblock.java, AllayMC/Allay Instrument.fromBlockBelow, read 2026-12-16)."
         }
       },
       "loot_checks": {
@@ -330,6 +400,11 @@
           "counterpart": "minecraft:redstone_lamp",
           "absent": true,
           "source": "AllayMC BedrockData 1.21.0.03 dump, bedrock-blocks remaining-block-properties.md"
+        },
+        "minecraft:instrument_sound": {
+          "counterpart": "minecraft:redstone_lamp",
+          "absent": true,
+          "source": "Default harp: not among the note block instrument blocks (CloudburstMC/Nukkit BlockNoteblock.java, PowerNukkitX BlockNoteblock.java, AllayMC/Allay Instrument.fromBlockBelow, read 2026-12-16)."
         }
       }
     }

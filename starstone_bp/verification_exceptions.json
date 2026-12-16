@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "exceptions": [
+    {
+      "rule": "block.pick_block_item",
+      "path": "bp/blocks/cable.json",
+      "subject": "starstone:cable",
+      "reason": "Bedrock's block_placer.replace_block_item needs an item with the block's id, which would change an item id that worlds and recipes use. The script replaces the raw block item with starstone:cable_item as soon as it lands in an inventory (neonLetters.js registerPickFix).",
+      "evidence": "docs/VANILLA_PARITY.md"
+    },
+    {
+      "rule": "block.pick_block_item",
+      "path": "bp/blocks/inner_corner.json",
+      "subject": "starstone:inner_corner",
+      "reason": "Bedrock's block_placer.replace_block_item needs an item with the block's id, which would change an item id that worlds and recipes use. The script replaces the raw block item with starstone:inner_corner_item as soon as it lands in an inventory (neonLetters.js registerPickFix).",
+      "evidence": "docs/VANILLA_PARITY.md"
+    }
+  ]
+}

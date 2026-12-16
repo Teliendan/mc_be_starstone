@@ -21,7 +21,8 @@ sets, states and bit tables; `build_inner_corner.py` mirrors it. A face change
 that crosses blocks goes through `cornerPermutation` (`cableComponent.js`):
 `BlockPermutation.resolve` of the other block, powered kept, arms recomputed;
 `beforeOnPlayerPlace` places the other block the same way. Creative pick-block on
-the trench block gives its own auto block item (same name). Unverified in game:
+either block gives its own auto block item, which a script replaces with the Inner Corner
+item (2026-12-16, VANILLA_PARITY.md). Unverified in game:
 the swap itself, and whether it runs the new block's `onPlace` (harmless).
 Old worlds: corners placed before this layout lose their faces (owner: no
 migration, pre-release).

@@ -7,7 +7,7 @@
       },
       {
         "path": "docs/VANILLA_PARITY.md",
-        "sha256": "1095b78fd546dadb23b0b19d737f53de6cba06707dcc59b8d5f4e124c6c416c3"
+        "sha256": "84725da6a7bb1b4dc35395cfe316d0eb416cfd955f3b702f2fe9ce8782fdebee"
       },
       {
         "path": "starstone_bp/scripts/blockKeys.js",
@@ -47,7 +47,7 @@
       },
       {
         "path": "starstone_bp/scripts/generatorComponent.js",
-        "sha256": "1e51a4fd264664a8f2cd4b0282fde462f4bba38fe4a6fbebacc4ea1b611a5b7f"
+        "sha256": "fe9f6ef0fb9d3b8d2a2ca856a0001a8adfa1c07b32e37571e111f97c85f7701d"
       },
       {
         "path": "starstone_bp/scripts/harvestGate.js",
@@ -63,7 +63,7 @@
       },
       {
         "path": "starstone_bp/scripts/main.js",
-        "sha256": "0b729773f67690097812c7d703c411186d83e043501f09e585e771487de785f0"
+        "sha256": "e2302ccec260b46ddb827104af8c248dc3a729b623769aee980fdfb50c3c6578"
       },
       {
         "path": "starstone_bp/scripts/messages.js",
@@ -154,11 +154,11 @@
       },
       {
         "path": "docs/VANILLA_PARITY.md",
-        "sha256": "1095b78fd546dadb23b0b19d737f53de6cba06707dcc59b8d5f4e124c6c416c3"
+        "sha256": "84725da6a7bb1b4dc35395cfe316d0eb416cfd955f3b702f2fe9ce8782fdebee"
       },
       {
         "path": "starstone_bp/blocks/ore.json",
-        "sha256": "82304b8d36d8058f62675d8c619c6ea571217611a118b1369f191888096bc8c6"
+        "sha256": "1bacee4227a0f1ba2edd10ac8b768490d4776ad7557c93e6a6f65edcba65a2e5"
       }
     ],
     "featureId": "starstone:ore",
@@ -169,7 +169,7 @@
     "evidence": [
       {
         "path": "docs/DESIGN.md",
-        "sha256": "66d353bf6adcdd82af8947e33e68bfbff8f58e73d3941422c75a884ec24c2062"
+        "sha256": "604ca26aaa17268154b8b2a17370d835b3222f421e17386561a06622f349a284"
       }
     ],
     "featureId": "starstone:hologram_pedestal",
@@ -180,7 +180,7 @@
     "evidence": [
       {
         "path": "docs/DESIGN.md",
-        "sha256": "66d353bf6adcdd82af8947e33e68bfbff8f58e73d3941422c75a884ec24c2062"
+        "sha256": "604ca26aaa17268154b8b2a17370d835b3222f421e17386561a06622f349a284"
       }
     ],
     "featureId": "starstone:hologram_pedestal",

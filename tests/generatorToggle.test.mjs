@@ -105,6 +105,8 @@ console.log('generator registration and interaction use the supported startup co
     component.onPlayerInteract({ block: generator });
     await drain();
     assert.equal(runtime.networkOf(owner).powered, true, 'second interaction restores power');
+    assert.deepEqual(f.dim.sounds.map(s => [s.id, s.options.pitch]), [['random.click', 0.5], ['random.click', 0.6]],
+        'a lever click per use, lower for off; redstone and network updates are silent');
     assert.equal(runtime.networkIdOf(ref(f, 0)), owner, 'interaction preserves network topology');
     assert.equal(owner, network.id, 'the registered record is the one toggled');
 }

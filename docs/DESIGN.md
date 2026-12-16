@@ -116,7 +116,7 @@ blocks and items use their normal IDs (`starstone:generator`, `starstone:dust`).
     textures. The two ports show the Conduit end; the face behind a port has its vents along the other port's axis (the
     power turning past it); the two flank faces follow the vertical port, or run north-south on a flat Elbow. Recipe:
     the Conduit's with the top Dust and the right Copper Ingot swapped, makes 2 (owner 2026-12-03).
-- **Generator**: starts enabled, interaction toggles it. Redstone toggles it like a copper bulb
+- **Generator**: starts enabled, interaction toggles it with a lever's click (2026-12-16). Redstone toggles it like a copper bulb
   (owner request 2026-11-30): native `redstone_consumer` (`propagates_power: true`, matching its
   conductor casing) and `onRedstoneUpdate`; each rising edge (0 -> any power) flips `starstone:enabled`,
   holding or losing power does nothing. The last seen power is the block state

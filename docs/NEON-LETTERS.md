@@ -54,7 +54,7 @@ Owner in game 2026-12-02 (1.26.65): lighting, dye and Dust, looks and the pack s
 and passed the retest on 2026-12-03: a letter broken directly splits its network from the surface component's
 break hook (`onPlayerBreak` -> `electricalBreak.js`; a `playerBreakBlock` subscription filtered by letter ids and made at world
 load never split the row in game, cause not found), and a dyed letter's auto item (Creative pick-block) becomes the
-plain letter when it lands in an inventory (`registerNeonPickFix`). Settled by code: pack name, 44 recipes (4 per
+plain letter when it lands in an inventory (`registerPickFix`, since 2026-12-16 also for cables and inner corners). Settled by code: pack name, 44 recipes (4 per
 craft, no mirroring, Crystal unlock, no two alike), the "Neon Letters" group in order with no dyed variants.
 
 ## Clean Content Log with the pack on or off (2026-12-03, game 1.26.65)
