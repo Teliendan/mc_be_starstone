@@ -2,8 +2,8 @@
   {
     "evidence": [
       {
-        "path": "docs/TODO.md",
-        "sha256": "525b0f36c04798c0c0988365440bda49cecade763f7d90f04a99e87a9b538df3"
+        "path": "docs/VANILLA_PARITY.md",
+        "sha256": "0b097fa94b7ee66004e440e01d6927d39f79686261263a3ae781db2835d75bb2"
       },
       {
         "path": "starstone_bp/scripts/blockKeys.js",

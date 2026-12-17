@@ -9,7 +9,7 @@ no beta API.
 - `minecraft:redstone_producer` gives 0/15 on all six connected faces. The canonical strong face is down, toward the
   mounting support; `transform_relative: true` rotates it with wall and ceiling mounts.
 - Network write budgets are unchanged ([PERFORMANCE.md](PERFORMANCE.md)); writes coalesce newer levels, so there is no
-  pulse-fidelity promise through large networks ([TODO.md](TODO.md) known limits).
+  pulse-fidelity promise through large networks ([VANILLA_PARITY.md](VANILLA_PARITY.md) known limits).
 
 ## Input
 
