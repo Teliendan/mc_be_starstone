@@ -13,7 +13,7 @@ assert.equal(supportMountAllowed(SUPPORT_SHAPE.FULL,'invalid'),false,'only real 
 
 for (const face of FACE_LIST) {
     for (const id of surfaceIds) {
-        const f = fixture(); f.dim.id = `test:mount-${face}-${id.slice(10)}`;
+        const f = fixture(); f.dim.id = `test:mount-${face}-${id.split(':')[1]}`;
         const [sx,sy,sz] = supportOffset(face);
         const source = f.put('tel_starstone:generator',sx,sy,sz);
         source.permutation.isLiquidBlocking = () => false;
