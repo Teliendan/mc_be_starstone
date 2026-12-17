@@ -19,8 +19,8 @@ export function outerCornerOffset(fromFace, toFace) {
 const isGenerator = descriptor => descriptor?.kind === "source" && !descriptor.mountFace;
 
 // The surfaces a conductor can carry around an outside edge. A generator meets
-// a one-face device at every edge of its cube, as a lamp in its cell would
-// (owner report 2026-11-24). A conduit conducts only at its ends and a timed device
+// a one-face device at every edge of its cube, as a lamp in its cell would.
+// A conduit conducts only at its ends and a timed device
 // (machine) only at its back, like a conduit end; neither wraps.
 export function wrapFaces(descriptor) {
     if (descriptor?.kind === "inner-corner") return facesOfPair(descriptor.facePair) || [];

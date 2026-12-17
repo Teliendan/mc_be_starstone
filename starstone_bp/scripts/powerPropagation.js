@@ -1,6 +1,6 @@
 // powerPropagation.js
 //
-// Task 4.3 — apply binary power to electrical blocks. Given a registered
+// Apply binary power to electrical blocks. Given a registered
 // runtime network, write the network's `powered` result into every node's
 // applicable block state:
 //
@@ -14,12 +14,12 @@
 // each such write changes just that one state through `block.permutation` so
 // every unrelated state (mounting face, connections, axis, enabled, light) is
 // preserved. Writes are deferred to one engine-paced `system.runJob` generator
-// (owner decision SS-09, 2026-11-12): each step reads one block and writes at
+// (owner decision): each step reads one block and writes at
 // most one permutation, then yields, so the engine's per-tick job budget sets
 // the pace. A newer target for the same node and lane supersedes an older unread
 // one and moves to the end. Actual frame/tick safety still needs an in-game
 // measurement. Locations whose chunk is unloaded are skipped and left in
-// pendingReconciliation for a later reconcile pass (see Task 7.5); the block
+// pendingReconciliation for a later reconcile pass; the block
 // is never touched while it cannot be reached.
 //
 // The generator is the source, not a consumer: its `enabled` state is managed

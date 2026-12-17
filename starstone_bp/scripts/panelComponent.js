@@ -11,7 +11,7 @@ import { configurePanelFeeds } from "./networkEvents.js";
 import { panelFeederChanged } from "./networkController.js";
 
 // Facing is the panel's own block state starstone:facing, not the placement_direction trait: with the trait the engine
-// gave full support to vanilla attachments even with `support: stair` (owner probe, Bedrock 1.26.70, 2026-12-10); with
+// gave full support to vanilla attachments even with `support: stair` (Bedrock 1.26.70); with
 // an own state the block's `minecraft:support {"shape": "stair"}` makes the engine itself refuse buttons, torches,
 // lanterns, levers, rails and the 1.26.70 face-attached growths. No refusal list in script. Known limit: custom blocks of
 // other mods (Lothlorien antlers) can still attach until beta Block.canPlace is stable (docs/VANILLA_PARITY.md).
@@ -34,7 +34,7 @@ export function panelFacingFor(block, player) {
 
 export function registerPanelController() {
     // A feeding lane's power change re-evaluates the panel groups it feeds (powerPropagation -> networkEvents).
-    // Without this a generator switch never reached a wall (owner in game, 2026-12-02).
+    // Without this a generator switch never reached a wall.
     configurePanelFeeds({ feederChanged: panelFeederChanged });
     system.beforeEvents.startup.subscribe((init) => {
         init.blockComponentRegistry.registerCustomComponent(HARDLIGHT_PANEL_ID, {

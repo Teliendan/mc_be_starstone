@@ -1,6 +1,6 @@
 // conduitElbow.js
 //
-// Conduit Elbow placement (owner 2026-12-03, docs/DESIGN.md "Conduit Elbow"). One port goes into the block the player
+// Conduit Elbow placement (docs/DESIGN.md "Conduit Elbow"). One port goes into the block the player
 // clicks; the other turns toward the edge of the clicked face nearest the aimed point (the face's two diagonals split
 // it into four zones). A dead-centre aim falls back to the side of the attached axis the player's eyes are on.
 // While a player holds the Elbow, a short line of dots on the aimed-at face marks the edge it will turn to.
@@ -8,7 +8,7 @@
 // The dots and the placement read the same server view ray (aimedZone), so the Elbow turns where the dots point.
 // The client's own click point (faceLocation) is only the fallback when that ray hits another block or face (a touch
 // tap away from the screen centre): at a shallow angle a tiny difference between the two rays moves the hit point
-// across the face, and the dots showed the near edge while the click turned the far way (owner in game 2026-12-03).
+// across the face, and the dots showed the near edge while the click turned the far way.
 // beforeOnPlayerPlace has the face but not the point, so playerInteractWithBlock records the click.
 import { system, world } from "@minecraft/server";
 import { CONDUIT_ELBOW_ID, STATE_BEND, OPPOSITE_FACE } from "./constants.js";

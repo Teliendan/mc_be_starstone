@@ -27,10 +27,10 @@ const TAG = "[Starstone]";
 export const PERIODS = [20, 40, 80];          // quick, normal, slow (ticks)
 export const SETTING_COUNT = 6;
 export const HIT_DELAY = 2;                   // strike start -> full extension (animation 0.1 s)
-export const SPIKE_DAMAGE = 4;                // per trap and strike (owner, 2026-11-29)
-export const FLAME_DAMAGE = 2;                // per jet and strike, below the spikes (owner, 2026-11-30)
-export const FLAME_FIRE_SECONDS = 4;          // burn time per strike, Fire Aspect I (owner, 2026-11-30)
-export const FLAME_REACH = 2;                 // cells (owner, 2026-11-30)
+export const SPIKE_DAMAGE = 4;                // per trap and strike
+export const FLAME_DAMAGE = 2;                // per jet and strike, below the spikes
+export const FLAME_FIRE_SECONDS = 4;          // burn time per strike, Fire Aspect I
+export const FLAME_REACH = 2;                 // cells
 const SPIKE_ARMED_COMPONENT = "starstone:spike_trap_armed";
 const FLAME_ARMED_COMPONENT = "starstone:flame_jet_armed";
 const FLAME_PARTICLE = "starstone:flame_jet";
@@ -64,7 +64,7 @@ export function strikesAt(tick, setting) {
 
 export const nextSetting = setting => (setting + 1) % SETTING_COUNT;
 
-// Only the casing faces (where the lights are) change the setting; the working face does not (owner, 2026-11-29).
+// Only the casing faces (where the lights are) change the setting; the working face does not.
 export const changesSetting = (clickedFace, workFace) => clickedFace?.toLowerCase() !== workFace;
 
 export function frontOf(location, face) {
@@ -82,8 +82,8 @@ export function frontRule(flags) {
 }
 
 // What the flame does with one cell of its reach: "open" (air), "quench" (water, lava or a
-// waterlogged block: the flame stops there), "burn" (the spikes' pop class, removed without drops,
-// owner 2026-11-30) or "blocked". flags as frontRule plus { waterlogged }.
+// waterlogged block: the flame stops there), "burn" (the spikes' pop class, removed without drops)
+// or "blocked". flags as frontRule plus { waterlogged }.
 export function flameRule(flags) {
     if (flags.air) return "open";
     if (flags.liquid || flags.waterlogged) return "quench";
@@ -104,13 +104,13 @@ const armed = new Map(); // key -> { typeId, dimension, location, face, setting,
 let beatHandle;
 
 // A freshly spawned display needs a moment on the client before it can play an animation: one spawned
-// and animated in the same tick showed nothing (owner, 2026-11-29: "the first trigger only does sound").
+// and animated in the same tick showed nothing (the first trigger played only the sound).
 export const SETTLE_TICKS = 10;
 
 const keyOf = (dimension, l) => `${dimension.id}|${l.x}|${l.y}|${l.z}`;
 
 // Each display carries its trap's position, so two traps aimed at one space never share one
-// (owner, 2026-11-29: shared displays restarted each other's animation).
+// (shared displays restarted each other's animation).
 export const displayTag = l => `starstone:spikes@${l.x},${l.y},${l.z}`;
 
 export function armedCount() {

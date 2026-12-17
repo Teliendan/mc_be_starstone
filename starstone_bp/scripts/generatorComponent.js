@@ -1,6 +1,6 @@
 // generatorComponent.js
 //
-// Task 4.6 — react to generator toggles without rebuilding topology.
+// React to generator toggles without rebuilding topology.
 //
 // A generator's `enabled` flag is the network's only source flag. Toggling it
 // must recompute the CONTAINING network's `powered` value and write power only

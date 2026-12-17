@@ -1,11 +1,11 @@
 // networkGraph.js
 //
-// Bounded connected-component discovery for the Starstone electrical graph
-// (Task 3.5). Starting from one seed block, walk only loaded locations over
+// Bounded connected-component discovery for the Starstone electrical graph.
+// Starting from one seed block, walk only loaded locations over
 // reciprocal electrical edges, yielding through system.runJob() so a very large
 // network never overflows the watchdog. Yields { nodes, sources, consumers,
 // unresolvedBoundaries }. "back" contacts resolve to supportOffset(mountFace),
-// not worldOffset (Task 3.5A).
+// not worldOffset.
 //
 // The graph is read from the world, never written here. A node is a single
 // electrical lane of a block: <dimension>|<x>|<y>|<z>#<lane>. Only blocks with a

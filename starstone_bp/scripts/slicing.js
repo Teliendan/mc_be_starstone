@@ -1,7 +1,6 @@
 // Shared helpers for work that grows with the world: it is written once as a
 // generator ("...Steps") that yields between slices, and the synchronous form
-// is `drive(steps)` for tests and small inputs. Budget per step (owner rule
-// 2026-11-21): <= ~128 native block reads, <= 16 writes, ~1-3 ms pure JS.
+// is `drive(steps)` for tests and small inputs. Budget per step (owner rule): <= ~128 native block reads, <= 16 writes, ~1-3 ms pure JS.
 
 // Pure-JS items (nodes, refs, segments) handled between two yields.
 export const SLICE_NODES = 256;

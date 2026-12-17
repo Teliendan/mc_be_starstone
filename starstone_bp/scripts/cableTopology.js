@@ -1,11 +1,11 @@
 // cableTopology.js
 //
-// Pure cable neighbor rules for Task 2.1. Given a cable mounting face and the
+// Pure cable neighbor rules. Given a cable mounting face and the
 // four neighbor descriptors found along that cable's local arms, return the
 // 0..15 coplanar connection mask.
 //
 // The four connection bits are local to the cable surface and match the cable
-// model in GRAPHICS.md:
+// model (docs/GRAPHICS.md):
 //
 //   1 = local_n   (north arm)
 //   2 = local_e   (east arm)

@@ -1,6 +1,6 @@
 // networkRuntime.js
 //
-// Runtime network index for the Starstone electrical graph (Task 4.1). Owns the
+// Runtime network index for the Starstone electrical graph. Owns the
 // two indexes that tie the discovery system to persisted world state:
 //
 //   networks        id      -> network record

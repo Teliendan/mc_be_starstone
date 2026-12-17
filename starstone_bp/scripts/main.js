@@ -30,11 +30,11 @@ registerOreExperience();
 
 registerCableComponent();
 
-// Task 4.6: react to generator toggles with a power-only recompute of the
+// React to generator toggles with a power-only recompute of the
 // containing network, never a topology rebuild.
 registerGeneratorController();
 
-// Task 5.1: expose the bounded /scriptevent diagnostics, rebuild, and debug
+// Expose the bounded /scriptevent diagnostics, rebuild, and debug
 // commands to players.
 registerDiagnostics();
 registerRecovery();

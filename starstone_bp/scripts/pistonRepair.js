@@ -97,8 +97,7 @@ export function repairPiston({ dimension, position, axis, isExpanding, piston })
         if (samples >= MIN_SAMPLES && !moving) { settle(); return; }
         // Unresolved moving cells are not read as settled blocks; indexed validation recovers later.
         if (samples >= MAX_SAMPLES) { release(held); return; }
-        // Only the head was captured at sample zero: the attached list is complete then (in-game probe,
-        // 2026-10-27), so skip to the settle sample.
+        // Only the head was captured at sample zero: the attached list is complete then [in game]), so skip to the settle sample.
         if (samples === 1 && candidates.size === 1) {
             samples = MIN_SAMPLES - 1;
             later(step, MIN_SAMPLES - 1);

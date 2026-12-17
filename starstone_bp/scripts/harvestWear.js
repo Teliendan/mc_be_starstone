@@ -1,5 +1,5 @@
 // Rejected mining of a nonzero-hardness block, documented Bedrock wear only.
-// Source: archived Minecraft Wiki Durability (2025-11), reviewed 2026-10-10:
+// Source: archived Minecraft Wiki Durability (2025-11):
 // https://wiki.ronlab.site/content/minecraftwiki_en_all_maxi_2025-11/Durability
 // API surface: reference/server-2.8.0.d.ts. No getDamageChance unit assumption.
 const ONE = new Set([

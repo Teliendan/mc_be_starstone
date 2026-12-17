@@ -92,7 +92,7 @@ function recolor({ block, player }, itemTypeId) {
 
 // Letters have no component of their own (the core would register it whether or not the optional pack is on, and
 // the Content Log warns about a component no block uses): they attach the shared `starstone:surface`, whose hooks
-// call these two. Placement against a letter therefore works like against a Lamp (owner 2026-12-03).
+// call these two. Placement against a letter therefore works like against a Lamp.
 // Placement: a block whose permutation has the mount state takes it from the clicked face and the player.
 export function applyMountOnPlace(event) {
     try {
@@ -134,8 +134,7 @@ export function registerNeonRecolor() {
     world.beforeEvents.playerInteractWithBlock.subscribe(recolorGate);
 }
 
-// Creative pick-block gives a block's own auto item. For the hidden dyed letter that is a grey raw item (owner in game
-// 2026-12-02); for a cable and an inner corner it is a second item beside the crafted one, which does not stack with it
+// Creative pick-block gives a block's own auto item. For the hidden dyed letter that is a grey raw item; for a cable and an inner corner it is a second item beside the crafted one, which does not stack with it
 // and fits no recipe. Nothing else can put one in an inventory but /give. It becomes the item the block drops.
 // No includeItems filter: engine filters never name letter ids (the pack may be off); the check is one Map lookup.
 const PICKED_ITEM = new Map([

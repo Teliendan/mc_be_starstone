@@ -1,6 +1,6 @@
 // networkController.js
 //
-// Orchestration for Task 4.2: turn one discovered connected electrical component
+// Orchestration: turn one discovered connected electrical component
 // into a registered runtime network. It discovers from an explicit seed, computes
 // the network's powered flag as "any source is on", and hands the result to
 // networkRuntime.js, which replaces any overlapping cached network with the new
@@ -95,7 +95,7 @@ export function panelFeederChanged(ref, dimension) {
     const groups = runtime.networksFedBy(ref);
     if (groups) for (const id of groups) schedulePanelRefresh(id, dimension);
     // Saved panel groups with no live record (after a reload, or beyond a chunk border): a loaded group is discovered
-    // (its registration plays the one sound), an unloaded one gets the saved state applied silently (D6).
+    // (its registration plays the one sound), an unloaded one gets the saved state applied silently.
     const saved = panelGroupsFedBy(ref);
     if (!saved) return;
     for (const group of saved) {
@@ -375,7 +375,7 @@ function rediscoverySeeds(dimension, x, y, z, allowed, removedRefs) {
     return seeds;
 }
 
-// Split the cached network(s) touched by a removed node (Task 4.5).
+// Split the cached network(s) touched by a removed node.
 //
 // `capture` is a plain snapshot taken synchronously by the caller in the break
 // event, before the block's state disappears from the world: the affected

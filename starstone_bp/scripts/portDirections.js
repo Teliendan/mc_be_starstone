@@ -1,7 +1,6 @@
 // portDirections.js
 //
-// Pure port -> world direction resolution for the Starstone electrical graph
-// (Task 3.5A).
+// Pure port -> world direction resolution for the Starstone electrical graph.
 //
 // A descriptor port is one of three things:
 //   - an absolute world_* direction (conduits, and the full-cube generator which

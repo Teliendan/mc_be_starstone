@@ -107,7 +107,7 @@ export function generatorDescriptor({ sourceOn = true } = {}) {
 }
 
 // A full-cube consumer (Spike Trap, Flame Jet) takes power only through its back, the face opposite the
-// working face, which behaves exactly like a conduit end (owner 2026-11-30): a device mounted on it, a
+// working face, which behaves exactly like a conduit end: a device mounted on it, a
 // cable arm beside it pointing into it, or a conduit or generator behind it. One port, so a machine is a
 // terminal and never carries power between two neighbours; it does not wrap edges.
 const WORLD_PORT_OF_FACE = {

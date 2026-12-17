@@ -87,7 +87,7 @@ export function panelSwitched(states, powered) {
 // One sound per group per switch, for each player near the group.
 const PANEL_SOUND_RANGE = 32;
 export function* panelSoundSteps(nodes, dimension, on) {
-    // Each player hears it from the panel nearest to them (owner 2026-12-02: from the wall's centre a wide wall
+    // Each player hears it from the panel nearest to them (from the wall's centre a wide wall
     // sounded faint when switched at its edge). Players beyond PANEL_SOUND_RANGE would not hear it anyway.
     let listeners;
     try {

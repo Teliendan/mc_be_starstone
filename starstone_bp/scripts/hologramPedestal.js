@@ -22,13 +22,13 @@ import { message } from "./messages.js";
 const TAG = "[Starstone]";
 
 // --- Owner-tunable choices (docs/DESIGN.md "Hologram Pedestal, open decisions") ---------------------------------------
-// D7 sounds: set / clear / cycle. One entry each: id, volume, pitch.
+// Sounds: set / clear / cycle. One entry each: id, volume, pitch.
 export const SOUNDS = {
     set: { id: "random.pop", volume: 0.6, pitch: 1.0 },
     clear: { id: "random.pop", volume: 0.6, pitch: 0.8 },
     cycle: { id: "random.click", volume: 0.6, pitch: 1.0 }
 };
-// D6 action bar: only the unpowered hint (message "pedestal.unpowered"); cycling the setting shows only the lights (owner 2026-12-04).
+// Action bar: only the unpowered hint (message "pedestal.unpowered"); cycling the setting shows only the lights.
 
 // --- Pure rules (unit-tested) ---------------------------------------------------------------------------------------------
 

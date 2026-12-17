@@ -135,7 +135,7 @@ export const STATE_COLOR = "starstone:color";
 export const STATE_BEND = "starstone:bend";
 
 // Timed devices (Spike Trap, Flame Jet) and the Conduit take their direction from the native placement_direction
-// trait, like a piston (owner 2026-11-30): minecraft:facing_direction is the way the placing player looked, so a
+// trait, like a piston: minecraft:facing_direction is the way the placing player looked, so a
 // device's working face, which points back at the player, is its opposite; a conduit runs along its axis.
 export const STATE_FACING_DIRECTION = "minecraft:facing_direction";
 export const OPPOSITE_FACE = Object.freeze({ up: "down", down: "up", north: "south", south: "north", east: "west", west: "east" });
