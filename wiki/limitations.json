@@ -1,205 +1,221 @@
 [
-  {
-    "evidence": [
-      {
-        "path": "docs/SURVIVAL.md",
-        "sha256": "b4a8814cfb5c7d871e14aed5d1ebedeed12cbc21a26c912af37657505a2092c9"
-      },
-      {
-        "path": "docs/VANILLA_PARITY.md",
-        "sha256": "84725da6a7bb1b4dc35395cfe316d0eb416cfd955f3b702f2fe9ce8782fdebee"
-      },
-      {
-        "path": "starstone_bp/scripts/blockKeys.js",
-        "sha256": "dad73d035e6ea2f4773a3a144383f71e8d494bc69c1f56b35f25a2d36b9d34f2"
-      },
-      {
-        "path": "starstone_bp/scripts/cableComponent.js",
-        "sha256": "e40d4ed86533db495625523eb0c63c4323288bbe8cefb632538c9f97e4fe6c32"
-      },
-      {
-        "path": "starstone_bp/scripts/cableTopology.js",
-        "sha256": "08ad952b2ce7a8e36730a5d27fbdffdadbf722751a7e8c55f814dc4a6bc32c3c"
-      },
-      {
-        "path": "starstone_bp/scripts/chunkController.js",
-        "sha256": "911871f071f3cf8e51004be3825f2b4bfdf152b0ee34c08ff5f7459ea80b2153"
-      },
-      {
-        "path": "starstone_bp/scripts/chunkIndex.js",
-        "sha256": "718742aaeba392d327f79bcecc4453f8d14448d13d43e421d3a6cb4c4c061c49"
-      },
-      {
-        "path": "starstone_bp/scripts/constants.js",
-        "sha256": "161487c605d946957533d8b7e56c5cd21e2a6bb7b72ab5867700abf20bc7df31"
-      },
-      {
-        "path": "starstone_bp/scripts/cornerTopology.js",
-        "sha256": "4c267972bbec46a3617c1ca410425e21bb5f4ff84d27b312f66bc94e25bc7993"
-      },
-      {
-        "path": "starstone_bp/scripts/diagnostics.js",
-        "sha256": "e37d968fced388d32501d19fbb92db11e91990aa1928ee8c13f2410486c52b73"
-      },
-      {
-        "path": "starstone_bp/scripts/electricalBlocks.js",
-        "sha256": "3ad735c6a85c621dedd301dfa6b624db8613ce6cab018f860503b44cf2da9aef"
-      },
-      {
-        "path": "starstone_bp/scripts/generatorComponent.js",
-        "sha256": "c37df855288d917292ae63223915bdc62d4a04b4d342e7bf2588cf69499bbab7"
-      },
-      {
-        "path": "starstone_bp/scripts/harvestGate.js",
-        "sha256": "c718c18bebe1ab2dd0fc91f5a4747fdcd8b8054dadf22686c4ab5766060b6ac6"
-      },
-      {
-        "path": "starstone_bp/scripts/harvestWear.js",
-        "sha256": "d8df61208ed442977c6287f47969b0fa82dd8aecc4369769d402ed76a3ca3599"
-      },
-      {
-        "path": "starstone_bp/scripts/innerCorner.js",
-        "sha256": "eec68cba13d7397dacfd253fc30145573d1a87bd87599114db04e5c84a61dc10"
-      },
-      {
-        "path": "starstone_bp/scripts/main.js",
-        "sha256": "65dc692c60fac859bbadf697789441c32b4f13dc69c1da191c5b60de04186f82"
-      },
-      {
-        "path": "starstone_bp/scripts/messages.js",
-        "sha256": "9e0eba5233123c49795d476c77fe24cc009ad84a20fb10b1e4c42288eb5a784d"
-      },
-      {
-        "path": "starstone_bp/scripts/mutationController.js",
-        "sha256": "fdb73a9c1d27c2776c46de9de83916012bfc3f98c7e757c5162e5030416c16d6"
-      },
-      {
-        "path": "starstone_bp/scripts/networkController.js",
-        "sha256": "83495fee2b8c763f7224a93a7111b5b9b7b0e2813e82a88c0f75cf0aa2d47b95"
-      },
-      {
-        "path": "starstone_bp/scripts/networkEvents.js",
-        "sha256": "56cd3288180e02cafb0c1dae8bf628294f959c5b673952f4f7f6a2da478f7478"
-      },
-      {
-        "path": "starstone_bp/scripts/networkGraph.js",
-        "sha256": "ccb56378c64ce4889959d9ce09ba34cc2f8658f64edbb0730cca94e2637c6af0"
-      },
-      {
-        "path": "starstone_bp/scripts/networkRuntime.js",
-        "sha256": "978608c9b9177d7efbb720c0a414c42dd982acbbe2068879bfbaf1105cd1037b"
-      },
-      {
-        "path": "starstone_bp/scripts/oreExperience.js",
-        "sha256": "3d0b641a1edab88757c749d1f122dc1b90a2c54371cfa0ca38990eeb427cbe5d"
-      },
-      {
-        "path": "starstone_bp/scripts/persistence.js",
-        "sha256": "10624f4857a20f13f5a9b34560e9d5de89953958fb6f2b672d88b8d947afb73f"
-      },
-      {
-        "path": "starstone_bp/scripts/pistonController.js",
-        "sha256": "82166fc3a44d93462ce9a07b2e4f7bbe8692cc7b307b9c1c7c87bd5a403b8b12"
-      },
-      {
-        "path": "starstone_bp/scripts/pistonRepair.js",
-        "sha256": "53c31f2df5fd2e6a8479f1cbcea62574b107fc3f0a42d09e38d7e12bccf039a8"
-      },
-      {
-        "path": "starstone_bp/scripts/portDirections.js",
-        "sha256": "a741ac29b66a33257ea4faa07ea26b2b3048cdb872a2874a3a1b72fdfdb4403f"
-      },
-      {
-        "path": "starstone_bp/scripts/powerPropagation.js",
-        "sha256": "19c9bb75ce017da30853d7d51751231434b094b1640d9a3cfb804e829d6d3b70"
-      },
-      {
-        "path": "starstone_bp/scripts/redstoneAdapters.js",
-        "sha256": "37ba144e946a6cbcd0718ffe8e78ca2cfcc3d6b23cacb72bd02c09cb025e6060"
-      },
-      {
-        "path": "starstone_bp/scripts/repair.js",
-        "sha256": "53ecc86411c6b12f0417d5af5a31ad2e94c713a92c69fe38a9a99e2c13379729"
-      },
-      {
-        "path": "starstone_bp/scripts/segmentGraph.js",
-        "sha256": "4a4810c8906565ff13410510f0331e8e25a631c26c86938ca5491344302ead4f"
-      },
-      {
-        "path": "starstone_bp/scripts/support.js",
-        "sha256": "8c7e1adb1c398a0a1c7e431b2aba3e8fd1fba7f9d2de5ea08246f6193ad16c95"
-      },
-      {
-        "path": "starstone_bp/scripts/supportPolicy.js",
-        "sha256": "1a9dbc9db01d4ff0be40ff2deb68eba596f7c7dc93586d8592c2e0f01305c075"
-      },
-      {
-        "path": "starstone_bp/scripts/support_neighbor.js",
-        "sha256": "b4447cfc7f1d420ffa2b4da91c4b779fac8acf69754cbbe070ec84608c1bcb71"
-      },
-      {
-        "path": "starstone_bp/scripts/surfaceFrame.js",
-        "sha256": "af9bb4764a3f6c426daeeea70fa97adfe5bd9991241f1b36591ce76fa39b49e3"
-      }
-    ],
-    "featureId": "starstone:network",
-    "id": "starstone:network/pulses",
-    "text": "Very large networks can take a moment to update and can merge quick on-off changes. Do not rely on them to carry very short redstone pulses, such as an observer’s blink."
-  },
-  {
-    "evidence": [
-      {
-        "path": "docs/SURVIVAL.md",
-        "sha256": "b4a8814cfb5c7d871e14aed5d1ebedeed12cbc21a26c912af37657505a2092c9"
-      },
-      {
-        "path": "docs/VANILLA_PARITY.md",
-        "sha256": "84725da6a7bb1b4dc35395cfe316d0eb416cfd955f3b702f2fe9ce8782fdebee"
-      },
-      {
-        "path": "starstone_bp/blocks/ore.json",
-        "sha256": "1bacee4227a0f1ba2edd10ac8b768490d4776ad7557c93e6a6f65edcba65a2e5"
-      }
-    ],
-    "featureId": "starstone:ore",
-    "id": "starstone:ore/smelting-xp",
-    "text": "Smelting a collected Starstone Ore block gives Starstone Dust but no experience, unlike smelting vanilla ores."
-  },
-  {
-    "evidence": [
-      {
-        "path": "docs/DESIGN.md",
-        "sha256": "2f2e8d40d4435f09f14cc194ea67fc6d89711b044a7456ca866be9752f3e87a9"
-      }
-    ],
-    "featureId": "starstone:hologram_pedestal",
-    "id": "starstone:hologram_pedestal/flat-items",
-    "text": "Some decorative blocks are shown lying tilted instead of upright: lanterns, torches, flowers, doors, ladders and similar flat-looking blocks. Solid blocks such as stone or stairs stand upright. There is no workaround."
-  },
-  {
-    "evidence": [
-      {
-        "path": "docs/DESIGN.md",
-        "sha256": "2f2e8d40d4435f09f14cc194ea67fc6d89711b044a7456ca866be9752f3e87a9"
-      }
-    ],
-    "featureId": "starstone:hologram_pedestal",
-    "id": "starstone:hologram_pedestal/hand-held",
-    "text": "Long items such as the spear can reach past the pedestal's space above and below. The crossbow is shown lying flat."
-  },
-  {
-    "evidence": [
-      {
-        "path": "starstone_letters_bp/block_materials.json",
-        "sha256": "d6dae9ed8ad8bbd9dbf7d72a839a36061643921726aa27fec769b3503d87670d"
-      },
-      {
-        "path": "docs/NEON-LETTERS.md",
-        "sha256": "c6de04ff6ca37f838e0f36798c7a7d3d540e5e116988391274247d0af4bb1fbf"
-      }
-    ],
-    "featureId": "starstone:neon_letters",
-    "id": "starstone:neon_letters/vv-light",
-    "text": "With Vibrant Visuals on, letters light their surroundings in the standard light colour, not in their own colour: the game sets light colour per block, and a dyed letter is one block for all 16 dyes."
-  }
+ {
+  "evidence": [
+   {
+    "path": "docs/VANILLA_PARITY.md",
+    "sha256": "84725da6a7bb1b4dc35395cfe316d0eb416cfd955f3b702f2fe9ce8782fdebee"
+   },
+   {
+    "path": "starstone_bp/scripts/blockKeys.js",
+    "sha256": "dad73d035e6ea2f4773a3a144383f71e8d494bc69c1f56b35f25a2d36b9d34f2"
+   },
+   {
+    "path": "starstone_bp/scripts/cableComponent.js",
+    "sha256": "e40d4ed86533db495625523eb0c63c4323288bbe8cefb632538c9f97e4fe6c32"
+   },
+   {
+    "path": "starstone_bp/scripts/cableTopology.js",
+    "sha256": "08ad952b2ce7a8e36730a5d27fbdffdadbf722751a7e8c55f814dc4a6bc32c3c"
+   },
+   {
+    "path": "starstone_bp/scripts/chunkController.js",
+    "sha256": "911871f071f3cf8e51004be3825f2b4bfdf152b0ee34c08ff5f7459ea80b2153"
+   },
+   {
+    "path": "starstone_bp/scripts/chunkIndex.js",
+    "sha256": "718742aaeba392d327f79bcecc4453f8d14448d13d43e421d3a6cb4c4c061c49"
+   },
+   {
+    "path": "starstone_bp/scripts/constants.js",
+    "sha256": "161487c605d946957533d8b7e56c5cd21e2a6bb7b72ab5867700abf20bc7df31"
+   },
+   {
+    "path": "starstone_bp/scripts/cornerTopology.js",
+    "sha256": "4c267972bbec46a3617c1ca410425e21bb5f4ff84d27b312f66bc94e25bc7993"
+   },
+   {
+    "path": "starstone_bp/scripts/diagnostics.js",
+    "sha256": "e37d968fced388d32501d19fbb92db11e91990aa1928ee8c13f2410486c52b73"
+   },
+   {
+    "path": "starstone_bp/scripts/electricalBlocks.js",
+    "sha256": "3ad735c6a85c621dedd301dfa6b624db8613ce6cab018f860503b44cf2da9aef"
+   },
+   {
+    "path": "starstone_bp/scripts/generatorComponent.js",
+    "sha256": "c37df855288d917292ae63223915bdc62d4a04b4d342e7bf2588cf69499bbab7"
+   },
+   {
+    "path": "starstone_bp/scripts/harvestGate.js",
+    "sha256": "c718c18bebe1ab2dd0fc91f5a4747fdcd8b8054dadf22686c4ab5766060b6ac6"
+   },
+   {
+    "path": "starstone_bp/scripts/harvestWear.js",
+    "sha256": "d8df61208ed442977c6287f47969b0fa82dd8aecc4369769d402ed76a3ca3599"
+   },
+   {
+    "path": "starstone_bp/scripts/innerCorner.js",
+    "sha256": "eec68cba13d7397dacfd253fc30145573d1a87bd87599114db04e5c84a61dc10"
+   },
+   {
+    "path": "starstone_bp/scripts/main.js",
+    "sha256": "65dc692c60fac859bbadf697789441c32b4f13dc69c1da191c5b60de04186f82"
+   },
+   {
+    "path": "starstone_bp/scripts/messages.js",
+    "sha256": "9e0eba5233123c49795d476c77fe24cc009ad84a20fb10b1e4c42288eb5a784d"
+   },
+   {
+    "path": "starstone_bp/scripts/mutationController.js",
+    "sha256": "fdb73a9c1d27c2776c46de9de83916012bfc3f98c7e757c5162e5030416c16d6"
+   },
+   {
+    "path": "starstone_bp/scripts/networkController.js",
+    "sha256": "83495fee2b8c763f7224a93a7111b5b9b7b0e2813e82a88c0f75cf0aa2d47b95"
+   },
+   {
+    "path": "starstone_bp/scripts/networkEvents.js",
+    "sha256": "56cd3288180e02cafb0c1dae8bf628294f959c5b673952f4f7f6a2da478f7478"
+   },
+   {
+    "path": "starstone_bp/scripts/networkGraph.js",
+    "sha256": "ccb56378c64ce4889959d9ce09ba34cc2f8658f64edbb0730cca94e2637c6af0"
+   },
+   {
+    "path": "starstone_bp/scripts/networkRuntime.js",
+    "sha256": "978608c9b9177d7efbb720c0a414c42dd982acbbe2068879bfbaf1105cd1037b"
+   },
+   {
+    "path": "starstone_bp/scripts/oreExperience.js",
+    "sha256": "3d0b641a1edab88757c749d1f122dc1b90a2c54371cfa0ca38990eeb427cbe5d"
+   },
+   {
+    "path": "starstone_bp/scripts/persistence.js",
+    "sha256": "10624f4857a20f13f5a9b34560e9d5de89953958fb6f2b672d88b8d947afb73f"
+   },
+   {
+    "path": "starstone_bp/scripts/pistonController.js",
+    "sha256": "82166fc3a44d93462ce9a07b2e4f7bbe8692cc7b307b9c1c7c87bd5a403b8b12"
+   },
+   {
+    "path": "starstone_bp/scripts/pistonRepair.js",
+    "sha256": "53c31f2df5fd2e6a8479f1cbcea62574b107fc3f0a42d09e38d7e12bccf039a8"
+   },
+   {
+    "path": "starstone_bp/scripts/portDirections.js",
+    "sha256": "a741ac29b66a33257ea4faa07ea26b2b3048cdb872a2874a3a1b72fdfdb4403f"
+   },
+   {
+    "path": "starstone_bp/scripts/powerPropagation.js",
+    "sha256": "19c9bb75ce017da30853d7d51751231434b094b1640d9a3cfb804e829d6d3b70"
+   },
+   {
+    "path": "starstone_bp/scripts/redstoneAdapters.js",
+    "sha256": "37ba144e946a6cbcd0718ffe8e78ca2cfcc3d6b23cacb72bd02c09cb025e6060"
+   },
+   {
+    "path": "starstone_bp/scripts/repair.js",
+    "sha256": "53ecc86411c6b12f0417d5af5a31ad2e94c713a92c69fe38a9a99e2c13379729"
+   },
+   {
+    "path": "starstone_bp/scripts/segmentGraph.js",
+    "sha256": "4a4810c8906565ff13410510f0331e8e25a631c26c86938ca5491344302ead4f"
+   },
+   {
+    "path": "starstone_bp/scripts/support.js",
+    "sha256": "8c7e1adb1c398a0a1c7e431b2aba3e8fd1fba7f9d2de5ea08246f6193ad16c95"
+   },
+   {
+    "path": "starstone_bp/scripts/supportPolicy.js",
+    "sha256": "1a9dbc9db01d4ff0be40ff2deb68eba596f7c7dc93586d8592c2e0f01305c075"
+   },
+   {
+    "path": "starstone_bp/scripts/support_neighbor.js",
+    "sha256": "b4447cfc7f1d420ffa2b4da91c4b779fac8acf69754cbbe070ec84608c1bcb71"
+   },
+   {
+    "path": "starstone_bp/scripts/surfaceFrame.js",
+    "sha256": "af9bb4764a3f6c426daeeea70fa97adfe5bd9991241f1b36591ce76fa39b49e3"
+   }
+  ],
+  "featureId": "starstone:network",
+  "id": "starstone:network/pulses",
+  "text": "Very large networks can take a moment to update and can merge quick on-off changes. Do not rely on them to carry very short redstone pulses, such as an observer’s blink."
+ },
+ {
+  "evidence": [
+   {
+    "path": "starstone_bp/blocks/ore.json",
+    "sha256": "1bacee4227a0f1ba2edd10ac8b768490d4776ad7557c93e6a6f65edcba65a2e5"
+   },
+   {
+    "path": "starstone_bp/loot_tables/blocks/ore.json",
+    "sha256": "d4f5eb38b528cd24e92727dad02d9d29d9cdce6db672795b5dfdfaf3dc073561"
+   },
+   {
+    "path": "starstone_bp/recipes/ore_smelting.json",
+    "sha256": "1495bb113bc6403119a315966b850dc0865c0255da9b95513cd309025802d66b"
+   },
+   {
+    "path": "starstone_bp/scripts/harvestGate.js",
+    "sha256": "c718c18bebe1ab2dd0fc91f5a4747fdcd8b8054dadf22686c4ab5766060b6ac6"
+   },
+   {
+    "path": "starstone_bp/scripts/oreExperience.js",
+    "sha256": "3d0b641a1edab88757c749d1f122dc1b90a2c54371cfa0ca38990eeb427cbe5d"
+   }
+  ],
+  "featureId": "starstone:ore",
+  "id": "starstone:ore/smelting-xp",
+  "text": "Smelting a collected Starstone Ore block gives Starstone Dust but no experience, unlike smelting vanilla ores."
+ },
+ {
+  "evidence": [
+   {
+    "path": "docs/DESIGN.md",
+    "sha256": "2f2e8d40d4435f09f14cc194ea67fc6d89711b044a7456ca866be9752f3e87a9"
+   },
+   {
+    "path": "starstone_bp/scripts/hologramPedestal.js",
+    "sha256": "1b4fdd294ca416973d011af12e0eaf4d1e454134a925797fdc8c76bb19fae6bd"
+   },
+   {
+    "path": "tools/hologram_calibration.json",
+    "sha256": "112427922fe8a77df14d3d75c6f40fc26a8c3abdc49eec10006641447ec2f5b5"
+   }
+  ],
+  "featureId": "starstone:hologram_pedestal",
+  "id": "starstone:hologram_pedestal/flat-items",
+  "text": "Some decorative blocks are shown lying tilted instead of upright: lanterns, torches, flowers, doors, ladders and similar flat-looking blocks. Solid blocks such as stone or stairs stand upright. There is no workaround."
+ },
+ {
+  "evidence": [
+   {
+    "path": "docs/DESIGN.md",
+    "sha256": "2f2e8d40d4435f09f14cc194ea67fc6d89711b044a7456ca866be9752f3e87a9"
+   },
+   {
+    "path": "starstone_bp/scripts/hologramPedestal.js",
+    "sha256": "1b4fdd294ca416973d011af12e0eaf4d1e454134a925797fdc8c76bb19fae6bd"
+   },
+   {
+    "path": "tools/hologram_calibration.json",
+    "sha256": "112427922fe8a77df14d3d75c6f40fc26a8c3abdc49eec10006641447ec2f5b5"
+   }
+  ],
+  "featureId": "starstone:hologram_pedestal",
+  "id": "starstone:hologram_pedestal/hand-held",
+  "text": "Long items such as the spear can reach past the pedestal's space above and below. The crossbow is shown lying flat."
+ },
+ {
+  "evidence": [
+   {
+    "path": "starstone_letters_bp/block_materials.json",
+    "sha256": "d6dae9ed8ad8bbd9dbf7d72a839a36061643921726aa27fec769b3503d87670d"
+   }
+  ],
+  "featureId": "starstone:neon_letters",
+  "id": "starstone:neon_letters/vv-light",
+  "text": "With Vibrant Visuals on, letters light their surroundings in the standard light colour, not in their own colour: the game sets light colour per block, and a dyed letter is one block for all 16 dyes."
+ }
 ]
