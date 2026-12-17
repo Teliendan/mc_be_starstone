@@ -1,10 +1,10 @@
 """Hardlight Panel sounds: original synthesis of a quiet electric zap (field on) and a collapsing "fzzt" (field off).
 
 Run from the workspace root:  python -I mods/starstone/tools/make_hardlight_sounds.py [--check]
-Writes starstone_rp/sounds/hardlight_panel/on.ogg (zap take 4) and off.ogg (fzzt take 1), mono, 44.1 kHz, peak -6 dBFS.
+Writes starstone_rp/sounds/hardlight_panel/on.ogg (zap) and off.ogg (fzzt), mono, 44.1 kHz, peak -6 dBFS.
 The intermediate wav files go to temp/starstone-sound-build/ (deleted afterwards). Deterministic: fixed seeds and ffmpeg
 with bitexact flags, so a rerun gives the same bytes. --check rebuilds in scratch and exits 1 if a file on disk differs.
-No sampled audio: everything is oscillators, noise and envelopes below. Owner picks 2026-12-01: on take 4, off take 1.
+No sampled audio: everything is oscillators, noise and envelopes below.
 """
 import shutil
 import subprocess
@@ -86,23 +86,17 @@ def crackle_ramp(rng, n, rate, width, rise):
     return out
 
 
-def zap(take):
-    """Field on, round 2 (owner: round-1 'bzzt' sounded like a fart): no low rumble or flutter, a bright electric
+def zap():
+    """Field on: no low rumble or flutter, a bright electric
     zap rising in pitch with crackle, crisp attack. Everything below ~400 Hz is filtered out."""
-    p = [  # duration s, tone start Hz, tone end Hz, crackle/s, click width, crackle rise, tone share, hiss start Hz, hiss end Hz
-        (0.22, 700, 2400, 120, 30, 0.6, 0.60, 2000, 5000),   # 1 rising zap
-        (0.32, 900, 1800, 260, 24, 1.0, 0.30, 2500, 6000),   # 2 crackle swell
-        (0.15, 1000, 3800, 60, 20, 0.3, 0.70, 3000, 6000),   # 3 short zip
-        (0.28, 600, 1500, 180, 36, 0.8, 0.50, 1800, 4500),   # 4 sparky, with a fifth above the tone
-    ][take - 1]
-    dur, f_a, f_b, rate, width, rise, share, h_a, h_b = p
-    rng = np.random.default_rng(3000 + take)
+    # duration s, tone start Hz, tone end Hz, crackle/s, click width, crackle rise, tone share, hiss start Hz, hiss end Hz
+    dur, f_a, f_b, rate, width, rise, share, h_a, h_b = 0.28, 600, 1500, 180, 36, 0.8, 0.50, 1800, 4500
+    rng = np.random.default_rng(3004)
     n = int(dur * SR)
     x = np.arange(n) / n
     freq = f_a * (f_b / f_a) ** (x ** 0.8)  # exponential chirp upwards
     tone = band_saw(phase_of(freq), 8)
-    if take == 4:
-        tone = tone + 0.6 * band_saw(phase_of(freq * 1.5), 5)
+    tone = tone + 0.6 * band_saw(phase_of(freq * 1.5), 5)  # a fifth above the tone
     tone /= np.max(np.abs(tone)) + 1e-9
     hiss = resonant_bandpass(rng.standard_normal(n), h_a * (h_b / h_a) ** x, 4.0)
     hiss /= np.max(np.abs(hiss)) + 1e-9
@@ -113,16 +107,11 @@ def zap(take):
     return body * envelope(n, 0.002, 0.35, 1.8)
 
 
-def fzzt(take):
+def fzzt():
     """Field off: a hissing 'f' that drops in pitch and collapses, buzz dying under it."""
-    p = [  # duration s, hiss start Hz, hiss end Hz, buzz start Hz, buzz end Hz, flutter Hz, hiss share
-        (0.34, 4200, 900, 120, 60, 55, 0.65),
-        (0.28, 5200, 1400, 140, 80, 48, 0.55),
-        (0.45, 3600, 600, 100, 45, 62, 0.75),
-        (0.24, 6000, 1800, 150, 95, 70, 0.50),
-    ][take - 1]
-    dur, h_a, h_b, b_a, b_b, flutter, share = p
-    rng = np.random.default_rng(2000 + take)
+    # duration s, hiss start Hz, hiss end Hz, buzz start Hz, buzz end Hz, flutter Hz, hiss share
+    dur, h_a, h_b, b_a, b_b, flutter, share = 0.34, 4200, 900, 120, 60, 55, 0.65
+    rng = np.random.default_rng(2001)
     n = int(dur * SR)
     t = np.arange(n) / SR
     x = t / dur
@@ -160,14 +149,14 @@ def write_wav(path, signal):
 WORKSPACE = Path(__file__).resolve().parents[3]
 TARGET = WORKSPACE / "mods" / "starstone" / "starstone_rp" / "sounds" / "hardlight_panel"
 SCRATCH = WORKSPACE / "temp" / "starstone-sound-build"
-PICKS = {"on": (zap, 4), "off": (fzzt, 1)}
+PICKS = {"on": zap, "off": fzzt}
 
 
 def build(directory):
     directory.mkdir(parents=True, exist_ok=True)
-    for name, (make, take) in PICKS.items():
+    for name, make in PICKS.items():
         wav = directory / f"{name}.wav"
-        write_wav(wav, finish(make(take)))
+        write_wav(wav, finish(make()))
         subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-i", str(wav),
                         "-fflags", "+bitexact", "-flags:a", "+bitexact", "-map_metadata", "-1",
                         "-c:a", "libvorbis", "-q:a", "5", "-ac", "1", str(directory / f"{name}.ogg")], check=True)

@@ -4,8 +4,7 @@ Run from the workspace root:  python -I mods/starstone/tools/make_generator_soun
 Writes starstone_rp/sounds/generator/on.ogg and off.ogg, mono, 44.1 kHz, peak -6 dBFS.
 The intermediate wav files go to temp/starstone-sound-build-generator/ (deleted afterwards). Deterministic: fixed seeds and
 ffmpeg with bitexact flags, so a rerun gives the same bytes. --check rebuilds in scratch and exits 1 if a file on disk differs.
-No sampled audio: oscillators, noise and envelopes only. Owner 2026-12-16: random.click was too cold, wanted a generated,
-technical sound; of three candidates he chose variant 1 by ear (the other two are dropped). Commit 0b1728a.
+No sampled audio: oscillators, noise and envelopes only. The owner chose a generated, technical sound over random.click (too cold); this is the variant picked by ear.
 """
 import shutil
 import subprocess

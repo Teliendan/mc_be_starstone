@@ -7,7 +7,7 @@ Then:               .\\mods localize build starstone ; .\\mods verify starstone
 Per glyph (44): `starstone:neon_<key>` in Starstone blue (item, recipe, drop; mount 12 x powered 2 = 24
 permutations) and the hidden `starstone:neon_<key>_dyed` (mount 12 x 16 dyes x powered 2 = 384). 17,952 in all,
 paid only by worlds with the letters pack on. Art: a 5x7 font as 2x2-texel tubes (16 texels per block, owner
-2026-11-30), tube fronts in the core colour, sides in the rim colour; one 16x16 texture per colour and power.
+decision), tube fronts in the core colour, sides in the rim colour; one 16x16 texture per colour and power.
 The glass sound is the block's own BP `minecraft:sound`; the shared RP's blocks.json holds no letter entry, because
 with the pack off the Content Log warns about each one (1.26.65, 2026-12-03).
 """

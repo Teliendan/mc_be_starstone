@@ -1,4 +1,4 @@
-"""Starstone pack icon ("working circuit", owner pick B1 on 2026-11-22), rendered only from the mod's real block
+"""Starstone pack icon ("working circuit", the owner's pick), rendered only from the mod's real block
 models and textures: a deepslate-brick room corner, a powered Generator, a Cable to an Inner Corner, a lit Lamp on
 the side wall, one Starstone Ore block in the back wall. Deterministic; re-running overwrites both pack icons.
 
@@ -13,8 +13,7 @@ Lighting follows the game's block light (level = emitter - Manhattan distance, b
 mod blocks have face_dimming false, so they are drawn without direction shading.
 Not faithful to the game: the glow halos are a grading layer added on top of the bright blue texels (in game these
 blocks emit little light), occlusion is ignored, and the cable shapes are chosen by hand to match a valid placement.
-The owner chose this from six rendered candidates (other arrangements, stone/deepslate hosts, ore placements;
-not kept) on 2026-11-22.
+This is the owner's chosen arrangement.
 """
 import json
 import math
