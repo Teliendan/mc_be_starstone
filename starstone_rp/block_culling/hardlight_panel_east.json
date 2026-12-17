@@ -2,7 +2,7 @@
   "format_version": "1.21.80",
   "minecraft:block_culling_rules": {
     "description": {
-      "identifier": "starstone:culling.hardlight_panel_east"
+      "identifier": "tel_starstone:culling.hardlight_panel_east"
     },
     "rules": [
       {

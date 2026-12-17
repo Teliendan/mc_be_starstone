@@ -56,7 +56,7 @@ const REDSTONE_CONTACTS = new Set([
     "minecraft:daylight_detector", "minecraft:daylight_detector_inverted"
 ]);
 function isRedstoneContact(block) {
-    if (!block?.isValid || block.typeId?.startsWith("starstone:")) return false;
+    if (!block?.isValid || block.typeId?.startsWith("tel_starstone:")) return false;
     if (REDSTONE_CONTACTS.has(block.typeId)) return true;
     try { return (block.getRedstonePower() ?? 0) > 0; } catch { return false; }
 }
@@ -79,7 +79,7 @@ export function redstoneContactMask(block) {
 // or a red arm: both arms are the same box, so a Starstone contact wins an edge
 // that also meets redstone. Two edges share one 9-value state (value = first +
 // 3 * second), which keeps the adapters at 81 arm looks instead of 256.
-export const ADAPTER_ARM_STATES = [["starstone:arms_ne", 0, 1], ["starstone:arms_sw", 2, 3]];
+export const ADAPTER_ARM_STATES = [["tel_starstone:arms_ne", 0, 1], ["tel_starstone:arms_sw", 2, 3]];
 export function adapterArms(permutation) {
     let blue = 0, red = 0;
     for (const [name, ...edges] of ADAPTER_ARM_STATES) {

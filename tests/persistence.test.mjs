@@ -30,15 +30,15 @@ function complete(generator) {
 assert.equal(PLACEMENT_SCHEMA_VERSION, 1, 'the persisted schema has an explicit version');
 assert.equal(PLACEMENT_SECTION_SIZE, 16, 'index sections use Minecraft section height');
 assert.equal(PLACEMENT_MAX_STRING_BYTES, 32767, 'index respects Bedrock property limits');
-assert.match(PLACEMENT_PROPERTY_PREFIX, /^starstone:/, 'index keys have a private namespace');
+assert.match(PLACEMENT_PROPERTY_PREFIX, /^tel_starstone:/, 'index keys have a private namespace');
 
 // Coordinates must use floor division, including in negative chunks, and
 // recording the same live block must never add a duplicate position.
 {
     const f = fixture();
     const index = createPlacementIndex(mapStorage());
-    const positive = f.put('starstone:cable', 15, 31, 0);
-    const negative = f.put('starstone:lamp', -1, -1, -17);
+    const positive = f.put('tel_starstone:cable', 15, 31, 0);
+    const negative = f.put('tel_starstone:lamp', -1, -1, -17);
     assert.equal(index.record(positive), true);
     assert.equal(index.record(positive), true, 'record is idempotent');
     assert.equal(index.record(negative), true);
@@ -57,8 +57,8 @@ assert.match(PLACEMENT_PROPERTY_PREFIX, /^starstone:/, 'index keys have a privat
     const f = fixture();
     const store = mapStorage();
     const first = createPlacementIndex(store);
-    first.record(f.put('starstone:generator', 32, 5, -1));
-    first.record(f.put('starstone:conduit', 33, 20, -1));
+    first.record(f.put('tel_starstone:generator', 32, 5, -1));
+    first.record(f.put('tel_starstone:conduit', 33, 20, -1));
     const restarted = createPlacementIndex(store);
     assert.deepEqual(restarted.positionsInChunk('minecraft:overworld', 2, -1), [
         { x:32, y:5, z:-1 }, { x:33, y:20, z:-1 }
@@ -74,7 +74,7 @@ assert.match(PLACEMENT_PROPERTY_PREFIX, /^starstone:/, 'index keys have a privat
     const store = mapStorage();
     const index = createPlacementIndex(store);
     for (let y = 0; y < 16; y++) for (let z = 0; z < 16; z++) for (let x = 0; x < 16; x++) {
-        index.record(f.put('starstone:cable', x, y, z));
+        index.record(f.put('tel_starstone:cable', x, y, z));
     }
     assert.equal(index.stats().positions, 4096, 'a dense section retains every location');
     const payloads = [...store.values.values()].filter(value => typeof value === 'string');
@@ -91,8 +91,8 @@ assert.match(PLACEMENT_PROPERTY_PREFIX, /^starstone:/, 'index keys have a privat
     const originalWarn = console.warn;
     const warnings = [];
     const index = createPlacementIndex(store, { warn: message => warnings.push(String(message)) });
-    index.record(f.put('starstone:cable', 0, 0, 0));
-    index.record(f.put('starstone:lamp', 32, 0, 0));
+    index.record(f.put('tel_starstone:cable', 0, 0, 0));
+    index.record(f.put('tel_starstone:lamp', 32, 0, 0));
     const corruptKey = `${PLACEMENT_PROPERTY_PREFIX}${encodeURIComponent('minecraft:overworld')}|0|0|0`;
     const preserved = store.values.get(corruptKey);
     assert.equal(typeof preserved, 'string', 'test selected an actual persisted shard');
@@ -115,12 +115,12 @@ assert.match(PLACEMENT_PROPERTY_PREFIX, /^starstone:/, 'index keys have a privat
     store.getDynamicPropertyIds = () => { scans++; return ids.call(store); };
     store.setDynamicProperty = (key, value) => { if (failing) throw new Error('storage unavailable'); set.call(store, key, value); };
     const index = createPlacementIndex(store);
-    index.record(f.put('starstone:cable', 0, 0, 0));
+    index.record(f.put('tel_starstone:cable', 0, 0, 0));
     assert.deepEqual(index.positionsInChunk('minecraft:overworld', 0, 0), [{ x:0, y:0, z:0 }]);
-    index.record(f.put('starstone:cable', 17, 40, 0));
+    index.record(f.put('tel_starstone:cable', 17, 40, 0));
     assert.deepEqual(index.positionsInChunk('minecraft:overworld', 1, 0), [{ x:17, y:40, z:0 }], 'a shard made after the scan is found');
     failing = true;
-    assert.throws(() => index.record(f.put('starstone:cable', 40, 0, 0)), /storage unavailable/);
+    assert.throws(() => index.record(f.put('tel_starstone:cable', 40, 0, 0)), /storage unavailable/);
     failing = false;
     assert.deepEqual(index.positionsInChunk('minecraft:overworld', 2, 0), []);
     assert.deepEqual(index.stats(), { shards:2, positions:2 });
@@ -135,8 +135,8 @@ assert.match(PLACEMENT_PROPERTY_PREFIX, /^starstone:/, 'index keys have a privat
 {
     const f = fixture();
     const index = createPlacementIndex(mapStorage());
-    const stale = f.put('starstone:cable', 1, 0, 0);
-    const unavailable = f.put('starstone:lamp', 2, 0, 0);
+    const stale = f.put('tel_starstone:cable', 1, 0, 0);
+    const unavailable = f.put('tel_starstone:lamp', 2, 0, 0);
     index.record(stale); index.record(unavailable);
     f.store.delete('1,0,0');
     f.unloaded.add('2,0,0');
@@ -155,7 +155,7 @@ assert.match(PLACEMENT_PROPERTY_PREFIX, /^starstone:/, 'index keys have a privat
         getDynamicPropertyIds() { return []; }
     };
     const index = createPlacementIndex(storage);
-    assert.throws(() => index.record(f.put('starstone:cable', 0, 0, 0)), /storage unavailable/);
+    assert.throws(() => index.record(f.put('tel_starstone:cable', 0, 0, 0)), /storage unavailable/);
     assert.deepEqual(index.positionsInChunk('minecraft:overworld', 0, 0), []);
     assert.deepEqual(index.stats(), { shards:0, positions:0 });
 }

@@ -10,7 +10,7 @@ globalThis.__mcRunInterval = () => { intervals++; };
 registerCableComponent();
 assert.equal(intervals,0,'visual queue has no idle interval');
 const f = fixture();
-const input = f.put('starstone:redstone_input',0,0,0,{'minecraft:block_face':'down'});
+const input = f.put('tel_starstone:redstone_input',0,0,0,{'minecraft:block_face':'down'});
 f.put('minecraft:stone',...supportOffset('down'));
 f.put('minecraft:lever',...worldOffset('down','local_e'));
 scheduleAffected(input); scheduleAffected(input); scheduleAffected(input);
@@ -23,7 +23,7 @@ input.setPermutation=permutation=>{
     if (!reentrant) { reentrant=true; scheduleAffected(input); }
 };
 flush();
-assert.ok(input.permutation.getState('starstone:arms_ne')||input.permutation.getState('starstone:arms_sw'),'flush updates contacts');
+assert.ok(input.permutation.getState('tel_starstone:arms_ne')||input.permutation.getState('tel_starstone:arms_sw'),'flush updates contacts');
 assert.equal(callbacks.length,1,'work queued during flush schedules another pass');
 callbacks.shift()();
 assert.equal(callbacks.length,0,'queue becomes idle again');

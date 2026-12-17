@@ -117,7 +117,7 @@
   ]
  },
  "textures": {
-  "blocks/starstone_bridge": {
+  "tel/starstone/blocks/bridge": {
    "regions": [
     {
      "select": {
@@ -129,7 +129,7 @@
     }
    ]
   },
-  "blocks/starstone_cable_arm_off": {
+  "tel/starstone/blocks/cable_arm_off": {
    "regions": [
     {
      "select": {
@@ -147,7 +147,7 @@
     }
    ]
   },
-  "blocks/starstone_cable_arm_on": {
+  "tel/starstone/blocks/cable_arm_on": {
    "light": 1,
    "regions": [
     {
@@ -172,7 +172,7 @@
     }
    ]
   },
-  "blocks/starstone_cable_hub_off": {
+  "tel/starstone/blocks/cable_hub_off": {
    "regions": [
     {
      "select": {
@@ -190,7 +190,7 @@
     }
    ]
   },
-  "blocks/starstone_cable_hub_on": {
+  "tel/starstone/blocks/cable_hub_on": {
    "light": 1,
    "regions": [
     {
@@ -215,7 +215,7 @@
     }
    ]
   },
-  "blocks/starstone_conduit_end": {
+  "tel/starstone/blocks/conduit_end": {
    "light": 1,
    "regions": [
     {
@@ -240,7 +240,7 @@
     }
    ]
   },
-  "blocks/starstone_conduit_side": {
+  "tel/starstone/blocks/conduit_side": {
    "light": 1,
    "regions": [
     {
@@ -265,7 +265,7 @@
     }
    ]
   },
-  "blocks/starstone_conduit_side_off": {
+  "tel/starstone/blocks/conduit_side_off": {
    "regions": [
     {
      "select": {
@@ -285,7 +285,7 @@
     }
    ]
   },
-  "blocks/starstone_conduit_side_v": {
+  "tel/starstone/blocks/conduit_side_v": {
    "light": 1,
    "regions": [
     {
@@ -310,7 +310,7 @@
     }
    ]
   },
-  "blocks/starstone_conduit_side_v_off": {
+  "tel/starstone/blocks/conduit_side_v_off": {
    "regions": [
     {
      "select": {
@@ -330,7 +330,7 @@
     }
    ]
   },
-  "blocks/starstone_conduit_end_off": {
+  "tel/starstone/blocks/conduit_end_off": {
    "regions": [
     {
      "select": {
@@ -348,7 +348,7 @@
     }
    ]
   },
-  "blocks/starstone_generator": {
+  "tel/starstone/blocks/generator": {
    "light": 1,
    "regions": [
     {
@@ -390,7 +390,7 @@
     }
    ]
   },
-  "blocks/starstone_generator_off": {
+  "tel/starstone/blocks/generator_off": {
    "regions": [
     {
      "select": {
@@ -416,7 +416,7 @@
     }
    ]
   },
-  "blocks/starstone_lamp_off": {
+  "tel/starstone/blocks/lamp_off": {
    "regions": [
     {
      "select": {
@@ -434,7 +434,7 @@
     }
    ]
   },
-  "blocks/starstone_lamp_on": {
+  "tel/starstone/blocks/lamp_on": {
    "light": 15,
    "regions": [
     {
@@ -453,7 +453,7 @@
     }
    ]
   },
-  "blocks/starstone_ore": {
+  "tel/starstone/blocks/ore": {
    "light": 3,
    "regions": [
     {
@@ -490,7 +490,7 @@
     }
    ]
   },
-  "blocks/starstone_block": {
+  "tel/starstone/blocks/starstone_block": {
    "light": 6,
    "regions": [
     {
@@ -558,7 +558,7 @@
     }
    ]
   },
-  "blocks/starstone_redstone_arm_off": {
+  "tel/starstone/blocks/redstone_arm_off": {
    "regions": [
     {
      "select": {
@@ -570,7 +570,7 @@
     }
    ]
   },
-  "blocks/starstone_redstone_arm_on": {
+  "tel/starstone/blocks/redstone_arm_on": {
    "regions": [
     {
      "select": {
@@ -585,7 +585,7 @@
     }
    ]
   },
-  "blocks/starstone_redstone_input": {
+  "tel/starstone/blocks/redstone_input": {
    "regions": [
     {
      "select": {
@@ -611,7 +611,7 @@
     }
    ]
   },
-  "blocks/starstone_redstone_output": {
+  "tel/starstone/blocks/redstone_output": {
    "regions": [
     {
      "select": {
@@ -637,7 +637,7 @@
     }
    ]
   },
-  "items/starstone_bridge": {
+  "tel/starstone/items/bridge": {
    "regions": [
     {
      "select": {
@@ -658,7 +658,7 @@
     }
    ]
   },
-  "items/starstone_cable": {
+  "tel/starstone/items/cable": {
    "regions": [
     {
      "select": {
@@ -676,19 +676,19 @@
     }
    ]
   },
-  "items/starstone_compressed_dust": {
+  "tel/starstone/items/compressed_dust": {
    "like": "items/redstone_dust",
    "glow": 0.6
   },
-  "items/starstone_crystal": {
+  "tel/starstone/items/crystal": {
    "like": "items/diamond",
    "glow": 0.6
   },
-  "items/starstone_dust": {
+  "tel/starstone/items/dust": {
    "like": "items/redstone_dust",
    "glow": 0.6
   },
-  "items/starstone_inner_corner": {
+  "tel/starstone/items/inner_corner": {
    "regions": [
     {
      "select": {
@@ -706,7 +706,7 @@
     }
    ]
   },
-  "items/starstone_lamp": {
+  "tel/starstone/items/lamp": {
    "regions": [
     {
      "select": {
@@ -728,7 +728,7 @@
     }
    ]
   },
-  "items/starstone_redstone_input": {
+  "tel/starstone/items/redstone_input": {
    "regions": [
     {
      "select": {
@@ -754,7 +754,7 @@
     }
    ]
   },
-  "items/starstone_redstone_output": {
+  "tel/starstone/items/redstone_output": {
    "regions": [
     {
      "select": {
@@ -780,7 +780,7 @@
     }
    ]
   },
-  "blocks/starstone_spike_trap_casing_0_off": {
+  "tel/starstone/blocks/spike_trap_casing_0_off": {
    "regions": [
     {
      "select": {
@@ -807,7 +807,7 @@
     }
    ]
   },
-  "blocks/starstone_spike_trap_back_off": {
+  "tel/starstone/blocks/spike_trap_back_off": {
    "regions": [
     {
      "select": {
@@ -825,7 +825,7 @@
     }
    ]
   },
-  "blocks/starstone_spike_trap_back_on": {
+  "tel/starstone/blocks/spike_trap_back_on": {
    "light": 1,
    "regions": [
     {
@@ -849,7 +849,7 @@
     }
    ]
   },
-  "blocks/starstone_spike_trap_casing_0_v_off": {
+  "tel/starstone/blocks/spike_trap_casing_0_v_off": {
    "regions": [
     {
      "select": {
@@ -876,7 +876,7 @@
     }
    ]
   },
-  "blocks/starstone_spike_trap_casing_0_v_on": {
+  "tel/starstone/blocks/spike_trap_casing_0_v_on": {
    "light": 1,
    "regions": [
     {
@@ -911,7 +911,7 @@
     }
    ]
   },
-  "blocks/starstone_flame_jet_casing_0_off": {
+  "tel/starstone/blocks/flame_jet_casing_0_off": {
    "regions": [
     {
      "select": {
@@ -939,7 +939,7 @@
     }
    ]
   },
-  "blocks/starstone_flame_jet_back_off": {
+  "tel/starstone/blocks/flame_jet_back_off": {
    "regions": [
     {
      "select": {
@@ -957,7 +957,7 @@
     }
    ]
   },
-  "blocks/starstone_flame_jet_back_on": {
+  "tel/starstone/blocks/flame_jet_back_on": {
    "light": 1,
    "regions": [
     {
@@ -981,7 +981,7 @@
     }
    ]
   },
-  "blocks/starstone_flame_jet_casing_0_v_off": {
+  "tel/starstone/blocks/flame_jet_casing_0_v_off": {
    "regions": [
     {
      "select": {
@@ -1009,7 +1009,7 @@
     }
    ]
   },
-  "blocks/starstone_flame_jet_casing_0_v_on": {
+  "tel/starstone/blocks/flame_jet_casing_0_v_on": {
    "light": 1,
    "regions": [
     {
@@ -1044,7 +1044,7 @@
     }
    ]
   },
-  "blocks/starstone_spike_trap_casing_0_on": {
+  "tel/starstone/blocks/spike_trap_casing_0_on": {
    "light": 1,
    "regions": [
     {
@@ -1079,7 +1079,7 @@
     }
    ]
   },
-  "blocks/starstone_flame_jet_casing_0_on": {
+  "tel/starstone/blocks/flame_jet_casing_0_on": {
    "light": 1,
    "regions": [
     {
@@ -1114,7 +1114,7 @@
     }
    ]
   },
-  "blocks/starstone_spike_trap_casing_1_off": {
+  "tel/starstone/blocks/spike_trap_casing_1_off": {
    "regions": [
     {
      "select": {
@@ -1141,7 +1141,7 @@
     }
    ]
   },
-  "blocks/starstone_spike_trap_casing_1_v_off": {
+  "tel/starstone/blocks/spike_trap_casing_1_v_off": {
    "regions": [
     {
      "select": {
@@ -1168,7 +1168,7 @@
     }
    ]
   },
-  "blocks/starstone_spike_trap_casing_1_v_on": {
+  "tel/starstone/blocks/spike_trap_casing_1_v_on": {
    "light": 1,
    "regions": [
     {
@@ -1203,7 +1203,7 @@
     }
    ]
   },
-  "blocks/starstone_flame_jet_casing_1_off": {
+  "tel/starstone/blocks/flame_jet_casing_1_off": {
    "regions": [
     {
      "select": {
@@ -1231,7 +1231,7 @@
     }
    ]
   },
-  "blocks/starstone_flame_jet_casing_1_v_off": {
+  "tel/starstone/blocks/flame_jet_casing_1_v_off": {
    "regions": [
     {
      "select": {
@@ -1259,7 +1259,7 @@
     }
    ]
   },
-  "blocks/starstone_flame_jet_casing_1_v_on": {
+  "tel/starstone/blocks/flame_jet_casing_1_v_on": {
    "light": 1,
    "regions": [
     {
@@ -1294,7 +1294,7 @@
     }
    ]
   },
-  "blocks/starstone_spike_trap_casing_1_on": {
+  "tel/starstone/blocks/spike_trap_casing_1_on": {
    "light": 1,
    "regions": [
     {
@@ -1329,7 +1329,7 @@
     }
    ]
   },
-  "blocks/starstone_flame_jet_casing_1_on": {
+  "tel/starstone/blocks/flame_jet_casing_1_on": {
    "light": 1,
    "regions": [
     {
@@ -1364,7 +1364,7 @@
     }
    ]
   },
-  "blocks/starstone_spike_trap_casing_2_off": {
+  "tel/starstone/blocks/spike_trap_casing_2_off": {
    "regions": [
     {
      "select": {
@@ -1391,7 +1391,7 @@
     }
    ]
   },
-  "blocks/starstone_spike_trap_casing_2_v_off": {
+  "tel/starstone/blocks/spike_trap_casing_2_v_off": {
    "regions": [
     {
      "select": {
@@ -1418,7 +1418,7 @@
     }
    ]
   },
-  "blocks/starstone_spike_trap_casing_2_v_on": {
+  "tel/starstone/blocks/spike_trap_casing_2_v_on": {
    "light": 1,
    "regions": [
     {
@@ -1453,7 +1453,7 @@
     }
    ]
   },
-  "blocks/starstone_flame_jet_casing_2_off": {
+  "tel/starstone/blocks/flame_jet_casing_2_off": {
    "regions": [
     {
      "select": {
@@ -1481,7 +1481,7 @@
     }
    ]
   },
-  "blocks/starstone_flame_jet_casing_2_v_off": {
+  "tel/starstone/blocks/flame_jet_casing_2_v_off": {
    "regions": [
     {
      "select": {
@@ -1509,7 +1509,7 @@
     }
    ]
   },
-  "blocks/starstone_flame_jet_casing_2_v_on": {
+  "tel/starstone/blocks/flame_jet_casing_2_v_on": {
    "light": 1,
    "regions": [
     {
@@ -1544,7 +1544,7 @@
     }
    ]
   },
-  "blocks/starstone_spike_trap_casing_2_on": {
+  "tel/starstone/blocks/spike_trap_casing_2_on": {
    "light": 1,
    "regions": [
     {
@@ -1579,7 +1579,7 @@
     }
    ]
   },
-  "blocks/starstone_flame_jet_casing_2_on": {
+  "tel/starstone/blocks/flame_jet_casing_2_on": {
    "light": 1,
    "regions": [
     {
@@ -1614,7 +1614,7 @@
     }
    ]
   },
-  "blocks/starstone_spike_trap_casing_3_off": {
+  "tel/starstone/blocks/spike_trap_casing_3_off": {
    "regions": [
     {
      "select": {
@@ -1641,7 +1641,7 @@
     }
    ]
   },
-  "blocks/starstone_spike_trap_casing_3_v_off": {
+  "tel/starstone/blocks/spike_trap_casing_3_v_off": {
    "regions": [
     {
      "select": {
@@ -1668,7 +1668,7 @@
     }
    ]
   },
-  "blocks/starstone_spike_trap_casing_3_v_on": {
+  "tel/starstone/blocks/spike_trap_casing_3_v_on": {
    "light": 1,
    "regions": [
     {
@@ -1703,7 +1703,7 @@
     }
    ]
   },
-  "blocks/starstone_flame_jet_casing_3_off": {
+  "tel/starstone/blocks/flame_jet_casing_3_off": {
    "regions": [
     {
      "select": {
@@ -1731,7 +1731,7 @@
     }
    ]
   },
-  "blocks/starstone_flame_jet_casing_3_v_off": {
+  "tel/starstone/blocks/flame_jet_casing_3_v_off": {
    "regions": [
     {
      "select": {
@@ -1759,7 +1759,7 @@
     }
    ]
   },
-  "blocks/starstone_flame_jet_casing_3_v_on": {
+  "tel/starstone/blocks/flame_jet_casing_3_v_on": {
    "light": 1,
    "regions": [
     {
@@ -1794,7 +1794,7 @@
     }
    ]
   },
-  "blocks/starstone_spike_trap_casing_3_on": {
+  "tel/starstone/blocks/spike_trap_casing_3_on": {
    "light": 1,
    "regions": [
     {
@@ -1829,7 +1829,7 @@
     }
    ]
   },
-  "blocks/starstone_flame_jet_casing_3_on": {
+  "tel/starstone/blocks/flame_jet_casing_3_on": {
    "light": 1,
    "regions": [
     {
@@ -1864,7 +1864,7 @@
     }
    ]
   },
-  "blocks/starstone_spike_trap_casing_4_off": {
+  "tel/starstone/blocks/spike_trap_casing_4_off": {
    "regions": [
     {
      "select": {
@@ -1891,7 +1891,7 @@
     }
    ]
   },
-  "blocks/starstone_spike_trap_casing_4_v_off": {
+  "tel/starstone/blocks/spike_trap_casing_4_v_off": {
    "regions": [
     {
      "select": {
@@ -1918,7 +1918,7 @@
     }
    ]
   },
-  "blocks/starstone_spike_trap_casing_4_v_on": {
+  "tel/starstone/blocks/spike_trap_casing_4_v_on": {
    "light": 1,
    "regions": [
     {
@@ -1953,7 +1953,7 @@
     }
    ]
   },
-  "blocks/starstone_flame_jet_casing_4_off": {
+  "tel/starstone/blocks/flame_jet_casing_4_off": {
    "regions": [
     {
      "select": {
@@ -1981,7 +1981,7 @@
     }
    ]
   },
-  "blocks/starstone_flame_jet_casing_4_v_off": {
+  "tel/starstone/blocks/flame_jet_casing_4_v_off": {
    "regions": [
     {
      "select": {
@@ -2009,7 +2009,7 @@
     }
    ]
   },
-  "blocks/starstone_flame_jet_casing_4_v_on": {
+  "tel/starstone/blocks/flame_jet_casing_4_v_on": {
    "light": 1,
    "regions": [
     {
@@ -2044,7 +2044,7 @@
     }
    ]
   },
-  "blocks/starstone_spike_trap_casing_4_on": {
+  "tel/starstone/blocks/spike_trap_casing_4_on": {
    "light": 1,
    "regions": [
     {
@@ -2079,7 +2079,7 @@
     }
    ]
   },
-  "blocks/starstone_flame_jet_casing_4_on": {
+  "tel/starstone/blocks/flame_jet_casing_4_on": {
    "light": 1,
    "regions": [
     {
@@ -2114,7 +2114,7 @@
     }
    ]
   },
-  "blocks/starstone_spike_trap_casing_5_off": {
+  "tel/starstone/blocks/spike_trap_casing_5_off": {
    "regions": [
     {
      "select": {
@@ -2141,7 +2141,7 @@
     }
    ]
   },
-  "blocks/starstone_spike_trap_casing_5_v_off": {
+  "tel/starstone/blocks/spike_trap_casing_5_v_off": {
    "regions": [
     {
      "select": {
@@ -2168,7 +2168,7 @@
     }
    ]
   },
-  "blocks/starstone_spike_trap_casing_5_v_on": {
+  "tel/starstone/blocks/spike_trap_casing_5_v_on": {
    "light": 1,
    "regions": [
     {
@@ -2203,7 +2203,7 @@
     }
    ]
   },
-  "blocks/starstone_flame_jet_casing_5_off": {
+  "tel/starstone/blocks/flame_jet_casing_5_off": {
    "regions": [
     {
      "select": {
@@ -2231,7 +2231,7 @@
     }
    ]
   },
-  "blocks/starstone_flame_jet_casing_5_v_off": {
+  "tel/starstone/blocks/flame_jet_casing_5_v_off": {
    "regions": [
     {
      "select": {
@@ -2259,7 +2259,7 @@
     }
    ]
   },
-  "blocks/starstone_flame_jet_casing_5_v_on": {
+  "tel/starstone/blocks/flame_jet_casing_5_v_on": {
    "light": 1,
    "regions": [
     {
@@ -2294,7 +2294,7 @@
     }
    ]
   },
-  "blocks/starstone_spike_trap_casing_5_on": {
+  "tel/starstone/blocks/spike_trap_casing_5_on": {
    "light": 1,
    "regions": [
     {
@@ -2329,7 +2329,7 @@
     }
    ]
   },
-  "blocks/starstone_flame_jet_casing_5_on": {
+  "tel/starstone/blocks/flame_jet_casing_5_on": {
    "light": 1,
    "regions": [
     {
@@ -2364,22 +2364,22 @@
     }
    ]
   },
-  "blocks/starstone_spike_trap_face_side": {
+  "tel/starstone/blocks/spike_trap_face_side": {
    "like": "blocks/iron_block"
   },
-  "blocks/starstone_spike_trap_face_up": {
+  "tel/starstone/blocks/spike_trap_face_up": {
    "like": "blocks/iron_block"
   },
-  "blocks/starstone_spike_trap_face_down": {
+  "tel/starstone/blocks/spike_trap_face_down": {
    "like": "blocks/iron_block"
   },
-  "blocks/starstone_flame_jet_face": {
+  "tel/starstone/blocks/flame_jet_face": {
    "like": "blocks/iron_block"
   },
-  "entity/spike_trap": {
+  "tel/starstone/entity/spike_trap": {
    "like": "blocks/iron_block"
   },
-  "particle/starstone_flame": {
+  "tel/starstone/particle/flame": {
    "like": "flame_atlas"
   }
  }

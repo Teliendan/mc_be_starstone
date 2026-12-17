@@ -2,19 +2,19 @@
   "format_version": "1.26.70",
   "minecraft:item": {
     "description": {
-      "identifier": "starstone:hardlight_panel",
+      "identifier": "tel_starstone:hardlight_panel",
       "menu_category": {
         "category": "items",
-        "group": "starstone:itemGroup.name.devices"
+        "group": "tel_starstone:itemGroup.name.devices"
       }
     },
     "components": {
-      "minecraft:icon": "starstone_hardlight_panel",
+      "minecraft:icon": "tel_starstone:hardlight_panel",
       "minecraft:display_name": {
-        "value": "tile.starstone:hardlight_panel.name"
+        "value": "tile.tel_starstone:hardlight_panel.name"
       },
       "minecraft:block_placer": {
-        "block": "starstone:hardlight_panel",
+        "block": "tel_starstone:hardlight_panel",
         "replace_block_item": true
       }
     }

@@ -13,7 +13,7 @@ any other support loss only schedules the normal refresh, which lets an inner co
 
 ## Design
 
-- Blocks: every mounted device carries the script component `starstone:piston_support` and
+- Blocks: every mounted device carries the script component `tel_starstone:piston_support` and
   `minecraft:neighbor_change`: `["all"]` (face mounts), `["down"]` for the Hologram Pedestal (fixed face up). A custom
   component with `onNeighborChanged` on a block without the JSON component would hear all six directions, so it is
   always declared (verifier rule). Generator, conduit and elbow carry neither. JSON owners: hand-written `bridge`,

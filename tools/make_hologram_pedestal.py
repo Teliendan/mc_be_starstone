@@ -27,15 +27,15 @@ import starstone_art as art  # noqa: E402
 BP = MOD / "starstone_bp"
 RP = MOD / "starstone_rp"
 
-ID = "starstone:hologram_pedestal"
-DISPLAY_ID = "starstone:hologram_pedestal_display"
-GEO_BLOCK = "geometry.starstone.hologram_pedestal"
-GEO_ENTITY = "geometry.starstone.hologram_pedestal_display"
-ICON = "starstone_hologram_pedestal"
-STATE_SETTING = "starstone:setting"
-STATE_POWERED = "starstone:powered"
+ID = "tel_starstone:hologram_pedestal"
+DISPLAY_ID = "tel_starstone:hologram_pedestal_display"
+GEO_BLOCK = "geometry.tel_starstone.hologram_pedestal"
+GEO_ENTITY = "geometry.tel_starstone.hologram_pedestal_display"
+ICON = "hologram_pedestal"  # file name; atlas key tel_starstone:<ICON>
+STATE_SETTING = "tel_starstone:setting"
+STATE_POWERED = "tel_starstone:powered"
 LIGHT_FACE = ["light_n", "light_e", "light_s", "light_w"]  # world N/E/S/W, setting % 4
-COMPONENTS = ["starstone:hologram_pedestal", "starstone:piston_support", "starstone:hologram_pedestal_on"]
+COMPONENTS = ["tel_starstone:hologram_pedestal", "tel_starstone:piston_support", "tel_starstone:hologram_pedestal_on"]
 CALIBRATION = json.loads((MOD / "tools" / "hologram_calibration.json").read_text(encoding="utf-8"))
 
 # Open owner decisions (plan section C, 2026-12-04): the planner's recommended option is the default. Change one value here,
@@ -106,9 +106,9 @@ def material(texture):
 
 
 def materials(top, lit=None, colour=None):
-    out = {"*": material("starstone:hologram_side"), "top": material(f"starstone:hologram_{top}")}
+    out = {"*": material("tel_starstone:hologram_side"), "top": material(f"tel_starstone:hologram_{top}")}
     for face in LIGHT_FACE:
-        out[face] = material(f"starstone:hologram_light_{colour if face == lit else 'off'}")
+        out[face] = material(f"tel_starstone:hologram_light_{colour if face == lit else 'off'}")
     return out
 
 
@@ -128,7 +128,7 @@ def block_file():
         "minecraft:liquid_detection": {"detection_rules": [{
             "liquid_type": "water", "can_contain_liquid": True, "on_liquid_touches": "no_reaction",
             "stops_liquid_flowing_from_direction": [], "use_liquid_clipping": False}]},
-        "minecraft:loot": "loot_tables/blocks/hologram_pedestal.json",
+        "minecraft:loot": "loot_tables/tel/starstone/blocks/hologram_pedestal.json",
         # The pedestal stands on its block below only (fixed face up): listen to that direction, not all six.
         "minecraft:neighbor_change": {"neighbor_directions": ["down"]},
         COMPONENTS[0]: {},
@@ -155,7 +155,7 @@ def block_file():
         "minecraft:block": {
             "description": {
                 "identifier": ID,
-                "menu_category": {"category": "items", "group": "starstone:itemGroup.name.devices"},
+                "menu_category": {"category": "items", "group": "tel_starstone:itemGroup.name.devices"},
                 # No placement trait and no mount state: the mount face is fixed to "up" in constants.js (FIXED_MOUNT_FACE).
                 "states": {STATE_SETTING: list(range(8)), STATE_POWERED: [False, True]},
             },
@@ -167,8 +167,8 @@ def block_file():
 
 def item_file():
     return {"format_version": block_format.CURRENT_FORMAT, "minecraft:item": {
-        "description": {"identifier": ID, "menu_category": {"category": "items", "group": "starstone:itemGroup.name.devices"}},
-        "components": {"minecraft:icon": ICON, "minecraft:display_name": {"value": f"tile.{ID}.name"},
+        "description": {"identifier": ID, "menu_category": {"category": "items", "group": "tel_starstone:itemGroup.name.devices"}},
+        "components": {"minecraft:icon": "tel_starstone:" + ICON, "minecraft:display_name": {"value": f"tile.{ID}.name"},
                        "minecraft:block_placer": {"block": ID, "replace_block_item": True}}}}
 
 
@@ -178,9 +178,9 @@ def loot_file():
 
 def recipe_file():
     return {"format_version": "1.20.10", "minecraft:recipe_shaped": {
-        "description": {"identifier": "starstone:hologram_pedestal_recipe"}, "tags": ["crafting_table"],
-        "unlock": [{"item": "starstone:crystal"}], "pattern": [" P ", " C ", "SSS"],
-        "key": {"P": {"item": "minecraft:glass_pane"}, "C": {"item": "starstone:crystal"},
+        "description": {"identifier": "tel_starstone:hologram_pedestal_recipe"}, "tags": ["crafting_table"],
+        "unlock": [{"item": "tel_starstone:crystal"}], "pattern": [" P ", " C ", "SSS"],
+        "key": {"P": {"item": "minecraft:glass_pane"}, "C": {"item": "tel_starstone:crystal"},
                 "S": {"item": "minecraft:smooth_stone_slab"}},
         "result": {"item": ID, "count": 1}}}
 
@@ -189,16 +189,16 @@ def recipe_file():
 
 def entity_bp():
     props = {
-        "starstone:setting": {"type": "int", "range": [0, 7], "default": 0, "client_sync": True},
+        "tel_starstone:setting": {"type": "int", "range": [0, 7], "default": 0, "client_sync": True},
         # 0 block, 1 flat, 2 tool, 3 reserved (sprite class, measuring station), 4 attachable (chosen on the client).
-        "starstone:style": {"type": "int", "range": [0, 7], "default": 1, "client_sync": True},
+        "tel_starstone:style": {"type": "int", "range": [0, 7], "default": 1, "client_sync": True},
     }
     return {
         "format_version": block_format.CURRENT_FORMAT,
         "minecraft:entity": {
             "description": {"identifier": DISPLAY_ID, "is_spawnable": False, "is_summonable": True, "properties": props},
             "components": {
-                "minecraft:type_family": {"family": ["starstone_holo_display", "inanimate"]},
+                "minecraft:type_family": {"family": ["tel_starstone_holo_display", "inanimate"]},
                 "minecraft:collision_box": {"width": 0.1, "height": 0.1},
                 "minecraft:physics": {"has_gravity": False, "has_collision": False},
                 "minecraft:knockback_resistance": {"value": 1.0},
@@ -298,10 +298,10 @@ def pre_animation():
     m = CALIBRATION["motion"]
     clock = CALIBRATION["clock_ticks"]
     lines = clock_lines() + [
-        "v.s = q.property('starstone:setting');",
+        "v.s = q.property('tel_starstone:setting');",
         f"v.ring = math.mod(v.t, {RING_TICKS}) / {RING_TICKS};",
         "v.att = q.equipped_item_is_attachable(0);",
-        "v.cls = v.att ? 4 : q.property('starstone:style');",
+        "v.cls = v.att ? 4 : q.property('tel_starstone:style');",
     ]
     lines += [constant_line(var, key) for var, key in CONSTANT_KEYS]
     # Billboard: every client turns the item to its own camera; v.face is the per-style offset. Settings 0-3 (magenta light)
@@ -326,11 +326,11 @@ def entity_rp():
     return {"format_version": "1.10.0", "minecraft:client_entity": {"description": {
         "identifier": DISPLAY_ID,
         "materials": {"additive": "entity_beam_additive"},
-        "textures": {"default": "textures/entity/hologram_pedestal"},
+        "textures": {"default": "textures/tel/starstone/entity/hologram_pedestal"},
         "geometry": {"default": GEO_ENTITY},
-        "animations": {"spin": "animation.starstone.hologram_pedestal.spin", "rings": "animation.starstone.hologram_pedestal.rings"},
+        "animations": {"spin": "animation.tel_starstone.hologram_pedestal.spin", "rings": "animation.tel_starstone.hologram_pedestal.rings"},
         "scripts": {"initialize": ["v.lq = -1.0;", "v.since = 0.0;"], "pre_animation": pre_animation(), "animate": ["spin", "rings"]},
-        "render_controllers": ["controller.render.starstone.hologram_pedestal"],
+        "render_controllers": ["controller.render.tel_starstone.hologram_pedestal"],
         "enable_attachables": True,
         "held_item_ignores_lighting": True,
     }}}
@@ -339,11 +339,11 @@ def entity_rp():
 def animations():
     ring_b = "math.mod(v.ring + 0.5, 1)"
     return {"format_version": "1.8.0", "animations": {
-        "animation.starstone.hologram_pedestal.spin": {"loop": True, "bones": {
+        "animation.tel_starstone.hologram_pedestal.spin": {"loop": True, "bones": {
             "spin": {"rotation": [0, "v.yaw", 0], "position": [f"v.flick * {flt(CALIBRATION['motion']['flicker_shift'])}", "v.bob", 0]},
             "comp": {"position": ["v.fx * v.sz", "v.fy * v.sz", "v.fz * v.sz"]},
             "holder": {"rotation": ["v.rx", "v.ry", 0], "scale": "v.sz * (1 - v.flick)"}}},
-        "animation.starstone.hologram_pedestal.rings": {"loop": True, "bones": {
+        "animation.tel_starstone.hologram_pedestal.rings": {"loop": True, "bones": {
             "ring_a": {"position": [0, f"v.ring * {flt(RING_RISE)}", 0],
                        "scale": [f"1 + v.ring * {flt(RING_GROW)}", 1, f"1 + v.ring * {flt(RING_GROW)}"]},
             "ring_b": {"position": [0, f"{ring_b} * {flt(RING_RISE)}", 0],
@@ -352,7 +352,7 @@ def animations():
 
 
 def render_controllers():
-    return {"format_version": "1.8.0", "render_controllers": {"controller.render.starstone.hologram_pedestal": {
+    return {"format_version": "1.8.0", "render_controllers": {"controller.render.tel_starstone.hologram_pedestal": {
         "geometry": "Geometry.default",
         "materials": [{"*": "Material.additive"}],
         "textures": ["Texture.default"],
@@ -506,7 +506,7 @@ def build():
     out = {}
     out["starstone_bp/blocks/hologram_pedestal.json"] = text(block_file())
     out["starstone_bp/items/hologram_pedestal.json"] = text(item_file())
-    out["starstone_bp/loot_tables/blocks/hologram_pedestal.json"] = text(loot_file(), 4)
+    out["starstone_bp/loot_tables/tel/starstone/blocks/hologram_pedestal.json"] = text(loot_file(), 4)
     out["starstone_bp/recipes/hologram_pedestal.json"] = text(recipe_file())
     entity = text(entity_bp())
     assert assert_float_literals(entity) == 0
@@ -517,7 +517,7 @@ def build():
     out["starstone_rp/animations/hologram_pedestal.animation.json"] = text(animations())
     out["starstone_rp/render_controllers/hologram_pedestal.render_controllers.json"] = text(render_controllers())
 
-    tex = "starstone_rp/textures/blocks/hologram"
+    tex = "starstone_rp/textures/tel/starstone/blocks/hologram"
     blocks = {
         "side": (make_side(), [0, 0, 200, 0]),
         "top_off": (make_top(False), [0, 0, 200, 0]),
@@ -532,18 +532,18 @@ def build():
         out[f"{tex}/{name}.png"] = png(canvas)
         out[f"{tex}/{name}.texture_set.json"] = texture_set(name, mers)
     out[f"{tex}/top_on_mers.tga"] = tga(make_top_mers())
-    out["starstone_rp/textures/entity/hologram_pedestal.png"] = png(make_beam())
-    out["starstone_rp/textures/entity/hologram_pedestal.texture_set.json"] = texture_set("hologram_pedestal", [0, 96, 255, 0])
-    out[f"starstone_rp/textures/items/{ICON}.png"] = png(make_icon())
-    out[f"starstone_rp/textures/items/{ICON}.texture_set.json"] = texture_set(ICON, [0, 0, 200, 0])
+    out["starstone_rp/textures/tel/starstone/entity/hologram_pedestal.png"] = png(make_beam())
+    out["starstone_rp/textures/tel/starstone/entity/hologram_pedestal.texture_set.json"] = texture_set("hologram_pedestal", [0, 96, 255, 0])
+    out[f"starstone_rp/textures/tel/starstone/items/{ICON}.png"] = png(make_icon())
+    out[f"starstone_rp/textures/tel/starstone/items/{ICON}.texture_set.json"] = texture_set(ICON, [0, 0, 200, 0])
 
     def terrain(data):
         for name in SIDE_TEXTURES:
-            data["texture_data"][f"starstone:hologram_{name}"] = {"textures": f"textures/blocks/hologram/{name}"}
+            data["texture_data"][f"tel_starstone:hologram_{name}"] = {"textures": f"textures/tel/starstone/blocks/hologram/{name}"}
     out["starstone_rp/textures/terrain_texture.json"] = merged(RP / "textures" / "terrain_texture.json", terrain, 4)
 
     def items(data):
-        data["texture_data"][ICON] = {"textures": f"textures/items/{ICON}"}
+        data["texture_data"]["tel_starstone:" + ICON] = {"textures": f"textures/tel/starstone/items/{ICON}"}
     out["starstone_rp/textures/item_texture.json"] = merged(RP / "textures" / "item_texture.json", items, 4)
     out["starstone_rp/blocks.json"] = merged(RP / "blocks.json", lambda d: d.__setitem__(ID, {"sound": "glass"}), 4)
 
@@ -551,16 +551,16 @@ def build():
         for category in data["minecraft:crafting_items_catalog"]["categories"]:
             for group in category.get("groups", []):
                 items = group["items"]
-                if "starstone:lamp" in items and ID not in items:
+                if "tel_starstone:lamp" in items and ID not in items:
                     if DECISIONS["catalog_position"] == "after_lamp":
-                        items.insert(items.index("starstone:lamp") + 1, ID)
+                        items.insert(items.index("tel_starstone:lamp") + 1, ID)
                     else:
                         items.append(ID)
     out["starstone_bp/item_catalog/crafting_item_catalog.json"] = merged(
         BP / "item_catalog" / "crafting_item_catalog.json", catalog, 2)
 
     def policy(data):
-        data["blocks"][ID] = json.loads(json.dumps(data["blocks"]["starstone:lamp"]))
+        data["blocks"][ID] = json.loads(json.dumps(data["blocks"]["tel_starstone:lamp"]))
     out["starstone_bp/block_materials.json"] = merged(BP / "block_materials.json", policy, 2)
     check(out)
     return out

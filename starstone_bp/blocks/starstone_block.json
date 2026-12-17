@@ -2,10 +2,10 @@
   "format_version": "1.26.70",
   "minecraft:block": {
     "description": {
-      "identifier": "starstone:starstone_block",
+      "identifier": "tel_starstone:starstone_block",
       "menu_category": {
         "category": "items",
-        "group": "starstone:itemGroup.name.materials"
+        "group": "tel_starstone:itemGroup.name.materials"
       }
     },
     "components": {
@@ -32,14 +32,14 @@
         "movement_type": "push_pull"
       },
       "minecraft:map_color": "#4a80ff",
-      "minecraft:loot": "loot_tables/blocks/starstone_block.json",
+      "minecraft:loot": "loot_tables/tel/starstone/blocks/starstone_block.json",
       "minecraft:geometry": "minecraft:geometry.full_block",
       "minecraft:redstone_conductivity": {
         "redstone_conductor": true
       },
       "minecraft:material_instances": {
         "*": {
-          "texture": "starstone:starstone_block",
+          "texture": "tel_starstone:starstone_block",
           "render_method": "opaque",
           "face_dimming": false,
           "ambient_occlusion": 0

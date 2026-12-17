@@ -2,17 +2,17 @@
   "format_version": "1.26.70",
   "minecraft:item": {
     "description": {
-      "identifier": "starstone:crystal",
+      "identifier": "tel_starstone:crystal",
       "menu_category": {
         "category": "items",
-        "group": "starstone:itemGroup.name.materials"
+        "group": "tel_starstone:itemGroup.name.materials"
       }
     },
     "components": {
       "minecraft:max_stack_size": 64,
-      "minecraft:icon": "starstone_crystal",
+      "minecraft:icon": "tel_starstone:crystal",
       "minecraft:display_name": {
-        "value": "item.starstone:crystal"
+        "value": "item.tel_starstone:crystal"
       }
     }
   }

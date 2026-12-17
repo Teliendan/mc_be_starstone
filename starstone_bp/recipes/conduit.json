@@ -1,15 +1,15 @@
 {
   "format_version": "1.20.10",
   "minecraft:recipe_shaped": {
-    "description": { "identifier": "starstone:conduit_recipe" },
+    "description": { "identifier": "tel_starstone:conduit_recipe" },
     "tags": ["crafting_table"],
-    "unlock": [{ "item": "starstone:dust" }],
+    "unlock": [{ "item": "tel_starstone:dust" }],
     "pattern": [" D ", "CSC", " D "],
     "key": {
-      "D": { "item": "starstone:dust" },
+      "D": { "item": "tel_starstone:dust" },
       "C": { "item": "minecraft:copper_ingot" },
       "S": { "item": "minecraft:chiseled_stone_bricks" }
     },
-    "result": { "item": "starstone:conduit", "count": 2 }
+    "result": { "item": "tel_starstone:conduit", "count": 2 }
   }
 }

@@ -2,10 +2,10 @@
   "format_version": "1.26.70",
   "minecraft:block": {
     "description": {
-      "identifier": "starstone:bridge",
+      "identifier": "tel_starstone:bridge",
       "menu_category": {
         "category": "items",
-        "group": "starstone:itemGroup.name.network"
+        "group": "tel_starstone:itemGroup.name.network"
       },
       "traits": {
         "minecraft:placement_position": {
@@ -15,11 +15,11 @@
         }
       },
       "states": {
-        "starstone:powered_ns": [
+        "tel_starstone:powered_ns": [
           false,
           true
         ],
-        "starstone:powered_ew": [
+        "tel_starstone:powered_ew": [
           false,
           true
         ]
@@ -46,7 +46,7 @@
           "all"
         ]
       },
-      "starstone:piston_support": {},
+      "tel_starstone:piston_support": {},
       "minecraft:light_dampening": 0,
       "minecraft:selection_box": {
         "origin": [
@@ -77,37 +77,37 @@
       "minecraft:destructible_by_mining": {
         "base_time_to_destroy": 0
       },
-      "minecraft:loot": "loot_tables/blocks/bridge.json",
+      "minecraft:loot": "loot_tables/tel/starstone/blocks/bridge.json",
       "minecraft:geometry": {
-        "identifier": "geometry.starstone_bridge"
+        "identifier": "geometry.tel_starstone.bridge"
       },
       "minecraft:material_instances": {
         "body": {
-          "texture": "starstone:bridge",
+          "texture": "tel_starstone:bridge",
           "render_method": "alpha_test",
           "face_dimming": false,
           "ambient_occlusion": 0.0
         },
         "lane_ns": {
-          "texture": "starstone:cable_arm_off",
+          "texture": "tel_starstone:cable_arm_off",
           "render_method": "alpha_test",
           "face_dimming": false,
           "ambient_occlusion": 0.0
         },
         "lane_ew": {
-          "texture": "starstone:cable_arm_off",
+          "texture": "tel_starstone:cable_arm_off",
           "render_method": "alpha_test",
           "face_dimming": false,
           "ambient_occlusion": 0.0
         },
         "*": {
-          "texture": "starstone:bridge",
+          "texture": "tel_starstone:bridge",
           "render_method": "alpha_test",
           "face_dimming": false,
           "ambient_occlusion": 0.0
         }
       },
-      "starstone:bridge": {},
+      "tel_starstone:bridge": {},
       "minecraft:movable": {
         "movement_type": "popped"
       },
@@ -190,29 +190,29 @@
         }
       },
       {
-        "condition": "query.block_state('starstone:powered_ns') == false && query.block_state('starstone:powered_ew') == false",
+        "condition": "query.block_state('tel_starstone:powered_ns') == false && query.block_state('tel_starstone:powered_ew') == false",
         "components": {
           "minecraft:material_instances": {
             "body": {
-              "texture": "starstone:bridge",
+              "texture": "tel_starstone:bridge",
               "render_method": "alpha_test",
               "face_dimming": false,
               "ambient_occlusion": 0.0
             },
             "lane_ns": {
-              "texture": "starstone:cable_arm_off",
+              "texture": "tel_starstone:cable_arm_off",
               "render_method": "alpha_test",
               "face_dimming": false,
               "ambient_occlusion": 0.0
             },
             "lane_ew": {
-              "texture": "starstone:cable_arm_off",
+              "texture": "tel_starstone:cable_arm_off",
               "render_method": "alpha_test",
               "face_dimming": false,
               "ambient_occlusion": 0.0
             },
             "*": {
-              "texture": "starstone:bridge",
+              "texture": "tel_starstone:bridge",
               "render_method": "alpha_test",
               "face_dimming": false,
               "ambient_occlusion": 0.0
@@ -221,29 +221,29 @@
         }
       },
       {
-        "condition": "query.block_state('starstone:powered_ns') == true && query.block_state('starstone:powered_ew') == false",
+        "condition": "query.block_state('tel_starstone:powered_ns') == true && query.block_state('tel_starstone:powered_ew') == false",
         "components": {
           "minecraft:material_instances": {
             "body": {
-              "texture": "starstone:bridge",
+              "texture": "tel_starstone:bridge",
               "render_method": "alpha_test",
               "face_dimming": false,
               "ambient_occlusion": 0.0
             },
             "lane_ns": {
-              "texture": "starstone:cable_arm_on",
+              "texture": "tel_starstone:cable_arm_on",
               "render_method": "alpha_test",
               "face_dimming": false,
               "ambient_occlusion": 0.0
             },
             "lane_ew": {
-              "texture": "starstone:cable_arm_off",
+              "texture": "tel_starstone:cable_arm_off",
               "render_method": "alpha_test",
               "face_dimming": false,
               "ambient_occlusion": 0.0
             },
             "*": {
-              "texture": "starstone:bridge",
+              "texture": "tel_starstone:bridge",
               "render_method": "alpha_test",
               "face_dimming": false,
               "ambient_occlusion": 0.0
@@ -252,29 +252,29 @@
         }
       },
       {
-        "condition": "query.block_state('starstone:powered_ns') == false && query.block_state('starstone:powered_ew') == true",
+        "condition": "query.block_state('tel_starstone:powered_ns') == false && query.block_state('tel_starstone:powered_ew') == true",
         "components": {
           "minecraft:material_instances": {
             "body": {
-              "texture": "starstone:bridge",
+              "texture": "tel_starstone:bridge",
               "render_method": "alpha_test",
               "face_dimming": false,
               "ambient_occlusion": 0.0
             },
             "lane_ns": {
-              "texture": "starstone:cable_arm_off",
+              "texture": "tel_starstone:cable_arm_off",
               "render_method": "alpha_test",
               "face_dimming": false,
               "ambient_occlusion": 0.0
             },
             "lane_ew": {
-              "texture": "starstone:cable_arm_on",
+              "texture": "tel_starstone:cable_arm_on",
               "render_method": "alpha_test",
               "face_dimming": false,
               "ambient_occlusion": 0.0
             },
             "*": {
-              "texture": "starstone:bridge",
+              "texture": "tel_starstone:bridge",
               "render_method": "alpha_test",
               "face_dimming": false,
               "ambient_occlusion": 0.0
@@ -283,29 +283,29 @@
         }
       },
       {
-        "condition": "query.block_state('starstone:powered_ns') == true && query.block_state('starstone:powered_ew') == true",
+        "condition": "query.block_state('tel_starstone:powered_ns') == true && query.block_state('tel_starstone:powered_ew') == true",
         "components": {
           "minecraft:material_instances": {
             "body": {
-              "texture": "starstone:bridge",
+              "texture": "tel_starstone:bridge",
               "render_method": "alpha_test",
               "face_dimming": false,
               "ambient_occlusion": 0.0
             },
             "lane_ns": {
-              "texture": "starstone:cable_arm_on",
+              "texture": "tel_starstone:cable_arm_on",
               "render_method": "alpha_test",
               "face_dimming": false,
               "ambient_occlusion": 0.0
             },
             "lane_ew": {
-              "texture": "starstone:cable_arm_on",
+              "texture": "tel_starstone:cable_arm_on",
               "render_method": "alpha_test",
               "face_dimming": false,
               "ambient_occlusion": 0.0
             },
             "*": {
-              "texture": "starstone:bridge",
+              "texture": "tel_starstone:bridge",
               "render_method": "alpha_test",
               "face_dimming": false,
               "ambient_occlusion": 0.0
@@ -314,7 +314,7 @@
         }
       },
       {
-        "condition": "query.block_state('starstone:powered_ns') == true || query.block_state('starstone:powered_ew') == true",
+        "condition": "query.block_state('tel_starstone:powered_ns') == true || query.block_state('tel_starstone:powered_ew') == true",
         "components": {
           "minecraft:light_emission": 1
         }

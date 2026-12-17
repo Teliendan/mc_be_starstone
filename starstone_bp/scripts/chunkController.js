@@ -17,7 +17,7 @@ export const CHUNK_OBSERVER_INTERVAL_TICKS = 100;
 export const CHUNK_OBSERVER_BUDGET = 32;
 // Write-only property families of earlier versions (source hints, per-network
 // power). Nothing read them; the graph load deletes leftovers once per session.
-const OBSOLETE_PREFIXES = ["starstone:source_state:", "starstone:logical_power:"];
+const OBSOLETE_PREFIXES = ["tel_starstone:source_state:", "tel_starstone:logical_power:"];
 let swept = false;
 const pending = new Map(), retry = new Map(), revisions = new Map(), observed = new Set();
 const knownDimensions = new Map();

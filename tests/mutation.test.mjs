@@ -26,7 +26,7 @@ assert.equal(globalThis.__mcWorldSubscribers.blockExplode.length, 1);
 {
     const f = world('test:validation-budget');
     for (let x = 0; x < 40; x++) {
-        const block = f.put('starstone:generator', x, 0, 0);
+        const block = f.put('tel_starstone:generator', x, 0, 0);
         placementIndex.record(block); f.store.delete(`${x},0,0`);
     }
     let reads = 0; const read = f.dim.getBlock;
@@ -46,21 +46,21 @@ assert.equal(globalThis.__mcWorldSubscribers.blockExplode.length, 1);
 {
     runtime.clearNetworks();
     const f = world('test:explosion-batch');
-    f.put('starstone:generator', 0, 0, 0);
-    for (let x = 1; x <= 7; x++) { f.put('starstone:cable', x, 0, 0); f.put('minecraft:stone', x, -1, 0); }
-    const lamp = f.put('starstone:lamp', 8, 0, 0); f.put('minecraft:stone', 8, -1, 0);
+    f.put('tel_starstone:generator', 0, 0, 0);
+    for (let x = 1; x <= 7; x++) { f.put('tel_starstone:cable', x, 0, 0); f.put('minecraft:stone', x, -1, 0); }
+    const lamp = f.put('tel_starstone:lamp', 8, 0, 0); f.put('minecraft:stone', 8, -1, 0);
     repair.startRebuildNearby(player(f.dim), {radius:8,height:1}); await drain();
-    assert.equal(lamp.permutation.getState('starstone:powered'), true);
+    assert.equal(lamp.permutation.getState('tel_starstone:powered'), true);
     const before = mutation.mutationStats().batches;
     for (const key of ['3,0,0','4,0,0','6,-1,0']) f.store.delete(key);
     explode(f,3,0,0); explode(f,4,0,0); explode(f,3,0,0); explode(f,6,-1,0);
     await drain();
     assert.equal(mutation.mutationStats().batches, before + 1, 'one deduplicated explosion batch');
-    assert.equal(lamp.permutation.getState('starstone:powered'), false);
+    assert.equal(lamp.permutation.getState('tel_starstone:powered'), false);
     assert.equal(f.dim.getBlock({x:6,y:0,z:0}).type.id, 'minecraft:air');
     for (const x of [3,4,6]) assert.equal(runtime.networkIdOf(`${f.dim.id}|${x}|0|0#main`), undefined);
-    assert.equal(f.dim.getBlock({x:2,y:0,z:0}).permutation.getState('starstone:connections'), 8);
-    assert.equal(f.dim.getBlock({x:5,y:0,z:0}).permutation.getState('starstone:connections'), 0);
+    assert.equal(f.dim.getBlock({x:2,y:0,z:0}).permutation.getState('tel_starstone:connections'), 8);
+    assert.equal(f.dim.getBlock({x:5,y:0,z:0}).permutation.getState('tel_starstone:connections'), 0);
     assert.equal(runtime.invariantHolds(), true);
 }
 
@@ -70,15 +70,15 @@ assert.equal(globalThis.__mcWorldSubscribers.blockExplode.length, 1);
 for (const replacement of ['minecraft:air', 'minecraft:water', 'minecraft:flowing_water']) {
     props.clear(); runtime.clearNetworks();
     const f = world(`test:silent-repair-${replacement.split(':')[1]}`);
-    f.put('starstone:generator',0,0,0);
-    f.put('starstone:cable',1,0,0); f.put('minecraft:stone',1,-1,0);
-    const lamp = f.put('starstone:lamp',2,0,0); f.put('minecraft:stone',2,-1,0);
+    f.put('tel_starstone:generator',0,0,0);
+    f.put('tel_starstone:cable',1,0,0); f.put('minecraft:stone',1,-1,0);
+    const lamp = f.put('tel_starstone:lamp',2,0,0); f.put('minecraft:stone',2,-1,0);
     repair.startRebuildNearby(player(f.dim), {radius:2,height:1}); await drain();
     for (let tick = 0; tick < 3; tick++) { mutation.validateKnownPositions(); await drain(); }
     if (replacement === 'minecraft:air') f.store.delete('1,0,0');
     else f.put(replacement,1,0,0);
     for (let tick = 0; tick < 3; tick++) { mutation.validateKnownPositions(); await drain(); }
-    assert.equal(lamp.permutation.getState('starstone:powered'), false);
+    assert.equal(lamp.permutation.getState('tel_starstone:powered'), false);
     assert.equal(runtime.networkIdOf(`${f.dim.id}|1|0|0#main`), undefined);
     assert.ok(!placementIndex.positionsInChunk(f.dim.id,0,0).some(p => p.x === 1));
     assert.equal(f.dim.getBlock({x:1,y:0,z:0}).typeId, replacement, 'repair preserves replacement water');
@@ -96,8 +96,8 @@ for (const replacement of ['minecraft:air', 'minecraft:water', 'minecraft:flowin
 {
     props.clear(); runtime.clearNetworks();
     const f = world('test:first-visit-unchanged');
-    f.put('starstone:generator',0,0,0); f.put('minecraft:stone',0,-1,0);
-    f.put('starstone:cable',1,0,0); f.put('minecraft:stone',1,-1,0);
+    f.put('tel_starstone:generator',0,0,0); f.put('minecraft:stone',0,-1,0);
+    f.put('tel_starstone:cable',1,0,0); f.put('minecraft:stone',1,-1,0);
     repair.startRebuildNearby(player(f.dim), {radius:2,height:1}); await drain();
     const before = mutation.mutationStats().batches;
     for (let tick = 0; tick < Math.ceil(40 / mutation.VALIDATION_POSITION_BUDGET) + 1; tick++) { mutation.validateKnownPositions(); await drain(); }

@@ -4,8 +4,8 @@ and their names in localization/catalog.json. Design and owner decisions: docs/N
 Run from anywhere:  python -B mods/starstone/tools/make_neon_letters.py
 Then:               .\\mods localize build starstone ; .\\mods verify starstone
 
-Per glyph (44): `starstone:neon_<key>` in Starstone blue (item, recipe, drop; mount 12 x powered 2 = 24
-permutations) and the hidden `starstone:neon_<key>_dyed` (mount 12 x 16 dyes x powered 2 = 384). 17,952 in all,
+Per glyph (44): `tel_starstone:neon_<key>` in Starstone blue (item, recipe, drop; mount 12 x powered 2 = 24
+permutations) and the hidden `tel_starstone:neon_<key>_dyed` (mount 12 x 16 dyes x powered 2 = 384). 17,952 in all,
 paid only by worlds with the letters pack on. Art: a 5x7 font as 2x2-texel tubes (16 texels per block, owner
 decision), tube fronts in the core colour, sides in the rim colour; one 16x16 texture per colour and power.
 The glass sound is the block's own BP `minecraft:sound`; the shared RP's blocks.json holds no letter entry, because
@@ -30,8 +30,8 @@ from json_files import write_json  # noqa: E402  (the one JSON writer)
 BP = MOD / "starstone_letters_bp"
 RP = MOD / "starstone_rp"
 CORE_BP = MOD / "starstone_bp"
-PREFIX = "starstone:neon_"
-GROUP = "starstone:itemGroup.name.neon_letters"
+PREFIX = "tel_starstone:neon_"
+GROUP = "tel_starstone:itemGroup.name.neon_letters"
 LOCALES = ("cs_CZ", "es_ES", "es_MX", "pt_PT", "pt_BR", "de_DE", "fr_FR", "pl_PL")
 # Fixed pack identity: never regenerate (a new uuid is a different pack to every world).
 BP_UUID, BP_MODULE_UUID = "6a1d3c52-8e47-4f0b-9b3e-2c5f7d18a964", "b83e9f21-4c6a-4d75-a0e2-91f4c3d5e7a8"
@@ -240,7 +240,7 @@ def cover(cells):
 
 # --- RP: textures, item sprites, geometry, atlases, blocks.json -------------------------------------------------
 def write_rp():
-    tex_dir, item_dir = RP / "textures" / "blocks" / "neon", RP / "textures" / "items" / "neon"
+    tex_dir, item_dir = RP / "textures/tel/starstone/blocks/neon", RP / "textures/tel/starstone/items/neon"
     shutil.rmtree(tex_dir, ignore_errors=True)
     shutil.rmtree(item_dir, ignore_errors=True)
     terrain = read_json(RP / "textures" / "terrain_texture.json")
@@ -259,7 +259,7 @@ def write_rp():
             name = texture_name(color, lit)
             tex_dir.mkdir(parents=True, exist_ok=True)
             img.save(tex_dir / f"{name}.png")
-            terrain["texture_data"]["starstone:" + name] = {"textures": f"textures/blocks/neon/{name}"}
+            terrain["texture_data"]["tel_starstone:" + name] = {"textures": f"textures/tel/starstone/blocks/neon/{name}"}
             if lit and color in EDGE_LIGHT:
                 light = rgb(EDGE_LIGHT[color])
                 for y in range(4):
@@ -281,7 +281,7 @@ def write_rp():
 
     # Item sprites: the placed glyph's front (same texels, light and shade) in lit Starstone blue, dark outline.
     items = read_json(RP / "textures" / "item_texture.json")
-    items["texture_data"] = {k: v for k, v in items["texture_data"].items() if not k.startswith("starstone_neon_")}
+    items["texture_data"] = {k: v for k, v in items["texture_data"].items() if not k.startswith("tel_starstone:neon_")}
     (light, shade), edge = front_tones(*tones("starstone", True)), rgb("121f43")
     for key in ORDER:
         img = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
@@ -299,7 +299,7 @@ def write_rp():
         img.save(item_dir / f"{key}.png")
         write(item_dir / f"{key}.texture_set.json", {"format_version": "1.21.30", "minecraft:texture_set": {
             "color": key, "metalness_emissive_roughness_subsurface": [0, 0, 200, 0]}})
-        items["texture_data"][f"starstone_neon_{key}"] = {"textures": f"textures/items/neon/{key}"}
+        items["texture_data"][f"tel_starstone:neon_{key}"] = {"textures": f"textures/tel/starstone/items/neon/{key}"}
     write(RP / "textures" / "item_texture.json", items, indent=4)
 
     geometries = []
@@ -317,7 +317,7 @@ def write_rp():
                 cubes.append({"origin": [geo_x, 0, z0 - 8], "size": [w, 1.5, h],
                               "uv": {"up": up[is_light], "north": side, "south": side, "east": side, "west": side}})
         geometries.append({
-            "description": {"identifier": f"geometry.starstone_neon_{key}", "texture_width": 16,
+            "description": {"identifier": f"geometry.tel_starstone.neon_{key}", "texture_width": 16,
                             "texture_height": 16, "visible_bounds_width": 2, "visible_bounds_height": 2,
                             "visible_bounds_offset": [0, 0.5, 0]},
             "bones": [{"name": "glyph", "pivot": [0, 0, 0], "cubes": cubes}],
@@ -373,25 +373,25 @@ ROTATION = {
 
 
 def material(color, lit):
-    return {"*": {"texture": "starstone:" + texture_name(color, lit), "render_method": "alpha_test",
+    return {"*": {"texture": "tel_starstone:" + texture_name(color, lit), "render_method": "alpha_test",
                   "face_dimming": not lit, "ambient_occlusion": 0 if lit else 1}}
 
 
 def block_json(ident, key, colors, hidden):
-    states = {"starstone:mount": list(ROTATION)}
+    states = {"tel_starstone:mount": list(ROTATION)}
     if hidden:
-        states["starstone:color"] = colors
-    states["starstone:powered"] = [False, True]
-    permutations = [{"condition": f"query.block_state('starstone:mount') == '{m}'",
+        states["tel_starstone:color"] = colors
+    states["tel_starstone:powered"] = [False, True]
+    permutations = [{"condition": f"query.block_state('tel_starstone:mount') == '{m}'",
                      "components": {"minecraft:transformation": {"rotation": rot}}} for m, rot in ROTATION.items()]
     for color in colors:
         for lit in (False, True):
             comps = {"minecraft:material_instances": material(color, lit)}
             if lit:
                 comps["minecraft:light_emission"] = LIGHT.get(color, 12)
-            test = f"query.block_state('starstone:powered') == {str(lit).lower()}"
+            test = f"query.block_state('tel_starstone:powered') == {str(lit).lower()}"
             if hidden:
-                test = f"query.block_state('starstone:color') == '{color}' && " + test
+                test = f"query.block_state('tel_starstone:color') == '{color}' && " + test
             permutations.append({"condition": test, "components": comps})
     category = {"category": "none"} if hidden else {"category": "items", "group": GROUP}
     return {
@@ -399,7 +399,7 @@ def block_json(ident, key, colors, hidden):
         "minecraft:block": {
             "description": {"identifier": ident, "menu_category": category, "states": states},
             "components": {
-                "minecraft:geometry": f"geometry.starstone_neon_{key}",
+                "minecraft:geometry": f"geometry.tel_starstone.neon_{key}",
                 "minecraft:material_instances": material(colors[0], False),
                 "minecraft:selection_box": {"origin": [-8, 0, -8], "size": [16, 2, 16]},
                 "minecraft:collision_box": block_format.collision([([-8, 0, -8], [16, 2, 16])], block_format.CURRENT_FORMAT),
@@ -412,13 +412,13 @@ def block_json(ident, key, colors, hidden):
                     "stops_liquid_flowing_from_direction": [], "use_liquid_clipping": False}]},
                 "minecraft:movable": {"movement_type": "popped"},
                 "minecraft:sound": {"sound": "glass"},
-                "minecraft:loot": f"loot_tables/blocks/neon/{key}.json",
-                "starstone:surface": {},
+                "minecraft:loot": f"loot_tables/tel/starstone/blocks/neon/{key}.json",
+                "tel_starstone:surface": {},
                 "minecraft:neighbor_change": {"neighbor_directions": ["all"]},
                 # Gives no support to vanilla attachments (bedrock-blocks support-collision-properties.md, `stair`
                 # shape; verified to hold with no traits).
                 "minecraft:support": {"shape": "stair"},
-                "starstone:piston_support": {},
+                "tel_starstone:piston_support": {},
             },
             "permutations": permutations,
         },
@@ -437,7 +437,7 @@ def write_bp():
         "dependencies": [{"uuid": core["header"]["uuid"], "version": core["header"]["version"]}],
     }, indent=4) + "\n")
     policy = {k: v for k, v in read_json(CORE_BP / "block_materials.json").items() if k != "blocks"}
-    lamp = read_json(CORE_BP / "block_materials.json")["blocks"]["starstone:lamp"]
+    lamp = read_json(CORE_BP / "block_materials.json")["blocks"]["tel_starstone:lamp"]
     # The letters sound through BP minecraft:sound, not a shared-RP blocks.json entry (see the module docstring).
     lamp = json.loads(json.dumps(lamp))
     lamp["property_checks"].pop("RP:sound")
@@ -457,14 +457,14 @@ def write_bp():
         write(BP / "blocks" / "neon" / f"{key}_dyed.json", block_json(dyed, key, DYES, True))
         policy["blocks"][plain] = policy["blocks"][dyed] = lamp
         # A dyed letter drops a plain one, like a dyed sign (owner 2026-11-29).
-        write(BP / "loot_tables" / "blocks" / "neon" / f"{key}.json", {"pools": [
+        write(BP / "loot_tables/tel/starstone/blocks/neon" / f"{key}.json", {"pools": [
             {"rolls": 1, "entries": [{"type": "item", "name": plain}]}]})
         write(BP / "items" / "neon" / f"{key}.json", {
             "format_version": block_format.CURRENT_FORMAT,
             "minecraft:item": {
                 "description": {"identifier": plain, "menu_category": {"category": "items", "group": GROUP}},
                 "components": {
-                    "minecraft:icon": f"starstone_neon_{key}",
+                    "minecraft:icon": f"tel_starstone:neon_{key}",
                     "minecraft:display_name": {"value": f"tile.{plain}.name"},
                     "minecraft:block_placer": {"block": plain, "replace_block_item": True},
                 },
@@ -477,17 +477,17 @@ def write_bp():
         cell = cell_rows(cells[-1])
         prefix = cells[0] if len(cells) == 2 else ""
         rows = [("D" if "4" in prefix else " ") + cell[0], ("D" if "5" in prefix else " ") + cell[1], "C" + cell[2]]
-        pattern_key = {"D": {"item": "starstone:dust"}, "g": {"item": "minecraft:glass_pane"},
-                       "C": {"item": "starstone:crystal"}}
+        pattern_key = {"D": {"item": "tel_starstone:dust"}, "g": {"item": "minecraft:glass_pane"},
+                       "C": {"item": "tel_starstone:crystal"}}
         shape = tuple(rows)
         assert shape not in seen, (key, seen.get(shape))
         seen[shape] = key
         write(BP / "recipes" / "neon" / f"{key}.json", {
             "format_version": "1.26.50",
             "minecraft:recipe_shaped": {
-                "description": {"identifier": f"starstone:neon_{key}_recipe"},
+                "description": {"identifier": f"tel_starstone:neon_{key}_recipe"},
                 "tags": ["crafting_table"],
-                "unlock": [{"item": "starstone:crystal"}],
+                "unlock": [{"item": "tel_starstone:crystal"}],
                 "assume_symmetry": False,
                 "pattern": rows,
                 "key": pattern_key,

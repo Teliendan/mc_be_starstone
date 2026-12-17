@@ -35,11 +35,11 @@ RP = MOD / 'starstone_rp'
 VAN = ROOT / 'reference/vanilla/current/resource_packs'
 
 TEX = {
-    'ore': RP / 'textures/blocks/starstone_ore.png',
-    'generator': RP / 'textures/blocks/starstone_generator.png',
-    'arm_on': RP / 'textures/blocks/starstone_cable_arm_on.png',
-    'hub_on': RP / 'textures/blocks/starstone_cable_hub_on.png',
-    'lamp_on': RP / 'textures/blocks/starstone_lamp_on.png',
+    'ore': RP / 'textures/tel/starstone/blocks/ore.png',
+    'generator': RP / 'textures/tel/starstone/blocks/generator.png',
+    'arm_on': RP / 'textures/tel/starstone/blocks/cable_arm_on.png',
+    'hub_on': RP / 'textures/tel/starstone/blocks/cable_hub_on.png',
+    'lamp_on': RP / 'textures/tel/starstone/blocks/lamp_on.png',
     'stone': VAN / 'vanilla/textures/blocks/stone.png',
     'deepslate': VAN / 'vanilla_1.21.90/textures/blocks/deepslate/deepslate.png',
     'deepslate_top': VAN / 'vanilla_1.21.90/textures/blocks/deepslate/deepslate_top.png',
@@ -58,9 +58,9 @@ def load_geo(file, ident):
     return next(g for g in d['minecraft:geometry'] if g['description']['identifier'] == ident)
 
 
-GEO_CABLE = load_geo('starstone_cable.geo.json', 'geometry.starstone_cable')
-GEO_CORNER = load_geo('starstone_inner_corner.geo.json', 'geometry.starstone_inner_corner')
-GEO_LAMP = load_geo('starstone_surface_device.geo.json', 'geometry.starstone_surface_device')
+GEO_CABLE = load_geo('starstone_cable.geo.json', 'geometry.tel_starstone.cable')
+GEO_CORNER = load_geo('starstone_inner_corner.geo.json', 'geometry.tel_starstone.inner_corner')
+GEO_LAMP = load_geo('starstone_surface_device.geo.json', 'geometry.tel_starstone.surface_device')
 # block_face -> minecraft:transformation rotation (cable.json / lamp.json permutations)
 FACE_ROT = {'up': (0, 0, 0), 'down': (180, 0, 0), 'south': (90, 0, 0), 'north': (90, 180, 0),
             'east': (90, 90, 0), 'west': (90, -90, 0)}

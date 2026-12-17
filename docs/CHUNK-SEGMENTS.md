@@ -72,10 +72,10 @@ Record `{v, dimensionId, cx, cz, segments}`; segment `{key, members, sources, ac
 
 ## Recoverable storage
 
-Constants: `CHUNK_SCHEMA_VERSION=1`, `CHUNK_PROPERTY_PREFIX="starstone:segments:"`, `CHUNK_PAGE_BYTES=24000`,
+Constants: `CHUNK_SCHEMA_VERSION=1`, `CHUNK_PROPERTY_PREFIX="tel_starstone:segments:"`, `CHUNK_PAGE_BYTES=24000`,
 `CHUNK_MAX_PAGES=4096`.
 
-- Base `starstone:segments:<encodeURIComponent(dimensionId)>|<cx>|<cz>`. `<base>:head` = `{v:1, bank:0|1, pages, length,
+- Base `tel_starstone:segments:<encodeURIComponent(dimensionId)>|<cx>|<cz>`. `<base>:head` = `{v:1, bank:0|1, pages, length,
   checksum}`; `<base>:<bank>:<pageIndex>` hold consecutive raw ASCII slices of the JSON (non-ASCII escaped before slicing;
   each page at most 24,000 UTF-8 bytes, below the 32,767-byte string limit). The checksum is FNV-1a: it detects accidents,
   it is no authenticity check.
@@ -95,7 +95,7 @@ Constants: `CHUNK_SCHEMA_VERSION=1`, `CHUNK_PROPERTY_PREFIX="starstone:segments:
 ## Source overlay
 
 A source toggle used to rewrite the whole snapshot (about 26 KB for a full floor chunk). It writes
-`starstone:sources:<encodeURIComponent(dimensionId)>|<cx>|<cz>` = `{"v":1,"base":"<head checksum>","on":["<sorted active source
+`tel_starstone:sources:<encodeURIComponent(dimensionId)>|<cx>|<cz>` = `{"v":1,"base":"<head checksum>","on":["<sorted active source
 refs>"]}` (about 30-100 bytes; `CHUNK_SOURCES_PREFIX`; at most `CHUNK_MAX_OVERLAY_SOURCES` = 256 refs, else the full write).
 The snapshot schema stays v1, no migration.
 
@@ -122,7 +122,7 @@ live walk saw powered. Rediscovery, logical refresh, generator toggles and redst
 
 - On initial player spawn a bounded scan covers the player's 16x16x16 section; successful sections are deduplicated by
   dimension, chunk and height for the session; normal respawns do not rescan; concurrent automatic requests queue.
-  `/scriptevent starstone:rebuild_nearby` scans at most 17x9x17 seed positions (connected loaded components may extend farther):
+  `/scriptevent tel_starstone:rebuild_nearby` scans at most 17x9x17 seed positions (connected loaded components may extend farther):
   command-created circuits need it.
 - Placement hints are versioned, split by dimension/chunk/vertical section, at most 4,096 compact local positions per property,
   checked against actual blocks (unavailable positions are kept). Corrupt hints warn once and are ignored.

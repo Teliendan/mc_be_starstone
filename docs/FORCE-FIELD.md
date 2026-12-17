@@ -14,7 +14,7 @@ Code: `panelComponent.js`, `networkPower.js`, `networkGraph.js`, `networkControl
 - **Shape: thin panel**, 3 px like a trapdoor, flush with the cell side facing the player. Six facings x on/off = 12
   permutations. Rejected: a full-cell field (reads as glass); clicked-face placement (in a doorway the sheet ends up across
   the doorway's depth; `minecraft:block_face` also places against the clicked face).
-- **Own facing state** `starstone:facing` [south, down, up, north, west, east], set in `panelComponent.js`
+- **Own facing state** `tel_starstone:facing` [south, down, up, north, west, east], set in `panelComponent.js`
   `beforeOnPlayerPlace` from the player's eyes and view (`panelFacingFor`, the piston rule checked against a real piston).
   - Why not the native `placement_direction` trait: the panel uses `support: stair`, the no-support trick (nothing vanilla
     mounts on a panel), and the trait leaks it: buttons, antlers and, in 1.26.70, face-attached growths attached. With an

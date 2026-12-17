@@ -1,7 +1,7 @@
 // panelComponent.js
 //
 // Hardlight Panel: placement discovery for the one custom component (docs/FORCE-FIELD.md).
-// Facing (starstone:facing, set on placement) and on/off (starstone:powered) are block states, so the component
+// Facing (tel_starstone:facing, set on placement) and on/off (tel_starstone:powered) are block states, so the component
 // has no other behaviour: a placed panel is discovered like any other Starstone block, merges into its panel
 // group and the group's power is evaluated in slices (networkController.js).
 import { system } from "@minecraft/server";
@@ -10,7 +10,7 @@ import { schedulePlaced } from "./cableComponent.js";
 import { configurePanelFeeds } from "./networkEvents.js";
 import { panelFeederChanged } from "./networkController.js";
 
-// Facing is the panel's own block state starstone:facing, not the placement_direction trait: with the trait the engine
+// Facing is the panel's own block state tel_starstone:facing, not the placement_direction trait: with the trait the engine
 // gave full support to vanilla attachments even with `support: stair` (Bedrock 1.26.70); with
 // an own state the block's `minecraft:support {"shape": "stair"}` makes the engine itself refuse buttons, torches,
 // lanterns, levers, rails and the 1.26.70 face-attached growths. No refusal list in script. Known limit: custom blocks of
@@ -41,7 +41,7 @@ export function registerPanelController() {
             onPlace({ block }) { schedulePlaced(block); },
             beforeOnPlayerPlace(event) {
                 if (!event.player) return;
-                event.permutationToPlace = event.permutationToPlace.withState("starstone:facing", panelFacingFor(event.block, event.player));
+                event.permutationToPlace = event.permutationToPlace.withState("tel_starstone:facing", panelFacingFor(event.block, event.player));
             }
         });
     });

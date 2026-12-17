@@ -80,7 +80,7 @@ function adoptPlacedRedstone(block) {
 // Other scripts changing STATE_ENABLED must call reactToGeneratorToggle too.
 export function registerGeneratorController() {
     system.beforeEvents.startup.subscribe((event) => {
-        event.blockComponentRegistry.registerCustomComponent("starstone:generator", {
+        event.blockComponentRegistry.registerCustomComponent("tel_starstone:generator", {
             onPlace({ block }) {
                 try { adoptPlacedRedstone(block); }
                 catch (err) { console.warn(`${TAG} Could not read generator redstone: ${err.message}`); }

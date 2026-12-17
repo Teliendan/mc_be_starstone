@@ -2,14 +2,14 @@
   "format_version": "1.20.10",
   "minecraft:recipe_shaped": {
     "description": {
-      "identifier": "starstone:inner_corner_recipe"
+      "identifier": "tel_starstone:inner_corner_recipe"
     },
     "tags": [
       "crafting_table"
     ],
     "unlock": [
       {
-        "item": "starstone:cable_item"
+        "item": "tel_starstone:cable_item"
       }
     ],
     "pattern": [
@@ -18,11 +18,11 @@
     ],
     "key": {
       "C": {
-        "item": "starstone:cable_item"
+        "item": "tel_starstone:cable_item"
       }
     },
     "result": {
-      "item": "starstone:inner_corner_item",
+      "item": "tel_starstone:inner_corner_item",
       "count": 1
     }
   }

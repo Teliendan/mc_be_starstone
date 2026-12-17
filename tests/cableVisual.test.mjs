@@ -8,7 +8,7 @@ const geometry = JSON.parse(readFileSync('starstone_rp/models/blocks/starstone_c
 const bones = new Map(geometry.bones.map(bone=>[bone.name,bone]));
 const expectedBones = ['center','arm_n','arm_e','arm_s','arm_w'];
 assert.deepEqual([...bones.keys()],expectedBones,'existing art and visibility identifiers are retained');
-assert.equal(geometry.description.identifier,'geometry.starstone_cable');
+assert.equal(geometry.description.identifier,'geometry.tel_starstone.cable');
 const cube = name=>{
     const parts=bones.get(name).cubes;
     assert.equal(parts.length,1,`${name} is one contiguous cuboid`);
@@ -42,9 +42,9 @@ for(const face of ['up','down']) {
     assert.deepEqual(center.uv[face].uv_size,[4,4]);
 }
 for (const uv of Object.values(center.uv)) assert.equal(uv.material_instance,'hub','center has its own symmetric material');
-assert.equal(block.components['minecraft:material_instances'].hub.texture,'starstone:cable_hub_off');
-const powered=block.permutations.find(p=>p.condition==="query.block_state('starstone:powered') == true" && p.components['minecraft:material_instances']);
-assert.equal(powered.components['minecraft:material_instances'].hub.texture,'starstone:cable_hub_on');
+assert.equal(block.components['minecraft:material_instances'].hub.texture,'tel_starstone:cable_hub_off');
+const powered=block.permutations.find(p=>p.condition==="query.block_state('tel_starstone:powered') == true" && p.components['minecraft:material_instances']);
+assert.equal(powered.components['minecraft:material_instances'].hub.texture,'tel_starstone:cable_hub_on');
 
 // Bedrock's block transformation is applied about the center of the cell. With
 // these quarter-turns, X precedes Y, then Z. Verify every arm and its support
@@ -106,9 +106,9 @@ const { fixture } = await import('./runtimeFixture.mjs');
 const { computeCableMask } = await import('../starstone_bp/scripts/cableComponent.js');
 for(const face of FACE_LIST) for(const [index,arm] of ARM_NAMES.entries()) {
     const { put } = fixture();
-    const base=put('starstone:cable',0,10,0,{'minecraft:block_face':face});
+    const base=put('tel_starstone:cable',0,10,0,{'minecraft:block_face':face});
     const [dx,dy,dz]=worldOffset(face,arm);
-    put('starstone:cable',dx,10+dy,dz,{'minecraft:block_face':face});
+    put('tel_starstone:cable',dx,10+dy,dz,{'minecraft:block_face':face});
     const mask=computeCableMask(base);
     assert.equal(mask,1<<index,`${face} neighbor at ${arm} selects the same visual arm`);
     for(const [otherIndex,name] of expectedBones.slice(1).entries()) {

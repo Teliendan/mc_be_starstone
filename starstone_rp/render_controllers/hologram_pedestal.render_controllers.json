@@ -1,7 +1,7 @@
 {
   "format_version": "1.8.0",
   "render_controllers": {
-    "controller.render.starstone.hologram_pedestal": {
+    "controller.render.tel_starstone.hologram_pedestal": {
       "geometry": "Geometry.default",
       "materials": [
         {

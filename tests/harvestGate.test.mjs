@@ -6,7 +6,7 @@ function tool(typeId, tagged = typeId.endsWith('_pickaxe')) {
     return { typeId, hasTag: tag => tagged && tag === 'minecraft:is_pickaxe',
         clone() { return tool(typeId, tagged); }, getComponent() { return undefined; } };
 }
-for (const block of ['starstone:conduit', 'starstone:generator']) {
+for (const block of ['tel_starstone:conduit', 'tel_starstone:generator']) {
     for (const material of ['wooden','stone','copper','golden','iron','diamond','netherite'])
         assert.equal(canCollect(block,tool(`minecraft:${material}_pickaxe`)),true);
     assert.equal(canCollect(block,tool('test:tagged_pick',true)),true);
@@ -15,32 +15,32 @@ for (const block of ['starstone:conduit', 'starstone:generator']) {
     assert.equal(canCollect(block,tool('minecraft:iron_axe')),true);
 }
 for (const material of ['wooden','stone','copper','golden','iron','diamond','netherite'])
-    assert.equal(canCollect('starstone:ore',tool(`minecraft:${material}_pickaxe`)),['iron','diamond','netherite'].includes(material));
-assert.equal(canCollect('starstone:ore',tool('test:tagged_pick',true)),false,'ore tier policy remains exact reviewed IDs');
-assert.equal(canCollect('starstone:ore',undefined),false);
+    assert.equal(canCollect('tel_starstone:ore',tool(`minecraft:${material}_pickaxe`)),['iron','diamond','netherite'].includes(material));
+assert.equal(canCollect('tel_starstone:ore',tool('test:tagged_pick',true)),false,'ore tier policy remains exact reviewed IDs');
+assert.equal(canCollect('tel_starstone:ore',undefined),false);
 
 const removed=[];
 registerHarvestGate(event=>removed.push(event));
 const handler=globalThis.__mcWorldBeforeSubscribers.playerBreakBlock[0];
-function makeEvent(id='starstone:ore', held=undefined, mode='Survival') {
+function makeEvent(id='tel_starstone:ore', held=undefined, mode='Survival') {
     const f=fixture(); const block=f.put(id,2,5,3);
     const player={isValid:true,selectedSlotIndex:0,getGameMode:()=>mode};
     return {f,event:{block,player,itemStack:held,cancel:false}};
 }
 for (const [id,held,mode] of [
-    ['starstone:generator',tool('minecraft:copper_pickaxe'),'Survival'],
-    ['starstone:generator',undefined,'Survival'],
-    ['starstone:generator',tool('minecraft:iron_axe'),'Survival'],
-    ['starstone:generator',tool('test:untagged_pickaxe',false),'Adventure'],
-    ['starstone:conduit',tool('minecraft:wooden_pickaxe'),'Survival'],
-    ['starstone:conduit',undefined,'Survival'],
-    ['starstone:conduit',tool('minecraft:iron_axe'),'Survival'],
-    ['starstone:conduit',tool('test:untagged_pickaxe',false),'Adventure'],
-    ['starstone:ore',tool('minecraft:iron_pickaxe'),'Survival'],
-    ['starstone:ore',tool('minecraft:diamond_pickaxe'),'Survival'],
-    ['starstone:ore',tool('minecraft:netherite_pickaxe'),'Survival'],
-    ['starstone:ore',undefined,'Creative'],
-    ['starstone:ore',undefined,'Spectator'],
+    ['tel_starstone:generator',tool('minecraft:copper_pickaxe'),'Survival'],
+    ['tel_starstone:generator',undefined,'Survival'],
+    ['tel_starstone:generator',tool('minecraft:iron_axe'),'Survival'],
+    ['tel_starstone:generator',tool('test:untagged_pickaxe',false),'Adventure'],
+    ['tel_starstone:conduit',tool('minecraft:wooden_pickaxe'),'Survival'],
+    ['tel_starstone:conduit',undefined,'Survival'],
+    ['tel_starstone:conduit',tool('minecraft:iron_axe'),'Survival'],
+    ['tel_starstone:conduit',tool('test:untagged_pickaxe',false),'Adventure'],
+    ['tel_starstone:ore',tool('minecraft:iron_pickaxe'),'Survival'],
+    ['tel_starstone:ore',tool('minecraft:diamond_pickaxe'),'Survival'],
+    ['tel_starstone:ore',tool('minecraft:netherite_pickaxe'),'Survival'],
+    ['tel_starstone:ore',undefined,'Creative'],
+    ['tel_starstone:ore',undefined,'Spectator'],
     ['minecraft:stone',undefined,'Survival'],
 ]) {
     const {f,event}=makeEvent(id,held,mode); const before=removed.length; handler(event); await drain();
@@ -49,11 +49,11 @@ for (const [id,held,mode] of [
 }
 {
     const {f,event}=makeEvent(); event.cancel=true; handler(event); await drain();
-    assert.equal(f.dim.getBlock(event.block.location).typeId,'starstone:ore','respect prior protection');
+    assert.equal(f.dim.getBlock(event.block.location).typeId,'tel_starstone:ore','respect prior protection');
 }
 for (const held of [undefined,tool('minecraft:iron_axe'),tool('test:tagged_pick',true),
     ...['wooden','stone','copper','golden'].map(material=>tool(`minecraft:${material}_pickaxe`))]) {
-    const id='starstone:ore';
+    const id='tel_starstone:ore';
     const {f,event}=makeEvent(id,held);
     const before=removed.length;
     handler(event); assert.equal(event.cancel,true);
@@ -67,7 +67,7 @@ for (const held of [undefined,tool('minecraft:iron_axe'),tool('test:tagged_pick'
 for (const change of ['type','state','unloaded','disconnect','creative','spectator','placeSame','blast']) {
     const {f,event}=makeEvent(); const before=removed.length; handler(event);
     if (change==='type') f.put('minecraft:diamond_block',2,5,3);
-    if (change==='state') f.put('starstone:ore',2,5,3,{'test:changed':true});
+    if (change==='state') f.put('tel_starstone:ore',2,5,3,{'test:changed':true});
     if (change==='unloaded') f.unloaded.add('2,5,3');
     if (change==='disconnect') event.player.isValid=false;
     if (change==='creative') event.player.getGameMode=()=> 'Creative';

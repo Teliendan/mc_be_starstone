@@ -1,7 +1,7 @@
 """Hardlight Panel sounds: original synthesis of a quiet electric zap (field on) and a collapsing "fzzt" (field off).
 
 Run from the workspace root:  python -I mods/starstone/tools/make_hardlight_sounds.py [--check]
-Writes starstone_rp/sounds/hardlight_panel/on.ogg (zap) and off.ogg (fzzt), mono, 44.1 kHz, peak -6 dBFS.
+Writes starstone_rp/sounds/tel/starstone/hardlight_panel/on.ogg (zap) and off.ogg (fzzt), mono, 44.1 kHz, peak -6 dBFS.
 The intermediate wav files go to temp/starstone-sound-build/ (deleted afterwards). Deterministic: fixed seeds and ffmpeg
 with bitexact flags, so a rerun gives the same bytes. --check rebuilds in scratch and exits 1 if a file on disk differs.
 No sampled audio: everything is oscillators, noise and envelopes below.
@@ -147,7 +147,7 @@ def write_wav(path, signal):
 
 
 WORKSPACE = Path(__file__).resolve().parents[3]
-TARGET = WORKSPACE / "mods" / "starstone" / "starstone_rp" / "sounds" / "hardlight_panel"
+TARGET = WORKSPACE / "mods" / "starstone" / "starstone_rp" / "sounds" / "tel" / "starstone" / "hardlight_panel"
 SCRATCH = WORKSPACE / "temp" / "starstone-sound-build"
 PICKS = {"on": zap, "off": fzzt}
 

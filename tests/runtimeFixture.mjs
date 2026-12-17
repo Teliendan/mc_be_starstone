@@ -23,7 +23,7 @@ export function renderRawMessage(value) {
     if (value.with !== undefined && (!Array.isArray(value.with?.rawtext) || value.with.rawtext.length === 0)) throw new Error('Translation arguments must be a non-empty rawtext container');
     const args=(value.with?.rawtext || []).map(renderRawMessage);
     const template=language.get(value.translate);
-    if (value.translate.startsWith('starstone.message.')) {
+    if (value.translate.startsWith('tel_starstone.message.')) {
         if (/(^|[^%])%[1-9]\d*/.test(template)) throw new Error(`Unsupported bare positional placeholder: ${value.translate}`);
         const count=(template.match(/%s/g)||[]).length;
         if (args.length!==count) throw new Error(`Translation argument count ${args.length} does not match ${count}: ${value.translate}`);
@@ -65,8 +65,8 @@ function permutation(id, states) {
         },
         // Water washes these block types away (flowers, torches): a test sets globalThis.__mcWashable (Set of ids).
         canBeDestroyedByLiquidSpread: () => globalThis.__mcWashable?.has(id) === true,
-        isLiquidBlocking: () => id === 'minecraft:stone' || id === 'starstone:generator' || id === 'starstone:conduit' ||
-            id === 'starstone:conduit_elbow'
+        isLiquidBlocking: () => id === 'minecraft:stone' || id === 'tel_starstone:generator' || id === 'tel_starstone:conduit' ||
+            id === 'tel_starstone:conduit_elbow'
     };
 }
 export function fixture() {
@@ -123,23 +123,23 @@ export function fixture() {
         };
     }
     function put(id,x,y,z,states = {}) {
-        const defaults = id === 'starstone:generator' ? { 'starstone:enabled': true, 'starstone:redstone_powered': false } :
+        const defaults = id === 'tel_starstone:generator' ? { 'tel_starstone:enabled': true, 'tel_starstone:redstone_powered': false } :
             cornerDefaults[id] ? cornerDefaults[id] :
-            id === 'starstone:bridge' ? { 'minecraft:block_face': 'up', 'starstone:powered_ns': false, 'starstone:powered_ew': false } :
-            id === 'starstone:conduit' ? { 'minecraft:facing_direction': 'up', 'starstone:powered': false } :
-            id === 'starstone:conduit_elbow' ? { 'starstone:bend': 'up_south', 'starstone:powered': false } :
-            id === 'starstone:hardlight_panel' ? { 'starstone:facing': 'north', 'starstone:powered': false } :
+            id === 'tel_starstone:bridge' ? { 'minecraft:block_face': 'up', 'tel_starstone:powered_ns': false, 'tel_starstone:powered_ew': false } :
+            id === 'tel_starstone:conduit' ? { 'minecraft:facing_direction': 'up', 'tel_starstone:powered': false } :
+            id === 'tel_starstone:conduit_elbow' ? { 'tel_starstone:bend': 'up_south', 'tel_starstone:powered': false } :
+            id === 'tel_starstone:hardlight_panel' ? { 'tel_starstone:facing': 'north', 'tel_starstone:powered': false } :
             // Timed devices have no block_face: the native facing_direction carries the way the player looked.
-            id === 'starstone:spike_trap' || id === 'starstone:flame_jet' ?
-                { 'minecraft:facing_direction': 'down', 'starstone:setting': 0, 'starstone:powered': false } :
+            id === 'tel_starstone:spike_trap' || id === 'tel_starstone:flame_jet' ?
+                { 'minecraft:facing_direction': 'down', 'tel_starstone:setting': 0, 'tel_starstone:powered': false } :
             // The Hologram Pedestal has neither block_face nor mount: its mount face is fixed (constants.js FIXED_MOUNT_FACE).
-            id === 'starstone:hologram_pedestal' ? { 'starstone:setting': 0, 'starstone:powered': false } :
+            id === 'tel_starstone:hologram_pedestal' ? { 'tel_starstone:setting': 0, 'tel_starstone:powered': false } :
             // Neon letters have no block_face: their 12-value mount carries the face (constants.js mountFaceOf).
-            id.startsWith('starstone:neon_') ? { 'starstone:mount': 'up_north', 'starstone:powered': false,
-                ...(id.endsWith('_dyed') ? { 'starstone:color': 'white' } : {}) } :
-            id === 'starstone:redstone_input' || id === 'starstone:redstone_output' ?
-                { 'minecraft:block_face': 'up', 'starstone:powered': false, 'starstone:star_powered': false, 'starstone:arms_ne': 0, 'starstone:arms_sw': 0 } :
-            { 'minecraft:block_face': 'up', 'starstone:powered': false, 'starstone:connections': 0 };
+            id.startsWith('tel_starstone:neon_') ? { 'tel_starstone:mount': 'up_north', 'tel_starstone:powered': false,
+                ...(id.endsWith('_dyed') ? { 'tel_starstone:color': 'white' } : {}) } :
+            id === 'tel_starstone:redstone_input' || id === 'tel_starstone:redstone_output' ?
+                { 'minecraft:block_face': 'up', 'tel_starstone:powered': false, 'tel_starstone:star_powered': false, 'tel_starstone:arms_ne': 0, 'tel_starstone:arms_sw': 0 } :
+            { 'minecraft:block_face': 'up', 'tel_starstone:powered': false, 'tel_starstone:connections': 0 };
         const block = make(id,x,y,z, { ...defaults, ...states });
         store.set(`${x},${y},${z}`, block);
         return block;

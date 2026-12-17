@@ -1,5 +1,5 @@
 // Durable placement hints only: blocks in the world remain authoritative.
-// Schema: starstone:placement:<URI-encoded dimension>|cx|sectionY|cz stores
+// Schema: tel_starstone:placement:<URI-encoded dimension>|cx|sectionY|cz stores
 // {v:1,p:[localIndex,...]}, sorted and unique. A local index is x+16*z+256*y,
 // with each local coordinate in [0,15]. Negative coordinates use floor division.
 // Each property holds at most one 16x16x16 section: even all 4,096 positions
@@ -8,7 +8,7 @@
 import { world } from "@minecraft/server";
 import { KIND_BY_ID } from "./constants.js";
 
-export const PLACEMENT_PROPERTY_PREFIX = "starstone:placement:";
+export const PLACEMENT_PROPERTY_PREFIX = "tel_starstone:placement:";
 export const PLACEMENT_SCHEMA_VERSION = 1;
 export const PLACEMENT_SECTION_SIZE = 16;
 export const PLACEMENT_MAX_STRING_BYTES = 32767;

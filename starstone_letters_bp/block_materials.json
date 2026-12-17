@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "blocks": {
-    "starstone:neon_a": {
+    "tel_starstone:neon_a": {
       "profile": "redstone_lamp",
       "harvest": "Existing block/item loot; tool effectiveness does not impose a new harvest gate.",
       "property_checks": {
@@ -29,7 +29,7 @@
         }
       }
     },
-    "starstone:neon_a_dyed": {
+    "tel_starstone:neon_a_dyed": {
       "profile": "redstone_lamp",
       "harvest": "Existing block/item loot; tool effectiveness does not impose a new harvest gate.",
       "property_checks": {
@@ -57,7 +57,7 @@
         }
       }
     },
-    "starstone:neon_b": {
+    "tel_starstone:neon_b": {
       "profile": "redstone_lamp",
       "harvest": "Existing block/item loot; tool effectiveness does not impose a new harvest gate.",
       "property_checks": {
@@ -85,7 +85,7 @@
         }
       }
     },
-    "starstone:neon_b_dyed": {
+    "tel_starstone:neon_b_dyed": {
       "profile": "redstone_lamp",
       "harvest": "Existing block/item loot; tool effectiveness does not impose a new harvest gate.",
       "property_checks": {
@@ -113,7 +113,7 @@
         }
       }
     },
-    "starstone:neon_c": {
+    "tel_starstone:neon_c": {
       "profile": "redstone_lamp",
       "harvest": "Existing block/item loot; tool effectiveness does not impose a new harvest gate.",
       "property_checks": {
@@ -141,7 +141,7 @@
         }
       }
     },
-    "starstone:neon_c_dyed": {
+    "tel_starstone:neon_c_dyed": {
       "profile": "redstone_lamp",
       "harvest": "Existing block/item loot; tool effectiveness does not impose a new harvest gate.",
       "property_checks": {
@@ -169,7 +169,7 @@
         }
       }
     },
-    "starstone:neon_d": {
+    "tel_starstone:neon_d": {
       "profile": "redstone_lamp",
       "harvest": "Existing block/item loot; tool effectiveness does not impose a new harvest gate.",
       "property_checks": {
@@ -197,7 +197,7 @@
         }
       }
     },
-    "starstone:neon_d_dyed": {
+    "tel_starstone:neon_d_dyed": {
       "profile": "redstone_lamp",
       "harvest": "Existing block/item loot; tool effectiveness does not impose a new harvest gate.",
       "property_checks": {
@@ -225,7 +225,7 @@
         }
       }
     },
-    "starstone:neon_e": {
+    "tel_starstone:neon_e": {
       "profile": "redstone_lamp",
       "harvest": "Existing block/item loot; tool effectiveness does not impose a new harvest gate.",
       "property_checks": {
@@ -253,7 +253,7 @@
         }
       }
     },
-    "starstone:neon_e_dyed": {
+    "tel_starstone:neon_e_dyed": {
       "profile": "redstone_lamp",
       "harvest": "Existing block/item loot; tool effectiveness does not impose a new harvest gate.",
       "property_checks": {
@@ -281,7 +281,7 @@
         }
       }
     },
-    "starstone:neon_f": {
+    "tel_starstone:neon_f": {
       "profile": "redstone_lamp",
       "harvest": "Existing block/item loot; tool effectiveness does not impose a new harvest gate.",
       "property_checks": {
@@ -309,7 +309,7 @@
         }
       }
     },
-    "starstone:neon_f_dyed": {
+    "tel_starstone:neon_f_dyed": {
       "profile": "redstone_lamp",
       "harvest": "Existing block/item loot; tool effectiveness does not impose a new harvest gate.",
       "property_checks": {
@@ -337,7 +337,7 @@
         }
       }
     },
-    "starstone:neon_g": {
+    "tel_starstone:neon_g": {
       "profile": "redstone_lamp",
       "harvest": "Existing block/item loot; tool effectiveness does not impose a new harvest gate.",
       "property_checks": {
@@ -365,7 +365,7 @@
         }
       }
     },
-    "starstone:neon_g_dyed": {
+    "tel_starstone:neon_g_dyed": {
       "profile": "redstone_lamp",
       "harvest": "Existing block/item loot; tool effectiveness does not impose a new harvest gate.",
       "property_checks": {
@@ -393,7 +393,7 @@
         }
       }
     },
-    "starstone:neon_h": {
+    "tel_starstone:neon_h": {
       "profile": "redstone_lamp",
       "harvest": "Existing block/item loot; tool effectiveness does not impose a new harvest gate.",
       "property_checks": {
@@ -421,7 +421,7 @@
         }
       }
     },
-    "starstone:neon_h_dyed": {
+    "tel_starstone:neon_h_dyed": {
       "profile": "redstone_lamp",
       "harvest": "Existing block/item loot; tool effectiveness does not impose a new harvest gate.",
       "property_checks": {
@@ -449,7 +449,7 @@
         }
       }
     },
-    "starstone:neon_i": {
+    "tel_starstone:neon_i": {
       "profile": "redstone_lamp",
       "harvest": "Existing block/item loot; tool effectiveness does not impose a new harvest gate.",
       "property_checks": {
@@ -477,7 +477,7 @@
         }
       }
     },
-    "starstone:neon_i_dyed": {
+    "tel_starstone:neon_i_dyed": {
       "profile": "redstone_lamp",
       "harvest": "Existing block/item loot; tool effectiveness does not impose a new harvest gate.",
       "property_checks": {
@@ -505,7 +505,7 @@
         }
       }
     },
-    "starstone:neon_j": {
+    "tel_starstone:neon_j": {
       "profile": "redstone_lamp",
       "harvest": "Existing block/item loot; tool effectiveness does not impose a new harvest gate.",
       "property_checks": {
@@ -533,7 +533,7 @@
         }
       }
     },
-    "starstone:neon_j_dyed": {
+    "tel_starstone:neon_j_dyed": {
       "profile": "redstone_lamp",
       "harvest": "Existing block/item loot; tool effectiveness does not impose a new harvest gate.",
       "property_checks": {
@@ -561,7 +561,7 @@
         }
       }
     },
-    "starstone:neon_k": {
+    "tel_starstone:neon_k": {
       "profile": "redstone_lamp",
       "harvest": "Existing block/item loot; tool effectiveness does not impose a new harvest gate.",
       "property_checks": {
@@ -589,7 +589,7 @@
         }
       }
     },
-    "starstone:neon_k_dyed": {
+    "tel_starstone:neon_k_dyed": {
       "profile": "redstone_lamp",
       "harvest": "Existing block/item loot; tool effectiveness does not impose a new harvest gate.",
       "property_checks": {
@@ -617,7 +617,7 @@
         }
       }
     },
-    "starstone:neon_l": {
+    "tel_starstone:neon_l": {
       "profile": "redstone_lamp",
       "harvest": "Existing block/item loot; tool effectiveness does not impose a new harvest gate.",
       "property_checks": {
@@ -645,7 +645,7 @@
         }
       }
     },
-    "starstone:neon_l_dyed": {
+    "tel_starstone:neon_l_dyed": {
       "profile": "redstone_lamp",
       "harvest": "Existing block/item loot; tool effectiveness does not impose a new harvest gate.",
       "property_checks": {
@@ -673,7 +673,7 @@
         }
       }
     },
-    "starstone:neon_m": {
+    "tel_starstone:neon_m": {
       "profile": "redstone_lamp",
       "harvest": "Existing block/item loot; tool effectiveness does not impose a new harvest gate.",
       "property_checks": {
@@ -701,7 +701,7 @@
         }
       }
     },
-    "starstone:neon_m_dyed": {
+    "tel_starstone:neon_m_dyed": {
       "profile": "redstone_lamp",
       "harvest": "Existing block/item loot; tool effectiveness does not impose a new harvest gate.",
       "property_checks": {
@@ -729,7 +729,7 @@
         }
       }
     },
-    "starstone:neon_n": {
+    "tel_starstone:neon_n": {
       "profile": "redstone_lamp",
       "harvest": "Existing block/item loot; tool effectiveness does not impose a new harvest gate.",
       "property_checks": {
@@ -757,7 +757,7 @@
         }
       }
     },
-    "starstone:neon_n_dyed": {
+    "tel_starstone:neon_n_dyed": {
       "profile": "redstone_lamp",
       "harvest": "Existing block/item loot; tool effectiveness does not impose a new harvest gate.",
       "property_checks": {
@@ -785,7 +785,7 @@
         }
       }
     },
-    "starstone:neon_o": {
+    "tel_starstone:neon_o": {
       "profile": "redstone_lamp",
       "harvest": "Existing block/item loot; tool effectiveness does not impose a new harvest gate.",
       "property_checks": {
@@ -813,7 +813,7 @@
         }
       }
     },
-    "starstone:neon_o_dyed": {
+    "tel_starstone:neon_o_dyed": {
       "profile": "redstone_lamp",
       "harvest": "Existing block/item loot; tool effectiveness does not impose a new harvest gate.",
       "property_checks": {
@@ -841,7 +841,7 @@
         }
       }
     },
-    "starstone:neon_p": {
+    "tel_starstone:neon_p": {
       "profile": "redstone_lamp",
       "harvest": "Existing block/item loot; tool effectiveness does not impose a new harvest gate.",
       "property_checks": {
@@ -869,7 +869,7 @@
         }
       }
     },
-    "starstone:neon_p_dyed": {
+    "tel_starstone:neon_p_dyed": {
       "profile": "redstone_lamp",
       "harvest": "Existing block/item loot; tool effectiveness does not impose a new harvest gate.",
       "property_checks": {
@@ -897,7 +897,7 @@
         }
       }
     },
-    "starstone:neon_q": {
+    "tel_starstone:neon_q": {
       "profile": "redstone_lamp",
       "harvest": "Existing block/item loot; tool effectiveness does not impose a new harvest gate.",
       "property_checks": {
@@ -925,7 +925,7 @@
         }
       }
     },
-    "starstone:neon_q_dyed": {
+    "tel_starstone:neon_q_dyed": {
       "profile": "redstone_lamp",
       "harvest": "Existing block/item loot; tool effectiveness does not impose a new harvest gate.",
       "property_checks": {
@@ -953,7 +953,7 @@
         }
       }
     },
-    "starstone:neon_r": {
+    "tel_starstone:neon_r": {
       "profile": "redstone_lamp",
       "harvest": "Existing block/item loot; tool effectiveness does not impose a new harvest gate.",
       "property_checks": {
@@ -981,7 +981,7 @@
         }
       }
     },
-    "starstone:neon_r_dyed": {
+    "tel_starstone:neon_r_dyed": {
       "profile": "redstone_lamp",
       "harvest": "Existing block/item loot; tool effectiveness does not impose a new harvest gate.",
       "property_checks": {
@@ -1009,7 +1009,7 @@
         }
       }
     },
-    "starstone:neon_s": {
+    "tel_starstone:neon_s": {
       "profile": "redstone_lamp",
       "harvest": "Existing block/item loot; tool effectiveness does not impose a new harvest gate.",
       "property_checks": {
@@ -1037,7 +1037,7 @@
         }
       }
     },
-    "starstone:neon_s_dyed": {
+    "tel_starstone:neon_s_dyed": {
       "profile": "redstone_lamp",
       "harvest": "Existing block/item loot; tool effectiveness does not impose a new harvest gate.",
       "property_checks": {
@@ -1065,7 +1065,7 @@
         }
       }
     },
-    "starstone:neon_t": {
+    "tel_starstone:neon_t": {
       "profile": "redstone_lamp",
       "harvest": "Existing block/item loot; tool effectiveness does not impose a new harvest gate.",
       "property_checks": {
@@ -1093,7 +1093,7 @@
         }
       }
     },
-    "starstone:neon_t_dyed": {
+    "tel_starstone:neon_t_dyed": {
       "profile": "redstone_lamp",
       "harvest": "Existing block/item loot; tool effectiveness does not impose a new harvest gate.",
       "property_checks": {
@@ -1121,7 +1121,7 @@
         }
       }
     },
-    "starstone:neon_u": {
+    "tel_starstone:neon_u": {
       "profile": "redstone_lamp",
       "harvest": "Existing block/item loot; tool effectiveness does not impose a new harvest gate.",
       "property_checks": {
@@ -1149,7 +1149,7 @@
         }
       }
     },
-    "starstone:neon_u_dyed": {
+    "tel_starstone:neon_u_dyed": {
       "profile": "redstone_lamp",
       "harvest": "Existing block/item loot; tool effectiveness does not impose a new harvest gate.",
       "property_checks": {
@@ -1177,7 +1177,7 @@
         }
       }
     },
-    "starstone:neon_v": {
+    "tel_starstone:neon_v": {
       "profile": "redstone_lamp",
       "harvest": "Existing block/item loot; tool effectiveness does not impose a new harvest gate.",
       "property_checks": {
@@ -1205,7 +1205,7 @@
         }
       }
     },
-    "starstone:neon_v_dyed": {
+    "tel_starstone:neon_v_dyed": {
       "profile": "redstone_lamp",
       "harvest": "Existing block/item loot; tool effectiveness does not impose a new harvest gate.",
       "property_checks": {
@@ -1233,7 +1233,7 @@
         }
       }
     },
-    "starstone:neon_w": {
+    "tel_starstone:neon_w": {
       "profile": "redstone_lamp",
       "harvest": "Existing block/item loot; tool effectiveness does not impose a new harvest gate.",
       "property_checks": {
@@ -1261,7 +1261,7 @@
         }
       }
     },
-    "starstone:neon_w_dyed": {
+    "tel_starstone:neon_w_dyed": {
       "profile": "redstone_lamp",
       "harvest": "Existing block/item loot; tool effectiveness does not impose a new harvest gate.",
       "property_checks": {
@@ -1289,7 +1289,7 @@
         }
       }
     },
-    "starstone:neon_x": {
+    "tel_starstone:neon_x": {
       "profile": "redstone_lamp",
       "harvest": "Existing block/item loot; tool effectiveness does not impose a new harvest gate.",
       "property_checks": {
@@ -1317,7 +1317,7 @@
         }
       }
     },
-    "starstone:neon_x_dyed": {
+    "tel_starstone:neon_x_dyed": {
       "profile": "redstone_lamp",
       "harvest": "Existing block/item loot; tool effectiveness does not impose a new harvest gate.",
       "property_checks": {
@@ -1345,7 +1345,7 @@
         }
       }
     },
-    "starstone:neon_y": {
+    "tel_starstone:neon_y": {
       "profile": "redstone_lamp",
       "harvest": "Existing block/item loot; tool effectiveness does not impose a new harvest gate.",
       "property_checks": {
@@ -1373,7 +1373,7 @@
         }
       }
     },
-    "starstone:neon_y_dyed": {
+    "tel_starstone:neon_y_dyed": {
       "profile": "redstone_lamp",
       "harvest": "Existing block/item loot; tool effectiveness does not impose a new harvest gate.",
       "property_checks": {
@@ -1401,7 +1401,7 @@
         }
       }
     },
-    "starstone:neon_z": {
+    "tel_starstone:neon_z": {
       "profile": "redstone_lamp",
       "harvest": "Existing block/item loot; tool effectiveness does not impose a new harvest gate.",
       "property_checks": {
@@ -1429,7 +1429,7 @@
         }
       }
     },
-    "starstone:neon_z_dyed": {
+    "tel_starstone:neon_z_dyed": {
       "profile": "redstone_lamp",
       "harvest": "Existing block/item loot; tool effectiveness does not impose a new harvest gate.",
       "property_checks": {
@@ -1457,7 +1457,7 @@
         }
       }
     },
-    "starstone:neon_0": {
+    "tel_starstone:neon_0": {
       "profile": "redstone_lamp",
       "harvest": "Existing block/item loot; tool effectiveness does not impose a new harvest gate.",
       "property_checks": {
@@ -1485,7 +1485,7 @@
         }
       }
     },
-    "starstone:neon_0_dyed": {
+    "tel_starstone:neon_0_dyed": {
       "profile": "redstone_lamp",
       "harvest": "Existing block/item loot; tool effectiveness does not impose a new harvest gate.",
       "property_checks": {
@@ -1513,7 +1513,7 @@
         }
       }
     },
-    "starstone:neon_1": {
+    "tel_starstone:neon_1": {
       "profile": "redstone_lamp",
       "harvest": "Existing block/item loot; tool effectiveness does not impose a new harvest gate.",
       "property_checks": {
@@ -1541,7 +1541,7 @@
         }
       }
     },
-    "starstone:neon_1_dyed": {
+    "tel_starstone:neon_1_dyed": {
       "profile": "redstone_lamp",
       "harvest": "Existing block/item loot; tool effectiveness does not impose a new harvest gate.",
       "property_checks": {
@@ -1569,7 +1569,7 @@
         }
       }
     },
-    "starstone:neon_2": {
+    "tel_starstone:neon_2": {
       "profile": "redstone_lamp",
       "harvest": "Existing block/item loot; tool effectiveness does not impose a new harvest gate.",
       "property_checks": {
@@ -1597,7 +1597,7 @@
         }
       }
     },
-    "starstone:neon_2_dyed": {
+    "tel_starstone:neon_2_dyed": {
       "profile": "redstone_lamp",
       "harvest": "Existing block/item loot; tool effectiveness does not impose a new harvest gate.",
       "property_checks": {
@@ -1625,7 +1625,7 @@
         }
       }
     },
-    "starstone:neon_3": {
+    "tel_starstone:neon_3": {
       "profile": "redstone_lamp",
       "harvest": "Existing block/item loot; tool effectiveness does not impose a new harvest gate.",
       "property_checks": {
@@ -1653,7 +1653,7 @@
         }
       }
     },
-    "starstone:neon_3_dyed": {
+    "tel_starstone:neon_3_dyed": {
       "profile": "redstone_lamp",
       "harvest": "Existing block/item loot; tool effectiveness does not impose a new harvest gate.",
       "property_checks": {
@@ -1681,7 +1681,7 @@
         }
       }
     },
-    "starstone:neon_4": {
+    "tel_starstone:neon_4": {
       "profile": "redstone_lamp",
       "harvest": "Existing block/item loot; tool effectiveness does not impose a new harvest gate.",
       "property_checks": {
@@ -1709,7 +1709,7 @@
         }
       }
     },
-    "starstone:neon_4_dyed": {
+    "tel_starstone:neon_4_dyed": {
       "profile": "redstone_lamp",
       "harvest": "Existing block/item loot; tool effectiveness does not impose a new harvest gate.",
       "property_checks": {
@@ -1737,7 +1737,7 @@
         }
       }
     },
-    "starstone:neon_5": {
+    "tel_starstone:neon_5": {
       "profile": "redstone_lamp",
       "harvest": "Existing block/item loot; tool effectiveness does not impose a new harvest gate.",
       "property_checks": {
@@ -1765,7 +1765,7 @@
         }
       }
     },
-    "starstone:neon_5_dyed": {
+    "tel_starstone:neon_5_dyed": {
       "profile": "redstone_lamp",
       "harvest": "Existing block/item loot; tool effectiveness does not impose a new harvest gate.",
       "property_checks": {
@@ -1793,7 +1793,7 @@
         }
       }
     },
-    "starstone:neon_6": {
+    "tel_starstone:neon_6": {
       "profile": "redstone_lamp",
       "harvest": "Existing block/item loot; tool effectiveness does not impose a new harvest gate.",
       "property_checks": {
@@ -1821,7 +1821,7 @@
         }
       }
     },
-    "starstone:neon_6_dyed": {
+    "tel_starstone:neon_6_dyed": {
       "profile": "redstone_lamp",
       "harvest": "Existing block/item loot; tool effectiveness does not impose a new harvest gate.",
       "property_checks": {
@@ -1849,7 +1849,7 @@
         }
       }
     },
-    "starstone:neon_7": {
+    "tel_starstone:neon_7": {
       "profile": "redstone_lamp",
       "harvest": "Existing block/item loot; tool effectiveness does not impose a new harvest gate.",
       "property_checks": {
@@ -1877,7 +1877,7 @@
         }
       }
     },
-    "starstone:neon_7_dyed": {
+    "tel_starstone:neon_7_dyed": {
       "profile": "redstone_lamp",
       "harvest": "Existing block/item loot; tool effectiveness does not impose a new harvest gate.",
       "property_checks": {
@@ -1905,7 +1905,7 @@
         }
       }
     },
-    "starstone:neon_8": {
+    "tel_starstone:neon_8": {
       "profile": "redstone_lamp",
       "harvest": "Existing block/item loot; tool effectiveness does not impose a new harvest gate.",
       "property_checks": {
@@ -1933,7 +1933,7 @@
         }
       }
     },
-    "starstone:neon_8_dyed": {
+    "tel_starstone:neon_8_dyed": {
       "profile": "redstone_lamp",
       "harvest": "Existing block/item loot; tool effectiveness does not impose a new harvest gate.",
       "property_checks": {
@@ -1961,7 +1961,7 @@
         }
       }
     },
-    "starstone:neon_9": {
+    "tel_starstone:neon_9": {
       "profile": "redstone_lamp",
       "harvest": "Existing block/item loot; tool effectiveness does not impose a new harvest gate.",
       "property_checks": {
@@ -1989,7 +1989,7 @@
         }
       }
     },
-    "starstone:neon_9_dyed": {
+    "tel_starstone:neon_9_dyed": {
       "profile": "redstone_lamp",
       "harvest": "Existing block/item loot; tool effectiveness does not impose a new harvest gate.",
       "property_checks": {
@@ -2017,7 +2017,7 @@
         }
       }
     },
-    "starstone:neon_colon": {
+    "tel_starstone:neon_colon": {
       "profile": "redstone_lamp",
       "harvest": "Existing block/item loot; tool effectiveness does not impose a new harvest gate.",
       "property_checks": {
@@ -2045,7 +2045,7 @@
         }
       }
     },
-    "starstone:neon_colon_dyed": {
+    "tel_starstone:neon_colon_dyed": {
       "profile": "redstone_lamp",
       "harvest": "Existing block/item loot; tool effectiveness does not impose a new harvest gate.",
       "property_checks": {
@@ -2073,7 +2073,7 @@
         }
       }
     },
-    "starstone:neon_exclamation": {
+    "tel_starstone:neon_exclamation": {
       "profile": "redstone_lamp",
       "harvest": "Existing block/item loot; tool effectiveness does not impose a new harvest gate.",
       "property_checks": {
@@ -2101,7 +2101,7 @@
         }
       }
     },
-    "starstone:neon_exclamation_dyed": {
+    "tel_starstone:neon_exclamation_dyed": {
       "profile": "redstone_lamp",
       "harvest": "Existing block/item loot; tool effectiveness does not impose a new harvest gate.",
       "property_checks": {
@@ -2129,7 +2129,7 @@
         }
       }
     },
-    "starstone:neon_question": {
+    "tel_starstone:neon_question": {
       "profile": "redstone_lamp",
       "harvest": "Existing block/item loot; tool effectiveness does not impose a new harvest gate.",
       "property_checks": {
@@ -2157,7 +2157,7 @@
         }
       }
     },
-    "starstone:neon_question_dyed": {
+    "tel_starstone:neon_question_dyed": {
       "profile": "redstone_lamp",
       "harvest": "Existing block/item loot; tool effectiveness does not impose a new harvest gate.",
       "property_checks": {
@@ -2185,7 +2185,7 @@
         }
       }
     },
-    "starstone:neon_plus": {
+    "tel_starstone:neon_plus": {
       "profile": "redstone_lamp",
       "harvest": "Existing block/item loot; tool effectiveness does not impose a new harvest gate.",
       "property_checks": {
@@ -2213,7 +2213,7 @@
         }
       }
     },
-    "starstone:neon_plus_dyed": {
+    "tel_starstone:neon_plus_dyed": {
       "profile": "redstone_lamp",
       "harvest": "Existing block/item loot; tool effectiveness does not impose a new harvest gate.",
       "property_checks": {
@@ -2241,7 +2241,7 @@
         }
       }
     },
-    "starstone:neon_hyphen": {
+    "tel_starstone:neon_hyphen": {
       "profile": "redstone_lamp",
       "harvest": "Existing block/item loot; tool effectiveness does not impose a new harvest gate.",
       "property_checks": {
@@ -2269,7 +2269,7 @@
         }
       }
     },
-    "starstone:neon_hyphen_dyed": {
+    "tel_starstone:neon_hyphen_dyed": {
       "profile": "redstone_lamp",
       "harvest": "Existing block/item loot; tool effectiveness does not impose a new harvest gate.",
       "property_checks": {
@@ -2297,7 +2297,7 @@
         }
       }
     },
-    "starstone:neon_period": {
+    "tel_starstone:neon_period": {
       "profile": "redstone_lamp",
       "harvest": "Existing block/item loot; tool effectiveness does not impose a new harvest gate.",
       "property_checks": {
@@ -2325,7 +2325,7 @@
         }
       }
     },
-    "starstone:neon_period_dyed": {
+    "tel_starstone:neon_period_dyed": {
       "profile": "redstone_lamp",
       "harvest": "Existing block/item loot; tool effectiveness does not impose a new harvest gate.",
       "property_checks": {
@@ -2353,7 +2353,7 @@
         }
       }
     },
-    "starstone:neon_apostrophe": {
+    "tel_starstone:neon_apostrophe": {
       "profile": "redstone_lamp",
       "harvest": "Existing block/item loot; tool effectiveness does not impose a new harvest gate.",
       "property_checks": {
@@ -2381,7 +2381,7 @@
         }
       }
     },
-    "starstone:neon_apostrophe_dyed": {
+    "tel_starstone:neon_apostrophe_dyed": {
       "profile": "redstone_lamp",
       "harvest": "Existing block/item loot; tool effectiveness does not impose a new harvest gate.",
       "property_checks": {
@@ -2409,7 +2409,7 @@
         }
       }
     },
-    "starstone:neon_at": {
+    "tel_starstone:neon_at": {
       "profile": "redstone_lamp",
       "harvest": "Existing block/item loot; tool effectiveness does not impose a new harvest gate.",
       "property_checks": {
@@ -2437,7 +2437,7 @@
         }
       }
     },
-    "starstone:neon_at_dyed": {
+    "tel_starstone:neon_at_dyed": {
       "profile": "redstone_lamp",
       "harvest": "Existing block/item loot; tool effectiveness does not impose a new harvest gate.",
       "property_checks": {

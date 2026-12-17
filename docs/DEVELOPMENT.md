@@ -5,7 +5,7 @@ docs: [README.md](README.md). Open checks and known issues: [TODO.md](TODO.md).
 
 | | |
 |---|---|
-| Packs | `starstone_bp/` (JSON + Script API in `scripts/`) and `starstone_rp/`, namespace `starstone:`. Optional `starstone_letters_bp/` (neon letters: data only, depends on `starstone_bp`, art in the shared `starstone_rp`) |
+| Packs | `starstone_bp/` (JSON + Script API in `scripts/`) and `starstone_rp/`, namespace `tel_starstone:` (was `starstone:` up to 0.7.0; saved worlds: workspace `tools/migrate_world.py`). Optional `starstone_letters_bp/` (neon letters: data only, depends on `starstone_bp`, art in the shared `starstone_rp`) |
 | Script API | `@minecraft/server` 2.12.0, min engine 1.26.70 (`starstone_bp/manifest.json`) |
 | Redstone input | native `onRedstoneUpdate` callbacks, not polling ([ADAPTER-API.md](ADAPTER-API.md)) |
 | Build | `.\mods package starstone` from the workspace; `.\mods deploy starstone` |
@@ -29,13 +29,13 @@ docs: [README.md](README.md). Open checks and known issues: [TODO.md](TODO.md).
 
 From the workspace root: `.\mods verify starstone` (shared verifier + every regression suite; `--suite <name>`, list with
 `.\mods suites starstone`; suite map in [VERIFICATION.md](VERIFICATION.md)), `.\mods deploy starstone`, `.\mods brief starstone`,
-`.\mods regen starstone`. Offline stress: `node tests/stress.mjs`. In game: `/scriptevent starstone:diagnose`,
+`.\mods regen starstone`. Offline stress: `node tests/stress.mjs`. In game: `/scriptevent tel_starstone:diagnose`,
 `diagnose chunk <x> <z> <y>`, `rebuild_nearby` ([DESIGN.md](DESIGN.md)).
 
 ## In-game test worlds
 
-Use a disposable creative world with the packs; give a cable with `/give @s starstone:cable_item` (other blocks use their
-IDs); run `/scriptevent starstone:diagnose` at each checkpoint; check the Content Log. Do not use a survival world. Creative
+Use a disposable creative world with the packs; give a cable with `/give @s tel_starstone:cable_item` (other blocks use their
+IDs); run `/scriptevent tel_starstone:diagnose` at each checkpoint; check the Content Log. Do not use a survival world. Creative
 mining drops nothing: switch to Survival for drop checks. Worldgen needs a new world.
 
 ## Test fixture notes

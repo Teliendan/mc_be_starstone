@@ -439,14 +439,14 @@ const { findReciprocalLane } = await import("../starstone_bp/scripts/networkGrap
   console.log("descriptor: descriptorForBlock never embeds the Block object");
   const standIn = {
       isValid: true,
-      type: { id: "starstone:cable" },
+      type: { id: "tel_starstone:cable" },
       location: { x: 1, y: 2, z: 3 },
       dimension: { isChunkLoaded: () => true, getBlock: () => undefined },
       permutation: {
           getState: (name) => ({
               "minecraft:block_face": "up",
-              "starstone:connections": 3,
-              "starstone:powered": true
+              "tel_starstone:connections": 3,
+              "tel_starstone:powered": true
           }[name])
       }
   };
@@ -457,20 +457,20 @@ const { findReciprocalLane } = await import("../starstone_bp/scripts/networkGrap
   console.log("descriptor: a matching conduit support adds the back contact");
   const withConduit = {
       isValid: true,
-      type: { id: "starstone:lamp" },
+      type: { id: "tel_starstone:lamp" },
       location: { x: 1, y: 2, z: 3 },
       dimension: {
           isChunkLoaded: () => true,
           getBlock: () => ({
               isValid: true,
-              type: { id: "starstone:conduit" },
+              type: { id: "tel_starstone:conduit" },
               permutation: { getState: (name) => ("minecraft:facing_direction" === name ? "up" : undefined) }
           })
       },
       permutation: {
           getState: (name) => ({
               "minecraft:block_face": "up",
-              "starstone:powered": true
+              "tel_starstone:powered": true
           }[name])
       }
   };
@@ -479,20 +479,20 @@ const { findReciprocalLane } = await import("../starstone_bp/scripts/networkGrap
 
   const withoutConduit = {
       isValid: true,
-      type: { id: "starstone:lamp" },
+      type: { id: "tel_starstone:lamp" },
       location: { x: 1, y: 2, z: 3 },
       dimension: {
           isChunkLoaded: () => true,
           getBlock: () => ({
               isValid: true,
-              type: { id: "starstone:conduit" },
+              type: { id: "tel_starstone:conduit" },
               permutation: { getState: (name) => ("minecraft:facing_direction" === name ? "east" : undefined) }
           })
       },
       permutation: {
           getState: (name) => ({
               "minecraft:block_face": "up",
-              "starstone:powered": true
+              "tel_starstone:powered": true
           }[name])
       }
   };
@@ -528,10 +528,10 @@ const { findReciprocalLane } = await import("../starstone_bp/scripts/networkGrap
   console.log("descriptor: descriptorForBlock reports the enabled generator as a six-contact source");
   const genStandIn = {
       isValid: true,
-      type: { id: "starstone:generator" },
+      type: { id: "tel_starstone:generator" },
       location: { x: 0, y: 0, z: 0 },
       dimension: { isChunkLoaded: () => true, getBlock: () => undefined },
-      permutation: { getState: (name) => ("starstone:enabled" === name ? true : undefined) }
+      permutation: { getState: (name) => ("tel_starstone:enabled" === name ? true : undefined) }
   };
   const genBlockDesc = descriptorForBlock(genStandIn);
   assert.equal(genBlockDesc.kind, "source", "the generator block descriptor is a source");
@@ -542,14 +542,14 @@ const { findReciprocalLane } = await import("../starstone_bp/scripts/networkGrap
   console.log("descriptor: a cable backed by a generator support gains a reciprocal back contact");
   const genBlock = {
       isValid: true,
-      type: { id: "starstone:generator" },
+      type: { id: "tel_starstone:generator" },
       location: { x: 0, y: 0, z: 0 },
       dimension: { isChunkLoaded: () => true, getBlock: () => genBlock },
       permutation: { getState: () => undefined }
   };
   const backedCableStandIn = {
       isValid: true,
-      type: { id: "starstone:cable" },
+      type: { id: "tel_starstone:cable" },
       location: { x: 0, y: 0, z: 0 },
       dimension: { isChunkLoaded: () => true, getBlock: () => genBlock },
       permutation: { getState: (name) => ("minecraft:block_face" === name ? "up" : undefined) }

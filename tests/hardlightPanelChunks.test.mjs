@@ -101,18 +101,18 @@ function world() {
     return f;
 }
 controller.registerChunkController();
-const on = b => Boolean(b.permutation.getState('starstone:powered'));
+const on = b => Boolean(b.permutation.getState('tel_starstone:powered'));
 const rf = (f, x, y = 0, z = 0) => `${f.dim.id}|${x}|${y}|${z}#main`;
-const panelAt = (f, x, z = 0) => f.put(P, x, 0, z, { 'starstone:facing': 'north', 'starstone:powered': false });
-const wire = (f, x) => { f.put('minecraft:stone', x, -1, 0); return f.put('starstone:cable', x, 0, 0); };
+const panelAt = (f, x, z = 0) => f.put(P, x, 0, z, { 'tel_starstone:facing': 'north', 'tel_starstone:powered': false });
+const wire = (f, x) => { f.put('minecraft:stone', x, -1, 0); return f.put('tel_starstone:cable', x, 0, 0); };
 async function place(...blocks) { for (const b of blocks) cable.schedulePlaced(b); cable.flushPending(); await drain(); }
 async function toggle(f, gen, enabled) {
-    gen.setPermutation(gen.permutation.withState('starstone:enabled', enabled));
+    gen.setPermutation(gen.permutation.withState('tel_starstone:enabled', enabled));
     reactToGeneratorToggle(f.dim, gen.location.x, gen.location.y, gen.location.z);
     await drain();
 }
 async function wall(f, enabled = true) {
-    const gen = f.put('starstone:generator', 0, 0, 0, { 'starstone:enabled': enabled });
+    const gen = f.put('tel_starstone:generator', 0, 0, 0, { 'tel_starstone:enabled': enabled });
     const feeder = [wire(f, 1), wire(f, 2)];
     const panels = [];
     for (let x = 3; x < 21; x++) panels.push(panelAt(f, x));
@@ -167,7 +167,7 @@ async function wall(f, enabled = true) {
     assert.ok(panels.every(on));
     assert.deepEqual(f.dim.sounds, [], 'a matching wall is silent after a reload');
     runtime.clearNetworks();
-    for (const p of panels) p.setPermutation(p.permutation.withState('starstone:powered', false)); // blocks as the save left them
+    for (const p of panels) p.setPermutation(p.permutation.withState('tel_starstone:powered', false)); // blocks as the save left them
     controller.queueChunkRebuild(f.dim, 0, 0); controller.queueChunkRebuild(f.dim, 1, 0); await drain();
     assert.ok(panels.every(on), 'the saved state is applied when the chunks come back');
     assert.ok(f.dim.sounds.length <= 1, 'at most one sound for the group');
@@ -188,7 +188,7 @@ async function wall(f, enabled = true) {
 // 4. A feeder in another chunk: the wall lies in chunk 1, its only feeder in chunk 0; a fresh session still follows.
 {
     const f = world();
-    const gen = f.put('starstone:generator', 12, 0, 0);
+    const gen = f.put('tel_starstone:generator', 12, 0, 0);
     const feeder = [wire(f, 13), wire(f, 14), wire(f, 15)];
     const panels = [16, 17, 18].map(x => panelAt(f, x));
     await place(gen, ...feeder, ...panels);

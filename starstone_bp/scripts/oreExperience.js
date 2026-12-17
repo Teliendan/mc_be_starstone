@@ -1,6 +1,6 @@
 import { world } from '@minecraft/server';
 
-const ORE = 'starstone:ore';
+const ORE = 'tel_starstone:ore';
 
 // One native orb per entry, so the total keeps vanilla-like denominations.
 const ORBS = { 1: [1], 2: [1, 1], 3: [3], 4: [3, 1], 5: [3, 1, 1] };

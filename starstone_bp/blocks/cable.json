@@ -2,7 +2,7 @@
   "format_version": "1.26.70",
   "minecraft:block": {
     "description": {
-      "identifier": "starstone:cable",
+      "identifier": "tel_starstone:cable",
       "menu_category": {
         "category": "none"
       },
@@ -14,7 +14,7 @@
         }
       },
       "states": {
-        "starstone:connections": [
+        "tel_starstone:connections": [
           0,
           1,
           2,
@@ -32,7 +32,7 @@
           14,
           15
         ],
-        "starstone:powered": [
+        "tel_starstone:powered": [
           false,
           true
         ]
@@ -59,7 +59,7 @@
           "all"
         ]
       },
-      "starstone:piston_support": {},
+      "tel_starstone:piston_support": {},
       "minecraft:light_dampening": 0,
       "minecraft:selection_box": {
         "origin": [
@@ -77,32 +77,32 @@
       "minecraft:destructible_by_mining": {
         "base_time_to_destroy": 0
       },
-      "minecraft:loot": "loot_tables/blocks/cable.json",
+      "minecraft:loot": "loot_tables/tel/starstone/blocks/cable.json",
       "minecraft:geometry": {
-        "identifier": "geometry.starstone_cable",
+        "identifier": "geometry.tel_starstone.cable",
         "bone_visibility": {
           "center": true,
-          "arm_n": "query.block_state('starstone:connections') == 1 || query.block_state('starstone:connections') == 3 || query.block_state('starstone:connections') == 5 || query.block_state('starstone:connections') == 7 || query.block_state('starstone:connections') == 9 || query.block_state('starstone:connections') == 11 || query.block_state('starstone:connections') == 13 || query.block_state('starstone:connections') == 15",
-          "arm_e": "query.block_state('starstone:connections') == 2 || query.block_state('starstone:connections') == 3 || query.block_state('starstone:connections') == 6 || query.block_state('starstone:connections') == 7 || query.block_state('starstone:connections') == 10 || query.block_state('starstone:connections') == 11 || query.block_state('starstone:connections') == 14 || query.block_state('starstone:connections') == 15",
-          "arm_s": "query.block_state('starstone:connections') == 4 || query.block_state('starstone:connections') == 5 || query.block_state('starstone:connections') == 6 || query.block_state('starstone:connections') == 7 || query.block_state('starstone:connections') == 12 || query.block_state('starstone:connections') == 13 || query.block_state('starstone:connections') == 14 || query.block_state('starstone:connections') == 15",
-          "arm_w": "query.block_state('starstone:connections') == 8 || query.block_state('starstone:connections') == 9 || query.block_state('starstone:connections') == 10 || query.block_state('starstone:connections') == 11 || query.block_state('starstone:connections') == 12 || query.block_state('starstone:connections') == 13 || query.block_state('starstone:connections') == 14 || query.block_state('starstone:connections') == 15"
+          "arm_n": "query.block_state('tel_starstone:connections') == 1 || query.block_state('tel_starstone:connections') == 3 || query.block_state('tel_starstone:connections') == 5 || query.block_state('tel_starstone:connections') == 7 || query.block_state('tel_starstone:connections') == 9 || query.block_state('tel_starstone:connections') == 11 || query.block_state('tel_starstone:connections') == 13 || query.block_state('tel_starstone:connections') == 15",
+          "arm_e": "query.block_state('tel_starstone:connections') == 2 || query.block_state('tel_starstone:connections') == 3 || query.block_state('tel_starstone:connections') == 6 || query.block_state('tel_starstone:connections') == 7 || query.block_state('tel_starstone:connections') == 10 || query.block_state('tel_starstone:connections') == 11 || query.block_state('tel_starstone:connections') == 14 || query.block_state('tel_starstone:connections') == 15",
+          "arm_s": "query.block_state('tel_starstone:connections') == 4 || query.block_state('tel_starstone:connections') == 5 || query.block_state('tel_starstone:connections') == 6 || query.block_state('tel_starstone:connections') == 7 || query.block_state('tel_starstone:connections') == 12 || query.block_state('tel_starstone:connections') == 13 || query.block_state('tel_starstone:connections') == 14 || query.block_state('tel_starstone:connections') == 15",
+          "arm_w": "query.block_state('tel_starstone:connections') == 8 || query.block_state('tel_starstone:connections') == 9 || query.block_state('tel_starstone:connections') == 10 || query.block_state('tel_starstone:connections') == 11 || query.block_state('tel_starstone:connections') == 12 || query.block_state('tel_starstone:connections') == 13 || query.block_state('tel_starstone:connections') == 14 || query.block_state('tel_starstone:connections') == 15"
         }
       },
       "minecraft:material_instances": {
         "*": {
-          "texture": "starstone:cable_arm_off",
+          "texture": "tel_starstone:cable_arm_off",
           "render_method": "alpha_test",
           "face_dimming": false,
           "ambient_occlusion": 0.0
         },
         "hub": {
-          "texture": "starstone:cable_hub_off",
+          "texture": "tel_starstone:cable_hub_off",
           "render_method": "alpha_test",
           "face_dimming": false,
           "ambient_occlusion": 0.0
         }
       },
-      "starstone:cable": {},
+      "tel_starstone:cable": {},
       "minecraft:movable": {
         "movement_type": "popped"
       },
@@ -185,17 +185,17 @@
         }
       },
       {
-        "condition": "query.block_state('starstone:powered') == true",
+        "condition": "query.block_state('tel_starstone:powered') == true",
         "components": {
           "minecraft:material_instances": {
             "*": {
-              "texture": "starstone:cable_arm_on",
+              "texture": "tel_starstone:cable_arm_on",
               "render_method": "alpha_test",
               "face_dimming": false,
               "ambient_occlusion": 0.0
             },
             "hub": {
-              "texture": "starstone:cable_hub_on",
+              "texture": "tel_starstone:cable_hub_on",
               "render_method": "alpha_test",
               "face_dimming": false,
               "ambient_occlusion": 0.0
@@ -204,7 +204,7 @@
         }
       },
       {
-        "condition": "query.block_state('starstone:powered') == true",
+        "condition": "query.block_state('tel_starstone:powered') == true",
         "components": {
           "minecraft:light_emission": 1
         }

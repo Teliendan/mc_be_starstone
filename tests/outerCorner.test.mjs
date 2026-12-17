@@ -11,10 +11,10 @@ const { faceNormal } = await import('../starstone_bp/scripts/surfaceFrame.js');
 const { FACE_LIST } = await import('../starstone_bp/scripts/constants.js');
 
 const f=fixture(); f.dim.id='test:outer-corner';
-const source=f.put('starstone:generator',14,1,0);
+const source=f.put('tel_starstone:generator',14,1,0);
 f.put('minecraft:stone',15,0,0);
-const floor=f.put('starstone:cable',15,1,0,{'minecraft:block_face':'up'});
-const wall=f.put('starstone:cable',16,0,0,{'minecraft:block_face':'east'});
+const floor=f.put('tel_starstone:cable',15,1,0,{'minecraft:block_face':'up'});
+const wall=f.put('tel_starstone:cable',16,0,0,{'minecraft:block_face':'east'});
 assert.deepEqual(outerCornerOffset('up','east'),[1,-1,0]);
 assert.deepEqual(outerCornerOffset('east','up'),[-1,1,0]);
 assert.equal(outerCornerOffset('up','down'),undefined,'parallel faces do not wrap');
@@ -25,8 +25,8 @@ for (const a of FACE_LIST) for (const b of FACE_LIST) {
 }
 assert.equal(computeCableMask(floor)&2,2,'floor arm reaches east outside edge');
 assert.equal(computeCableMask(wall)&1,1,'wall arm reaches up outside edge');
-floor.setPermutation(floor.permutation.withState('starstone:connections',computeCableMask(floor)));
-wall.setPermutation(wall.permutation.withState('starstone:connections',computeCableMask(wall)));
+floor.setPermutation(floor.permutation.withState('tel_starstone:connections',computeCableMask(floor)));
+wall.setPermutation(wall.permutation.withState('tel_starstone:connections',computeCableMask(wall)));
 const livePromise=discoverNetwork(source);
 await drain();
 const live=await livePromise;
@@ -34,12 +34,12 @@ assert.ok(live.nodes.has(`${f.dim.id}|16|0|0#main`),'live graph crosses diagonal
 f.store.delete('16,0,0');
 scheduleAffected(wall);
 flushPending();
-assert.equal(floor.permutation.getState('starstone:connections')&2,0,
+assert.equal(floor.permutation.getState('tel_starstone:connections')&2,0,
     'breaking wall-side cable refreshes floor arm across diagonal');
-f.put('starstone:cable',16,0,0,{'minecraft:block_face':'east'});
+f.put('tel_starstone:cable',16,0,0,{'minecraft:block_face':'east'});
 scheduleAffected(wall);
 flushPending();
-assert.equal(floor.permutation.getState('starstone:connections')&2,2,
+assert.equal(floor.permutation.getState('tel_starstone:connections')&2,2,
     'restoring wall-side cable refreshes floor arm');
 runtime.clearNetworks();
 runtime.registerNetwork({...live,powered:true});
@@ -77,12 +77,12 @@ assert.ok(broken.nodeToNetwork.get(`${f.dim.id}|15|1|0#main`).unresolvedBoundari
 // a block, cable on that block's side (owner report 2026-11-24). Two diagonal
 // generators do not join.
 const g=fixture(); g.dim.id='test:generator-wrap';
-const wrapGen=g.put('starstone:generator',31,1,0);
+const wrapGen=g.put('tel_starstone:generator',31,1,0);
 g.put('minecraft:stone',31,0,0);
-const sideCable=g.put('starstone:cable',32,0,0,{'minecraft:block_face':'east'});
-const otherGen=g.put('starstone:generator',30,0,0);
+const sideCable=g.put('tel_starstone:cable',32,0,0,{'minecraft:block_face':'east'});
+const otherGen=g.put('tel_starstone:generator',30,0,0);
 assert.equal(computeCableMask(sideCable)&1,1,'side cable arm reaches the generator above its support');
-sideCable.setPermutation(sideCable.permutation.withState('starstone:connections',computeCableMask(sideCable)));
+sideCable.setPermutation(sideCable.permutation.withState('tel_starstone:connections',computeCableMask(sideCable)));
 const genWalkPromise=discoverNetwork(wrapGen);
 await drain();
 const genWalk=await genWalkPromise;

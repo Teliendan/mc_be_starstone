@@ -1,7 +1,7 @@
 {
   "format_version": "1.8.0",
   "animations": {
-    "animation.starstone.hologram_pedestal.spin": {
+    "animation.tel_starstone.hologram_pedestal.spin": {
       "loop": true,
       "bones": {
         "spin": {
@@ -33,7 +33,7 @@
         }
       }
     },
-    "animation.starstone.hologram_pedestal.rings": {
+    "animation.tel_starstone.hologram_pedestal.rings": {
       "loop": true,
       "bones": {
         "ring_a": {

@@ -18,9 +18,9 @@ for (const name of ['cable','bridge','lamp','conduit','generator']) {
     for (const id of Object.keys(block.components).filter(id => !id.startsWith('minecraft:'))) assert.ok(definitions.has(id),`unregistered ${id}`);
 }
 for (const face of FACE_LIST) {
-    for (const id of ['starstone:lamp','starstone:bridge','starstone:generator']) {
+    for (const id of ['tel_starstone:lamp','tel_starstone:bridge','tel_starstone:generator']) {
         const f = fixture();
-        const seed = f.put('starstone:cable',0,0,0,{ 'minecraft:block_face':face });
+        const seed = f.put('tel_starstone:cable',0,0,0,{ 'minecraft:block_face':face });
         const [x,y,z] = frame.worldOffset(face,'local_e');
         f.put(id,x,y,z,{ 'minecraft:block_face':face });
         assert.equal(cable.computeCableMask(seed),2,`${face} cable contact to ${id}`);
@@ -31,36 +31,36 @@ for (const face of FACE_LIST) {
 {
     runtime.clearNetworks();
     const f = fixture();
-    const source = f.put('starstone:generator',0,0,0);
-    const wire = f.put('starstone:cable',1,0,0);
-    const lamp = f.put('starstone:lamp',2,0,0);
+    const source = f.put('tel_starstone:generator',0,0,0);
+    const wire = f.put('tel_starstone:cable',1,0,0);
+    const lamp = f.put('tel_starstone:lamp',2,0,0);
     f.put('minecraft:stone',1,-1,0); f.put('minecraft:stone',2,-1,0);
     cable.schedulePlaced(lamp); cable.flushPending(); await drain();
-    assert.equal(wire.permutation.getState('starstone:connections'),10);
-    assert.equal(lamp.permutation.getState('starstone:powered'),true);
+    assert.equal(wire.permutation.getState('tel_starstone:connections'),10);
+    assert.equal(lamp.permutation.getState('tel_starstone:powered'),true);
     // An on/off transition before deferred writes drain must settle OFF.
     const net = runtime.networkOf(runtime.networkIdOf('minecraft:overworld|0|0|0#main'));
     power.applyPower({ ...net,powered:false },f.dim);
     power.applyPower({ ...net,powered:true },f.dim);
     await drain();
-    assert.equal(lamp.permutation.getState('starstone:powered'),true);
+    assert.equal(lamp.permutation.getState('tel_starstone:powered'),true);
     power.applyPower({ ...net,powered:false },f.dim); await drain();
     power.applyPower({ ...net,powered:true },f.dim);
     power.applyPower({ ...net,powered:false },f.dim); await drain();
-    assert.equal(lamp.permutation.getState('starstone:powered'),false);
+    assert.equal(lamp.permutation.getState('tel_starstone:powered'),false);
     // The chunk unloads between planning and writing.
     power.applyPower({ ...net,powered:true },f.dim);
     f.unloaded.add('2,0,0'); await drain();
     assert.ok(power.pendingUnresolved().has('minecraft:overworld|2|0|0#main'));
     f.unloaded.clear(); power.applyPower({ ...net,powered:true },f.dim); await drain();
-    assert.equal(lamp.permutation.getState('starstone:powered'),true);
+    assert.equal(lamp.permutation.getState('tel_starstone:powered'),true);
     assert.ok(!power.pendingUnresolved().has('minecraft:overworld|2|0|0#main'));
     // Supporting block removal must drop the cable AND split its cached network.
     f.store.delete('1,-1,0');
     cable.scheduleAffected(f.dim.getBlock({x:1,y:-1,z:0}));
     cable.flushPending(); await drain();
     assert.equal(f.dim.getBlock({x:1,y:0,z:0}).typeId,'minecraft:air');
-    assert.equal(lamp.permutation.getState('starstone:powered'),false);
+    assert.equal(lamp.permutation.getState('tel_starstone:powered'),false);
     assert.equal(runtime.networkIdOf('minecraft:overworld|1|0|0#main'),undefined);
     assert.equal(source.writes,0);
 }
@@ -68,15 +68,15 @@ for (const face of FACE_LIST) {
 {
     runtime.clearNetworks();
     const f = fixture();
-    const bridge = f.put('starstone:bridge',0,0,0);
+    const bridge = f.put('tel_starstone:bridge',0,0,0);
     f.put('minecraft:stone',0,-1,0);
-    f.put('starstone:generator',-1,0,0);
-    const lamp = f.put('starstone:lamp',1,0,0); f.put('minecraft:stone',1,-1,0);
+    f.put('tel_starstone:generator',-1,0,0);
+    const lamp = f.put('tel_starstone:lamp',1,0,0); f.put('minecraft:stone',1,-1,0);
     cable.schedulePlaced(bridge); cable.flushPending(); await drain();
     assert.notEqual(runtime.networkIdOf('minecraft:overworld|0|0|0#ns'), runtime.networkIdOf('minecraft:overworld|0|0|0#ew'));
-    assert.equal(bridge.permutation.getState('starstone:powered_ns'),false);
-    assert.equal(bridge.permutation.getState('starstone:powered_ew'),true);
-    assert.equal(lamp.permutation.getState('starstone:powered'),true);
+    assert.equal(bridge.permutation.getState('tel_starstone:powered_ns'),false);
+    assert.equal(bridge.permutation.getState('tel_starstone:powered_ew'),true);
+    assert.equal(lamp.permutation.getState('tel_starstone:powered'),true);
     f.store.delete('0,-1,0'); f.store.delete('1,-1,0');
     cable.scheduleAffected(f.dim.getBlock({x:0,y:-1,z:0}));
     cable.scheduleAffected(f.dim.getBlock({x:1,y:-1,z:0}));
@@ -87,16 +87,16 @@ for (const face of FACE_LIST) {
 // Equal reciprocal world directions do not connect different mounting planes.
 {
     const f = fixture();
-    const first = f.put('starstone:lamp',0,0,0);
-    f.put('starstone:lamp',1,0,0,{ 'minecraft:block_face':'down' });
+    const first = f.put('tel_starstone:lamp',0,0,0);
+    f.put('tel_starstone:lamp',1,0,0,{ 'minecraft:block_face':'down' });
     const promise = graph.discoverNetwork(first); await drain();
     assert.equal((await promise).nodes.size,1);
 }
 // A single out-of-bounds neighbor must not abort the other five contacts.
 {
     const f = fixture();
-    const gen = f.put('starstone:generator',0,319,0);
-    f.put('starstone:generator',1,319,0);
+    const gen = f.put('tel_starstone:generator',0,319,0);
+    f.put('tel_starstone:generator',1,319,0);
     const promise = graph.discoverNetwork(gen); await drain();
     assert.equal((await promise).nodes.size,2);
 }
@@ -104,8 +104,8 @@ for (const face of FACE_LIST) {
 {
     runtime.clearNetworks();
     const f = fixture();
-    const gen = f.put('starstone:generator',0,0,0);
-    const neighbor = f.put('starstone:lamp',1,0,0);
+    const gen = f.put('tel_starstone:generator',0,0,0);
+    const neighbor = f.put('tel_starstone:lamp',1,0,0);
     neighbor.permutation.getState = () => { throw new Error('descriptor failure'); };
     const rejected = assert.rejects(controller.discoverAndRegisterNetwork(gen), /descriptor failure/);
     await drain();

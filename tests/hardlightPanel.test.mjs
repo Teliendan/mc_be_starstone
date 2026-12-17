@@ -33,12 +33,12 @@ const stone = (f, x, z, y = -1) => f.put('minecraft:stone', x, y, z);
 const UP = [0, 1, 0], DOWN = [0, -1, 0], NORTH = [0, 0, -1], SOUTH = [0, 0, 1], EAST = [1, 0, 0], WEST = [-1, 0, 0];
 
 // --- A. descriptor and static rules ---------------------------------------------------------------------------
-assert.equal(HARDLIGHT_PANEL_ID, 'starstone:hardlight_panel');
+assert.equal(HARDLIGHT_PANEL_ID, 'tel_starstone:hardlight_panel');
 assert.equal(KIND_BY_ID[HARDLIGHT_PANEL_ID], 'panel');
 assert.ok(CORE_ELECTRICAL_IDS.includes(HARDLIGHT_PANEL_ID), 'breaks and rebuilds filter on the panel');
 {
     const f = world();
-    const panel = f.put(HARDLIGHT_PANEL_ID, 0, 0, 0, { 'starstone:powered': true });
+    const panel = f.put(HARDLIGHT_PANEL_ID, 0, 0, 0, { 'tel_starstone:powered': true });
     const d = descriptorForBlock(panel);
     assert.equal(d.kind, 'panel');
     assert.equal(d.mountFace, undefined);
@@ -52,7 +52,7 @@ assert.ok(CORE_ELECTRICAL_IDS.includes(HARDLIGHT_PANEL_ID), 'breaks and rebuilds
 
     // A cable beside a panel draws its arm into the panel cell, and not into an empty cell.
     stone(f, 0, 0); stone(f, 1, 0); stone(f, 2, 0);
-    const wire = f.put('starstone:cable', 1, 0, 1 - 1, { 'minecraft:block_face': 'up' });
+    const wire = f.put('tel_starstone:cable', 1, 0, 1 - 1, { 'minecraft:block_face': 'up' });
     f.store.delete('0,0,0');
     assert.equal(cable.computeCableMask(wire), 0, 'empty neighbours draw no arm');
     f.put(HARDLIGHT_PANEL_ID, 2, 0, 0);
@@ -65,29 +65,29 @@ assert.ok(CORE_ELECTRICAL_IDS.includes(HARDLIGHT_PANEL_ID), 'breaks and rebuilds
     const f = world();
     stone(f, 0, 0);
     const lane = (block, dir) => feedLaneToward(descriptorForBlock(block), dir);
-    const cableE = f.put('starstone:cable', 0, 0, 0, { 'minecraft:block_face': 'up', 'starstone:connections': 2 });
+    const cableE = f.put('tel_starstone:cable', 0, 0, 0, { 'minecraft:block_face': 'up', 'tel_starstone:connections': 2 });
     assert.equal(lane(cableE, EAST), 'main', 'a cable arm toward the panel feeds');
     assert.equal(lane(cableE, WEST), undefined, 'a cable arm away from it does not');
-    const conduit = f.put('starstone:conduit', 0, 3, 0, { 'minecraft:facing_direction': 'east' });
+    const conduit = f.put('tel_starstone:conduit', 0, 3, 0, { 'minecraft:facing_direction': 'east' });
     assert.equal(lane(conduit, EAST), 'main', 'a conduit end feeds');
     assert.equal(lane(conduit, WEST), 'main', 'the other end too');
     assert.equal(lane(conduit, UP), undefined, 'a conduit side does not');
     assert.equal(lane(conduit, NORTH), undefined);
-    const gen = f.put('starstone:generator', 0, 5, 0);
+    const gen = f.put('tel_starstone:generator', 0, 5, 0);
     for (const dir of [UP, DOWN, NORTH, SOUTH, EAST, WEST]) assert.equal(lane(gen, dir), 'main', 'a generator feeds on every face');
-    const input = f.put('starstone:redstone_input', 0, 7, 0, { 'minecraft:block_face': 'up', 'starstone:powered': true });
+    const input = f.put('tel_starstone:redstone_input', 0, 7, 0, { 'minecraft:block_face': 'up', 'tel_starstone:powered': true });
     assert.equal(lane(input, EAST), 'main', 'a Redstone Input tangent port feeds');
     assert.equal(lane(input, DOWN), undefined, 'the surface back port never feeds');
-    const lamp = f.put('starstone:lamp', 0, 9, 0, { 'minecraft:block_face': 'up' });
+    const lamp = f.put('tel_starstone:lamp', 0, 9, 0, { 'minecraft:block_face': 'up' });
     assert.equal(lane(lamp, NORTH), 'main', 'a flat device (D1-A) feeds through its tangent port');
     assert.equal(lane(lamp, DOWN), undefined);
     // Spike Trap: facing down (player looked down) puts the working face up and the back below... facing north: back is north.
-    const trap = f.put('starstone:spike_trap', 0, 11, 0, { 'minecraft:facing_direction': 'north' });
+    const trap = f.put('tel_starstone:spike_trap', 0, 11, 0, { 'minecraft:facing_direction': 'north' });
     const back = descriptorForBlock(trap).lanes[0].ports;
     assert.equal(back.size, 1);
     const backDir = { world_up: UP, world_down: DOWN, world_north: NORTH, world_south: SOUTH, world_east: EAST, world_west: WEST }[[...back][0]];
     assert.equal(lane(trap, backDir), 'main', 'a Spike Trap back facing the panel feeds (harmless, D1)');
-    const bridge = f.put('starstone:bridge', 0, 13, 0, { 'minecraft:block_face': 'up' });
+    const bridge = f.put('tel_starstone:bridge', 0, 13, 0, { 'minecraft:block_face': 'up' });
     assert.equal(lane(bridge, NORTH), 'ns');
     assert.equal(lane(bridge, EAST), 'ew');
 }
@@ -110,13 +110,13 @@ assert.ok(CORE_ELECTRICAL_IDS.includes(HARDLIGHT_PANEL_ID), 'breaks and rebuilds
 {
     const f = world();
     for (const powered of [false, true]) {
-        const panel = f.put(HARDLIGHT_PANEL_ID, 5, 5, 5, { 'starstone:powered': powered });
+        const panel = f.put(HARDLIGHT_PANEL_ID, 5, 5, 5, { 'tel_starstone:powered': powered });
         for (const face of ['up', 'down', 'north', 'south', 'east', 'west']) assert.equal(isFaceSupportValid(panel, face), false, `no support on ${face} (powered ${powered})`);
         assert.equal(describePistonBlock(panel), undefined, 'natively immovable, nothing to track');
     }
     // A chunk with panels and cables builds a snapshot with a panel segment that records its in-chunk feeder (M2).
     for (let x = 0; x < 4; x++) stone(f, x, 0);
-    f.put('starstone:cable', 0, 0, 0); f.put('starstone:cable', 1, 0, 0);
+    f.put('tel_starstone:cable', 0, 0, 0); f.put('tel_starstone:cable', 1, 0, 0);
     f.put(HARDLIGHT_PANEL_ID, 2, 0, 0); f.put(HARDLIGHT_PANEL_ID, 3, 0, 0);
     for (const b of f.store.values()) if (KIND_BY_ID[b.typeId]) placementIndex.record(b);
     const g = buildIndexedChunkSegments(f.dim, 0, 0, placementIndex); let step;
@@ -131,18 +131,18 @@ console.log('hardlight panel: part A ok');
 // --- shared helpers for parts B and C -------------------------------------------------------------------------
 const P = HARDLIGHT_PANEL_ID;
 const ref = (f, x, y, z, lane = 'main') => `${f.dim.id}|${x}|${y}|${z}#${lane}`;
-const panelAt = (f, x, y, z, facing = 'north', powered = false) => f.put(P, x, y, z, { 'starstone:facing': facing, 'starstone:powered': powered });
-const wire = (f, x, z) => { stone(f, x, z); return f.put('starstone:cable', x, 0, z); };
+const panelAt = (f, x, y, z, facing = 'north', powered = false) => f.put(P, x, y, z, { 'tel_starstone:facing': facing, 'tel_starstone:powered': powered });
+const wire = (f, x, z) => { stone(f, x, z); return f.put('tel_starstone:cable', x, 0, z); };
 async function place(f, ...blocks) {
     for (const b of blocks) cable.schedulePlaced(b);
     cable.flushPending(); await drain();
 }
 async function settle(promise) { const guarded = promise.then(v => v, e => { throw e; }); await drain(); return guarded; }
-const on = b => Boolean(b.permutation.getState('starstone:powered'));
+const on = b => Boolean(b.permutation.getState('tel_starstone:powered'));
 const sounds = f => f.dim.sounds.map(s => s.id);
 const groupOf = (f, x, y, z) => { const id = runtime.networkIdOf(ref(f, x, y, z)); return id === undefined ? undefined : runtime.networkOf(id); };
 async function toggle(f, gen, enabled) {
-    gen.setPermutation(gen.permutation.withState('starstone:enabled', enabled));
+    gen.setPermutation(gen.permutation.withState('tel_starstone:enabled', enabled));
     reactToGeneratorToggle(f.dim, gen.location.x, gen.location.y, gen.location.z);
     await drain();
 }
@@ -181,7 +181,7 @@ function assertNoMixing(f, label) {
 {
     const f = world();
     stone(f, -1, 0); stone(f, 0, -1); stone(f, 0, 1);
-    const bridgeEw = f.put('starstone:bridge', -1, 0, 0), bridgeNs = f.put('starstone:bridge', 0, 0, -1);
+    const bridgeEw = f.put('tel_starstone:bridge', -1, 0, 0), bridgeNs = f.put('tel_starstone:bridge', 0, 0, -1);
     const cableS = wire(f, 0, 1);
     await place(f, panelAt(f, 0, 0, 0), bridgeEw, bridgeNs, cableS);
     const group = groupOf(f, 0, 0, 0);
@@ -201,9 +201,9 @@ function assertNoMixing(f, label) {
 // An ordinary walk never contains a panel, never reaches the far cable, and records panelContacts.
 {
     const f = world();
-    const gen = f.put('starstone:generator', 0, 0, 0);
+    const gen = f.put('tel_starstone:generator', 0, 0, 0);
     const c1 = wire(f, 1, 0), c2 = wire(f, 2, 0), c3 = wire(f, 4, 0);
-    const lamp = f.put('starstone:lamp', 5, 0, 0); stone(f, 5, 0);
+    const lamp = f.put('tel_starstone:lamp', 5, 0, 0); stone(f, 5, 0);
     await place(f, gen, c1, c2, panelAt(f, 3, 0, 0), c3, lamp);
     const walked = await settle(discoverNetwork(c2));
     assert.deepEqual([...walked.nodes].sort(), [ref(f, 0, 0, 0), ref(f, 1, 0, 0), ref(f, 2, 0, 0)].sort(), 'only the near side');
@@ -239,9 +239,9 @@ console.log('hardlight panel: part B ok');
 // 1. One-way: generator, cable, 3-panel wall, cable, lamp. The wall turns on, the far lamp stays off.
 {
     const f = world();
-    const gen = f.put('starstone:generator', 0, 0, 0);
+    const gen = f.put('tel_starstone:generator', 0, 0, 0);
     const c1 = wire(f, 1, 0), c2 = wire(f, 2, 0), c3 = wire(f, 7, 0);
-    const lamp = f.put('starstone:lamp', 8, 0, 0); stone(f, 8, 0);
+    const lamp = f.put('tel_starstone:lamp', 8, 0, 0); stone(f, 8, 0);
     const wall = [3, 4, 5].map(x => panelAt(f, x, 0, 0));
     await place(f, gen, c1, c2, c3, lamp, ...wall);
     assert.ok(wall.every(on), 'the wall is on');
@@ -254,10 +254,10 @@ console.log('hardlight panel: part B ok');
 // 2. Two networks feed one wall: on when either is on, and the networks stay separate.
 {
     const f = world();
-    const genA = f.put('starstone:generator', -3, 0, 0, { 'starstone:enabled': true });
-    const genB = f.put('starstone:generator', 6, 0, 0, { 'starstone:enabled': false });
+    const genA = f.put('tel_starstone:generator', -3, 0, 0, { 'tel_starstone:enabled': true });
+    const genB = f.put('tel_starstone:generator', 6, 0, 0, { 'tel_starstone:enabled': false });
     const ca = [wire(f, -2, 0), wire(f, -1, 0)], cb = [wire(f, 5, 0), wire(f, 4, 0)];
-    const lampB = f.put('starstone:lamp', 4, 0, 1); stone(f, 4, 1);
+    const lampB = f.put('tel_starstone:lamp', 4, 0, 1); stone(f, 4, 1);
     const wall = [0, 1, 2, 3].map(x => panelAt(f, x, 0, 0));
     await place(f, genA, genB, ...ca, ...cb, lampB, ...wall);
     assert.ok(wall.every(on), 'A is on');
@@ -284,19 +284,19 @@ console.log('hardlight panel: part B ok');
 {
     const f = world();
     // conduit end
-    const gen = f.put('starstone:generator', -2, 0, 0);
-    const conduit = f.put('starstone:conduit', -1, 0, 0, { 'minecraft:facing_direction': 'east' });
+    const gen = f.put('tel_starstone:generator', -2, 0, 0);
+    const conduit = f.put('tel_starstone:conduit', -1, 0, 0, { 'minecraft:facing_direction': 'east' });
     const pConduit = panelAt(f, 0, 0, 0);
     // generator face
-    const gen2 = f.put('starstone:generator', 0, 0, 5);
+    const gen2 = f.put('tel_starstone:generator', 0, 0, 5);
     const pGen = panelAt(f, 0, 0, 6);
     // redstone input
     stone(f, 0, 10);
-    const input = f.put('starstone:redstone_input', 0, 0, 10, { 'starstone:powered': true });
+    const input = f.put('tel_starstone:redstone_input', 0, 0, 10, { 'tel_starstone:powered': true });
     const pInput = panelAt(f, 1, 0, 10);
     // conduit side: axis z beside a panel, powered from its own generator
-    const gen3 = f.put('starstone:generator', 10, 0, 0);
-    const side = f.put('starstone:conduit', 10, 0, 1, { 'minecraft:facing_direction': 'south' });
+    const gen3 = f.put('tel_starstone:generator', 10, 0, 0);
+    const side = f.put('tel_starstone:conduit', 10, 0, 1, { 'minecraft:facing_direction': 'south' });
     const pSide = panelAt(f, 11, 0, 1);
     await place(f, gen, conduit, pConduit, gen2, pGen, input, pInput, gen3, side, pSide);
     assert.equal(on(pConduit), true, 'a conduit end feeds');
@@ -310,7 +310,7 @@ console.log('hardlight panel: part B ok');
 // and an unfed wall turns it on.
 {
     const f = world();
-    const gen = f.put('starstone:generator', 0, 0, 0);
+    const gen = f.put('tel_starstone:generator', 0, 0, 0);
     const c1 = wire(f, 1, 0);
     const wall = [panelAt(f, 2, 0, 0), panelAt(f, 3, 0, 0)];
     await place(f, gen, c1, ...wall);
@@ -325,7 +325,7 @@ console.log('hardlight panel: part B ok');
 }
 {
     const f = world();
-    const gen = f.put('starstone:generator', 0, 0, 0);
+    const gen = f.put('tel_starstone:generator', 0, 0, 0);
     const c1 = wire(f, 1, 0);
     const wall = [panelAt(f, 3, 0, 0), panelAt(f, 4, 0, 0)];
     await place(f, gen, c1, ...wall);
@@ -341,7 +341,7 @@ console.log('hardlight panel: part B ok');
 // the unfed half off and keeps the fed half on.
 {
     const f = world();
-    const gen = f.put('starstone:generator', 0, 0, 0);
+    const gen = f.put('tel_starstone:generator', 0, 0, 0);
     const c1 = wire(f, 1, 0);
     const wall = [2, 3, 4, 5].map(x => panelAt(f, x, 0, 0));
     await place(f, gen, c1, ...wall);
@@ -361,7 +361,7 @@ console.log('hardlight panel: part B ok');
 // 6. Sound count: a 50-panel wall gives exactly one sound per switch, and none on a rediscovery with unchanged power.
 {
     const f = world();
-    const gen = f.put('starstone:generator', -2, 0, 0, { 'starstone:enabled': false });
+    const gen = f.put('tel_starstone:generator', -2, 0, 0, { 'tel_starstone:enabled': false });
     const feeder = wire(f, -1, 0);
     const wall = [];
     for (let x = 0; x < 10; x++) for (let y = 0; y < 5; y++) wall.push(panelAt(f, x, y, 0));
@@ -382,7 +382,7 @@ console.log('hardlight panel: part B ok');
 // its edge sounded faint from its centre); a player out of range hears nothing.
 {
     const f = world();
-    const gen = f.put('starstone:generator', -2, 0, 0, { 'starstone:enabled': false });
+    const gen = f.put('tel_starstone:generator', -2, 0, 0, { 'tel_starstone:enabled': false });
     const feeder = wire(f, -1, 0);
     const wall = [];
     for (let x = 0; x < 20; x++) wall.push(panelAt(f, x, 0, 0));
@@ -398,7 +398,7 @@ console.log('hardlight panel: part B ok');
 // 7. Water: a waterlogged panel switching on drains; a dry one gets no write; switching off never writes water.
 {
     const f = world();
-    const gen = f.put('starstone:generator', -2, 0, 0, { 'starstone:enabled': false });
+    const gen = f.put('tel_starstone:generator', -2, 0, 0, { 'tel_starstone:enabled': false });
     const feeder = wire(f, -1, 0);
     const wet = panelAt(f, 0, 0, 0), dry = panelAt(f, 1, 0, 0);
     wet.isWaterlogged = true;
@@ -415,13 +415,13 @@ console.log('hardlight panel: part B ok');
 // 8. Reconcile: queueMutation beside a wall re-registers the group with correct feeds; rebuild_nearby restores group and power.
 {
     const f = world();
-    const gen = f.put('starstone:generator', -2, 0, 0);
+    const gen = f.put('tel_starstone:generator', -2, 0, 0);
     const feeder = wire(f, -1, 0);
     const wall = [0, 1, 2].map(x => panelAt(f, x, 0, 0));
     await place(f, gen, feeder, ...wall);
     assert.ok(wall.every(on));
     runtime.clearNetworks();
-    gen.setPermutation(gen.permutation.withState('starstone:enabled', false)); // changed while nothing watched
+    gen.setPermutation(gen.permutation.withState('tel_starstone:enabled', false)); // changed while nothing watched
     f.dim.sounds.length = 0;
     mutation.queueMutation(f.dim, { x: -1, y: 0, z: 0 });
     await drain();
@@ -432,7 +432,7 @@ console.log('hardlight panel: part B ok');
     assert.deepEqual(sounds(f), [PANEL_SOUND_OFF]);
     assertNoMixing(f, 'queueMutation');
     runtime.clearNetworks();
-    gen.setPermutation(gen.permutation.withState('starstone:enabled', true));
+    gen.setPermutation(gen.permutation.withState('tel_starstone:enabled', true));
     repair.startRebuildNearby(player(f.dim), { radius: 8, height: 1 });
     await drain();
     assert.ok(wall.every(on), 'rebuild_nearby restores group and power');

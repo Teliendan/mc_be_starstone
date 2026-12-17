@@ -13,7 +13,7 @@ no beta API.
 
 ## Input
 
-- Base `minecraft:redstone_consumer {min_power: 0, propagates_power: false}`. The shared `starstone:surface` component's
+- Base `minecraft:redstone_consumer {min_power: 0, propagates_power: false}`. The shared `tel_starstone:surface` component's
   `onRedstoneUpdate` hook forwards the received power to the adapter controller: positive = on, zero = off. A change from
   one positive level to another is not a transition.
 - **Callbacks are the only power authority.** Deduplication is against the committed state, not the previous tick's power.
@@ -31,8 +31,8 @@ no beta API.
 
 ## Looks and states
 
-- The adapter's emblem is a conversion arrow, not a placement direction. Red `starstone:powered` (redstone side) and blue
-  `starstone:star_powered` (Starstone side) are independent.
+- The adapter's emblem is a conversion arrow, not a placement direction. Red `tel_starstone:powered` (redstone side) and blue
+  `tel_starstone:star_powered` (Starstone side) are independent.
 - Arm edges (`adapterArms` / `withAdapterArms`): each of the four edges shows nothing, a blue arm or a red arm
   (`arms_ne`, `arms_sw` of 9 values each). **Blue wins an edge that meets both**: only an outside-edge wrap beside a
   redstone part can produce that, and both arms are the same box (they z-fought).

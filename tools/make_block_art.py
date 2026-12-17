@@ -17,7 +17,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from starstone_art import (CLEAR, CRYSTAL, ENERGY_OFF, ENERGY_ON, METAL, MOD, RED_OFF, RED_ON, RP, STONE,  # noqa: E402
                            Canvas, hexes)
 
-OUT = RP / 'textures' / 'blocks'
+OUT = RP / 'textures/tel/starstone/blocks'
 
 # Texture windows used by the models: name -> (x, y, w, h).
 LAYOUT = {
@@ -578,54 +578,54 @@ def flame_jet_face():
 
 
 TEXTURES = {
-    'starstone_ore': ore,
+    'ore': ore,
     'starstone_block': starstone_block,
-    'starstone_conduit_side': lambda: conduit_side(True),
-    'starstone_conduit_side_off': lambda: conduit_side(False),
-    'starstone_conduit_side_v': lambda: conduit_side(True, True),
-    'starstone_conduit_side_v_off': lambda: conduit_side(False, True),
-    'starstone_conduit_end': lambda: conduit_end(True),
-    'starstone_conduit_end_off': lambda: conduit_end(False),
-    'starstone_generator': lambda: generator(True),
-    'starstone_generator_off': lambda: generator(False),
-    'starstone_cable_arm_on': lambda: cable_arm(True),
-    'starstone_cable_arm_off': lambda: cable_arm(False),
-    'starstone_cable_hub_on': lambda: cable_hub(True),
-    'starstone_cable_hub_off': lambda: cable_hub(False),
-    'starstone_redstone_arm_on': lambda: redstone_arm(True),
-    'starstone_redstone_arm_off': lambda: redstone_arm(False),
-    'starstone_bridge': bridge,
-    'starstone_redstone_input': lambda: adapter('input'),
-    'starstone_redstone_output': lambda: adapter('output'),
-    'starstone_lamp_on': lambda: lamp(True),
-    'starstone_lamp_off': lambda: lamp(False),
-    # Casing names: starstone_<device>_casing_<setting>[_v]_<on|off>; _v = vertical vent slots.
-    **{f'starstone_spike_trap_casing_{n}{"_v" if v else ""}_{"on" if p else "off"}':
+    'conduit_side': lambda: conduit_side(True),
+    'conduit_side_off': lambda: conduit_side(False),
+    'conduit_side_v': lambda: conduit_side(True, True),
+    'conduit_side_v_off': lambda: conduit_side(False, True),
+    'conduit_end': lambda: conduit_end(True),
+    'conduit_end_off': lambda: conduit_end(False),
+    'generator': lambda: generator(True),
+    'generator_off': lambda: generator(False),
+    'cable_arm_on': lambda: cable_arm(True),
+    'cable_arm_off': lambda: cable_arm(False),
+    'cable_hub_on': lambda: cable_hub(True),
+    'cable_hub_off': lambda: cable_hub(False),
+    'redstone_arm_on': lambda: redstone_arm(True),
+    'redstone_arm_off': lambda: redstone_arm(False),
+    'bridge': bridge,
+    'redstone_input': lambda: adapter('input'),
+    'redstone_output': lambda: adapter('output'),
+    'lamp_on': lambda: lamp(True),
+    'lamp_off': lambda: lamp(False),
+    # Casing names: <device>_casing_<setting>[_v]_<on|off>; _v = vertical vent slots.
+    **{f'spike_trap_casing_{n}{"_v" if v else ""}_{"on" if p else "off"}':
        (lambda n=n, p=p, v=v: spike_trap_casing(n, p, v)) for n in range(6) for p in (False, True) for v in (False, True)},
-    **{f'starstone_spike_trap_face_{f}': (lambda f=f: spike_trap_face(f)) for f in ('side', 'up', 'down')},
-    **{f'starstone_spike_trap_back_{"on" if p else "off"}': (lambda p=p: port(STEEL_PORT[p], p)) for p in (False, True)},
-    **{f'starstone_flame_jet_casing_{n}{"_v" if v else ""}_{"on" if p else "off"}':
+    **{f'spike_trap_face_{f}': (lambda f=f: spike_trap_face(f)) for f in ('side', 'up', 'down')},
+    **{f'spike_trap_back_{"on" if p else "off"}': (lambda p=p: port(STEEL_PORT[p], p)) for p in (False, True)},
+    **{f'flame_jet_casing_{n}{"_v" if v else ""}_{"on" if p else "off"}':
        (lambda n=n, p=p, v=v: flame_jet_casing(n, p, v)) for n in range(6) for p in (False, True) for v in (False, True)},
-    'starstone_flame_jet_face': flame_jet_face,
-    **{f'starstone_flame_jet_back_{"on" if p else "off"}': (lambda p=p: port(EMBER_PORT[p], p)) for p in (False, True)},
+    'flame_jet_face': flame_jet_face,
+    **{f'flame_jet_back_{"on" if p else "off"}': (lambda p=p: port(EMBER_PORT[p], p)) for p in (False, True)},
 }
 
 
 def check_windows(images):
     """Every window a model samples must be fully painted in the textures that use it."""
     uses = {
-        'arm6': ['starstone_cable_arm_on', 'starstone_cable_arm_off', 'starstone_redstone_arm_on',
-                 'starstone_redstone_arm_off'],
-        'arm4': ['starstone_cable_arm_on', 'starstone_cable_arm_off', 'starstone_redstone_arm_on',
-                 'starstone_redstone_arm_off'],
-        'hub': ['starstone_cable_hub_on', 'starstone_cable_hub_off'],
-        'xhub': ['starstone_cable_arm_on', 'starstone_cable_arm_off'],
-        'port': ['starstone_bridge'],
-        'port_side_short': ['starstone_bridge'],
-        'plate8': ['starstone_redstone_input', 'starstone_redstone_output'],
-        'panel': ['starstone_lamp_on', 'starstone_lamp_off'],
-        'contact_ns': ['starstone_lamp_on', 'starstone_lamp_off'],
-        'contact_ew': ['starstone_lamp_on', 'starstone_lamp_off'],
+        'arm6': ['cable_arm_on', 'cable_arm_off', 'redstone_arm_on',
+                 'redstone_arm_off'],
+        'arm4': ['cable_arm_on', 'cable_arm_off', 'redstone_arm_on',
+                 'redstone_arm_off'],
+        'hub': ['cable_hub_on', 'cable_hub_off'],
+        'xhub': ['cable_arm_on', 'cable_arm_off'],
+        'port': ['bridge'],
+        'port_side_short': ['bridge'],
+        'plate8': ['redstone_input', 'redstone_output'],
+        'panel': ['lamp_on', 'lamp_off'],
+        'contact_ns': ['lamp_on', 'lamp_off'],
+        'contact_ew': ['lamp_on', 'lamp_off'],
     }
     for window, names in uses.items():
         x0, y0, w, h = LAYOUT[window]

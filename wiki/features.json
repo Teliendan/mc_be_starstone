@@ -3,24 +3,24 @@
   "features": [
     {
       "aliases": [
-        "starstone:cable"
+        "tel_starstone:cable"
       ],
       "evidence": [
         {
           "path": "starstone_bp/block_materials.json",
-          "sha256": "7a0f750efe061a3c463c57bfcafb9721dcc13b2a67465bb501c90fb989005c7f"
+          "sha256": "f8124685e54f970de3ae076ca41489b3a033ce77a7950525e9dcbe223441715a"
         },
         {
           "path": "starstone_bp/blocks/cable.json",
-          "sha256": "3c87c5c6f687874113ca016a58c5671e0a81fa73bc5a82890e5955b0f0438fbd"
+          "sha256": "426945e723b75cc242b166432e615f476ab68dab644341b6e37bda4dd26f2411"
         },
         {
           "path": "starstone_bp/items/cable_item.json",
-          "sha256": "ae53de7f6dc2bcd1d95352ecc0bec8260a3aaeaf31c784d36c22ab57fb3bc43c"
+          "sha256": "02731675387390bd7e8a6f7cf3c8b258d2cbffcf18bc73a6bd32a84164aeae15"
         },
         {
           "path": "starstone_bp/recipes/cable.json",
-          "sha256": "6844cf4b129456d52aeb9de9c7c1adb0f81be5f5685312914a5fd626a16fd853"
+          "sha256": "9030c957efe9ee450a3952ad9db7cf7804c686e8d312097c17a834407c1e6429"
         },
         {
           "path": "starstone_bp/scripts/cableTopology.js",
@@ -31,15 +31,15 @@
           "sha256": "4c267972bbec46a3617c1ca410425e21bb5f4ff84d27b312f66bc94e25bc7993"
         }
       ],
-      "id": "starstone:cable_item",
+      "id": "tel_starstone:cable_item",
       "kind": "item",
       "name": "Starstone Cable",
       "nativeIds": [
-        "starstone:cable_item"
+        "tel_starstone:cable_item"
       ],
       "obtaining": [
         {
-          "id": "starstone:cable_item/obtain",
+          "id": "tel_starstone:cable_item/obtain",
           "kind": "crafting",
           "related": [],
           "text": "Craft it at a crafting table from 2 Copper Ingots and 1 Starstone Dust."
@@ -48,7 +48,7 @@
       "relations": [
         {
           "kind": "used-in",
-          "target": "starstone:network"
+          "target": "tel_starstone:network"
         }
       ],
       "slug": "cable_item"
@@ -58,22 +58,22 @@
       "evidence": [
         {
           "path": "starstone_bp/items/compressed_dust.json",
-          "sha256": "7f00bd9aaf9f4a99ad68771f393abd7fe7e196637dfc476f8d67f23c94db6f6b"
+          "sha256": "0f17ab241d49df46f2f58506a9f551801ff4b21ca2f17294c0160fda46b0caa6"
         },
         {
           "path": "starstone_bp/recipes/compressed_dust.json",
-          "sha256": "db81def4f893c4929e6839bbb08966257513d9f352f3794bbcf8d34ac591804e"
+          "sha256": "f82ff2f59649b1db84acd025b56af5190ae7cbf2f97147a7fff12a1c6ed3bd61"
         }
       ],
-      "id": "starstone:compressed_dust",
+      "id": "tel_starstone:compressed_dust",
       "kind": "item",
       "name": "Compressed Starstone Dust",
       "nativeIds": [
-        "starstone:compressed_dust"
+        "tel_starstone:compressed_dust"
       ],
       "obtaining": [
         {
-          "id": "starstone:compressed_dust/obtain",
+          "id": "tel_starstone:compressed_dust/obtain",
           "kind": "crafting",
           "related": [],
           "text": "Craft it at a crafting table from 4 Starstone Dust and a Copper Ingot."
@@ -87,22 +87,22 @@
       "evidence": [
         {
           "path": "starstone_bp/items/crystal.json",
-          "sha256": "97f89012ca80468dd19545e2275bacf70e205d7a1204b3173e3fe58502e4783e"
+          "sha256": "ef34cfec22dbd0c75bb7a120700a42f930ef0a44a4af8a23ff4fd0c497d550b3"
         },
         {
           "path": "starstone_bp/recipes/crystal.json",
-          "sha256": "0950c608ede36f7aa6cee5d14b47a606bdb654305b7e4e576b62318806d2a9c9"
+          "sha256": "3bc23e454e7babaf529bf7f2637932da59a25697ca33bee5fb6dc1f717529a45"
         }
       ],
-      "id": "starstone:crystal",
+      "id": "tel_starstone:crystal",
       "kind": "item",
       "name": "Starstone Crystal",
       "nativeIds": [
-        "starstone:crystal"
+        "tel_starstone:crystal"
       ],
       "obtaining": [
         {
-          "id": "starstone:crystal/obtain",
+          "id": "tel_starstone:crystal/obtain",
           "kind": "crafting",
           "related": [],
           "text": "Smelt Compressed Starstone Dust in a furnace."
@@ -116,111 +116,111 @@
       "evidence": [
         {
           "path": "starstone_bp/feature_rules/ore_deep.json",
-          "sha256": "02bc9e1550dde82ddac3a1f74cc76f4ddf4f3896e2baa164630583171e5d7813"
+          "sha256": "a1fe407ed9a609d23f4adb67b1a9f1635a496b2800e3b33cb10597d29fd00511"
         },
         {
           "path": "starstone_bp/feature_rules/ore_underground.json",
-          "sha256": "b9e52bd9023432741cfb19698a2852ec9336f0574c95c908e068634fe889eb83"
+          "sha256": "f6699f14494054eabf870bc53f1972da710568d82016f6d5a08c90fb19160006"
         },
         {
           "path": "starstone_bp/items/dust.json",
-          "sha256": "d9b38f6cb68be3b82feea78caef1fe818bb391069e184142bb4081ae178de622"
+          "sha256": "1b501c2a39f74fd37786e9a7f229aafec343a26e3ab3b4ff4efc30a65381927a"
         },
         {
-          "path": "starstone_bp/loot_tables/blocks/ore.json",
-          "sha256": "d4f5eb38b528cd24e92727dad02d9d29d9cdce6db672795b5dfdfaf3dc073561"
+          "path": "starstone_bp/loot_tables/tel/starstone/blocks/ore.json",
+          "sha256": "81964bb9268277a2ad9191cf3a248958aad4de9ecdd11f10cfe771c04ebbcdf1"
         },
         {
           "path": "starstone_bp/recipes/cable.json",
-          "sha256": "6844cf4b129456d52aeb9de9c7c1adb0f81be5f5685312914a5fd626a16fd853"
+          "sha256": "9030c957efe9ee450a3952ad9db7cf7804c686e8d312097c17a834407c1e6429"
         },
         {
           "path": "starstone_bp/recipes/compressed_dust.json",
-          "sha256": "db81def4f893c4929e6839bbb08966257513d9f352f3794bbcf8d34ac591804e"
+          "sha256": "f82ff2f59649b1db84acd025b56af5190ae7cbf2f97147a7fff12a1c6ed3bd61"
         },
         {
           "path": "starstone_bp/recipes/conduit.json",
-          "sha256": "3dbfc6f9f7d40b0cfba9b1d020ece70f7a72c1f904bf918a6e66865d7f52367c"
+          "sha256": "8611e8f5fb8afd30360fe5b6a8113cd643c030a90e122c60f634e18c07e5f487"
         },
         {
           "path": "starstone_bp/recipes/conduit_elbow.json",
-          "sha256": "c3738c5a50923a0091452e1bbf63c2ad7d559205dd1b6ec09fa97b2e3741caed"
+          "sha256": "d9d54d93aed24c410641d8c9d7d60e1ce272e0ba10e8ee37c47944c9f3e9cb87"
         },
         {
           "path": "starstone_bp/recipes/ore_smelting.json",
-          "sha256": "1495bb113bc6403119a315966b850dc0865c0255da9b95513cd309025802d66b"
+          "sha256": "b1867682688f9995726aefea9b56cc1758668524bb23a6c9b0bf391ad2b7e945"
         },
         {
           "path": "starstone_bp/recipes/redstone_input.json",
-          "sha256": "baaf8d18494704dbae89adf0dd3a56f49509607da862340c0bf869384302900f"
+          "sha256": "0ac06cd1f8850c76a763a4b86ec34f0155e1d5758932fe37877687f00b2fe19e"
         },
         {
           "path": "starstone_bp/recipes/redstone_output.json",
-          "sha256": "922827bc8a259909c41c858df7cf070b8a56e5fc109ed058d62f641d1073a8d8"
+          "sha256": "6d5d802db6018befc460586ab1782f97b90c1882700bbc6fe6446fbb61ca18c5"
         },
         {
           "path": "starstone_bp/recipes/starstone_block.json",
-          "sha256": "a36687f238f71d6e687d9d2d84910ad331223624fe888df8962dddbdd77bb704"
+          "sha256": "25f17ef06fa2ddb5d65ab89f1531021c1e3d723a3064ff5da13507a0fada5def"
         }
       ],
-      "id": "starstone:dust",
+      "id": "tel_starstone:dust",
       "kind": "item",
       "name": "Starstone Dust",
       "nativeIds": [
-        "starstone:dust"
+        "tel_starstone:dust"
       ],
       "obtaining": [
         {
-          "id": "starstone:dust/obtain",
+          "id": "tel_starstone:dust/obtain",
           "kind": "gathering",
           "related": [],
-          "text": "Search newly generated underground Overworld terrain between Y {{starstone:ore/min-y}} and {{starstone:ore/max-y}}, with an extra ore band in the deep layers below Y {{starstone:ore/deep-y}}. Ore replaces stone and deepslate; existing chunks do not gain new ore. Mine Starstone Ore with an iron, diamond or netherite pickaxe for dust."
+          "text": "Search newly generated underground Overworld terrain between Y {{tel_starstone:ore/min-y}} and {{tel_starstone:ore/max-y}}, with an extra ore band in the deep layers below Y {{tel_starstone:ore/deep-y}}. Ore replaces stone and deepslate; existing chunks do not gain new ore. Mine Starstone Ore with an iron, diamond or netherite pickaxe for dust."
         }
       ],
       "relations": [
         {
           "kind": "obtained-from",
-          "target": "starstone:ore"
+          "target": "tel_starstone:ore"
         }
       ],
       "slug": "dust"
     },
     {
       "aliases": [
-        "starstone:inner_corner",
-        "starstone:inner_corner_trench"
+        "tel_starstone:inner_corner",
+        "tel_starstone:inner_corner_trench"
       ],
       "evidence": [
         {
           "path": "starstone_bp/block_materials.json",
-          "sha256": "7a0f750efe061a3c463c57bfcafb9721dcc13b2a67465bb501c90fb989005c7f"
+          "sha256": "f8124685e54f970de3ae076ca41489b3a033ce77a7950525e9dcbe223441715a"
         },
         {
           "path": "starstone_bp/blocks/inner_corner.json",
-          "sha256": "f1477b30f1fbe5417155a9a66b70c51524c7ceeb739753d2dfaba57ba55c9d98"
+          "sha256": "fa8f3ffc9a0cf90ebc5c4d2612f00f3982b2deef9c3a3f86a4fe2a677360d837"
         },
         {
           "path": "starstone_bp/items/inner_corner_item.json",
-          "sha256": "a9e0ca5cd017bd32eb7a5cb6730ed9c8566c8fa7311f9df9e16be532e1fad495"
+          "sha256": "1afd5d6b63c7a375243a1fe3ef737f9e4f9e677b330dcad1725d400243835ff7"
         },
         {
           "path": "starstone_bp/recipes/inner_corner.json",
-          "sha256": "baf8ef74f405eb7b716c18dd0f4dcf0940f151b35c52f94c7a11806feb39721b"
+          "sha256": "08dc7a2d912c7d6a7c390d2ef49f715d1ed14ed9d67add44b3804faec5ca17b4"
         },
         {
           "path": "starstone_bp/scripts/innerCorner.js",
-          "sha256": "eec68cba13d7397dacfd253fc30145573d1a87bd87599114db04e5c84a61dc10"
+          "sha256": "e86734c54bb377ec76ca5196f583ae12568736e1acc4ce1236c9267b2bc397e5"
         }
       ],
-      "id": "starstone:inner_corner_item",
+      "id": "tel_starstone:inner_corner_item",
       "kind": "item",
       "name": "Starstone Inner Corner",
       "nativeIds": [
-        "starstone:inner_corner_item"
+        "tel_starstone:inner_corner_item"
       ],
       "obtaining": [
         {
-          "id": "starstone:inner_corner_item/obtain",
+          "id": "tel_starstone:inner_corner_item/obtain",
           "kind": "crafting",
           "related": [],
           "text": "Craft it at a crafting table from 2 Starstone Cables."
@@ -229,7 +229,7 @@
       "relations": [
         {
           "kind": "used-in",
-          "target": "starstone:network"
+          "target": "tel_starstone:network"
         }
       ],
       "slug": "inner_corner_item"
@@ -239,34 +239,34 @@
       "evidence": [
         {
           "path": "starstone_bp/block_materials.json",
-          "sha256": "7a0f750efe061a3c463c57bfcafb9721dcc13b2a67465bb501c90fb989005c7f"
+          "sha256": "f8124685e54f970de3ae076ca41489b3a033ce77a7950525e9dcbe223441715a"
         },
         {
           "path": "starstone_bp/blocks/bridge.json",
-          "sha256": "9716fa7ed2f360264cb972d7de04ddd4c13539c058468814d1e60077f856edb4"
+          "sha256": "a2561c574c00b1dff2df05454d68c0a9b05a76e37806493838a8efc816feb8d2"
         },
         {
           "path": "starstone_bp/items/bridge.json",
-          "sha256": "e9749f699235bc3af51b60103c5b421664be5d8319cd9df78e6b75a9f0821014"
+          "sha256": "c31b1776376a021da8315907049bacee52e10a7792696a3399ae76f5ca23cb72"
         },
         {
           "path": "starstone_bp/recipes/bridge.json",
-          "sha256": "972ae33fd8ee1b93f03c837edf903b138599aa5c63e4f03f06d02edf1d50f28c"
+          "sha256": "873f0c700caff64929ca8440a337854564058ffb9d891e2429f956fac4948fbb"
         },
         {
           "path": "starstone_bp/scripts/electricalBlocks.js",
           "sha256": "36dc4459a0bad112c29375c0be4cf82771985024eb30286aee4d7182a5f4ca4f"
         }
       ],
-      "id": "starstone:bridge",
+      "id": "tel_starstone:bridge",
       "kind": "block",
       "name": "Starstone Bridge",
       "nativeIds": [
-        "starstone:bridge"
+        "tel_starstone:bridge"
       ],
       "obtaining": [
         {
-          "id": "starstone:bridge/obtain",
+          "id": "tel_starstone:bridge/obtain",
           "kind": "crafting",
           "related": [],
           "text": "Craft it at a crafting table from 4 Starstone Cables and an Iron Ingot; one craft makes 4 bridges."
@@ -275,7 +275,7 @@
       "relations": [
         {
           "kind": "used-in",
-          "target": "starstone:network"
+          "target": "tel_starstone:network"
         }
       ],
       "slug": "bridge"
@@ -285,30 +285,30 @@
       "evidence": [
         {
           "path": "starstone_bp/block_materials.json",
-          "sha256": "7a0f750efe061a3c463c57bfcafb9721dcc13b2a67465bb501c90fb989005c7f"
+          "sha256": "f8124685e54f970de3ae076ca41489b3a033ce77a7950525e9dcbe223441715a"
         },
         {
           "path": "starstone_bp/blocks/conduit.json",
-          "sha256": "a5c2e4910045aab6ed6b7a30d29541aeaa273f18158e63736c9a3022332a083f"
+          "sha256": "b87164cc5c1feef744f55d8a23a7dd538a05df1a5c2cd940a613d2a3d135d096"
         },
         {
           "path": "starstone_bp/recipes/conduit.json",
-          "sha256": "3dbfc6f9f7d40b0cfba9b1d020ece70f7a72c1f904bf918a6e66865d7f52367c"
+          "sha256": "8611e8f5fb8afd30360fe5b6a8113cd643c030a90e122c60f634e18c07e5f487"
         },
         {
           "path": "starstone_bp/scripts/electricalBlocks.js",
           "sha256": "36dc4459a0bad112c29375c0be4cf82771985024eb30286aee4d7182a5f4ca4f"
         }
       ],
-      "id": "starstone:conduit",
+      "id": "tel_starstone:conduit",
       "kind": "block",
       "name": "Starstone Conduit",
       "nativeIds": [
-        "starstone:conduit"
+        "tel_starstone:conduit"
       ],
       "obtaining": [
         {
-          "id": "starstone:conduit/obtain",
+          "id": "tel_starstone:conduit/obtain",
           "kind": "crafting",
           "related": [],
           "text": "Craft it at a crafting table from 2 Copper Ingots, 2 Starstone Dust and 1 Chiseled Stone Bricks; one craft makes 2 conduits."
@@ -317,7 +317,7 @@
       "relations": [
         {
           "kind": "used-in",
-          "target": "starstone:network"
+          "target": "tel_starstone:network"
         }
       ],
       "slug": "conduit"
@@ -327,22 +327,22 @@
       "evidence": [
         {
           "path": "starstone_bp/blocks/conduit_elbow.json",
-          "sha256": "7af7e6b1dec7f71d2f6230783c2b46864b0b81ad743ff187f72a5d298e4aa547"
+          "sha256": "7916ada0987e88fb58b035fd3faaafa2725d6b9cd8b1428d37ceaca8da4d671e"
         },
         {
           "path": "starstone_bp/recipes/conduit_elbow.json",
-          "sha256": "c3738c5a50923a0091452e1bbf63c2ad7d559205dd1b6ec09fa97b2e3741caed"
+          "sha256": "d9d54d93aed24c410641d8c9d7d60e1ce272e0ba10e8ee37c47944c9f3e9cb87"
         }
       ],
-      "id": "starstone:conduit_elbow",
+      "id": "tel_starstone:conduit_elbow",
       "kind": "block",
       "name": "Starstone Conduit Elbow",
       "nativeIds": [
-        "starstone:conduit_elbow"
+        "tel_starstone:conduit_elbow"
       ],
       "obtaining": [
         {
-          "id": "starstone:conduit_elbow/obtain",
+          "id": "tel_starstone:conduit_elbow/obtain",
           "kind": "crafting",
           "related": [],
           "text": "Craft it at a crafting table from 2 Copper Ingots, 2 Starstone Dust and 1 Chiseled Stone Bricks, laid out as for a Starstone Conduit but with the top Dust and the right Copper Ingot swapped; one craft makes 2 elbows."
@@ -351,7 +351,7 @@
       "relations": [
         {
           "kind": "used-in",
-          "target": "starstone:network"
+          "target": "tel_starstone:network"
         }
       ],
       "slug": "conduit-elbow"
@@ -361,30 +361,30 @@
       "evidence": [
         {
           "path": "starstone_bp/block_materials.json",
-          "sha256": "7a0f750efe061a3c463c57bfcafb9721dcc13b2a67465bb501c90fb989005c7f"
+          "sha256": "f8124685e54f970de3ae076ca41489b3a033ce77a7950525e9dcbe223441715a"
         },
         {
           "path": "starstone_bp/blocks/generator.json",
-          "sha256": "242f17f3aa6b222d14df841a1f9177d74e584341eedf96e2ef6d97e1dcab9b50"
+          "sha256": "ae3f6dc942bdd00024828b3738d0a53faba2db8c7ad4e995435ce32bb129ced9"
         },
         {
           "path": "starstone_bp/recipes/generator.json",
-          "sha256": "413bd92c9a0eca56df9c3558105841400c7f3d5bb6858ddce8019da4edd460f6"
+          "sha256": "62842ab43280836925dbfec2b92e710738642b5d3a5c16e18cffd4fd50588e83"
         },
         {
           "path": "starstone_bp/scripts/generatorComponent.js",
-          "sha256": "c37df855288d917292ae63223915bdc62d4a04b4d342e7bf2588cf69499bbab7"
+          "sha256": "2fcc71b01b4c9551d25734090d1878d2ae17d684d20f2d1591fe29d77f8d5167"
         }
       ],
-      "id": "starstone:generator",
+      "id": "tel_starstone:generator",
       "kind": "block",
       "name": "Starstone Generator",
       "nativeIds": [
-        "starstone:generator"
+        "tel_starstone:generator"
       ],
       "obtaining": [
         {
-          "id": "starstone:generator/obtain",
+          "id": "tel_starstone:generator/obtain",
           "kind": "crafting",
           "related": [],
           "text": "Craft it at a crafting table from 6 Copper Ingots, 2 Starstone Crystals and a Gold Ingot. Smelt Compressed Starstone Dust in a furnace for the crystals."
@@ -393,7 +393,7 @@
       "relations": [
         {
           "kind": "used-in",
-          "target": "starstone:network"
+          "target": "tel_starstone:network"
         }
       ],
       "slug": "generator"
@@ -403,34 +403,34 @@
       "evidence": [
         {
           "path": "starstone_bp/block_materials.json",
-          "sha256": "7a0f750efe061a3c463c57bfcafb9721dcc13b2a67465bb501c90fb989005c7f"
+          "sha256": "f8124685e54f970de3ae076ca41489b3a033ce77a7950525e9dcbe223441715a"
         },
         {
           "path": "starstone_bp/blocks/lamp.json",
-          "sha256": "701df961fafee7ccb0c9d9b7ae834e103e61f312e3772033b336b9e379772367"
+          "sha256": "bffcf2ffb4bb77d0220af1f301126bed95f6151b21b1bed244016298d4d246ef"
         },
         {
           "path": "starstone_bp/items/lamp.json",
-          "sha256": "d9060c1a88fb3bcff988661f59a1bf0c03f37fd46fdaba9eaa9c4e4840840426"
+          "sha256": "03a9530ee07a876ed659edd01687fd5594d82cc335fbb6b91b79c79ccf655370"
         },
         {
           "path": "starstone_bp/recipes/lamp.json",
-          "sha256": "b7885e8b19ceeb0913360dcbdd7e4fabdfa6692589d67814da2fc8c2854b1e0e"
+          "sha256": "2e4a78f91db92b0f730b8c398d29eb8f8ba06d8baa7b73c450e96d802d52d4af"
         },
         {
           "path": "starstone_bp/scripts/cornerTopology.js",
           "sha256": "4c267972bbec46a3617c1ca410425e21bb5f4ff84d27b312f66bc94e25bc7993"
         }
       ],
-      "id": "starstone:lamp",
+      "id": "tel_starstone:lamp",
       "kind": "block",
       "name": "Starstone Lamp",
       "nativeIds": [
-        "starstone:lamp"
+        "tel_starstone:lamp"
       ],
       "obtaining": [
         {
-          "id": "starstone:lamp/obtain",
+          "id": "tel_starstone:lamp/obtain",
           "kind": "crafting",
           "related": [],
           "text": "Craft it at a crafting table from a Starstone Crystal, a Copper Ingot and 1 Glass. Smelt Compressed Starstone Dust in a furnace for the crystal."
@@ -439,7 +439,7 @@
       "relations": [
         {
           "kind": "used-in",
-          "target": "starstone:network"
+          "target": "tel_starstone:network"
         }
       ],
       "slug": "lamp"
@@ -449,19 +449,19 @@
       "evidence": [
         {
           "path": "starstone_bp/block_materials.json",
-          "sha256": "7a0f750efe061a3c463c57bfcafb9721dcc13b2a67465bb501c90fb989005c7f"
+          "sha256": "f8124685e54f970de3ae076ca41489b3a033ce77a7950525e9dcbe223441715a"
         },
         {
           "path": "starstone_bp/blocks/hardlight_panel.json",
-          "sha256": "82f6ece0f9e016e5a46b3d31e4410f3c7c768b469c36f60995b745360c7579d0"
+          "sha256": "4a4a468b6c76a275c09f20459de39ef906e6e701449b583ee1b93147c3a7af91"
         },
         {
           "path": "starstone_bp/items/hardlight_panel.json",
-          "sha256": "c0f03836f4f38decff74fcd443c9682d3f6466a7460d431a6c0292065dc70e69"
+          "sha256": "e257aad5f5d071abc91bdc7fd7fc00549991d6623d9bf9ce0691873d19e17b25"
         },
         {
           "path": "starstone_bp/recipes/hardlight_panel.json",
-          "sha256": "eb9cae518953d892214963fc684e73c6fd99b91195624460aa5d48c0f25fada5"
+          "sha256": "2729ac4ade404fc657b5088d10185b6ab2487b1665332a422ce34cbb61ac244c"
         },
         {
           "path": "starstone_bp/scripts/networkPower.js",
@@ -469,18 +469,18 @@
         },
         {
           "path": "starstone_bp/scripts/panelComponent.js",
-          "sha256": "09ca2a0203171bd652f0ad3c8aba9034ea700791a95f49522e5314dcf6a7cdd6"
+          "sha256": "e12ec732200773b83f6719f639bb5810d52cd10912129d3bb75b0e2c2e694c5b"
         }
       ],
-      "id": "starstone:hardlight_panel",
+      "id": "tel_starstone:hardlight_panel",
       "kind": "block",
       "name": "Force Field",
       "nativeIds": [
-        "starstone:hardlight_panel"
+        "tel_starstone:hardlight_panel"
       ],
       "obtaining": [
         {
-          "id": "starstone:hardlight_panel/obtain",
+          "id": "tel_starstone:hardlight_panel/obtain",
           "kind": "crafting",
           "related": [],
           "text": "Craft it at a crafting table from 8 Glass Panes around a Starstone Crystal; one craft gives 8. Smelt Compressed Starstone Dust in a furnace for the crystal."
@@ -489,7 +489,7 @@
       "relations": [
         {
           "kind": "used-in",
-          "target": "starstone:network"
+          "target": "tel_starstone:network"
         }
       ],
       "slug": "force-field"
@@ -499,31 +499,31 @@
       "evidence": [
         {
           "path": "starstone_bp/block_materials.json",
-          "sha256": "7a0f750efe061a3c463c57bfcafb9721dcc13b2a67465bb501c90fb989005c7f"
+          "sha256": "f8124685e54f970de3ae076ca41489b3a033ce77a7950525e9dcbe223441715a"
         },
         {
           "path": "starstone_bp/blocks/hologram_pedestal.json",
-          "sha256": "13267b0b4533fe3f207d08256dbc743d6797de9dec9123105d02dabb7b5160de"
+          "sha256": "7cd27231e14fb89e4ef4b3ef1e6a3de921c628bcc8e94291a8ba234f1b160e0d"
         },
         {
           "path": "starstone_bp/items/hologram_pedestal.json",
-          "sha256": "53cd43dd09e9c4b91009ac5376d9ea014293c2a7a42bc1eb34f0db8e0b084489"
+          "sha256": "1e209d828e3b0357d508a2bb335340aeff8e3479d61bde2ff83cebc33c3c68b2"
         },
         {
           "path": "starstone_bp/recipes/hologram_pedestal.json",
-          "sha256": "40dfb71878eb27829ee4c493cf3eaf8dccb8108f2305065084bc5a15c011f63f"
+          "sha256": "c26b2a75c00a24e09ee73a7a60b2c95b0c90c8df499f3358c6b0128102689c1f"
         }
       ],
-      "id": "starstone:hologram_pedestal",
+      "id": "tel_starstone:hologram_pedestal",
       "kind": "block",
       "name": "Hologram Pedestal",
       "nativeIds": [
-        "starstone:hologram_pedestal",
-        "starstone:hologram_pedestal_display"
+        "tel_starstone:hologram_pedestal",
+        "tel_starstone:hologram_pedestal_display"
       ],
       "obtaining": [
         {
-          "id": "starstone:hologram_pedestal/obtain",
+          "id": "tel_starstone:hologram_pedestal/obtain",
           "kind": "crafting",
           "related": [],
           "text": "Craft it at a crafting table from a Glass Pane, a Starstone Crystal and 3 Smooth Stone Slabs: the pane on top, the crystal in the middle and the slabs along the bottom row. Smelt Compressed Starstone Dust in a furnace for the crystal."
@@ -532,7 +532,7 @@
       "relations": [
         {
           "kind": "used-in",
-          "target": "starstone:network"
+          "target": "tel_starstone:network"
         }
       ],
       "slug": "hologram-pedestal"
@@ -542,45 +542,45 @@
       "evidence": [
         {
           "path": "starstone_bp/blocks/ore.json",
-          "sha256": "1bacee4227a0f1ba2edd10ac8b768490d4776ad7557c93e6a6f65edcba65a2e5"
+          "sha256": "467bd47de3df0d0e37095cf92ab1d6eb373cfc0d392e477f27c78117f190894e"
         },
         {
           "path": "starstone_bp/feature_rules/ore_deep.json",
-          "sha256": "02bc9e1550dde82ddac3a1f74cc76f4ddf4f3896e2baa164630583171e5d7813"
+          "sha256": "a1fe407ed9a609d23f4adb67b1a9f1635a496b2800e3b33cb10597d29fd00511"
         },
         {
           "path": "starstone_bp/feature_rules/ore_underground.json",
-          "sha256": "b9e52bd9023432741cfb19698a2852ec9336f0574c95c908e068634fe889eb83"
+          "sha256": "f6699f14494054eabf870bc53f1972da710568d82016f6d5a08c90fb19160006"
         },
         {
-          "path": "starstone_bp/loot_tables/blocks/ore.json",
-          "sha256": "d4f5eb38b528cd24e92727dad02d9d29d9cdce6db672795b5dfdfaf3dc073561"
+          "path": "starstone_bp/loot_tables/tel/starstone/blocks/ore.json",
+          "sha256": "81964bb9268277a2ad9191cf3a248958aad4de9ecdd11f10cfe771c04ebbcdf1"
         },
         {
           "path": "starstone_bp/recipes/ore_smelting.json",
-          "sha256": "1495bb113bc6403119a315966b850dc0865c0255da9b95513cd309025802d66b"
+          "sha256": "b1867682688f9995726aefea9b56cc1758668524bb23a6c9b0bf391ad2b7e945"
         },
         {
           "path": "starstone_bp/scripts/harvestGate.js",
-          "sha256": "c718c18bebe1ab2dd0fc91f5a4747fdcd8b8054dadf22686c4ab5766060b6ac6"
+          "sha256": "05b8ca2000d478b7f149e2d021cddc878d79c4e83c2e439625fbcfe386e95432"
         },
         {
           "path": "starstone_bp/scripts/oreExperience.js",
-          "sha256": "3d0b641a1edab88757c749d1f122dc1b90a2c54371cfa0ca38990eeb427cbe5d"
+          "sha256": "9a31bad32b9f4a1f6560cf9c001e818dba2b89277677b2fbfed441cfaf196c11"
         }
       ],
-      "id": "starstone:ore",
+      "id": "tel_starstone:ore",
       "kind": "block",
       "name": "Starstone Ore",
       "nativeIds": [
-        "starstone:ore"
+        "tel_starstone:ore"
       ],
       "obtaining": [
         {
-          "id": "starstone:ore/obtain",
+          "id": "tel_starstone:ore/obtain",
           "kind": "gathering",
           "related": [],
-          "text": "Search newly generated underground Overworld terrain between Y {{starstone:ore/min-y}} and {{starstone:ore/max-y}}, with an extra ore band in the deep layers below Y {{starstone:ore/deep-y}}. Ore replaces stone and deepslate; existing chunks do not gain new ore. Use Silk Touch on an iron, diamond or netherite pickaxe to collect the ore block."
+          "text": "Search newly generated underground Overworld terrain between Y {{tel_starstone:ore/min-y}} and {{tel_starstone:ore/max-y}}, with an extra ore band in the deep layers below Y {{tel_starstone:ore/deep-y}}. Ore replaces stone and deepslate; existing chunks do not gain new ore. Use Silk Touch on an iron, diamond or netherite pickaxe to collect the ore block."
         }
       ],
       "relations": [],
@@ -591,26 +591,26 @@
       "evidence": [
         {
           "path": "starstone_bp/blocks/starstone_block.json",
-          "sha256": "67e27aa66353163ad43fcaf7628ae3a029bb8be5e7f05da8d7f5dac562b4216b"
+          "sha256": "778aa2e5de4a1235570c580b132fe7f05e4f73458c68f4cfa448d6d1a753790e"
         },
         {
           "path": "starstone_bp/recipes/starstone_block.json",
-          "sha256": "a36687f238f71d6e687d9d2d84910ad331223624fe888df8962dddbdd77bb704"
+          "sha256": "25f17ef06fa2ddb5d65ab89f1531021c1e3d723a3064ff5da13507a0fada5def"
         },
         {
           "path": "starstone_bp/recipes/starstone_block_to_dust.json",
-          "sha256": "8655dcbc030b0431456fec88e8860134514c96a8a98b870ec7db7f618e9cdbdc"
+          "sha256": "0ae8a3ed319241c1c6f771b86414c94ef437caf32727da2101ef57253ebcc893"
         }
       ],
-      "id": "starstone:starstone_block",
+      "id": "tel_starstone:starstone_block",
       "kind": "block",
       "name": "Block of Starstone",
       "nativeIds": [
-        "starstone:starstone_block"
+        "tel_starstone:starstone_block"
       ],
       "obtaining": [
         {
-          "id": "starstone:starstone_block/obtain",
+          "id": "tel_starstone:starstone_block/obtain",
           "kind": "crafting",
           "related": [],
           "text": "Craft it at a crafting table from 9 Starstone Dust. Put the block back in a crafting table to get the 9 dust back."
@@ -619,7 +619,7 @@
       "relations": [
         {
           "kind": "obtained-from",
-          "target": "starstone:dust"
+          "target": "tel_starstone:dust"
         }
       ],
       "slug": "starstone_block"
@@ -629,34 +629,34 @@
       "evidence": [
         {
           "path": "starstone_bp/block_materials.json",
-          "sha256": "7a0f750efe061a3c463c57bfcafb9721dcc13b2a67465bb501c90fb989005c7f"
+          "sha256": "f8124685e54f970de3ae076ca41489b3a033ce77a7950525e9dcbe223441715a"
         },
         {
           "path": "starstone_bp/blocks/redstone_input.json",
-          "sha256": "36d4d055fa8bf931622d18b7ba327e09420c49de1ac7f8eada2a99cc8d4c2290"
+          "sha256": "2876ae114e5730a2d9d60ed9b3b58fadc5a7b0d4f58e5c5453d007afb7766e33"
         },
         {
           "path": "starstone_bp/items/redstone_input.json",
-          "sha256": "aecb2bf10ccb283976a91079cb23daea915d5d44b6304b2f13d612904c7f6e26"
+          "sha256": "8204a572b52e793cf4b04cc27287a402d54c2af0de0b4ffcd4ceae80466c28f0"
         },
         {
           "path": "starstone_bp/recipes/redstone_input.json",
-          "sha256": "baaf8d18494704dbae89adf0dd3a56f49509607da862340c0bf869384302900f"
+          "sha256": "0ac06cd1f8850c76a763a4b86ec34f0155e1d5758932fe37877687f00b2fe19e"
         },
         {
           "path": "starstone_bp/scripts/redstoneAdapters.js",
-          "sha256": "37ba144e946a6cbcd0718ffe8e78ca2cfcc3d6b23cacb72bd02c09cb025e6060"
+          "sha256": "a70c4023c507a11f616d4a5b0f7fb9af83c605764154fc9e977b7bfff69e7415"
         }
       ],
-      "id": "starstone:redstone_input",
+      "id": "tel_starstone:redstone_input",
       "kind": "block",
       "name": "Starstone Redstone Input",
       "nativeIds": [
-        "starstone:redstone_input"
+        "tel_starstone:redstone_input"
       ],
       "obtaining": [
         {
-          "id": "starstone:redstone_input/obtain",
+          "id": "tel_starstone:redstone_input/obtain",
           "kind": "crafting",
           "related": [],
           "text": "Craft it at a crafting table around a Comparator, with a Starstone Crystal, a Copper Ingot, 1 Starstone Dust and 1 Redstone Dust. Smelt Compressed Starstone Dust in a furnace for the crystal."
@@ -670,34 +670,34 @@
       "evidence": [
         {
           "path": "starstone_bp/block_materials.json",
-          "sha256": "7a0f750efe061a3c463c57bfcafb9721dcc13b2a67465bb501c90fb989005c7f"
+          "sha256": "f8124685e54f970de3ae076ca41489b3a033ce77a7950525e9dcbe223441715a"
         },
         {
           "path": "starstone_bp/blocks/redstone_output.json",
-          "sha256": "89aa1df64284abc6abd37c96bf8e6fe28399cc3fc7c7b5b68f404d5cbe0f9d1b"
+          "sha256": "92986d3c421471a5d14a886818119d4965b30622ef74534de7d86c29c57c4899"
         },
         {
           "path": "starstone_bp/items/redstone_output.json",
-          "sha256": "4f88a07ca896958a0065020754198f6c22bf5f9384e1099148abaa45841abba3"
+          "sha256": "81411653b22de46614180afb4eb3c45f446c22819b5d41a81b9c1a8efd499bfb"
         },
         {
           "path": "starstone_bp/recipes/redstone_output.json",
-          "sha256": "922827bc8a259909c41c858df7cf070b8a56e5fc109ed058d62f641d1073a8d8"
+          "sha256": "6d5d802db6018befc460586ab1782f97b90c1882700bbc6fe6446fbb61ca18c5"
         },
         {
           "path": "starstone_bp/scripts/redstoneAdapters.js",
-          "sha256": "37ba144e946a6cbcd0718ffe8e78ca2cfcc3d6b23cacb72bd02c09cb025e6060"
+          "sha256": "a70c4023c507a11f616d4a5b0f7fb9af83c605764154fc9e977b7bfff69e7415"
         }
       ],
-      "id": "starstone:redstone_output",
+      "id": "tel_starstone:redstone_output",
       "kind": "block",
       "name": "Starstone Redstone Output",
       "nativeIds": [
-        "starstone:redstone_output"
+        "tel_starstone:redstone_output"
       ],
       "obtaining": [
         {
-          "id": "starstone:redstone_output/obtain",
+          "id": "tel_starstone:redstone_output/obtain",
           "kind": "crafting",
           "related": [],
           "text": "Craft it at a crafting table around a Redstone Repeater, with a Starstone Crystal, a Copper Ingot, 1 Starstone Dust and 1 Redstone Dust. Smelt Compressed Starstone Dust in a furnace for the crystal."
@@ -711,11 +711,11 @@
       "evidence": [
         {
           "path": "starstone_bp/blocks/spike_trap.json",
-          "sha256": "40c84c7c51ede669f30959c4de650b019e5680ab4b7a20c46a3a1f5cf4c4ca23"
+          "sha256": "bb4425bd2edfedfd7361e5b26c799d88ad6a5d46e6b1c1d59d77130cdb675276"
         },
         {
           "path": "starstone_bp/recipes/spike_trap.json",
-          "sha256": "b671e23ca5a785812930f75b04f99fd75b0000e34993ed5794697a82c9a1a4e6"
+          "sha256": "0f11bfad4d58438dd8dca1e3420e753473ee694221fdc51fce13757895ba45a9"
         },
         {
           "path": "starstone_bp/scripts/damageStep.js",
@@ -723,23 +723,23 @@
         },
         {
           "path": "starstone_bp/scripts/killCredit.js",
-          "sha256": "35a7e78a4865335fc7c6de94c3cdd81406b9c11d9d3d2826e7787c9fb05a1be6"
+          "sha256": "23fb970bdb9a3e9d47b9f6e7ad1f327040c9545f301a9df060b707f551b584de"
         },
         {
           "path": "starstone_bp/scripts/timedDevices.js",
-          "sha256": "77be413109a6837574b05a8a363fa910fcf4c8d2229ad5867ab834ecfb6fbc97"
+          "sha256": "c40a3657aadd75f4ed25afdec887b3fda1b0bc71768056269cff1aa64554d9ea"
         }
       ],
-      "id": "starstone:spike_trap",
+      "id": "tel_starstone:spike_trap",
       "kind": "block",
       "name": "Spike Trap",
       "nativeIds": [
-        "starstone:spike_trap",
-        "starstone:spike_trap_display"
+        "tel_starstone:spike_trap",
+        "tel_starstone:spike_trap_display"
       ],
       "obtaining": [
         {
-          "id": "starstone:spike_trap/obtain",
+          "id": "tel_starstone:spike_trap/obtain",
           "kind": "crafting",
           "related": [],
           "text": "Craft it at a crafting table from a Trident, 3 Iron Ingots, 4 Chiseled Stone Bricks and a Starstone Crystal; one craft makes 2 traps. Smelt Compressed Starstone Dust in a furnace for the crystal."
@@ -748,7 +748,7 @@
       "relations": [
         {
           "kind": "used-in",
-          "target": "starstone:network"
+          "target": "tel_starstone:network"
         }
       ],
       "slug": "spike_trap"
@@ -758,11 +758,11 @@
       "evidence": [
         {
           "path": "starstone_bp/blocks/flame_jet.json",
-          "sha256": "3923953dc2e448ac3efe3b03b78b6c29b3569690c85ae4139c00dc48162e2e5f"
+          "sha256": "049d4eacae501d31c3264bb5a266e44dfc4f1625caa9bcbc25da5bebfed7462e"
         },
         {
           "path": "starstone_bp/recipes/flame_jet.json",
-          "sha256": "c10deb0edce46fa2f8984d71296af854ca866dbe88ec330a5b25d5a315761992"
+          "sha256": "0f1fde4a186b28478cb8f8d163af53653de6334ac8d7cf73f25f0288e46ddba1"
         },
         {
           "path": "starstone_bp/scripts/damageStep.js",
@@ -770,22 +770,22 @@
         },
         {
           "path": "starstone_bp/scripts/killCredit.js",
-          "sha256": "35a7e78a4865335fc7c6de94c3cdd81406b9c11d9d3d2826e7787c9fb05a1be6"
+          "sha256": "23fb970bdb9a3e9d47b9f6e7ad1f327040c9545f301a9df060b707f551b584de"
         },
         {
           "path": "starstone_bp/scripts/timedDevices.js",
-          "sha256": "77be413109a6837574b05a8a363fa910fcf4c8d2229ad5867ab834ecfb6fbc97"
+          "sha256": "c40a3657aadd75f4ed25afdec887b3fda1b0bc71768056269cff1aa64554d9ea"
         }
       ],
-      "id": "starstone:flame_jet",
+      "id": "tel_starstone:flame_jet",
       "kind": "block",
       "name": "Flame Jet",
       "nativeIds": [
-        "starstone:flame_jet"
+        "tel_starstone:flame_jet"
       ],
       "obtaining": [
         {
-          "id": "starstone:flame_jet/obtain",
+          "id": "tel_starstone:flame_jet/obtain",
           "kind": "crafting",
           "related": [],
           "text": "Craft it at a crafting table from a Blaze Rod, 3 Iron Ingots, 4 Chiseled Stone Bricks and a Starstone Crystal; one craft makes 2 jets. Smelt Compressed Starstone Dust in a furnace for the crystal."
@@ -794,7 +794,7 @@
       "relations": [
         {
           "kind": "used-in",
-          "target": "starstone:network"
+          "target": "tel_starstone:network"
         }
       ],
       "slug": "flame_jet"
@@ -808,7 +808,7 @@
         },
         {
           "path": "starstone_bp/scripts/cableComponent.js",
-          "sha256": "e40d4ed86533db495625523eb0c63c4323288bbe8cefb632538c9f97e4fe6c32"
+          "sha256": "8b4e1fd06a8b15db4098a505c43e2a38658a79fbe9b76e6ad14695b0ccd3ebcd"
         },
         {
           "path": "starstone_bp/scripts/cableTopology.js",
@@ -816,15 +816,15 @@
         },
         {
           "path": "starstone_bp/scripts/chunkController.js",
-          "sha256": "911871f071f3cf8e51004be3825f2b4bfdf152b0ee34c08ff5f7459ea80b2153"
+          "sha256": "a8e6f5bcb6564616b50db90fddf6f29de8e1b716c249be3672a0aa9faa4e6cd5"
         },
         {
           "path": "starstone_bp/scripts/chunkIndex.js",
-          "sha256": "718742aaeba392d327f79bcecc4453f8d14448d13d43e421d3a6cb4c4c061c49"
+          "sha256": "66f874163febcf7740affc9867f0fb8c8d44584ec946f42ad8f1ae98bbca83d7"
         },
         {
           "path": "starstone_bp/scripts/constants.js",
-          "sha256": "2650ec8308bdd0defd1c04a03a3dc2de47d7b3e586d2be2ea037fab2f807947b"
+          "sha256": "0b7186e518d429a9052f77e776e45022082a0388764c4c26f94a8d7bf203fd45"
         },
         {
           "path": "starstone_bp/scripts/cornerTopology.js",
@@ -832,7 +832,7 @@
         },
         {
           "path": "starstone_bp/scripts/diagnostics.js",
-          "sha256": "e37d968fced388d32501d19fbb92db11e91990aa1928ee8c13f2410486c52b73"
+          "sha256": "eac7902b493d4d8b6be36a4cf2f1007a5121b1a4e5c79c99a6201721841989d8"
         },
         {
           "path": "starstone_bp/scripts/electricalBlocks.js",
@@ -840,11 +840,11 @@
         },
         {
           "path": "starstone_bp/scripts/generatorComponent.js",
-          "sha256": "c37df855288d917292ae63223915bdc62d4a04b4d342e7bf2588cf69499bbab7"
+          "sha256": "2fcc71b01b4c9551d25734090d1878d2ae17d684d20f2d1591fe29d77f8d5167"
         },
         {
           "path": "starstone_bp/scripts/harvestGate.js",
-          "sha256": "c718c18bebe1ab2dd0fc91f5a4747fdcd8b8054dadf22686c4ab5766060b6ac6"
+          "sha256": "05b8ca2000d478b7f149e2d021cddc878d79c4e83c2e439625fbcfe386e95432"
         },
         {
           "path": "starstone_bp/scripts/harvestWear.js",
@@ -852,7 +852,7 @@
         },
         {
           "path": "starstone_bp/scripts/innerCorner.js",
-          "sha256": "eec68cba13d7397dacfd253fc30145573d1a87bd87599114db04e5c84a61dc10"
+          "sha256": "e86734c54bb377ec76ca5196f583ae12568736e1acc4ce1236c9267b2bc397e5"
         },
         {
           "path": "starstone_bp/scripts/main.js",
@@ -860,11 +860,11 @@
         },
         {
           "path": "starstone_bp/scripts/messages.js",
-          "sha256": "9e0eba5233123c49795d476c77fe24cc009ad84a20fb10b1e4c42288eb5a784d"
+          "sha256": "8425002bad40985a1a103c7174fb3deddc9335c7b601a110a93710c72616096a"
         },
         {
           "path": "starstone_bp/scripts/mutationController.js",
-          "sha256": "fdb73a9c1d27c2776c46de9de83916012bfc3f98c7e757c5162e5030416c16d6"
+          "sha256": "d33a5d79b89a46df8678ebc6979c698b0d6c2b8e625a0b66252533e36ce84bc8"
         },
         {
           "path": "starstone_bp/scripts/networkController.js",
@@ -888,19 +888,19 @@
         },
         {
           "path": "starstone_bp/scripts/oreExperience.js",
-          "sha256": "3d0b641a1edab88757c749d1f122dc1b90a2c54371cfa0ca38990eeb427cbe5d"
+          "sha256": "9a31bad32b9f4a1f6560cf9c001e818dba2b89277677b2fbfed441cfaf196c11"
         },
         {
           "path": "starstone_bp/scripts/panelComponent.js",
-          "sha256": "09ca2a0203171bd652f0ad3c8aba9034ea700791a95f49522e5314dcf6a7cdd6"
+          "sha256": "e12ec732200773b83f6719f639bb5810d52cd10912129d3bb75b0e2c2e694c5b"
         },
         {
           "path": "starstone_bp/scripts/persistence.js",
-          "sha256": "10624f4857a20f13f5a9b34560e9d5de89953958fb6f2b672d88b8d947afb73f"
+          "sha256": "9e007ff3f5f46ff0f4d118126bfa37f4c30e75f4a7ced3c585a2e2eb5c1b439d"
         },
         {
           "path": "starstone_bp/scripts/pistonController.js",
-          "sha256": "82166fc3a44d93462ce9a07b2e4f7bbe8692cc7b307b9c1c7c87bd5a403b8b12"
+          "sha256": "3409aa68bef532df6ed32761eaac0fba10f776aab385d00d230cc56f0fb9c9c8"
         },
         {
           "path": "starstone_bp/scripts/pistonRepair.js",
@@ -912,11 +912,11 @@
         },
         {
           "path": "starstone_bp/scripts/powerPropagation.js",
-          "sha256": "19c9bb75ce017da30853d7d51751231434b094b1640d9a3cfb804e829d6d3b70"
+          "sha256": "63c01be06f9cc10da9bcafb78d177019edfdfd36d7e377dba1c9557cac623962"
         },
         {
           "path": "starstone_bp/scripts/redstoneAdapters.js",
-          "sha256": "37ba144e946a6cbcd0718ffe8e78ca2cfcc3d6b23cacb72bd02c09cb025e6060"
+          "sha256": "a70c4023c507a11f616d4a5b0f7fb9af83c605764154fc9e977b7bfff69e7415"
         },
         {
           "path": "starstone_bp/scripts/repair.js",
@@ -943,13 +943,13 @@
           "sha256": "af9bb4764a3f6c426daeeea70fa97adfe5bd9991241f1b36591ce76fa39b49e3"
         }
       ],
-      "id": "starstone:network",
+      "id": "tel_starstone:network",
       "kind": "system",
       "name": "Power networks",
       "nativeIds": [],
       "obtaining": [
         {
-          "id": "starstone:network/obtain",
+          "id": "tel_starstone:network/obtain",
           "kind": "system",
           "related": [],
           "text": "Connect cables, conduits and devices to an enabled generator or powered redstone input."
@@ -960,167 +960,167 @@
     },
     {
       "aliases": [
-        "starstone:neon_a",
-        "starstone:neon_b",
-        "starstone:neon_c",
-        "starstone:neon_d",
-        "starstone:neon_e",
-        "starstone:neon_f",
-        "starstone:neon_g",
-        "starstone:neon_h",
-        "starstone:neon_i",
-        "starstone:neon_j",
-        "starstone:neon_k",
-        "starstone:neon_l",
-        "starstone:neon_m",
-        "starstone:neon_n",
-        "starstone:neon_o",
-        "starstone:neon_p",
-        "starstone:neon_q",
-        "starstone:neon_r",
-        "starstone:neon_s",
-        "starstone:neon_t",
-        "starstone:neon_u",
-        "starstone:neon_v",
-        "starstone:neon_w",
-        "starstone:neon_x",
-        "starstone:neon_y",
-        "starstone:neon_z",
-        "starstone:neon_0",
-        "starstone:neon_1",
-        "starstone:neon_2",
-        "starstone:neon_3",
-        "starstone:neon_4",
-        "starstone:neon_5",
-        "starstone:neon_6",
-        "starstone:neon_7",
-        "starstone:neon_8",
-        "starstone:neon_9",
-        "starstone:neon_colon",
-        "starstone:neon_exclamation",
-        "starstone:neon_question",
-        "starstone:neon_plus",
-        "starstone:neon_hyphen",
-        "starstone:neon_period",
-        "starstone:neon_apostrophe",
-        "starstone:neon_at"
+        "tel_starstone:neon_a",
+        "tel_starstone:neon_b",
+        "tel_starstone:neon_c",
+        "tel_starstone:neon_d",
+        "tel_starstone:neon_e",
+        "tel_starstone:neon_f",
+        "tel_starstone:neon_g",
+        "tel_starstone:neon_h",
+        "tel_starstone:neon_i",
+        "tel_starstone:neon_j",
+        "tel_starstone:neon_k",
+        "tel_starstone:neon_l",
+        "tel_starstone:neon_m",
+        "tel_starstone:neon_n",
+        "tel_starstone:neon_o",
+        "tel_starstone:neon_p",
+        "tel_starstone:neon_q",
+        "tel_starstone:neon_r",
+        "tel_starstone:neon_s",
+        "tel_starstone:neon_t",
+        "tel_starstone:neon_u",
+        "tel_starstone:neon_v",
+        "tel_starstone:neon_w",
+        "tel_starstone:neon_x",
+        "tel_starstone:neon_y",
+        "tel_starstone:neon_z",
+        "tel_starstone:neon_0",
+        "tel_starstone:neon_1",
+        "tel_starstone:neon_2",
+        "tel_starstone:neon_3",
+        "tel_starstone:neon_4",
+        "tel_starstone:neon_5",
+        "tel_starstone:neon_6",
+        "tel_starstone:neon_7",
+        "tel_starstone:neon_8",
+        "tel_starstone:neon_9",
+        "tel_starstone:neon_colon",
+        "tel_starstone:neon_exclamation",
+        "tel_starstone:neon_question",
+        "tel_starstone:neon_plus",
+        "tel_starstone:neon_hyphen",
+        "tel_starstone:neon_period",
+        "tel_starstone:neon_apostrophe",
+        "tel_starstone:neon_at"
       ],
       "evidence": [
         {
           "path": "docs/NEON-LETTERS.md",
-          "sha256": "f6c5a23fd9bad65f1b42257f1fda8357c89f5e8a72ae98ec99fdfaec21b07750"
+          "sha256": "1169efe64c5f2647675821ed3beb85e5ee28856858e4fa323d2fbb0dce0de6ec"
         },
         {
           "path": "starstone_letters_bp/recipes/neon/1.json",
-          "sha256": "f6ed4e8fd59dfc17100a3b1d747fc400b977e8d56e2cb0707675d75ac8ba2723"
+          "sha256": "00640575ba8f672c9f09f60e6ef87bf633898a78110863f58df0edc0971db7e4"
         },
         {
           "path": "starstone_letters_bp/recipes/neon/a.json",
-          "sha256": "83396bd6203eb57d758cb082f2d98b4f433c96288d6e9ed91ae3303d91959897"
+          "sha256": "783d0ff424960560c01fa2155710bad54ed64a921c14d98159c32a59707ca1a1"
         }
       ],
-      "id": "starstone:neon_letters",
+      "id": "tel_starstone:neon_letters",
       "kind": "block",
       "name": "Neon Letters",
       "nativeIds": [
-        "starstone:neon_a",
-        "starstone:neon_b",
-        "starstone:neon_c",
-        "starstone:neon_d",
-        "starstone:neon_e",
-        "starstone:neon_f",
-        "starstone:neon_g",
-        "starstone:neon_h",
-        "starstone:neon_i",
-        "starstone:neon_j",
-        "starstone:neon_k",
-        "starstone:neon_l",
-        "starstone:neon_m",
-        "starstone:neon_n",
-        "starstone:neon_o",
-        "starstone:neon_p",
-        "starstone:neon_q",
-        "starstone:neon_r",
-        "starstone:neon_s",
-        "starstone:neon_t",
-        "starstone:neon_u",
-        "starstone:neon_v",
-        "starstone:neon_w",
-        "starstone:neon_x",
-        "starstone:neon_y",
-        "starstone:neon_z",
-        "starstone:neon_0",
-        "starstone:neon_1",
-        "starstone:neon_2",
-        "starstone:neon_3",
-        "starstone:neon_4",
-        "starstone:neon_5",
-        "starstone:neon_6",
-        "starstone:neon_7",
-        "starstone:neon_8",
-        "starstone:neon_9",
-        "starstone:neon_colon",
-        "starstone:neon_exclamation",
-        "starstone:neon_question",
-        "starstone:neon_plus",
-        "starstone:neon_hyphen",
-        "starstone:neon_period",
-        "starstone:neon_apostrophe",
-        "starstone:neon_at",
-        "starstone:neon_a_dyed",
-        "starstone:neon_b_dyed",
-        "starstone:neon_c_dyed",
-        "starstone:neon_d_dyed",
-        "starstone:neon_e_dyed",
-        "starstone:neon_f_dyed",
-        "starstone:neon_g_dyed",
-        "starstone:neon_h_dyed",
-        "starstone:neon_i_dyed",
-        "starstone:neon_j_dyed",
-        "starstone:neon_k_dyed",
-        "starstone:neon_l_dyed",
-        "starstone:neon_m_dyed",
-        "starstone:neon_n_dyed",
-        "starstone:neon_o_dyed",
-        "starstone:neon_p_dyed",
-        "starstone:neon_q_dyed",
-        "starstone:neon_r_dyed",
-        "starstone:neon_s_dyed",
-        "starstone:neon_t_dyed",
-        "starstone:neon_u_dyed",
-        "starstone:neon_v_dyed",
-        "starstone:neon_w_dyed",
-        "starstone:neon_x_dyed",
-        "starstone:neon_y_dyed",
-        "starstone:neon_z_dyed",
-        "starstone:neon_0_dyed",
-        "starstone:neon_1_dyed",
-        "starstone:neon_2_dyed",
-        "starstone:neon_3_dyed",
-        "starstone:neon_4_dyed",
-        "starstone:neon_5_dyed",
-        "starstone:neon_6_dyed",
-        "starstone:neon_7_dyed",
-        "starstone:neon_8_dyed",
-        "starstone:neon_9_dyed",
-        "starstone:neon_colon_dyed",
-        "starstone:neon_exclamation_dyed",
-        "starstone:neon_question_dyed",
-        "starstone:neon_plus_dyed",
-        "starstone:neon_hyphen_dyed",
-        "starstone:neon_period_dyed",
-        "starstone:neon_apostrophe_dyed",
-        "starstone:neon_at_dyed"
+        "tel_starstone:neon_a",
+        "tel_starstone:neon_b",
+        "tel_starstone:neon_c",
+        "tel_starstone:neon_d",
+        "tel_starstone:neon_e",
+        "tel_starstone:neon_f",
+        "tel_starstone:neon_g",
+        "tel_starstone:neon_h",
+        "tel_starstone:neon_i",
+        "tel_starstone:neon_j",
+        "tel_starstone:neon_k",
+        "tel_starstone:neon_l",
+        "tel_starstone:neon_m",
+        "tel_starstone:neon_n",
+        "tel_starstone:neon_o",
+        "tel_starstone:neon_p",
+        "tel_starstone:neon_q",
+        "tel_starstone:neon_r",
+        "tel_starstone:neon_s",
+        "tel_starstone:neon_t",
+        "tel_starstone:neon_u",
+        "tel_starstone:neon_v",
+        "tel_starstone:neon_w",
+        "tel_starstone:neon_x",
+        "tel_starstone:neon_y",
+        "tel_starstone:neon_z",
+        "tel_starstone:neon_0",
+        "tel_starstone:neon_1",
+        "tel_starstone:neon_2",
+        "tel_starstone:neon_3",
+        "tel_starstone:neon_4",
+        "tel_starstone:neon_5",
+        "tel_starstone:neon_6",
+        "tel_starstone:neon_7",
+        "tel_starstone:neon_8",
+        "tel_starstone:neon_9",
+        "tel_starstone:neon_colon",
+        "tel_starstone:neon_exclamation",
+        "tel_starstone:neon_question",
+        "tel_starstone:neon_plus",
+        "tel_starstone:neon_hyphen",
+        "tel_starstone:neon_period",
+        "tel_starstone:neon_apostrophe",
+        "tel_starstone:neon_at",
+        "tel_starstone:neon_a_dyed",
+        "tel_starstone:neon_b_dyed",
+        "tel_starstone:neon_c_dyed",
+        "tel_starstone:neon_d_dyed",
+        "tel_starstone:neon_e_dyed",
+        "tel_starstone:neon_f_dyed",
+        "tel_starstone:neon_g_dyed",
+        "tel_starstone:neon_h_dyed",
+        "tel_starstone:neon_i_dyed",
+        "tel_starstone:neon_j_dyed",
+        "tel_starstone:neon_k_dyed",
+        "tel_starstone:neon_l_dyed",
+        "tel_starstone:neon_m_dyed",
+        "tel_starstone:neon_n_dyed",
+        "tel_starstone:neon_o_dyed",
+        "tel_starstone:neon_p_dyed",
+        "tel_starstone:neon_q_dyed",
+        "tel_starstone:neon_r_dyed",
+        "tel_starstone:neon_s_dyed",
+        "tel_starstone:neon_t_dyed",
+        "tel_starstone:neon_u_dyed",
+        "tel_starstone:neon_v_dyed",
+        "tel_starstone:neon_w_dyed",
+        "tel_starstone:neon_x_dyed",
+        "tel_starstone:neon_y_dyed",
+        "tel_starstone:neon_z_dyed",
+        "tel_starstone:neon_0_dyed",
+        "tel_starstone:neon_1_dyed",
+        "tel_starstone:neon_2_dyed",
+        "tel_starstone:neon_3_dyed",
+        "tel_starstone:neon_4_dyed",
+        "tel_starstone:neon_5_dyed",
+        "tel_starstone:neon_6_dyed",
+        "tel_starstone:neon_7_dyed",
+        "tel_starstone:neon_8_dyed",
+        "tel_starstone:neon_9_dyed",
+        "tel_starstone:neon_colon_dyed",
+        "tel_starstone:neon_exclamation_dyed",
+        "tel_starstone:neon_question_dyed",
+        "tel_starstone:neon_plus_dyed",
+        "tel_starstone:neon_hyphen_dyed",
+        "tel_starstone:neon_period_dyed",
+        "tel_starstone:neon_apostrophe_dyed",
+        "tel_starstone:neon_at_dyed"
       ],
       "obtaining": [
         {
-          "id": "starstone:neon_letters/obtain",
+          "id": "tel_starstone:neon_letters/obtain",
           "kind": "crafting",
           "related": [],
           "text": "Craft them at a crafting table, 4 at a time. Each recipe is the character written in braille: its six-dot cell in the right two columns, Starstone Dust for raised dots and Glass Panes for flat ones, with a Starstone Crystal in the bottom-left corner."
         },
         {
-          "id": "starstone:neon_letters/obtain-prefix",
+          "id": "tel_starstone:neon_letters/obtain-prefix",
           "kind": "crafting",
           "related": [],
           "text": "Braille marks digits, + and @ with a prefix, shown by Starstone Dust above the crystal: in the top slot for @, the middle slot for +, both for digits. Digits 1 to 0 use the cells of A to J."
@@ -1129,7 +1129,7 @@
       "relations": [
         {
           "kind": "used-in",
-          "target": "starstone:network"
+          "target": "tel_starstone:network"
         }
       ],
       "slug": "neon-letters"

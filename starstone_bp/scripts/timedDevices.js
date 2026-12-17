@@ -31,9 +31,9 @@ export const SPIKE_DAMAGE = 4;                // per trap and strike
 export const FLAME_DAMAGE = 2;                // per jet and strike, below the spikes
 export const FLAME_FIRE_SECONDS = 4;          // burn time per strike, Fire Aspect I
 export const FLAME_REACH = 2;                 // cells
-const SPIKE_ARMED_COMPONENT = "starstone:spike_trap_armed";
-const FLAME_ARMED_COMPONENT = "starstone:flame_jet_armed";
-const FLAME_PARTICLE = "starstone:flame_jet";
+const SPIKE_ARMED_COMPONENT = "tel_starstone:spike_trap_armed";
+const FLAME_ARMED_COMPONENT = "tel_starstone:flame_jet_armed";
+const FLAME_PARTICLE = "tel_starstone:flame_jet";
 const STRIKE_SOUND = "item.trident.hit";
 const FLAME_SOUND = "mob.blaze.shoot";
 const FIZZ_SOUND = "random.fizz";
@@ -44,10 +44,10 @@ const DIRS = {
 const YAW = { south: 0, west: 90, north: 180, east: -90, up: 0, down: 0 };
 const VERTICAL = { up: 1, down: 2 };
 const ANIMATION = {
-    up: "animation.starstone.spike_trap.strike_up",
-    down: "animation.starstone.spike_trap.strike_down"
+    up: "animation.tel_starstone.spike_trap.strike_up",
+    down: "animation.tel_starstone.spike_trap.strike_down"
 };
-const ANIMATION_HORIZONTAL = "animation.starstone.spike_trap.strike_horizontal";
+const ANIMATION_HORIZONTAL = "animation.tel_starstone.spike_trap.strike_horizontal";
 const NOT_TARGETS = new Set(["minecraft:item", "minecraft:xp_orb", SPIKE_DISPLAY_ID]);
 
 // --- Pure rules (unit-tested) --------------------------------------------------------------
@@ -111,7 +111,7 @@ const keyOf = (dimension, l) => `${dimension.id}|${l.x}|${l.y}|${l.z}`;
 
 // Each display carries its trap's position, so two traps aimed at one space never share one
 // (shared displays restarted each other's animation).
-export const displayTag = l => `starstone:spikes@${l.x},${l.y},${l.z}`;
+export const displayTag = l => `tel_starstone:spikes@${l.x},${l.y},${l.z}`;
 
 export function armedCount() {
     return armed.size;
@@ -150,7 +150,7 @@ function ensureDisplay(entry) {
     for (const extra of own) extra.remove();
     if (!display) {
         display = entry.dimension.spawnEntity(SPIKE_DISPLAY_ID, spot, { initialRotation: YAW[entry.face] });
-        display.setProperty("starstone:vertical", VERTICAL[entry.face] ?? 0);
+        display.setProperty("tel_starstone:vertical", VERTICAL[entry.face] ?? 0);
         display.addTag(tag);
         entry.readyTick = system.currentTick + SETTLE_TICKS;
     }
@@ -209,7 +209,7 @@ function spikeStrike(entry, tick) {
     if (!display || tick < entry.readyTick) return undefined;
     if (rule === "pop") dimension.runCommand(`setblock ${front.x} ${front.y} ${front.z} air destroy`);
     display.playAnimation(ANIMATION[entry.face] ?? ANIMATION_HORIZONTAL,
-        { controller: "starstone.spike_strike", stopExpression: "query.all_animations_finished" });
+        { controller: "tel_starstone.spike_strike", stopExpression: "query.all_animations_finished" });
     dimension.playSound(STRIKE_SOUND, cellCenter(front), { volume: 0.5 });
     return { cells: [front], damage: SPIKE_DAMAGE };
 }

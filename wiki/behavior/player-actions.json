@@ -3,19 +3,19 @@
   "evidence": [
    {
     "path": "starstone_bp/block_materials.json",
-    "sha256": "7a0f750efe061a3c463c57bfcafb9721dcc13b2a67465bb501c90fb989005c7f"
+    "sha256": "f8124685e54f970de3ae076ca41489b3a033ce77a7950525e9dcbe223441715a"
    },
    {
     "path": "starstone_bp/blocks/cable.json",
-    "sha256": "3c87c5c6f687874113ca016a58c5671e0a81fa73bc5a82890e5955b0f0438fbd"
+    "sha256": "426945e723b75cc242b166432e615f476ab68dab644341b6e37bda4dd26f2411"
    },
    {
     "path": "starstone_bp/items/cable_item.json",
-    "sha256": "ae53de7f6dc2bcd1d95352ecc0bec8260a3aaeaf31c784d36c22ab57fb3bc43c"
+    "sha256": "02731675387390bd7e8a6f7cf3c8b258d2cbffcf18bc73a6bd32a84164aeae15"
    },
    {
     "path": "starstone_bp/recipes/cable.json",
-    "sha256": "6844cf4b129456d52aeb9de9c7c1adb0f81be5f5685312914a5fd626a16fd853"
+    "sha256": "9030c957efe9ee450a3952ad9db7cf7804c686e8d312097c17a834407c1e6429"
    },
    {
     "path": "starstone_bp/scripts/cableTopology.js",
@@ -26,22 +26,22 @@
     "sha256": "4c267972bbec46a3617c1ca410425e21bb5f4ff84d27b312f66bc94e25bc7993"
    }
   ],
-  "featureId": "starstone:cable_item",
-  "id": "starstone:cable_item/use",
+  "featureId": "tel_starstone:cable_item",
+  "id": "tel_starstone:cable_item/use",
   "text": "Place it on the floor, a wall or the ceiling: any face of a full block. Cables next to each other on the same surface join up on their own, and a line carries on over the outside edge of a block. For an inside corner use a Starstone Inner Corner; to go through a block use a Starstone Conduit. If the block behind a cable is removed, the cable drops."
  },
  {
-  "featureId": "starstone:cable_item",
-  "id": "starstone:cable_item/pick-block",
+  "featureId": "tel_starstone:cable_item",
+  "id": "tel_starstone:cable_item/pick-block",
   "text": "In Creative, pick block on a placed Starstone Cable gives the normal Starstone Cable, which stacks with crafted ones.",
   "evidence": [
    {
     "path": "starstone_bp/scripts/neonLetters.js",
-    "sha256": "ce3af8a86a393ba93f280b2e094867e97deaddd9137130189f1a3356e85eb59b"
+    "sha256": "e4eecb29240f189f8de95d9a81951bcb3b6910b60b68172505b02b5c8fe70ea0"
    },
    {
     "path": "starstone_bp/verification_exceptions.json",
-    "sha256": "57eef9cddd5ca82ff3dfbdae5f1d7055127cf02c7603117c2cdce569b4844b28"
+    "sha256": "7b053e9d4e4daa0b10317816fc31b00c6caec4ad0fbad079d8e3c06feff5e868"
    }
   ]
  },
@@ -49,146 +49,146 @@
   "evidence": [
    {
     "path": "starstone_bp/items/compressed_dust.json",
-    "sha256": "7f00bd9aaf9f4a99ad68771f393abd7fe7e196637dfc476f8d67f23c94db6f6b"
+    "sha256": "0f17ab241d49df46f2f58506a9f551801ff4b21ca2f17294c0160fda46b0caa6"
    },
    {
     "path": "starstone_bp/recipes/compressed_dust.json",
-    "sha256": "db81def4f893c4929e6839bbb08966257513d9f352f3794bbcf8d34ac591804e"
+    "sha256": "f82ff2f59649b1db84acd025b56af5190ae7cbf2f97147a7fff12a1c6ed3bd61"
    }
   ],
-  "featureId": "starstone:compressed_dust",
-  "id": "starstone:compressed_dust/use",
+  "featureId": "tel_starstone:compressed_dust",
+  "id": "tel_starstone:compressed_dust/use",
   "text": "Smelt it in a furnace to make a Starstone Crystal."
  },
  {
   "evidence": [
    {
     "path": "starstone_bp/items/crystal.json",
-    "sha256": "97f89012ca80468dd19545e2275bacf70e205d7a1204b3173e3fe58502e4783e"
+    "sha256": "ef34cfec22dbd0c75bb7a120700a42f930ef0a44a4af8a23ff4fd0c497d550b3"
    },
    {
     "path": "starstone_bp/recipes/flame_jet.json",
-    "sha256": "c10deb0edce46fa2f8984d71296af854ca866dbe88ec330a5b25d5a315761992"
+    "sha256": "0f1fde4a186b28478cb8f8d163af53653de6334ac8d7cf73f25f0288e46ddba1"
    },
    {
     "path": "starstone_bp/recipes/generator.json",
-    "sha256": "413bd92c9a0eca56df9c3558105841400c7f3d5bb6858ddce8019da4edd460f6"
+    "sha256": "62842ab43280836925dbfec2b92e710738642b5d3a5c16e18cffd4fd50588e83"
    },
    {
     "path": "starstone_bp/recipes/hardlight_panel.json",
-    "sha256": "eb9cae518953d892214963fc684e73c6fd99b91195624460aa5d48c0f25fada5"
+    "sha256": "2729ac4ade404fc657b5088d10185b6ab2487b1665332a422ce34cbb61ac244c"
    },
    {
     "path": "starstone_bp/recipes/hologram_pedestal.json",
-    "sha256": "40dfb71878eb27829ee4c493cf3eaf8dccb8108f2305065084bc5a15c011f63f"
+    "sha256": "c26b2a75c00a24e09ee73a7a60b2c95b0c90c8df499f3358c6b0128102689c1f"
    },
    {
     "path": "starstone_bp/recipes/lamp.json",
-    "sha256": "b7885e8b19ceeb0913360dcbdd7e4fabdfa6692589d67814da2fc8c2854b1e0e"
+    "sha256": "2e4a78f91db92b0f730b8c398d29eb8f8ba06d8baa7b73c450e96d802d52d4af"
    },
    {
     "path": "starstone_bp/recipes/redstone_input.json",
-    "sha256": "baaf8d18494704dbae89adf0dd3a56f49509607da862340c0bf869384302900f"
+    "sha256": "0ac06cd1f8850c76a763a4b86ec34f0155e1d5758932fe37877687f00b2fe19e"
    },
    {
     "path": "starstone_bp/recipes/redstone_output.json",
-    "sha256": "922827bc8a259909c41c858df7cf070b8a56e5fc109ed058d62f641d1073a8d8"
+    "sha256": "6d5d802db6018befc460586ab1782f97b90c1882700bbc6fe6446fbb61ca18c5"
    },
    {
     "path": "starstone_bp/recipes/spike_trap.json",
-    "sha256": "b671e23ca5a785812930f75b04f99fd75b0000e34993ed5794697a82c9a1a4e6"
+    "sha256": "0f11bfad4d58438dd8dca1e3420e753473ee694221fdc51fce13757895ba45a9"
    }
   ],
-  "featureId": "starstone:crystal",
-  "id": "starstone:crystal/use",
+  "featureId": "tel_starstone:crystal",
+  "id": "tel_starstone:crystal/use",
   "text": "The material for the Starstone Generator, the Starstone Lamp, both redstone adapters, the Spike Trap, the Flame Jet, the Force Field, the Hologram Pedestal and Neon Letters."
  },
  {
   "evidence": [
    {
     "path": "starstone_bp/items/dust.json",
-    "sha256": "d9b38f6cb68be3b82feea78caef1fe818bb391069e184142bb4081ae178de622"
+    "sha256": "1b501c2a39f74fd37786e9a7f229aafec343a26e3ab3b4ff4efc30a65381927a"
    },
    {
-    "path": "starstone_bp/loot_tables/blocks/ore.json",
-    "sha256": "d4f5eb38b528cd24e92727dad02d9d29d9cdce6db672795b5dfdfaf3dc073561"
+    "path": "starstone_bp/loot_tables/tel/starstone/blocks/ore.json",
+    "sha256": "81964bb9268277a2ad9191cf3a248958aad4de9ecdd11f10cfe771c04ebbcdf1"
    },
    {
     "path": "starstone_bp/recipes/cable.json",
-    "sha256": "6844cf4b129456d52aeb9de9c7c1adb0f81be5f5685312914a5fd626a16fd853"
+    "sha256": "9030c957efe9ee450a3952ad9db7cf7804c686e8d312097c17a834407c1e6429"
    },
    {
     "path": "starstone_bp/recipes/compressed_dust.json",
-    "sha256": "db81def4f893c4929e6839bbb08966257513d9f352f3794bbcf8d34ac591804e"
+    "sha256": "f82ff2f59649b1db84acd025b56af5190ae7cbf2f97147a7fff12a1c6ed3bd61"
    },
    {
     "path": "starstone_bp/recipes/conduit.json",
-    "sha256": "3dbfc6f9f7d40b0cfba9b1d020ece70f7a72c1f904bf918a6e66865d7f52367c"
+    "sha256": "8611e8f5fb8afd30360fe5b6a8113cd643c030a90e122c60f634e18c07e5f487"
    },
    {
     "path": "starstone_bp/recipes/conduit_elbow.json",
-    "sha256": "c3738c5a50923a0091452e1bbf63c2ad7d559205dd1b6ec09fa97b2e3741caed"
+    "sha256": "d9d54d93aed24c410641d8c9d7d60e1ce272e0ba10e8ee37c47944c9f3e9cb87"
    },
    {
     "path": "starstone_bp/recipes/ore_smelting.json",
-    "sha256": "1495bb113bc6403119a315966b850dc0865c0255da9b95513cd309025802d66b"
+    "sha256": "b1867682688f9995726aefea9b56cc1758668524bb23a6c9b0bf391ad2b7e945"
    },
    {
     "path": "starstone_bp/recipes/redstone_input.json",
-    "sha256": "baaf8d18494704dbae89adf0dd3a56f49509607da862340c0bf869384302900f"
+    "sha256": "0ac06cd1f8850c76a763a4b86ec34f0155e1d5758932fe37877687f00b2fe19e"
    },
    {
     "path": "starstone_bp/recipes/redstone_output.json",
-    "sha256": "922827bc8a259909c41c858df7cf070b8a56e5fc109ed058d62f641d1073a8d8"
+    "sha256": "6d5d802db6018befc460586ab1782f97b90c1882700bbc6fe6446fbb61ca18c5"
    },
    {
     "path": "starstone_bp/recipes/starstone_block.json",
-    "sha256": "a36687f238f71d6e687d9d2d84910ad331223624fe888df8962dddbdd77bb704"
+    "sha256": "25f17ef06fa2ddb5d65ab89f1531021c1e3d723a3064ff5da13507a0fada5def"
    }
   ],
-  "featureId": "starstone:dust",
-  "id": "starstone:dust/use",
+  "featureId": "tel_starstone:dust",
+  "id": "tel_starstone:dust/use",
   "text": "Craft it into Starstone Cable, Starstone Conduit, Starstone Conduit Elbow, Compressed Starstone Dust, both redstone adapters, Block of Starstone and Neon Letters. Use it on a dyed neon letter to turn it back to Starstone blue."
  },
  {
   "evidence": [
    {
     "path": "starstone_bp/block_materials.json",
-    "sha256": "7a0f750efe061a3c463c57bfcafb9721dcc13b2a67465bb501c90fb989005c7f"
+    "sha256": "f8124685e54f970de3ae076ca41489b3a033ce77a7950525e9dcbe223441715a"
    },
    {
     "path": "starstone_bp/blocks/inner_corner.json",
-    "sha256": "f1477b30f1fbe5417155a9a66b70c51524c7ceeb739753d2dfaba57ba55c9d98"
+    "sha256": "fa8f3ffc9a0cf90ebc5c4d2612f00f3982b2deef9c3a3f86a4fe2a677360d837"
    },
    {
     "path": "starstone_bp/items/inner_corner_item.json",
-    "sha256": "a9e0ca5cd017bd32eb7a5cb6730ed9c8566c8fa7311f9df9e16be532e1fad495"
+    "sha256": "1afd5d6b63c7a375243a1fe3ef737f9e4f9e677b330dcad1725d400243835ff7"
    },
    {
     "path": "starstone_bp/recipes/inner_corner.json",
-    "sha256": "baf8ef74f405eb7b716c18dd0f4dcf0940f151b35c52f94c7a11806feb39721b"
+    "sha256": "08dc7a2d912c7d6a7c390d2ef49f715d1ed14ed9d67add44b3804faec5ca17b4"
    },
    {
     "path": "starstone_bp/scripts/innerCorner.js",
-    "sha256": "eec68cba13d7397dacfd253fc30145573d1a87bd87599114db04e5c84a61dc10"
+    "sha256": "e86734c54bb377ec76ca5196f583ae12568736e1acc4ce1236c9267b2bc397e5"
    }
   ],
-  "featureId": "starstone:inner_corner_item",
-  "id": "starstone:inner_corner_item/use",
+  "featureId": "tel_starstone:inner_corner_item",
+  "id": "tel_starstone:inner_corner_item/use",
   "text": "Place it in the empty space where two surfaces meet at a right angle, such as a floor and a wall, or two walls. It joins the cable lines on both surfaces, so a line can turn from the floor up a wall. It drops when fewer than two of the surfaces behind it remain."
  },
  {
-  "featureId": "starstone:inner_corner_item",
-  "id": "starstone:inner_corner_item/pick-block",
+  "featureId": "tel_starstone:inner_corner_item",
+  "id": "tel_starstone:inner_corner_item/pick-block",
   "text": "In Creative, pick block on a placed Starstone Inner Corner gives the normal Starstone Inner Corner, which stacks with crafted ones.",
   "evidence": [
    {
     "path": "starstone_bp/scripts/neonLetters.js",
-    "sha256": "ce3af8a86a393ba93f280b2e094867e97deaddd9137130189f1a3356e85eb59b"
+    "sha256": "e4eecb29240f189f8de95d9a81951bcb3b6910b60b68172505b02b5c8fe70ea0"
    },
    {
     "path": "starstone_bp/verification_exceptions.json",
-    "sha256": "57eef9cddd5ca82ff3dfbdae5f1d7055127cf02c7603117c2cdce569b4844b28"
+    "sha256": "7b053e9d4e4daa0b10317816fc31b00c6caec4ad0fbad079d8e3c06feff5e868"
    }
   ]
  },
@@ -196,38 +196,38 @@
   "evidence": [
    {
     "path": "starstone_bp/block_materials.json",
-    "sha256": "7a0f750efe061a3c463c57bfcafb9721dcc13b2a67465bb501c90fb989005c7f"
+    "sha256": "f8124685e54f970de3ae076ca41489b3a033ce77a7950525e9dcbe223441715a"
    },
    {
     "path": "starstone_bp/blocks/bridge.json",
-    "sha256": "9716fa7ed2f360264cb972d7de04ddd4c13539c058468814d1e60077f856edb4"
+    "sha256": "a2561c574c00b1dff2df05454d68c0a9b05a76e37806493838a8efc816feb8d2"
    },
    {
     "path": "starstone_bp/recipes/bridge.json",
-    "sha256": "972ae33fd8ee1b93f03c837edf903b138599aa5c63e4f03f06d02edf1d50f28c"
+    "sha256": "873f0c700caff64929ca8440a337854564058ffb9d891e2429f956fac4948fbb"
    },
    {
     "path": "starstone_bp/scripts/electricalBlocks.js",
     "sha256": "36dc4459a0bad112c29375c0be4cf82771985024eb30286aee4d7182a5f4ca4f"
    }
   ],
-  "featureId": "starstone:bridge",
-  "id": "starstone:bridge/use",
+  "featureId": "tel_starstone:bridge",
+  "id": "tel_starstone:bridge/use",
   "text": "Place it where two cable lines cross. Each line keeps its own power: power runs straight across the bridge and never turns onto the other line."
  },
  {
   "evidence": [
    {
     "path": "starstone_bp/block_materials.json",
-    "sha256": "7a0f750efe061a3c463c57bfcafb9721dcc13b2a67465bb501c90fb989005c7f"
+    "sha256": "f8124685e54f970de3ae076ca41489b3a033ce77a7950525e9dcbe223441715a"
    },
    {
     "path": "starstone_bp/blocks/conduit.json",
-    "sha256": "a5c2e4910045aab6ed6b7a30d29541aeaa273f18158e63736c9a3022332a083f"
+    "sha256": "b87164cc5c1feef744f55d8a23a7dd538a05df1a5c2cd940a613d2a3d135d096"
    },
    {
     "path": "starstone_bp/recipes/conduit.json",
-    "sha256": "3dbfc6f9f7d40b0cfba9b1d020ece70f7a72c1f904bf918a6e66865d7f52367c"
+    "sha256": "8611e8f5fb8afd30360fe5b6a8113cd643c030a90e122c60f634e18c07e5f487"
    },
    {
     "path": "starstone_bp/scripts/cableTopology.js",
@@ -239,18 +239,18 @@
    },
    {
     "path": "starstone_bp/scripts/innerCorner.js",
-    "sha256": "eec68cba13d7397dacfd253fc30145573d1a87bd87599114db04e5c84a61dc10"
+    "sha256": "e86734c54bb377ec76ca5196f583ae12568736e1acc4ce1236c9267b2bc397e5"
    }
   ],
-  "featureId": "starstone:conduit",
-  "id": "starstone:conduit/use",
+  "featureId": "tel_starstone:conduit",
+  "id": "tel_starstone:conduit/use",
   "text": "A solid block that carries power straight through, so a line can pass through a wall, floor or ceiling. Only its two ends connect: mount a part on an end, or run a cable into it. Its sides never connect."
  },
  {
   "evidence": [
    {
     "path": "starstone_bp/blocks/conduit.json",
-    "sha256": "a5c2e4910045aab6ed6b7a30d29541aeaa273f18158e63736c9a3022332a083f"
+    "sha256": "b87164cc5c1feef744f55d8a23a7dd538a05df1a5c2cd940a613d2a3d135d096"
    },
    {
     "path": "starstone_bp/scripts/cableTopology.js",
@@ -262,64 +262,64 @@
    },
    {
     "path": "starstone_bp/scripts/innerCorner.js",
-    "sha256": "eec68cba13d7397dacfd253fc30145573d1a87bd87599114db04e5c84a61dc10"
+    "sha256": "e86734c54bb377ec76ca5196f583ae12568736e1acc4ce1236c9267b2bc397e5"
    }
   ],
-  "featureId": "starstone:conduit",
-  "id": "starstone:conduit/placing",
+  "featureId": "tel_starstone:conduit",
+  "id": "tel_starstone:conduit/placing",
   "text": "Like a piston, it points toward you when you place it: stand beside it at the same height to lay it flat toward you, or stand right above or below it to make it upright. To change its direction, break it and place it again."
  },
  {
   "evidence": [
    {
     "path": "starstone_bp/blocks/conduit_elbow.json",
-    "sha256": "7af7e6b1dec7f71d2f6230783c2b46864b0b81ad743ff187f72a5d298e4aa547"
+    "sha256": "7916ada0987e88fb58b035fd3faaafa2725d6b9cd8b1428d37ceaca8da4d671e"
    },
    {
     "path": "starstone_bp/scripts/conduitElbow.js",
-    "sha256": "207ecc9a17c834ac1b62fdadeef1b2c61b1821b50df6772adab510ff35eaa511"
+    "sha256": "9e9f9c21e813bdd67a630e1e7f636cfc752c5bdf5ccc0c5a58b8f7f70d0b0123"
    },
    {
     "path": "starstone_bp/scripts/electricalBlocks.js",
     "sha256": "36dc4459a0bad112c29375c0be4cf82771985024eb30286aee4d7182a5f4ca4f"
    }
   ],
-  "featureId": "starstone:conduit_elbow",
-  "id": "starstone:conduit_elbow/use",
+  "featureId": "tel_starstone:conduit_elbow",
+  "id": "tel_starstone:conduit_elbow/use",
   "text": "A solid block that carries power around a corner: like a Starstone Conduit, but its two round ends sit on two neighbouring faces, so a line can run under a floor and come up through it, or turn a corner inside a wall. Only the two round ends connect: mount a part on one, run a cable into it, or join it to the end of a Starstone Conduit or another elbow. Its other faces never connect."
  },
  {
   "evidence": [
    {
     "path": "starstone_bp/blocks/conduit_elbow.json",
-    "sha256": "7af7e6b1dec7f71d2f6230783c2b46864b0b81ad743ff187f72a5d298e4aa547"
+    "sha256": "7916ada0987e88fb58b035fd3faaafa2725d6b9cd8b1428d37ceaca8da4d671e"
    },
    {
     "path": "starstone_bp/scripts/conduitElbow.js",
-    "sha256": "207ecc9a17c834ac1b62fdadeef1b2c61b1821b50df6772adab510ff35eaa511"
+    "sha256": "9e9f9c21e813bdd67a630e1e7f636cfc752c5bdf5ccc0c5a58b8f7f70d0b0123"
    },
    {
     "path": "starstone_bp/scripts/electricalBlocks.js",
     "sha256": "36dc4459a0bad112c29375c0be4cf82771985024eb30286aee4d7182a5f4ca4f"
    }
   ],
-  "featureId": "starstone:conduit_elbow",
-  "id": "starstone:conduit_elbow/placing",
+  "featureId": "tel_starstone:conduit_elbow",
+  "id": "tel_starstone:conduit_elbow/placing",
   "text": "One end goes into the block you click. The other points toward the edge of that face you click closest to: click near the top of a wall face to turn it upward, or near the far edge of a floor block to send it forward. While you hold it, a short line of glowing dots on the block you aim at marks that edge. To change its direction, break it and place it again."
  },
  {
   "evidence": [
    {
     "path": "starstone_bp/block_materials.json",
-    "sha256": "7a0f750efe061a3c463c57bfcafb9721dcc13b2a67465bb501c90fb989005c7f"
+    "sha256": "f8124685e54f970de3ae076ca41489b3a033ce77a7950525e9dcbe223441715a"
    },
    {
     "path": "starstone_bp/blocks/generator.json",
-    "sha256": "242f17f3aa6b222d14df841a1f9177d74e584341eedf96e2ef6d97e1dcab9b50"
+    "sha256": "ae3f6dc942bdd00024828b3738d0a53faba2db8c7ad4e995435ce32bb129ced9"
    },
    {
     "path": "starstone_bp/recipes/generator.json",
-    "sha256": "413bd92c9a0eca56df9c3558105841400c7f3d5bb6858ddce8019da4edd460f6"
+    "sha256": "62842ab43280836925dbfec2b92e710738642b5d3a5c16e18cffd4fd50588e83"
    },
    {
     "path": "starstone_bp/scripts/cornerTopology.js",
@@ -327,22 +327,22 @@
    },
    {
     "path": "starstone_bp/scripts/generatorComponent.js",
-    "sha256": "c37df855288d917292ae63223915bdc62d4a04b4d342e7bf2588cf69499bbab7"
+    "sha256": "2fcc71b01b4c9551d25734090d1878d2ae17d684d20f2d1591fe29d77f8d5167"
    },
    {
     "path": "starstone_bp/scripts/killCredit.js",
-    "sha256": "35a7e78a4865335fc7c6de94c3cdd81406b9c11d9d3d2826e7787c9fb05a1be6"
+    "sha256": "23fb970bdb9a3e9d47b9f6e7ad1f327040c9545f301a9df060b707f551b584de"
    }
   ],
-  "featureId": "starstone:generator",
-  "id": "starstone:generator/use",
+  "featureId": "tel_starstone:generator",
+  "id": "tel_starstone:generator/use",
   "text": "A power source that needs no fuel. A new generator starts switched on; use it to switch it off and on, with a relay clunk and an electrical hum that rises as it switches on and falls as it switches off. While it is on, its whole network has power."
  },
  {
   "evidence": [
    {
     "path": "starstone_bp/blocks/generator.json",
-    "sha256": "242f17f3aa6b222d14df841a1f9177d74e584341eedf96e2ef6d97e1dcab9b50"
+    "sha256": "ae3f6dc942bdd00024828b3738d0a53faba2db8c7ad4e995435ce32bb129ced9"
    },
    {
     "path": "starstone_bp/scripts/cornerTopology.js",
@@ -350,22 +350,22 @@
    },
    {
     "path": "starstone_bp/scripts/generatorComponent.js",
-    "sha256": "c37df855288d917292ae63223915bdc62d4a04b4d342e7bf2588cf69499bbab7"
+    "sha256": "2fcc71b01b4c9551d25734090d1878d2ae17d684d20f2d1591fe29d77f8d5167"
    },
    {
     "path": "starstone_bp/scripts/killCredit.js",
-    "sha256": "35a7e78a4865335fc7c6de94c3cdd81406b9c11d9d3d2826e7787c9fb05a1be6"
+    "sha256": "23fb970bdb9a3e9d47b9f6e7ad1f327040c9545f301a9df060b707f551b584de"
    }
   ],
-  "featureId": "starstone:generator",
-  "id": "starstone:generator/connections",
+  "featureId": "tel_starstone:generator",
+  "id": "tel_starstone:generator/connections",
   "text": "Cables and parts touching any of its six faces connect to it, and so do parts around its outside edges, such as a cable on the side of the block it stands on."
  },
  {
   "evidence": [
    {
     "path": "starstone_bp/blocks/generator.json",
-    "sha256": "242f17f3aa6b222d14df841a1f9177d74e584341eedf96e2ef6d97e1dcab9b50"
+    "sha256": "ae3f6dc942bdd00024828b3738d0a53faba2db8c7ad4e995435ce32bb129ced9"
    },
    {
     "path": "starstone_bp/scripts/cornerTopology.js",
@@ -373,22 +373,22 @@
    },
    {
     "path": "starstone_bp/scripts/generatorComponent.js",
-    "sha256": "c37df855288d917292ae63223915bdc62d4a04b4d342e7bf2588cf69499bbab7"
+    "sha256": "2fcc71b01b4c9551d25734090d1878d2ae17d684d20f2d1591fe29d77f8d5167"
    },
    {
     "path": "starstone_bp/scripts/killCredit.js",
-    "sha256": "35a7e78a4865335fc7c6de94c3cdd81406b9c11d9d3d2826e7787c9fb05a1be6"
+    "sha256": "23fb970bdb9a3e9d47b9f6e7ad1f327040c9545f301a9df060b707f551b584de"
    }
   ],
-  "featureId": "starstone:generator",
-  "id": "starstone:generator/redstone",
+  "featureId": "tel_starstone:generator",
+  "id": "tel_starstone:generator/redstone",
   "text": "Redstone switches it too, like a copper bulb: each new redstone signal flips it, so one button press turns it off and the next turns it on again, and a lever flips it each time you switch the lever on. Placing it next to a redstone signal that is already on does not flip it. Redstone switching makes no click."
  },
  {
   "evidence": [
    {
     "path": "starstone_bp/blocks/generator.json",
-    "sha256": "242f17f3aa6b222d14df841a1f9177d74e584341eedf96e2ef6d97e1dcab9b50"
+    "sha256": "ae3f6dc942bdd00024828b3738d0a53faba2db8c7ad4e995435ce32bb129ced9"
    },
    {
     "path": "starstone_bp/scripts/cornerTopology.js",
@@ -396,30 +396,30 @@
    },
    {
     "path": "starstone_bp/scripts/generatorComponent.js",
-    "sha256": "c37df855288d917292ae63223915bdc62d4a04b4d342e7bf2588cf69499bbab7"
+    "sha256": "2fcc71b01b4c9551d25734090d1878d2ae17d684d20f2d1591fe29d77f8d5167"
    },
    {
     "path": "starstone_bp/scripts/killCredit.js",
-    "sha256": "35a7e78a4865335fc7c6de94c3cdd81406b9c11d9d3d2826e7787c9fb05a1be6"
+    "sha256": "23fb970bdb9a3e9d47b9f6e7ad1f327040c9545f301a9df060b707f551b584de"
    }
   ],
-  "featureId": "starstone:generator",
-  "id": "starstone:generator/kills",
+  "featureId": "tel_starstone:generator",
+  "id": "tel_starstone:generator/kills",
   "text": "Mobs killed by Spike Traps and Flame Jets on its network count as killed by the player who switched the generator on by hand, or placed it: they drop experience orbs, and Looting applies. A generator switched on by redstone counts for nobody."
  },
  {
   "evidence": [
    {
     "path": "starstone_bp/block_materials.json",
-    "sha256": "7a0f750efe061a3c463c57bfcafb9721dcc13b2a67465bb501c90fb989005c7f"
+    "sha256": "f8124685e54f970de3ae076ca41489b3a033ce77a7950525e9dcbe223441715a"
    },
    {
     "path": "starstone_bp/blocks/lamp.json",
-    "sha256": "701df961fafee7ccb0c9d9b7ae834e103e61f312e3772033b336b9e379772367"
+    "sha256": "bffcf2ffb4bb77d0220af1f301126bed95f6151b21b1bed244016298d4d246ef"
    },
    {
     "path": "starstone_bp/recipes/lamp.json",
-    "sha256": "b7885e8b19ceeb0913360dcbdd7e4fabdfa6692589d67814da2fc8c2854b1e0e"
+    "sha256": "2e4a78f91db92b0f730b8c398d29eb8f8ba06d8baa7b73c450e96d802d52d4af"
    },
    {
     "path": "starstone_bp/scripts/cornerTopology.js",
@@ -427,111 +427,111 @@
    },
    {
     "path": "starstone_rp/local_lighting/local_lighting.json",
-    "sha256": "7e6393cf892a5fb28db98dc640518594044c4c99c0d31c273986e9448dc0b40f"
+    "sha256": "09ec60202893593a17b99d41c49ee972d77b18301f7509a898e3a680eb3d4fc2"
    }
   ],
-  "featureId": "starstone:lamp",
-  "id": "starstone:lamp/use",
-  "text": "A thin light panel. Mount it on any face of a block and connect it to Starstone power; it shines at light level {{starstone:lamp/powered-light}} while powered. It also passes the power on: cables and other lamps beside it on the same surface, or around the outside edge of its block, carry it further. If the block behind a lamp is removed, the lamp drops. With Vibrant Visuals on, its light is Starstone blue."
+  "featureId": "tel_starstone:lamp",
+  "id": "tel_starstone:lamp/use",
+  "text": "A thin light panel. Mount it on any face of a block and connect it to Starstone power; it shines at light level {{tel_starstone:lamp/powered-light}} while powered. It also passes the power on: cables and other lamps beside it on the same surface, or around the outside edge of its block, carry it further. If the block behind a lamp is removed, the lamp drops. With Vibrant Visuals on, its light is Starstone blue."
  },
  {
   "evidence": [
    {
     "path": "starstone_bp/blocks/ore.json",
-    "sha256": "1bacee4227a0f1ba2edd10ac8b768490d4776ad7557c93e6a6f65edcba65a2e5"
+    "sha256": "467bd47de3df0d0e37095cf92ab1d6eb373cfc0d392e477f27c78117f190894e"
    },
    {
-    "path": "starstone_bp/loot_tables/blocks/ore.json",
-    "sha256": "d4f5eb38b528cd24e92727dad02d9d29d9cdce6db672795b5dfdfaf3dc073561"
+    "path": "starstone_bp/loot_tables/tel/starstone/blocks/ore.json",
+    "sha256": "81964bb9268277a2ad9191cf3a248958aad4de9ecdd11f10cfe771c04ebbcdf1"
    },
    {
     "path": "starstone_bp/recipes/ore_smelting.json",
-    "sha256": "1495bb113bc6403119a315966b850dc0865c0255da9b95513cd309025802d66b"
+    "sha256": "b1867682688f9995726aefea9b56cc1758668524bb23a6c9b0bf391ad2b7e945"
    },
    {
     "path": "starstone_bp/scripts/harvestGate.js",
-    "sha256": "c718c18bebe1ab2dd0fc91f5a4747fdcd8b8054dadf22686c4ab5766060b6ac6"
+    "sha256": "05b8ca2000d478b7f149e2d021cddc878d79c4e83c2e439625fbcfe386e95432"
    },
    {
     "path": "starstone_bp/scripts/oreExperience.js",
-    "sha256": "3d0b641a1edab88757c749d1f122dc1b90a2c54371cfa0ca38990eeb427cbe5d"
+    "sha256": "9a31bad32b9f4a1f6560cf9c001e818dba2b89277677b2fbfed441cfaf196c11"
    },
    {
     "path": "starstone_rp/local_lighting/local_lighting.json",
-    "sha256": "7e6393cf892a5fb28db98dc640518594044c4c99c0d31c273986e9448dc0b40f"
+    "sha256": "09ec60202893593a17b99d41c49ee972d77b18301f7509a898e3a680eb3d4fc2"
    }
   ],
-  "featureId": "starstone:ore",
-  "id": "starstone:ore/use",
+  "featureId": "tel_starstone:ore",
+  "id": "tel_starstone:ore/use",
   "text": "Mine it with an iron, diamond or netherite pickaxe for Starstone Dust and 1 to 5 experience; Fortune gives more dust. Silk Touch keeps the ore block, with no experience,, which you can smelt into dust later. It glows faintly, which helps you spot it underground. With Vibrant Visuals on, its glow is pale blue."
  },
  {
   "evidence": [
    {
     "path": "starstone_bp/blocks/starstone_block.json",
-    "sha256": "67e27aa66353163ad43fcaf7628ae3a029bb8be5e7f05da8d7f5dac562b4216b"
+    "sha256": "778aa2e5de4a1235570c580b132fe7f05e4f73458c68f4cfa448d6d1a753790e"
    },
    {
     "path": "starstone_rp/local_lighting/local_lighting.json",
-    "sha256": "7e6393cf892a5fb28db98dc640518594044c4c99c0d31c273986e9448dc0b40f"
+    "sha256": "09ec60202893593a17b99d41c49ee972d77b18301f7509a898e3a680eb3d4fc2"
    }
   ],
-  "featureId": "starstone:starstone_block",
-  "id": "starstone:starstone_block/use",
-  "text": "Compact storage for Starstone Dust, and a building block of pure Starstone. It glows softly at light level {{starstone:starstone_block/light}}: brighter than the ore, far dimmer than a Starstone Lamp. It is not a power source and does not carry Starstone power. With Vibrant Visuals on, its light is Starstone blue."
+  "featureId": "tel_starstone:starstone_block",
+  "id": "tel_starstone:starstone_block/use",
+  "text": "Compact storage for Starstone Dust, and a building block of pure Starstone. It glows softly at light level {{tel_starstone:starstone_block/light}}: brighter than the ore, far dimmer than a Starstone Lamp. It is not a power source and does not carry Starstone power. With Vibrant Visuals on, its light is Starstone blue."
  },
  {
   "evidence": [
    {
     "path": "starstone_bp/block_materials.json",
-    "sha256": "7a0f750efe061a3c463c57bfcafb9721dcc13b2a67465bb501c90fb989005c7f"
+    "sha256": "f8124685e54f970de3ae076ca41489b3a033ce77a7950525e9dcbe223441715a"
    },
    {
     "path": "starstone_bp/blocks/redstone_input.json",
-    "sha256": "36d4d055fa8bf931622d18b7ba327e09420c49de1ac7f8eada2a99cc8d4c2290"
+    "sha256": "2876ae114e5730a2d9d60ed9b3b58fadc5a7b0d4f58e5c5453d007afb7766e33"
    },
    {
     "path": "starstone_bp/items/redstone_input.json",
-    "sha256": "aecb2bf10ccb283976a91079cb23daea915d5d44b6304b2f13d612904c7f6e26"
+    "sha256": "8204a572b52e793cf4b04cc27287a402d54c2af0de0b4ffcd4ceae80466c28f0"
    },
    {
     "path": "starstone_bp/recipes/redstone_input.json",
-    "sha256": "baaf8d18494704dbae89adf0dd3a56f49509607da862340c0bf869384302900f"
+    "sha256": "0ac06cd1f8850c76a763a4b86ec34f0155e1d5758932fe37877687f00b2fe19e"
    },
    {
     "path": "starstone_bp/scripts/redstoneAdapters.js",
-    "sha256": "37ba144e946a6cbcd0718ffe8e78ca2cfcc3d6b23cacb72bd02c09cb025e6060"
+    "sha256": "a70c4023c507a11f616d4a5b0f7fb9af83c605764154fc9e977b7bfff69e7415"
    }
   ],
-  "featureId": "starstone:redstone_input",
-  "id": "starstone:redstone_input/use",
+  "featureId": "tel_starstone:redstone_input",
+  "id": "tel_starstone:redstone_input/use",
   "text": "Turns redstone into Starstone power. Mount it on a block, then power that block (a lever or button on it, or a repeater leading into it), or put redstone dust or a redstone device right next to the input. Any signal switches the network on, even strength 1; the strength itself is not passed on. If the block behind it is removed, it drops."
  },
  {
   "evidence": [
    {
     "path": "starstone_bp/block_materials.json",
-    "sha256": "7a0f750efe061a3c463c57bfcafb9721dcc13b2a67465bb501c90fb989005c7f"
+    "sha256": "f8124685e54f970de3ae076ca41489b3a033ce77a7950525e9dcbe223441715a"
    },
    {
     "path": "starstone_bp/blocks/redstone_output.json",
-    "sha256": "89aa1df64284abc6abd37c96bf8e6fe28399cc3fc7c7b5b68f404d5cbe0f9d1b"
+    "sha256": "92986d3c421471a5d14a886818119d4965b30622ef74534de7d86c29c57c4899"
    },
    {
     "path": "starstone_bp/items/redstone_output.json",
-    "sha256": "4f88a07ca896958a0065020754198f6c22bf5f9384e1099148abaa45841abba3"
+    "sha256": "81411653b22de46614180afb4eb3c45f446c22819b5d41a81b9c1a8efd499bfb"
    },
    {
     "path": "starstone_bp/recipes/redstone_output.json",
-    "sha256": "922827bc8a259909c41c858df7cf070b8a56e5fc109ed058d62f641d1073a8d8"
+    "sha256": "6d5d802db6018befc460586ab1782f97b90c1882700bbc6fe6446fbb61ca18c5"
    },
    {
     "path": "starstone_bp/scripts/redstoneAdapters.js",
-    "sha256": "37ba144e946a6cbcd0718ffe8e78ca2cfcc3d6b23cacb72bd02c09cb025e6060"
+    "sha256": "a70c4023c507a11f616d4a5b0f7fb9af83c605764154fc9e977b7bfff69e7415"
    }
   ],
-  "featureId": "starstone:redstone_output",
-  "id": "starstone:redstone_output/use",
+  "featureId": "tel_starstone:redstone_output",
+  "id": "tel_starstone:redstone_output/use",
   "text": "Turns Starstone power back into redstone. While its network is on, it gives a full-strength signal (15) to redstone parts touching it and strongly powers the block it is mounted on, so it can drive pistons, doors and redstone lamps. If the block behind it is removed, it drops."
  },
  {
@@ -542,11 +542,11 @@
    },
    {
     "path": "starstone_bp/scripts/generatorComponent.js",
-    "sha256": "c37df855288d917292ae63223915bdc62d4a04b4d342e7bf2588cf69499bbab7"
+    "sha256": "2fcc71b01b4c9551d25734090d1878d2ae17d684d20f2d1591fe29d77f8d5167"
    }
   ],
-  "featureId": "starstone:network",
-  "id": "starstone:network/first-lamp",
+  "featureId": "tel_starstone:network",
+  "id": "tel_starstone:network/first-lamp",
   "text": "First lamp: craft a Starstone Generator and Starstone Lamp. Place the generator on the floor, then use the lamp on one of its faces. A new generator starts on, so the lamp lights. Use the generator to switch the lamp off and on. No redstone input or cable is needed for this first setup."
  },
  {
@@ -564,8 +564,8 @@
     "sha256": "4c267972bbec46a3617c1ca410425e21bb5f4ff84d27b312f66bc94e25bc7993"
    }
   ],
-  "featureId": "starstone:network",
-  "id": "starstone:network/extending",
+  "featureId": "tel_starstone:network",
+  "id": "tel_starstone:network/extending",
   "text": "To reach further, place Starstone Cable on the generator or on the ground right next to it and lay a line to a lamp. Parts join when they sit side by side on the same surface or meet around the outside edge of a block, such as a lamp on top of a block and a cable on its side. For an inside corner, use a Starstone Inner Corner."
  },
  {
@@ -583,8 +583,8 @@
     "sha256": "8c7e1adb1c398a0a1c7e431b2aba3e8fd1fba7f9d2de5ea08246f6193ad16c95"
    }
   ],
-  "featureId": "starstone:network",
-  "id": "starstone:network/check-connections",
+  "featureId": "tel_starstone:network",
+  "id": "tel_starstone:network/check-connections",
   "text": "If a lamp stays dark, first check that a generator is on or a Starstone Redstone Input is getting a redstone signal. Then follow the line from the source: each part needs the block behind it and must meet the next part on the same surface, around an outside edge or through a Starstone Inner Corner."
  },
  {
@@ -602,8 +602,8 @@
     "sha256": "8c7e1adb1c398a0a1c7e431b2aba3e8fd1fba7f9d2de5ea08246f6193ad16c95"
    }
   ],
-  "featureId": "starstone:network",
-  "id": "starstone:network/check-ends",
+  "featureId": "tel_starstone:network",
+  "id": "tel_starstone:network/check-ends",
   "text": "Some parts connect only at certain faces. A Starstone Conduit connects only at its two ends: run the cable into an end, or break the conduit and place it again from where its end should point. A Starstone Conduit Elbow connects only at its two round ends, and a Spike Trap or Flame Jet only through the round socket on its back. A Starstone Bridge keeps its two lines apart, so follow the powered line straight across."
  },
  {
@@ -614,7 +614,7 @@
    },
    {
     "path": "starstone_bp/scripts/cableComponent.js",
-    "sha256": "e40d4ed86533db495625523eb0c63c4323288bbe8cefb632538c9f97e4fe6c32"
+    "sha256": "8b4e1fd06a8b15db4098a505c43e2a38658a79fbe9b76e6ad14695b0ccd3ebcd"
    },
    {
     "path": "starstone_bp/scripts/cableTopology.js",
@@ -622,15 +622,15 @@
    },
    {
     "path": "starstone_bp/scripts/chunkController.js",
-    "sha256": "911871f071f3cf8e51004be3825f2b4bfdf152b0ee34c08ff5f7459ea80b2153"
+    "sha256": "a8e6f5bcb6564616b50db90fddf6f29de8e1b716c249be3672a0aa9faa4e6cd5"
    },
    {
     "path": "starstone_bp/scripts/chunkIndex.js",
-    "sha256": "718742aaeba392d327f79bcecc4453f8d14448d13d43e421d3a6cb4c4c061c49"
+    "sha256": "66f874163febcf7740affc9867f0fb8c8d44584ec946f42ad8f1ae98bbca83d7"
    },
    {
     "path": "starstone_bp/scripts/constants.js",
-    "sha256": "2650ec8308bdd0defd1c04a03a3dc2de47d7b3e586d2be2ea037fab2f807947b"
+    "sha256": "0b7186e518d429a9052f77e776e45022082a0388764c4c26f94a8d7bf203fd45"
    },
    {
     "path": "starstone_bp/scripts/cornerTopology.js",
@@ -638,7 +638,7 @@
    },
    {
     "path": "starstone_bp/scripts/diagnostics.js",
-    "sha256": "e37d968fced388d32501d19fbb92db11e91990aa1928ee8c13f2410486c52b73"
+    "sha256": "eac7902b493d4d8b6be36a4cf2f1007a5121b1a4e5c79c99a6201721841989d8"
    },
    {
     "path": "starstone_bp/scripts/electricalBlocks.js",
@@ -646,11 +646,11 @@
    },
    {
     "path": "starstone_bp/scripts/generatorComponent.js",
-    "sha256": "c37df855288d917292ae63223915bdc62d4a04b4d342e7bf2588cf69499bbab7"
+    "sha256": "2fcc71b01b4c9551d25734090d1878d2ae17d684d20f2d1591fe29d77f8d5167"
    },
    {
     "path": "starstone_bp/scripts/harvestGate.js",
-    "sha256": "c718c18bebe1ab2dd0fc91f5a4747fdcd8b8054dadf22686c4ab5766060b6ac6"
+    "sha256": "05b8ca2000d478b7f149e2d021cddc878d79c4e83c2e439625fbcfe386e95432"
    },
    {
     "path": "starstone_bp/scripts/harvestWear.js",
@@ -658,7 +658,7 @@
    },
    {
     "path": "starstone_bp/scripts/innerCorner.js",
-    "sha256": "eec68cba13d7397dacfd253fc30145573d1a87bd87599114db04e5c84a61dc10"
+    "sha256": "e86734c54bb377ec76ca5196f583ae12568736e1acc4ce1236c9267b2bc397e5"
    },
    {
     "path": "starstone_bp/scripts/main.js",
@@ -666,11 +666,11 @@
    },
    {
     "path": "starstone_bp/scripts/messages.js",
-    "sha256": "9e0eba5233123c49795d476c77fe24cc009ad84a20fb10b1e4c42288eb5a784d"
+    "sha256": "8425002bad40985a1a103c7174fb3deddc9335c7b601a110a93710c72616096a"
    },
    {
     "path": "starstone_bp/scripts/mutationController.js",
-    "sha256": "fdb73a9c1d27c2776c46de9de83916012bfc3f98c7e757c5162e5030416c16d6"
+    "sha256": "d33a5d79b89a46df8678ebc6979c698b0d6c2b8e625a0b66252533e36ce84bc8"
    },
    {
     "path": "starstone_bp/scripts/networkController.js",
@@ -690,15 +690,15 @@
    },
    {
     "path": "starstone_bp/scripts/oreExperience.js",
-    "sha256": "3d0b641a1edab88757c749d1f122dc1b90a2c54371cfa0ca38990eeb427cbe5d"
+    "sha256": "9a31bad32b9f4a1f6560cf9c001e818dba2b89277677b2fbfed441cfaf196c11"
    },
    {
     "path": "starstone_bp/scripts/persistence.js",
-    "sha256": "10624f4857a20f13f5a9b34560e9d5de89953958fb6f2b672d88b8d947afb73f"
+    "sha256": "9e007ff3f5f46ff0f4d118126bfa37f4c30e75f4a7ced3c585a2e2eb5c1b439d"
    },
    {
     "path": "starstone_bp/scripts/pistonController.js",
-    "sha256": "82166fc3a44d93462ce9a07b2e4f7bbe8692cc7b307b9c1c7c87bd5a403b8b12"
+    "sha256": "3409aa68bef532df6ed32761eaac0fba10f776aab385d00d230cc56f0fb9c9c8"
    },
    {
     "path": "starstone_bp/scripts/pistonRepair.js",
@@ -710,11 +710,11 @@
    },
    {
     "path": "starstone_bp/scripts/powerPropagation.js",
-    "sha256": "19c9bb75ce017da30853d7d51751231434b094b1640d9a3cfb804e829d6d3b70"
+    "sha256": "63c01be06f9cc10da9bcafb78d177019edfdfd36d7e377dba1c9557cac623962"
    },
    {
     "path": "starstone_bp/scripts/redstoneAdapters.js",
-    "sha256": "37ba144e946a6cbcd0718ffe8e78ca2cfcc3d6b23cacb72bd02c09cb025e6060"
+    "sha256": "a70c4023c507a11f616d4a5b0f7fb9af83c605764154fc9e977b7bfff69e7415"
    },
    {
     "path": "starstone_bp/scripts/repair.js",
@@ -741,19 +741,19 @@
     "sha256": "af9bb4764a3f6c426daeeea70fa97adfe5bd9991241f1b36591ce76fa39b49e3"
    }
   ],
-  "featureId": "starstone:network",
-  "id": "starstone:network/recovery",
-  "text": "If you built or changed wiring with commands or structure blocks and part of it is not recognised, it usually catches up on its own. To fix it at once, stand near it and run /scriptevent starstone:rebuild_nearby. When you return to an area, its parts catch up a moment after it loads."
+  "featureId": "tel_starstone:network",
+  "id": "tel_starstone:network/recovery",
+  "text": "If you built or changed wiring with commands or structure blocks and part of it is not recognised, it usually catches up on its own. To fix it at once, stand near it and run /scriptevent tel_starstone:rebuild_nearby. When you return to an area, its parts catch up a moment after it loads."
  },
  {
   "evidence": [
    {
     "path": "starstone_bp/blocks/spike_trap.json",
-    "sha256": "40c84c7c51ede669f30959c4de650b019e5680ab4b7a20c46a3a1f5cf4c4ca23"
+    "sha256": "bb4425bd2edfedfd7361e5b26c799d88ad6a5d46e6b1c1d59d77130cdb675276"
    },
    {
     "path": "starstone_bp/recipes/spike_trap.json",
-    "sha256": "b671e23ca5a785812930f75b04f99fd75b0000e34993ed5794697a82c9a1a4e6"
+    "sha256": "0f11bfad4d58438dd8dca1e3420e753473ee694221fdc51fce13757895ba45a9"
    },
    {
     "path": "starstone_bp/scripts/damageStep.js",
@@ -761,22 +761,22 @@
    },
    {
     "path": "starstone_bp/scripts/killCredit.js",
-    "sha256": "35a7e78a4865335fc7c6de94c3cdd81406b9c11d9d3d2826e7787c9fb05a1be6"
+    "sha256": "23fb970bdb9a3e9d47b9f6e7ad1f327040c9545f301a9df060b707f551b584de"
    },
    {
     "path": "starstone_bp/scripts/timedDevices.js",
-    "sha256": "77be413109a6837574b05a8a363fa910fcf4c8d2229ad5867ab834ecfb6fbc97"
+    "sha256": "c40a3657aadd75f4ed25afdec887b3fda1b0bc71768056269cff1aa64554d9ea"
    }
   ],
-  "featureId": "starstone:spike_trap",
-  "id": "starstone:spike_trap/use",
-  "text": "A trap block that shoots iron spikes out of one face into the block in front of it. While its network has power it strikes on a steady beat, and it stops when the power goes off. Each strike deals {{starstone:spike_trap/damage}} damage to every mob and player in front of it, including you, other players, pets and villagers."
+  "featureId": "tel_starstone:spike_trap",
+  "id": "tel_starstone:spike_trap/use",
+  "text": "A trap block that shoots iron spikes out of one face into the block in front of it. While its network has power it strikes on a steady beat, and it stops when the power goes off. Each strike deals {{tel_starstone:spike_trap/damage}} damage to every mob and player in front of it, including you, other players, pets and villagers."
  },
  {
   "evidence": [
    {
     "path": "starstone_bp/blocks/spike_trap.json",
-    "sha256": "40c84c7c51ede669f30959c4de650b019e5680ab4b7a20c46a3a1f5cf4c4ca23"
+    "sha256": "bb4425bd2edfedfd7361e5b26c799d88ad6a5d46e6b1c1d59d77130cdb675276"
    },
    {
     "path": "starstone_bp/scripts/damageStep.js",
@@ -784,22 +784,22 @@
    },
    {
     "path": "starstone_bp/scripts/killCredit.js",
-    "sha256": "35a7e78a4865335fc7c6de94c3cdd81406b9c11d9d3d2826e7787c9fb05a1be6"
+    "sha256": "23fb970bdb9a3e9d47b9f6e7ad1f327040c9545f301a9df060b707f551b584de"
    },
    {
     "path": "starstone_bp/scripts/timedDevices.js",
-    "sha256": "77be413109a6837574b05a8a363fa910fcf4c8d2229ad5867ab834ecfb6fbc97"
+    "sha256": "c40a3657aadd75f4ed25afdec887b3fda1b0bc71768056269cff1aa64554d9ea"
    }
   ],
-  "featureId": "starstone:spike_trap",
-  "id": "starstone:spike_trap/together",
+  "featureId": "tel_starstone:spike_trap",
+  "id": "tel_starstone:spike_trap/together",
   "text": "Several traps aimed at the same space hit together as one stronger blow, so a chamber walled with traps kills much faster than a single trap."
  },
  {
   "evidence": [
    {
     "path": "starstone_bp/blocks/spike_trap.json",
-    "sha256": "40c84c7c51ede669f30959c4de650b019e5680ab4b7a20c46a3a1f5cf4c4ca23"
+    "sha256": "bb4425bd2edfedfd7361e5b26c799d88ad6a5d46e6b1c1d59d77130cdb675276"
    },
    {
     "path": "starstone_bp/scripts/damageStep.js",
@@ -807,22 +807,22 @@
    },
    {
     "path": "starstone_bp/scripts/killCredit.js",
-    "sha256": "35a7e78a4865335fc7c6de94c3cdd81406b9c11d9d3d2826e7787c9fb05a1be6"
+    "sha256": "23fb970bdb9a3e9d47b9f6e7ad1f327040c9545f301a9df060b707f551b584de"
    },
    {
     "path": "starstone_bp/scripts/timedDevices.js",
-    "sha256": "77be413109a6837574b05a8a363fa910fcf4c8d2229ad5867ab834ecfb6fbc97"
+    "sha256": "c40a3657aadd75f4ed25afdec887b3fda1b0bc71768056269cff1aa64554d9ea"
    }
   ],
-  "featureId": "starstone:spike_trap",
-  "id": "starstone:spike_trap/placing",
+  "featureId": "tel_starstone:spike_trap",
+  "id": "tel_starstone:spike_trap/placing",
   "text": "Like a piston, the spike face points toward you when you place it, upward if you stand right above it and downward if you stand right below it. Its back, opposite the spikes, has a round socket, so you can tell which way it points. It needs no block behind it."
  },
  {
   "evidence": [
    {
     "path": "starstone_bp/blocks/spike_trap.json",
-    "sha256": "40c84c7c51ede669f30959c4de650b019e5680ab4b7a20c46a3a1f5cf4c4ca23"
+    "sha256": "bb4425bd2edfedfd7361e5b26c799d88ad6a5d46e6b1c1d59d77130cdb675276"
    },
    {
     "path": "starstone_bp/scripts/damageStep.js",
@@ -830,22 +830,22 @@
    },
    {
     "path": "starstone_bp/scripts/killCredit.js",
-    "sha256": "35a7e78a4865335fc7c6de94c3cdd81406b9c11d9d3d2826e7787c9fb05a1be6"
+    "sha256": "23fb970bdb9a3e9d47b9f6e7ad1f327040c9545f301a9df060b707f551b584de"
    },
    {
     "path": "starstone_bp/scripts/timedDevices.js",
-    "sha256": "77be413109a6837574b05a8a363fa910fcf4c8d2229ad5867ab834ecfb6fbc97"
+    "sha256": "c40a3657aadd75f4ed25afdec887b3fda1b0bc71768056269cff1aa64554d9ea"
    }
   ],
-  "featureId": "starstone:spike_trap",
-  "id": "starstone:spike_trap/power",
+  "featureId": "tel_starstone:spike_trap",
+  "id": "tel_starstone:spike_trap/power",
   "text": "It takes power only through that socket, like the end of a Starstone Conduit: from a cable or part mounted on the back, a cable that runs up to the back, or a Conduit or Generator right behind it. Its other faces do not connect, and it never passes power on to other parts."
  },
  {
   "evidence": [
    {
     "path": "starstone_bp/blocks/spike_trap.json",
-    "sha256": "40c84c7c51ede669f30959c4de650b019e5680ab4b7a20c46a3a1f5cf4c4ca23"
+    "sha256": "bb4425bd2edfedfd7361e5b26c799d88ad6a5d46e6b1c1d59d77130cdb675276"
    },
    {
     "path": "starstone_bp/scripts/damageStep.js",
@@ -853,22 +853,22 @@
    },
    {
     "path": "starstone_bp/scripts/killCredit.js",
-    "sha256": "35a7e78a4865335fc7c6de94c3cdd81406b9c11d9d3d2826e7787c9fb05a1be6"
+    "sha256": "23fb970bdb9a3e9d47b9f6e7ad1f327040c9545f301a9df060b707f551b584de"
    },
    {
     "path": "starstone_bp/scripts/timedDevices.js",
-    "sha256": "77be413109a6837574b05a8a363fa910fcf4c8d2229ad5867ab834ecfb6fbc97"
+    "sha256": "c40a3657aadd75f4ed25afdec887b3fda1b0bc71768056269cff1aa64554d9ea"
    }
   ],
-  "featureId": "starstone:spike_trap",
-  "id": "starstone:spike_trap/settings",
-  "text": "Use any face of the trap except the spike face to change its setting. It has three speeds, one strike every {{starstone:spike_trap/quick}}, {{starstone:spike_trap/normal}} or {{starstone:spike_trap/slow}} seconds, in two timings, magenta and yellow: traps with the same setting strike together, and a yellow trap strikes halfway between the strikes of a magenta trap of the same speed. Sneak to place blocks against the trap instead."
+  "featureId": "tel_starstone:spike_trap",
+  "id": "tel_starstone:spike_trap/settings",
+  "text": "Use any face of the trap except the spike face to change its setting. It has three speeds, one strike every {{tel_starstone:spike_trap/quick}}, {{tel_starstone:spike_trap/normal}} or {{tel_starstone:spike_trap/slow}} seconds, in two timings, magenta and yellow: traps with the same setting strike together, and a yellow trap strikes halfway between the strikes of a magenta trap of the same speed. Sneak to place blocks against the trap instead."
  },
  {
   "evidence": [
    {
     "path": "starstone_bp/blocks/spike_trap.json",
-    "sha256": "40c84c7c51ede669f30959c4de650b019e5680ab4b7a20c46a3a1f5cf4c4ca23"
+    "sha256": "bb4425bd2edfedfd7361e5b26c799d88ad6a5d46e6b1c1d59d77130cdb675276"
    },
    {
     "path": "starstone_bp/scripts/damageStep.js",
@@ -876,22 +876,22 @@
    },
    {
     "path": "starstone_bp/scripts/killCredit.js",
-    "sha256": "35a7e78a4865335fc7c6de94c3cdd81406b9c11d9d3d2826e7787c9fb05a1be6"
+    "sha256": "23fb970bdb9a3e9d47b9f6e7ad1f327040c9545f301a9df060b707f551b584de"
    },
    {
     "path": "starstone_bp/scripts/timedDevices.js",
-    "sha256": "77be413109a6837574b05a8a363fa910fcf4c8d2229ad5867ab834ecfb6fbc97"
+    "sha256": "c40a3657aadd75f4ed25afdec887b3fda1b0bc71768056269cff1aa64554d9ea"
    }
   ],
-  "featureId": "starstone:spike_trap",
-  "id": "starstone:spike_trap/setting-lights",
+  "featureId": "tel_starstone:spike_trap",
+  "id": "tel_starstone:spike_trap/setting-lights",
   "text": "The corner lights show the setting: one corner lights magenta or yellow, and going clockwise from it one, two or three white lights mean slow, normal or quick. Each use moves on one step: quick, normal and slow magenta, then quick, normal and slow yellow."
  },
  {
   "evidence": [
    {
     "path": "starstone_bp/blocks/spike_trap.json",
-    "sha256": "40c84c7c51ede669f30959c4de650b019e5680ab4b7a20c46a3a1f5cf4c4ca23"
+    "sha256": "bb4425bd2edfedfd7361e5b26c799d88ad6a5d46e6b1c1d59d77130cdb675276"
    },
    {
     "path": "starstone_bp/scripts/damageStep.js",
@@ -899,22 +899,22 @@
    },
    {
     "path": "starstone_bp/scripts/killCredit.js",
-    "sha256": "35a7e78a4865335fc7c6de94c3cdd81406b9c11d9d3d2826e7787c9fb05a1be6"
+    "sha256": "23fb970bdb9a3e9d47b9f6e7ad1f327040c9545f301a9df060b707f551b584de"
    },
    {
     "path": "starstone_bp/scripts/timedDevices.js",
-    "sha256": "77be413109a6837574b05a8a363fa910fcf4c8d2229ad5867ab834ecfb6fbc97"
+    "sha256": "c40a3657aadd75f4ed25afdec887b3fda1b0bc71768056269cff1aa64554d9ea"
    }
   ],
-  "featureId": "starstone:spike_trap",
-  "id": "starstone:spike_trap/front",
+  "featureId": "tel_starstone:spike_trap",
+  "id": "tel_starstone:spike_trap/front",
   "text": "The spikes go through water and pop flowers, grass, torches and crops in front of them, which drop as items, so a trap can harvest a crop. Any other block in front of the spike face stops the spikes."
  },
  {
   "evidence": [
    {
     "path": "starstone_bp/blocks/spike_trap.json",
-    "sha256": "40c84c7c51ede669f30959c4de650b019e5680ab4b7a20c46a3a1f5cf4c4ca23"
+    "sha256": "bb4425bd2edfedfd7361e5b26c799d88ad6a5d46e6b1c1d59d77130cdb675276"
    },
    {
     "path": "starstone_bp/scripts/damageStep.js",
@@ -922,22 +922,22 @@
    },
    {
     "path": "starstone_bp/scripts/killCredit.js",
-    "sha256": "35a7e78a4865335fc7c6de94c3cdd81406b9c11d9d3d2826e7787c9fb05a1be6"
+    "sha256": "23fb970bdb9a3e9d47b9f6e7ad1f327040c9545f301a9df060b707f551b584de"
    },
    {
     "path": "starstone_bp/scripts/timedDevices.js",
-    "sha256": "77be413109a6837574b05a8a363fa910fcf4c8d2229ad5867ab834ecfb6fbc97"
+    "sha256": "c40a3657aadd75f4ed25afdec887b3fda1b0bc71768056269cff1aa64554d9ea"
    }
   ],
-  "featureId": "starstone:spike_trap",
-  "id": "starstone:spike_trap/experience",
+  "featureId": "tel_starstone:spike_trap",
+  "id": "tel_starstone:spike_trap/experience",
   "text": "A kill by a trap counts as the kill of the player who last switched on a Starstone Generator that is still on in its network (placing one counts), while that player is online. The mob drops experience orbs and the loot only a player kill gives, and Looting on that player's held weapon applies; anyone nearby can pick up the orbs. Struck mobs turn on that player, as with a thrown trident."
  },
  {
   "evidence": [
    {
     "path": "starstone_bp/blocks/spike_trap.json",
-    "sha256": "40c84c7c51ede669f30959c4de650b019e5680ab4b7a20c46a3a1f5cf4c4ca23"
+    "sha256": "bb4425bd2edfedfd7361e5b26c799d88ad6a5d46e6b1c1d59d77130cdb675276"
    },
    {
     "path": "starstone_bp/scripts/damageStep.js",
@@ -945,26 +945,26 @@
    },
    {
     "path": "starstone_bp/scripts/killCredit.js",
-    "sha256": "35a7e78a4865335fc7c6de94c3cdd81406b9c11d9d3d2826e7787c9fb05a1be6"
+    "sha256": "23fb970bdb9a3e9d47b9f6e7ad1f327040c9545f301a9df060b707f551b584de"
    },
    {
     "path": "starstone_bp/scripts/timedDevices.js",
-    "sha256": "77be413109a6837574b05a8a363fa910fcf4c8d2229ad5867ab834ecfb6fbc97"
+    "sha256": "c40a3657aadd75f4ed25afdec887b3fda1b0bc71768056269cff1aa64554d9ea"
    }
   ],
-  "featureId": "starstone:spike_trap",
-  "id": "starstone:spike_trap/no-credit",
+  "featureId": "tel_starstone:spike_trap",
+  "id": "tel_starstone:spike_trap/no-credit",
   "text": "When the generators were switched on by redstone, or the network is powered only through a Starstone Redstone Input, a kill counts for nobody: the mob drops only its ordinary loot, with no experience and no Looting."
  },
  {
   "evidence": [
    {
     "path": "starstone_bp/blocks/flame_jet.json",
-    "sha256": "3923953dc2e448ac3efe3b03b78b6c29b3569690c85ae4139c00dc48162e2e5f"
+    "sha256": "049d4eacae501d31c3264bb5a266e44dfc4f1625caa9bcbc25da5bebfed7462e"
    },
    {
     "path": "starstone_bp/recipes/flame_jet.json",
-    "sha256": "c10deb0edce46fa2f8984d71296af854ca866dbe88ec330a5b25d5a315761992"
+    "sha256": "0f1fde4a186b28478cb8f8d163af53653de6334ac8d7cf73f25f0288e46ddba1"
    },
    {
     "path": "starstone_bp/scripts/damageStep.js",
@@ -972,26 +972,26 @@
    },
    {
     "path": "starstone_bp/scripts/killCredit.js",
-    "sha256": "35a7e78a4865335fc7c6de94c3cdd81406b9c11d9d3d2826e7787c9fb05a1be6"
+    "sha256": "23fb970bdb9a3e9d47b9f6e7ad1f327040c9545f301a9df060b707f551b584de"
    },
    {
     "path": "starstone_bp/scripts/timedDevices.js",
-    "sha256": "77be413109a6837574b05a8a363fa910fcf4c8d2229ad5867ab834ecfb6fbc97"
+    "sha256": "c40a3657aadd75f4ed25afdec887b3fda1b0bc71768056269cff1aa64554d9ea"
    }
   ],
-  "featureId": "starstone:flame_jet",
-  "id": "starstone:flame_jet/use",
-  "text": "A trap block that shoots a jet of fire up to two blocks out of one face. While its network has power it fires on a steady beat, and it stops when the power goes off. Each burst deals {{starstone:flame_jet/damage}} damage and sets on fire for {{starstone:flame_jet/fire}} seconds every mob and player in the flame, including you, other players, pets and villagers. Mobs that cannot burn, such as blazes and striders, and anyone with Fire Resistance take no harm."
+  "featureId": "tel_starstone:flame_jet",
+  "id": "tel_starstone:flame_jet/use",
+  "text": "A trap block that shoots a jet of fire up to two blocks out of one face. While its network has power it fires on a steady beat, and it stops when the power goes off. Each burst deals {{tel_starstone:flame_jet/damage}} damage and sets on fire for {{tel_starstone:flame_jet/fire}} seconds every mob and player in the flame, including you, other players, pets and villagers. Mobs that cannot burn, such as blazes and striders, and anyone with Fire Resistance take no harm."
  },
  {
   "evidence": [
    {
     "path": "starstone_bp/blocks/flame_jet.json",
-    "sha256": "3923953dc2e448ac3efe3b03b78b6c29b3569690c85ae4139c00dc48162e2e5f"
+    "sha256": "049d4eacae501d31c3264bb5a266e44dfc4f1625caa9bcbc25da5bebfed7462e"
    },
    {
     "path": "starstone_bp/recipes/flame_jet.json",
-    "sha256": "c10deb0edce46fa2f8984d71296af854ca866dbe88ec330a5b25d5a315761992"
+    "sha256": "0f1fde4a186b28478cb8f8d163af53653de6334ac8d7cf73f25f0288e46ddba1"
    },
    {
     "path": "starstone_bp/scripts/damageStep.js",
@@ -999,26 +999,26 @@
    },
    {
     "path": "starstone_bp/scripts/killCredit.js",
-    "sha256": "35a7e78a4865335fc7c6de94c3cdd81406b9c11d9d3d2826e7787c9fb05a1be6"
+    "sha256": "23fb970bdb9a3e9d47b9f6e7ad1f327040c9545f301a9df060b707f551b584de"
    },
    {
     "path": "starstone_bp/scripts/timedDevices.js",
-    "sha256": "77be413109a6837574b05a8a363fa910fcf4c8d2229ad5867ab834ecfb6fbc97"
+    "sha256": "c40a3657aadd75f4ed25afdec887b3fda1b0bc71768056269cff1aa64554d9ea"
    }
   ],
-  "featureId": "starstone:flame_jet",
-  "id": "starstone:flame_jet/together",
+  "featureId": "tel_starstone:flame_jet",
+  "id": "tel_starstone:flame_jet/together",
   "text": "Flame Jets and Spike Traps aimed at the same space hit together as one stronger blow."
  },
  {
   "evidence": [
    {
     "path": "starstone_bp/blocks/flame_jet.json",
-    "sha256": "3923953dc2e448ac3efe3b03b78b6c29b3569690c85ae4139c00dc48162e2e5f"
+    "sha256": "049d4eacae501d31c3264bb5a266e44dfc4f1625caa9bcbc25da5bebfed7462e"
    },
    {
     "path": "starstone_bp/recipes/flame_jet.json",
-    "sha256": "c10deb0edce46fa2f8984d71296af854ca866dbe88ec330a5b25d5a315761992"
+    "sha256": "0f1fde4a186b28478cb8f8d163af53653de6334ac8d7cf73f25f0288e46ddba1"
    },
    {
     "path": "starstone_bp/scripts/damageStep.js",
@@ -1026,26 +1026,26 @@
    },
    {
     "path": "starstone_bp/scripts/killCredit.js",
-    "sha256": "35a7e78a4865335fc7c6de94c3cdd81406b9c11d9d3d2826e7787c9fb05a1be6"
+    "sha256": "23fb970bdb9a3e9d47b9f6e7ad1f327040c9545f301a9df060b707f551b584de"
    },
    {
     "path": "starstone_bp/scripts/timedDevices.js",
-    "sha256": "77be413109a6837574b05a8a363fa910fcf4c8d2229ad5867ab834ecfb6fbc97"
+    "sha256": "c40a3657aadd75f4ed25afdec887b3fda1b0bc71768056269cff1aa64554d9ea"
    }
   ],
-  "featureId": "starstone:flame_jet",
-  "id": "starstone:flame_jet/placing",
+  "featureId": "tel_starstone:flame_jet",
+  "id": "tel_starstone:flame_jet/placing",
   "text": "Like a piston, the nozzle face points toward you when you place it, upward if you stand right above it and downward if you stand right below it. Its back, opposite the nozzle, has a round socket, so you can tell which way it points. It needs no block behind it."
  },
  {
   "evidence": [
    {
     "path": "starstone_bp/blocks/flame_jet.json",
-    "sha256": "3923953dc2e448ac3efe3b03b78b6c29b3569690c85ae4139c00dc48162e2e5f"
+    "sha256": "049d4eacae501d31c3264bb5a266e44dfc4f1625caa9bcbc25da5bebfed7462e"
    },
    {
     "path": "starstone_bp/recipes/flame_jet.json",
-    "sha256": "c10deb0edce46fa2f8984d71296af854ca866dbe88ec330a5b25d5a315761992"
+    "sha256": "0f1fde4a186b28478cb8f8d163af53653de6334ac8d7cf73f25f0288e46ddba1"
    },
    {
     "path": "starstone_bp/scripts/damageStep.js",
@@ -1053,26 +1053,26 @@
    },
    {
     "path": "starstone_bp/scripts/killCredit.js",
-    "sha256": "35a7e78a4865335fc7c6de94c3cdd81406b9c11d9d3d2826e7787c9fb05a1be6"
+    "sha256": "23fb970bdb9a3e9d47b9f6e7ad1f327040c9545f301a9df060b707f551b584de"
    },
    {
     "path": "starstone_bp/scripts/timedDevices.js",
-    "sha256": "77be413109a6837574b05a8a363fa910fcf4c8d2229ad5867ab834ecfb6fbc97"
+    "sha256": "c40a3657aadd75f4ed25afdec887b3fda1b0bc71768056269cff1aa64554d9ea"
    }
   ],
-  "featureId": "starstone:flame_jet",
-  "id": "starstone:flame_jet/power",
+  "featureId": "tel_starstone:flame_jet",
+  "id": "tel_starstone:flame_jet/power",
   "text": "It takes power only through that socket, exactly as the Spike Trap does, and never passes power on."
  },
  {
   "evidence": [
    {
     "path": "starstone_bp/blocks/flame_jet.json",
-    "sha256": "3923953dc2e448ac3efe3b03b78b6c29b3569690c85ae4139c00dc48162e2e5f"
+    "sha256": "049d4eacae501d31c3264bb5a266e44dfc4f1625caa9bcbc25da5bebfed7462e"
    },
    {
     "path": "starstone_bp/recipes/flame_jet.json",
-    "sha256": "c10deb0edce46fa2f8984d71296af854ca866dbe88ec330a5b25d5a315761992"
+    "sha256": "0f1fde4a186b28478cb8f8d163af53653de6334ac8d7cf73f25f0288e46ddba1"
    },
    {
     "path": "starstone_bp/scripts/damageStep.js",
@@ -1080,26 +1080,26 @@
    },
    {
     "path": "starstone_bp/scripts/killCredit.js",
-    "sha256": "35a7e78a4865335fc7c6de94c3cdd81406b9c11d9d3d2826e7787c9fb05a1be6"
+    "sha256": "23fb970bdb9a3e9d47b9f6e7ad1f327040c9545f301a9df060b707f551b584de"
    },
    {
     "path": "starstone_bp/scripts/timedDevices.js",
-    "sha256": "77be413109a6837574b05a8a363fa910fcf4c8d2229ad5867ab834ecfb6fbc97"
+    "sha256": "c40a3657aadd75f4ed25afdec887b3fda1b0bc71768056269cff1aa64554d9ea"
    }
   ],
-  "featureId": "starstone:flame_jet",
-  "id": "starstone:flame_jet/settings",
-  "text": "Use any face of the jet except the nozzle face to change its setting, exactly as on the Spike Trap: three speeds, one burst every {{starstone:flame_jet/quick}}, {{starstone:flame_jet/normal}} or {{starstone:flame_jet/slow}} seconds, in two timings, magenta and yellow, shown by the same corner lights. Jets and traps with the same setting fire together. Sneak to place blocks against the jet instead."
+  "featureId": "tel_starstone:flame_jet",
+  "id": "tel_starstone:flame_jet/settings",
+  "text": "Use any face of the jet except the nozzle face to change its setting, exactly as on the Spike Trap: three speeds, one burst every {{tel_starstone:flame_jet/quick}}, {{tel_starstone:flame_jet/normal}} or {{tel_starstone:flame_jet/slow}} seconds, in two timings, magenta and yellow, shown by the same corner lights. Jets and traps with the same setting fire together. Sneak to place blocks against the jet instead."
  },
  {
   "evidence": [
    {
     "path": "starstone_bp/blocks/flame_jet.json",
-    "sha256": "3923953dc2e448ac3efe3b03b78b6c29b3569690c85ae4139c00dc48162e2e5f"
+    "sha256": "049d4eacae501d31c3264bb5a266e44dfc4f1625caa9bcbc25da5bebfed7462e"
    },
    {
     "path": "starstone_bp/recipes/flame_jet.json",
-    "sha256": "c10deb0edce46fa2f8984d71296af854ca866dbe88ec330a5b25d5a315761992"
+    "sha256": "0f1fde4a186b28478cb8f8d163af53653de6334ac8d7cf73f25f0288e46ddba1"
    },
    {
     "path": "starstone_bp/scripts/damageStep.js",
@@ -1107,26 +1107,26 @@
    },
    {
     "path": "starstone_bp/scripts/killCredit.js",
-    "sha256": "35a7e78a4865335fc7c6de94c3cdd81406b9c11d9d3d2826e7787c9fb05a1be6"
+    "sha256": "23fb970bdb9a3e9d47b9f6e7ad1f327040c9545f301a9df060b707f551b584de"
    },
    {
     "path": "starstone_bp/scripts/timedDevices.js",
-    "sha256": "77be413109a6837574b05a8a363fa910fcf4c8d2229ad5867ab834ecfb6fbc97"
+    "sha256": "c40a3657aadd75f4ed25afdec887b3fda1b0bc71768056269cff1aa64554d9ea"
    }
   ],
-  "featureId": "starstone:flame_jet",
-  "id": "starstone:flame_jet/front",
+  "featureId": "tel_starstone:flame_jet",
+  "id": "tel_starstone:flame_jet/front",
   "text": "The flame burns away flowers, grass, torches and crops in its path without dropping them, and goes on through. Any other block stops it, so a block right in front of the nozzle stops it completely. The flame never sets blocks on fire, and items on the ground are not burnt. Cables and parts in front of the nozzle face do not connect to the jet."
  },
  {
   "evidence": [
    {
     "path": "starstone_bp/blocks/flame_jet.json",
-    "sha256": "3923953dc2e448ac3efe3b03b78b6c29b3569690c85ae4139c00dc48162e2e5f"
+    "sha256": "049d4eacae501d31c3264bb5a266e44dfc4f1625caa9bcbc25da5bebfed7462e"
    },
    {
     "path": "starstone_bp/recipes/flame_jet.json",
-    "sha256": "c10deb0edce46fa2f8984d71296af854ca866dbe88ec330a5b25d5a315761992"
+    "sha256": "0f1fde4a186b28478cb8f8d163af53653de6334ac8d7cf73f25f0288e46ddba1"
    },
    {
     "path": "starstone_bp/scripts/damageStep.js",
@@ -1134,26 +1134,26 @@
    },
    {
     "path": "starstone_bp/scripts/killCredit.js",
-    "sha256": "35a7e78a4865335fc7c6de94c3cdd81406b9c11d9d3d2826e7787c9fb05a1be6"
+    "sha256": "23fb970bdb9a3e9d47b9f6e7ad1f327040c9545f301a9df060b707f551b584de"
    },
    {
     "path": "starstone_bp/scripts/timedDevices.js",
-    "sha256": "77be413109a6837574b05a8a363fa910fcf4c8d2229ad5867ab834ecfb6fbc97"
+    "sha256": "c40a3657aadd75f4ed25afdec887b3fda1b0bc71768056269cff1aa64554d9ea"
    }
   ],
-  "featureId": "starstone:flame_jet",
-  "id": "starstone:flame_jet/water",
+  "featureId": "tel_starstone:flame_jet",
+  "id": "tel_starstone:flame_jet/water",
   "text": "Water or lava puts the flame out: it does not fire underwater, and water or lava in its path stops it there."
  },
  {
   "evidence": [
    {
     "path": "starstone_bp/blocks/flame_jet.json",
-    "sha256": "3923953dc2e448ac3efe3b03b78b6c29b3569690c85ae4139c00dc48162e2e5f"
+    "sha256": "049d4eacae501d31c3264bb5a266e44dfc4f1625caa9bcbc25da5bebfed7462e"
    },
    {
     "path": "starstone_bp/recipes/flame_jet.json",
-    "sha256": "c10deb0edce46fa2f8984d71296af854ca866dbe88ec330a5b25d5a315761992"
+    "sha256": "0f1fde4a186b28478cb8f8d163af53653de6334ac8d7cf73f25f0288e46ddba1"
    },
    {
     "path": "starstone_bp/scripts/damageStep.js",
@@ -1161,126 +1161,126 @@
    },
    {
     "path": "starstone_bp/scripts/killCredit.js",
-    "sha256": "35a7e78a4865335fc7c6de94c3cdd81406b9c11d9d3d2826e7787c9fb05a1be6"
+    "sha256": "23fb970bdb9a3e9d47b9f6e7ad1f327040c9545f301a9df060b707f551b584de"
    },
    {
     "path": "starstone_bp/scripts/timedDevices.js",
-    "sha256": "77be413109a6837574b05a8a363fa910fcf4c8d2229ad5867ab834ecfb6fbc97"
+    "sha256": "c40a3657aadd75f4ed25afdec887b3fda1b0bc71768056269cff1aa64554d9ea"
    }
   ],
-  "featureId": "starstone:flame_jet",
-  "id": "starstone:flame_jet/experience",
+  "featureId": "tel_starstone:flame_jet",
+  "id": "tel_starstone:flame_jet/experience",
   "text": "Kills count as for the Spike Trap: they count for the player who last switched on a Starstone Generator that is still on in that network, while that player is online, so mobs drop experience orbs and Looting applies. With power only from redstone they drop only ordinary loot. Mobs that burn to death drop cooked meat."
  },
  {
   "evidence": [
    {
     "path": "starstone_bp/scripts/neonLetters.js",
-    "sha256": "ce3af8a86a393ba93f280b2e094867e97deaddd9137130189f1a3356e85eb59b"
+    "sha256": "e4eecb29240f189f8de95d9a81951bcb3b6910b60b68172505b02b5c8fe70ea0"
    },
    {
     "path": "starstone_letters_bp/blocks/neon/a.json",
-    "sha256": "c7e54c7717aebd0af43468eaec0df49d4ee8c00d881e9fd5b44323c733e12edb"
+    "sha256": "b6c708d9fa491854e98b303f51328b0dec9c2cddbcc3939c7d17b4fdc92f639c"
    },
    {
     "path": "starstone_letters_bp/blocks/neon/a_dyed.json",
-    "sha256": "8c0b09b8bbd33bf6ddfc87e7b679c797109db28925d71838810ff7a828963477"
+    "sha256": "1573fd8d4c8028a9aa9b628d322870bf206c674cf580dfd8e49f620e42afd0e3"
    },
    {
     "path": "starstone_letters_bp/items/neon/a.json",
-    "sha256": "11b373fcb97f1011e829c00c9b3d7bd8e267b0477509a212b64cd6ff728da798"
+    "sha256": "f4fecc34ab0528fb38dc0ea3d7d603493734153431e0425e053654c28f9f71bf"
    },
    {
     "path": "starstone_letters_bp/manifest.json",
     "sha256": "d60afd12b0dcafcb9a39b240963fdf0f00a9b926157b4c29c4f3fb829acc6f9c"
    }
   ],
-  "featureId": "starstone:neon_letters",
-  "id": "starstone:neon_letters/use",
+  "featureId": "tel_starstone:neon_letters",
+  "id": "tel_starstone:neon_letters/use",
   "text": "Neon letters come in the optional Starstone Neon Letters pack: switch it on for the world together with the Starstone packs. There are 44 characters: A to Z, 0 to 9 and : ! ? + - . ' @."
  },
  {
   "evidence": [
    {
     "path": "starstone_bp/scripts/neonLetters.js",
-    "sha256": "ce3af8a86a393ba93f280b2e094867e97deaddd9137130189f1a3356e85eb59b"
+    "sha256": "e4eecb29240f189f8de95d9a81951bcb3b6910b60b68172505b02b5c8fe70ea0"
    },
    {
     "path": "starstone_letters_bp/blocks/neon/a.json",
-    "sha256": "c7e54c7717aebd0af43468eaec0df49d4ee8c00d881e9fd5b44323c733e12edb"
+    "sha256": "b6c708d9fa491854e98b303f51328b0dec9c2cddbcc3939c7d17b4fdc92f639c"
    },
    {
     "path": "starstone_letters_bp/blocks/neon/a_dyed.json",
-    "sha256": "8c0b09b8bbd33bf6ddfc87e7b679c797109db28925d71838810ff7a828963477"
+    "sha256": "1573fd8d4c8028a9aa9b628d322870bf206c674cf580dfd8e49f620e42afd0e3"
    },
    {
     "path": "starstone_letters_bp/items/neon/a.json",
-    "sha256": "11b373fcb97f1011e829c00c9b3d7bd8e267b0477509a212b64cd6ff728da798"
+    "sha256": "f4fecc34ab0528fb38dc0ea3d7d603493734153431e0425e053654c28f9f71bf"
    }
   ],
-  "featureId": "starstone:neon_letters",
-  "id": "starstone:neon_letters/placing",
+  "featureId": "tel_starstone:neon_letters",
+  "id": "tel_starstone:neon_letters/placing",
   "text": "Place one on any face of a full block. On a wall it stands upright; on the floor or ceiling its top points the way you are facing, so it reads the right way round from where you stand. The block behind shows between the tubes. If the block behind a letter is removed, the letter drops."
  },
  {
   "evidence": [
    {
     "path": "starstone_bp/scripts/neonLetters.js",
-    "sha256": "ce3af8a86a393ba93f280b2e094867e97deaddd9137130189f1a3356e85eb59b"
+    "sha256": "e4eecb29240f189f8de95d9a81951bcb3b6910b60b68172505b02b5c8fe70ea0"
    },
    {
     "path": "starstone_letters_bp/blocks/neon/a.json",
-    "sha256": "c7e54c7717aebd0af43468eaec0df49d4ee8c00d881e9fd5b44323c733e12edb"
+    "sha256": "b6c708d9fa491854e98b303f51328b0dec9c2cddbcc3939c7d17b4fdc92f639c"
    },
    {
     "path": "starstone_letters_bp/blocks/neon/a_dyed.json",
-    "sha256": "8c0b09b8bbd33bf6ddfc87e7b679c797109db28925d71838810ff7a828963477"
+    "sha256": "1573fd8d4c8028a9aa9b628d322870bf206c674cf580dfd8e49f620e42afd0e3"
    },
    {
     "path": "starstone_letters_bp/items/neon/a.json",
-    "sha256": "11b373fcb97f1011e829c00c9b3d7bd8e267b0477509a212b64cd6ff728da798"
+    "sha256": "f4fecc34ab0528fb38dc0ea3d7d603493734153431e0425e053654c28f9f71bf"
    }
   ],
-  "featureId": "starstone:neon_letters",
-  "id": "starstone:neon_letters/power",
+  "featureId": "tel_starstone:neon_letters",
+  "id": "tel_starstone:neon_letters/power",
   "text": "A letter lights up when its Starstone network has power, like a Starstone Lamp, and letters side by side on the same surface pass the power along, so one cable can light a whole word."
  },
  {
   "evidence": [
    {
     "path": "starstone_bp/scripts/neonLetters.js",
-    "sha256": "ce3af8a86a393ba93f280b2e094867e97deaddd9137130189f1a3356e85eb59b"
+    "sha256": "e4eecb29240f189f8de95d9a81951bcb3b6910b60b68172505b02b5c8fe70ea0"
    },
    {
     "path": "starstone_letters_bp/blocks/neon/a.json",
-    "sha256": "c7e54c7717aebd0af43468eaec0df49d4ee8c00d881e9fd5b44323c733e12edb"
+    "sha256": "b6c708d9fa491854e98b303f51328b0dec9c2cddbcc3939c7d17b4fdc92f639c"
    },
    {
     "path": "starstone_letters_bp/blocks/neon/a_dyed.json",
-    "sha256": "8c0b09b8bbd33bf6ddfc87e7b679c797109db28925d71838810ff7a828963477"
+    "sha256": "1573fd8d4c8028a9aa9b628d322870bf206c674cf580dfd8e49f620e42afd0e3"
    },
    {
     "path": "starstone_letters_bp/items/neon/a.json",
-    "sha256": "11b373fcb97f1011e829c00c9b3d7bd8e267b0477509a212b64cd6ff728da798"
+    "sha256": "f4fecc34ab0528fb38dc0ea3d7d603493734153431e0425e053654c28f9f71bf"
    }
   ],
-  "featureId": "starstone:neon_letters",
-  "id": "starstone:neon_letters/dye",
+  "featureId": "tel_starstone:neon_letters",
+  "id": "tel_starstone:neon_letters/dye",
   "text": "Use a dye on a placed letter to give it that colour; one dye is used, as when you dye the text of a sign. All 16 dye colours work. Starstone Dust turns a letter back to Starstone blue. A coloured letter drops as a blue one when you break it."
  },
  {
   "evidence": [
    {
     "path": "starstone_bp/block_materials.json",
-    "sha256": "7a0f750efe061a3c463c57bfcafb9721dcc13b2a67465bb501c90fb989005c7f"
+    "sha256": "f8124685e54f970de3ae076ca41489b3a033ce77a7950525e9dcbe223441715a"
    },
    {
     "path": "starstone_bp/blocks/hardlight_panel.json",
-    "sha256": "82f6ece0f9e016e5a46b3d31e4410f3c7c768b469c36f60995b745360c7579d0"
+    "sha256": "4a4a468b6c76a275c09f20459de39ef906e6e701449b583ee1b93147c3a7af91"
    },
    {
     "path": "starstone_bp/recipes/hardlight_panel.json",
-    "sha256": "eb9cae518953d892214963fc684e73c6fd99b91195624460aa5d48c0f25fada5"
+    "sha256": "2729ac4ade404fc657b5088d10185b6ab2487b1665332a422ce34cbb61ac244c"
    },
    {
     "path": "starstone_bp/scripts/networkPower.js",
@@ -1288,22 +1288,22 @@
    },
    {
     "path": "starstone_bp/scripts/panelComponent.js",
-    "sha256": "09ca2a0203171bd652f0ad3c8aba9034ea700791a95f49522e5314dcf6a7cdd6"
+    "sha256": "e12ec732200773b83f6719f639bb5810d52cd10912129d3bb75b0e2c2e694c5b"
    },
    {
     "path": "starstone_rp/local_lighting/local_lighting.json",
-    "sha256": "7e6393cf892a5fb28db98dc640518594044c4c99c0d31c273986e9448dc0b40f"
+    "sha256": "09ec60202893593a17b99d41c49ee972d77b18301f7509a898e3a680eb3d4fc2"
    }
   ],
-  "featureId": "starstone:hardlight_panel",
-  "id": "starstone:hardlight_panel/use",
-  "text": "A glowing wall that is solid while powered and open when the power is off. Powered, it glows at light level {{starstone:hardlight_panel/powered-light}} and stops players, mobs, arrows and items; a mob or player standing in it when it switches on is pushed out unharmed. Unpowered, it is faint and everything passes through it. It has no switch: it follows its power. With Vibrant Visuals on, its light is Starstone blue."
+  "featureId": "tel_starstone:hardlight_panel",
+  "id": "tel_starstone:hardlight_panel/use",
+  "text": "A glowing wall that is solid while powered and open when the power is off. Powered, it glows at light level {{tel_starstone:hardlight_panel/powered-light}} and stops players, mobs, arrows and items; a mob or player standing in it when it switches on is pushed out unharmed. Unpowered, it is faint and everything passes through it. It has no switch: it follows its power. With Vibrant Visuals on, its light is Starstone blue."
  },
  {
   "evidence": [
    {
     "path": "starstone_bp/blocks/hardlight_panel.json",
-    "sha256": "82f6ece0f9e016e5a46b3d31e4410f3c7c768b469c36f60995b745360c7579d0"
+    "sha256": "4a4a468b6c76a275c09f20459de39ef906e6e701449b583ee1b93147c3a7af91"
    },
    {
     "path": "starstone_bp/scripts/networkPower.js",
@@ -1311,18 +1311,18 @@
    },
    {
     "path": "starstone_bp/scripts/panelComponent.js",
-    "sha256": "09ca2a0203171bd652f0ad3c8aba9034ea700791a95f49522e5314dcf6a7cdd6"
+    "sha256": "e12ec732200773b83f6719f639bb5810d52cd10912129d3bb75b0e2c2e694c5b"
    }
   ],
-  "featureId": "starstone:hardlight_panel",
-  "id": "starstone:hardlight_panel/placing",
+  "featureId": "tel_starstone:hardlight_panel",
+  "id": "tel_starstone:hardlight_panel/placing",
   "text": "It is a thin panel that sits against the side of its block space nearest to you when you place it. Light passes through it whether it is powered or not."
  },
  {
   "evidence": [
    {
     "path": "starstone_bp/blocks/hardlight_panel.json",
-    "sha256": "82f6ece0f9e016e5a46b3d31e4410f3c7c768b469c36f60995b745360c7579d0"
+    "sha256": "4a4a468b6c76a275c09f20459de39ef906e6e701449b583ee1b93147c3a7af91"
    },
    {
     "path": "starstone_bp/scripts/networkPower.js",
@@ -1330,18 +1330,18 @@
    },
    {
     "path": "starstone_bp/scripts/panelComponent.js",
-    "sha256": "09ca2a0203171bd652f0ad3c8aba9034ea700791a95f49522e5314dcf6a7cdd6"
+    "sha256": "e12ec732200773b83f6719f639bb5810d52cd10912129d3bb75b0e2c2e694c5b"
    }
   ],
-  "featureId": "starstone:hardlight_panel",
-  "id": "starstone:hardlight_panel/power",
+  "featureId": "tel_starstone:hardlight_panel",
+  "id": "tel_starstone:hardlight_panel/power",
   "text": "Power it by pointing a Starstone Cable, the end of a Starstone Conduit or Starstone Conduit Elbow, a Starstone Generator or a Starstone Redstone Input at its block space; one touching feed is enough. Force Fields that touch pass power to each other whatever way they face, so a whole wall needs one feed."
  },
  {
   "evidence": [
    {
     "path": "starstone_bp/blocks/hardlight_panel.json",
-    "sha256": "82f6ece0f9e016e5a46b3d31e4410f3c7c768b469c36f60995b745360c7579d0"
+    "sha256": "4a4a468b6c76a275c09f20459de39ef906e6e701449b583ee1b93147c3a7af91"
    },
    {
     "path": "starstone_bp/scripts/networkPower.js",
@@ -1349,33 +1349,33 @@
    },
    {
     "path": "starstone_bp/scripts/panelComponent.js",
-    "sha256": "09ca2a0203171bd652f0ad3c8aba9034ea700791a95f49522e5314dcf6a7cdd6"
+    "sha256": "e12ec732200773b83f6719f639bb5810d52cd10912129d3bb75b0e2c2e694c5b"
    }
   ],
-  "featureId": "starstone:hardlight_panel",
-  "id": "starstone:hardlight_panel/power-inward",
+  "featureId": "tel_starstone:hardlight_panel",
+  "id": "tel_starstone:hardlight_panel/power-inward",
   "text": "Power only flows into Force Fields: nothing next to a wall lights up from it, and a wall fed by two separate networks is on when either one is on while the networks stay separate."
  },
  {
   "evidence": [
    {
     "path": "starstone_bp/blocks/hardlight_panel.json",
-    "sha256": "82f6ece0f9e016e5a46b3d31e4410f3c7c768b469c36f60995b745360c7579d0"
+    "sha256": "4a4a468b6c76a275c09f20459de39ef906e6e701449b583ee1b93147c3a7af91"
    },
    {
     "path": "starstone_bp/scripts/powerPropagation.js",
-    "sha256": "19c9bb75ce017da30853d7d51751231434b094b1640d9a3cfb804e829d6d3b70"
+    "sha256": "63c01be06f9cc10da9bcafb78d177019edfdfd36d7e377dba1c9557cac623962"
    }
   ],
-  "featureId": "starstone:hardlight_panel",
-  "id": "starstone:hardlight_panel/water",
+  "featureId": "tel_starstone:hardlight_panel",
+  "id": "tel_starstone:hardlight_panel/water",
   "text": "Water flows in and through an unpowered Force Field and is stopped by a powered one on every side. A Force Field that switches on clears the water inside it."
  },
  {
   "evidence": [
    {
     "path": "starstone_bp/blocks/hardlight_panel.json",
-    "sha256": "82f6ece0f9e016e5a46b3d31e4410f3c7c768b469c36f60995b745360c7579d0"
+    "sha256": "4a4a468b6c76a275c09f20459de39ef906e6e701449b583ee1b93147c3a7af91"
    },
    {
     "path": "starstone_bp/scripts/networkPower.js",
@@ -1383,143 +1383,143 @@
    },
    {
     "path": "starstone_bp/scripts/panelComponent.js",
-    "sha256": "09ca2a0203171bd652f0ad3c8aba9034ea700791a95f49522e5314dcf6a7cdd6"
+    "sha256": "e12ec732200773b83f6719f639bb5810d52cd10912129d3bb75b0e2c2e694c5b"
    }
   ],
-  "featureId": "starstone:hardlight_panel",
-  "id": "starstone:hardlight_panel/mounting",
+  "featureId": "tel_starstone:hardlight_panel",
+  "id": "tel_starstone:hardlight_panel/mounting",
   "text": "Nothing mounts on a Force Field, on or off: it is not a support for cables, torches, buttons, levers or lanterns. Carpets and signs can still be placed against it. Full blocks and other Force Fields can still be placed against it. Pistons cannot move it. It takes as long to mine as a Starstone Generator and drops itself with any tool; TNT breaks it and it drops too."
  },
  {
   "evidence": [
    {
     "path": "starstone_bp/block_materials.json",
-    "sha256": "7a0f750efe061a3c463c57bfcafb9721dcc13b2a67465bb501c90fb989005c7f"
+    "sha256": "f8124685e54f970de3ae076ca41489b3a033ce77a7950525e9dcbe223441715a"
    },
    {
     "path": "starstone_bp/blocks/hologram_pedestal.json",
-    "sha256": "13267b0b4533fe3f207d08256dbc743d6797de9dec9123105d02dabb7b5160de"
+    "sha256": "7cd27231e14fb89e4ef4b3ef1e6a3de921c628bcc8e94291a8ba234f1b160e0d"
    },
    {
     "path": "starstone_bp/recipes/hologram_pedestal.json",
-    "sha256": "40dfb71878eb27829ee4c493cf3eaf8dccb8108f2305065084bc5a15c011f63f"
+    "sha256": "c26b2a75c00a24e09ee73a7a60b2c95b0c90c8df499f3358c6b0128102689c1f"
    },
    {
     "path": "starstone_bp/scripts/hologramPedestal.js",
-    "sha256": "173748587fd808d0a4babb58318c9919c3b24e7aeee3d761ef9503e66223dfb4"
+    "sha256": "2988725849983a08c8294a0e4fd911b19c0f4ce6fee671c4a295eb4a2f50b566"
    },
    {
     "path": "starstone_rp/local_lighting/local_lighting.json",
-    "sha256": "7e6393cf892a5fb28db98dc640518594044c4c99c0d31c273986e9448dc0b40f"
+    "sha256": "09ec60202893593a17b99d41c49ee972d77b18301f7509a898e3a680eb3d4fc2"
    }
   ],
-  "featureId": "starstone:hologram_pedestal",
-  "id": "starstone:hologram_pedestal/use",
-  "text": "A low pedestal that floats a picture of an item above itself while it has power. The picture turns to face each player who looks at it and bobs gently up and down. It gives light level {{starstone:hologram_pedestal/powered-light}} while powered. With Vibrant Visuals on, its light is Starstone blue."
+  "featureId": "tel_starstone:hologram_pedestal",
+  "id": "tel_starstone:hologram_pedestal/use",
+  "text": "A low pedestal that floats a picture of an item above itself while it has power. The picture turns to face each player who looks at it and bobs gently up and down. It gives light level {{tel_starstone:hologram_pedestal/powered-light}} while powered. With Vibrant Visuals on, its light is Starstone blue."
  },
  {
   "evidence": [
    {
     "path": "starstone_bp/blocks/hologram_pedestal.json",
-    "sha256": "13267b0b4533fe3f207d08256dbc743d6797de9dec9123105d02dabb7b5160de"
+    "sha256": "7cd27231e14fb89e4ef4b3ef1e6a3de921c628bcc8e94291a8ba234f1b160e0d"
    },
    {
     "path": "starstone_bp/scripts/hologramPedestal.js",
-    "sha256": "173748587fd808d0a4babb58318c9919c3b24e7aeee3d761ef9503e66223dfb4"
+    "sha256": "2988725849983a08c8294a0e4fd911b19c0f4ce6fee671c4a295eb4a2f50b566"
    }
   ],
-  "featureId": "starstone:hologram_pedestal",
-  "id": "starstone:hologram_pedestal/mounting",
+  "featureId": "tel_starstone:hologram_pedestal",
+  "id": "tel_starstone:hologram_pedestal/mounting",
   "text": "It stands on the top of a block only: clicking the side of a block places it on the floor in front of that block. It breaks quickly and drops itself. Pistons cannot push it, and when a piston moves the block under it, the pedestal pops off. Nothing can be mounted on it."
  },
  {
   "evidence": [
    {
     "path": "starstone_bp/blocks/hologram_pedestal.json",
-    "sha256": "13267b0b4533fe3f207d08256dbc743d6797de9dec9123105d02dabb7b5160de"
+    "sha256": "7cd27231e14fb89e4ef4b3ef1e6a3de921c628bcc8e94291a8ba234f1b160e0d"
    },
    {
     "path": "starstone_bp/scripts/hologramPedestal.js",
-    "sha256": "173748587fd808d0a4babb58318c9919c3b24e7aeee3d761ef9503e66223dfb4"
+    "sha256": "2988725849983a08c8294a0e4fd911b19c0f4ce6fee671c4a295eb4a2f50b566"
    }
   ],
-  "featureId": "starstone:hologram_pedestal",
-  "id": "starstone:hologram_pedestal/item",
+  "featureId": "tel_starstone:hologram_pedestal",
+  "id": "tel_starstone:hologram_pedestal/item",
   "text": "Hold an item and use the pedestal: the hologram shows that kind of item. The item stays in your hand, and the hologram shows no name, enchantment or damage. Items from other add-ons work too. Use the pedestal with an empty hand to clear it. Sneak while using it to place a block against it, as you would against a chest."
  },
  {
   "evidence": [
    {
     "path": "starstone_bp/blocks/hologram_pedestal.json",
-    "sha256": "13267b0b4533fe3f207d08256dbc743d6797de9dec9123105d02dabb7b5160de"
+    "sha256": "7cd27231e14fb89e4ef4b3ef1e6a3de921c628bcc8e94291a8ba234f1b160e0d"
    },
    {
     "path": "starstone_bp/scripts/hologramPedestal.js",
-    "sha256": "173748587fd808d0a4babb58318c9919c3b24e7aeee3d761ef9503e66223dfb4"
+    "sha256": "2988725849983a08c8294a0e4fd911b19c0f4ce6fee671c4a295eb4a2f50b566"
    }
   ],
-  "featureId": "starstone:hologram_pedestal",
-  "id": "starstone:hologram_pedestal/power",
+  "featureId": "tel_starstone:hologram_pedestal",
+  "id": "tel_starstone:hologram_pedestal/power",
   "text": "Power it the way you power a Starstone Lamp: touch it with a cable, a Conduit end or a Generator. It also passes power on, so touching cables and pedestals carry it further, and a pedestal that touches two networks joins them."
  },
  {
   "evidence": [
    {
     "path": "starstone_bp/blocks/hologram_pedestal.json",
-    "sha256": "13267b0b4533fe3f207d08256dbc743d6797de9dec9123105d02dabb7b5160de"
+    "sha256": "7cd27231e14fb89e4ef4b3ef1e6a3de921c628bcc8e94291a8ba234f1b160e0d"
    },
    {
     "path": "starstone_bp/scripts/hologramPedestal.js",
-    "sha256": "173748587fd808d0a4babb58318c9919c3b24e7aeee3d761ef9503e66223dfb4"
+    "sha256": "2988725849983a08c8294a0e4fd911b19c0f4ce6fee671c4a295eb4a2f50b566"
    }
   ],
-  "featureId": "starstone:hologram_pedestal",
-  "id": "starstone:hologram_pedestal/unpowered",
+  "featureId": "tel_starstone:hologram_pedestal",
+  "id": "tel_starstone:hologram_pedestal/unpowered",
   "text": "The hologram shows only while the pedestal is powered. When the power goes off the hologram disappears and the pedestal remembers its item, which comes back with the power. Using an unpowered pedestal only tells you that it needs power."
  },
  {
   "evidence": [
    {
     "path": "starstone_bp/blocks/hologram_pedestal.json",
-    "sha256": "13267b0b4533fe3f207d08256dbc743d6797de9dec9123105d02dabb7b5160de"
+    "sha256": "7cd27231e14fb89e4ef4b3ef1e6a3de921c628bcc8e94291a8ba234f1b160e0d"
    },
    {
     "path": "starstone_bp/scripts/hologramPedestal.js",
-    "sha256": "173748587fd808d0a4babb58318c9919c3b24e7aeee3d761ef9503e66223dfb4"
+    "sha256": "2988725849983a08c8294a0e4fd911b19c0f4ce6fee671c4a295eb4a2f50b566"
    }
   ],
-  "featureId": "starstone:hologram_pedestal",
-  "id": "starstone:hologram_pedestal/settings",
+  "featureId": "tel_starstone:hologram_pedestal",
+  "id": "tel_starstone:hologram_pedestal/settings",
   "text": "Use the pedestal with the item it already shows to cycle eight settings, shown by the lights on its base."
  },
  {
   "evidence": [
    {
     "path": "starstone_bp/blocks/hologram_pedestal.json",
-    "sha256": "13267b0b4533fe3f207d08256dbc743d6797de9dec9123105d02dabb7b5160de"
+    "sha256": "7cd27231e14fb89e4ef4b3ef1e6a3de921c628bcc8e94291a8ba234f1b160e0d"
    },
    {
     "path": "starstone_bp/scripts/hologramPedestal.js",
-    "sha256": "173748587fd808d0a4babb58318c9919c3b24e7aeee3d761ef9503e66223dfb4"
+    "sha256": "2988725849983a08c8294a0e4fd911b19c0f4ce6fee671c4a295eb4a2f50b566"
    }
   ],
-  "featureId": "starstone:hologram_pedestal",
-  "id": "starstone:hologram_pedestal/bob",
+  "featureId": "tel_starstone:hologram_pedestal",
+  "id": "tel_starstone:hologram_pedestal/bob",
   "text": "A light on the base marks the side that sets the bob: north, east, south or west, each a quarter cycle apart, so pedestals set to different sides bob out of step."
  },
  {
   "evidence": [
    {
     "path": "starstone_bp/blocks/hologram_pedestal.json",
-    "sha256": "13267b0b4533fe3f207d08256dbc743d6797de9dec9123105d02dabb7b5160de"
+    "sha256": "7cd27231e14fb89e4ef4b3ef1e6a3de921c628bcc8e94291a8ba234f1b160e0d"
    },
    {
     "path": "starstone_bp/scripts/hologramPedestal.js",
-    "sha256": "173748587fd808d0a4babb58318c9919c3b24e7aeee3d761ef9503e66223dfb4"
+    "sha256": "2988725849983a08c8294a0e4fd911b19c0f4ce6fee671c4a295eb4a2f50b566"
    }
   ],
-  "featureId": "starstone:hologram_pedestal",
-  "id": "starstone:hologram_pedestal/flicker",
+  "featureId": "tel_starstone:hologram_pedestal",
+  "id": "tel_starstone:hologram_pedestal/flicker",
   "text": "A magenta light means the picture also flickers now and then, blinking out and jittering for a moment at uneven times; a yellow light means it does not. Each pedestal blinks at its own moments, so neighbours do not blink together even when they are set alike."
  }
 ]

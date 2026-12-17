@@ -39,8 +39,8 @@ const electrical = block => block?.isValid && KIND_BY_ID[block.type.id];
 function fingerprint(block) {
     const state = block.permutation;
     return JSON.stringify([block.type.id, mountFaceOf(state),
-        state.getState("minecraft:facing_direction"), state.getState("starstone:facing"), pairFromPermutation(state), state.getState("starstone:enabled"),
-        block.type.id === REDSTONE_INPUT_ID ? state.getState("starstone:powered") : undefined]);
+        state.getState("minecraft:facing_direction"), state.getState("tel_starstone:facing"), pairFromPermutation(state), state.getState("tel_starstone:enabled"),
+        block.type.id === REDSTONE_INPUT_ID ? state.getState("tel_starstone:powered") : undefined]);
 }
 export function mutationStats() {
     let queuedPositions = 0;
@@ -190,7 +190,7 @@ export function validateKnownPositions() {
             const missing = descriptor?.lanes.some(lane => runtime.networkIdOf(nodeRef(dimensionId, location, lane.id)) === undefined);
             const known = fingerprints.get(key);
             if ((known !== undefined && known !== signature) || missing ||
-                (block.type.id === CABLE_ID && block.permutation.getState("starstone:connections") !== computeCableMask(block)) ||
+                (block.type.id === CABLE_ID && block.permutation.getState("tel_starstone:connections") !== computeCableMask(block)) ||
                 (INNER_CORNER_IDS.has(block.type.id) && staleInnerCorner(block)) ||
                 unsupported(block)) queueMutation(dimension, location);
             fingerprints.set(key, signature);

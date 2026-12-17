@@ -1,104 +1,104 @@
 [
   {
-    "id": "starstone:cable_item/icon",
-    "featureId": "starstone:cable_item",
-    "source": "starstone_rp/textures/items/starstone_cable.png",
+    "id": "tel_starstone:cable_item/icon",
+    "featureId": "tel_starstone:cable_item",
+    "source": "starstone_rp/textures/tel/starstone/items/cable.png",
     "kind": "item",
     "alt": "Starstone Cable"
   },
   {
-    "id": "starstone:compressed_dust/icon",
-    "featureId": "starstone:compressed_dust",
-    "source": "starstone_rp/textures/items/starstone_compressed_dust.png",
+    "id": "tel_starstone:compressed_dust/icon",
+    "featureId": "tel_starstone:compressed_dust",
+    "source": "starstone_rp/textures/tel/starstone/items/compressed_dust.png",
     "kind": "item",
     "alt": "Compressed Starstone Dust"
   },
   {
-    "id": "starstone:crystal/icon",
-    "featureId": "starstone:crystal",
-    "source": "starstone_rp/textures/items/starstone_crystal.png",
+    "id": "tel_starstone:crystal/icon",
+    "featureId": "tel_starstone:crystal",
+    "source": "starstone_rp/textures/tel/starstone/items/crystal.png",
     "kind": "item",
     "alt": "Starstone Crystal"
   },
   {
-    "id": "starstone:dust/icon",
-    "featureId": "starstone:dust",
-    "source": "starstone_rp/textures/items/starstone_dust.png",
+    "id": "tel_starstone:dust/icon",
+    "featureId": "tel_starstone:dust",
+    "source": "starstone_rp/textures/tel/starstone/items/dust.png",
     "kind": "item",
     "alt": "Starstone Dust"
   },
   {
-    "id": "starstone:inner_corner_item/icon",
-    "featureId": "starstone:inner_corner_item",
-    "source": "starstone_rp/textures/items/starstone_inner_corner.png",
+    "id": "tel_starstone:inner_corner_item/icon",
+    "featureId": "tel_starstone:inner_corner_item",
+    "source": "starstone_rp/textures/tel/starstone/items/inner_corner.png",
     "kind": "item",
     "alt": "Starstone Inner Corner"
   },
   {
-    "id": "starstone:bridge/icon",
-    "featureId": "starstone:bridge",
-    "source": "starstone_rp/textures/items/starstone_bridge.png",
+    "id": "tel_starstone:bridge/icon",
+    "featureId": "tel_starstone:bridge",
+    "source": "starstone_rp/textures/tel/starstone/items/bridge.png",
     "kind": "item",
     "alt": "Starstone Bridge"
   },
   {
-    "id": "starstone:conduit/icon",
-    "featureId": "starstone:conduit",
-    "source": "starstone_rp/textures/blocks/starstone_conduit_side.png",
+    "id": "tel_starstone:conduit/icon",
+    "featureId": "tel_starstone:conduit",
+    "source": "starstone_rp/textures/tel/starstone/blocks/conduit_side.png",
     "kind": "texture",
     "alt": "Starstone Conduit"
   },
   {
-    "id": "starstone:generator/icon",
-    "featureId": "starstone:generator",
-    "source": "starstone_rp/textures/blocks/starstone_generator_off.png",
+    "id": "tel_starstone:generator/icon",
+    "featureId": "tel_starstone:generator",
+    "source": "starstone_rp/textures/tel/starstone/blocks/generator_off.png",
     "kind": "texture",
     "alt": "Starstone Generator"
   },
   {
-    "id": "starstone:lamp/icon",
-    "featureId": "starstone:lamp",
-    "source": "starstone_rp/textures/blocks/starstone_lamp_off.png",
+    "id": "tel_starstone:lamp/icon",
+    "featureId": "tel_starstone:lamp",
+    "source": "starstone_rp/textures/tel/starstone/blocks/lamp_off.png",
     "kind": "texture",
     "alt": "Starstone Lamp",
     "render": {
-      "blockId": "starstone:lamp",
+      "blockId": "tel_starstone:lamp",
       "variants": {
         "placed": {
           "label": "Unpowered lamp",
           "states": {
             "minecraft:block_face": "up",
-            "starstone:powered": false
+            "tel_starstone:powered": false
           }
         },
         "powered": {
           "label": "Powered lamp",
           "states": {
             "minecraft:block_face": "up",
-            "starstone:powered": true
+            "tel_starstone:powered": true
           }
         }
       }
     }
   },
   {
-    "id": "starstone:ore/icon",
-    "featureId": "starstone:ore",
-    "source": "starstone_rp/textures/blocks/starstone_ore.png",
+    "id": "tel_starstone:ore/icon",
+    "featureId": "tel_starstone:ore",
+    "source": "starstone_rp/textures/tel/starstone/blocks/ore.png",
     "kind": "texture",
     "alt": "Starstone Ore"
   },
   {
-    "id": "starstone:redstone_input/icon",
-    "featureId": "starstone:redstone_input",
-    "source": "starstone_rp/textures/items/starstone_redstone_input.png",
+    "id": "tel_starstone:redstone_input/icon",
+    "featureId": "tel_starstone:redstone_input",
+    "source": "starstone_rp/textures/tel/starstone/items/redstone_input.png",
     "kind": "item",
     "alt": "Starstone Redstone Input"
   },
   {
-    "id": "starstone:redstone_output/icon",
-    "featureId": "starstone:redstone_output",
-    "source": "starstone_rp/textures/items/starstone_redstone_output.png",
+    "id": "tel_starstone:redstone_output/icon",
+    "featureId": "tel_starstone:redstone_output",
+    "source": "starstone_rp/textures/tel/starstone/items/redstone_output.png",
     "kind": "item",
     "alt": "Starstone Redstone Output"
   }

@@ -58,11 +58,11 @@ for (let layer = 0; layer < 8; layer++) {
     for (let x = 0; x < 16; x++) for (let z = 0; z < 16; z++) f.put('minecraft:stone', x, y, z);
     for (let x = 0; x < 16; x++) for (let z = 0; z < 16; z++) {
         if (layer === 0 && ((x === 0 && z === 0) || (x === 15 && z === 15))) continue;
-        const b = writeCounter(f.put('starstone:cable', x, y + 1, z, { 'starstone:connections': 0, 'minecraft:block_face': 'up' }));
+        const b = writeCounter(f.put('tel_starstone:cable', x, y + 1, z, { 'tel_starstone:connections': 0, 'minecraft:block_face': 'up' }));
         placementIndex.record(b); scheduleAffected(b); cables.push(b);
     }
 }
-const gen = writeCounter(f.put('starstone:generator', 0, 64, 0, { 'starstone:enabled': true }));
+const gen = writeCounter(f.put('tel_starstone:generator', 0, 64, 0, { 'tel_starstone:enabled': true }));
 schedulePlaced(gen); await drain();
 pollLoadedChunks(); await drain();
 assert.ok(chunkStats().graphReady, 'the logical graph is built by the job');
@@ -78,7 +78,7 @@ const reset = () => { for (const k of Object.keys(worst)) worst[k] = 0; calls = 
 // S1: placing one cable into a 2,048-node chunk rebuilds its snapshot in slices.
 reset();
 {
-    const placed = writeCounter(f.put('starstone:cable', 15, 64, 15, { 'starstone:connections': 0, 'minecraft:block_face': 'up' }));
+    const placed = writeCounter(f.put('tel_starstone:cable', 15, 64, 15, { 'tel_starstone:connections': 0, 'minecraft:block_face': 'up' }));
     call(() => { schedulePlaced(placed); });
     await drain();
     report('S1 place one cable (2,048-node chunk)');
@@ -88,7 +88,7 @@ reset();
 // S2: the toggle callback is O(1); the network walk runs as sliced job steps.
 for (const on of [false, true]) {
     reset();
-    gen.setPermutation(gen.permutation.withState('starstone:enabled', on));
+    gen.setPermutation(gen.permutation.withState('tel_starstone:enabled', on));
     const before = { ...c };
     call(() => reactToGeneratorToggle(f.dim, 0, 64, 0));
     assert.ok(c.read - before.read <= 8 && c.write - before.write <= 8, `S2 callback stays O(1): ${c.read - before.read} reads`);
@@ -96,19 +96,19 @@ for (const on of [false, true]) {
     report(`S2 toggle generator ${on ? 'on' : 'off'}`);
     const net = runtime.networkOf(runtime.networkIdOf(`${f.dim.id}|0|64|0#main`));
     assert.equal(Boolean(net.powered), on);
-    assert.equal(cables[5].permutation.getState('starstone:powered'), on, 'power reached the cables');
+    assert.equal(cables[5].permutation.getState('tel_starstone:powered'), on, 'power reached the cables');
 }
 
 // S2b: a newer toggle supersedes an unfinished walk (latest state wins).
 {
     reset();
-    gen.setPermutation(gen.permutation.withState('starstone:enabled', false));
+    gen.setPermutation(gen.permutation.withState('tel_starstone:enabled', false));
     call(() => reactToGeneratorToggle(f.dim, 0, 64, 0));
     for (let i = 0; i < 3; i++) for (const job of jobs.splice(0)) { if (!call(() => job.next().done)) jobs.push(job); }
-    gen.setPermutation(gen.permutation.withState('starstone:enabled', true));
+    gen.setPermutation(gen.permutation.withState('tel_starstone:enabled', true));
     call(() => reactToGeneratorToggle(f.dim, 0, 64, 0));
     await drain();
-    assert.ok(cables.filter(b => b.location.y === 64).every(b => b.permutation.getState('starstone:powered') === true), 'the newest state won on every cable');
+    assert.ok(cables.filter(b => b.location.y === 64).every(b => b.permutation.getState('tel_starstone:powered') === true), 'the newest state won on every cable');
     report('S2b superseding toggles');
 }
 

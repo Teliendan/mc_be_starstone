@@ -26,9 +26,9 @@ assert.equal(repair.REBUILD_HEIGHT, 4);
 {
     runtime.clearNetworks();
     const f = withDimensionId(fixture(), 'test:repair-manual');
-    const generator = f.put('starstone:generator', 0, 0, 0);
-    const cable = f.put('starstone:cable', 1, 0, 0);
-    const lamp = f.put('starstone:lamp', 2, 0, 0);
+    const generator = f.put('tel_starstone:generator', 0, 0, 0);
+    const cable = f.put('tel_starstone:cable', 1, 0, 0);
+    const lamp = f.put('tel_starstone:lamp', 2, 0, 0);
     f.put('minecraft:stone', 1, -1, 0); f.put('minecraft:stone', 2, -1, 0);
     const user = player(f.dim, cable);
     assert.equal(repair.startRebuildNearby(user, { radius:2, height:1 }), true);
@@ -37,8 +37,8 @@ assert.equal(repair.REBUILD_HEIGHT, 4);
     assert.equal(repair.isRebuildRunning(), false);
     assert.equal(runtime.networkCount(), 1);
     assert.equal(runtime.nodeCount(), 3);
-    assert.equal(lamp.permutation.getState('starstone:powered'), true, 'reconstruction applies source power');
-    assert.equal(cable.permutation.getState('starstone:connections'), 10, 'all seed cable masks refresh before discovery');
+    assert.equal(lamp.permutation.getState('tel_starstone:powered'), true, 'reconstruction applies source power');
+    assert.equal(cable.permutation.getState('tel_starstone:connections'), 10, 'all seed cable masks refresh before discovery');
     assert.deepEqual(placementIndex.positionsInChunk(f.dim.id, 0, 0), [
         { x:0, y:0, z:0 }, { x:1, y:0, z:0 }, { x:2, y:0, z:0 }
     ], 'recovery records observed electrical blocks');
@@ -87,9 +87,9 @@ assert.equal(repair.REBUILD_HEIGHT, 4);
 {
     runtime.clearNetworks();
     const f = withDimensionId(fixture(), 'test:repair-initial-once');
-    const generator = f.put('starstone:generator', 0, 0, 0);
-    const cable = f.put('starstone:cable', 1, 0, 0);
-    const lamp = f.put('starstone:lamp', 2, 0, 0);
+    const generator = f.put('tel_starstone:generator', 0, 0, 0);
+    const cable = f.put('tel_starstone:cable', 1, 0, 0);
+    const lamp = f.put('tel_starstone:lamp', 2, 0, 0);
     f.put('minecraft:stone', 1, -1, 0); f.put('minecraft:stone', 2, -1, 0);
     const first = player(f.dim, cable);
     spawn(first, false);
@@ -97,7 +97,7 @@ assert.equal(repair.REBUILD_HEIGHT, 4);
     assert.equal(runtime.networkCount(), 0, 'a normal respawn is ignored');
     spawn(first, true);
     await drain();
-    assert.equal(lamp.permutation.getState('starstone:powered'), true);
+    assert.equal(lamp.permutation.getState('tel_starstone:powered'), true);
     assert.equal(runtime.networkCount(), 1, 'first initial spawn reconstructs the network');
     runtime.clearNetworks();
     spawn(first, true);
@@ -171,11 +171,11 @@ assert.equal(repair.REBUILD_HEIGHT, 4);
 {
     runtime.clearNetworks();
     const f = withDimensionId(fixture(), 'test:repair-bridge');
-    f.put('starstone:generator', 1, 0, -1, { 'starstone:enabled': true });
-    const bridge = f.put('starstone:bridge', 1, 0, 0);
-    f.put('starstone:lamp', 1, 0, 1);
-    f.put('starstone:generator', 0, 0, 0, { 'starstone:enabled': false });
-    f.put('starstone:lamp', 2, 0, 0);
+    f.put('tel_starstone:generator', 1, 0, -1, { 'tel_starstone:enabled': true });
+    const bridge = f.put('tel_starstone:bridge', 1, 0, 0);
+    f.put('tel_starstone:lamp', 1, 0, 1);
+    f.put('tel_starstone:generator', 0, 0, 0, { 'tel_starstone:enabled': false });
+    f.put('tel_starstone:lamp', 2, 0, 0);
     assert.equal(repair.startRebuildNearby(player(f.dim), { radius:2, height:1 }), true);
     await drain();
     const ns = runtime.networkIdOf(ref(f.dim, 1, 0, 0, 'ns'));
@@ -183,8 +183,8 @@ assert.equal(repair.REBUILD_HEIGHT, 4);
     assert.equal(typeof ns, 'number', 'bridge ns lane is discovered');
     assert.equal(typeof ew, 'number', 'bridge ew lane is discovered');
     assert.notEqual(ns, ew, 'bridge lanes never merge into one network');
-    assert.equal(bridge.permutation.getState('starstone:powered_ns'), true);
-    assert.equal(bridge.permutation.getState('starstone:powered_ew'), false);
+    assert.equal(bridge.permutation.getState('tel_starstone:powered_ns'), true);
+    assert.equal(bridge.permutation.getState('tel_starstone:powered_ew'), false);
     assert.equal(runtime.invariantHolds(), true);
 }
 
@@ -202,18 +202,18 @@ assert.equal(repair.REBUILD_HEIGHT, 4);
     const f = withDimensionId(fixture(), 'test:repair-corrupt');
     const corruptKey = `${PLACEMENT_PROPERTY_PREFIX}${encodeURIComponent(f.dim.id)}|0|0|0`;
     // Register the shard through the index (its key cache is already warm), then corrupt it.
-    assert.equal(placementIndex.record(f.put('starstone:generator', 3, 0, 0)), true);
+    assert.equal(placementIndex.record(f.put('tel_starstone:generator', 3, 0, 0)), true);
     assert.equal(stored.has(corruptKey), true);
     stored.set(corruptKey, '{not valid json');
     f.put('minecraft:air', 3, 0, 0);
-    f.put('starstone:generator', 0, 0, 0);
-    f.put('starstone:cable', 1, 0, 0);
-    const lamp = f.put('starstone:lamp', 2, 0, 0);
+    f.put('tel_starstone:generator', 0, 0, 0);
+    f.put('tel_starstone:cable', 1, 0, 0);
+    const lamp = f.put('tel_starstone:lamp', 2, 0, 0);
     f.put('minecraft:stone', 1, -1, 0); f.put('minecraft:stone', 2, -1, 0);
     assert.equal(repair.startRebuildNearby(player(f.dim), { radius:2, height:1 }), true);
     await drain();
     assert.equal(runtime.networkCount(), 1, 'live blocks rebuild despite a corrupt placement shard');
-    assert.equal(lamp.permutation.getState('starstone:powered'), true);
+    assert.equal(lamp.permutation.getState('tel_starstone:powered'), true);
     assert.equal(stored.get(corruptKey), '{not valid json', 'recovery never overwrites the corrupt shard');
 }
 
@@ -231,9 +231,9 @@ assert.equal(repair.REBUILD_HEIGHT, 4);
         else stored.set(key, value);
     };
     const f = withDimensionId(fixture(), 'test:repair-storage-retry');
-    f.put('starstone:generator', 0, 0, 0);
-    f.put('starstone:cable', 1, 0, 0);
-    const lamp = f.put('starstone:lamp', 2, 0, 0);
+    f.put('tel_starstone:generator', 0, 0, 0);
+    f.put('tel_starstone:cable', 1, 0, 0);
+    const lamp = f.put('tel_starstone:lamp', 2, 0, 0);
     f.put('minecraft:stone', 1, -1, 0); f.put('minecraft:stone', 2, -1, 0);
     const initial = player(f.dim); initial.location = { x:1, y:1, z:1 };
     const completedBefore = repair.recoveryStats().completedAreas;
@@ -245,7 +245,7 @@ assert.equal(repair.REBUILD_HEIGHT, 4);
     spawn(initial);
     await drain();
     assert.equal(repair.recoveryStats().completedAreas, completedBefore + 1, 'the same initial-spawn area retries successfully');
-    assert.equal(lamp.permutation.getState('starstone:powered'), true);
+    assert.equal(lamp.permutation.getState('tel_starstone:powered'), true);
 }
 
 // registerRecovery binds only initial-spawn events.  The subscription path is

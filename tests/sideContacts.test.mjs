@@ -38,13 +38,13 @@ function savedNetworks(f, blocks) {
 {
     const f = fixture(); f.dim.id = 'test:conduit-side';
     stones(f, [[1,-1,0],[2,-1,0],[3,-1,0]]);
-    const source = f.put('starstone:generator',-1,0,0);
-    const conduit = f.put('starstone:conduit',0,0,0,{'minecraft:facing_direction':'east'});
-    const cable = f.put('starstone:cable',1,0,0,{'minecraft:block_face':'up'});
-    const cable2 = f.put('starstone:cable',2,0,0,{'minecraft:block_face':'up'});
-    const lamp = f.put('starstone:lamp',3,0,0,{'minecraft:block_face':'up'});
+    const source = f.put('tel_starstone:generator',-1,0,0);
+    const conduit = f.put('tel_starstone:conduit',0,0,0,{'minecraft:facing_direction':'east'});
+    const cable = f.put('tel_starstone:cable',1,0,0,{'minecraft:block_face':'up'});
+    const cable2 = f.put('tel_starstone:cable',2,0,0,{'minecraft:block_face':'up'});
+    const lamp = f.put('tel_starstone:lamp',3,0,0,{'minecraft:block_face':'up'});
     settle(cable, cable2);
-    assert.equal(cable.permutation.getState('starstone:connections'), E|W, 'floor cable extends its arm into the conduit end');
+    assert.equal(cable.permutation.getState('tel_starstone:connections'), E|W, 'floor cable extends its arm into the conduit end');
     assert.ok(await reaches(f, source, 3,0,0), 'generator -> conduit -> floor cable -> lamp');
     const networks = savedNetworks(f, [source, conduit, cable, cable2, lamp]);
     assert.equal(networks.length, 1); assert.equal(networks[0].powered, true);
@@ -52,7 +52,7 @@ function savedNetworks(f, blocks) {
     // The conduit's side is not a contact: a z-axis conduit ends north and south.
     conduit.setPermutation(conduit.permutation.withState('minecraft:facing_direction','south'));
     settle(cable);
-    assert.equal(cable.permutation.getState('starstone:connections'), E, 'no arm into a conduit side');
+    assert.equal(cable.permutation.getState('tel_starstone:connections'), E, 'no arm into a conduit side');
     assert.ok(!(await reaches(f, source, 3,0,0)), 'a conduit side carries nothing');
 }
 
@@ -60,12 +60,12 @@ function savedNetworks(f, blocks) {
 {
     const f = fixture(); f.dim.id = 'test:conduit-corner';
     stones(f, [[1,-1,0],[2,-1,0],[3,-1,0]]);
-    const source = f.put('starstone:generator',-1,0,0);
-    const conduit = f.put('starstone:conduit',0,0,0,{'minecraft:facing_direction':'east'});
-    const corner = f.put('starstone:inner_corner',1,0,0);
+    const source = f.put('tel_starstone:generator',-1,0,0);
+    const conduit = f.put('tel_starstone:conduit',0,0,0,{'minecraft:facing_direction':'east'});
+    const corner = f.put('tel_starstone:inner_corner',1,0,0);
     corner.setPermutation(withFacePair(corner.permutation,'up_east'));
-    const cable = f.put('starstone:cable',2,0,0,{'minecraft:block_face':'up'});
-    const lamp = f.put('starstone:lamp',3,0,0,{'minecraft:block_face':'up'});
+    const cable = f.put('tel_starstone:cable',2,0,0,{'minecraft:block_face':'up'});
+    const lamp = f.put('tel_starstone:lamp',3,0,0,{'minecraft:block_face':'up'});
     settle(corner, cable);
     assert.ok(await reaches(f, source, 1,0,0), 'the corner face on the conduit end takes its power');
     assert.ok(await reaches(f, source, 3,0,0), 'generator -> conduit -> inner corner -> cable -> lamp');
@@ -77,12 +77,12 @@ function savedNetworks(f, blocks) {
 {
     const f = fixture(); f.dim.id = 'test:lamp-edge';
     stones(f, [[0,0,0]]);
-    const source = f.put('starstone:generator',1,-1,0);
-    const cable = f.put('starstone:cable',1,0,0,{'minecraft:block_face':'east'});
-    const lamp = f.put('starstone:lamp',0,1,0,{'minecraft:block_face':'up'});
+    const source = f.put('tel_starstone:generator',1,-1,0);
+    const cable = f.put('tel_starstone:cable',1,0,0,{'minecraft:block_face':'east'});
+    const lamp = f.put('tel_starstone:lamp',0,1,0,{'minecraft:block_face':'up'});
     settle(cable, lamp);
     // On an east wall local_n is up and local_s is down (toward the generator).
-    assert.equal(cable.permutation.getState('starstone:connections'), N|S, 'wall cable reaches over the edge to the lamp');
+    assert.equal(cable.permutation.getState('tel_starstone:connections'), N|S, 'wall cable reaches over the edge to the lamp');
     assert.ok(await reaches(f, source, 0,1,0), 'generator -> wall cable -> lamp around the outside edge');
     const networks = savedNetworks(f, [source, cable, lamp]);
     assert.equal(networks.length, 1); assert.equal(networks[0].powered, true);
@@ -93,11 +93,11 @@ function savedNetworks(f, blocks) {
 {
     const f = fixture(); f.dim.id = 'test:bridge-edge';
     stones(f, [[15,0,0]]);
-    const source = f.put('starstone:generator',16,-1,0);
-    const cable = f.put('starstone:cable',16,0,0,{'minecraft:block_face':'east'});
-    const bridge = f.put('starstone:bridge',15,1,0,{'minecraft:block_face':'up'});
+    const source = f.put('tel_starstone:generator',16,-1,0);
+    const cable = f.put('tel_starstone:cable',16,0,0,{'minecraft:block_face':'east'});
+    const bridge = f.put('tel_starstone:bridge',15,1,0,{'minecraft:block_face':'up'});
     settle(cable, bridge);
-    assert.equal(cable.permutation.getState('starstone:connections'), N|S);
+    assert.equal(cable.permutation.getState('tel_starstone:connections'), N|S);
     assert.ok(await reaches(f, source, 15,1,0,'ew'), 'wall cable feeds the bridge east-west lane over the edge');
     assert.ok(!(await reaches(f, source, 15,1,0,'ns')), 'the north-south lane stays isolated');
     const networks = savedNetworks(f, [source, cable, bridge]);
@@ -110,8 +110,8 @@ function savedNetworks(f, blocks) {
 {
     const f = fixture(); f.dim.id = 'test:adapter-edge';
     stones(f, [[0,0,0]]);
-    f.put('starstone:cable',1,0,0,{'minecraft:block_face':'east'});
-    const output = f.put('starstone:redstone_output',0,1,0,{'minecraft:block_face':'up'});
+    f.put('tel_starstone:cable',1,0,0,{'minecraft:block_face':'east'});
+    const output = f.put('tel_starstone:redstone_output',0,1,0,{'minecraft:block_face':'up'});
     refreshAdapterVisuals(output);
     assert.equal(adapterArms(output.permutation).blue, E, 'adapter blue arm points at the wrapped edge');
 }

@@ -2,14 +2,14 @@
   "format_version": "1.20.10",
   "minecraft:recipe_shaped": {
     "description": {
-      "identifier": "starstone:hardlight_panel_recipe"
+      "identifier": "tel_starstone:hardlight_panel_recipe"
     },
     "tags": [
       "crafting_table"
     ],
     "unlock": [
       {
-        "item": "starstone:crystal"
+        "item": "tel_starstone:crystal"
       }
     ],
     "pattern": [
@@ -22,11 +22,11 @@
         "item": "minecraft:glass_pane"
       },
       "S": {
-        "item": "starstone:crystal"
+        "item": "tel_starstone:crystal"
       }
     },
     "result": {
-      "item": "starstone:hardlight_panel",
+      "item": "tel_starstone:hardlight_panel",
       "count": 8
     }
   }

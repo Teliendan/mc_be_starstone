@@ -24,7 +24,7 @@ BP, RP = MOD / 'starstone_bp', MOD / 'starstone_rp'
 LAYOUT = json.loads((MOD / 'tools' / 'spike_layout.json').read_text(encoding='utf-8'))
 SPIKES = LAYOUT['spikes']
 
-DISPLAY_ID = 'starstone:spike_trap_display'
+DISPLAY_ID = 'tel_starstone:spike_trap_display'
 FACES = ['down', 'up', 'north', 'south', 'west', 'east']
 # The working face points back at the placing player, like a piston (owner 2026-11-30): the native
 # placement_direction trait stores the way the player looked, so the working face is its opposite.
@@ -67,15 +67,15 @@ def trap_block(block_id, casing, face_texture, back):
                 materials[OPPOSITE[face]] = material(back(powered))
                 permutations.append({
                     'condition': f"query.block_state('minecraft:facing_direction') == '{OPPOSITE[face]}' && "
-                                 f"query.block_state('starstone:setting') == {setting} && "
-                                 f"query.block_state('starstone:powered') == {'true' if powered else 'false'}",
+                                 f"query.block_state('tel_starstone:setting') == {setting} && "
+                                 f"query.block_state('tel_starstone:powered') == {'true' if powered else 'false'}",
                     'components': {'minecraft:material_instances': materials},
                 })
     # Armed: a looping native tick registers the trap with the beat (no script work while unpowered).
     # The onTick component lives here with minecraft:tick: a component subscribed to onTick on a state
     # without minecraft:tick is a Content Log error (owner report 2026-11-29).
     permutations.append({
-        'condition': "query.block_state('starstone:powered') == true",
+        'condition': "query.block_state('tel_starstone:powered') == true",
         'components': {
             'minecraft:tick': {'interval_range': [20, 20], 'looping': True},
             'minecraft:light_emission': 1,
@@ -90,9 +90,9 @@ def trap_block(block_id, casing, face_texture, back):
         'minecraft:block': {
             'description': {
                 'identifier': block_id,
-                'menu_category': {'category': 'items', 'group': 'starstone:itemGroup.name.devices'},
+                'menu_category': {'category': 'items', 'group': 'tel_starstone:itemGroup.name.devices'},
                 'traits': {'minecraft:placement_direction': {'enabled_states': ['minecraft:facing_direction']}},
-                'states': {'starstone:setting': list(SETTINGS), 'starstone:powered': [False, True]},
+                'states': {'tel_starstone:setting': list(SETTINGS), 'tel_starstone:powered': [False, True]},
             },
             'components': {
                 'minecraft:tags': ['minecraft:is_pickaxe_item_destructible'],
@@ -102,7 +102,7 @@ def trap_block(block_id, casing, face_texture, back):
                 'minecraft:liquid_detection': {'detection_rules': [
                     {'liquid_type': 'water', 'can_contain_liquid': False, 'on_liquid_touches': 'blocking'}]},
                 'minecraft:map_color': '#4c3e5c',
-                'minecraft:loot': f'loot_tables/blocks/{block_id.split(":")[1]}.json',
+                'minecraft:loot': f'loot_tables/tel/starstone/blocks/{block_id.split(":")[1]}.json',
                 'minecraft:geometry': 'minecraft:geometry.full_block',
                 'minecraft:redstone_conductivity': {'redstone_conductor': True},
                 'minecraft:material_instances': {'*': material(casing(0, False, False))},
@@ -118,21 +118,21 @@ def trap_block(block_id, casing, face_texture, back):
 
 
 def spike_trap():
-    return trap_block('starstone:spike_trap', casing_texture('spike_trap'),
-                      lambda face: f'starstone:spike_trap_face_{FAMILY[face]}',
-                      lambda p: f'starstone:spike_trap_back_{"on" if p else "off"}')
+    return trap_block('tel_starstone:spike_trap', casing_texture('spike_trap'),
+                      lambda face: f'tel_starstone:spike_trap_face_{FAMILY[face]}',
+                      lambda p: f'tel_starstone:spike_trap_back_{"on" if p else "off"}')
 
 
 def casing_texture(device):
-    """Terrain texture names from make_block_art.py: starstone:<device>_casing_<setting>[_v]_<on|off>."""
-    return lambda n, p, v: f'starstone:{device}_casing_{n}{"_v" if v else ""}_{"on" if p else "off"}'
+    """Terrain texture names from make_block_art.py: tel_starstone:<device>_casing_<setting>[_v]_<on|off>."""
+    return lambda n, p, v: f'tel_starstone:{device}_casing_{n}{"_v" if v else ""}_{"on" if p else "off"}'
 
 
 def flame_jet():
     # One round nozzle in the middle reads the same in every orientation: one face texture.
-    return trap_block('starstone:flame_jet', casing_texture('flame_jet'),
-                      lambda face: 'starstone:flame_jet_face',
-                      lambda p: f'starstone:flame_jet_back_{"on" if p else "off"}')
+    return trap_block('tel_starstone:flame_jet', casing_texture('flame_jet'),
+                      lambda face: 'tel_starstone:flame_jet_face',
+                      lambda p: f'tel_starstone:flame_jet_back_{"on" if p else "off"}')
 
 
 def display_entity():
@@ -143,10 +143,10 @@ def display_entity():
                 'identifier': DISPLAY_ID,
                 'is_spawnable': False,
                 'is_summonable': True,
-                'properties': {'starstone:vertical': {'type': 'int', 'range': [0, 2], 'default': 0, 'client_sync': True}},
+                'properties': {'tel_starstone:vertical': {'type': 'int', 'range': [0, 2], 'default': 0, 'client_sync': True}},
             },
             'components': {
-                'minecraft:type_family': {'family': ['starstone_spike_display', 'inanimate']},
+                'minecraft:type_family': {'family': ['tel_starstone_spike_display', 'inanimate']},
                 'minecraft:collision_box': {'width': 0.1, 'height': 0.1},
                 'minecraft:physics': {'has_gravity': False, 'has_collision': False},
                 'minecraft:knockback_resistance': {'value': 1.0},
@@ -166,10 +166,10 @@ def client_entity():
         'minecraft:client_entity': {'description': {
             'identifier': DISPLAY_ID,
             'materials': {'default': 'entity_alphatest'},
-            'textures': {'default': 'textures/entity/spike_trap'},
-            'geometry': {o: f'geometry.starstone.spike_trap_{o}' for o in ('horizontal', 'up', 'down')},
-            'animations': {f'strike_{o}': f'animation.starstone.spike_trap.strike_{o}' for o in ('horizontal', 'up', 'down')},
-            'render_controllers': ['controller.render.starstone.spike_trap'],
+            'textures': {'default': 'textures/tel/starstone/entity/spike_trap'},
+            'geometry': {o: f'geometry.tel_starstone.spike_trap_{o}' for o in ('horizontal', 'up', 'down')},
+            'animations': {f'strike_{o}': f'animation.tel_starstone.spike_trap.strike_{o}' for o in ('horizontal', 'up', 'down')},
+            'render_controllers': ['controller.render.tel_starstone.spike_trap'],
         }},
     }
 
@@ -177,9 +177,9 @@ def client_entity():
 def render_controller():
     return {
         'format_version': '1.8.0',
-        'render_controllers': {'controller.render.starstone.spike_trap': {
+        'render_controllers': {'controller.render.tel_starstone.spike_trap': {
             'arrays': {'geometries': {'Array.geo': ['Geometry.horizontal', 'Geometry.up', 'Geometry.down']}},
-            'geometry': "Array.geo[query.property('starstone:vertical')]",
+            'geometry': "Array.geo[query.property('tel_starstone:vertical')]",
             'materials': [{'*': 'Material.default'}],
             'textures': ['Texture.default'],
         }},
@@ -226,7 +226,7 @@ def geometry():
     return {
         'format_version': '1.12.0',
         'minecraft:geometry': [
-            {'description': {'identifier': f'geometry.starstone.spike_trap_{o}', 'texture_width': 32, 'texture_height': 32,
+            {'description': {'identifier': f'geometry.tel_starstone.spike_trap_{o}', 'texture_width': 32, 'texture_height': 32,
                              'visible_bounds_width': 4, 'visible_bounds_height': 4, 'visible_bounds_offset': [0, 0.5, 0]},
              'bones': spike_bones(o)}
             for o in ('horizontal', 'up', 'down')
@@ -243,7 +243,7 @@ def animations():
     return {
         'format_version': '1.8.0',
         'animations': {
-            f'animation.starstone.spike_trap.strike_{o}': {
+            f'animation.tel_starstone.spike_trap.strike_{o}': {
                 'animation_length': STRIKE_SECONDS,
                 'bones': {'spikes': {'position': {'0.0': [0, 0, 0], '0.1': move, '0.35': move, '0.7': [0, 0, 0]}}},
             }
@@ -278,8 +278,8 @@ def flame_particle():
         'format_version': '1.10.0',
         'particle_effect': {
             'description': {
-                'identifier': 'starstone:flame_jet',
-                'basic_render_parameters': {'material': 'particles_blend', 'texture': 'textures/particle/starstone_flame'},
+                'identifier': 'tel_starstone:flame_jet',
+                'basic_render_parameters': {'material': 'particles_blend', 'texture': 'textures/tel/starstone/particle/flame'},
             },
             'components': {
                 'minecraft:emitter_rate_steady': {'spawn_rate': 70, 'max_particles': 40},
@@ -332,7 +332,7 @@ def main():
     write(BP / 'blocks' / 'spike_trap.json', spike_trap())
     write(BP / 'blocks' / 'flame_jet.json', flame_jet())
     write(RP / 'particles' / 'flame_jet.json', flame_particle())
-    flame_out = RP / 'textures' / 'particle' / 'starstone_flame.png'
+    flame_out = RP / 'textures/tel/starstone/particle/flame.png'
     flame_out.parent.mkdir(parents=True, exist_ok=True)
     flame_texture().save(flame_out)
     write(BP / 'entities' / 'spike_trap_display.json', display_entity())
@@ -340,7 +340,7 @@ def main():
     write(RP / 'render_controllers' / 'spike_trap.render_controllers.json', render_controller())
     write(RP / 'models' / 'entity' / 'spike_trap.geo.json', geometry())
     write(RP / 'animations' / 'spike_trap.animation.json', animations())
-    out = RP / 'textures' / 'entity' / 'spike_trap.png'
+    out = RP / 'textures/tel/starstone/entity/spike_trap.png'
     out.parent.mkdir(parents=True, exist_ok=True)
     spike_texture().save(out)
     print('wrote Spike Trap and Flame Jet blocks, spike display entity, model, animations, spike texture, '

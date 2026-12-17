@@ -2,10 +2,10 @@
     "format_version": "1.26.70",
     "minecraft:block": {
         "description": {
-            "identifier": "starstone:redstone_output",
+            "identifier": "tel_starstone:redstone_output",
             "menu_category": {
                 "category": "items",
-                "group": "starstone:itemGroup.name.network"
+                "group": "tel_starstone:itemGroup.name.network"
             },
             "traits": {
                 "minecraft:placement_position": {
@@ -15,7 +15,7 @@
                 }
             },
             "states": {
-                "starstone:arms_ne": [
+                "tel_starstone:arms_ne": [
                     0,
                     1,
                     2,
@@ -26,7 +26,7 @@
                     7,
                     8
                 ],
-                "starstone:arms_sw": [
+                "tel_starstone:arms_sw": [
                     0,
                     1,
                     2,
@@ -37,7 +37,7 @@
                     7,
                     8
                 ],
-                "starstone:powered": [
+                "tel_starstone:powered": [
                     false,
                     true
                 ]
@@ -64,9 +64,9 @@
                     "all"
                 ]
             },
-            "starstone:piston_support": {},
+            "tel_starstone:piston_support": {},
             "minecraft:light_dampening": 0,
-            "starstone:surface": {},
+            "tel_starstone:surface": {},
             "minecraft:selection_box": {
                 "origin": [
                     -8,
@@ -96,42 +96,42 @@
             "minecraft:destructible_by_mining": {
                 "base_time_to_destroy": 0
             },
-            "minecraft:loot": "loot_tables/blocks/redstone_output.json",
+            "minecraft:loot": "loot_tables/tel/starstone/blocks/redstone_output.json",
             "minecraft:geometry": {
-                "identifier": "geometry.starstone_adapter",
+                "identifier": "geometry.tel_starstone.adapter",
                 "bone_visibility": {
                     "center": true,
-                    "blue_n": "query.block_state('starstone:arms_ne') == 1 || query.block_state('starstone:arms_ne') == 4 || query.block_state('starstone:arms_ne') == 7",
-                    "blue_e": "query.block_state('starstone:arms_ne') == 3 || query.block_state('starstone:arms_ne') == 4 || query.block_state('starstone:arms_ne') == 5",
-                    "blue_s": "query.block_state('starstone:arms_sw') == 1 || query.block_state('starstone:arms_sw') == 4 || query.block_state('starstone:arms_sw') == 7",
-                    "blue_w": "query.block_state('starstone:arms_sw') == 3 || query.block_state('starstone:arms_sw') == 4 || query.block_state('starstone:arms_sw') == 5",
-                    "red_n": "query.block_state('starstone:arms_ne') == 2 || query.block_state('starstone:arms_ne') == 5 || query.block_state('starstone:arms_ne') == 8",
-                    "red_e": "query.block_state('starstone:arms_ne') == 6 || query.block_state('starstone:arms_ne') == 7 || query.block_state('starstone:arms_ne') == 8",
-                    "red_s": "query.block_state('starstone:arms_sw') == 2 || query.block_state('starstone:arms_sw') == 5 || query.block_state('starstone:arms_sw') == 8",
-                    "red_w": "query.block_state('starstone:arms_sw') == 6 || query.block_state('starstone:arms_sw') == 7 || query.block_state('starstone:arms_sw') == 8"
+                    "blue_n": "query.block_state('tel_starstone:arms_ne') == 1 || query.block_state('tel_starstone:arms_ne') == 4 || query.block_state('tel_starstone:arms_ne') == 7",
+                    "blue_e": "query.block_state('tel_starstone:arms_ne') == 3 || query.block_state('tel_starstone:arms_ne') == 4 || query.block_state('tel_starstone:arms_ne') == 5",
+                    "blue_s": "query.block_state('tel_starstone:arms_sw') == 1 || query.block_state('tel_starstone:arms_sw') == 4 || query.block_state('tel_starstone:arms_sw') == 7",
+                    "blue_w": "query.block_state('tel_starstone:arms_sw') == 3 || query.block_state('tel_starstone:arms_sw') == 4 || query.block_state('tel_starstone:arms_sw') == 5",
+                    "red_n": "query.block_state('tel_starstone:arms_ne') == 2 || query.block_state('tel_starstone:arms_ne') == 5 || query.block_state('tel_starstone:arms_ne') == 8",
+                    "red_e": "query.block_state('tel_starstone:arms_ne') == 6 || query.block_state('tel_starstone:arms_ne') == 7 || query.block_state('tel_starstone:arms_ne') == 8",
+                    "red_s": "query.block_state('tel_starstone:arms_sw') == 2 || query.block_state('tel_starstone:arms_sw') == 5 || query.block_state('tel_starstone:arms_sw') == 8",
+                    "red_w": "query.block_state('tel_starstone:arms_sw') == 6 || query.block_state('tel_starstone:arms_sw') == 7 || query.block_state('tel_starstone:arms_sw') == 8"
                 }
             },
             "minecraft:material_instances": {
                 "center": {
-                    "texture": "starstone:redstone_output",
+                    "texture": "tel_starstone:redstone_output",
                     "render_method": "alpha_test",
                     "face_dimming": false,
                     "ambient_occlusion": 0.0
                 },
                 "blue": {
-                    "texture": "starstone:cable_arm_off",
+                    "texture": "tel_starstone:cable_arm_off",
                     "render_method": "alpha_test",
                     "face_dimming": false,
                     "ambient_occlusion": 0.0
                 },
                 "red": {
-                    "texture": "starstone:redstone_arm_off",
+                    "texture": "tel_starstone:redstone_arm_off",
                     "render_method": "alpha_test",
                     "face_dimming": false,
                     "ambient_occlusion": 0.0
                 },
                 "*": {
-                    "texture": "starstone:redstone_output",
+                    "texture": "tel_starstone:redstone_output",
                     "render_method": "alpha_test",
                     "face_dimming": false,
                     "ambient_occlusion": 0.0
@@ -232,7 +232,7 @@
                 }
             },
             {
-                "condition": "query.block_state('starstone:powered') == true",
+                "condition": "query.block_state('tel_starstone:powered') == true",
                 "components": {
                     "minecraft:redstone_producer": {
                         "power": 15,
@@ -250,29 +250,29 @@
                 }
             },
             {
-                "condition": "query.block_state('starstone:powered') == true",
+                "condition": "query.block_state('tel_starstone:powered') == true",
                 "components": {
                     "minecraft:material_instances": {
                         "center": {
-                            "texture": "starstone:redstone_output",
+                            "texture": "tel_starstone:redstone_output",
                             "render_method": "alpha_test",
                             "face_dimming": false,
                             "ambient_occlusion": 0.0
                         },
                         "blue": {
-                            "texture": "starstone:cable_arm_on",
+                            "texture": "tel_starstone:cable_arm_on",
                             "render_method": "alpha_test",
                             "face_dimming": false,
                             "ambient_occlusion": 0.0
                         },
                         "red": {
-                            "texture": "starstone:redstone_arm_on",
+                            "texture": "tel_starstone:redstone_arm_on",
                             "render_method": "alpha_test",
                             "face_dimming": false,
                             "ambient_occlusion": 0.0
                         },
                         "*": {
-                            "texture": "starstone:redstone_output",
+                            "texture": "tel_starstone:redstone_output",
                             "render_method": "alpha_test",
                             "face_dimming": false,
                             "ambient_occlusion": 0.0

@@ -2,20 +2,20 @@
     "format_version": "1.26.70",
     "minecraft:item": {
         "description": {
-            "identifier": "starstone:cable_item",
+            "identifier": "tel_starstone:cable_item",
             "menu_category": {
                 "category": "items",
-                "group": "starstone:itemGroup.name.network"
+                "group": "tel_starstone:itemGroup.name.network"
             }
         },
         "components": {
             "minecraft:max_stack_size": 64,
-            "minecraft:icon": "starstone_cable",
+            "minecraft:icon": "tel_starstone:cable",
             "minecraft:block_placer": {
-                "block": "starstone:cable"
+                "block": "tel_starstone:cable"
             },
             "minecraft:display_name": {
-                "value": "item.starstone:cable_item"
+                "value": "item.tel_starstone:cable_item"
             }
         }
     }

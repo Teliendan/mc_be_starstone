@@ -13,7 +13,7 @@ import { world } from "@minecraft/server";
 import runtime from "./networkRuntime.js";
 import { nodeRef } from "./blockKeys.js";
 
-const PROPERTY = "starstone:kill_credit";
+const PROPERTY = "tel_starstone:kill_credit";
 let credits;
 
 const blockKey = (dimension, l) => `${dimension.id}|${l.x}|${l.y}|${l.z}`;

@@ -40,8 +40,8 @@ export const nextSetting = s => (s + 1) % SETTING_COUNT;
 export const litFace = s => ["north", "east", "south", "west"][s % 4];
 export const hasFlicker = s => s < 4;
 
-export const storeKey = (dimId, l) => `starstone:pedestal:${dimId}|${l.x}|${l.y}|${l.z}`;
-export const displayTag = l => `starstone:pedestal@${l.x},${l.y},${l.z}`;
+export const storeKey = (dimId, l) => `tel_starstone:pedestal:${dimId}|${l.x}|${l.y}|${l.z}`;
+export const displayTag = l => `tel_starstone:pedestal@${l.x},${l.y},${l.z}`;
 const keyOf = (dimension, l) => `${dimension.id}|${l.x}|${l.y}|${l.z}`;
 
 // What a use does. stored/held are item type ids or undefined.
@@ -54,7 +54,7 @@ export function interactAction({ powered, held, stored }) {
 // Item tags that mean "held like a tool" (tag names, not item ids: no per-item table).
 export const TOOL_TAGS = ["minecraft:is_tool", "minecraft:is_sword", "minecraft:is_axe", "minecraft:is_pickaxe",
     "minecraft:is_shovel", "minecraft:is_hoe", "minecraft:is_spear", "minecraft:is_mace", "minecraft:is_trident"];
-// The client entity property `starstone:style`; 3 is reserved (sprite blocks, measuring station) and 4 (attachables) is
+// The client entity property `tel_starstone:style`; 3 is reserved (sprite blocks, measuring station) and 4 (attachables) is
 // chosen on the client. The matching constants are tools/hologram_calibration.json (checked by the pack test).
 export const STYLE_INDEX = { block: 0, flat: 1, tool: 2 };
 
@@ -158,8 +158,8 @@ export function ensureDisplay(block) {
     if (fresh) display.addTag(tag);
     if (!entry) { entry = { dimension, location: { ...location }, displayId: undefined }; registry.set(key, entry); }
     entry.displayId = display.id;
-    display.setProperty("starstone:setting", settingOf(block));
-    display.setProperty("starstone:style", STYLE_INDEX[classifyItem(type)] ?? STYLE_INDEX.flat);
+    display.setProperty("tel_starstone:setting", settingOf(block));
+    display.setProperty("tel_starstone:style", STYLE_INDEX[classifyItem(type)] ?? STYLE_INDEX.flat);
     equip(display, type);
     // A display equipped in its spawn tick may not show yet: equip once more a tick later.
     if (fresh) system.runTimeout(() => { if (display.isValid) equip(display, type); }, 1);
@@ -206,7 +206,7 @@ function showType(block, typeId) {
     const entry = registry.get(keyOf(block.dimension, block.location));
     const display = entry ? liveDisplay(entry) : undefined;
     if (!display) { ensureDisplay(block); return; }
-    display.setProperty("starstone:style", STYLE_INDEX[classifyItem(typeId)] ?? STYLE_INDEX.flat);
+    display.setProperty("tel_starstone:style", STYLE_INDEX[classifyItem(typeId)] ?? STYLE_INDEX.flat);
     equip(display, typeId);
 }
 
@@ -227,7 +227,7 @@ function onPlayerInteract({ block, dimension, player }) {
             block.setPermutation(block.permutation.withState(STATE_SETTING, setting));
             const entry = registry.get(keyOf(dimension, block.location));
             const display = entry ? liveDisplay(entry) : undefined;
-            if (display) display.setProperty("starstone:setting", setting);
+            if (display) display.setProperty("tel_starstone:setting", setting);
             else ensureDisplay(dimension.getBlock(block.location));
             play(dimension, block.location, SOUNDS.cycle);
         } else if (action === "unpowered") {
@@ -263,8 +263,8 @@ export const onComponent = {
 export function registerHologramPedestal() {
     // Literal ids, one call each: the pack verifier resolves registrations statically.
     system.beforeEvents.startup.subscribe(({ blockComponentRegistry: registryApi }) => {
-        registryApi.registerCustomComponent("starstone:hologram_pedestal", pedestalComponent);
-        registryApi.registerCustomComponent("starstone:hologram_pedestal_on", onComponent);
+        registryApi.registerCustomComponent("tel_starstone:hologram_pedestal", pedestalComponent);
+        registryApi.registerCustomComponent("tel_starstone:hologram_pedestal_on", onComponent);
     });
     configureDeviceSwitch({ switched: deviceSwitched });
     // Every path that removes a Starstone block tells the placement index: break, support pop, piston, mutation, validation.

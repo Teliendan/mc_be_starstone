@@ -19,9 +19,9 @@ for (const count of [1000,5000,10000]) {
     };
     const placements = createPlacementIndex(storage);
     const chunks = createChunkIndex(storage);
-    const source = f.put('starstone:generator',0,0,0);
+    const source = f.put('tel_starstone:generator',0,0,0);
     placements.record(source);
-    for (let x=1; x<=count; x++) placements.record(f.put('starstone:cable',x,0,0,{'starstone:connections':10}));
+    for (let x=1; x<=count; x++) placements.record(f.put('tel_starstone:cable',x,0,0,{'tel_starstone:connections':10}));
     let jobSteps = 0, reads=0, maxStepReads=0, peakQueued=0, peakPlanning=0, powerSteps=0, measuring=false;
     const getBlock=f.dim.getBlock;
     f.dim.getBlock=p=>{ reads++; return getBlock(p); };
@@ -66,7 +66,7 @@ for (const count of [1000,5000,10000]) {
     measuring=false;
     assert.equal(powerStats().appliedWrites-before,count);
     assert.equal(maxStepReads,1,'one read per power job step');
-    assert.equal(f.dim.getBlock({x:count,y:0,z:0}).permutation.getState('starstone:powered'),true);
+    assert.equal(f.dim.getBlock({x:count,y:0,z:0}).permutation.getState('tel_starstone:powered'),true);
     console.log(JSON.stringify({cables:count,topologyJobSteps,topologyMs:Math.round(topologyMs),segmentSteps,segmentMs:Math.round(segmentMs),powerJobSteps:powerSteps,powerMs:Math.round(performance.now()-powerStart),synchronousPowerReads,maxStepReads,peakQueued,peakPlanning,heapDeltaBytes:process.memoryUsage().heapUsed-heapStart,dynamicPropertyBytes:[...values.values()].reduce((sum,v)=>sum+Buffer.byteLength(v,'utf8'),0),maxPropertyBytes:Math.max(...[...values.values()].map(v=>Buffer.byteLength(v,'utf8'))),gameTicks:'not measured',watchdog:'not available in Node'}));
     globalThis.__mcRunJob=job;
 }

@@ -5,7 +5,7 @@ Writes every file listed in build() (path -> bytes). --check builds all of them 
 on any difference, without writing. The sounds come from make_hardlight_sounds.py.
 
 Design (docs/FORCE-FIELD.md, owner picks): thin 3 px sheet flush with one cell side, placed with its own
-starstone:facing state (6 facings x on/off = 12 permutations); on = solid and lit, off = no collision. The art is
+tel_starstone:facing state (6 facings x on/off = 12 permutations); on = solid and lit, off = no collision. The art is
 the owner's A2b (on, fill scaled to 50 %) and Off 1; only the lines glow (MERS). Box numbers come from the probe rounds.
 """
 import io
@@ -26,15 +26,15 @@ from json_files import dumps  # noqa: E402  (the one JSON writer)
 from starstone_art import CRYSTAL as CR, ENERGY_OFF as OFF, ENERGY_ON as ON  # noqa: E402
 
 BP, RP = MOD / "starstone_bp", MOD / "starstone_rp"
-ID = "starstone:hardlight_panel"
-STATE = "starstone:powered"
+ID = "tel_starstone:hardlight_panel"
+STATE = "tel_starstone:powered"
 FACINGS = ["down", "up", "north", "south", "west", "east"]
-FACING_STATE = "starstone:facing"
+FACING_STATE = "tel_starstone:facing"
 FACING_VALUES = ["south", "down", "up", "north", "west", "east"]  # own state, south first (the old trait's default)
 OPPOSITE = {"down": "up", "up": "down", "north": "south", "south": "north", "west": "east", "east": "west"}
 ALL_STOPPED = ["up", "down", "north", "south", "east", "west"]
 LIGHT_ON = 6
-LAYER = "starstone:culling_layer.hardlight_panel_{side}"
+LAYER = "tel_starstone:culling_layer.hardlight_panel_{side}"
 
 # Opacity rule: A2b's line texels have alpha >= LINE_ALPHA (235); every texel below is fill (150, 165). The on look scales each
 # fill texel's alpha so the mean fill is 50 % and keeps colours and line texels unchanged.
@@ -220,7 +220,7 @@ def text(data, indent=2):
 def material(on):
     state = "on" if on else "off"
     textures = {"*": state, "edge_h": f"edge_{state}_h", "edge_v": f"edge_{state}_v"}
-    return {slot: {"texture": f"starstone:hardlight_{tex}", "render_method": "blend", "face_dimming": False,
+    return {slot: {"texture": f"tel_starstone:hardlight_{tex}", "render_method": "blend", "face_dimming": False,
                    "ambient_occlusion": 0} for slot, tex in textures.items()}
 
 
@@ -228,8 +228,8 @@ def shape(side, on):
     origin, size = GEO_BOX[side]
     box = block_format.selection(origin, size)
     return {
-        "minecraft:geometry": {"identifier": f"geometry.starstone_hardlight_panel_{side}",
-                               "culling": f"starstone:culling.hardlight_panel_{side}",
+        "minecraft:geometry": {"identifier": f"geometry.tel_starstone.hardlight_panel_{side}",
+                               "culling": f"tel_starstone:culling.hardlight_panel_{side}",
                                "culling_layer": LAYER.format(side=side)},
         "minecraft:collision_box": block_format.collision([(origin, size)], block_format.CURRENT_FORMAT) if on else False,
         "minecraft:selection_box": box,
@@ -246,7 +246,7 @@ def geometry_file():
             if face not in (side, OPPOSITE[side]):
                 uv[face]["material_instance"] = "edge_v" if uv[face]["uv_size"][0] == 3 else "edge_h"
         geometries.append({
-            "description": {"identifier": f"geometry.starstone_hardlight_panel_{side}", "texture_width": 16, "texture_height": 16},
+            "description": {"identifier": f"geometry.tel_starstone.hardlight_panel_{side}", "texture_width": 16, "texture_height": 16},
             "bones": [{"name": "sheet", "pivot": [0, 0, 0], "cubes": [{"origin": GEO_BOX[side][0], "size": size, "uv": uv}]}],
         })
     return {"format_version": "1.21.0", "minecraft:geometry": geometries}
@@ -258,7 +258,7 @@ def culling_file(side):
     rules = [{"direction": d, "condition": "same_culling_layer", "geometry_part": {"bone": "sheet", "cube": 0, "face": d}}
              for d in FACINGS if d not in (side, OPPOSITE[side])]
     return {"format_version": "1.21.80", "minecraft:block_culling_rules": {
-        "description": {"identifier": f"starstone:culling.hardlight_panel_{side}"}, "rules": rules}}
+        "description": {"identifier": f"tel_starstone:culling.hardlight_panel_{side}"}, "rules": rules}}
 
 
 def block_file():
@@ -276,7 +276,7 @@ def block_file():
         "minecraft:destructible_by_explosion": {"explosion_resistance": 6},
         "minecraft:destructible_by_mining": block_format.mining(5, block_format.CURRENT_FORMAT),
         "minecraft:liquid_detection": {"detection_rules": [dict(WATER_OFF)]},
-        "minecraft:loot": "loot_tables/blocks/hardlight_panel.json",
+        "minecraft:loot": "loot_tables/tel/starstone/blocks/hardlight_panel.json",
         "minecraft:movable": {"movement_type": "immovable"},
         "minecraft:light_dampening": 0,
         # No vanilla attachments hang on the panel (bedrock-blocks support-collision-properties.md, `stair` shape).
@@ -289,7 +289,7 @@ def block_file():
         "minecraft:block": {
             "description": {
                 "identifier": ID,
-                "menu_category": {"category": "items", "group": "starstone:itemGroup.name.devices"},
+                "menu_category": {"category": "items", "group": "tel_starstone:itemGroup.name.devices"},
                 # Own facing state, set by panelComponent.js beforeOnPlayerPlace (piston-style rule). The native
                 # placement_direction trait is not used: with it the engine gave full support to vanilla attachments
                 # even with `support: stair` (owner probe 2026-12-10, Bedrock 1.26.70).
@@ -310,25 +310,25 @@ def merged(path, edit, indent):
 def build():
     """path (relative to the mod) -> bytes of every file this generator owns."""
     out = {}
-    tex = "starstone_rp/textures/blocks/hardlight"
+    tex = "starstone_rp/textures/tel/starstone/blocks/hardlight"
     for name, (img, lit) in looks().items():
         out[f"{tex}/{name}.png"] = encoded(img, "PNG")
         out[f"{tex}/{name}_mers.tga"] = encoded(mers(img, lit), "TGA")
         out[f"{tex}/{name}.texture_set.json"] = text({"format_version": "1.21.30", "minecraft:texture_set": {
             "color": name, "metalness_emissive_roughness_subsurface": f"{name}_mers"}})
     icon = image(tile_on())
-    out["starstone_rp/textures/items/starstone_hardlight_panel.png"] = encoded(icon, "PNG")
-    out["starstone_rp/textures/items/starstone_hardlight_panel.texture_set.json"] = text({
+    out["starstone_rp/textures/tel/starstone/items/hardlight_panel.png"] = encoded(icon, "PNG")
+    out["starstone_rp/textures/tel/starstone/items/hardlight_panel.texture_set.json"] = text({
         "format_version": "1.21.30", "minecraft:texture_set": {
-            "color": "starstone_hardlight_panel", "metalness_emissive_roughness_subsurface": [0, 0, 200, 0]}})
+            "color": "hardlight_panel", "metalness_emissive_roughness_subsurface": [0, 0, 200, 0]}})
 
     def terrain(data):
         for name in looks():
-            data["texture_data"][f"starstone:{name}"] = {"textures": f"textures/blocks/hardlight/{name}"}
+            data["texture_data"][f"tel_starstone:{name}"] = {"textures": f"textures/tel/starstone/blocks/hardlight/{name}"}
     out["starstone_rp/textures/terrain_texture.json"] = merged(RP / "textures" / "terrain_texture.json", terrain, 4)
 
     def items(data):
-        data["texture_data"]["starstone_hardlight_panel"] = {"textures": "textures/items/starstone_hardlight_panel"}
+        data["texture_data"]["tel_starstone:hardlight_panel"] = {"textures": "textures/tel/starstone/items/hardlight_panel"}
     out["starstone_rp/textures/item_texture.json"] = merged(RP / "textures" / "item_texture.json", items, 4)
 
     out["starstone_rp/models/blocks/hardlight_panel.geo.json"] = text(geometry_file())
@@ -336,29 +336,29 @@ def build():
         out[f"starstone_rp/block_culling/hardlight_panel_{side}.json"] = text(culling_file(side))
     out["starstone_rp/blocks.json"] = merged(RP / "blocks.json", lambda d: d.__setitem__(ID, {"sound": "stone"}), 4)
     out["starstone_rp/sounds/sound_definitions.json"] = text({"format_version": "1.14.0", "sound_definitions": {
-        f"starstone.{name}.{kind}": {"category": "block", "sounds": [
-            {"name": f"sounds/{name}/{kind}", "volume": 0.6}]}
+        f"tel_starstone.{name}.{kind}": {"category": "block", "sounds": [
+            {"name": f"sounds/tel/starstone/{name}/{kind}", "volume": 0.6}]}
         for name in ("hardlight_panel", "generator") for kind in ("on", "off")}})  # generator: make_generator_sounds.py
 
     out["starstone_bp/blocks/hardlight_panel.json"] = text(block_file())
-    out["starstone_bp/loot_tables/blocks/hardlight_panel.json"] = text({"format_version": "1.0.0", "pools": [{
+    out["starstone_bp/loot_tables/tel/starstone/blocks/hardlight_panel.json"] = text({"format_version": "1.0.0", "pools": [{
         "name": "main", "rolls": 1, "entries": [{"type": "item", "name": ID, "functions": [{"function": "explosion_decay"}]}]}]})
     out["starstone_bp/items/hardlight_panel.json"] = text({"format_version": block_format.CURRENT_FORMAT, "minecraft:item": {
-        "description": {"identifier": ID, "menu_category": {"category": "items", "group": "starstone:itemGroup.name.devices"}},
-        "components": {"minecraft:icon": "starstone_hardlight_panel",
+        "description": {"identifier": ID, "menu_category": {"category": "items", "group": "tel_starstone:itemGroup.name.devices"}},
+        "components": {"minecraft:icon": "tel_starstone:hardlight_panel",
                        "minecraft:display_name": {"value": f"tile.{ID}.name"},
                        "minecraft:block_placer": {"block": ID, "replace_block_item": True}}}})
     out["starstone_bp/recipes/hardlight_panel.json"] = text({"format_version": "1.20.10", "minecraft:recipe_shaped": {
-        "description": {"identifier": "starstone:hardlight_panel_recipe"}, "tags": ["crafting_table"],
-        "unlock": [{"item": "starstone:crystal"}], "pattern": ["GGG", "GSG", "GGG"],
-        "key": {"G": {"item": "minecraft:glass_pane"}, "S": {"item": "starstone:crystal"}},
+        "description": {"identifier": "tel_starstone:hardlight_panel_recipe"}, "tags": ["crafting_table"],
+        "unlock": [{"item": "tel_starstone:crystal"}], "pattern": ["GGG", "GSG", "GGG"],
+        "key": {"G": {"item": "minecraft:glass_pane"}, "S": {"item": "tel_starstone:crystal"}},
         "result": {"item": ID, "count": 8}}})
 
     def policy(data):
-        entry = json.loads(json.dumps(data["blocks"]["starstone:generator"]))
+        entry = json.loads(json.dumps(data["blocks"]["tel_starstone:generator"]))
         entry["harvest"] = ("Same as the Generator (owner 2026-12-01, Hardlight Panel): any tool or hand collects the native "
                             "self-drop; pickaxe effectiveness changes breaking speed without imposing a collection gate.")
-        entry["loot_checks"] = {"loot_tables/blocks/hardlight_panel.json": entry["loot_checks"]["loot_tables/blocks/generator.json"]}
+        entry["loot_checks"] = {"loot_tables/tel/starstone/blocks/hardlight_panel.json": entry["loot_checks"]["loot_tables/tel/starstone/blocks/generator.json"]}
         entry.setdefault("property_checks", {})["minecraft:map_color"] = {
             "counterpart": "minecraft:glass_pane", "absent": True,
             "source": "AllayMC BedrockData 1.21.0.03 dump, bedrock-blocks remaining-block-properties.md"}

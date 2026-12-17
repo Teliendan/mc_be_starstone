@@ -1,5 +1,5 @@
 {"format_version": "1.21.0", "minecraft:geometry": [
-  {"description": {"identifier": "geometry.starstone_neon_a", "texture_width": 16, "texture_height": 16, "visible_bounds_width": 2, "visible_bounds_height": 2, "visible_bounds_offset": [0, 0.5, 0]},
+  {"description": {"identifier": "geometry.tel_starstone.neon_a", "texture_width": 16, "texture_height": 16, "visible_bounds_width": 2, "visible_bounds_height": 2, "visible_bounds_offset": [0, 0.5, 0]},
    "bones": [{"name": "glyph", "pivot": [0, 0, 0], "cubes": [
         {"origin": [-3, 0, -7], "size": [6, 1.5, 1], "uv": {"up": {"uv": [1, 1], "uv_size": [2, 2]}, "north": {"uv": [9, 9], "uv_size": [6, 6]}, "south": {"uv": [9, 9], "uv_size": [6, 6]}, "east": {"uv": [9, 9], "uv_size": [6, 6]}, "west": {"uv": [9, 9], "uv_size": [6, 6]}}},
         {"origin": [3, 0, -6], "size": [1, 1.5, 1], "uv": {"up": {"uv": [1, 1], "uv_size": [2, 2]}, "north": {"uv": [9, 9], "uv_size": [6, 6]}, "south": {"uv": [9, 9], "uv_size": [6, 6]}, "east": {"uv": [9, 9], "uv_size": [6, 6]}, "west": {"uv": [9, 9], "uv_size": [6, 6]}}},
@@ -18,7 +18,7 @@
         {"origin": [-4, 0, -1], "size": [1, 1.5, 3], "uv": {"up": {"uv": [1, 5], "uv_size": [2, 2]}, "north": {"uv": [9, 9], "uv_size": [6, 6]}, "south": {"uv": [9, 9], "uv_size": [6, 6]}, "east": {"uv": [9, 9], "uv_size": [6, 6]}, "west": {"uv": [9, 9], "uv_size": [6, 6]}}},
         {"origin": [-5, 0, -4], "size": [1, 1.5, 11], "uv": {"up": {"uv": [1, 5], "uv_size": [2, 2]}, "north": {"uv": [9, 9], "uv_size": [6, 6]}, "south": {"uv": [9, 9], "uv_size": [6, 6]}, "east": {"uv": [9, 9], "uv_size": [6, 6]}, "west": {"uv": [9, 9], "uv_size": [6, 6]}}}
    ]}]},
-  {"description": {"identifier": "geometry.starstone_neon_b", "texture_width": 16, "texture_height": 16, "visible_bounds_width": 2, "visible_bounds_height": 2, "visible_bounds_offset": [0, 0.5, 0]},
+  {"description": {"identifier": "geometry.tel_starstone.neon_b", "texture_width": 16, "texture_height": 16, "visible_bounds_width": 2, "visible_bounds_height": 2, "visible_bounds_offset": [0, 0.5, 0]},
    "bones": [{"name": "glyph", "pivot": [0, 0, 0], "cubes": [
         {"origin": [-3, 0, -7], "size": [8, 1.5, 1], "uv": {"up": {"uv": [1, 1], "uv_size": [2, 2]}, "north": {"uv": [9, 9], "uv_size": [6, 6]}, "south": {"uv": [9, 9], "uv_size": [6, 6]}, "east": {"uv": [9, 9], "uv_size": [6, 6]}, "west": {"uv": [9, 9], "uv_size": [6, 6]}}},
         {"origin": [4, 0, -6], "size": [1, 1.5, 13], "uv": {"up": {"uv": [1, 1], "uv_size": [2, 2]}, "north": {"uv": [9, 9], "uv_size": [6, 6]}, "south": {"uv": [9, 9], "uv_size": [6, 6]}, "east": {"uv": [9, 9], "uv_size": [6, 6]}, "west": {"uv": [9, 9], "uv_size": [6, 6]}}},
@@ -45,7 +45,7 @@
         {"origin": [-5, 0, -4], "size": [1, 1.5, 3], "uv": {"up": {"uv": [1, 5], "uv_size": [2, 2]}, "north": {"uv": [9, 9], "uv_size": [6, 6]}, "south": {"uv": [9, 9], "uv_size": [6, 6]}, "east": {"uv": [9, 9], "uv_size": [6, 6]}, "west": {"uv": [9, 9], "uv_size": [6, 6]}}},
         {"origin": [-5, 0, 2], "size": [1, 1.5, 3], "uv": {"up": {"uv": [1, 5], "uv_size": [2, 2]}, "north": {"uv": [9, 9], "uv_size": [6, 6]}, "south": {"uv": [9, 9], "uv_size": [6, 6]}, "east": {"uv": [9, 9], "uv_size": [6, 6]}, "west": {"uv": [9, 9], "uv_size": [6, 6]}}}
    ]}]},
-  {"description": {"identifier": "geometry.starstone_neon_c", "texture_width": 16, "texture_height": 16, "visible_bounds_width": 2, "visible_bounds_height": 2, "visible_bounds_offset": [0, 0.5, 0]},
+  {"description": {"identifier": "geometry.tel_starstone.neon_c", "texture_width": 16, "texture_height": 16, "visible_bounds_width": 2, "visible_bounds_height": 2, "visible_bounds_offset": [0, 0.5, 0]},
    "bones": [{"name": "glyph", "pivot": [0, 0, 0], "cubes": [
         {"origin": [-3, 0, -7], "size": [6, 1.5, 1], "uv": {"up": {"uv": [1, 1], "uv_size": [2, 2]}, "north": {"uv": [9, 9], "uv_size": [6, 6]}, "south": {"uv": [9, 9], "uv_size": [6, 6]}, "east": {"uv": [9, 9], "uv_size": [6, 6]}, "west": {"uv": [9, 9], "uv_size": [6, 6]}}},
         {"origin": [3, 0, -6], "size": [1, 1.5, 1], "uv": {"up": {"uv": [1, 1], "uv_size": [2, 2]}, "north": {"uv": [9, 9], "uv_size": [6, 6]}, "south": {"uv": [9, 9], "uv_size": [6, 6]}, "east": {"uv": [9, 9], "uv_size": [6, 6]}, "west": {"uv": [9, 9], "uv_size": [6, 6]}}},
@@ -66,7 +66,7 @@
         {"origin": [-4, 0, 5], "size": [2, 1.5, 1], "uv": {"up": {"uv": [1, 5], "uv_size": [2, 2]}, "north": {"uv": [9, 9], "uv_size": [6, 6]}, "south": {"uv": [9, 9], "uv_size": [6, 6]}, "east": {"uv": [9, 9], "uv_size": [6, 6]}, "west": {"uv": [9, 9], "uv_size": [6, 6]}}},
         {"origin": [-3, 0, 6], "size": [6, 1.5, 1], "uv": {"up": {"uv": [1, 5], "uv_size": [2, 2]}, "north": {"uv": [9, 9], "uv_size": [6, 6]}, "south": {"uv": [9, 9], "uv_size": [6, 6]}, "east": {"uv": [9, 9], "uv_size": [6, 6]}, "west": {"uv": [9, 9], "uv_size": [6, 6]}}}
    ]}]},
-  {"description": {"identifier": "geometry.starstone_neon_d", "texture_width": 16, "texture_height": 16, "visible_bounds_width": 2, "visible_bounds_height": 2, "visible_bounds_offset": [0, 0.5, 0]},
+  {"description": {"identifier": "geometry.tel_starstone.neon_d", "texture_width": 16, "texture_height": 16, "visible_bounds_width": 2, "visible_bounds_height": 2, "visible_bounds_offset": [0, 0.5, 0]},
    "bones": [{"name": "glyph", "pivot": [0, 0, 0], "cubes": [
         {"origin": [-3, 0, -7], "size": [8, 1.5, 1], "uv": {"up": {"uv": [1, 1], "uv_size": [2, 2]}, "north": {"uv": [9, 9], "uv_size": [6, 6]}, "south": {"uv": [9, 9], "uv_size": [6, 6]}, "east": {"uv": [9, 9], "uv_size": [6, 6]}, "west": {"uv": [9, 9], "uv_size": [6, 6]}}},
         {"origin": [4, 0, -6], "size": [1, 1.5, 13], "uv": {"up": {"uv": [1, 1], "uv_size": [2, 2]}, "north": {"uv": [9, 9], "uv_size": [6, 6]}, "south": {"uv": [9, 9], "uv_size": [6, 6]}, "east": {"uv": [9, 9], "uv_size": [6, 6]}, "west": {"uv": [9, 9], "uv_size": [6, 6]}}},
@@ -84,7 +84,7 @@
         {"origin": [-4, 0, 5], "size": [2, 1.5, 1], "uv": {"up": {"uv": [1, 5], "uv_size": [2, 2]}, "north": {"uv": [9, 9], "uv_size": [6, 6]}, "south": {"uv": [9, 9], "uv_size": [6, 6]}, "east": {"uv": [9, 9], "uv_size": [6, 6]}, "west": {"uv": [9, 9], "uv_size": [6, 6]}}},
         {"origin": [-3, 0, 6], "size": [7, 1.5, 1], "uv": {"up": {"uv": [1, 5], "uv_size": [2, 2]}, "north": {"uv": [9, 9], "uv_size": [6, 6]}, "south": {"uv": [9, 9], "uv_size": [6, 6]}, "east": {"uv": [9, 9], "uv_size": [6, 6]}, "west": {"uv": [9, 9], "uv_size": [6, 6]}}}
    ]}]},
-  {"description": {"identifier": "geometry.starstone_neon_e", "texture_width": 16, "texture_height": 16, "visible_bounds_width": 2, "visible_bounds_height": 2, "visible_bounds_offset": [0, 0.5, 0]},
+  {"description": {"identifier": "geometry.tel_starstone.neon_e", "texture_width": 16, "texture_height": 16, "visible_bounds_width": 2, "visible_bounds_height": 2, "visible_bounds_offset": [0, 0.5, 0]},
    "bones": [{"name": "glyph", "pivot": [0, 0, 0], "cubes": [
         {"origin": [-5, 0, -7], "size": [10, 1.5, 1], "uv": {"up": {"uv": [1, 1], "uv_size": [2, 2]}, "north": {"uv": [9, 9], "uv_size": [6, 6]}, "south": {"uv": [9, 9], "uv_size": [6, 6]}, "east": {"uv": [9, 9], "uv_size": [6, 6]}, "west": {"uv": [9, 9], "uv_size": [6, 6]}}},
         {"origin": [4, 0, -6], "size": [1, 1.5, 13], "uv": {"up": {"uv": [1, 1], "uv_size": [2, 2]}, "north": {"uv": [9, 9], "uv_size": [6, 6]}, "south": {"uv": [9, 9], "uv_size": [6, 6]}, "east": {"uv": [9, 9], "uv_size": [6, 6]}, "west": {"uv": [9, 9], "uv_size": [6, 6]}}},
@@ -95,7 +95,7 @@
         {"origin": [-3, 0, 0], "size": [6, 1.5, 1], "uv": {"up": {"uv": [1, 5], "uv_size": [2, 2]}, "north": {"uv": [9, 9], "uv_size": [6, 6]}, "south": {"uv": [9, 9], "uv_size": [6, 6]}, "east": {"uv": [9, 9], "uv_size": [6, 6]}, "west": {"uv": [9, 9], "uv_size": [6, 6]}}},
         {"origin": [-5, 0, 6], "size": [8, 1.5, 1], "uv": {"up": {"uv": [1, 5], "uv_size": [2, 2]}, "north": {"uv": [9, 9], "uv_size": [6, 6]}, "south": {"uv": [9, 9], "uv_size": [6, 6]}, "east": {"uv": [9, 9], "uv_size": [6, 6]}, "west": {"uv": [9, 9], "uv_size": [6, 6]}}}
    ]}]},
-  {"description": {"identifier": "geometry.starstone_neon_f", "texture_width": 16, "texture_height": 16, "visible_bounds_width": 2, "visible_bounds_height": 2, "visible_bounds_offset": [0, 0.5, 0]},
+  {"description": {"identifier": "geometry.tel_starstone.neon_f", "texture_width": 16, "texture_height": 16, "visible_bounds_width": 2, "visible_bounds_height": 2, "visible_bounds_offset": [0, 0.5, 0]},
    "bones": [{"name": "glyph", "pivot": [0, 0, 0], "cubes": [
         {"origin": [-5, 0, -7], "size": [10, 1.5, 1], "uv": {"up": {"uv": [1, 1], "uv_size": [2, 2]}, "north": {"uv": [9, 9], "uv_size": [6, 6]}, "south": {"uv": [9, 9], "uv_size": [6, 6]}, "east": {"uv": [9, 9], "uv_size": [6, 6]}, "west": {"uv": [9, 9], "uv_size": [6, 6]}}},
         {"origin": [4, 0, -6], "size": [1, 1.5, 13], "uv": {"up": {"uv": [1, 1], "uv_size": [2, 2]}, "north": {"uv": [9, 9], "uv_size": [6, 6]}, "south": {"uv": [9, 9], "uv_size": [6, 6]}, "east": {"uv": [9, 9], "uv_size": [6, 6]}, "west": {"uv": [9, 9], "uv_size": [6, 6]}}},
@@ -104,7 +104,7 @@
         {"origin": [-5, 0, -6], "size": [8, 1.5, 1], "uv": {"up": {"uv": [1, 5], "uv_size": [2, 2]}, "north": {"uv": [9, 9], "uv_size": [6, 6]}, "south": {"uv": [9, 9], "uv_size": [6, 6]}, "east": {"uv": [9, 9], "uv_size": [6, 6]}, "west": {"uv": [9, 9], "uv_size": [6, 6]}}},
         {"origin": [-3, 0, 0], "size": [6, 1.5, 1], "uv": {"up": {"uv": [1, 5], "uv_size": [2, 2]}, "north": {"uv": [9, 9], "uv_size": [6, 6]}, "south": {"uv": [9, 9], "uv_size": [6, 6]}, "east": {"uv": [9, 9], "uv_size": [6, 6]}, "west": {"uv": [9, 9], "uv_size": [6, 6]}}}
    ]}]},
-  {"description": {"identifier": "geometry.starstone_neon_g", "texture_width": 16, "texture_height": 16, "visible_bounds_width": 2, "visible_bounds_height": 2, "visible_bounds_offset": [0, 0.5, 0]},
+  {"description": {"identifier": "geometry.tel_starstone.neon_g", "texture_width": 16, "texture_height": 16, "visible_bounds_width": 2, "visible_bounds_height": 2, "visible_bounds_offset": [0, 0.5, 0]},
    "bones": [{"name": "glyph", "pivot": [0, 0, 0], "cubes": [
         {"origin": [-3, 0, -7], "size": [6, 1.5, 1], "uv": {"up": {"uv": [1, 1], "uv_size": [2, 2]}, "north": {"uv": [9, 9], "uv_size": [6, 6]}, "south": {"uv": [9, 9], "uv_size": [6, 6]}, "east": {"uv": [9, 9], "uv_size": [6, 6]}, "west": {"uv": [9, 9], "uv_size": [6, 6]}}},
         {"origin": [3, 0, -6], "size": [1, 1.5, 1], "uv": {"up": {"uv": [1, 1], "uv_size": [2, 2]}, "north": {"uv": [9, 9], "uv_size": [6, 6]}, "south": {"uv": [9, 9], "uv_size": [6, 6]}, "east": {"uv": [9, 9], "uv_size": [6, 6]}, "west": {"uv": [9, 9], "uv_size": [6, 6]}}},
@@ -128,7 +128,7 @@
         {"origin": [-5, 0, 5], "size": [2, 1.5, 1], "uv": {"up": {"uv": [1, 5], "uv_size": [2, 2]}, "north": {"uv": [9, 9], "uv_size": [6, 6]}, "south": {"uv": [9, 9], "uv_size": [6, 6]}, "east": {"uv": [9, 9], "uv_size": [6, 6]}, "west": {"uv": [9, 9], "uv_size": [6, 6]}}},
         {"origin": [-5, 0, 6], "size": [8, 1.5, 1], "uv": {"up": {"uv": [1, 5], "uv_size": [2, 2]}, "north": {"uv": [9, 9], "uv_size": [6, 6]}, "south": {"uv": [9, 9], "uv_size": [6, 6]}, "east": {"uv": [9, 9], "uv_size": [6, 6]}, "west": {"uv": [9, 9], "uv_size": [6, 6]}}}
    ]}]},
-  {"description": {"identifier": "geometry.starstone_neon_h", "texture_width": 16, "texture_height": 16, "visible_bounds_width": 2, "visible_bounds_height": 2, "visible_bounds_offset": [0, 0.5, 0]},
+  {"description": {"identifier": "geometry.tel_starstone.neon_h", "texture_width": 16, "texture_height": 16, "visible_bounds_width": 2, "visible_bounds_height": 2, "visible_bounds_offset": [0, 0.5, 0]},
    "bones": [{"name": "glyph", "pivot": [0, 0, 0], "cubes": [
         {"origin": [3, 0, -7], "size": [2, 1.5, 1], "uv": {"up": {"uv": [1, 1], "uv_size": [2, 2]}, "north": {"uv": [9, 9], "uv_size": [6, 6]}, "south": {"uv": [9, 9], "uv_size": [6, 6]}, "east": {"uv": [9, 9], "uv_size": [6, 6]}, "west": {"uv": [9, 9], "uv_size": [6, 6]}}},
         {"origin": [-5, 0, -7], "size": [2, 1.5, 1], "uv": {"up": {"uv": [1, 1], "uv_size": [2, 2]}, "north": {"uv": [9, 9], "uv_size": [6, 6]}, "south": {"uv": [9, 9], "uv_size": [6, 6]}, "east": {"uv": [9, 9], "uv_size": [6, 6]}, "west": {"uv": [9, 9], "uv_size": [6, 6]}}},
@@ -141,7 +141,7 @@
         {"origin": [-4, 0, -1], "size": [1, 1.5, 3], "uv": {"up": {"uv": [1, 5], "uv_size": [2, 2]}, "north": {"uv": [9, 9], "uv_size": [6, 6]}, "south": {"uv": [9, 9], "uv_size": [6, 6]}, "east": {"uv": [9, 9], "uv_size": [6, 6]}, "west": {"uv": [9, 9], "uv_size": [6, 6]}}},
         {"origin": [-5, 0, -6], "size": [1, 1.5, 13], "uv": {"up": {"uv": [1, 5], "uv_size": [2, 2]}, "north": {"uv": [9, 9], "uv_size": [6, 6]}, "south": {"uv": [9, 9], "uv_size": [6, 6]}, "east": {"uv": [9, 9], "uv_size": [6, 6]}, "west": {"uv": [9, 9], "uv_size": [6, 6]}}}
    ]}]},
-  {"description": {"identifier": "geometry.starstone_neon_i", "texture_width": 16, "texture_height": 16, "visible_bounds_width": 2, "visible_bounds_height": 2, "visible_bounds_offset": [0, 0.5, 0]},
+  {"description": {"identifier": "geometry.tel_starstone.neon_i", "texture_width": 16, "texture_height": 16, "visible_bounds_width": 2, "visible_bounds_height": 2, "visible_bounds_offset": [0, 0.5, 0]},
    "bones": [{"name": "glyph", "pivot": [0, 0, 0], "cubes": [
         {"origin": [-3, 0, -7], "size": [6, 1.5, 1], "uv": {"up": {"uv": [1, 1], "uv_size": [2, 2]}, "north": {"uv": [9, 9], "uv_size": [6, 6]}, "south": {"uv": [9, 9], "uv_size": [6, 6]}, "east": {"uv": [9, 9], "uv_size": [6, 6]}, "west": {"uv": [9, 9], "uv_size": [6, 6]}}},
         {"origin": [2, 0, -6], "size": [1, 1.5, 1], "uv": {"up": {"uv": [1, 1], "uv_size": [2, 2]}, "north": {"uv": [9, 9], "uv_size": [6, 6]}, "south": {"uv": [9, 9], "uv_size": [6, 6]}, "east": {"uv": [9, 9], "uv_size": [6, 6]}, "west": {"uv": [9, 9], "uv_size": [6, 6]}}},
@@ -155,7 +155,7 @@
         {"origin": [-1, 0, 5], "size": [2, 1.5, 1], "uv": {"up": {"uv": [1, 5], "uv_size": [2, 2]}, "north": {"uv": [9, 9], "uv_size": [6, 6]}, "south": {"uv": [9, 9], "uv_size": [6, 6]}, "east": {"uv": [9, 9], "uv_size": [6, 6]}, "west": {"uv": [9, 9], "uv_size": [6, 6]}}},
         {"origin": [-3, 0, 6], "size": [5, 1.5, 1], "uv": {"up": {"uv": [1, 5], "uv_size": [2, 2]}, "north": {"uv": [9, 9], "uv_size": [6, 6]}, "south": {"uv": [9, 9], "uv_size": [6, 6]}, "east": {"uv": [9, 9], "uv_size": [6, 6]}, "west": {"uv": [9, 9], "uv_size": [6, 6]}}}
    ]}]},
-  {"description": {"identifier": "geometry.starstone_neon_j", "texture_width": 16, "texture_height": 16, "visible_bounds_width": 2, "visible_bounds_height": 2, "visible_bounds_offset": [0, 0.5, 0]},
+  {"description": {"identifier": "geometry.tel_starstone.neon_j", "texture_width": 16, "texture_height": 16, "visible_bounds_width": 2, "visible_bounds_height": 2, "visible_bounds_offset": [0, 0.5, 0]},
    "bones": [{"name": "glyph", "pivot": [0, 0, 0], "cubes": [
         {"origin": [-5, 0, -7], "size": [6, 1.5, 1], "uv": {"up": {"uv": [1, 1], "uv_size": [2, 2]}, "north": {"uv": [9, 9], "uv_size": [6, 6]}, "south": {"uv": [9, 9], "uv_size": [6, 6]}, "east": {"uv": [9, 9], "uv_size": [6, 6]}, "west": {"uv": [9, 9], "uv_size": [6, 6]}}},
         {"origin": [0, 0, -6], "size": [1, 1.5, 1], "uv": {"up": {"uv": [1, 1], "uv_size": [2, 2]}, "north": {"uv": [9, 9], "uv_size": [6, 6]}, "south": {"uv": [9, 9], "uv_size": [6, 6]}, "east": {"uv": [9, 9], "uv_size": [6, 6]}, "west": {"uv": [9, 9], "uv_size": [6, 6]}}},
@@ -174,7 +174,7 @@
         {"origin": [-2, 0, 5], "size": [2, 1.5, 1], "uv": {"up": {"uv": [1, 5], "uv_size": [2, 2]}, "north": {"uv": [9, 9], "uv_size": [6, 6]}, "south": {"uv": [9, 9], "uv_size": [6, 6]}, "east": {"uv": [9, 9], "uv_size": [6, 6]}, "west": {"uv": [9, 9], "uv_size": [6, 6]}}},
         {"origin": [-1, 0, 6], "size": [4, 1.5, 1], "uv": {"up": {"uv": [1, 5], "uv_size": [2, 2]}, "north": {"uv": [9, 9], "uv_size": [6, 6]}, "south": {"uv": [9, 9], "uv_size": [6, 6]}, "east": {"uv": [9, 9], "uv_size": [6, 6]}, "west": {"uv": [9, 9], "uv_size": [6, 6]}}}
    ]}]},
-  {"description": {"identifier": "geometry.starstone_neon_k", "texture_width": 16, "texture_height": 16, "visible_bounds_width": 2, "visible_bounds_height": 2, "visible_bounds_offset": [0, 0.5, 0]},
+  {"description": {"identifier": "geometry.tel_starstone.neon_k", "texture_width": 16, "texture_height": 16, "visible_bounds_width": 2, "visible_bounds_height": 2, "visible_bounds_offset": [0, 0.5, 0]},
    "bones": [{"name": "glyph", "pivot": [0, 0, 0], "cubes": [
         {"origin": [3, 0, -7], "size": [2, 1.5, 1], "uv": {"up": {"uv": [1, 1], "uv_size": [2, 2]}, "north": {"uv": [9, 9], "uv_size": [6, 6]}, "south": {"uv": [9, 9], "uv_size": [6, 6]}, "east": {"uv": [9, 9], "uv_size": [6, 6]}, "west": {"uv": [9, 9], "uv_size": [6, 6]}}},
         {"origin": [-5, 0, -7], "size": [2, 1.5, 1], "uv": {"up": {"uv": [1, 1], "uv_size": [2, 2]}, "north": {"uv": [9, 9], "uv_size": [6, 6]}, "south": {"uv": [9, 9], "uv_size": [6, 6]}, "east": {"uv": [9, 9], "uv_size": [6, 6]}, "west": {"uv": [9, 9], "uv_size": [6, 6]}}},
@@ -206,7 +206,7 @@
         {"origin": [-4, 0, 5], "size": [2, 1.5, 1], "uv": {"up": {"uv": [1, 5], "uv_size": [2, 2]}, "north": {"uv": [9, 9], "uv_size": [6, 6]}, "south": {"uv": [9, 9], "uv_size": [6, 6]}, "east": {"uv": [9, 9], "uv_size": [6, 6]}, "west": {"uv": [9, 9], "uv_size": [6, 6]}}},
         {"origin": [-5, 0, 6], "size": [2, 1.5, 1], "uv": {"up": {"uv": [1, 5], "uv_size": [2, 2]}, "north": {"uv": [9, 9], "uv_size": [6, 6]}, "south": {"uv": [9, 9], "uv_size": [6, 6]}, "east": {"uv": [9, 9], "uv_size": [6, 6]}, "west": {"uv": [9, 9], "uv_size": [6, 6]}}}
    ]}]},
-  {"description": {"identifier": "geometry.starstone_neon_l", "texture_width": 16, "texture_height": 16, "visible_bounds_width": 2, "visible_bounds_height": 2, "visible_bounds_offset": [0, 0.5, 0]},
+  {"description": {"identifier": "geometry.tel_starstone.neon_l", "texture_width": 16, "texture_height": 16, "visible_bounds_width": 2, "visible_bounds_height": 2, "visible_bounds_offset": [0, 0.5, 0]},
    "bones": [{"name": "glyph", "pivot": [0, 0, 0], "cubes": [
         {"origin": [3, 0, -7], "size": [2, 1.5, 1], "uv": {"up": {"uv": [1, 1], "uv_size": [2, 2]}, "north": {"uv": [9, 9], "uv_size": [6, 6]}, "south": {"uv": [9, 9], "uv_size": [6, 6]}, "east": {"uv": [9, 9], "uv_size": [6, 6]}, "west": {"uv": [9, 9], "uv_size": [6, 6]}}},
         {"origin": [4, 0, -6], "size": [1, 1.5, 13], "uv": {"up": {"uv": [1, 1], "uv_size": [2, 2]}, "north": {"uv": [9, 9], "uv_size": [6, 6]}, "south": {"uv": [9, 9], "uv_size": [6, 6]}, "east": {"uv": [9, 9], "uv_size": [6, 6]}, "west": {"uv": [9, 9], "uv_size": [6, 6]}}},
@@ -214,7 +214,7 @@
         {"origin": [3, 0, -6], "size": [1, 1.5, 12], "uv": {"up": {"uv": [1, 5], "uv_size": [2, 2]}, "north": {"uv": [9, 9], "uv_size": [6, 6]}, "south": {"uv": [9, 9], "uv_size": [6, 6]}, "east": {"uv": [9, 9], "uv_size": [6, 6]}, "west": {"uv": [9, 9], "uv_size": [6, 6]}}},
         {"origin": [-5, 0, 6], "size": [9, 1.5, 1], "uv": {"up": {"uv": [1, 5], "uv_size": [2, 2]}, "north": {"uv": [9, 9], "uv_size": [6, 6]}, "south": {"uv": [9, 9], "uv_size": [6, 6]}, "east": {"uv": [9, 9], "uv_size": [6, 6]}, "west": {"uv": [9, 9], "uv_size": [6, 6]}}}
    ]}]},
-  {"description": {"identifier": "geometry.starstone_neon_m", "texture_width": 16, "texture_height": 16, "visible_bounds_width": 2, "visible_bounds_height": 2, "visible_bounds_offset": [0, 0.5, 0]},
+  {"description": {"identifier": "geometry.tel_starstone.neon_m", "texture_width": 16, "texture_height": 16, "visible_bounds_width": 2, "visible_bounds_height": 2, "visible_bounds_offset": [0, 0.5, 0]},
    "bones": [{"name": "glyph", "pivot": [0, 0, 0], "cubes": [
         {"origin": [3, 0, -7], "size": [2, 1.5, 1], "uv": {"up": {"uv": [1, 1], "uv_size": [2, 2]}, "north": {"uv": [9, 9], "uv_size": [6, 6]}, "south": {"uv": [9, 9], "uv_size": [6, 6]}, "east": {"uv": [9, 9], "uv_size": [6, 6]}, "west": {"uv": [9, 9], "uv_size": [6, 6]}}},
         {"origin": [-5, 0, -7], "size": [2, 1.5, 1], "uv": {"up": {"uv": [1, 1], "uv_size": [2, 2]}, "north": {"uv": [9, 9], "uv_size": [6, 6]}, "south": {"uv": [9, 9], "uv_size": [6, 6]}, "east": {"uv": [9, 9], "uv_size": [6, 6]}, "west": {"uv": [9, 9], "uv_size": [6, 6]}}},
@@ -236,7 +236,7 @@
         {"origin": [-4, 0, -5], "size": [1, 1.5, 3], "uv": {"up": {"uv": [1, 5], "uv_size": [2, 2]}, "north": {"uv": [9, 9], "uv_size": [6, 6]}, "south": {"uv": [9, 9], "uv_size": [6, 6]}, "east": {"uv": [9, 9], "uv_size": [6, 6]}, "west": {"uv": [9, 9], "uv_size": [6, 6]}}},
         {"origin": [-5, 0, -6], "size": [1, 1.5, 13], "uv": {"up": {"uv": [1, 5], "uv_size": [2, 2]}, "north": {"uv": [9, 9], "uv_size": [6, 6]}, "south": {"uv": [9, 9], "uv_size": [6, 6]}, "east": {"uv": [9, 9], "uv_size": [6, 6]}, "west": {"uv": [9, 9], "uv_size": [6, 6]}}}
    ]}]},
-  {"description": {"identifier": "geometry.starstone_neon_n", "texture_width": 16, "texture_height": 16, "visible_bounds_width": 2, "visible_bounds_height": 2, "visible_bounds_offset": [0, 0.5, 0]},
+  {"description": {"identifier": "geometry.tel_starstone.neon_n", "texture_width": 16, "texture_height": 16, "visible_bounds_width": 2, "visible_bounds_height": 2, "visible_bounds_offset": [0, 0.5, 0]},
    "bones": [{"name": "glyph", "pivot": [0, 0, 0], "cubes": [
         {"origin": [3, 0, -7], "size": [2, 1.5, 1], "uv": {"up": {"uv": [1, 1], "uv_size": [2, 2]}, "north": {"uv": [9, 9], "uv_size": [6, 6]}, "south": {"uv": [9, 9], "uv_size": [6, 6]}, "east": {"uv": [9, 9], "uv_size": [6, 6]}, "west": {"uv": [9, 9], "uv_size": [6, 6]}}},
         {"origin": [-5, 0, -7], "size": [2, 1.5, 1], "uv": {"up": {"uv": [1, 1], "uv_size": [2, 2]}, "north": {"uv": [9, 9], "uv_size": [6, 6]}, "south": {"uv": [9, 9], "uv_size": [6, 6]}, "east": {"uv": [9, 9], "uv_size": [6, 6]}, "west": {"uv": [9, 9], "uv_size": [6, 6]}}},
@@ -258,7 +258,7 @@
         {"origin": [-4, 0, 1], "size": [1, 1.5, 3], "uv": {"up": {"uv": [1, 5], "uv_size": [2, 2]}, "north": {"uv": [9, 9], "uv_size": [6, 6]}, "south": {"uv": [9, 9], "uv_size": [6, 6]}, "east": {"uv": [9, 9], "uv_size": [6, 6]}, "west": {"uv": [9, 9], "uv_size": [6, 6]}}},
         {"origin": [-5, 0, -6], "size": [1, 1.5, 13], "uv": {"up": {"uv": [1, 5], "uv_size": [2, 2]}, "north": {"uv": [9, 9], "uv_size": [6, 6]}, "south": {"uv": [9, 9], "uv_size": [6, 6]}, "east": {"uv": [9, 9], "uv_size": [6, 6]}, "west": {"uv": [9, 9], "uv_size": [6, 6]}}}
    ]}]},
-  {"description": {"identifier": "geometry.starstone_neon_o", "texture_width": 16, "texture_height": 16, "visible_bounds_width": 2, "visible_bounds_height": 2, "visible_bounds_offset": [0, 0.5, 0]},
+  {"description": {"identifier": "geometry.tel_starstone.neon_o", "texture_width": 16, "texture_height": 16, "visible_bounds_width": 2, "visible_bounds_height": 2, "visible_bounds_offset": [0, 0.5, 0]},
    "bones": [{"name": "glyph", "pivot": [0, 0, 0], "cubes": [
         {"origin": [-3, 0, -7], "size": [6, 1.5, 1], "uv": {"up": {"uv": [1, 1], "uv_size": [2, 2]}, "north": {"uv": [9, 9], "uv_size": [6, 6]}, "south": {"uv": [9, 9], "uv_size": [6, 6]}, "east": {"uv": [9, 9], "uv_size": [6, 6]}, "west": {"uv": [9, 9], "uv_size": [6, 6]}}},
         {"origin": [3, 0, -6], "size": [1, 1.5, 1], "uv": {"up": {"uv": [1, 1], "uv_size": [2, 2]}, "north": {"uv": [9, 9], "uv_size": [6, 6]}, "south": {"uv": [9, 9], "uv_size": [6, 6]}, "east": {"uv": [9, 9], "uv_size": [6, 6]}, "west": {"uv": [9, 9], "uv_size": [6, 6]}}},
@@ -280,7 +280,7 @@
         {"origin": [-4, 0, 5], "size": [2, 1.5, 1], "uv": {"up": {"uv": [1, 5], "uv_size": [2, 2]}, "north": {"uv": [9, 9], "uv_size": [6, 6]}, "south": {"uv": [9, 9], "uv_size": [6, 6]}, "east": {"uv": [9, 9], "uv_size": [6, 6]}, "west": {"uv": [9, 9], "uv_size": [6, 6]}}},
         {"origin": [-3, 0, 6], "size": [6, 1.5, 1], "uv": {"up": {"uv": [1, 5], "uv_size": [2, 2]}, "north": {"uv": [9, 9], "uv_size": [6, 6]}, "south": {"uv": [9, 9], "uv_size": [6, 6]}, "east": {"uv": [9, 9], "uv_size": [6, 6]}, "west": {"uv": [9, 9], "uv_size": [6, 6]}}}
    ]}]},
-  {"description": {"identifier": "geometry.starstone_neon_p", "texture_width": 16, "texture_height": 16, "visible_bounds_width": 2, "visible_bounds_height": 2, "visible_bounds_offset": [0, 0.5, 0]},
+  {"description": {"identifier": "geometry.tel_starstone.neon_p", "texture_width": 16, "texture_height": 16, "visible_bounds_width": 2, "visible_bounds_height": 2, "visible_bounds_offset": [0, 0.5, 0]},
    "bones": [{"name": "glyph", "pivot": [0, 0, 0], "cubes": [
         {"origin": [-3, 0, -7], "size": [8, 1.5, 1], "uv": {"up": {"uv": [1, 1], "uv_size": [2, 2]}, "north": {"uv": [9, 9], "uv_size": [6, 6]}, "south": {"uv": [9, 9], "uv_size": [6, 6]}, "east": {"uv": [9, 9], "uv_size": [6, 6]}, "west": {"uv": [9, 9], "uv_size": [6, 6]}}},
         {"origin": [4, 0, -6], "size": [1, 1.5, 13], "uv": {"up": {"uv": [1, 1], "uv_size": [2, 2]}, "north": {"uv": [9, 9], "uv_size": [6, 6]}, "south": {"uv": [9, 9], "uv_size": [6, 6]}, "east": {"uv": [9, 9], "uv_size": [6, 6]}, "west": {"uv": [9, 9], "uv_size": [6, 6]}}},
@@ -298,7 +298,7 @@
         {"origin": [-4, 0, -2], "size": [1, 1.5, 2], "uv": {"up": {"uv": [1, 5], "uv_size": [2, 2]}, "north": {"uv": [9, 9], "uv_size": [6, 6]}, "south": {"uv": [9, 9], "uv_size": [6, 6]}, "east": {"uv": [9, 9], "uv_size": [6, 6]}, "west": {"uv": [9, 9], "uv_size": [6, 6]}}},
         {"origin": [-5, 0, -4], "size": [1, 1.5, 3], "uv": {"up": {"uv": [1, 5], "uv_size": [2, 2]}, "north": {"uv": [9, 9], "uv_size": [6, 6]}, "south": {"uv": [9, 9], "uv_size": [6, 6]}, "east": {"uv": [9, 9], "uv_size": [6, 6]}, "west": {"uv": [9, 9], "uv_size": [6, 6]}}}
    ]}]},
-  {"description": {"identifier": "geometry.starstone_neon_q", "texture_width": 16, "texture_height": 16, "visible_bounds_width": 2, "visible_bounds_height": 2, "visible_bounds_offset": [0, 0.5, 0]},
+  {"description": {"identifier": "geometry.tel_starstone.neon_q", "texture_width": 16, "texture_height": 16, "visible_bounds_width": 2, "visible_bounds_height": 2, "visible_bounds_offset": [0, 0.5, 0]},
    "bones": [{"name": "glyph", "pivot": [0, 0, 0], "cubes": [
         {"origin": [-3, 0, -7], "size": [6, 1.5, 1], "uv": {"up": {"uv": [1, 1], "uv_size": [2, 2]}, "north": {"uv": [9, 9], "uv_size": [6, 6]}, "south": {"uv": [9, 9], "uv_size": [6, 6]}, "east": {"uv": [9, 9], "uv_size": [6, 6]}, "west": {"uv": [9, 9], "uv_size": [6, 6]}}},
         {"origin": [3, 0, -6], "size": [1, 1.5, 1], "uv": {"up": {"uv": [1, 1], "uv_size": [2, 2]}, "north": {"uv": [9, 9], "uv_size": [6, 6]}, "south": {"uv": [9, 9], "uv_size": [6, 6]}, "east": {"uv": [9, 9], "uv_size": [6, 6]}, "west": {"uv": [9, 9], "uv_size": [6, 6]}}},
@@ -328,7 +328,7 @@
         {"origin": [-5, 0, -4], "size": [1, 1.5, 7], "uv": {"up": {"uv": [1, 5], "uv_size": [2, 2]}, "north": {"uv": [9, 9], "uv_size": [6, 6]}, "south": {"uv": [9, 9], "uv_size": [6, 6]}, "east": {"uv": [9, 9], "uv_size": [6, 6]}, "west": {"uv": [9, 9], "uv_size": [6, 6]}}},
         {"origin": [-5, 0, 6], "size": [1, 1.5, 1], "uv": {"up": {"uv": [1, 5], "uv_size": [2, 2]}, "north": {"uv": [9, 9], "uv_size": [6, 6]}, "south": {"uv": [9, 9], "uv_size": [6, 6]}, "east": {"uv": [9, 9], "uv_size": [6, 6]}, "west": {"uv": [9, 9], "uv_size": [6, 6]}}}
    ]}]},
-  {"description": {"identifier": "geometry.starstone_neon_r", "texture_width": 16, "texture_height": 16, "visible_bounds_width": 2, "visible_bounds_height": 2, "visible_bounds_offset": [0, 0.5, 0]},
+  {"description": {"identifier": "geometry.tel_starstone.neon_r", "texture_width": 16, "texture_height": 16, "visible_bounds_width": 2, "visible_bounds_height": 2, "visible_bounds_offset": [0, 0.5, 0]},
    "bones": [{"name": "glyph", "pivot": [0, 0, 0], "cubes": [
         {"origin": [-3, 0, -7], "size": [8, 1.5, 1], "uv": {"up": {"uv": [1, 1], "uv_size": [2, 2]}, "north": {"uv": [9, 9], "uv_size": [6, 6]}, "south": {"uv": [9, 9], "uv_size": [6, 6]}, "east": {"uv": [9, 9], "uv_size": [6, 6]}, "west": {"uv": [9, 9], "uv_size": [6, 6]}}},
         {"origin": [4, 0, -6], "size": [1, 1.5, 13], "uv": {"up": {"uv": [1, 1], "uv_size": [2, 2]}, "north": {"uv": [9, 9], "uv_size": [6, 6]}, "south": {"uv": [9, 9], "uv_size": [6, 6]}, "east": {"uv": [9, 9], "uv_size": [6, 6]}, "west": {"uv": [9, 9], "uv_size": [6, 6]}}},
@@ -358,7 +358,7 @@
         {"origin": [-4, 0, 5], "size": [2, 1.5, 1], "uv": {"up": {"uv": [1, 5], "uv_size": [2, 2]}, "north": {"uv": [9, 9], "uv_size": [6, 6]}, "south": {"uv": [9, 9], "uv_size": [6, 6]}, "east": {"uv": [9, 9], "uv_size": [6, 6]}, "west": {"uv": [9, 9], "uv_size": [6, 6]}}},
         {"origin": [-5, 0, 6], "size": [2, 1.5, 1], "uv": {"up": {"uv": [1, 5], "uv_size": [2, 2]}, "north": {"uv": [9, 9], "uv_size": [6, 6]}, "south": {"uv": [9, 9], "uv_size": [6, 6]}, "east": {"uv": [9, 9], "uv_size": [6, 6]}, "west": {"uv": [9, 9], "uv_size": [6, 6]}}}
    ]}]},
-  {"description": {"identifier": "geometry.starstone_neon_s", "texture_width": 16, "texture_height": 16, "visible_bounds_width": 2, "visible_bounds_height": 2, "visible_bounds_offset": [0, 0.5, 0]},
+  {"description": {"identifier": "geometry.tel_starstone.neon_s", "texture_width": 16, "texture_height": 16, "visible_bounds_width": 2, "visible_bounds_height": 2, "visible_bounds_offset": [0, 0.5, 0]},
    "bones": [{"name": "glyph", "pivot": [0, 0, 0], "cubes": [
         {"origin": [-5, 0, -7], "size": [8, 1.5, 1], "uv": {"up": {"uv": [1, 1], "uv_size": [2, 2]}, "north": {"uv": [9, 9], "uv_size": [6, 6]}, "south": {"uv": [9, 9], "uv_size": [6, 6]}, "east": {"uv": [9, 9], "uv_size": [6, 6]}, "west": {"uv": [9, 9], "uv_size": [6, 6]}}},
         {"origin": [3, 0, -6], "size": [1, 1.5, 1], "uv": {"up": {"uv": [1, 1], "uv_size": [2, 2]}, "north": {"uv": [9, 9], "uv_size": [6, 6]}, "south": {"uv": [9, 9], "uv_size": [6, 6]}, "east": {"uv": [9, 9], "uv_size": [6, 6]}, "west": {"uv": [9, 9], "uv_size": [6, 6]}}},
@@ -383,7 +383,7 @@
         {"origin": [-4, 0, 5], "size": [2, 1.5, 1], "uv": {"up": {"uv": [1, 5], "uv_size": [2, 2]}, "north": {"uv": [9, 9], "uv_size": [6, 6]}, "south": {"uv": [9, 9], "uv_size": [6, 6]}, "east": {"uv": [9, 9], "uv_size": [6, 6]}, "west": {"uv": [9, 9], "uv_size": [6, 6]}}},
         {"origin": [-3, 0, 6], "size": [7, 1.5, 1], "uv": {"up": {"uv": [1, 5], "uv_size": [2, 2]}, "north": {"uv": [9, 9], "uv_size": [6, 6]}, "south": {"uv": [9, 9], "uv_size": [6, 6]}, "east": {"uv": [9, 9], "uv_size": [6, 6]}, "west": {"uv": [9, 9], "uv_size": [6, 6]}}}
    ]}]},
-  {"description": {"identifier": "geometry.starstone_neon_t", "texture_width": 16, "texture_height": 16, "visible_bounds_width": 2, "visible_bounds_height": 2, "visible_bounds_offset": [0, 0.5, 0]},
+  {"description": {"identifier": "geometry.tel_starstone.neon_t", "texture_width": 16, "texture_height": 16, "visible_bounds_width": 2, "visible_bounds_height": 2, "visible_bounds_offset": [0, 0.5, 0]},
    "bones": [{"name": "glyph", "pivot": [0, 0, 0], "cubes": [
         {"origin": [-5, 0, -7], "size": [10, 1.5, 1], "uv": {"up": {"uv": [1, 1], "uv_size": [2, 2]}, "north": {"uv": [9, 9], "uv_size": [6, 6]}, "south": {"uv": [9, 9], "uv_size": [6, 6]}, "east": {"uv": [9, 9], "uv_size": [6, 6]}, "west": {"uv": [9, 9], "uv_size": [6, 6]}}},
         {"origin": [4, 0, -6], "size": [1, 1.5, 1], "uv": {"up": {"uv": [1, 1], "uv_size": [2, 2]}, "north": {"uv": [9, 9], "uv_size": [6, 6]}, "south": {"uv": [9, 9], "uv_size": [6, 6]}, "east": {"uv": [9, 9], "uv_size": [6, 6]}, "west": {"uv": [9, 9], "uv_size": [6, 6]}}},
@@ -392,7 +392,7 @@
         {"origin": [-1, 0, -5], "size": [2, 1.5, 1], "uv": {"up": {"uv": [1, 5], "uv_size": [2, 2]}, "north": {"uv": [9, 9], "uv_size": [6, 6]}, "south": {"uv": [9, 9], "uv_size": [6, 6]}, "east": {"uv": [9, 9], "uv_size": [6, 6]}, "west": {"uv": [9, 9], "uv_size": [6, 6]}}},
         {"origin": [-1, 0, -4], "size": [1, 1.5, 11], "uv": {"up": {"uv": [1, 5], "uv_size": [2, 2]}, "north": {"uv": [9, 9], "uv_size": [6, 6]}, "south": {"uv": [9, 9], "uv_size": [6, 6]}, "east": {"uv": [9, 9], "uv_size": [6, 6]}, "west": {"uv": [9, 9], "uv_size": [6, 6]}}}
    ]}]},
-  {"description": {"identifier": "geometry.starstone_neon_u", "texture_width": 16, "texture_height": 16, "visible_bounds_width": 2, "visible_bounds_height": 2, "visible_bounds_offset": [0, 0.5, 0]},
+  {"description": {"identifier": "geometry.tel_starstone.neon_u", "texture_width": 16, "texture_height": 16, "visible_bounds_width": 2, "visible_bounds_height": 2, "visible_bounds_offset": [0, 0.5, 0]},
    "bones": [{"name": "glyph", "pivot": [0, 0, 0], "cubes": [
         {"origin": [3, 0, -7], "size": [2, 1.5, 1], "uv": {"up": {"uv": [1, 1], "uv_size": [2, 2]}, "north": {"uv": [9, 9], "uv_size": [6, 6]}, "south": {"uv": [9, 9], "uv_size": [6, 6]}, "east": {"uv": [9, 9], "uv_size": [6, 6]}, "west": {"uv": [9, 9], "uv_size": [6, 6]}}},
         {"origin": [-5, 0, -7], "size": [2, 1.5, 1], "uv": {"up": {"uv": [1, 1], "uv_size": [2, 2]}, "north": {"uv": [9, 9], "uv_size": [6, 6]}, "south": {"uv": [9, 9], "uv_size": [6, 6]}, "east": {"uv": [9, 9], "uv_size": [6, 6]}, "west": {"uv": [9, 9], "uv_size": [6, 6]}}},
@@ -408,7 +408,7 @@
         {"origin": [-4, 0, 5], "size": [2, 1.5, 1], "uv": {"up": {"uv": [1, 5], "uv_size": [2, 2]}, "north": {"uv": [9, 9], "uv_size": [6, 6]}, "south": {"uv": [9, 9], "uv_size": [6, 6]}, "east": {"uv": [9, 9], "uv_size": [6, 6]}, "west": {"uv": [9, 9], "uv_size": [6, 6]}}},
         {"origin": [-3, 0, 6], "size": [6, 1.5, 1], "uv": {"up": {"uv": [1, 5], "uv_size": [2, 2]}, "north": {"uv": [9, 9], "uv_size": [6, 6]}, "south": {"uv": [9, 9], "uv_size": [6, 6]}, "east": {"uv": [9, 9], "uv_size": [6, 6]}, "west": {"uv": [9, 9], "uv_size": [6, 6]}}}
    ]}]},
-  {"description": {"identifier": "geometry.starstone_neon_v", "texture_width": 16, "texture_height": 16, "visible_bounds_width": 2, "visible_bounds_height": 2, "visible_bounds_offset": [0, 0.5, 0]},
+  {"description": {"identifier": "geometry.tel_starstone.neon_v", "texture_width": 16, "texture_height": 16, "visible_bounds_width": 2, "visible_bounds_height": 2, "visible_bounds_offset": [0, 0.5, 0]},
    "bones": [{"name": "glyph", "pivot": [0, 0, 0], "cubes": [
         {"origin": [3, 0, -7], "size": [2, 1.5, 1], "uv": {"up": {"uv": [1, 1], "uv_size": [2, 2]}, "north": {"uv": [9, 9], "uv_size": [6, 6]}, "south": {"uv": [9, 9], "uv_size": [6, 6]}, "east": {"uv": [9, 9], "uv_size": [6, 6]}, "west": {"uv": [9, 9], "uv_size": [6, 6]}}},
         {"origin": [-5, 0, -7], "size": [2, 1.5, 1], "uv": {"up": {"uv": [1, 1], "uv_size": [2, 2]}, "north": {"uv": [9, 9], "uv_size": [6, 6]}, "south": {"uv": [9, 9], "uv_size": [6, 6]}, "east": {"uv": [9, 9], "uv_size": [6, 6]}, "west": {"uv": [9, 9], "uv_size": [6, 6]}}},
@@ -428,7 +428,7 @@
         {"origin": [-4, 0, 2], "size": [1, 1.5, 2], "uv": {"up": {"uv": [1, 5], "uv_size": [2, 2]}, "north": {"uv": [9, 9], "uv_size": [6, 6]}, "south": {"uv": [9, 9], "uv_size": [6, 6]}, "east": {"uv": [9, 9], "uv_size": [6, 6]}, "west": {"uv": [9, 9], "uv_size": [6, 6]}}},
         {"origin": [-5, 0, -6], "size": [1, 1.5, 9], "uv": {"up": {"uv": [1, 5], "uv_size": [2, 2]}, "north": {"uv": [9, 9], "uv_size": [6, 6]}, "south": {"uv": [9, 9], "uv_size": [6, 6]}, "east": {"uv": [9, 9], "uv_size": [6, 6]}, "west": {"uv": [9, 9], "uv_size": [6, 6]}}}
    ]}]},
-  {"description": {"identifier": "geometry.starstone_neon_w", "texture_width": 16, "texture_height": 16, "visible_bounds_width": 2, "visible_bounds_height": 2, "visible_bounds_offset": [0, 0.5, 0]},
+  {"description": {"identifier": "geometry.tel_starstone.neon_w", "texture_width": 16, "texture_height": 16, "visible_bounds_width": 2, "visible_bounds_height": 2, "visible_bounds_offset": [0, 0.5, 0]},
    "bones": [{"name": "glyph", "pivot": [0, 0, 0], "cubes": [
         {"origin": [3, 0, -7], "size": [2, 1.5, 1], "uv": {"up": {"uv": [1, 1], "uv_size": [2, 2]}, "north": {"uv": [9, 9], "uv_size": [6, 6]}, "south": {"uv": [9, 9], "uv_size": [6, 6]}, "east": {"uv": [9, 9], "uv_size": [6, 6]}, "west": {"uv": [9, 9], "uv_size": [6, 6]}}},
         {"origin": [-5, 0, -7], "size": [2, 1.5, 1], "uv": {"up": {"uv": [1, 1], "uv_size": [2, 2]}, "north": {"uv": [9, 9], "uv_size": [6, 6]}, "south": {"uv": [9, 9], "uv_size": [6, 6]}, "east": {"uv": [9, 9], "uv_size": [6, 6]}, "west": {"uv": [9, 9], "uv_size": [6, 6]}}},
@@ -446,7 +446,7 @@
         {"origin": [1, 0, 6], "size": [2, 1.5, 1], "uv": {"up": {"uv": [1, 5], "uv_size": [2, 2]}, "north": {"uv": [9, 9], "uv_size": [6, 6]}, "south": {"uv": [9, 9], "uv_size": [6, 6]}, "east": {"uv": [9, 9], "uv_size": [6, 6]}, "west": {"uv": [9, 9], "uv_size": [6, 6]}}},
         {"origin": [-3, 0, 6], "size": [1, 1.5, 1], "uv": {"up": {"uv": [1, 5], "uv_size": [2, 2]}, "north": {"uv": [9, 9], "uv_size": [6, 6]}, "south": {"uv": [9, 9], "uv_size": [6, 6]}, "east": {"uv": [9, 9], "uv_size": [6, 6]}, "west": {"uv": [9, 9], "uv_size": [6, 6]}}}
    ]}]},
-  {"description": {"identifier": "geometry.starstone_neon_x", "texture_width": 16, "texture_height": 16, "visible_bounds_width": 2, "visible_bounds_height": 2, "visible_bounds_offset": [0, 0.5, 0]},
+  {"description": {"identifier": "geometry.tel_starstone.neon_x", "texture_width": 16, "texture_height": 16, "visible_bounds_width": 2, "visible_bounds_height": 2, "visible_bounds_offset": [0, 0.5, 0]},
    "bones": [{"name": "glyph", "pivot": [0, 0, 0], "cubes": [
         {"origin": [3, 0, -7], "size": [2, 1.5, 1], "uv": {"up": {"uv": [1, 1], "uv_size": [2, 2]}, "north": {"uv": [9, 9], "uv_size": [6, 6]}, "south": {"uv": [9, 9], "uv_size": [6, 6]}, "east": {"uv": [9, 9], "uv_size": [6, 6]}, "west": {"uv": [9, 9], "uv_size": [6, 6]}}},
         {"origin": [-5, 0, -7], "size": [2, 1.5, 1], "uv": {"up": {"uv": [1, 1], "uv_size": [2, 2]}, "north": {"uv": [9, 9], "uv_size": [6, 6]}, "south": {"uv": [9, 9], "uv_size": [6, 6]}, "east": {"uv": [9, 9], "uv_size": [6, 6]}, "west": {"uv": [9, 9], "uv_size": [6, 6]}}},
@@ -481,7 +481,7 @@
         {"origin": [-5, 0, -6], "size": [1, 1.5, 3], "uv": {"up": {"uv": [1, 5], "uv_size": [2, 2]}, "north": {"uv": [9, 9], "uv_size": [6, 6]}, "south": {"uv": [9, 9], "uv_size": [6, 6]}, "east": {"uv": [9, 9], "uv_size": [6, 6]}, "west": {"uv": [9, 9], "uv_size": [6, 6]}}},
         {"origin": [-5, 0, 4], "size": [1, 1.5, 3], "uv": {"up": {"uv": [1, 5], "uv_size": [2, 2]}, "north": {"uv": [9, 9], "uv_size": [6, 6]}, "south": {"uv": [9, 9], "uv_size": [6, 6]}, "east": {"uv": [9, 9], "uv_size": [6, 6]}, "west": {"uv": [9, 9], "uv_size": [6, 6]}}}
    ]}]},
-  {"description": {"identifier": "geometry.starstone_neon_y", "texture_width": 16, "texture_height": 16, "visible_bounds_width": 2, "visible_bounds_height": 2, "visible_bounds_offset": [0, 0.5, 0]},
+  {"description": {"identifier": "geometry.tel_starstone.neon_y", "texture_width": 16, "texture_height": 16, "visible_bounds_width": 2, "visible_bounds_height": 2, "visible_bounds_offset": [0, 0.5, 0]},
    "bones": [{"name": "glyph", "pivot": [0, 0, 0], "cubes": [
         {"origin": [3, 0, -7], "size": [2, 1.5, 1], "uv": {"up": {"uv": [1, 1], "uv_size": [2, 2]}, "north": {"uv": [9, 9], "uv_size": [6, 6]}, "south": {"uv": [9, 9], "uv_size": [6, 6]}, "east": {"uv": [9, 9], "uv_size": [6, 6]}, "west": {"uv": [9, 9], "uv_size": [6, 6]}}},
         {"origin": [-5, 0, -7], "size": [2, 1.5, 1], "uv": {"up": {"uv": [1, 1], "uv_size": [2, 2]}, "north": {"uv": [9, 9], "uv_size": [6, 6]}, "south": {"uv": [9, 9], "uv_size": [6, 6]}, "east": {"uv": [9, 9], "uv_size": [6, 6]}, "west": {"uv": [9, 9], "uv_size": [6, 6]}}},
@@ -503,7 +503,7 @@
         {"origin": [-4, 0, -4], "size": [1, 1.5, 2], "uv": {"up": {"uv": [1, 5], "uv_size": [2, 2]}, "north": {"uv": [9, 9], "uv_size": [6, 6]}, "south": {"uv": [9, 9], "uv_size": [6, 6]}, "east": {"uv": [9, 9], "uv_size": [6, 6]}, "west": {"uv": [9, 9], "uv_size": [6, 6]}}},
         {"origin": [-5, 0, -6], "size": [1, 1.5, 3], "uv": {"up": {"uv": [1, 5], "uv_size": [2, 2]}, "north": {"uv": [9, 9], "uv_size": [6, 6]}, "south": {"uv": [9, 9], "uv_size": [6, 6]}, "east": {"uv": [9, 9], "uv_size": [6, 6]}, "west": {"uv": [9, 9], "uv_size": [6, 6]}}}
    ]}]},
-  {"description": {"identifier": "geometry.starstone_neon_z", "texture_width": 16, "texture_height": 16, "visible_bounds_width": 2, "visible_bounds_height": 2, "visible_bounds_offset": [0, 0.5, 0]},
+  {"description": {"identifier": "geometry.tel_starstone.neon_z", "texture_width": 16, "texture_height": 16, "visible_bounds_width": 2, "visible_bounds_height": 2, "visible_bounds_offset": [0, 0.5, 0]},
    "bones": [{"name": "glyph", "pivot": [0, 0, 0], "cubes": [
         {"origin": [-5, 0, -7], "size": [10, 1.5, 1], "uv": {"up": {"uv": [1, 1], "uv_size": [2, 2]}, "north": {"uv": [9, 9], "uv_size": [6, 6]}, "south": {"uv": [9, 9], "uv_size": [6, 6]}, "east": {"uv": [9, 9], "uv_size": [6, 6]}, "west": {"uv": [9, 9], "uv_size": [6, 6]}}},
         {"origin": [4, 0, -6], "size": [1, 1.5, 1], "uv": {"up": {"uv": [1, 1], "uv_size": [2, 2]}, "north": {"uv": [9, 9], "uv_size": [6, 6]}, "south": {"uv": [9, 9], "uv_size": [6, 6]}, "east": {"uv": [9, 9], "uv_size": [6, 6]}, "west": {"uv": [9, 9], "uv_size": [6, 6]}}},
@@ -528,7 +528,7 @@
         {"origin": [3, 0, 4], "size": [1, 1.5, 2], "uv": {"up": {"uv": [1, 5], "uv_size": [2, 2]}, "north": {"uv": [9, 9], "uv_size": [6, 6]}, "south": {"uv": [9, 9], "uv_size": [6, 6]}, "east": {"uv": [9, 9], "uv_size": [6, 6]}, "west": {"uv": [9, 9], "uv_size": [6, 6]}}},
         {"origin": [-5, 0, 6], "size": [9, 1.5, 1], "uv": {"up": {"uv": [1, 5], "uv_size": [2, 2]}, "north": {"uv": [9, 9], "uv_size": [6, 6]}, "south": {"uv": [9, 9], "uv_size": [6, 6]}, "east": {"uv": [9, 9], "uv_size": [6, 6]}, "west": {"uv": [9, 9], "uv_size": [6, 6]}}}
    ]}]},
-  {"description": {"identifier": "geometry.starstone_neon_0", "texture_width": 16, "texture_height": 16, "visible_bounds_width": 2, "visible_bounds_height": 2, "visible_bounds_offset": [0, 0.5, 0]},
+  {"description": {"identifier": "geometry.tel_starstone.neon_0", "texture_width": 16, "texture_height": 16, "visible_bounds_width": 2, "visible_bounds_height": 2, "visible_bounds_offset": [0, 0.5, 0]},
    "bones": [{"name": "glyph", "pivot": [0, 0, 0], "cubes": [
         {"origin": [-3, 0, -7], "size": [6, 1.5, 1], "uv": {"up": {"uv": [1, 1], "uv_size": [2, 2]}, "north": {"uv": [9, 9], "uv_size": [6, 6]}, "south": {"uv": [9, 9], "uv_size": [6, 6]}, "east": {"uv": [9, 9], "uv_size": [6, 6]}, "west": {"uv": [9, 9], "uv_size": [6, 6]}}},
         {"origin": [3, 0, -6], "size": [1, 1.5, 1], "uv": {"up": {"uv": [1, 1], "uv_size": [2, 2]}, "north": {"uv": [9, 9], "uv_size": [6, 6]}, "south": {"uv": [9, 9], "uv_size": [6, 6]}, "east": {"uv": [9, 9], "uv_size": [6, 6]}, "west": {"uv": [9, 9], "uv_size": [6, 6]}}},
@@ -561,7 +561,7 @@
         {"origin": [-4, 0, 4], "size": [1, 1.5, 2], "uv": {"up": {"uv": [1, 5], "uv_size": [2, 2]}, "north": {"uv": [9, 9], "uv_size": [6, 6]}, "south": {"uv": [9, 9], "uv_size": [6, 6]}, "east": {"uv": [9, 9], "uv_size": [6, 6]}, "west": {"uv": [9, 9], "uv_size": [6, 6]}}},
         {"origin": [-5, 0, -4], "size": [1, 1.5, 9], "uv": {"up": {"uv": [1, 5], "uv_size": [2, 2]}, "north": {"uv": [9, 9], "uv_size": [6, 6]}, "south": {"uv": [9, 9], "uv_size": [6, 6]}, "east": {"uv": [9, 9], "uv_size": [6, 6]}, "west": {"uv": [9, 9], "uv_size": [6, 6]}}}
    ]}]},
-  {"description": {"identifier": "geometry.starstone_neon_1", "texture_width": 16, "texture_height": 16, "visible_bounds_width": 2, "visible_bounds_height": 2, "visible_bounds_offset": [0, 0.5, 0]},
+  {"description": {"identifier": "geometry.tel_starstone.neon_1", "texture_width": 16, "texture_height": 16, "visible_bounds_width": 2, "visible_bounds_height": 2, "visible_bounds_offset": [0, 0.5, 0]},
    "bones": [{"name": "glyph", "pivot": [0, 0, 0], "cubes": [
         {"origin": [-1, 0, -7], "size": [2, 1.5, 1], "uv": {"up": {"uv": [1, 1], "uv_size": [2, 2]}, "north": {"uv": [9, 9], "uv_size": [6, 6]}, "south": {"uv": [9, 9], "uv_size": [6, 6]}, "east": {"uv": [9, 9], "uv_size": [6, 6]}, "west": {"uv": [9, 9], "uv_size": [6, 6]}}},
         {"origin": [0, 0, -6], "size": [1, 1.5, 1], "uv": {"up": {"uv": [1, 1], "uv_size": [2, 2]}, "north": {"uv": [9, 9], "uv_size": [6, 6]}, "south": {"uv": [9, 9], "uv_size": [6, 6]}, "east": {"uv": [9, 9], "uv_size": [6, 6]}, "west": {"uv": [9, 9], "uv_size": [6, 6]}}},
@@ -578,7 +578,7 @@
         {"origin": [-1, 0, -6], "size": [1, 1.5, 13], "uv": {"up": {"uv": [1, 5], "uv_size": [2, 2]}, "north": {"uv": [9, 9], "uv_size": [6, 6]}, "south": {"uv": [9, 9], "uv_size": [6, 6]}, "east": {"uv": [9, 9], "uv_size": [6, 6]}, "west": {"uv": [9, 9], "uv_size": [6, 6]}}},
         {"origin": [-3, 0, 6], "size": [2, 1.5, 1], "uv": {"up": {"uv": [1, 5], "uv_size": [2, 2]}, "north": {"uv": [9, 9], "uv_size": [6, 6]}, "south": {"uv": [9, 9], "uv_size": [6, 6]}, "east": {"uv": [9, 9], "uv_size": [6, 6]}, "west": {"uv": [9, 9], "uv_size": [6, 6]}}}
    ]}]},
-  {"description": {"identifier": "geometry.starstone_neon_2", "texture_width": 16, "texture_height": 16, "visible_bounds_width": 2, "visible_bounds_height": 2, "visible_bounds_offset": [0, 0.5, 0]},
+  {"description": {"identifier": "geometry.tel_starstone.neon_2", "texture_width": 16, "texture_height": 16, "visible_bounds_width": 2, "visible_bounds_height": 2, "visible_bounds_offset": [0, 0.5, 0]},
    "bones": [{"name": "glyph", "pivot": [0, 0, 0], "cubes": [
         {"origin": [-3, 0, -7], "size": [6, 1.5, 1], "uv": {"up": {"uv": [1, 1], "uv_size": [2, 2]}, "north": {"uv": [9, 9], "uv_size": [6, 6]}, "south": {"uv": [9, 9], "uv_size": [6, 6]}, "east": {"uv": [9, 9], "uv_size": [6, 6]}, "west": {"uv": [9, 9], "uv_size": [6, 6]}}},
         {"origin": [3, 0, -6], "size": [1, 1.5, 1], "uv": {"up": {"uv": [1, 1], "uv_size": [2, 2]}, "north": {"uv": [9, 9], "uv_size": [6, 6]}, "south": {"uv": [9, 9], "uv_size": [6, 6]}, "east": {"uv": [9, 9], "uv_size": [6, 6]}, "west": {"uv": [9, 9], "uv_size": [6, 6]}}},
@@ -611,7 +611,7 @@
         {"origin": [1, 0, 5], "size": [2, 1.5, 1], "uv": {"up": {"uv": [1, 5], "uv_size": [2, 2]}, "north": {"uv": [9, 9], "uv_size": [6, 6]}, "south": {"uv": [9, 9], "uv_size": [6, 6]}, "east": {"uv": [9, 9], "uv_size": [6, 6]}, "west": {"uv": [9, 9], "uv_size": [6, 6]}}},
         {"origin": [-5, 0, 6], "size": [9, 1.5, 1], "uv": {"up": {"uv": [1, 5], "uv_size": [2, 2]}, "north": {"uv": [9, 9], "uv_size": [6, 6]}, "south": {"uv": [9, 9], "uv_size": [6, 6]}, "east": {"uv": [9, 9], "uv_size": [6, 6]}, "west": {"uv": [9, 9], "uv_size": [6, 6]}}}
    ]}]},
-  {"description": {"identifier": "geometry.starstone_neon_3", "texture_width": 16, "texture_height": 16, "visible_bounds_width": 2, "visible_bounds_height": 2, "visible_bounds_offset": [0, 0.5, 0]},
+  {"description": {"identifier": "geometry.tel_starstone.neon_3", "texture_width": 16, "texture_height": 16, "visible_bounds_width": 2, "visible_bounds_height": 2, "visible_bounds_offset": [0, 0.5, 0]},
    "bones": [{"name": "glyph", "pivot": [0, 0, 0], "cubes": [
         {"origin": [-3, 0, -7], "size": [8, 1.5, 1], "uv": {"up": {"uv": [1, 1], "uv_size": [2, 2]}, "north": {"uv": [9, 9], "uv_size": [6, 6]}, "south": {"uv": [9, 9], "uv_size": [6, 6]}, "east": {"uv": [9, 9], "uv_size": [6, 6]}, "west": {"uv": [9, 9], "uv_size": [6, 6]}}},
         {"origin": [4, 0, -6], "size": [1, 1.5, 1], "uv": {"up": {"uv": [1, 1], "uv_size": [2, 2]}, "north": {"uv": [9, 9], "uv_size": [6, 6]}, "south": {"uv": [9, 9], "uv_size": [6, 6]}, "east": {"uv": [9, 9], "uv_size": [6, 6]}, "west": {"uv": [9, 9], "uv_size": [6, 6]}}},
@@ -639,7 +639,7 @@
         {"origin": [-5, 0, -4], "size": [1, 1.5, 3], "uv": {"up": {"uv": [1, 5], "uv_size": [2, 2]}, "north": {"uv": [9, 9], "uv_size": [6, 6]}, "south": {"uv": [9, 9], "uv_size": [6, 6]}, "east": {"uv": [9, 9], "uv_size": [6, 6]}, "west": {"uv": [9, 9], "uv_size": [6, 6]}}},
         {"origin": [-5, 0, 2], "size": [1, 1.5, 3], "uv": {"up": {"uv": [1, 5], "uv_size": [2, 2]}, "north": {"uv": [9, 9], "uv_size": [6, 6]}, "south": {"uv": [9, 9], "uv_size": [6, 6]}, "east": {"uv": [9, 9], "uv_size": [6, 6]}, "west": {"uv": [9, 9], "uv_size": [6, 6]}}}
    ]}]},
-  {"description": {"identifier": "geometry.starstone_neon_4", "texture_width": 16, "texture_height": 16, "visible_bounds_width": 2, "visible_bounds_height": 2, "visible_bounds_offset": [0, 0.5, 0]},
+  {"description": {"identifier": "geometry.tel_starstone.neon_4", "texture_width": 16, "texture_height": 16, "visible_bounds_width": 2, "visible_bounds_height": 2, "visible_bounds_offset": [0, 0.5, 0]},
    "bones": [{"name": "glyph", "pivot": [0, 0, 0], "cubes": [
         {"origin": [-3, 0, -7], "size": [2, 1.5, 1], "uv": {"up": {"uv": [1, 1], "uv_size": [2, 2]}, "north": {"uv": [9, 9], "uv_size": [6, 6]}, "south": {"uv": [9, 9], "uv_size": [6, 6]}, "east": {"uv": [9, 9], "uv_size": [6, 6]}, "west": {"uv": [9, 9], "uv_size": [6, 6]}}},
         {"origin": [-2, 0, -6], "size": [1, 1.5, 1], "uv": {"up": {"uv": [1, 1], "uv_size": [2, 2]}, "north": {"uv": [9, 9], "uv_size": [6, 6]}, "south": {"uv": [9, 9], "uv_size": [6, 6]}, "east": {"uv": [9, 9], "uv_size": [6, 6]}, "west": {"uv": [9, 9], "uv_size": [6, 6]}}},
@@ -663,7 +663,7 @@
         {"origin": [-3, 0, -6], "size": [1, 1.5, 13], "uv": {"up": {"uv": [1, 5], "uv_size": [2, 2]}, "north": {"uv": [9, 9], "uv_size": [6, 6]}, "south": {"uv": [9, 9], "uv_size": [6, 6]}, "east": {"uv": [9, 9], "uv_size": [6, 6]}, "west": {"uv": [9, 9], "uv_size": [6, 6]}}},
         {"origin": [-5, 0, 2], "size": [2, 1.5, 1], "uv": {"up": {"uv": [1, 5], "uv_size": [2, 2]}, "north": {"uv": [9, 9], "uv_size": [6, 6]}, "south": {"uv": [9, 9], "uv_size": [6, 6]}, "east": {"uv": [9, 9], "uv_size": [6, 6]}, "west": {"uv": [9, 9], "uv_size": [6, 6]}}}
    ]}]},
-  {"description": {"identifier": "geometry.starstone_neon_5", "texture_width": 16, "texture_height": 16, "visible_bounds_width": 2, "visible_bounds_height": 2, "visible_bounds_offset": [0, 0.5, 0]},
+  {"description": {"identifier": "geometry.tel_starstone.neon_5", "texture_width": 16, "texture_height": 16, "visible_bounds_width": 2, "visible_bounds_height": 2, "visible_bounds_offset": [0, 0.5, 0]},
    "bones": [{"name": "glyph", "pivot": [0, 0, 0], "cubes": [
         {"origin": [-5, 0, -7], "size": [10, 1.5, 1], "uv": {"up": {"uv": [1, 1], "uv_size": [2, 2]}, "north": {"uv": [9, 9], "uv_size": [6, 6]}, "south": {"uv": [9, 9], "uv_size": [6, 6]}, "east": {"uv": [9, 9], "uv_size": [6, 6]}, "west": {"uv": [9, 9], "uv_size": [6, 6]}}},
         {"origin": [4, 0, -6], "size": [1, 1.5, 5], "uv": {"up": {"uv": [1, 1], "uv_size": [2, 2]}, "north": {"uv": [9, 9], "uv_size": [6, 6]}, "south": {"uv": [9, 9], "uv_size": [6, 6]}, "east": {"uv": [9, 9], "uv_size": [6, 6]}, "west": {"uv": [9, 9], "uv_size": [6, 6]}}},
@@ -688,7 +688,7 @@
         {"origin": [-4, 0, 5], "size": [2, 1.5, 1], "uv": {"up": {"uv": [1, 5], "uv_size": [2, 2]}, "north": {"uv": [9, 9], "uv_size": [6, 6]}, "south": {"uv": [9, 9], "uv_size": [6, 6]}, "east": {"uv": [9, 9], "uv_size": [6, 6]}, "west": {"uv": [9, 9], "uv_size": [6, 6]}}},
         {"origin": [-3, 0, 6], "size": [6, 1.5, 1], "uv": {"up": {"uv": [1, 5], "uv_size": [2, 2]}, "north": {"uv": [9, 9], "uv_size": [6, 6]}, "south": {"uv": [9, 9], "uv_size": [6, 6]}, "east": {"uv": [9, 9], "uv_size": [6, 6]}, "west": {"uv": [9, 9], "uv_size": [6, 6]}}}
    ]}]},
-  {"description": {"identifier": "geometry.starstone_neon_6", "texture_width": 16, "texture_height": 16, "visible_bounds_width": 2, "visible_bounds_height": 2, "visible_bounds_offset": [0, 0.5, 0]},
+  {"description": {"identifier": "geometry.tel_starstone.neon_6", "texture_width": 16, "texture_height": 16, "visible_bounds_width": 2, "visible_bounds_height": 2, "visible_bounds_offset": [0, 0.5, 0]},
    "bones": [{"name": "glyph", "pivot": [0, 0, 0], "cubes": [
         {"origin": [-3, 0, -7], "size": [6, 1.5, 1], "uv": {"up": {"uv": [1, 1], "uv_size": [2, 2]}, "north": {"uv": [9, 9], "uv_size": [6, 6]}, "south": {"uv": [9, 9], "uv_size": [6, 6]}, "east": {"uv": [9, 9], "uv_size": [6, 6]}, "west": {"uv": [9, 9], "uv_size": [6, 6]}}},
         {"origin": [3, 0, -6], "size": [1, 1.5, 1], "uv": {"up": {"uv": [1, 1], "uv_size": [2, 2]}, "north": {"uv": [9, 9], "uv_size": [6, 6]}, "south": {"uv": [9, 9], "uv_size": [6, 6]}, "east": {"uv": [9, 9], "uv_size": [6, 6]}, "west": {"uv": [9, 9], "uv_size": [6, 6]}}},
@@ -712,7 +712,7 @@
         {"origin": [-4, 0, 4], "size": [1, 1.5, 2], "uv": {"up": {"uv": [1, 5], "uv_size": [2, 2]}, "north": {"uv": [9, 9], "uv_size": [6, 6]}, "south": {"uv": [9, 9], "uv_size": [6, 6]}, "east": {"uv": [9, 9], "uv_size": [6, 6]}, "west": {"uv": [9, 9], "uv_size": [6, 6]}}},
         {"origin": [-5, 0, 2], "size": [1, 1.5, 3], "uv": {"up": {"uv": [1, 5], "uv_size": [2, 2]}, "north": {"uv": [9, 9], "uv_size": [6, 6]}, "south": {"uv": [9, 9], "uv_size": [6, 6]}, "east": {"uv": [9, 9], "uv_size": [6, 6]}, "west": {"uv": [9, 9], "uv_size": [6, 6]}}}
    ]}]},
-  {"description": {"identifier": "geometry.starstone_neon_7", "texture_width": 16, "texture_height": 16, "visible_bounds_width": 2, "visible_bounds_height": 2, "visible_bounds_offset": [0, 0.5, 0]},
+  {"description": {"identifier": "geometry.tel_starstone.neon_7", "texture_width": 16, "texture_height": 16, "visible_bounds_width": 2, "visible_bounds_height": 2, "visible_bounds_offset": [0, 0.5, 0]},
    "bones": [{"name": "glyph", "pivot": [0, 0, 0], "cubes": [
         {"origin": [-5, 0, -7], "size": [10, 1.5, 1], "uv": {"up": {"uv": [1, 1], "uv_size": [2, 2]}, "north": {"uv": [9, 9], "uv_size": [6, 6]}, "south": {"uv": [9, 9], "uv_size": [6, 6]}, "east": {"uv": [9, 9], "uv_size": [6, 6]}, "west": {"uv": [9, 9], "uv_size": [6, 6]}}},
         {"origin": [4, 0, -6], "size": [1, 1.5, 1], "uv": {"up": {"uv": [1, 1], "uv_size": [2, 2]}, "north": {"uv": [9, 9], "uv_size": [6, 6]}, "south": {"uv": [9, 9], "uv_size": [6, 6]}, "east": {"uv": [9, 9], "uv_size": [6, 6]}, "west": {"uv": [9, 9], "uv_size": [6, 6]}}},
@@ -731,7 +731,7 @@
         {"origin": [0, 0, 1], "size": [2, 1.5, 1], "uv": {"up": {"uv": [1, 5], "uv_size": [2, 2]}, "north": {"uv": [9, 9], "uv_size": [6, 6]}, "south": {"uv": [9, 9], "uv_size": [6, 6]}, "east": {"uv": [9, 9], "uv_size": [6, 6]}, "west": {"uv": [9, 9], "uv_size": [6, 6]}}},
         {"origin": [1, 0, 2], "size": [1, 1.5, 5], "uv": {"up": {"uv": [1, 5], "uv_size": [2, 2]}, "north": {"uv": [9, 9], "uv_size": [6, 6]}, "south": {"uv": [9, 9], "uv_size": [6, 6]}, "east": {"uv": [9, 9], "uv_size": [6, 6]}, "west": {"uv": [9, 9], "uv_size": [6, 6]}}}
    ]}]},
-  {"description": {"identifier": "geometry.starstone_neon_8", "texture_width": 16, "texture_height": 16, "visible_bounds_width": 2, "visible_bounds_height": 2, "visible_bounds_offset": [0, 0.5, 0]},
+  {"description": {"identifier": "geometry.tel_starstone.neon_8", "texture_width": 16, "texture_height": 16, "visible_bounds_width": 2, "visible_bounds_height": 2, "visible_bounds_offset": [0, 0.5, 0]},
    "bones": [{"name": "glyph", "pivot": [0, 0, 0], "cubes": [
         {"origin": [-3, 0, -7], "size": [6, 1.5, 1], "uv": {"up": {"uv": [1, 1], "uv_size": [2, 2]}, "north": {"uv": [9, 9], "uv_size": [6, 6]}, "south": {"uv": [9, 9], "uv_size": [6, 6]}, "east": {"uv": [9, 9], "uv_size": [6, 6]}, "west": {"uv": [9, 9], "uv_size": [6, 6]}}},
         {"origin": [3, 0, -6], "size": [1, 1.5, 1], "uv": {"up": {"uv": [1, 1], "uv_size": [2, 2]}, "north": {"uv": [9, 9], "uv_size": [6, 6]}, "south": {"uv": [9, 9], "uv_size": [6, 6]}, "east": {"uv": [9, 9], "uv_size": [6, 6]}, "west": {"uv": [9, 9], "uv_size": [6, 6]}}},
@@ -769,7 +769,7 @@
         {"origin": [-5, 0, -4], "size": [1, 1.5, 3], "uv": {"up": {"uv": [1, 5], "uv_size": [2, 2]}, "north": {"uv": [9, 9], "uv_size": [6, 6]}, "south": {"uv": [9, 9], "uv_size": [6, 6]}, "east": {"uv": [9, 9], "uv_size": [6, 6]}, "west": {"uv": [9, 9], "uv_size": [6, 6]}}},
         {"origin": [-5, 0, 2], "size": [1, 1.5, 3], "uv": {"up": {"uv": [1, 5], "uv_size": [2, 2]}, "north": {"uv": [9, 9], "uv_size": [6, 6]}, "south": {"uv": [9, 9], "uv_size": [6, 6]}, "east": {"uv": [9, 9], "uv_size": [6, 6]}, "west": {"uv": [9, 9], "uv_size": [6, 6]}}}
    ]}]},
-  {"description": {"identifier": "geometry.starstone_neon_9", "texture_width": 16, "texture_height": 16, "visible_bounds_width": 2, "visible_bounds_height": 2, "visible_bounds_offset": [0, 0.5, 0]},
+  {"description": {"identifier": "geometry.tel_starstone.neon_9", "texture_width": 16, "texture_height": 16, "visible_bounds_width": 2, "visible_bounds_height": 2, "visible_bounds_offset": [0, 0.5, 0]},
    "bones": [{"name": "glyph", "pivot": [0, 0, 0], "cubes": [
         {"origin": [-3, 0, -7], "size": [6, 1.5, 1], "uv": {"up": {"uv": [1, 1], "uv_size": [2, 2]}, "north": {"uv": [9, 9], "uv_size": [6, 6]}, "south": {"uv": [9, 9], "uv_size": [6, 6]}, "east": {"uv": [9, 9], "uv_size": [6, 6]}, "west": {"uv": [9, 9], "uv_size": [6, 6]}}},
         {"origin": [3, 0, -6], "size": [1, 1.5, 1], "uv": {"up": {"uv": [1, 1], "uv_size": [2, 2]}, "north": {"uv": [9, 9], "uv_size": [6, 6]}, "south": {"uv": [9, 9], "uv_size": [6, 6]}, "east": {"uv": [9, 9], "uv_size": [6, 6]}, "west": {"uv": [9, 9], "uv_size": [6, 6]}}},
@@ -796,7 +796,7 @@
         {"origin": [-4, 0, 4], "size": [1, 1.5, 2], "uv": {"up": {"uv": [1, 5], "uv_size": [2, 2]}, "north": {"uv": [9, 9], "uv_size": [6, 6]}, "south": {"uv": [9, 9], "uv_size": [6, 6]}, "east": {"uv": [9, 9], "uv_size": [6, 6]}, "west": {"uv": [9, 9], "uv_size": [6, 6]}}},
         {"origin": [-5, 0, -4], "size": [1, 1.5, 9], "uv": {"up": {"uv": [1, 5], "uv_size": [2, 2]}, "north": {"uv": [9, 9], "uv_size": [6, 6]}, "south": {"uv": [9, 9], "uv_size": [6, 6]}, "east": {"uv": [9, 9], "uv_size": [6, 6]}, "west": {"uv": [9, 9], "uv_size": [6, 6]}}}
    ]}]},
-  {"description": {"identifier": "geometry.starstone_neon_colon", "texture_width": 16, "texture_height": 16, "visible_bounds_width": 2, "visible_bounds_height": 2, "visible_bounds_offset": [0, 0.5, 0]},
+  {"description": {"identifier": "geometry.tel_starstone.neon_colon", "texture_width": 16, "texture_height": 16, "visible_bounds_width": 2, "visible_bounds_height": 2, "visible_bounds_offset": [0, 0.5, 0]},
    "bones": [{"name": "glyph", "pivot": [0, 0, 0], "cubes": [
         {"origin": [-1, 0, -5], "size": [2, 1.5, 1], "uv": {"up": {"uv": [1, 1], "uv_size": [2, 2]}, "north": {"uv": [9, 9], "uv_size": [6, 6]}, "south": {"uv": [9, 9], "uv_size": [6, 6]}, "east": {"uv": [9, 9], "uv_size": [6, 6]}, "west": {"uv": [9, 9], "uv_size": [6, 6]}}},
         {"origin": [0, 0, -4], "size": [1, 1.5, 3], "uv": {"up": {"uv": [1, 1], "uv_size": [2, 2]}, "north": {"uv": [9, 9], "uv_size": [6, 6]}, "south": {"uv": [9, 9], "uv_size": [6, 6]}, "east": {"uv": [9, 9], "uv_size": [6, 6]}, "west": {"uv": [9, 9], "uv_size": [6, 6]}}},
@@ -805,7 +805,7 @@
         {"origin": [-1, 0, -4], "size": [1, 1.5, 3], "uv": {"up": {"uv": [1, 5], "uv_size": [2, 2]}, "north": {"uv": [9, 9], "uv_size": [6, 6]}, "south": {"uv": [9, 9], "uv_size": [6, 6]}, "east": {"uv": [9, 9], "uv_size": [6, 6]}, "west": {"uv": [9, 9], "uv_size": [6, 6]}}},
         {"origin": [-1, 0, 2], "size": [1, 1.5, 3], "uv": {"up": {"uv": [1, 5], "uv_size": [2, 2]}, "north": {"uv": [9, 9], "uv_size": [6, 6]}, "south": {"uv": [9, 9], "uv_size": [6, 6]}, "east": {"uv": [9, 9], "uv_size": [6, 6]}, "west": {"uv": [9, 9], "uv_size": [6, 6]}}}
    ]}]},
-  {"description": {"identifier": "geometry.starstone_neon_exclamation", "texture_width": 16, "texture_height": 16, "visible_bounds_width": 2, "visible_bounds_height": 2, "visible_bounds_offset": [0, 0.5, 0]},
+  {"description": {"identifier": "geometry.tel_starstone.neon_exclamation", "texture_width": 16, "texture_height": 16, "visible_bounds_width": 2, "visible_bounds_height": 2, "visible_bounds_offset": [0, 0.5, 0]},
    "bones": [{"name": "glyph", "pivot": [0, 0, 0], "cubes": [
         {"origin": [-1, 0, -7], "size": [2, 1.5, 1], "uv": {"up": {"uv": [1, 1], "uv_size": [2, 2]}, "north": {"uv": [9, 9], "uv_size": [6, 6]}, "south": {"uv": [9, 9], "uv_size": [6, 6]}, "east": {"uv": [9, 9], "uv_size": [6, 6]}, "west": {"uv": [9, 9], "uv_size": [6, 6]}}},
         {"origin": [0, 0, -6], "size": [1, 1.5, 9], "uv": {"up": {"uv": [1, 1], "uv_size": [2, 2]}, "north": {"uv": [9, 9], "uv_size": [6, 6]}, "south": {"uv": [9, 9], "uv_size": [6, 6]}, "east": {"uv": [9, 9], "uv_size": [6, 6]}, "west": {"uv": [9, 9], "uv_size": [6, 6]}}},
@@ -814,7 +814,7 @@
         {"origin": [-1, 0, -6], "size": [1, 1.5, 9], "uv": {"up": {"uv": [1, 5], "uv_size": [2, 2]}, "north": {"uv": [9, 9], "uv_size": [6, 6]}, "south": {"uv": [9, 9], "uv_size": [6, 6]}, "east": {"uv": [9, 9], "uv_size": [6, 6]}, "west": {"uv": [9, 9], "uv_size": [6, 6]}}},
         {"origin": [-1, 0, 6], "size": [1, 1.5, 1], "uv": {"up": {"uv": [1, 5], "uv_size": [2, 2]}, "north": {"uv": [9, 9], "uv_size": [6, 6]}, "south": {"uv": [9, 9], "uv_size": [6, 6]}, "east": {"uv": [9, 9], "uv_size": [6, 6]}, "west": {"uv": [9, 9], "uv_size": [6, 6]}}}
    ]}]},
-  {"description": {"identifier": "geometry.starstone_neon_question", "texture_width": 16, "texture_height": 16, "visible_bounds_width": 2, "visible_bounds_height": 2, "visible_bounds_offset": [0, 0.5, 0]},
+  {"description": {"identifier": "geometry.tel_starstone.neon_question", "texture_width": 16, "texture_height": 16, "visible_bounds_width": 2, "visible_bounds_height": 2, "visible_bounds_offset": [0, 0.5, 0]},
    "bones": [{"name": "glyph", "pivot": [0, 0, 0], "cubes": [
         {"origin": [-3, 0, -7], "size": [6, 1.5, 1], "uv": {"up": {"uv": [1, 1], "uv_size": [2, 2]}, "north": {"uv": [9, 9], "uv_size": [6, 6]}, "south": {"uv": [9, 9], "uv_size": [6, 6]}, "east": {"uv": [9, 9], "uv_size": [6, 6]}, "west": {"uv": [9, 9], "uv_size": [6, 6]}}},
         {"origin": [3, 0, -6], "size": [1, 1.5, 1], "uv": {"up": {"uv": [1, 1], "uv_size": [2, 2]}, "north": {"uv": [9, 9], "uv_size": [6, 6]}, "south": {"uv": [9, 9], "uv_size": [6, 6]}, "east": {"uv": [9, 9], "uv_size": [6, 6]}, "west": {"uv": [9, 9], "uv_size": [6, 6]}}},
@@ -840,7 +840,7 @@
         {"origin": [-4, 0, -2], "size": [1, 1.5, 2], "uv": {"up": {"uv": [1, 5], "uv_size": [2, 2]}, "north": {"uv": [9, 9], "uv_size": [6, 6]}, "south": {"uv": [9, 9], "uv_size": [6, 6]}, "east": {"uv": [9, 9], "uv_size": [6, 6]}, "west": {"uv": [9, 9], "uv_size": [6, 6]}}},
         {"origin": [-5, 0, -4], "size": [1, 1.5, 3], "uv": {"up": {"uv": [1, 5], "uv_size": [2, 2]}, "north": {"uv": [9, 9], "uv_size": [6, 6]}, "south": {"uv": [9, 9], "uv_size": [6, 6]}, "east": {"uv": [9, 9], "uv_size": [6, 6]}, "west": {"uv": [9, 9], "uv_size": [6, 6]}}}
    ]}]},
-  {"description": {"identifier": "geometry.starstone_neon_plus", "texture_width": 16, "texture_height": 16, "visible_bounds_width": 2, "visible_bounds_height": 2, "visible_bounds_offset": [0, 0.5, 0]},
+  {"description": {"identifier": "geometry.tel_starstone.neon_plus", "texture_width": 16, "texture_height": 16, "visible_bounds_width": 2, "visible_bounds_height": 2, "visible_bounds_offset": [0, 0.5, 0]},
    "bones": [{"name": "glyph", "pivot": [0, 0, 0], "cubes": [
         {"origin": [-1, 0, -5], "size": [2, 1.5, 1], "uv": {"up": {"uv": [1, 1], "uv_size": [2, 2]}, "north": {"uv": [9, 9], "uv_size": [6, 6]}, "south": {"uv": [9, 9], "uv_size": [6, 6]}, "east": {"uv": [9, 9], "uv_size": [6, 6]}, "west": {"uv": [9, 9], "uv_size": [6, 6]}}},
         {"origin": [0, 0, -4], "size": [1, 1.5, 3], "uv": {"up": {"uv": [1, 1], "uv_size": [2, 2]}, "north": {"uv": [9, 9], "uv_size": [6, 6]}, "south": {"uv": [9, 9], "uv_size": [6, 6]}, "east": {"uv": [9, 9], "uv_size": [6, 6]}, "west": {"uv": [9, 9], "uv_size": [6, 6]}}},
@@ -853,25 +853,25 @@
         {"origin": [-1, 0, -4], "size": [1, 1.5, 9], "uv": {"up": {"uv": [1, 5], "uv_size": [2, 2]}, "north": {"uv": [9, 9], "uv_size": [6, 6]}, "south": {"uv": [9, 9], "uv_size": [6, 6]}, "east": {"uv": [9, 9], "uv_size": [6, 6]}, "west": {"uv": [9, 9], "uv_size": [6, 6]}}},
         {"origin": [-5, 0, 0], "size": [4, 1.5, 1], "uv": {"up": {"uv": [1, 5], "uv_size": [2, 2]}, "north": {"uv": [9, 9], "uv_size": [6, 6]}, "south": {"uv": [9, 9], "uv_size": [6, 6]}, "east": {"uv": [9, 9], "uv_size": [6, 6]}, "west": {"uv": [9, 9], "uv_size": [6, 6]}}}
    ]}]},
-  {"description": {"identifier": "geometry.starstone_neon_hyphen", "texture_width": 16, "texture_height": 16, "visible_bounds_width": 2, "visible_bounds_height": 2, "visible_bounds_offset": [0, 0.5, 0]},
+  {"description": {"identifier": "geometry.tel_starstone.neon_hyphen", "texture_width": 16, "texture_height": 16, "visible_bounds_width": 2, "visible_bounds_height": 2, "visible_bounds_offset": [0, 0.5, 0]},
    "bones": [{"name": "glyph", "pivot": [0, 0, 0], "cubes": [
         {"origin": [-3, 0, -1], "size": [6, 1.5, 1], "uv": {"up": {"uv": [1, 1], "uv_size": [2, 2]}, "north": {"uv": [9, 9], "uv_size": [6, 6]}, "south": {"uv": [9, 9], "uv_size": [6, 6]}, "east": {"uv": [9, 9], "uv_size": [6, 6]}, "west": {"uv": [9, 9], "uv_size": [6, 6]}}},
         {"origin": [2, 0, 0], "size": [1, 1.5, 1], "uv": {"up": {"uv": [1, 1], "uv_size": [2, 2]}, "north": {"uv": [9, 9], "uv_size": [6, 6]}, "south": {"uv": [9, 9], "uv_size": [6, 6]}, "east": {"uv": [9, 9], "uv_size": [6, 6]}, "west": {"uv": [9, 9], "uv_size": [6, 6]}}},
         {"origin": [-3, 0, 0], "size": [5, 1.5, 1], "uv": {"up": {"uv": [1, 5], "uv_size": [2, 2]}, "north": {"uv": [9, 9], "uv_size": [6, 6]}, "south": {"uv": [9, 9], "uv_size": [6, 6]}, "east": {"uv": [9, 9], "uv_size": [6, 6]}, "west": {"uv": [9, 9], "uv_size": [6, 6]}}}
    ]}]},
-  {"description": {"identifier": "geometry.starstone_neon_period", "texture_width": 16, "texture_height": 16, "visible_bounds_width": 2, "visible_bounds_height": 2, "visible_bounds_offset": [0, 0.5, 0]},
+  {"description": {"identifier": "geometry.tel_starstone.neon_period", "texture_width": 16, "texture_height": 16, "visible_bounds_width": 2, "visible_bounds_height": 2, "visible_bounds_offset": [0, 0.5, 0]},
    "bones": [{"name": "glyph", "pivot": [0, 0, 0], "cubes": [
         {"origin": [-1, 0, 5], "size": [2, 1.5, 1], "uv": {"up": {"uv": [1, 1], "uv_size": [2, 2]}, "north": {"uv": [9, 9], "uv_size": [6, 6]}, "south": {"uv": [9, 9], "uv_size": [6, 6]}, "east": {"uv": [9, 9], "uv_size": [6, 6]}, "west": {"uv": [9, 9], "uv_size": [6, 6]}}},
         {"origin": [0, 0, 6], "size": [1, 1.5, 1], "uv": {"up": {"uv": [1, 1], "uv_size": [2, 2]}, "north": {"uv": [9, 9], "uv_size": [6, 6]}, "south": {"uv": [9, 9], "uv_size": [6, 6]}, "east": {"uv": [9, 9], "uv_size": [6, 6]}, "west": {"uv": [9, 9], "uv_size": [6, 6]}}},
         {"origin": [-1, 0, 6], "size": [1, 1.5, 1], "uv": {"up": {"uv": [1, 5], "uv_size": [2, 2]}, "north": {"uv": [9, 9], "uv_size": [6, 6]}, "south": {"uv": [9, 9], "uv_size": [6, 6]}, "east": {"uv": [9, 9], "uv_size": [6, 6]}, "west": {"uv": [9, 9], "uv_size": [6, 6]}}}
    ]}]},
-  {"description": {"identifier": "geometry.starstone_neon_apostrophe", "texture_width": 16, "texture_height": 16, "visible_bounds_width": 2, "visible_bounds_height": 2, "visible_bounds_offset": [0, 0.5, 0]},
+  {"description": {"identifier": "geometry.tel_starstone.neon_apostrophe", "texture_width": 16, "texture_height": 16, "visible_bounds_width": 2, "visible_bounds_height": 2, "visible_bounds_offset": [0, 0.5, 0]},
    "bones": [{"name": "glyph", "pivot": [0, 0, 0], "cubes": [
         {"origin": [-1, 0, -7], "size": [2, 1.5, 1], "uv": {"up": {"uv": [1, 1], "uv_size": [2, 2]}, "north": {"uv": [9, 9], "uv_size": [6, 6]}, "south": {"uv": [9, 9], "uv_size": [6, 6]}, "east": {"uv": [9, 9], "uv_size": [6, 6]}, "west": {"uv": [9, 9], "uv_size": [6, 6]}}},
         {"origin": [0, 0, -6], "size": [1, 1.5, 3], "uv": {"up": {"uv": [1, 1], "uv_size": [2, 2]}, "north": {"uv": [9, 9], "uv_size": [6, 6]}, "south": {"uv": [9, 9], "uv_size": [6, 6]}, "east": {"uv": [9, 9], "uv_size": [6, 6]}, "west": {"uv": [9, 9], "uv_size": [6, 6]}}},
         {"origin": [-1, 0, -6], "size": [1, 1.5, 3], "uv": {"up": {"uv": [1, 5], "uv_size": [2, 2]}, "north": {"uv": [9, 9], "uv_size": [6, 6]}, "south": {"uv": [9, 9], "uv_size": [6, 6]}, "east": {"uv": [9, 9], "uv_size": [6, 6]}, "west": {"uv": [9, 9], "uv_size": [6, 6]}}}
    ]}]},
-  {"description": {"identifier": "geometry.starstone_neon_at", "texture_width": 16, "texture_height": 16, "visible_bounds_width": 2, "visible_bounds_height": 2, "visible_bounds_offset": [0, 0.5, 0]},
+  {"description": {"identifier": "geometry.tel_starstone.neon_at", "texture_width": 16, "texture_height": 16, "visible_bounds_width": 2, "visible_bounds_height": 2, "visible_bounds_offset": [0, 0.5, 0]},
    "bones": [{"name": "glyph", "pivot": [0, 0, 0], "cubes": [
         {"origin": [-3, 0, -7], "size": [6, 1.5, 1], "uv": {"up": {"uv": [1, 1], "uv_size": [2, 2]}, "north": {"uv": [9, 9], "uv_size": [6, 6]}, "south": {"uv": [9, 9], "uv_size": [6, 6]}, "east": {"uv": [9, 9], "uv_size": [6, 6]}, "west": {"uv": [9, 9], "uv_size": [6, 6]}}},
         {"origin": [3, 0, -6], "size": [1, 1.5, 1], "uv": {"up": {"uv": [1, 1], "uv_size": [2, 2]}, "north": {"uv": [9, 9], "uv_size": [6, 6]}, "south": {"uv": [9, 9], "uv_size": [6, 6]}, "east": {"uv": [9, 9], "uv_size": [6, 6]}, "west": {"uv": [9, 9], "uv_size": [6, 6]}}},

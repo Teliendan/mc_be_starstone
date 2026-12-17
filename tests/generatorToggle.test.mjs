@@ -15,17 +15,17 @@ import { mc, fixture, drain } from './runtimeFixture.mjs';
 const runtime = (await import('../starstone_bp/scripts/networkRuntime.js')).default;
 const { reactToGeneratorToggle, reactToGeneratorRedstone, registerGeneratorController } = await import('../starstone_bp/scripts/generatorComponent.js');
 
-const STATE_POWERED = 'starstone:powered';
-const STATE_ENABLED = 'starstone:enabled';
-const STATE_REDSTONE = 'starstone:redstone_powered';
+const STATE_POWERED = 'tel_starstone:powered';
+const STATE_ENABLED = 'tel_starstone:enabled';
+const STATE_REDSTONE = 'tel_starstone:redstone_powered';
 const ref = (f, x) => `${f.dim.id}|${x}|0|0#main`;
 
 // A generator + cable + cable + lamp line with the generator as the only source.
 function line(generatorOn) {
     const f = fixture();
-    const generator = f.put('starstone:generator', 0, 0, 0, { [STATE_ENABLED]: generatorOn });
-    const cables = [f.put('starstone:cable', 1, 0, 0), f.put('starstone:cable', 2, 0, 0)];
-    const lamp = f.put('starstone:lamp', 3, 0, 0);
+    const generator = f.put('tel_starstone:generator', 0, 0, 0, { [STATE_ENABLED]: generatorOn });
+    const cables = [f.put('tel_starstone:cable', 1, 0, 0), f.put('tel_starstone:cable', 2, 0, 0)];
+    const lamp = f.put('tel_starstone:lamp', 3, 0, 0);
     runtime.clearNetworks();
     const network = runtime.addNetwork({
         nodes: new Set([0, 1, 2, 3].map(x => ref(f, x))),
@@ -78,7 +78,7 @@ console.log('toggle on an unconnected generator is a no-op');
 {
     runtime.clearNetworks();
     const f = fixture();
-    const generator = f.put('starstone:generator', 9, 9, 9, { [STATE_ENABLED]: true });
+    const generator = f.put('tel_starstone:generator', 9, 9, 9, { [STATE_ENABLED]: true });
     const result = reactToGeneratorToggle(f.dim, 9, 9, 9);
     await drain();
     assert.equal(result, undefined, 'a generator with no cached network returns undefined');
@@ -91,7 +91,7 @@ console.log('generator registration and interaction use the supported startup co
     mc.system.beforeEvents = { startup: { subscribe(cb) { startup = cb; } } };
     registerGeneratorController();
     startup({ blockComponentRegistry: { registerCustomComponent(id, definition) {
-        assert.equal(id, 'starstone:generator', 'registered component matches block attachment');
+        assert.equal(id, 'tel_starstone:generator', 'registered component matches block attachment');
         component = definition;
     } } });
     const { f, generator, network } = line(true);
@@ -105,7 +105,7 @@ console.log('generator registration and interaction use the supported startup co
     component.onPlayerInteract({ block: generator });
     await drain();
     assert.equal(runtime.networkOf(owner).powered, true, 'second interaction restores power');
-    assert.deepEqual(f.dim.sounds.map(s => s.id), ['starstone.generator.off', 'starstone.generator.on'],
+    assert.deepEqual(f.dim.sounds.map(s => s.id), ['tel_starstone.generator.off', 'tel_starstone.generator.on'],
         'one generated clunk per use, off then on; redstone and network updates are silent');
     assert.equal(runtime.networkIdOf(ref(f, 0)), owner, 'interaction preserves network topology');
     assert.equal(owner, network.id, 'the registered record is the one toggled');
@@ -159,7 +159,7 @@ console.log('placing a generator into power adopts that power without toggling')
     startup({ blockComponentRegistry: { registerCustomComponent(id, definition) { component = definition; } } });
     runtime.clearNetworks();
     const f = fixture();
-    const generator = f.put('starstone:generator', 5, 0, 0);
+    const generator = f.put('tel_starstone:generator', 5, 0, 0);
     generator.redstonePower = 15;
     component.onPlace({ block: generator });
     assert.equal(generator.permutation.getState(STATE_REDSTONE), true, 'placement records the power it finds');

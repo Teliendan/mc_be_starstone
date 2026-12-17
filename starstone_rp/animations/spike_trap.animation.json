@@ -1,7 +1,7 @@
 {
   "format_version": "1.8.0",
   "animations": {
-    "animation.starstone.spike_trap.strike_horizontal": {
+    "animation.tel_starstone.spike_trap.strike_horizontal": {
       "animation_length": 0.7,
       "bones": {
         "spikes": {
@@ -30,7 +30,7 @@
         }
       }
     },
-    "animation.starstone.spike_trap.strike_up": {
+    "animation.tel_starstone.spike_trap.strike_up": {
       "animation_length": 0.7,
       "bones": {
         "spikes": {
@@ -59,7 +59,7 @@
         }
       }
     },
-    "animation.starstone.spike_trap.strike_down": {
+    "animation.tel_starstone.spike_trap.strike_down": {
       "animation_length": 0.7,
       "bones": {
         "spikes": {

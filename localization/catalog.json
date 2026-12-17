@@ -129,7 +129,7 @@
     "starstone_rp": {
       "kind": "resource",
       "entries": {
-        "tile.starstone:cable.name": {
+        "tile.tel_starstone:cable.name": {
           "source": "Starstone Cable",
           "context": {
             "meaning": "Starstone Cable. Named Starstone electrical component; Starstone is the mod/material brand.",
@@ -183,7 +183,7 @@
             }
           }
         },
-        "item.starstone:cable_item": {
+        "item.tel_starstone:cable_item": {
           "source": "Starstone Cable",
           "context": {
             "meaning": "Starstone Cable. Named Starstone electrical component; Starstone is the mod/material brand.",
@@ -237,7 +237,7 @@
             }
           }
         },
-        "item.starstone:inner_corner_item": {
+        "item.tel_starstone:inner_corner_item": {
           "source": "Starstone Inner Corner",
           "context": {
             "meaning": "Cable component for an inside corner; requires two perpendicular solid support faces.",
@@ -291,7 +291,7 @@
             }
           }
         },
-        "tile.starstone:inner_corner.name": {
+        "tile.tel_starstone:inner_corner.name": {
           "source": "Starstone Inner Corner",
           "context": {
             "meaning": "Cable component for an inside corner; requires two perpendicular solid support faces.",
@@ -345,7 +345,7 @@
             }
           }
         },
-        "tile.starstone:inner_corner_trench.name": {
+        "tile.tel_starstone:inner_corner_trench.name": {
           "source": "Starstone Inner Corner",
           "context": {
             "meaning": "The same Inner Corner block in a trench or tunnel (two opposite walls); shown under the same name as the Inner Corner, e.g. on Creative pick-block. Requires two perpendicular solid support faces.",
@@ -399,7 +399,7 @@
             }
           }
         },
-        "tile.starstone:bridge.name": {
+        "tile.tel_starstone:bridge.name": {
           "source": "Starstone Bridge",
           "context": {
             "meaning": "Electrical crossover component for cable networks, not a pedestrian bridge.",
@@ -453,7 +453,7 @@
             }
           }
         },
-        "tile.starstone:generator.name": {
+        "tile.tel_starstone:generator.name": {
           "source": "Starstone Generator",
           "context": {
             "meaning": "Starstone Generator. Named Starstone electrical component; Starstone is the mod/material brand.",
@@ -507,7 +507,7 @@
             }
           }
         },
-        "tile.starstone:lamp.name": {
+        "tile.tel_starstone:lamp.name": {
           "source": "Starstone Lamp",
           "context": {
             "meaning": "Starstone Lamp. Named Starstone electrical component; Starstone is the mod/material brand.",
@@ -561,7 +561,7 @@
             }
           }
         },
-        "tile.starstone:conduit.name": {
+        "tile.tel_starstone:conduit.name": {
           "source": "Starstone Conduit",
           "context": {
             "meaning": "Electrical network conduit, not the vanilla underwater Conduit.",
@@ -615,7 +615,7 @@
             }
           }
         },
-        "tile.starstone:conduit_elbow.name": {
+        "tile.tel_starstone:conduit_elbow.name": {
           "source": "Starstone Conduit Elbow",
           "context": {
             "meaning": "L-shaped electrical network conduit: a Conduit that turns 90 degrees, joining two perpendicular faces (like a pipe elbow). Not the vanilla underwater Conduit.",
@@ -669,7 +669,7 @@
             }
           }
         },
-        "tile.starstone:redstone_input.name": {
+        "tile.tel_starstone:redstone_input.name": {
           "source": "Starstone Redstone Input",
           "context": {
             "meaning": "Starstone Redstone Input. Named Starstone electrical component; Starstone is the mod/material brand.",
@@ -723,7 +723,7 @@
             }
           }
         },
-        "tile.starstone:redstone_output.name": {
+        "tile.tel_starstone:redstone_output.name": {
           "source": "Starstone Redstone Output",
           "context": {
             "meaning": "Starstone Redstone Output. Named Starstone electrical component; Starstone is the mod/material brand.",
@@ -777,7 +777,7 @@
             }
           }
         },
-        "tile.starstone:ore.name": {
+        "tile.tel_starstone:ore.name": {
           "source": "Starstone Ore",
           "context": {
             "meaning": "Starstone Ore. Named Starstone electrical component; Starstone is the mod/material brand.",
@@ -831,7 +831,7 @@
             }
           }
         },
-        "tile.starstone:starstone_block.name": {
+        "tile.tel_starstone:starstone_block.name": {
           "source": "Block of Starstone",
           "context": {
             "meaning": "Block of Starstone: storage block crafted from nine Starstone Dust, glows faintly. Named like the vanilla Block of Redstone; Starstone is the mod/material brand.",
@@ -885,7 +885,7 @@
             }
           }
         },
-        "item.starstone:dust": {
+        "item.tel_starstone:dust": {
           "source": "Starstone Dust",
           "context": {
             "meaning": "Starstone Dust. Named Starstone electrical component; Starstone is the mod/material brand.",
@@ -939,7 +939,7 @@
             }
           }
         },
-        "item.starstone:crystal": {
+        "item.tel_starstone:crystal": {
           "source": "Starstone Crystal",
           "context": {
             "meaning": "Starstone Crystal. Named Starstone electrical component; Starstone is the mod/material brand.",
@@ -993,7 +993,7 @@
             }
           }
         },
-        "item.starstone:compressed_dust": {
+        "item.tel_starstone:compressed_dust": {
           "source": "Compressed Starstone Dust",
           "context": {
             "meaning": "Compressed Starstone Dust. Named Starstone electrical component; Starstone is the mod/material brand.",
@@ -1047,7 +1047,7 @@
             }
           }
         },
-        "starstone.message.diagnose.counts": {
+        "tel_starstone.message.diagnose.counts": {
           "source": "[Starstone] networks=%s nodes=%s rebuildJobs=%s",
           "context": {
             "meaning": "Developer diagnostic displayed to players who invoke the relevant /scriptevent command: [Starstone] networks=%s nodes=%s rebuildJobs=%s. Translate labels; retain technical tokens and commands.",
@@ -1120,7 +1120,7 @@
             }
           }
         },
-        "starstone.message.diagnose.validation": {
+        "tel_starstone.message.diagnose.validation": {
           "source": "[Starstone] mutationJobs=%s validation=%s/%s per %s ticks",
           "context": {
             "meaning": "Developer diagnostic displayed to players who invoke the relevant /scriptevent command: [Starstone] mutationJobs=%s validation=%s/%s per %s ticks. Translate labels; retain technical tokens and commands.",
@@ -1198,7 +1198,7 @@
             }
           }
         },
-        "starstone.message.diagnose.logical": {
+        "tel_starstone.message.diagnose.logical": {
           "source": "[Starstone] logicalNetworks=%s chunkJobs=%s chunkRetry=%s inputSources=%s inputPolled=%s",
           "context": {
             "meaning": "Developer diagnostic displayed to players who invoke the relevant /scriptevent command: [Starstone] logicalNetworks=%s chunkJobs=%s chunkRetry=%s inputSources=%s inputPolled=%s. Translate labels; retain technical tokens and commands.",
@@ -1281,7 +1281,7 @@
             }
           }
         },
-        "starstone.message.diagnose.power": {
+        "tel_starstone.message.diagnose.power": {
           "source": "[Starstone] powerQueue=%s peak=%s planning=%s addon world dynamic-property bytes=%s",
           "context": {
             "meaning": "Developer diagnostic displayed to players who invoke the relevant /scriptevent command: [Starstone] powerQueue=%s peak=%s planning=%s addon world dynamic-property bytes=%s. Translate labels; retain technical tokens and commands.",
@@ -1359,7 +1359,7 @@
             }
           }
         },
-        "starstone.message.diagnose.panels": {
+        "tel_starstone.message.diagnose.panels": {
           "source": "[Starstone] panelGroups=%s feeders=%s logicalPanelGroups=%s",
           "context": {
             "meaning": "Developer diagnostic displayed to players who invoke the relevant /scriptevent command: [Starstone] panelGroups=%s feeders=%s logicalPanelGroups=%s. Translate labels; retain technical tokens and commands.",
@@ -1432,7 +1432,7 @@
             }
           }
         },
-        "starstone.message.target.none": {
+        "tel_starstone.message.target.none": {
           "source": "[Starstone] looking at: no block targeted",
           "context": {
             "meaning": "Developer diagnostic displayed to players who invoke the relevant /scriptevent command: [Starstone] looking at: no block targeted. Translate labels; retain technical tokens and commands.",
@@ -1489,7 +1489,7 @@
             }
           }
         },
-        "starstone.message.target.other": {
+        "tel_starstone.message.target.other": {
           "source": "[Starstone] looking at: %s: not an electrical block",
           "context": {
             "meaning": "Developer diagnostic displayed to players who invoke the relevant /scriptevent command: [Starstone] looking at: %s: not an electrical block. Translate labels; retain technical tokens and commands.",
@@ -1552,7 +1552,7 @@
             }
           }
         },
-        "starstone.message.target.electrical": {
+        "tel_starstone.message.target.electrical": {
           "source": "[Starstone] looking at: %s (%s), %s lane(s), %s powered",
           "context": {
             "meaning": "Developer diagnostic displayed to players who invoke the relevant /scriptevent command: [Starstone] looking at: %s (%s), %s lane(s), %s powered. Translate labels; retain technical tokens and commands.",
@@ -1630,7 +1630,7 @@
             }
           }
         },
-        "starstone.message.target.panel": {
+        "tel_starstone.message.target.panel": {
           "source": "[Starstone] panel group: %s panels, %s feeds, powered %s",
           "context": {
             "meaning": "Developer diagnostic displayed to players who invoke the relevant /scriptevent command: [Starstone] panel group: %s panels, %s feeds, powered %s. Translate labels; retain technical tokens and commands.",
@@ -1703,7 +1703,7 @@
             }
           }
         },
-        "starstone.message.rebuild.start": {
+        "tel_starstone.message.rebuild.start": {
           "source": "[Starstone] Rebuilding within %s blocks (%s up/down)...",
           "context": {
             "meaning": "Developer diagnostic displayed to players who invoke the relevant /scriptevent command: [Starstone] Rebuilding within %s blocks (%s up/down).... Translate labels; retain technical tokens and commands.",
@@ -1771,7 +1771,7 @@
             }
           }
         },
-        "starstone.message.rebuild.complete": {
+        "tel_starstone.message.rebuild.complete": {
           "source": "[Starstone] Rebuild complete: %s electrical block(s), %s component(s).",
           "context": {
             "meaning": "Developer diagnostic displayed to players who invoke the relevant /scriptevent command: [Starstone] Rebuild complete: %s electrical block(s), %s component(s).. Translate labels; retain technical tokens and commands.",
@@ -1839,7 +1839,7 @@
             }
           }
         },
-        "starstone.message.rebuild.busy": {
+        "tel_starstone.message.rebuild.busy": {
           "source": "[Starstone] A rebuild is already running; starting none.",
           "context": {
             "meaning": "Developer diagnostic displayed to players who invoke the relevant /scriptevent command: [Starstone] A rebuild is already running; starting none.. Translate labels; retain technical tokens and commands.",
@@ -1896,7 +1896,7 @@
             }
           }
         },
-        "starstone.message.chunk.loaded": {
+        "tel_starstone.message.chunk.loaded": {
           "source": "[Starstone] dimension=%s chunk=(%s,%s) y=%s loaded=true",
           "context": {
             "meaning": "Developer diagnostic displayed to players who invoke the relevant /scriptevent command: [Starstone] dimension=%s chunk=(%s,%s) y=%s loaded=true. Translate labels; retain technical tokens and commands.",
@@ -1972,7 +1972,7 @@
             }
           }
         },
-        "starstone.message.chunk.unloaded": {
+        "tel_starstone.message.chunk.unloaded": {
           "source": "[Starstone] dimension=%s chunk=(%s,%s) y=%s loaded=false",
           "context": {
             "meaning": "Developer diagnostic displayed to players who invoke the relevant /scriptevent command: [Starstone] dimension=%s chunk=(%s,%s) y=%s loaded=false. Translate labels; retain technical tokens and commands.",
@@ -2048,7 +2048,7 @@
             }
           }
         },
-        "starstone.message.chunk.unavailable": {
+        "tel_starstone.message.chunk.unavailable": {
           "source": "[Starstone] dimension=%s chunk=(%s,%s) y=%s load status unavailable",
           "context": {
             "meaning": "Developer diagnostic displayed to players who invoke the relevant /scriptevent command: [Starstone] dimension=%s chunk=(%s,%s) y=%s load status unavailable. Translate labels; retain technical tokens and commands.",
@@ -2124,10 +2124,10 @@
             }
           }
         },
-        "starstone.message.chunk.usage": {
-          "source": "[Starstone] Use /scriptevent starstone:diagnose chunk <cx> <cz> [y]. Coordinates must be integers.",
+        "tel_starstone.message.chunk.usage": {
+          "source": "[Starstone] Use /scriptevent tel_starstone:diagnose chunk <cx> <cz> [y]. Coordinates must be integers.",
           "context": {
-            "meaning": "Developer diagnostic displayed to players who invoke the relevant /scriptevent command: [Starstone] Use /scriptevent starstone:diagnose chunk <cx> <cz> [y]. Coordinates must be integers.. Translate labels; retain technical tokens and commands.",
+            "meaning": "Developer diagnostic displayed to players who invoke the relevant /scriptevent command: [Starstone] Use /scriptevent tel_starstone:diagnose chunk <cx> <cz> [y]. Coordinates must be integers.. Translate labels; retain technical tokens and commands.",
             "location": "starstone_rp: chat or action bar",
             "trigger": "Player runs the relevant diagnostic command or enables the debug readout.",
             "tone": "Technical and concise",
@@ -2140,51 +2140,51 @@
           "placeholders": [],
           "translations": {
             "cs_CZ": {
-              "text": "[Starstone] Použijte /scriptevent starstone:diagnose chunk <cx> <cz> [y]. Souřadnice musí být celá čísla.",
-              "based_on": "0fd3adbfdebd1b41a4ecdaef2013c6dbaa2a80104060b448c1581cfacf6fb706",
+              "text": "[Starstone] Použijte /scriptevent tel_starstone:diagnose chunk <cx> <cz> [y]. Souřadnice musí být celá čísla.",
+              "based_on": "ca22fddd2f4f0d45232292f166be53256cc4c1e8c24421b93a10e6ce13b193ee",
               "status": "ai-draft"
             },
             "es_ES": {
-              "text": "[Starstone] Usa /scriptevent starstone:diagnose chunk <cx> <cz> [y]. Las coordenadas deben ser números enteros.",
-              "based_on": "0fd3adbfdebd1b41a4ecdaef2013c6dbaa2a80104060b448c1581cfacf6fb706",
+              "text": "[Starstone] Usa /scriptevent tel_starstone:diagnose chunk <cx> <cz> [y]. Las coordenadas deben ser números enteros.",
+              "based_on": "ca22fddd2f4f0d45232292f166be53256cc4c1e8c24421b93a10e6ce13b193ee",
               "status": "ai-draft"
             },
             "es_MX": {
-              "text": "[Starstone] Usa /scriptevent starstone:diagnose chunk <cx> <cz> [y]. Las coordenadas deben ser números enteros.",
-              "based_on": "0fd3adbfdebd1b41a4ecdaef2013c6dbaa2a80104060b448c1581cfacf6fb706",
+              "text": "[Starstone] Usa /scriptevent tel_starstone:diagnose chunk <cx> <cz> [y]. Las coordenadas deben ser números enteros.",
+              "based_on": "ca22fddd2f4f0d45232292f166be53256cc4c1e8c24421b93a10e6ce13b193ee",
               "status": "ai-draft"
             },
             "pt_PT": {
-              "text": "[Starstone] Usa /scriptevent starstone:diagnose chunk <cx> <cz> [y]. As coordenadas têm de ser números inteiros.",
-              "based_on": "0fd3adbfdebd1b41a4ecdaef2013c6dbaa2a80104060b448c1581cfacf6fb706",
+              "text": "[Starstone] Usa /scriptevent tel_starstone:diagnose chunk <cx> <cz> [y]. As coordenadas têm de ser números inteiros.",
+              "based_on": "ca22fddd2f4f0d45232292f166be53256cc4c1e8c24421b93a10e6ce13b193ee",
               "status": "ai-draft"
             },
             "pt_BR": {
-              "text": "[Starstone] Use /scriptevent starstone:diagnose chunk <cx> <cz> [y]. As coordenadas devem ser números inteiros.",
-              "based_on": "0fd3adbfdebd1b41a4ecdaef2013c6dbaa2a80104060b448c1581cfacf6fb706",
+              "text": "[Starstone] Use /scriptevent tel_starstone:diagnose chunk <cx> <cz> [y]. As coordenadas devem ser números inteiros.",
+              "based_on": "ca22fddd2f4f0d45232292f166be53256cc4c1e8c24421b93a10e6ce13b193ee",
               "status": "ai-draft"
             },
             "de_DE": {
-              "text": "[Starstone] Verwende /scriptevent starstone:diagnose chunk <cx> <cz> [y]. Koordinaten müssen ganze Zahlen sein.",
-              "based_on": "0fd3adbfdebd1b41a4ecdaef2013c6dbaa2a80104060b448c1581cfacf6fb706",
+              "text": "[Starstone] Verwende /scriptevent tel_starstone:diagnose chunk <cx> <cz> [y]. Koordinaten müssen ganze Zahlen sein.",
+              "based_on": "ca22fddd2f4f0d45232292f166be53256cc4c1e8c24421b93a10e6ce13b193ee",
               "status": "ai-draft"
             },
             "fr_FR": {
-              "text": "[Starstone] Utilisez /scriptevent starstone:diagnose chunk <cx> <cz> [y]. Les coordonnées doivent être des nombres entiers.",
-              "based_on": "0fd3adbfdebd1b41a4ecdaef2013c6dbaa2a80104060b448c1581cfacf6fb706",
+              "text": "[Starstone] Utilisez /scriptevent tel_starstone:diagnose chunk <cx> <cz> [y]. Les coordonnées doivent être des nombres entiers.",
+              "based_on": "ca22fddd2f4f0d45232292f166be53256cc4c1e8c24421b93a10e6ce13b193ee",
               "status": "ai-draft"
             },
             "pl_PL": {
-              "text": "[Starstone] Użyj /scriptevent starstone:diagnose chunk <cx> <cz> [y]. Współrzędne muszą być liczbami całkowitymi.",
-              "based_on": "0fd3adbfdebd1b41a4ecdaef2013c6dbaa2a80104060b448c1581cfacf6fb706",
+              "text": "[Starstone] Użyj /scriptevent tel_starstone:diagnose chunk <cx> <cz> [y]. Współrzędne muszą być liczbami całkowitymi.",
+              "based_on": "ca22fddd2f4f0d45232292f166be53256cc4c1e8c24421b93a10e6ce13b193ee",
               "status": "ai-draft"
             }
           }
         },
-        "starstone.message.cable.target": {
-          "source": "[Starstone] Look directly at a Starstone cable within 6 blocks, then use /scriptevent starstone:diagnose cable.",
+        "tel_starstone.message.cable.target": {
+          "source": "[Starstone] Look directly at a Starstone cable within 6 blocks, then use /scriptevent tel_starstone:diagnose cable.",
           "context": {
-            "meaning": "Developer diagnostic displayed to players who invoke the relevant /scriptevent command: [Starstone] Look directly at a Starstone cable within 6 blocks, then use /scriptevent starstone:diagnose cable.. Translate labels; retain technical tokens and commands.",
+            "meaning": "Developer diagnostic displayed to players who invoke the relevant /scriptevent command: [Starstone] Look directly at a Starstone cable within 6 blocks, then use /scriptevent tel_starstone:diagnose cable.. Translate labels; retain technical tokens and commands.",
             "location": "starstone_rp: chat or action bar",
             "trigger": "Player runs the relevant diagnostic command or enables the debug readout.",
             "tone": "Clear Minecraft UI",
@@ -2197,48 +2197,48 @@
           "placeholders": [],
           "translations": {
             "cs_CZ": {
-              "text": "[Starstone] Podívejte se přímo na starstonový kabel (nejvýše 6 bloků daleko) a použijte /scriptevent starstone:diagnose cable.",
-              "based_on": "3bcef9531e4f6891e6e26aa17712e7c347a6c1852d538050f3cde51c73dcf417",
+              "text": "[Starstone] Podívejte se přímo na starstonový kabel (nejvýše 6 bloků daleko) a použijte /scriptevent tel_starstone:diagnose cable.",
+              "based_on": "a676d4c03587d8337a59541053b320a39be5a422f598ac8cf89623227866ee1e",
               "status": "ai-draft"
             },
             "es_ES": {
-              "text": "[Starstone] Mira un cable de Starstone a un máximo de 6 bloques y usa /scriptevent starstone:diagnose cable.",
-              "based_on": "3bcef9531e4f6891e6e26aa17712e7c347a6c1852d538050f3cde51c73dcf417",
+              "text": "[Starstone] Mira un cable de Starstone a un máximo de 6 bloques y usa /scriptevent tel_starstone:diagnose cable.",
+              "based_on": "a676d4c03587d8337a59541053b320a39be5a422f598ac8cf89623227866ee1e",
               "status": "ai-draft"
             },
             "es_MX": {
-              "text": "[Starstone] Mira directamente un cable de Starstone a 6 bloques o menos y usa /scriptevent starstone:diagnose cable.",
-              "based_on": "3bcef9531e4f6891e6e26aa17712e7c347a6c1852d538050f3cde51c73dcf417",
+              "text": "[Starstone] Mira directamente un cable de Starstone a 6 bloques o menos y usa /scriptevent tel_starstone:diagnose cable.",
+              "based_on": "a676d4c03587d8337a59541053b320a39be5a422f598ac8cf89623227866ee1e",
               "status": "ai-draft"
             },
             "pt_PT": {
-              "text": "[Starstone] Olha diretamente para um Cabo de Starstone a 6 blocos ou menos e usa /scriptevent starstone:diagnose cable.",
-              "based_on": "3bcef9531e4f6891e6e26aa17712e7c347a6c1852d538050f3cde51c73dcf417",
+              "text": "[Starstone] Olha diretamente para um Cabo de Starstone a 6 blocos ou menos e usa /scriptevent tel_starstone:diagnose cable.",
+              "based_on": "a676d4c03587d8337a59541053b320a39be5a422f598ac8cf89623227866ee1e",
               "status": "ai-draft"
             },
             "pt_BR": {
-              "text": "[Starstone] Olhe diretamente para um Cabo de Starstone a até 6 blocos e use /scriptevent starstone:diagnose cable.",
-              "based_on": "3bcef9531e4f6891e6e26aa17712e7c347a6c1852d538050f3cde51c73dcf417",
+              "text": "[Starstone] Olhe diretamente para um Cabo de Starstone a até 6 blocos e use /scriptevent tel_starstone:diagnose cable.",
+              "based_on": "a676d4c03587d8337a59541053b320a39be5a422f598ac8cf89623227866ee1e",
               "status": "ai-draft"
             },
             "de_DE": {
-              "text": "[Starstone] Schau aus höchstens 6 Blöcken Entfernung direkt auf ein Starstone-Kabel und verwende dann /scriptevent starstone:diagnose cable.",
-              "based_on": "3bcef9531e4f6891e6e26aa17712e7c347a6c1852d538050f3cde51c73dcf417",
+              "text": "[Starstone] Schau aus höchstens 6 Blöcken Entfernung direkt auf ein Starstone-Kabel und verwende dann /scriptevent tel_starstone:diagnose cable.",
+              "based_on": "a676d4c03587d8337a59541053b320a39be5a422f598ac8cf89623227866ee1e",
               "status": "ai-draft"
             },
             "fr_FR": {
-              "text": "[Starstone] Visez un câble de Starstone à 6 blocs maximum, puis utilisez /scriptevent starstone:diagnose cable.",
-              "based_on": "3bcef9531e4f6891e6e26aa17712e7c347a6c1852d538050f3cde51c73dcf417",
+              "text": "[Starstone] Visez un câble de Starstone à 6 blocs maximum, puis utilisez /scriptevent tel_starstone:diagnose cable.",
+              "based_on": "a676d4c03587d8337a59541053b320a39be5a422f598ac8cf89623227866ee1e",
               "status": "ai-draft"
             },
             "pl_PL": {
-              "text": "[Starstone] Spójrz prosto na kabel Starstone z odległości najwyżej 6 bloków, a potem użyj /scriptevent starstone:diagnose cable.",
-              "based_on": "3bcef9531e4f6891e6e26aa17712e7c347a6c1852d538050f3cde51c73dcf417",
+              "text": "[Starstone] Spójrz prosto na kabel Starstone z odległości najwyżej 6 bloków, a potem użyj /scriptevent tel_starstone:diagnose cable.",
+              "based_on": "a676d4c03587d8337a59541053b320a39be5a422f598ac8cf89623227866ee1e",
               "status": "ai-draft"
             }
           }
         },
-        "starstone.message.cable.invalid": {
+        "tel_starstone.message.cable.invalid": {
           "source": "[Starstone] Cable has an unreadable face or connection mask.",
           "context": {
             "meaning": "Developer diagnostic displayed to players who invoke the relevant /scriptevent command: [Starstone] Cable has an unreadable face or connection mask.. Translate labels; retain technical tokens and commands.",
@@ -2295,7 +2295,7 @@
             }
           }
         },
-        "starstone.message.cable.state": {
+        "tel_starstone.message.cable.state": {
           "source": "[Starstone] cable=(%s,%s,%s) face=%s mask=%s arms=%s",
           "context": {
             "meaning": "Developer diagnostic displayed to players who invoke the relevant /scriptevent command: [Starstone] cable=(%s,%s,%s) face=%s mask=%s arms=%s. Translate labels; retain technical tokens and commands.",
@@ -2383,7 +2383,7 @@
             }
           }
         },
-        "starstone.message.corner.support": {
+        "tel_starstone.message.corner.support": {
           "source": "[Starstone] Inner Corner needs two perpendicular solid support faces.",
           "context": {
             "meaning": "Placement of an electrical inside-corner piece refused: two perpendicular solid support faces are needed.",
@@ -2548,7 +2548,7 @@
             }
           }
         },
-        "tile.starstone:spike_trap.name": {
+        "tile.tel_starstone:spike_trap.name": {
           "source": "Spike Trap",
           "context": {
             "meaning": "Spike Trap. Device name without the Starstone prefix (owner naming rule 2026-12-04; Starstone stays only on materials and generic parts): a full block that, while its Starstone network is powered, shoots iron spikes out of one face on a timed beat and damages mobs and players in the block in front of it. Crafted with a trident. Starstone is the mod/material brand.",
@@ -2602,7 +2602,7 @@
             }
           }
         },
-        "tile.starstone:flame_jet.name": {
+        "tile.tel_starstone:flame_jet.name": {
           "source": "Flame Jet",
           "context": {
             "meaning": "Flame Jet. Device name without the Starstone prefix (owner naming rule 2026-12-04; Starstone stays only on materials and generic parts): a full block that, while its Starstone network is powered, shoots a two-block jet of fire out of one face on a timed beat, hurting mobs and players in front of it and setting them on fire. Crafted with a blaze rod; a sibling of the Spike Trap. Starstone is the mod/material brand.",
@@ -2656,7 +2656,7 @@
             }
           }
         },
-        "entity.starstone:spike_trap_display.name": {
+        "entity.tel_starstone:spike_trap_display.name": {
           "source": "Spikes",
           "context": {
             "meaning": "The iron spikes a Spike Trap shoots out: an invisible helper entity that only shows the spikes. Its name appears only in commands and debug views.",
@@ -2710,7 +2710,7 @@
             }
           }
         },
-        "tile.starstone:neon_a.name": {
+        "tile.tel_starstone:neon_a.name": {
           "source": "Neon Letter A",
           "context": {
             "meaning": "Neon sign block showing the capital letter 'A'. A thin glowing tube shape that lights up when its Starstone network has power. Placeable block item.",
@@ -2764,7 +2764,7 @@
             }
           }
         },
-        "tile.starstone:neon_a_dyed.name": {
+        "tile.tel_starstone:neon_a_dyed.name": {
           "source": "Neon Letter A",
           "context": {
             "meaning": "Neon sign block showing the capital letter 'A'. A thin glowing tube shape that lights up when its Starstone network has power. Same block after a dye was used on it (hidden variant); same name as the undyed one.",
@@ -2818,7 +2818,7 @@
             }
           }
         },
-        "tile.starstone:neon_b.name": {
+        "tile.tel_starstone:neon_b.name": {
           "source": "Neon Letter B",
           "context": {
             "meaning": "Neon sign block showing the capital letter 'B'. A thin glowing tube shape that lights up when its Starstone network has power. Placeable block item.",
@@ -2872,7 +2872,7 @@
             }
           }
         },
-        "tile.starstone:neon_b_dyed.name": {
+        "tile.tel_starstone:neon_b_dyed.name": {
           "source": "Neon Letter B",
           "context": {
             "meaning": "Neon sign block showing the capital letter 'B'. A thin glowing tube shape that lights up when its Starstone network has power. Same block after a dye was used on it (hidden variant); same name as the undyed one.",
@@ -2926,7 +2926,7 @@
             }
           }
         },
-        "tile.starstone:neon_c.name": {
+        "tile.tel_starstone:neon_c.name": {
           "source": "Neon Letter C",
           "context": {
             "meaning": "Neon sign block showing the capital letter 'C'. A thin glowing tube shape that lights up when its Starstone network has power. Placeable block item.",
@@ -2980,7 +2980,7 @@
             }
           }
         },
-        "tile.starstone:neon_c_dyed.name": {
+        "tile.tel_starstone:neon_c_dyed.name": {
           "source": "Neon Letter C",
           "context": {
             "meaning": "Neon sign block showing the capital letter 'C'. A thin glowing tube shape that lights up when its Starstone network has power. Same block after a dye was used on it (hidden variant); same name as the undyed one.",
@@ -3034,7 +3034,7 @@
             }
           }
         },
-        "tile.starstone:neon_d.name": {
+        "tile.tel_starstone:neon_d.name": {
           "source": "Neon Letter D",
           "context": {
             "meaning": "Neon sign block showing the capital letter 'D'. A thin glowing tube shape that lights up when its Starstone network has power. Placeable block item.",
@@ -3088,7 +3088,7 @@
             }
           }
         },
-        "tile.starstone:neon_d_dyed.name": {
+        "tile.tel_starstone:neon_d_dyed.name": {
           "source": "Neon Letter D",
           "context": {
             "meaning": "Neon sign block showing the capital letter 'D'. A thin glowing tube shape that lights up when its Starstone network has power. Same block after a dye was used on it (hidden variant); same name as the undyed one.",
@@ -3142,7 +3142,7 @@
             }
           }
         },
-        "tile.starstone:neon_e.name": {
+        "tile.tel_starstone:neon_e.name": {
           "source": "Neon Letter E",
           "context": {
             "meaning": "Neon sign block showing the capital letter 'E'. A thin glowing tube shape that lights up when its Starstone network has power. Placeable block item.",
@@ -3196,7 +3196,7 @@
             }
           }
         },
-        "tile.starstone:neon_e_dyed.name": {
+        "tile.tel_starstone:neon_e_dyed.name": {
           "source": "Neon Letter E",
           "context": {
             "meaning": "Neon sign block showing the capital letter 'E'. A thin glowing tube shape that lights up when its Starstone network has power. Same block after a dye was used on it (hidden variant); same name as the undyed one.",
@@ -3250,7 +3250,7 @@
             }
           }
         },
-        "tile.starstone:neon_f.name": {
+        "tile.tel_starstone:neon_f.name": {
           "source": "Neon Letter F",
           "context": {
             "meaning": "Neon sign block showing the capital letter 'F'. A thin glowing tube shape that lights up when its Starstone network has power. Placeable block item.",
@@ -3304,7 +3304,7 @@
             }
           }
         },
-        "tile.starstone:neon_f_dyed.name": {
+        "tile.tel_starstone:neon_f_dyed.name": {
           "source": "Neon Letter F",
           "context": {
             "meaning": "Neon sign block showing the capital letter 'F'. A thin glowing tube shape that lights up when its Starstone network has power. Same block after a dye was used on it (hidden variant); same name as the undyed one.",
@@ -3358,7 +3358,7 @@
             }
           }
         },
-        "tile.starstone:neon_g.name": {
+        "tile.tel_starstone:neon_g.name": {
           "source": "Neon Letter G",
           "context": {
             "meaning": "Neon sign block showing the capital letter 'G'. A thin glowing tube shape that lights up when its Starstone network has power. Placeable block item.",
@@ -3412,7 +3412,7 @@
             }
           }
         },
-        "tile.starstone:neon_g_dyed.name": {
+        "tile.tel_starstone:neon_g_dyed.name": {
           "source": "Neon Letter G",
           "context": {
             "meaning": "Neon sign block showing the capital letter 'G'. A thin glowing tube shape that lights up when its Starstone network has power. Same block after a dye was used on it (hidden variant); same name as the undyed one.",
@@ -3466,7 +3466,7 @@
             }
           }
         },
-        "tile.starstone:neon_h.name": {
+        "tile.tel_starstone:neon_h.name": {
           "source": "Neon Letter H",
           "context": {
             "meaning": "Neon sign block showing the capital letter 'H'. A thin glowing tube shape that lights up when its Starstone network has power. Placeable block item.",
@@ -3520,7 +3520,7 @@
             }
           }
         },
-        "tile.starstone:neon_h_dyed.name": {
+        "tile.tel_starstone:neon_h_dyed.name": {
           "source": "Neon Letter H",
           "context": {
             "meaning": "Neon sign block showing the capital letter 'H'. A thin glowing tube shape that lights up when its Starstone network has power. Same block after a dye was used on it (hidden variant); same name as the undyed one.",
@@ -3574,7 +3574,7 @@
             }
           }
         },
-        "tile.starstone:neon_i.name": {
+        "tile.tel_starstone:neon_i.name": {
           "source": "Neon Letter I",
           "context": {
             "meaning": "Neon sign block showing the capital letter 'I'. A thin glowing tube shape that lights up when its Starstone network has power. Placeable block item.",
@@ -3628,7 +3628,7 @@
             }
           }
         },
-        "tile.starstone:neon_i_dyed.name": {
+        "tile.tel_starstone:neon_i_dyed.name": {
           "source": "Neon Letter I",
           "context": {
             "meaning": "Neon sign block showing the capital letter 'I'. A thin glowing tube shape that lights up when its Starstone network has power. Same block after a dye was used on it (hidden variant); same name as the undyed one.",
@@ -3682,7 +3682,7 @@
             }
           }
         },
-        "tile.starstone:neon_j.name": {
+        "tile.tel_starstone:neon_j.name": {
           "source": "Neon Letter J",
           "context": {
             "meaning": "Neon sign block showing the capital letter 'J'. A thin glowing tube shape that lights up when its Starstone network has power. Placeable block item.",
@@ -3736,7 +3736,7 @@
             }
           }
         },
-        "tile.starstone:neon_j_dyed.name": {
+        "tile.tel_starstone:neon_j_dyed.name": {
           "source": "Neon Letter J",
           "context": {
             "meaning": "Neon sign block showing the capital letter 'J'. A thin glowing tube shape that lights up when its Starstone network has power. Same block after a dye was used on it (hidden variant); same name as the undyed one.",
@@ -3790,7 +3790,7 @@
             }
           }
         },
-        "tile.starstone:neon_k.name": {
+        "tile.tel_starstone:neon_k.name": {
           "source": "Neon Letter K",
           "context": {
             "meaning": "Neon sign block showing the capital letter 'K'. A thin glowing tube shape that lights up when its Starstone network has power. Placeable block item.",
@@ -3844,7 +3844,7 @@
             }
           }
         },
-        "tile.starstone:neon_k_dyed.name": {
+        "tile.tel_starstone:neon_k_dyed.name": {
           "source": "Neon Letter K",
           "context": {
             "meaning": "Neon sign block showing the capital letter 'K'. A thin glowing tube shape that lights up when its Starstone network has power. Same block after a dye was used on it (hidden variant); same name as the undyed one.",
@@ -3898,7 +3898,7 @@
             }
           }
         },
-        "tile.starstone:neon_l.name": {
+        "tile.tel_starstone:neon_l.name": {
           "source": "Neon Letter L",
           "context": {
             "meaning": "Neon sign block showing the capital letter 'L'. A thin glowing tube shape that lights up when its Starstone network has power. Placeable block item.",
@@ -3952,7 +3952,7 @@
             }
           }
         },
-        "tile.starstone:neon_l_dyed.name": {
+        "tile.tel_starstone:neon_l_dyed.name": {
           "source": "Neon Letter L",
           "context": {
             "meaning": "Neon sign block showing the capital letter 'L'. A thin glowing tube shape that lights up when its Starstone network has power. Same block after a dye was used on it (hidden variant); same name as the undyed one.",
@@ -4006,7 +4006,7 @@
             }
           }
         },
-        "tile.starstone:neon_m.name": {
+        "tile.tel_starstone:neon_m.name": {
           "source": "Neon Letter M",
           "context": {
             "meaning": "Neon sign block showing the capital letter 'M'. A thin glowing tube shape that lights up when its Starstone network has power. Placeable block item.",
@@ -4060,7 +4060,7 @@
             }
           }
         },
-        "tile.starstone:neon_m_dyed.name": {
+        "tile.tel_starstone:neon_m_dyed.name": {
           "source": "Neon Letter M",
           "context": {
             "meaning": "Neon sign block showing the capital letter 'M'. A thin glowing tube shape that lights up when its Starstone network has power. Same block after a dye was used on it (hidden variant); same name as the undyed one.",
@@ -4114,7 +4114,7 @@
             }
           }
         },
-        "tile.starstone:neon_n.name": {
+        "tile.tel_starstone:neon_n.name": {
           "source": "Neon Letter N",
           "context": {
             "meaning": "Neon sign block showing the capital letter 'N'. A thin glowing tube shape that lights up when its Starstone network has power. Placeable block item.",
@@ -4168,7 +4168,7 @@
             }
           }
         },
-        "tile.starstone:neon_n_dyed.name": {
+        "tile.tel_starstone:neon_n_dyed.name": {
           "source": "Neon Letter N",
           "context": {
             "meaning": "Neon sign block showing the capital letter 'N'. A thin glowing tube shape that lights up when its Starstone network has power. Same block after a dye was used on it (hidden variant); same name as the undyed one.",
@@ -4222,7 +4222,7 @@
             }
           }
         },
-        "tile.starstone:neon_o.name": {
+        "tile.tel_starstone:neon_o.name": {
           "source": "Neon Letter O",
           "context": {
             "meaning": "Neon sign block showing the capital letter 'O'. A thin glowing tube shape that lights up when its Starstone network has power. Placeable block item.",
@@ -4276,7 +4276,7 @@
             }
           }
         },
-        "tile.starstone:neon_o_dyed.name": {
+        "tile.tel_starstone:neon_o_dyed.name": {
           "source": "Neon Letter O",
           "context": {
             "meaning": "Neon sign block showing the capital letter 'O'. A thin glowing tube shape that lights up when its Starstone network has power. Same block after a dye was used on it (hidden variant); same name as the undyed one.",
@@ -4330,7 +4330,7 @@
             }
           }
         },
-        "tile.starstone:neon_p.name": {
+        "tile.tel_starstone:neon_p.name": {
           "source": "Neon Letter P",
           "context": {
             "meaning": "Neon sign block showing the capital letter 'P'. A thin glowing tube shape that lights up when its Starstone network has power. Placeable block item.",
@@ -4384,7 +4384,7 @@
             }
           }
         },
-        "tile.starstone:neon_p_dyed.name": {
+        "tile.tel_starstone:neon_p_dyed.name": {
           "source": "Neon Letter P",
           "context": {
             "meaning": "Neon sign block showing the capital letter 'P'. A thin glowing tube shape that lights up when its Starstone network has power. Same block after a dye was used on it (hidden variant); same name as the undyed one.",
@@ -4438,7 +4438,7 @@
             }
           }
         },
-        "tile.starstone:neon_q.name": {
+        "tile.tel_starstone:neon_q.name": {
           "source": "Neon Letter Q",
           "context": {
             "meaning": "Neon sign block showing the capital letter 'Q'. A thin glowing tube shape that lights up when its Starstone network has power. Placeable block item.",
@@ -4492,7 +4492,7 @@
             }
           }
         },
-        "tile.starstone:neon_q_dyed.name": {
+        "tile.tel_starstone:neon_q_dyed.name": {
           "source": "Neon Letter Q",
           "context": {
             "meaning": "Neon sign block showing the capital letter 'Q'. A thin glowing tube shape that lights up when its Starstone network has power. Same block after a dye was used on it (hidden variant); same name as the undyed one.",
@@ -4546,7 +4546,7 @@
             }
           }
         },
-        "tile.starstone:neon_r.name": {
+        "tile.tel_starstone:neon_r.name": {
           "source": "Neon Letter R",
           "context": {
             "meaning": "Neon sign block showing the capital letter 'R'. A thin glowing tube shape that lights up when its Starstone network has power. Placeable block item.",
@@ -4600,7 +4600,7 @@
             }
           }
         },
-        "tile.starstone:neon_r_dyed.name": {
+        "tile.tel_starstone:neon_r_dyed.name": {
           "source": "Neon Letter R",
           "context": {
             "meaning": "Neon sign block showing the capital letter 'R'. A thin glowing tube shape that lights up when its Starstone network has power. Same block after a dye was used on it (hidden variant); same name as the undyed one.",
@@ -4654,7 +4654,7 @@
             }
           }
         },
-        "tile.starstone:neon_s.name": {
+        "tile.tel_starstone:neon_s.name": {
           "source": "Neon Letter S",
           "context": {
             "meaning": "Neon sign block showing the capital letter 'S'. A thin glowing tube shape that lights up when its Starstone network has power. Placeable block item.",
@@ -4708,7 +4708,7 @@
             }
           }
         },
-        "tile.starstone:neon_s_dyed.name": {
+        "tile.tel_starstone:neon_s_dyed.name": {
           "source": "Neon Letter S",
           "context": {
             "meaning": "Neon sign block showing the capital letter 'S'. A thin glowing tube shape that lights up when its Starstone network has power. Same block after a dye was used on it (hidden variant); same name as the undyed one.",
@@ -4762,7 +4762,7 @@
             }
           }
         },
-        "tile.starstone:neon_t.name": {
+        "tile.tel_starstone:neon_t.name": {
           "source": "Neon Letter T",
           "context": {
             "meaning": "Neon sign block showing the capital letter 'T'. A thin glowing tube shape that lights up when its Starstone network has power. Placeable block item.",
@@ -4816,7 +4816,7 @@
             }
           }
         },
-        "tile.starstone:neon_t_dyed.name": {
+        "tile.tel_starstone:neon_t_dyed.name": {
           "source": "Neon Letter T",
           "context": {
             "meaning": "Neon sign block showing the capital letter 'T'. A thin glowing tube shape that lights up when its Starstone network has power. Same block after a dye was used on it (hidden variant); same name as the undyed one.",
@@ -4870,7 +4870,7 @@
             }
           }
         },
-        "tile.starstone:neon_u.name": {
+        "tile.tel_starstone:neon_u.name": {
           "source": "Neon Letter U",
           "context": {
             "meaning": "Neon sign block showing the capital letter 'U'. A thin glowing tube shape that lights up when its Starstone network has power. Placeable block item.",
@@ -4924,7 +4924,7 @@
             }
           }
         },
-        "tile.starstone:neon_u_dyed.name": {
+        "tile.tel_starstone:neon_u_dyed.name": {
           "source": "Neon Letter U",
           "context": {
             "meaning": "Neon sign block showing the capital letter 'U'. A thin glowing tube shape that lights up when its Starstone network has power. Same block after a dye was used on it (hidden variant); same name as the undyed one.",
@@ -4978,7 +4978,7 @@
             }
           }
         },
-        "tile.starstone:neon_v.name": {
+        "tile.tel_starstone:neon_v.name": {
           "source": "Neon Letter V",
           "context": {
             "meaning": "Neon sign block showing the capital letter 'V'. A thin glowing tube shape that lights up when its Starstone network has power. Placeable block item.",
@@ -5032,7 +5032,7 @@
             }
           }
         },
-        "tile.starstone:neon_v_dyed.name": {
+        "tile.tel_starstone:neon_v_dyed.name": {
           "source": "Neon Letter V",
           "context": {
             "meaning": "Neon sign block showing the capital letter 'V'. A thin glowing tube shape that lights up when its Starstone network has power. Same block after a dye was used on it (hidden variant); same name as the undyed one.",
@@ -5086,7 +5086,7 @@
             }
           }
         },
-        "tile.starstone:neon_w.name": {
+        "tile.tel_starstone:neon_w.name": {
           "source": "Neon Letter W",
           "context": {
             "meaning": "Neon sign block showing the capital letter 'W'. A thin glowing tube shape that lights up when its Starstone network has power. Placeable block item.",
@@ -5140,7 +5140,7 @@
             }
           }
         },
-        "tile.starstone:neon_w_dyed.name": {
+        "tile.tel_starstone:neon_w_dyed.name": {
           "source": "Neon Letter W",
           "context": {
             "meaning": "Neon sign block showing the capital letter 'W'. A thin glowing tube shape that lights up when its Starstone network has power. Same block after a dye was used on it (hidden variant); same name as the undyed one.",
@@ -5194,7 +5194,7 @@
             }
           }
         },
-        "tile.starstone:neon_x.name": {
+        "tile.tel_starstone:neon_x.name": {
           "source": "Neon Letter X",
           "context": {
             "meaning": "Neon sign block showing the capital letter 'X'. A thin glowing tube shape that lights up when its Starstone network has power. Placeable block item.",
@@ -5248,7 +5248,7 @@
             }
           }
         },
-        "tile.starstone:neon_x_dyed.name": {
+        "tile.tel_starstone:neon_x_dyed.name": {
           "source": "Neon Letter X",
           "context": {
             "meaning": "Neon sign block showing the capital letter 'X'. A thin glowing tube shape that lights up when its Starstone network has power. Same block after a dye was used on it (hidden variant); same name as the undyed one.",
@@ -5302,7 +5302,7 @@
             }
           }
         },
-        "tile.starstone:neon_y.name": {
+        "tile.tel_starstone:neon_y.name": {
           "source": "Neon Letter Y",
           "context": {
             "meaning": "Neon sign block showing the capital letter 'Y'. A thin glowing tube shape that lights up when its Starstone network has power. Placeable block item.",
@@ -5356,7 +5356,7 @@
             }
           }
         },
-        "tile.starstone:neon_y_dyed.name": {
+        "tile.tel_starstone:neon_y_dyed.name": {
           "source": "Neon Letter Y",
           "context": {
             "meaning": "Neon sign block showing the capital letter 'Y'. A thin glowing tube shape that lights up when its Starstone network has power. Same block after a dye was used on it (hidden variant); same name as the undyed one.",
@@ -5410,7 +5410,7 @@
             }
           }
         },
-        "tile.starstone:neon_z.name": {
+        "tile.tel_starstone:neon_z.name": {
           "source": "Neon Letter Z",
           "context": {
             "meaning": "Neon sign block showing the capital letter 'Z'. A thin glowing tube shape that lights up when its Starstone network has power. Placeable block item.",
@@ -5464,7 +5464,7 @@
             }
           }
         },
-        "tile.starstone:neon_z_dyed.name": {
+        "tile.tel_starstone:neon_z_dyed.name": {
           "source": "Neon Letter Z",
           "context": {
             "meaning": "Neon sign block showing the capital letter 'Z'. A thin glowing tube shape that lights up when its Starstone network has power. Same block after a dye was used on it (hidden variant); same name as the undyed one.",
@@ -5518,7 +5518,7 @@
             }
           }
         },
-        "tile.starstone:neon_0.name": {
+        "tile.tel_starstone:neon_0.name": {
           "source": "Neon Digit 0",
           "context": {
             "meaning": "Neon sign block showing the digit '0'. A thin glowing tube shape that lights up when its Starstone network has power. Placeable block item.",
@@ -5572,7 +5572,7 @@
             }
           }
         },
-        "tile.starstone:neon_0_dyed.name": {
+        "tile.tel_starstone:neon_0_dyed.name": {
           "source": "Neon Digit 0",
           "context": {
             "meaning": "Neon sign block showing the digit '0'. A thin glowing tube shape that lights up when its Starstone network has power. Same block after a dye was used on it (hidden variant); same name as the undyed one.",
@@ -5626,7 +5626,7 @@
             }
           }
         },
-        "tile.starstone:neon_1.name": {
+        "tile.tel_starstone:neon_1.name": {
           "source": "Neon Digit 1",
           "context": {
             "meaning": "Neon sign block showing the digit '1'. A thin glowing tube shape that lights up when its Starstone network has power. Placeable block item.",
@@ -5680,7 +5680,7 @@
             }
           }
         },
-        "tile.starstone:neon_1_dyed.name": {
+        "tile.tel_starstone:neon_1_dyed.name": {
           "source": "Neon Digit 1",
           "context": {
             "meaning": "Neon sign block showing the digit '1'. A thin glowing tube shape that lights up when its Starstone network has power. Same block after a dye was used on it (hidden variant); same name as the undyed one.",
@@ -5734,7 +5734,7 @@
             }
           }
         },
-        "tile.starstone:neon_2.name": {
+        "tile.tel_starstone:neon_2.name": {
           "source": "Neon Digit 2",
           "context": {
             "meaning": "Neon sign block showing the digit '2'. A thin glowing tube shape that lights up when its Starstone network has power. Placeable block item.",
@@ -5788,7 +5788,7 @@
             }
           }
         },
-        "tile.starstone:neon_2_dyed.name": {
+        "tile.tel_starstone:neon_2_dyed.name": {
           "source": "Neon Digit 2",
           "context": {
             "meaning": "Neon sign block showing the digit '2'. A thin glowing tube shape that lights up when its Starstone network has power. Same block after a dye was used on it (hidden variant); same name as the undyed one.",
@@ -5842,7 +5842,7 @@
             }
           }
         },
-        "tile.starstone:neon_3.name": {
+        "tile.tel_starstone:neon_3.name": {
           "source": "Neon Digit 3",
           "context": {
             "meaning": "Neon sign block showing the digit '3'. A thin glowing tube shape that lights up when its Starstone network has power. Placeable block item.",
@@ -5896,7 +5896,7 @@
             }
           }
         },
-        "tile.starstone:neon_3_dyed.name": {
+        "tile.tel_starstone:neon_3_dyed.name": {
           "source": "Neon Digit 3",
           "context": {
             "meaning": "Neon sign block showing the digit '3'. A thin glowing tube shape that lights up when its Starstone network has power. Same block after a dye was used on it (hidden variant); same name as the undyed one.",
@@ -5950,7 +5950,7 @@
             }
           }
         },
-        "tile.starstone:neon_4.name": {
+        "tile.tel_starstone:neon_4.name": {
           "source": "Neon Digit 4",
           "context": {
             "meaning": "Neon sign block showing the digit '4'. A thin glowing tube shape that lights up when its Starstone network has power. Placeable block item.",
@@ -6004,7 +6004,7 @@
             }
           }
         },
-        "tile.starstone:neon_4_dyed.name": {
+        "tile.tel_starstone:neon_4_dyed.name": {
           "source": "Neon Digit 4",
           "context": {
             "meaning": "Neon sign block showing the digit '4'. A thin glowing tube shape that lights up when its Starstone network has power. Same block after a dye was used on it (hidden variant); same name as the undyed one.",
@@ -6058,7 +6058,7 @@
             }
           }
         },
-        "tile.starstone:neon_5.name": {
+        "tile.tel_starstone:neon_5.name": {
           "source": "Neon Digit 5",
           "context": {
             "meaning": "Neon sign block showing the digit '5'. A thin glowing tube shape that lights up when its Starstone network has power. Placeable block item.",
@@ -6112,7 +6112,7 @@
             }
           }
         },
-        "tile.starstone:neon_5_dyed.name": {
+        "tile.tel_starstone:neon_5_dyed.name": {
           "source": "Neon Digit 5",
           "context": {
             "meaning": "Neon sign block showing the digit '5'. A thin glowing tube shape that lights up when its Starstone network has power. Same block after a dye was used on it (hidden variant); same name as the undyed one.",
@@ -6166,7 +6166,7 @@
             }
           }
         },
-        "tile.starstone:neon_6.name": {
+        "tile.tel_starstone:neon_6.name": {
           "source": "Neon Digit 6",
           "context": {
             "meaning": "Neon sign block showing the digit '6'. A thin glowing tube shape that lights up when its Starstone network has power. Placeable block item.",
@@ -6220,7 +6220,7 @@
             }
           }
         },
-        "tile.starstone:neon_6_dyed.name": {
+        "tile.tel_starstone:neon_6_dyed.name": {
           "source": "Neon Digit 6",
           "context": {
             "meaning": "Neon sign block showing the digit '6'. A thin glowing tube shape that lights up when its Starstone network has power. Same block after a dye was used on it (hidden variant); same name as the undyed one.",
@@ -6274,7 +6274,7 @@
             }
           }
         },
-        "tile.starstone:neon_7.name": {
+        "tile.tel_starstone:neon_7.name": {
           "source": "Neon Digit 7",
           "context": {
             "meaning": "Neon sign block showing the digit '7'. A thin glowing tube shape that lights up when its Starstone network has power. Placeable block item.",
@@ -6328,7 +6328,7 @@
             }
           }
         },
-        "tile.starstone:neon_7_dyed.name": {
+        "tile.tel_starstone:neon_7_dyed.name": {
           "source": "Neon Digit 7",
           "context": {
             "meaning": "Neon sign block showing the digit '7'. A thin glowing tube shape that lights up when its Starstone network has power. Same block after a dye was used on it (hidden variant); same name as the undyed one.",
@@ -6382,7 +6382,7 @@
             }
           }
         },
-        "tile.starstone:neon_8.name": {
+        "tile.tel_starstone:neon_8.name": {
           "source": "Neon Digit 8",
           "context": {
             "meaning": "Neon sign block showing the digit '8'. A thin glowing tube shape that lights up when its Starstone network has power. Placeable block item.",
@@ -6436,7 +6436,7 @@
             }
           }
         },
-        "tile.starstone:neon_8_dyed.name": {
+        "tile.tel_starstone:neon_8_dyed.name": {
           "source": "Neon Digit 8",
           "context": {
             "meaning": "Neon sign block showing the digit '8'. A thin glowing tube shape that lights up when its Starstone network has power. Same block after a dye was used on it (hidden variant); same name as the undyed one.",
@@ -6490,7 +6490,7 @@
             }
           }
         },
-        "tile.starstone:neon_9.name": {
+        "tile.tel_starstone:neon_9.name": {
           "source": "Neon Digit 9",
           "context": {
             "meaning": "Neon sign block showing the digit '9'. A thin glowing tube shape that lights up when its Starstone network has power. Placeable block item.",
@@ -6544,7 +6544,7 @@
             }
           }
         },
-        "tile.starstone:neon_9_dyed.name": {
+        "tile.tel_starstone:neon_9_dyed.name": {
           "source": "Neon Digit 9",
           "context": {
             "meaning": "Neon sign block showing the digit '9'. A thin glowing tube shape that lights up when its Starstone network has power. Same block after a dye was used on it (hidden variant); same name as the undyed one.",
@@ -6598,7 +6598,7 @@
             }
           }
         },
-        "tile.starstone:neon_colon.name": {
+        "tile.tel_starstone:neon_colon.name": {
           "source": "Neon Symbol :",
           "context": {
             "meaning": "Neon sign block showing the punctuation or symbol character ':'. A thin glowing tube shape that lights up when its Starstone network has power. Placeable block item.",
@@ -6652,7 +6652,7 @@
             }
           }
         },
-        "tile.starstone:neon_colon_dyed.name": {
+        "tile.tel_starstone:neon_colon_dyed.name": {
           "source": "Neon Symbol :",
           "context": {
             "meaning": "Neon sign block showing the punctuation or symbol character ':'. A thin glowing tube shape that lights up when its Starstone network has power. Same block after a dye was used on it (hidden variant); same name as the undyed one.",
@@ -6706,7 +6706,7 @@
             }
           }
         },
-        "tile.starstone:neon_exclamation.name": {
+        "tile.tel_starstone:neon_exclamation.name": {
           "source": "Neon Symbol !",
           "context": {
             "meaning": "Neon sign block showing the punctuation or symbol character '!'. A thin glowing tube shape that lights up when its Starstone network has power. Placeable block item.",
@@ -6760,7 +6760,7 @@
             }
           }
         },
-        "tile.starstone:neon_exclamation_dyed.name": {
+        "tile.tel_starstone:neon_exclamation_dyed.name": {
           "source": "Neon Symbol !",
           "context": {
             "meaning": "Neon sign block showing the punctuation or symbol character '!'. A thin glowing tube shape that lights up when its Starstone network has power. Same block after a dye was used on it (hidden variant); same name as the undyed one.",
@@ -6814,7 +6814,7 @@
             }
           }
         },
-        "tile.starstone:neon_question.name": {
+        "tile.tel_starstone:neon_question.name": {
           "source": "Neon Symbol ?",
           "context": {
             "meaning": "Neon sign block showing the punctuation or symbol character '?'. A thin glowing tube shape that lights up when its Starstone network has power. Placeable block item.",
@@ -6868,7 +6868,7 @@
             }
           }
         },
-        "tile.starstone:neon_question_dyed.name": {
+        "tile.tel_starstone:neon_question_dyed.name": {
           "source": "Neon Symbol ?",
           "context": {
             "meaning": "Neon sign block showing the punctuation or symbol character '?'. A thin glowing tube shape that lights up when its Starstone network has power. Same block after a dye was used on it (hidden variant); same name as the undyed one.",
@@ -6922,7 +6922,7 @@
             }
           }
         },
-        "tile.starstone:neon_plus.name": {
+        "tile.tel_starstone:neon_plus.name": {
           "source": "Neon Symbol +",
           "context": {
             "meaning": "Neon sign block showing the punctuation or symbol character '+'. A thin glowing tube shape that lights up when its Starstone network has power. Placeable block item.",
@@ -6976,7 +6976,7 @@
             }
           }
         },
-        "tile.starstone:neon_plus_dyed.name": {
+        "tile.tel_starstone:neon_plus_dyed.name": {
           "source": "Neon Symbol +",
           "context": {
             "meaning": "Neon sign block showing the punctuation or symbol character '+'. A thin glowing tube shape that lights up when its Starstone network has power. Same block after a dye was used on it (hidden variant); same name as the undyed one.",
@@ -7030,7 +7030,7 @@
             }
           }
         },
-        "tile.starstone:neon_hyphen.name": {
+        "tile.tel_starstone:neon_hyphen.name": {
           "source": "Neon Symbol -",
           "context": {
             "meaning": "Neon sign block showing the punctuation or symbol character '-'. A thin glowing tube shape that lights up when its Starstone network has power. Placeable block item.",
@@ -7084,7 +7084,7 @@
             }
           }
         },
-        "tile.starstone:neon_hyphen_dyed.name": {
+        "tile.tel_starstone:neon_hyphen_dyed.name": {
           "source": "Neon Symbol -",
           "context": {
             "meaning": "Neon sign block showing the punctuation or symbol character '-'. A thin glowing tube shape that lights up when its Starstone network has power. Same block after a dye was used on it (hidden variant); same name as the undyed one.",
@@ -7138,7 +7138,7 @@
             }
           }
         },
-        "tile.starstone:neon_period.name": {
+        "tile.tel_starstone:neon_period.name": {
           "source": "Neon Symbol .",
           "context": {
             "meaning": "Neon sign block showing the punctuation or symbol character '.'. A thin glowing tube shape that lights up when its Starstone network has power. Placeable block item.",
@@ -7192,7 +7192,7 @@
             }
           }
         },
-        "tile.starstone:neon_period_dyed.name": {
+        "tile.tel_starstone:neon_period_dyed.name": {
           "source": "Neon Symbol .",
           "context": {
             "meaning": "Neon sign block showing the punctuation or symbol character '.'. A thin glowing tube shape that lights up when its Starstone network has power. Same block after a dye was used on it (hidden variant); same name as the undyed one.",
@@ -7246,7 +7246,7 @@
             }
           }
         },
-        "tile.starstone:neon_apostrophe.name": {
+        "tile.tel_starstone:neon_apostrophe.name": {
           "source": "Neon Symbol '",
           "context": {
             "meaning": "Neon sign block showing the punctuation or symbol character '''. A thin glowing tube shape that lights up when its Starstone network has power. Placeable block item.",
@@ -7300,7 +7300,7 @@
             }
           }
         },
-        "tile.starstone:neon_apostrophe_dyed.name": {
+        "tile.tel_starstone:neon_apostrophe_dyed.name": {
           "source": "Neon Symbol '",
           "context": {
             "meaning": "Neon sign block showing the punctuation or symbol character '''. A thin glowing tube shape that lights up when its Starstone network has power. Same block after a dye was used on it (hidden variant); same name as the undyed one.",
@@ -7354,7 +7354,7 @@
             }
           }
         },
-        "tile.starstone:neon_at.name": {
+        "tile.tel_starstone:neon_at.name": {
           "source": "Neon Symbol @",
           "context": {
             "meaning": "Neon sign block showing the punctuation or symbol character '@'. A thin glowing tube shape that lights up when its Starstone network has power. Placeable block item.",
@@ -7408,7 +7408,7 @@
             }
           }
         },
-        "tile.starstone:neon_at_dyed.name": {
+        "tile.tel_starstone:neon_at_dyed.name": {
           "source": "Neon Symbol @",
           "context": {
             "meaning": "Neon sign block showing the punctuation or symbol character '@'. A thin glowing tube shape that lights up when its Starstone network has power. Same block after a dye was used on it (hidden variant); same name as the undyed one.",
@@ -7462,7 +7462,7 @@
             }
           }
         },
-        "starstone:itemGroup.name.neon_letters": {
+        "tel_starstone:itemGroup.name.neon_letters": {
           "source": "Neon Letters",
           "context": {
             "meaning": "Name of the collapsible Creative inventory group holding every neon letter, digit and symbol.",
@@ -7516,7 +7516,7 @@
             }
           }
         },
-        "starstone:itemGroup.name.network": {
+        "tel_starstone:itemGroup.name.network": {
           "source": "Starstone Network",
           "context": {
             "meaning": "Name of the collapsible Creative inventory group holding every part that builds a Starstone power network: Generator, Cable, Inner Corner, Conduit, Bridge and the two Redstone adapters. Starstone is the mod/material brand (glossary).",
@@ -7570,7 +7570,7 @@
             }
           }
         },
-        "starstone:itemGroup.name.devices": {
+        "tel_starstone:itemGroup.name.devices": {
           "source": "Starstone Devices",
           "context": {
             "meaning": "Name of the collapsible Creative inventory group holding every device a Starstone network powers: Lamp, Force Field, Spike Trap and Flame Jet. Starstone is the mod/material brand (glossary).",
@@ -7624,7 +7624,7 @@
             }
           }
         },
-        "starstone:itemGroup.name.materials": {
+        "tel_starstone:itemGroup.name.materials": {
           "source": "Starstone Materials",
           "context": {
             "meaning": "Name of the collapsible Creative inventory group holding the Starstone crafting materials: Dust, Compressed Dust, Crystal and Block of Starstone. Starstone is the mod/material brand (glossary).",
@@ -7678,7 +7678,7 @@
             }
           }
         },
-        "tile.starstone:hardlight_panel.name": {
+        "tile.tel_starstone:hardlight_panel.name": {
           "source": "Force Field",
           "context": {
             "meaning": "Force Field. Device name without the Starstone prefix (owner naming rule 2026-12-04; Starstone stays only on materials and generic parts): a thin glowing force-field panel that is solid and lit while its Starstone network is powered and passable and faint when off. Panels only pass power to each other, never back into the network. Crafted from glass panes and a Crystal. Use the locale's ordinary science-fiction term for a force field.",
@@ -7732,7 +7732,7 @@
             }
           }
         },
-        "tile.starstone:hologram_pedestal.name": {
+        "tile.tel_starstone:hologram_pedestal.name": {
           "source": "Hologram Pedestal",
           "context": {
             "meaning": "Hologram Pedestal. A low Starstone floor device that, while powered, shows a spinning hologram of an item type the player chooses by using that item on it. Device name without the Starstone prefix (owner naming rule 2026-12-04). A pedestal is a low base, not a podium or a throne.",
@@ -7789,7 +7789,7 @@
             }
           }
         },
-        "entity.starstone:hologram_pedestal_display.name": {
+        "entity.tel_starstone:hologram_pedestal_display.name": {
           "source": "Hologram",
           "context": {
             "meaning": "The hologram a Hologram Pedestal shows: an invisible helper entity that only carries the spinning item and its light beam. Its name appears only in commands and debug views.",
@@ -7846,7 +7846,7 @@
             }
           }
         },
-        "starstone.message.pedestal.unpowered": {
+        "tel_starstone.message.pedestal.unpowered": {
           "source": "Needs Starstone power",
           "context": {
             "meaning": "Hint shown when a player uses a Hologram Pedestal that has no Starstone power: it does nothing until it is connected to a powered Starstone network.",
@@ -7903,7 +7903,7 @@
             }
           }
         },
-        "starstone.message.diagnose.pedestals": {
+        "tel_starstone.message.diagnose.pedestals": {
           "source": "[Starstone] pedestals=%s displays=%s",
           "context": {
             "meaning": "Developer diagnostic displayed to players who invoke the relevant /scriptevent command: [Starstone] pedestals=%s displays=%s. Translate labels; retain technical tokens and commands.",

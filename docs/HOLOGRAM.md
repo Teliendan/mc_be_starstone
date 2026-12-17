@@ -50,7 +50,7 @@ amount, so a spin made many items circle.
 
 | | Decision | Value | Where it lives |
 |---|---|---|---|
-| D1 | Name | "Hologram Pedestal", no prefix | `localization/catalog.json` `tile.starstone:hologram_pedestal.name`; wiki name in `wiki/features.json` |
+| D1 | Name | "Hologram Pedestal", no prefix | `localization/catalog.json` `tile.tel_starstone:hologram_pedestal.name`; wiki name in `wiki/features.json` |
 | D2 | Selection box | 14 x 16 x 14 (the floating item is clickable) | `DECISIONS["selection_size"]` in the generator |
 | D3 | Support for sneak-placed torches and buttons | none (`stair` trick) | `DECISIONS["support_shape"]` |
 | D4 | Inventory icon | top view of the lit block | `make_icon()` in the generator |
@@ -77,7 +77,7 @@ clicked, like vanilla carpets and plates: a side click on a wall places nothing,
 
 ## Display lifecycle (no interval)
 
-- The display is a transient `starstone:hologram_pedestal_display` entity tagged `starstone:pedestal@x,y,z`, one per powered
+- The display is a transient `tel_starstone:hologram_pedestal_display` entity tagged `tel_starstone:pedestal@x,y,z`, one per powered
   pedestal with a stored type. Equipped with `replaceitem entity @s slot.weapon.mainhand 0 <id> 1` (at spawn and one tick
   later; `setEquipment` does not work on this entity).
 - **Created by**: the powered permutation's native tick (every 40 ticks; `ensureDisplay` is O(1) while the display lives and
@@ -86,7 +86,7 @@ clicked, like vanilla carpets and plates: a side click on a wall places nothing,
 - **Removed at once by**: power off (type kept), a placement-index "remove" notification (break, support pop, piston,
   mutation, validation), `blockExplode`, an engine-filtered break.
 - Idle cost per powered pedestal: one Map lookup plus `world.getEntity` per 40 ticks; nothing per tick.
-- **Persistence**: one world dynamic property per pedestal `starstone:pedestal:<dim>|x|y|z` holding the item type id, cleared by
+- **Persistence**: one world dynamic property per pedestal `tel_starstone:pedestal:<dim>|x|y|z` holding the item type id, cleared by
   every removal above. `onPlace` clears a stale key left by a command removal, but only when the previous block was not the
   pedestal itself (a permutation write must keep the type).
 - Real limits (bounded, harmless): a `/setblock` or `/fill` removal leaves the hologram until the chunk unloads; a
@@ -99,7 +99,7 @@ clicked, like vanilla carpets and plates: a side click on a wall places nothing,
   reserved (sprite class, unused), 4 attachable (`q.equipped_item_is_attachable(0)` on the client); an unlisted index falls
   back to flat. Fitted with a measuring station [in game]: 3D blocks centre within about 0.1 px; flat items, tools and
   attachables are recentred.
-- The entity has two int properties only (`starstone:setting`, `starstone:style`): no per-entity float traffic. (A `float`
+- The entity has two int properties only (`tel_starstone:setting`, `tel_starstone:style`): no per-entity float traffic. (A `float`
   property with an int default made the engine drop all properties; `overlay_color` does not tint a held item.)
 - **Contract with a measuring build**: the generator writes each constant as its own `pre_animation` line beginning exactly
   `v.face = `, `v.fx = `, `v.fy = `, `v.fz = `, `v.sz = `, `v.rx = `, `v.ry = `, `v.yaw = `, `v.seed = `, `v.tf = `, `v.ts = `,

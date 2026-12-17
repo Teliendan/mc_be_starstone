@@ -2,11 +2,11 @@
   "format_version": "1.26.70",
   "minecraft:entity": {
     "description": {
-      "identifier": "starstone:hologram_pedestal_display",
+      "identifier": "tel_starstone:hologram_pedestal_display",
       "is_spawnable": false,
       "is_summonable": true,
       "properties": {
-        "starstone:setting": {
+        "tel_starstone:setting": {
           "type": "int",
           "range": [
             0,
@@ -15,7 +15,7 @@
           "default": 0,
           "client_sync": true
         },
-        "starstone:style": {
+        "tel_starstone:style": {
           "type": "int",
           "range": [
             0,
@@ -29,7 +29,7 @@
     "components": {
       "minecraft:type_family": {
         "family": [
-          "starstone_holo_display",
+          "tel_starstone_holo_display",
           "inanimate"
         ]
       },

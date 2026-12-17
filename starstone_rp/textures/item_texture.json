@@ -2,170 +2,170 @@
     "resource_pack_name": "starstone_rp",
     "texture_name": "atlas.items",
     "texture_data": {
-        "starstone_cable": {
-            "textures": "textures/items/starstone_cable"
+        "tel_starstone:cable": {
+            "textures": "textures/tel/starstone/items/cable"
         },
-        "starstone_inner_corner": {
-            "textures": "textures/items/starstone_inner_corner"
+        "tel_starstone:inner_corner": {
+            "textures": "textures/tel/starstone/items/inner_corner"
         },
-        "starstone_bridge": {
-            "textures": "textures/items/starstone_bridge"
+        "tel_starstone:bridge": {
+            "textures": "textures/tel/starstone/items/bridge"
         },
-        "starstone_lamp": {
-            "textures": "textures/items/starstone_lamp"
+        "tel_starstone:lamp": {
+            "textures": "textures/tel/starstone/items/lamp"
         },
-        "starstone_redstone_input": {
-            "textures": "textures/items/starstone_redstone_input"
+        "tel_starstone:redstone_input": {
+            "textures": "textures/tel/starstone/items/redstone_input"
         },
-        "starstone_redstone_output": {
-            "textures": "textures/items/starstone_redstone_output"
+        "tel_starstone:redstone_output": {
+            "textures": "textures/tel/starstone/items/redstone_output"
         },
-        "starstone_dust": {
-            "textures": "textures/items/starstone_dust"
+        "tel_starstone:dust": {
+            "textures": "textures/tel/starstone/items/dust"
         },
-        "starstone_crystal": {
-            "textures": "textures/items/starstone_crystal"
+        "tel_starstone:crystal": {
+            "textures": "textures/tel/starstone/items/crystal"
         },
-        "starstone_compressed_dust": {
-            "textures": "textures/items/starstone_compressed_dust"
+        "tel_starstone:compressed_dust": {
+            "textures": "textures/tel/starstone/items/compressed_dust"
         },
-        "starstone_hardlight_panel": {
-            "textures": "textures/items/starstone_hardlight_panel"
+        "tel_starstone:hardlight_panel": {
+            "textures": "textures/tel/starstone/items/hardlight_panel"
         },
-        "starstone_hologram_pedestal": {
-            "textures": "textures/items/starstone_hologram_pedestal"
+        "tel_starstone:hologram_pedestal": {
+            "textures": "textures/tel/starstone/items/hologram_pedestal"
         },
-        "starstone_neon_a": {
-            "textures": "textures/items/neon/a"
+        "tel_starstone:neon_a": {
+            "textures": "textures/tel/starstone/items/neon/a"
         },
-        "starstone_neon_b": {
-            "textures": "textures/items/neon/b"
+        "tel_starstone:neon_b": {
+            "textures": "textures/tel/starstone/items/neon/b"
         },
-        "starstone_neon_c": {
-            "textures": "textures/items/neon/c"
+        "tel_starstone:neon_c": {
+            "textures": "textures/tel/starstone/items/neon/c"
         },
-        "starstone_neon_d": {
-            "textures": "textures/items/neon/d"
+        "tel_starstone:neon_d": {
+            "textures": "textures/tel/starstone/items/neon/d"
         },
-        "starstone_neon_e": {
-            "textures": "textures/items/neon/e"
+        "tel_starstone:neon_e": {
+            "textures": "textures/tel/starstone/items/neon/e"
         },
-        "starstone_neon_f": {
-            "textures": "textures/items/neon/f"
+        "tel_starstone:neon_f": {
+            "textures": "textures/tel/starstone/items/neon/f"
         },
-        "starstone_neon_g": {
-            "textures": "textures/items/neon/g"
+        "tel_starstone:neon_g": {
+            "textures": "textures/tel/starstone/items/neon/g"
         },
-        "starstone_neon_h": {
-            "textures": "textures/items/neon/h"
+        "tel_starstone:neon_h": {
+            "textures": "textures/tel/starstone/items/neon/h"
         },
-        "starstone_neon_i": {
-            "textures": "textures/items/neon/i"
+        "tel_starstone:neon_i": {
+            "textures": "textures/tel/starstone/items/neon/i"
         },
-        "starstone_neon_j": {
-            "textures": "textures/items/neon/j"
+        "tel_starstone:neon_j": {
+            "textures": "textures/tel/starstone/items/neon/j"
         },
-        "starstone_neon_k": {
-            "textures": "textures/items/neon/k"
+        "tel_starstone:neon_k": {
+            "textures": "textures/tel/starstone/items/neon/k"
         },
-        "starstone_neon_l": {
-            "textures": "textures/items/neon/l"
+        "tel_starstone:neon_l": {
+            "textures": "textures/tel/starstone/items/neon/l"
         },
-        "starstone_neon_m": {
-            "textures": "textures/items/neon/m"
+        "tel_starstone:neon_m": {
+            "textures": "textures/tel/starstone/items/neon/m"
         },
-        "starstone_neon_n": {
-            "textures": "textures/items/neon/n"
+        "tel_starstone:neon_n": {
+            "textures": "textures/tel/starstone/items/neon/n"
         },
-        "starstone_neon_o": {
-            "textures": "textures/items/neon/o"
+        "tel_starstone:neon_o": {
+            "textures": "textures/tel/starstone/items/neon/o"
         },
-        "starstone_neon_p": {
-            "textures": "textures/items/neon/p"
+        "tel_starstone:neon_p": {
+            "textures": "textures/tel/starstone/items/neon/p"
         },
-        "starstone_neon_q": {
-            "textures": "textures/items/neon/q"
+        "tel_starstone:neon_q": {
+            "textures": "textures/tel/starstone/items/neon/q"
         },
-        "starstone_neon_r": {
-            "textures": "textures/items/neon/r"
+        "tel_starstone:neon_r": {
+            "textures": "textures/tel/starstone/items/neon/r"
         },
-        "starstone_neon_s": {
-            "textures": "textures/items/neon/s"
+        "tel_starstone:neon_s": {
+            "textures": "textures/tel/starstone/items/neon/s"
         },
-        "starstone_neon_t": {
-            "textures": "textures/items/neon/t"
+        "tel_starstone:neon_t": {
+            "textures": "textures/tel/starstone/items/neon/t"
         },
-        "starstone_neon_u": {
-            "textures": "textures/items/neon/u"
+        "tel_starstone:neon_u": {
+            "textures": "textures/tel/starstone/items/neon/u"
         },
-        "starstone_neon_v": {
-            "textures": "textures/items/neon/v"
+        "tel_starstone:neon_v": {
+            "textures": "textures/tel/starstone/items/neon/v"
         },
-        "starstone_neon_w": {
-            "textures": "textures/items/neon/w"
+        "tel_starstone:neon_w": {
+            "textures": "textures/tel/starstone/items/neon/w"
         },
-        "starstone_neon_x": {
-            "textures": "textures/items/neon/x"
+        "tel_starstone:neon_x": {
+            "textures": "textures/tel/starstone/items/neon/x"
         },
-        "starstone_neon_y": {
-            "textures": "textures/items/neon/y"
+        "tel_starstone:neon_y": {
+            "textures": "textures/tel/starstone/items/neon/y"
         },
-        "starstone_neon_z": {
-            "textures": "textures/items/neon/z"
+        "tel_starstone:neon_z": {
+            "textures": "textures/tel/starstone/items/neon/z"
         },
-        "starstone_neon_0": {
-            "textures": "textures/items/neon/0"
+        "tel_starstone:neon_0": {
+            "textures": "textures/tel/starstone/items/neon/0"
         },
-        "starstone_neon_1": {
-            "textures": "textures/items/neon/1"
+        "tel_starstone:neon_1": {
+            "textures": "textures/tel/starstone/items/neon/1"
         },
-        "starstone_neon_2": {
-            "textures": "textures/items/neon/2"
+        "tel_starstone:neon_2": {
+            "textures": "textures/tel/starstone/items/neon/2"
         },
-        "starstone_neon_3": {
-            "textures": "textures/items/neon/3"
+        "tel_starstone:neon_3": {
+            "textures": "textures/tel/starstone/items/neon/3"
         },
-        "starstone_neon_4": {
-            "textures": "textures/items/neon/4"
+        "tel_starstone:neon_4": {
+            "textures": "textures/tel/starstone/items/neon/4"
         },
-        "starstone_neon_5": {
-            "textures": "textures/items/neon/5"
+        "tel_starstone:neon_5": {
+            "textures": "textures/tel/starstone/items/neon/5"
         },
-        "starstone_neon_6": {
-            "textures": "textures/items/neon/6"
+        "tel_starstone:neon_6": {
+            "textures": "textures/tel/starstone/items/neon/6"
         },
-        "starstone_neon_7": {
-            "textures": "textures/items/neon/7"
+        "tel_starstone:neon_7": {
+            "textures": "textures/tel/starstone/items/neon/7"
         },
-        "starstone_neon_8": {
-            "textures": "textures/items/neon/8"
+        "tel_starstone:neon_8": {
+            "textures": "textures/tel/starstone/items/neon/8"
         },
-        "starstone_neon_9": {
-            "textures": "textures/items/neon/9"
+        "tel_starstone:neon_9": {
+            "textures": "textures/tel/starstone/items/neon/9"
         },
-        "starstone_neon_colon": {
-            "textures": "textures/items/neon/colon"
+        "tel_starstone:neon_colon": {
+            "textures": "textures/tel/starstone/items/neon/colon"
         },
-        "starstone_neon_exclamation": {
-            "textures": "textures/items/neon/exclamation"
+        "tel_starstone:neon_exclamation": {
+            "textures": "textures/tel/starstone/items/neon/exclamation"
         },
-        "starstone_neon_question": {
-            "textures": "textures/items/neon/question"
+        "tel_starstone:neon_question": {
+            "textures": "textures/tel/starstone/items/neon/question"
         },
-        "starstone_neon_plus": {
-            "textures": "textures/items/neon/plus"
+        "tel_starstone:neon_plus": {
+            "textures": "textures/tel/starstone/items/neon/plus"
         },
-        "starstone_neon_hyphen": {
-            "textures": "textures/items/neon/hyphen"
+        "tel_starstone:neon_hyphen": {
+            "textures": "textures/tel/starstone/items/neon/hyphen"
         },
-        "starstone_neon_period": {
-            "textures": "textures/items/neon/period"
+        "tel_starstone:neon_period": {
+            "textures": "textures/tel/starstone/items/neon/period"
         },
-        "starstone_neon_apostrophe": {
-            "textures": "textures/items/neon/apostrophe"
+        "tel_starstone:neon_apostrophe": {
+            "textures": "textures/tel/starstone/items/neon/apostrophe"
         },
-        "starstone_neon_at": {
-            "textures": "textures/items/neon/at"
+        "tel_starstone:neon_at": {
+            "textures": "textures/tel/starstone/items/neon/at"
         }
     }
 }

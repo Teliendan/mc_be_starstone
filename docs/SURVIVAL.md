@@ -25,24 +25,24 @@ enforced by the verifier). Dust comes from ore only; there is no craftable Dust 
 
 | Result | Grid (`.` = empty) | Key | Method |
 |---|---|---|---|
-| 1 `starstone:starstone_block` | `SSS` x 3 rows | `S` Dust | Crafting table |
+| 1 `tel_starstone:starstone_block` | `SSS` x 3 rows | `S` Dust | Crafting table |
 | 9 Dust | 1 Block of Starstone | | Crafting table |
-| 1 `starstone:cable_item` | `CSC` | `C` copper ingot, `S` Dust | Crafting table |
-| 1 `starstone:inner_corner_item` | `C.` / `.C` | `C` Cable | Crafting table |
-| 1 `starstone:compressed_dust` | `.S.` / `SCS` / `.S.` | `S` Dust, `C` copper ingot | Crafting table |
+| 1 `tel_starstone:cable_item` | `CSC` | `C` copper ingot, `S` Dust | Crafting table |
+| 1 `tel_starstone:inner_corner_item` | `C.` / `.C` | `C` Cable | Crafting table |
+| 1 `tel_starstone:compressed_dust` | `.S.` / `SCS` / `.S.` | `S` Dust, `C` copper ingot | Crafting table |
 | 1 Crystal | 1 Compressed Dust + fuel | | Furnace |
 | 1 Dust | 1 Silk-Touched Starstone Ore + fuel | | Furnace or blast furnace |
-| 4 `starstone:bridge` | `.C.` / `CIC` / `.C.` | `C` Cable, `I` iron ingot | Crafting table |
-| 2 `starstone:conduit` | `.D.` / `CSC` / `.D.` | `D` Dust, `C` copper ingot, `S` chiseled stone bricks | Crafting table |
-| 2 `starstone:conduit_elbow` | `.C.` / `CSD` / `.D.` | as the Conduit, top Dust and right copper swapped | Crafting table |
-| 1 `starstone:generator` | `CCC` / `SGS` / `CCC` | `C` copper ingot, `S` Crystal, `G` gold ingot | Crafting table |
-| 1 `starstone:lamp` | `.C.` / `.S.` / `.G.` | `S` Crystal, `G` glass, `C` copper ingot | Crafting table |
-| 1 `starstone:hologram_pedestal` | `.P.` / `.C.` / `SSS` | `P` glass pane, `C` Crystal, `S` smooth stone slab (unlocks with Crystal) | Crafting table |
-| 1 `starstone:redstone_input` | `.C.` / `RXD` / `.S.` | `S` Crystal, `D` Dust, `C` copper ingot, `R` redstone, `X` comparator | Crafting table |
-| 1 `starstone:redstone_output` | `.C.` / `DXR` / `.S.` | `S` Crystal, `D` Dust, `C` copper ingot, `R` redstone, `X` repeater | Crafting table |
-| 2 `starstone:spike_trap` | `III` / `BTB` / `BSB` | `I` iron ingot, `T` trident, `B` chiseled stone bricks, `S` Crystal | Crafting table |
-| 2 `starstone:flame_jet` | `III` / `BRB` / `BSB` | `I` iron ingot, `R` blaze rod, `B` chiseled stone bricks, `S` Crystal | Crafting table |
-| 8 `starstone:hardlight_panel` | `GGG` / `GSG` / `GGG` | `G` glass pane, `S` Crystal | Crafting table (unlocks on carrying a Crystal) |
+| 4 `tel_starstone:bridge` | `.C.` / `CIC` / `.C.` | `C` Cable, `I` iron ingot | Crafting table |
+| 2 `tel_starstone:conduit` | `.D.` / `CSC` / `.D.` | `D` Dust, `C` copper ingot, `S` chiseled stone bricks | Crafting table |
+| 2 `tel_starstone:conduit_elbow` | `.C.` / `CSD` / `.D.` | as the Conduit, top Dust and right copper swapped | Crafting table |
+| 1 `tel_starstone:generator` | `CCC` / `SGS` / `CCC` | `C` copper ingot, `S` Crystal, `G` gold ingot | Crafting table |
+| 1 `tel_starstone:lamp` | `.C.` / `.S.` / `.G.` | `S` Crystal, `G` glass, `C` copper ingot | Crafting table |
+| 1 `tel_starstone:hologram_pedestal` | `.P.` / `.C.` / `SSS` | `P` glass pane, `C` Crystal, `S` smooth stone slab (unlocks with Crystal) | Crafting table |
+| 1 `tel_starstone:redstone_input` | `.C.` / `RXD` / `.S.` | `S` Crystal, `D` Dust, `C` copper ingot, `R` redstone, `X` comparator | Crafting table |
+| 1 `tel_starstone:redstone_output` | `.C.` / `DXR` / `.S.` | `S` Crystal, `D` Dust, `C` copper ingot, `R` redstone, `X` repeater | Crafting table |
+| 2 `tel_starstone:spike_trap` | `III` / `BTB` / `BSB` | `I` iron ingot, `T` trident, `B` chiseled stone bricks, `S` Crystal | Crafting table |
+| 2 `tel_starstone:flame_jet` | `III` / `BRB` / `BSB` | `I` iron ingot, `R` blaze rod, `B` chiseled stone bricks, `S` Crystal | Crafting table |
+| 8 `tel_starstone:hardlight_panel` | `GGG` / `GSG` / `GGG` | `G` glass pane, `S` Crystal | Crafting table (unlocks on carrying a Crystal) |
 | 4 neon letters (optional pack) | the glyph's braille cell in columns 2-3, Crystal bottom left; column 1 the prefix: `D` top = `@`, middle = `+`, both = digits ([NEON-LETTERS.md](NEON-LETTERS.md)) | `D` Dust (raised dot), `g` glass pane (flat dot), `C` Crystal | Crafting table |
 
 A Generator therefore costs at least eight mined Dust (through two Crystals), two copper ingots in the precursors, six copper
@@ -54,7 +54,7 @@ four-Dust step can be automated with a vanilla Crafter. A custom Crystal Kiln st
 
 ## Generation tuning (one home)
 
-- `starstone:ore_underground`: four uniform attempts per Overworld chunk, Y -64 to 15. `starstone:ore_deep`: eight triangular
+- `tel_starstone:ore_underground`: four uniform attempts per Overworld chunk, Y -64 to 15. `tel_starstone:ore_deep`: eight triangular
   attempts, Y -96 to -32. Both place one ore feature with `count: 8`, replacing stone or deepslate; no air-exposure discard.
 - These mirror the bundled vanilla Redstone Ore rules: parity with the versioned reference configuration, not a guarantee of
   equal measured counts; existing chunks are not regenerated, so a new world is needed to see a change.

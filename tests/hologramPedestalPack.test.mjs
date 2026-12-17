@@ -6,14 +6,14 @@ import fs from 'node:fs';
 const bp = 'starstone_bp';
 const rp = 'starstone_rp';
 const read = file => JSON.parse(fs.readFileSync(file, 'utf8').replace(/^﻿/, ''));
-const ID = 'starstone:hologram_pedestal';
-const DISPLAY = 'starstone:hologram_pedestal_display';
+const ID = 'tel_starstone:hologram_pedestal';
+const DISPLAY = 'tel_starstone:hologram_pedestal_display';
 
 const block = read(`${bp}/blocks/hologram_pedestal.json`)['minecraft:block'];
 assert.equal(block.description.identifier, ID);
-assert.deepEqual(block.description.states, { 'starstone:setting': [0, 1, 2, 3, 4, 5, 6, 7], 'starstone:powered': [false, true] });
+assert.deepEqual(block.description.states, { 'tel_starstone:setting': [0, 1, 2, 3, 4, 5, 6, 7], 'tel_starstone:powered': [false, true] });
 assert.equal(block.description.traits, undefined, 'no placement trait: the mount face is fixed in constants.js');
-assert.deepEqual(block.description.menu_category, { category: 'items', group: 'starstone:itemGroup.name.devices' });
+assert.deepEqual(block.description.menu_category, { category: 'items', group: 'tel_starstone:itemGroup.name.devices' });
 const states = Object.values(block.description.states).reduce((n, values) => n * values.length, 1);
 assert.equal(states, 16, 'docs/NEON-LETTERS.md budget: 16 permutations');
 
@@ -34,25 +34,25 @@ assert.equal(c['minecraft:flammable'], false);
 assert.deepEqual(c['minecraft:liquid_detection'].detection_rules[0], { liquid_type: 'water', can_contain_liquid: true,
     on_liquid_touches: 'no_reaction', stops_liquid_flowing_from_direction: [], use_liquid_clipping: false });
 assert.deepEqual(c['minecraft:support'], { shape: 'stair' }, 'gives no support to sneak-placed torches and buttons (owner decision D3)');
-assert.equal(c['minecraft:loot'], 'loot_tables/blocks/hologram_pedestal.json');
-assert.deepEqual(Object.keys(c).filter(k => !k.startsWith('minecraft:')).sort(), ['starstone:hologram_pedestal', 'starstone:piston_support']);
+assert.equal(c['minecraft:loot'], 'loot_tables/tel/starstone/blocks/hologram_pedestal.json');
+assert.deepEqual(Object.keys(c).filter(k => !k.startsWith('minecraft:')).sort(), ['tel_starstone:hologram_pedestal', 'tel_starstone:piston_support']);
 assert.deepEqual(c['minecraft:neighbor_change'], { neighbor_directions: ['down'] }, 'listens to the block below only (fixed face up)');
 
 // Powered permutation: light 7, the native tick, and EVERY custom component (a permutation's components replace the base list)
 assert.equal(block.permutations.length, 9);
 const powered = block.permutations[0];
-assert.match(powered.condition, /starstone:powered'\) == true$/);
+assert.match(powered.condition, /tel_starstone:powered'\) == true$/);
 assert.equal(powered.components['minecraft:light_emission'], 7);
 assert.deepEqual(powered.components['minecraft:tick'], { interval_range: [40, 40], looping: true });
-for (const name of ['starstone:hologram_pedestal', 'starstone:piston_support', 'starstone:hologram_pedestal_on']) {
+for (const name of ['tel_starstone:hologram_pedestal', 'tel_starstone:piston_support', 'tel_starstone:hologram_pedestal_on']) {
     assert.ok(name in powered.components, `${name} stays on the powered permutation`);
 }
 // Setting s lights one face (N, E, S, W, N, E, S, W): magenta for 0-3, yellow for 4-7, and the lit lens
 const FACES = ['light_n', 'light_e', 'light_s', 'light_w'];
-const tex = mi => mi.texture.replace('starstone:hologram_', '');
+const tex = mi => mi.texture.replace('tel_starstone:hologram_', '');
 for (let s = 0; s < 8; s++) {
     const { condition, components } = block.permutations[1 + s];
-    assert.match(condition, new RegExp(`starstone:setting'\\) == ${s}$`));
+    assert.match(condition, new RegExp(`tel_starstone:setting'\\) == ${s}$`));
     const mi = components['minecraft:material_instances'];
     assert.equal(tex(mi.top), 'top_on', 'the lens is lit while powered');
     for (const [i, face] of FACES.entries()) assert.equal(tex(mi[face]), i === s % 4 ? (s < 4 ? 'light_magenta' : 'light_yellow') : 'light_off', `setting ${s}, ${face}`);
@@ -64,27 +64,27 @@ for (const face of FACES) assert.equal(tex(off[face]), 'light_off');
 // Atlas keys, texture files with texture sets
 const terrain = read(`${rp}/textures/terrain_texture.json`).texture_data;
 for (const name of ['side', 'top_off', 'top_on', 'light_off', 'light_magenta', 'light_yellow']) {
-    const key = `starstone:hologram_${name}`;
-    assert.equal(terrain[key]?.textures, `textures/blocks/hologram/${name}`, key);
-    for (const ext of ['png', 'texture_set.json']) assert.ok(fs.existsSync(`${rp}/textures/blocks/hologram/${name}.${ext}`), `${name}.${ext}`);
+    const key = `tel_starstone:hologram_${name}`;
+    assert.equal(terrain[key]?.textures, `textures/tel/starstone/blocks/hologram/${name}`, key);
+    for (const ext of ['png', 'texture_set.json']) assert.ok(fs.existsSync(`${rp}/textures/tel/starstone/blocks/hologram/${name}.${ext}`), `${name}.${ext}`);
 }
-assert.equal(read(`${rp}/textures/item_texture.json`).texture_data.starstone_hologram_pedestal.textures, 'textures/items/starstone_hologram_pedestal');
+assert.equal(read(`${rp}/textures/item_texture.json`).texture_data['tel_starstone:hologram_pedestal'].textures, 'textures/tel/starstone/items/hologram_pedestal');
 assert.deepEqual(read(`${rp}/blocks.json`)[ID], { sound: 'glass' });
 
 // Item, loot, recipe, catalog
 const item = read(`${bp}/items/hologram_pedestal.json`)['minecraft:item'];
-assert.equal(item.components['minecraft:icon'], 'starstone_hologram_pedestal');
-assert.equal(item.components['minecraft:display_name'].value, 'tile.starstone:hologram_pedestal.name');
+assert.equal(item.components['minecraft:icon'], 'tel_starstone:hologram_pedestal');
+assert.equal(item.components['minecraft:display_name'].value, 'tile.tel_starstone:hologram_pedestal.name');
 assert.deepEqual(item.components['minecraft:block_placer'], { block: ID, replace_block_item: true });
-assert.deepEqual(read(`${bp}/loot_tables/blocks/hologram_pedestal.json`).pools[0].entries, [{ type: 'item', name: ID }], 'drops itself');
+assert.deepEqual(read(`${bp}/loot_tables/tel/starstone/blocks/hologram_pedestal.json`).pools[0].entries, [{ type: 'item', name: ID }], 'drops itself');
 const recipe = read(`${bp}/recipes/hologram_pedestal.json`)['minecraft:recipe_shaped'];
 assert.deepEqual(recipe.pattern, [' P ', ' C ', 'SSS']);
-assert.deepEqual(recipe.key, { P: { item: 'minecraft:glass_pane' }, C: { item: 'starstone:crystal' }, S: { item: 'minecraft:smooth_stone_slab' } });
+assert.deepEqual(recipe.key, { P: { item: 'minecraft:glass_pane' }, C: { item: 'tel_starstone:crystal' }, S: { item: 'minecraft:smooth_stone_slab' } });
 assert.deepEqual(recipe.result, { item: ID, count: 1 });
-assert.deepEqual(recipe.unlock, [{ item: 'starstone:crystal' }]);
+assert.deepEqual(recipe.unlock, [{ item: 'tel_starstone:crystal' }]);
 const catalog = read(`${bp}/item_catalog/crafting_item_catalog.json`);
 const devices = catalog['minecraft:crafting_items_catalog'].categories.flatMap(cat => cat.groups ?? [])
-    .find(g => g.group_identifier.name === 'starstone:itemGroup.name.devices');
+    .find(g => g.group_identifier.name === 'tel_starstone:itemGroup.name.devices');
 assert.equal(devices.items.at(-1), ID, 'last in Starstone Devices (owner decision D5)');
 assert.equal(devices.items.filter(id => id === ID).length, 1);
 assert.ok(read(`${bp}/block_materials.json`).blocks[ID], 'material policy row');
@@ -92,10 +92,10 @@ assert.ok(read(`${bp}/block_materials.json`).blocks[ID], 'material policy row');
 // Display entity: int properties only, transient, no float property (the float trap)
 const entity = read(`${bp}/entities/hologram_pedestal_display.json`)['minecraft:entity'];
 assert.equal(entity.description.identifier, DISPLAY);
-assert.deepEqual(Object.keys(entity.description.properties).sort(), ['starstone:setting', 'starstone:style']);
+assert.deepEqual(Object.keys(entity.description.properties).sort(), ['tel_starstone:setting', 'tel_starstone:style']);
 for (const p of Object.values(entity.description.properties)) assert.equal(p.type, 'int');
-assert.deepEqual(entity.description.properties['starstone:setting'].range, [0, 7]);
-assert.deepEqual(entity.description.properties['starstone:style'].range, [0, 7]);
+assert.deepEqual(entity.description.properties['tel_starstone:setting'].range, [0, 7]);
+assert.deepEqual(entity.description.properties['tel_starstone:style'].range, [0, 7]);
 assert.ok('minecraft:transient' in entity.components);
 assert.equal(entity.description.is_spawnable, false);
 
@@ -104,7 +104,7 @@ const calibration = read('tools/hologram_calibration.json');
 const client = read(`${rp}/entity/hologram_pedestal_display.entity.json`)['minecraft:client_entity'].description;
 assert.equal(client.enable_attachables, true);
 assert.equal(client.held_item_ignores_lighting, true);
-assert.deepEqual(client.render_controllers, ['controller.render.starstone.hologram_pedestal']);
+assert.deepEqual(client.render_controllers, ['controller.render.tel_starstone.hologram_pedestal']);
 const pre = client.scripts.pre_animation;
 const line = name => { const hits = pre.filter(l => l.startsWith(`${name} = `)); assert.equal(hits.length, 1, `${name} appears once`); return hits[0]; };
 const evalConstant = (name, cls) => {
@@ -124,7 +124,7 @@ for (const cls of [3, 5, 6, 7]) {
 }
 for (const variable of Object.keys(keys)) assert.ok(/^v\.\w+ = .*\d\.\d/.test(line(variable)), 'floats keep their decimal point');
 assert.ok(pre.includes('v.att = q.equipped_item_is_attachable(0);'));
-assert.ok(pre.includes('v.cls = v.att ? 4 : q.property(\'starstone:style\');'));
+assert.ok(pre.includes('v.cls = v.att ? 4 : q.property(\'tel_starstone:style\');'));
 assert.deepEqual(client.scripts.initialize, ['v.lq = -1.0;', 'v.since = 0.0;']);
 for (const name of ['v.ts', 'v.q', 'v.step', 'v.since', 'v.lq', 'v.t', 'v.yaw', 'v.tp', 'v.bob', 'v.seed', 'v.tf', 'v.flick']) line(name);
 assert.equal(calibration.clock_ticks, 80);
@@ -169,7 +169,7 @@ for (const [x, z] of [[0, 0], [10, 10], [-5, 3], [-100, -100]]) for (const [dx, 
 
 // Render controller names only the beam parts
 const controllers = read(`${rp}/render_controllers/hologram_pedestal.render_controllers.json`).render_controllers;
-const controller = controllers['controller.render.starstone.hologram_pedestal'];
+const controller = controllers['controller.render.tel_starstone.hologram_pedestal'];
 assert.deepEqual(controller.materials, [{ '*': 'Material.additive' }]);
 const named = controller.part_visibility.flatMap(o => Object.keys(o));
 assert.deepEqual(named.sort(), ['disc', 'emitter', 'ring_*']);
@@ -186,11 +186,11 @@ for (const bone of geo.bones) for (const cube of bone.cubes ?? []) {
     assert.ok(x >= -8 && x + sx <= 8 && z >= -8 && z + sz <= 8 && y >= 0 && y + sy <= 16, `${bone.name}: cube inside the 16 px cell`);
 }
 const animations = read(`${rp}/animations/hologram_pedestal.animation.json`).animations;
-assert.deepEqual(Object.keys(animations).sort(), ['animation.starstone.hologram_pedestal.rings', 'animation.starstone.hologram_pedestal.spin']);
+assert.deepEqual(Object.keys(animations).sort(), ['animation.tel_starstone.hologram_pedestal.rings', 'animation.tel_starstone.hologram_pedestal.spin']);
 
 // Names
 const lang = fs.readFileSync(`${rp}/texts/en_US.lang`, 'utf8');
-assert.match(lang, /^tile\.starstone:hologram_pedestal\.name=/m);
-assert.match(lang, /^entity\.starstone:hologram_pedestal_display\.name=/m);
-for (const key of ['pedestal.unpowered', 'diagnose.pedestals']) assert.match(lang, new RegExp(`^starstone\\.message\\.${key.replace(/\./g, '\\.')}=`, 'm'), key);
+assert.match(lang, /^tile\.tel_starstone:hologram_pedestal\.name=/m);
+assert.match(lang, /^entity\.tel_starstone:hologram_pedestal_display\.name=/m);
+for (const key of ['pedestal.unpowered', 'diagnose.pedestals']) assert.match(lang, new RegExp(`^tel_starstone\\.message\\.${key.replace(/\./g, '\\.')}=`, 'm'), key);
 console.log('hologram pedestal pack ok');

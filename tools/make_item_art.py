@@ -1,6 +1,6 @@
 """Starstone item icons, drawn at 16x16 (deterministic; re-running overwrites the outputs).
 
-    python -B tools/make_item_art.py            # write the icons into starstone_rp/textures/items
+    python -B tools/make_item_art.py            # write the icons into starstone_rp/textures/tel/starstone/items
     (the pack icon is a render of real blocks: tools/make_pack_icon.py)
     python -B tools/make_item_art.py --sheet    # also write the review sheet temp/starstone-art/items_sheet.png
 
@@ -18,7 +18,7 @@ from starstone_art import CLEAR, CRYSTAL, METAL, RP, Canvas, from_rows  # noqa: 
 import make_block_art as block_art  # noqa: E402
 from make_block_art import bevel  # noqa: E402
 
-ITEMS = RP / 'textures' / 'items'
+ITEMS = RP / 'textures/tel/starstone/items'
 WORKSPACE = Path(__file__).resolve().parents[3]
 
 
@@ -331,15 +331,15 @@ def lamp_icon():
 
 
 ICONS = {
-    'starstone_crystal': crystal_icon,
-    'starstone_dust': dust_icon,
-    'starstone_compressed_dust': compressed_icon,
-    'starstone_cable': cable_icon,
-    'starstone_inner_corner': inner_corner_icon,
-    'starstone_redstone_input': lambda: adapter_icon('input'),
-    'starstone_redstone_output': lambda: adapter_icon('output'),
-    'starstone_bridge': bridge_icon,
-    'starstone_lamp': lamp_icon,
+    'crystal': crystal_icon,
+    'dust': dust_icon,
+    'compressed_dust': compressed_icon,
+    'cable': cable_icon,
+    'inner_corner': inner_corner_icon,
+    'redstone_input': lambda: adapter_icon('input'),
+    'redstone_output': lambda: adapter_icon('output'),
+    'bridge': bridge_icon,
+    'lamp': lamp_icon,
 }
 
 VANILLA = WORKSPACE / 'reference/vanilla/current/resource_packs'

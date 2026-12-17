@@ -53,8 +53,8 @@ export function innerSupports(location,pair) {
 // a reciprocal conductor on the same face f.
 //
 // Block permutations are a product of state sizes, so the face sets live on
-// two blocks (docs/INNER-CORNER.md). starstone:inner_corner holds the 39 sets
-// with at most 6 external arms; starstone:inner_corner_trench the 15 trench and
+// two blocks (docs/INNER-CORNER.md). tel_starstone:inner_corner holds the 39 sets
+// with at most 6 external arms; tel_starstone:inner_corner_trench the 15 trench and
 // tunnel sets (two opposite faces), which have 8. Each block gives every one of
 // the 24 arms a fixed bit; the table is a colouring: for every set the block
 // holds, the external arms own distinct bits, so geometry visibility never
@@ -91,9 +91,9 @@ export const CORNER_PAIRS=INNER_PAIRS.filter(pair=>!TRENCH_PAIRS.includes(pair))
 // chosen": onPlace then picks them, as after an unreadable pre-place.
 export const CORNER_LAYOUTS={
     [INNER_CORNER_ID]:{pairs:CORNER_PAIRS,armBit:ARM_BIT,armShift:3,
-        faceStates:[["starstone:face_set_low",8],["starstone:face_set_high",5]]},
+        faceStates:[["tel_starstone:face_set_low",8],["tel_starstone:face_set_high",5]]},
     [INNER_TRENCH_ID]:{pairs:TRENCH_PAIRS,armBit:TRENCH_ARM_BIT,armShift:4,
-        faceStates:[["starstone:face_set",16]]}
+        faceStates:[["tel_starstone:face_set",16]]}
 };
 export function cornerIdOf(pair) {
     return Object.keys(CORNER_LAYOUTS).find(id=>CORNER_LAYOUTS[id].pairs.includes(pair));
@@ -131,14 +131,14 @@ export function withFacePair(permutation,pair) {
 }
 export function armsFromPermutation(permutation) {
     const shift=CORNER_LAYOUTS[permutation?.type?.id]?.armShift ?? 4;
-    const low=permutation.getState("starstone:arms_low");
-    const high=permutation.getState("starstone:arms_high");
+    const low=permutation.getState("tel_starstone:arms_low");
+    const high=permutation.getState("tel_starstone:arms_high");
     return (Number.isInteger(low) ? low : 0) | ((Number.isInteger(high) ? high : 0) << shift);
 }
 export function withArms(permutation,bits) {
     const shift=CORNER_LAYOUTS[permutation.type.id].armShift, mask=(1<<shift)-1;
-    return permutation.withState("starstone:arms_low",bits & mask)
-        .withState("starstone:arms_high",(bits >> shift) & mask);
+    return permutation.withState("tel_starstone:arms_low",bits & mask)
+        .withState("tel_starstone:arms_high",(bits >> shift) & mask);
 }
 // True when `neighbor`, found one block from the corner along `toward`, has a
 // conductor on `face` exposing a port back at the corner. Cables must be passed

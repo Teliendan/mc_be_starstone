@@ -2,19 +2,19 @@
   "format_version": "1.26.70",
   "minecraft:item": {
     "description": {
-      "identifier": "starstone:neon_c",
+      "identifier": "tel_starstone:neon_c",
       "menu_category": {
         "category": "items",
-        "group": "starstone:itemGroup.name.neon_letters"
+        "group": "tel_starstone:itemGroup.name.neon_letters"
       }
     },
     "components": {
-      "minecraft:icon": "starstone_neon_c",
+      "minecraft:icon": "tel_starstone:neon_c",
       "minecraft:display_name": {
-        "value": "tile.starstone:neon_c.name"
+        "value": "tile.tel_starstone:neon_c.name"
       },
       "minecraft:block_placer": {
-        "block": "starstone:neon_c",
+        "block": "tel_starstone:neon_c",
         "replace_block_item": true
       }
     }

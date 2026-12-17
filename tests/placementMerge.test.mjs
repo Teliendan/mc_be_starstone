@@ -23,12 +23,12 @@ function world() {
 }
 const ref = (f, x, z, lane = 'main', y = 0) => `${f.dim.id}|${x}|${y}|${z}#${lane}`;
 const stone = (f, x, z) => f.put('minecraft:stone', x, -1, z);
-const wire = (f, x, z) => { stone(f, x, z); return f.put('starstone:cable', x, 0, z); };
+const wire = (f, x, z) => { stone(f, x, z); return f.put('tel_starstone:cable', x, 0, z); };
 async function place(f, ...blocks) {
     for (const b of blocks) cable.schedulePlaced(b);
     cable.flushPending(); await drain();
 }
-const lit = b => b.permutation.getState('starstone:powered');
+const lit = b => b.permutation.getState('tel_starstone:powered');
 async function rediscover(f, id) {
     const net = runtime.networkOf(id);
     const first = [...net.nodes][0];
@@ -60,13 +60,13 @@ async function oracle(seed, size, count, chunks) {
     let n = 0;
     for (const [x, z] of cells.slice(0, count)) {
         const r = rand();
-        const id = r < 0.05 ? 'starstone:generator' : r < 0.12 ? 'starstone:lamp' : r < 0.18 ? 'starstone:bridge' : 'starstone:cable';
-        const states = id === 'starstone:generator' ? { 'starstone:enabled': rand() < 0.7 } : {};
+        const id = r < 0.05 ? 'tel_starstone:generator' : r < 0.12 ? 'tel_starstone:lamp' : r < 0.18 ? 'tel_starstone:bridge' : 'tel_starstone:cable';
+        const states = id === 'tel_starstone:generator' ? { 'tel_starstone:enabled': rand() < 0.7 } : {};
         await place(f, f.put(id, x, 64, z, states));
         n++;
         await assertConsistent(f, `seed ${seed} placement ${n}`);
         for (const b of f.store.values()) {
-            if (b.typeId !== 'starstone:cable' && b.typeId !== 'starstone:lamp') continue;
+            if (b.typeId !== 'tel_starstone:cable' && b.typeId !== 'tel_starstone:lamp') continue;
             const owner = runtime.networkIdOf(`${f.dim.id}|${b.location.x}|${b.location.y}|${b.location.z}#main`);
             const want = owner === undefined ? false : Boolean(runtime.networkOf(owner).powered);
             assert.equal(Boolean(lit(b)), want, `seed ${seed} placement ${n}: visual at ${b.location.x},${b.location.z}`);
@@ -87,10 +87,10 @@ await oracle(3, 32, 40, true);
 // An unpowered line joins a powered one with one cable: both light.
 {
     const f = world();
-    const gen = f.put('starstone:generator', 0, 0, 0);
+    const gen = f.put('tel_starstone:generator', 0, 0, 0);
     const first = [-1, 1, 2].map(x => wire(f, x, 0));
     const second = [4, 5].map(x => wire(f, x, 0));
-    const lamp = f.put('starstone:lamp', 6, 0, 0); stone(f, 6, 0);
+    const lamp = f.put('tel_starstone:lamp', 6, 0, 0); stone(f, 6, 0);
     await place(f, gen, ...first, ...second, lamp);
     assert.ok(first.every(lit));
     assert.deepEqual([...second, lamp].map(lit), [false, false, false]);
@@ -105,7 +105,7 @@ await oracle(3, 32, 40, true);
 // Two powered networks join; both stay lit and one record remains.
 {
     const f = world();
-    const gens = [f.put('starstone:generator', 0, 0, 0), f.put('starstone:generator', 6, 0, 0)];
+    const gens = [f.put('tel_starstone:generator', 0, 0, 0), f.put('tel_starstone:generator', 6, 0, 0)];
     const wires = [1, 2, 4, 5].map(x => wire(f, x, 0));
     await place(f, ...gens, ...wires);
     assert.equal(runtime.networkCount(), 2);
@@ -118,12 +118,12 @@ await oracle(3, 32, 40, true);
 // A bridge joins two lines on separate lanes without merging them.
 {
     const f = world();
-    const gen = f.put('starstone:generator', -1, 0, 0);
-    const lampEw = f.put('starstone:lamp', 1, 0, 0); stone(f, 1, 0);
-    const lampNs = f.put('starstone:lamp', 0, 0, 1); stone(f, 0, 1);
+    const gen = f.put('tel_starstone:generator', -1, 0, 0);
+    const lampEw = f.put('tel_starstone:lamp', 1, 0, 0); stone(f, 1, 0);
+    const lampNs = f.put('tel_starstone:lamp', 0, 0, 1); stone(f, 0, 1);
     const cableNs = wire(f, 0, -1);
     await place(f, gen, lampEw, lampNs, cableNs);
-    const bridge = f.put('starstone:bridge', 0, 0, 0); stone(f, 0, 0);
+    const bridge = f.put('tel_starstone:bridge', 0, 0, 0); stone(f, 0, 0);
     await place(f, bridge);
     assert.equal(lit(lampEw), true);
     assert.equal(lit(lampNs), false);
@@ -134,10 +134,10 @@ await oracle(3, 32, 40, true);
 // Placing on an owned position (in-place replacement) falls back to a full walk.
 {
     const f = world();
-    const gen = f.put('starstone:generator', 0, 0, 0);
+    const gen = f.put('tel_starstone:generator', 0, 0, 0);
     const wires = [1, 2, 3].map(x => wire(f, x, 0));
     await place(f, gen, ...wires);
-    await place(f, f.put('starstone:cable', 2, 0, 0));
+    await place(f, f.put('tel_starstone:cable', 2, 0, 0));
     await assertConsistent(f, 'owned');
     assert.equal(runtime.networkCount(), 1);
 }
@@ -145,7 +145,7 @@ await oracle(3, 32, 40, true);
 // An owner with an unresolved boundary falls back; the result stays exact.
 {
     const f = world();
-    const gen = f.put('starstone:generator', 0, 0, 0);
+    const gen = f.put('tel_starstone:generator', 0, 0, 0);
     const wires = [1, 2, 3].map(x => wire(f, x, 0));
     await place(f, gen, ...wires);
     // Mark the owner incomplete: the merge path must hand it to a full walk.
@@ -160,7 +160,7 @@ await oracle(3, 32, 40, true);
 // Two placements in one flush end in one exact network.
 {
     const f = world();
-    const gen = f.put('starstone:generator', 0, 0, 0);
+    const gen = f.put('tel_starstone:generator', 0, 0, 0);
     const a = wire(f, 1, 0);
     await place(f, gen, a);
     const b = wire(f, 2, 0), c = wire(f, 3, 0), d = wire(f, 4, 0);
@@ -173,9 +173,9 @@ await oracle(3, 32, 40, true);
 // One placement next to a 256-node network reads few blocks.
 {
     const f = world();
-    for (let x = 0; x < 16; x++) for (let z = 0; z < 16; z++) { stone(f, x, z); if (x || z) f.put('starstone:cable', x, 0, z); }
-    f.put('starstone:generator', 0, 0, 0);
-    await place(f, ...[...f.store.values()].filter(b => b.typeId.startsWith('starstone:')));
+    for (let x = 0; x < 16; x++) for (let z = 0; z < 16; z++) { stone(f, x, z); if (x || z) f.put('tel_starstone:cable', x, 0, z); }
+    f.put('tel_starstone:generator', 0, 0, 0);
+    await place(f, ...[...f.store.values()].filter(b => b.typeId.startsWith('tel_starstone:')));
     assert.equal(runtime.networkCount(), 1);
     let reads = 0; const getBlock = f.dim.getBlock;
     f.dim.getBlock = p => { reads++; return getBlock(p); };

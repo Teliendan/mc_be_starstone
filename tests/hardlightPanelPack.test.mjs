@@ -5,16 +5,16 @@ import fs from 'node:fs';
 const bp = 'starstone_bp';
 const rp = 'starstone_rp';
 const read = file => JSON.parse(fs.readFileSync(file, 'utf8').replace(/^\uFEFF/, ''));
-const ID = 'starstone:hardlight_panel';
+const ID = 'tel_starstone:hardlight_panel';
 const FACINGS = ['down', 'up', 'north', 'south', 'west', 'east'];
 const OPP = { down: 'up', up: 'down', north: 'south', south: 'north', west: 'east', east: 'west' };
 
 const block = read(`${bp}/blocks/hardlight_panel.json`)['minecraft:block'];
 assert.equal(block.description.identifier, ID);
-assert.deepEqual(block.description.states, { 'starstone:facing': ['south', 'down', 'up', 'north', 'west', 'east'], 'starstone:powered': [false, true] }, 'default off');
+assert.deepEqual(block.description.states, { 'tel_starstone:facing': ['south', 'down', 'up', 'north', 'west', 'east'], 'tel_starstone:powered': [false, true] }, 'default off');
 assert.equal(block.description.traits, undefined, 'own facing state: the placement_direction trait leaks support');
 assert.deepEqual(block.components['minecraft:support'], { shape: 'stair' });
-assert.deepEqual(block.description.menu_category, { category: 'items', group: 'starstone:itemGroup.name.devices' });
+assert.deepEqual(block.description.menu_category, { category: 'items', group: 'tel_starstone:itemGroup.name.devices' });
 
 // The geometry cube of each side, in geometry coordinates (x mirrored: geo x in [5, 8] is the world west side).
 const geometry = read(`${rp}/models/blocks/hardlight_panel.geo.json`)['minecraft:geometry'];
@@ -32,8 +32,8 @@ assert.equal(block.permutations.length, 12);
 const layers = new Set();
 const seen = new Set();
 for (const { condition, components: c } of block.permutations) {
-    const facing = /starstone:facing'\) == '(\w+)'/.exec(condition)[1];
-    const on = /starstone:powered'\) == (true|false)/.exec(condition)[1] === 'true';
+    const facing = /tel_starstone:facing'\) == '(\w+)'/.exec(condition)[1];
+    const on = /tel_starstone:powered'\) == (true|false)/.exec(condition)[1] === 'true';
     seen.add(`${facing}/${on}`);
     const cube = cubes[c['minecraft:geometry'].identifier];
     assert.ok(cube, `${condition}: geometry exists`);
@@ -44,8 +44,8 @@ for (const { condition, components: c } of block.permutations) {
         assert.ok(sameBox(toOriginSize(c['minecraft:collision_box'][0]), cube), `${facing}: collision is the geometry cube`);
     }
     else assert.equal(c['minecraft:collision_box'], false, `${facing}: off has no collision`);
-    assert.equal(c['minecraft:geometry'].culling_layer, `starstone:culling_layer.hardlight_panel_${OPP[facing]}`);
-    assert.equal(c['minecraft:geometry'].culling, `starstone:culling.hardlight_panel_${OPP[facing]}`);
+    assert.equal(c['minecraft:geometry'].culling_layer, `tel_starstone:culling_layer.hardlight_panel_${OPP[facing]}`);
+    assert.equal(c['minecraft:geometry'].culling, `tel_starstone:culling.hardlight_panel_${OPP[facing]}`);
     layers.add(c['minecraft:geometry'].culling_layer);
     assert.equal(c['minecraft:light_emission'], on ? 6 : 0);
     assert.deepEqual(Object.keys(c['minecraft:material_instances']).sort(), ['*', 'edge_h', 'edge_v']);
@@ -91,17 +91,17 @@ assert.deepEqual(base['minecraft:tags'], ['minecraft:is_pickaxe_item_destructibl
 assert.equal(base['minecraft:destructible_by_explosion'].explosion_resistance, 6);
 assert.equal(base['minecraft:destructible_by_mining'].base_time_to_destroy, 5);
 assert.equal(base['minecraft:flammable'], false);
-assert.equal(base['minecraft:loot'], 'loot_tables/blocks/hardlight_panel.json');
+assert.equal(base['minecraft:loot'], 'loot_tables/tel/starstone/blocks/hardlight_panel.json');
 
 // Loot, recipe, item.
-const loot = read(`${bp}/loot_tables/blocks/hardlight_panel.json`);
+const loot = read(`${bp}/loot_tables/tel/starstone/blocks/hardlight_panel.json`);
 assert.equal(loot.pools[0].entries[0].name, ID);
 assert.deepEqual(loot.pools[0].entries[0].functions, [{ function: 'explosion_decay' }]);
 const recipe = read(`${bp}/recipes/hardlight_panel.json`)['minecraft:recipe_shaped'];
 assert.deepEqual(recipe.pattern, ['GGG', 'GSG', 'GGG']);
-assert.deepEqual(recipe.key, { G: { item: 'minecraft:glass_pane' }, S: { item: 'starstone:crystal' } });
+assert.deepEqual(recipe.key, { G: { item: 'minecraft:glass_pane' }, S: { item: 'tel_starstone:crystal' } });
 assert.deepEqual(recipe.result, { item: ID, count: 8 });
-assert.deepEqual(recipe.unlock, [{ item: 'starstone:crystal' }]);
+assert.deepEqual(recipe.unlock, [{ item: 'tel_starstone:crystal' }]);
 const item = read(`${bp}/items/hardlight_panel.json`)['minecraft:item'];
 assert.equal(item.description.identifier, ID);
 assert.equal(item.components['minecraft:block_placer'].block, ID);
@@ -111,7 +111,7 @@ assert.equal(item.components['minecraft:display_name'].value, `tile.${ID}.name`)
 // Sounds, sound definitions, block sound, atlases.
 const defs = read(`${rp}/sounds/sound_definitions.json`).sound_definitions;
 for (const kind of ['on', 'off']) {
-    const entry = defs[`starstone.hardlight_panel.${kind}`];
+    const entry = defs[`tel_starstone.hardlight_panel.${kind}`];
     assert.equal(entry.category, 'block');
     assert.equal(entry.sounds[0].volume, 0.6);
     assert.ok(fs.existsSync(`${rp}/${entry.sounds[0].name}.ogg`), `${kind} sound file exists`);
@@ -119,12 +119,12 @@ for (const kind of ['on', 'off']) {
 assert.equal(read(`${rp}/blocks.json`)[ID].sound, 'stone');
 const terrain = read(`${rp}/textures/terrain_texture.json`).texture_data;
 for (const name of ['on', 'off', 'edge_on_h', 'edge_on_v', 'edge_off_h', 'edge_off_v']) {
-    const entry = terrain[`starstone:hardlight_${name}`];
+    const entry = terrain[`tel_starstone:hardlight_${name}`];
     assert.ok(entry, `terrain key ${name}`);
     for (const ext of ['.png', '_mers.tga', '.texture_set.json']) assert.ok(fs.existsSync(`${rp}/${entry.textures}${ext}`), `${entry.textures}${ext}`);
 }
 for (const m of Object.values(block.permutations[0].components['minecraft:material_instances'])) assert.ok(terrain[m.texture], m.texture);
-const icon = read(`${rp}/textures/item_texture.json`).texture_data.starstone_hardlight_panel;
+const icon = read(`${rp}/textures/item_texture.json`).texture_data['tel_starstone:hardlight_panel'];
 assert.ok(fs.existsSync(`${rp}/${icon.textures}.png`));
-assert.equal(item.components['minecraft:icon'], 'starstone_hardlight_panel');
+assert.equal(item.components['minecraft:icon'], 'tel_starstone:hardlight_panel');
 console.log('hardlight panel pack: ok');

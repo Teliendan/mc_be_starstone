@@ -8,10 +8,10 @@ mc.system.beforeEvents = {startup:{subscribe(callback) {
 }}};
 const { registerCableComponent } = await import('../starstone_bp/scripts/cableComponent.js');
 registerCableComponent();
-const component = definitions.get('starstone:surface');
+const component = definitions.get('tel_starstone:surface');
 assert.equal(typeof component.beforeOnPlayerPlace,'function');
-assert.equal(typeof definitions.get('starstone:cable').beforeOnPlayerPlace,'function');
-assert.equal(typeof definitions.get('starstone:bridge').beforeOnPlayerPlace,'function');
+assert.equal(typeof definitions.get('tel_starstone:cable').beforeOnPlayerPlace,'function');
+assert.equal(typeof definitions.get('tel_starstone:bridge').beforeOnPlayerPlace,'function');
 
 for (const face of FACE_LIST) {
     const f = fixture();
@@ -23,9 +23,9 @@ for (const face of FACE_LIST) {
         assert.equal(target.type.id,'minecraft:air','before hook never places then removes the surface');
         return event.cancel;
     }
-    f.put('starstone:cable',sx,sy,sz);
+    f.put('tel_starstone:cable',sx,sy,sz);
     assert.equal(tryPlace(),true,`${face}: cable cannot be a support`);
-    f.put('starstone:generator',sx,sy,sz);
+    f.put('tel_starstone:generator',sx,sy,sz);
     assert.equal(tryPlace(),false,`${face}: full generator face is allowed`);
     f.put('minecraft:stone',sx,sy,sz);
     assert.equal(tryPlace(),false,`${face}: ordinary solid face is allowed`);

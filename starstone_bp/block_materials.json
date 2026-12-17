@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "blocks": {
-    "starstone:bridge": {
+    "tel_starstone:bridge": {
       "profile": "redstone_device",
       "harvest": "Existing block/item loot; tool effectiveness does not impose a new harvest gate.",
       "property_checks": {
@@ -27,7 +27,7 @@
         }
       }
     },
-    "starstone:cable": {
+    "tel_starstone:cable": {
       "profile": "redstone_device",
       "harvest": "Existing block/item loot; tool effectiveness does not impose a new harvest gate.",
       "property_checks": {
@@ -53,7 +53,7 @@
         }
       }
     },
-    "starstone:conduit": {
+    "tel_starstone:conduit": {
       "profile": "redstone_block",
       "harvest": "Owner 2026-10-10: any tool or hand collects the native self-drop; pickaxe effectiveness changes breaking speed without imposing a collection gate.",
       "property_checks": {
@@ -87,7 +87,7 @@
         }
       },
       "loot_checks": {
-        "loot_tables/blocks/conduit.json": {
+        "loot_tables/tel/starstone/blocks/conduit.json": {
           "counterpart": "minecraft:redstone_block",
           "source": "https://learn.microsoft.com/en-us/minecraft/creator/documents/lootandtradetablefunctions?view=minecraft-bedrock-stable; mods/starstone/docs/VANILLA_PARITY.md",
           "reason": "Native loot is sole item owner for any-tool/hand mining and environmental destruction, with per-item blast decay.",
@@ -95,7 +95,7 @@
         }
       }
     },
-    "starstone:flame_jet": {
+    "tel_starstone:flame_jet": {
       "profile": "redstone_block",
       "harvest": "Same as the Generator (owner decision 2026-10-10 for full Starstone machines): any tool or hand collects the native self-drop; pickaxe effectiveness changes breaking speed only.",
       "property_checks": {
@@ -116,7 +116,7 @@
         }
       },
       "loot_checks": {
-        "loot_tables/blocks/flame_jet.json": {
+        "loot_tables/tel/starstone/blocks/flame_jet.json": {
           "counterpart": "minecraft:redstone_block",
           "source": "https://learn.microsoft.com/en-us/minecraft/creator/documents/lootandtradetablefunctions?view=minecraft-bedrock-stable; mods/starstone/docs/VANILLA_PARITY.md",
           "reason": "Native loot is sole item owner for any-tool/hand mining and environmental destruction, with per-item blast decay.",
@@ -124,7 +124,7 @@
         }
       }
     },
-    "starstone:generator": {
+    "tel_starstone:generator": {
       "profile": "redstone_block",
       "harvest": "Owner 2026-10-10: any tool or hand collects the native self-drop; pickaxe effectiveness changes breaking speed without imposing a collection gate.",
       "property_checks": {
@@ -145,7 +145,7 @@
         }
       },
       "loot_checks": {
-        "loot_tables/blocks/generator.json": {
+        "loot_tables/tel/starstone/blocks/generator.json": {
           "counterpart": "minecraft:redstone_block",
           "source": "https://learn.microsoft.com/en-us/minecraft/creator/documents/lootandtradetablefunctions?view=minecraft-bedrock-stable; mods/starstone/docs/VANILLA_PARITY.md",
           "reason": "Native loot is sole item owner for any-tool/hand mining and environmental destruction, with per-item blast decay.",
@@ -153,7 +153,7 @@
         }
       }
     },
-    "starstone:inner_corner": {
+    "tel_starstone:inner_corner": {
       "profile": "redstone_device",
       "harvest": "Existing block/item loot; tool effectiveness does not impose a new harvest gate.",
       "property_checks": {
@@ -179,7 +179,7 @@
         }
       }
     },
-    "starstone:inner_corner_trench": {
+    "tel_starstone:inner_corner_trench": {
       "profile": "redstone_device",
       "harvest": "Existing block/item loot; tool effectiveness does not impose a new harvest gate.",
       "property_checks": {
@@ -205,7 +205,7 @@
         }
       }
     },
-    "starstone:lamp": {
+    "tel_starstone:lamp": {
       "profile": "redstone_lamp",
       "harvest": "Existing block/item loot; tool effectiveness does not impose a new harvest gate.",
       "property_checks": {
@@ -226,7 +226,7 @@
         }
       }
     },
-    "starstone:ore": {
+    "tel_starstone:ore": {
       "profile": "redstone_ore",
       "harvest": "Completed wrong-tool player breaks are removed without loot; iron/diamond/netherite gate retained. Native loot owns approved custom 2-4 Dust plus capped Fortune, Silk Touch and blast decay.",
       "property_checks": {
@@ -244,7 +244,7 @@
         }
       },
       "loot_checks": {
-        "loot_tables/blocks/ore.json": {
+        "loot_tables/tel/starstone/blocks/ore.json": {
           "counterpart": "minecraft:redstone_ore",
           "source": "https://learn.microsoft.com/en-us/minecraft/creator/documents/lootandtradetablefunctions?view=minecraft-bedrock-stable; mods/starstone/docs/VANILLA_PARITY.md",
           "reason": "Native loot is sole item owner for allowed player and environmental destruction; approved custom ore counts retained.",
@@ -252,7 +252,7 @@
         }
       }
     },
-    "starstone:starstone_block": {
+    "tel_starstone:starstone_block": {
       "profile": "redstone_block",
       "harvest": "Storage block of nine Dust, counterpart Block of Redstone. Owner standard 2026-10-10: any tool or hand collects the native self-drop; pickaxe effectiveness changes breaking speed only.",
       "property_checks": {
@@ -282,7 +282,7 @@
         }
       },
       "loot_checks": {
-        "loot_tables/blocks/starstone_block.json": {
+        "loot_tables/tel/starstone/blocks/starstone_block.json": {
           "counterpart": "minecraft:redstone_block",
           "source": "https://learn.microsoft.com/en-us/minecraft/creator/documents/lootandtradetablefunctions?view=minecraft-bedrock-stable; mods/starstone/docs/VANILLA_PARITY.md",
           "reason": "Native loot is sole item owner for any-tool/hand mining and environmental destruction, with per-item blast decay.",
@@ -290,7 +290,7 @@
         }
       }
     },
-    "starstone:redstone_input": {
+    "tel_starstone:redstone_input": {
       "profile": "redstone_device",
       "harvest": "Existing block/item loot; tool effectiveness does not impose a new harvest gate.",
       "property_checks": {
@@ -316,7 +316,7 @@
         }
       }
     },
-    "starstone:redstone_output": {
+    "tel_starstone:redstone_output": {
       "profile": "redstone_device",
       "harvest": "Existing block/item loot; tool effectiveness does not impose a new harvest gate.",
       "property_checks": {
@@ -342,7 +342,7 @@
         }
       }
     },
-    "starstone:spike_trap": {
+    "tel_starstone:spike_trap": {
       "profile": "redstone_block",
       "harvest": "Same as the Generator (owner decision 2026-10-10 for full Starstone machines): any tool or hand collects the native self-drop; pickaxe effectiveness changes breaking speed only.",
       "property_checks": {
@@ -363,7 +363,7 @@
         }
       },
       "loot_checks": {
-        "loot_tables/blocks/spike_trap.json": {
+        "loot_tables/tel/starstone/blocks/spike_trap.json": {
           "counterpart": "minecraft:redstone_block",
           "source": "https://learn.microsoft.com/en-us/minecraft/creator/documents/lootandtradetablefunctions?view=minecraft-bedrock-stable; mods/starstone/docs/VANILLA_PARITY.md",
           "reason": "Native loot is sole item owner for any-tool/hand mining and environmental destruction, with per-item blast decay.",
@@ -371,7 +371,7 @@
         }
       }
     },
-    "starstone:hardlight_panel": {
+    "tel_starstone:hardlight_panel": {
       "profile": "redstone_block",
       "harvest": "Same as the Generator (owner 2026-12-01, Hardlight Panel): any tool or hand collects the native self-drop; pickaxe effectiveness changes breaking speed without imposing a collection gate.",
       "property_checks": {
@@ -392,7 +392,7 @@
         }
       },
       "loot_checks": {
-        "loot_tables/blocks/hardlight_panel.json": {
+        "loot_tables/tel/starstone/blocks/hardlight_panel.json": {
           "counterpart": "minecraft:redstone_block",
           "source": "https://learn.microsoft.com/en-us/minecraft/creator/documents/lootandtradetablefunctions?view=minecraft-bedrock-stable; mods/starstone/docs/VANILLA_PARITY.md",
           "reason": "Native loot is sole item owner for any-tool/hand mining and environmental destruction, with per-item blast decay.",
@@ -400,7 +400,7 @@
         }
       }
     },
-    "starstone:conduit_elbow": {
+    "tel_starstone:conduit_elbow": {
       "profile": "redstone_block",
       "harvest": "Same as the Conduit (owner 2026-12-03, Conduit Elbow): any tool or hand collects the native self-drop; pickaxe effectiveness changes breaking speed without imposing a collection gate.",
       "property_checks": {
@@ -434,7 +434,7 @@
         }
       },
       "loot_checks": {
-        "loot_tables/blocks/conduit_elbow.json": {
+        "loot_tables/tel/starstone/blocks/conduit_elbow.json": {
           "counterpart": "minecraft:redstone_block",
           "source": "https://learn.microsoft.com/en-us/minecraft/creator/documents/lootandtradetablefunctions?view=minecraft-bedrock-stable; mods/starstone/docs/VANILLA_PARITY.md",
           "reason": "Native loot is sole item owner for any-tool/hand mining and environmental destruction, with per-item blast decay.",
@@ -442,7 +442,7 @@
         }
       }
     },
-    "starstone:hologram_pedestal": {
+    "tel_starstone:hologram_pedestal": {
       "profile": "redstone_lamp",
       "harvest": "Existing block/item loot; tool effectiveness does not impose a new harvest gate.",
       "property_checks": {

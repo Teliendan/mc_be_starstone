@@ -7,33 +7,33 @@
 // Pure data only. No Minecraft imports, no side effects at load.
 
 // Block ids.
-export const CABLE_ID = "starstone:cable";
-export const INNER_CORNER_ID = "starstone:inner_corner";
+export const CABLE_ID = "tel_starstone:cable";
+export const INNER_CORNER_ID = "tel_starstone:inner_corner";
 // The trench and tunnel face sets of the same Inner Corner (innerCorner.js CORNER_LAYOUTS).
-export const INNER_TRENCH_ID = "starstone:inner_corner_trench";
+export const INNER_TRENCH_ID = "tel_starstone:inner_corner_trench";
 export const INNER_CORNER_IDS = new Set([INNER_CORNER_ID, INNER_TRENCH_ID]);
-export const BRIDGE_ID = "starstone:bridge";
-export const CONDUIT_ID = "starstone:conduit";
+export const BRIDGE_ID = "tel_starstone:bridge";
+export const CONDUIT_ID = "tel_starstone:conduit";
 // Conduit Elbow (docs/DESIGN.md "Conduit Elbow"): a Conduit whose two ports sit on two perpendicular faces.
-export const CONDUIT_ELBOW_ID = "starstone:conduit_elbow";
+export const CONDUIT_ELBOW_ID = "tel_starstone:conduit_elbow";
 export const CONDUIT_IDS = new Set([CONDUIT_ID, CONDUIT_ELBOW_ID]);
-export const GENERATOR_ID = "starstone:generator";
-export const LAMP_ID = "starstone:lamp";
-export const REDSTONE_INPUT_ID = "starstone:redstone_input";
-export const REDSTONE_OUTPUT_ID = "starstone:redstone_output";
-export const SPIKE_TRAP_ID = "starstone:spike_trap";
-export const SPIKE_DISPLAY_ID = "starstone:spike_trap_display";
-export const FLAME_JET_ID = "starstone:flame_jet";
+export const GENERATOR_ID = "tel_starstone:generator";
+export const LAMP_ID = "tel_starstone:lamp";
+export const REDSTONE_INPUT_ID = "tel_starstone:redstone_input";
+export const REDSTONE_OUTPUT_ID = "tel_starstone:redstone_output";
+export const SPIKE_TRAP_ID = "tel_starstone:spike_trap";
+export const SPIKE_DISPLAY_ID = "tel_starstone:spike_trap_display";
+export const FLAME_JET_ID = "tel_starstone:flame_jet";
 // Hologram Pedestal (docs/HOLOGRAM.md): a floor-only consumer powered by the Lamp rule; its display entity
 // shows the item type stored in the block's world property. The mount face is fixed (FIXED_MOUNT_FACE below).
-export const HOLOGRAM_PEDESTAL_ID = "starstone:hologram_pedestal";
-export const HOLOGRAM_DISPLAY_ID = "starstone:hologram_pedestal_display";
+export const HOLOGRAM_PEDESTAL_ID = "tel_starstone:hologram_pedestal";
+export const HOLOGRAM_DISPLAY_ID = "tel_starstone:hologram_pedestal_display";
 // Force Field, block hardlight_panel (docs/FORCE-FIELD.md): a thin switching sheet that conducts only to other panels; networks feed it, it never feeds back.
-export const HARDLIGHT_PANEL_ID = "starstone:hardlight_panel";
-export const PANEL_SOUND_ON = "starstone.hardlight_panel.on";
-export const PANEL_SOUND_OFF = "starstone.hardlight_panel.off";
-export const GENERATOR_SOUND_ON = "starstone.generator.on";
-export const GENERATOR_SOUND_OFF = "starstone.generator.off";
+export const HARDLIGHT_PANEL_ID = "tel_starstone:hardlight_panel";
+export const PANEL_SOUND_ON = "tel_starstone.hardlight_panel.on";
+export const PANEL_SOUND_OFF = "tel_starstone.hardlight_panel.off";
+export const GENERATOR_SOUND_ON = "tel_starstone.generator.on";
+export const GENERATOR_SOUND_OFF = "tel_starstone.generator.off";
 // Full-cube timed devices (docs/TRAPS.md): kind "machine", contacts on all but the working face.
 export const MACHINE_IDS = new Set([SPIKE_TRAP_ID, FLAME_JET_ID]);
 // Neon letters (optional pack starstone_letters_bp, docs/NEON-LETTERS.md): a plain Starstone-blue block and a
@@ -41,8 +41,8 @@ export const MACHINE_IDS = new Set([SPIKE_TRAP_ID, FLAME_JET_ID]);
 // engine filters (event blockTypes, getBlocks includeTypes) must use presentIds(), never these lists directly.
 export const NEON_KEYS = [..."abcdefghijklmnopqrstuvwxyz0123456789",
     "colon", "exclamation", "question", "plus", "hyphen", "period", "apostrophe", "at"];
-export const NEON_PLAIN_IDS = NEON_KEYS.map(key => `starstone:neon_${key}`);
-export const NEON_DYED_IDS = NEON_KEYS.map(key => `starstone:neon_${key}_dyed`);
+export const NEON_PLAIN_IDS = NEON_KEYS.map(key => `tel_starstone:neon_${key}`);
+export const NEON_DYED_IDS = NEON_KEYS.map(key => `tel_starstone:neon_${key}_dyed`);
 export const NEON_IDS = new Set([...NEON_PLAIN_IDS, ...NEON_DYED_IDS]);
 
 // Block kinds in the descriptor contract (plan section 5.4).
@@ -118,21 +118,21 @@ export const WORLD_WEST = "world_west";
 
 // Block-state names (plan section 5.2/5.3).
 export const STATE_BLOCK_FACE = "minecraft:block_face";
-export const STATE_CONNECTIONS = "starstone:connections";
-export const STATE_POWERED = "starstone:powered";
-export const STATE_STAR_POWERED = "starstone:star_powered";
-export const STATE_POWERED_NS = "starstone:powered_ns";
-export const STATE_POWERED_EW = "starstone:powered_ew";
-export const STATE_ENABLED = "starstone:enabled";
+export const STATE_CONNECTIONS = "tel_starstone:connections";
+export const STATE_POWERED = "tel_starstone:powered";
+export const STATE_STAR_POWERED = "tel_starstone:star_powered";
+export const STATE_POWERED_NS = "tel_starstone:powered_ns";
+export const STATE_POWERED_EW = "tel_starstone:powered_ew";
+export const STATE_ENABLED = "tel_starstone:enabled";
 // Generator: the redstone power it last saw, so only a rising edge toggles it (the copper bulb rule).
-export const STATE_REDSTONE_POWERED = "starstone:redstone_powered";
-export const STATE_SETTING = "starstone:setting";
+export const STATE_REDSTONE_POWERED = "tel_starstone:redstone_powered";
+export const STATE_SETTING = "tel_starstone:setting";
 // Neon letters: one 12-value mount instead of block_face x cardinal_direction (24): a wall face, or up_/down_ plus
 // the direction the player faced (floor and ceiling letters turn to the reader).
-export const STATE_MOUNT = "starstone:mount";
-export const STATE_COLOR = "starstone:color";
+export const STATE_MOUNT = "tel_starstone:mount";
+export const STATE_COLOR = "tel_starstone:color";
 // Conduit Elbow: its two port faces, "<a>_<b>" (12 values, make_conduit_elbow.py).
-export const STATE_BEND = "starstone:bend";
+export const STATE_BEND = "tel_starstone:bend";
 
 // Timed devices (Spike Trap, Flame Jet) and the Conduit take their direction from the native placement_direction
 // trait, like a piston: minecraft:facing_direction is the way the placing player looked, so a

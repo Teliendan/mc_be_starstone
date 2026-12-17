@@ -16,12 +16,12 @@ const unavailable = new Set();
 f.dim.isChunkLoaded = ({ x }) => !unavailable.has(Math.floor(x / 16));
 globalThis.__mcPlayers = [player(f.dim)];
 controller.registerChunkController();
-const lit = b => b.permutation.getState('starstone:powered');
-const gen = f.put('starstone:generator', 0, 0, 0);
+const lit = b => b.permutation.getState('tel_starstone:powered');
+const gen = f.put('tel_starstone:generator', 0, 0, 0);
 cable.schedulePlaced(gen); cable.flushPending(); await drain();
 for (let x = 1; x < 40; x++) {
     f.put('minecraft:stone', x, -1, 0);
-    const block = x === 36 ? f.put('starstone:lamp', x, 0, 0) : f.put('starstone:cable', x, 0, 0);
+    const block = x === 36 ? f.put('tel_starstone:lamp', x, 0, 0) : f.put('tel_starstone:cable', x, 0, 0);
     cable.schedulePlaced(block); cable.flushPending(); await drain();
 }
 const lamp = f.dim.getBlock({ x: 36, y: 0, z: 0 });
@@ -29,14 +29,14 @@ assert.equal(lit(lamp), true, 'line built and powered');
 
 unavailable.add(1);
 async function toggle() {
-    gen.setPermutation(gen.permutation.withState('starstone:enabled', !gen.permutation.getState('starstone:enabled')));
+    gen.setPermutation(gen.permutation.withState('tel_starstone:enabled', !gen.permutation.getState('tel_starstone:enabled')));
     reactToGeneratorToggle(f.dim, 0, 0, 0); await drain();
 }
 await toggle();
 assert.equal(lit(lamp), false, 'toggle off crosses unloaded chunk 1');
 // A topology change in chunk 2 (a cable beside the line) re-commits that chunk only.
 f.put('minecraft:stone', 37, -1, 1);
-const side = f.put('starstone:cable', 37, 0, 1);
+const side = f.put('tel_starstone:cable', 37, 0, 1);
 cable.schedulePlaced(side); cable.flushPending(); await drain();
 assert.equal(lit(lamp), false, 'a later commit of another chunk keeps the toggled-off state');
 assert.equal(lit(f.dim.getBlock({ x: 38, y: 0, z: 0 })), false, 'line beyond the lamp stays off');
@@ -47,7 +47,7 @@ assert.equal(full.nodeToNetwork.get(`${f.dim.id}|36|0|0#main`).powered, false);
 await toggle();
 assert.equal(lit(lamp), true, 'toggle on reaches the lamp');
 f.put('minecraft:stone', 38, -1, 1);
-const side2 = f.put('starstone:cable', 38, 0, 1);
+const side2 = f.put('tel_starstone:cable', 38, 0, 1);
 cable.schedulePlaced(side2); cable.flushPending(); await drain();
 assert.equal(lit(lamp), true, 'a later commit keeps the toggled-on state');
 console.log('logical source state: toggles survive later commits of other chunks passed');

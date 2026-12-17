@@ -1,7 +1,0 @@
-{
-  "format_version": "1.21.30",
-  "minecraft:texture_set": {
-    "color": "starstone_crystal",
-    "metalness_emissive_roughness_subsurface": "starstone_crystal_mers"
-  }
-}

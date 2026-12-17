@@ -1,7 +1,7 @@
 {
   "format_version": "1.20.30",
   "minecraft:feature_rules": {
-    "description": { "identifier": "starstone:ore_deep", "places_feature": "starstone:ore_feature" },
+    "description": { "identifier": "tel_starstone:ore_deep", "places_feature": "tel_starstone:ore_feature" },
     "conditions": {
       "placement_pass": "underground_pass",
       "minecraft:biome_filter": [{ "any_of": [

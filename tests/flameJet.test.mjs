@@ -25,11 +25,11 @@ assert.equal(flameRule({ washable: false, liquidBlocking: false, holdsLiquid: tr
 
 // --- Topology: the same back-only contact as the Spike Trap ------------------------------------------
 const t = fixture(); t.dim.id = 'test:flame-net';
-const gen = t.put('starstone:generator', -1, 1, 0);
-t.put('starstone:conduit', 0, 1, 0, { 'minecraft:facing_direction': 'west' });   // axis x, does not wrap
-const jetBlock = t.put('starstone:flame_jet', 1, 1, 0, { 'minecraft:facing_direction': 'west', 'starstone:setting': 0 });  // back west
-t.put('starstone:lamp', 1, 1, 1, { 'minecraft:block_face': 'south' });   // on the jet's south side
-t.put('starstone:lamp', 2, 1, 0, { 'minecraft:block_face': 'east' });    // on the working face
+const gen = t.put('tel_starstone:generator', -1, 1, 0);
+t.put('tel_starstone:conduit', 0, 1, 0, { 'minecraft:facing_direction': 'west' });   // axis x, does not wrap
+const jetBlock = t.put('tel_starstone:flame_jet', 1, 1, 0, { 'minecraft:facing_direction': 'west', 'tel_starstone:setting': 0 });  // back west
+t.put('tel_starstone:lamp', 1, 1, 1, { 'minecraft:block_face': 'south' });   // on the jet's south side
+t.put('tel_starstone:lamp', 2, 1, 0, { 'minecraft:block_face': 'east' });    // on the working face
 assert.equal(descriptorForBlock(jetBlock).kind, 'machine');
 let promise = discoverNetwork(gen);
 await drain();
@@ -65,8 +65,8 @@ const at = tick => { mc.system.currentTick = tick; };
 const runHits = () => { while (timeouts.length) timeouts.shift()(); };
 
 // A jet at (0,1,0) firing east into (1,1,0) and (2,1,0).
-const jet = f.put('starstone:flame_jet', 0, 1, 0,
-    { 'minecraft:facing_direction': 'west', 'starstone:setting': 0, 'starstone:powered': true });
+const jet = f.put('tel_starstone:flame_jet', 0, 1, 0,
+    { 'minecraft:facing_direction': 'west', 'tel_starstone:setting': 0, 'tel_starstone:powered': true });
 at(100); armTrap(jet);
 assert.equal(armedCount(), 1);
 
@@ -78,7 +78,7 @@ const far = mob('minecraft:cow', { x: 3.5, y: 1.9, z: 0.5 });           // a thi
 const between = mob('minecraft:pig', { x: 2.0, y: 1.5, z: 0.5 });       // straddles both cells
 at(120); beatAt(120);
 assert.equal(particles.length, 1);
-assert.equal(particles[0].id, 'starstone:flame_jet');
+assert.equal(particles[0].id, 'tel_starstone:flame_jet');
 assert.deepEqual(particles[0].vars['variable.direction'], { x: 1, y: 0, z: 0 });
 assert.equal(particles[0].vars['variable.reach'], 2);
 assert.ok(Math.abs(particles[0].location.x - 1.05) < 1e-9 && particles[0].location.y === 1.5, 'starts at the nozzle');
@@ -132,7 +132,7 @@ assert.equal(particles.at(-1).vars['variable.reach'], 2);
 runHits();
 
 // Switched off: dropped at its next beat.
-jet.setPermutation(jet.permutation.withState('starstone:powered', false));
+jet.setPermutation(jet.permutation.withState('tel_starstone:powered', false));
 at(220); beatAt(220);
 assert.equal(armedCount(), 0);
 disarmAt(f.dim, jet.location);
@@ -140,14 +140,14 @@ disarmAt(f.dim, jet.location);
 // --- Block definition ----------------------------------------------------------------------------
 const block = JSON.parse(readFileSync('starstone_bp/blocks/flame_jet.json', 'utf8'))['minecraft:block'];
 const custom = comps => Object.keys(comps).filter(k => k.includes(':') && !k.startsWith('minecraft:'));
-assert.deepEqual(custom(block.components), ['starstone:flame_jet']);
+assert.deepEqual(custom(block.components), ['tel_starstone:flame_jet']);
 for (const p of block.permutations) {
     const listed = custom(p.components);
-    if (listed.length) assert.ok(listed.includes('starstone:flame_jet'), `${p.condition}: keeps the interaction component`);
+    if (listed.length) assert.ok(listed.includes('tel_starstone:flame_jet'), `${p.condition}: keeps the interaction component`);
 }
-const armedPerm = block.permutations.find(p => p.components['starstone:flame_jet_armed']);
+const armedPerm = block.permutations.find(p => p.components['tel_starstone:flame_jet_armed']);
 assert.ok(armedPerm.components['minecraft:tick'], 'the onTick component sits next to minecraft:tick');
-assert.equal(block.components['minecraft:loot'], 'loot_tables/blocks/flame_jet.json');
+assert.equal(block.components['minecraft:loot'], 'loot_tables/tel/starstone/blocks/flame_jet.json');
 assert.equal(block.components['minecraft:movable'].movement_type, 'immovable');
 
 console.log('flame jet: ok');

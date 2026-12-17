@@ -10,14 +10,14 @@ const f = fixture(); f.dim.id = 'test:unloaded-arms';
 globalThis.__mcDimensions = new Map([[f.dim.id, f.dim]]);
 const unavailable = new Set();
 f.dim.isChunkLoaded = ({ x }) => !unavailable.has(Math.floor(x / 16));
-const arms = b => b.permutation.getState('starstone:connections');
+const arms = b => b.permutation.getState('tel_starstone:connections');
 const E = 2, W = 8;
 
 // A straight line across the chunk 0 / chunk 1 border, placed as a player would.
 const line = [];
 for (let x = 12; x < 20; x++) {
     f.put('minecraft:stone', x, -1, 0);
-    line.push(f.put('starstone:cable', x, 0, 0));
+    line.push(f.put('tel_starstone:cable', x, 0, 0));
     cable.schedulePlaced(line.at(-1)); cable.flushPending(); await drain();
 }
 const edge = f.dim.getBlock({ x: 15, y: 0, z: 0 });
@@ -30,7 +30,7 @@ assert.equal(arms(edge), E | W, 'refresh keeps the arm toward the unloaded chunk
 queueMutation(f.dim, { x: 13, y: 0, z: 0 }); await drain();
 assert.equal(arms(edge), E | W, 'mutation repair keeps the arm toward the unloaded chunk');
 // A known neighbour still decides its own arm while another is unknown.
-const fresh = f.put('starstone:cable', 15, 0, 0);
+const fresh = f.put('tel_starstone:cable', 15, 0, 0);
 assert.equal(cable.computeCableMask(fresh), W, 'a loaded neighbour adds its arm; the unknown one keeps the old 0');
 f.store.set('15,0,0', edge);
 unavailable.delete(1);
@@ -44,9 +44,9 @@ globalThis.__mcDimensions.set(g.dim.id, g.dim);
 const gone = new Set();
 g.dim.isChunkLoaded = ({ x }) => !gone.has(Math.floor(x / 16));
 g.put('minecraft:stone', 15, 0, 0);
-const floor = g.put('starstone:cable', 15, 1, 0, { 'minecraft:block_face': 'up' });
-g.put('starstone:cable', 16, 0, 0, { 'minecraft:block_face': 'east' });
-floor.setPermutation(floor.permutation.withState('starstone:connections', cable.computeCableMask(floor)));
+const floor = g.put('tel_starstone:cable', 15, 1, 0, { 'minecraft:block_face': 'up' });
+g.put('tel_starstone:cable', 16, 0, 0, { 'minecraft:block_face': 'east' });
+floor.setPermutation(floor.permutation.withState('tel_starstone:connections', cable.computeCableMask(floor)));
 assert.equal(arms(floor) & E, E, 'floor arm wraps the east outside edge');
 gone.add(1);
 assert.equal(cable.computeCableMask(floor) & E, E, 'an unloaded outside-edge neighbour keeps its arm');

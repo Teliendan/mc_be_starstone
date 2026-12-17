@@ -1,14 +1,14 @@
 {
   "format_version": "1.20.10",
   "minecraft:recipe_shaped": {
-    "description": { "identifier": "starstone:compressed_dust_recipe" },
+    "description": { "identifier": "tel_starstone:compressed_dust_recipe" },
     "tags": ["crafting_table"],
-    "unlock": [{ "item": "starstone:dust" }],
+    "unlock": [{ "item": "tel_starstone:dust" }],
     "pattern": [" S ", "SCS", " S "],
     "key": {
-      "S": { "item": "starstone:dust" },
+      "S": { "item": "tel_starstone:dust" },
       "C": { "item": "minecraft:copper_ingot" }
     },
-    "result": { "item": "starstone:compressed_dust", "count": 1 }
+    "result": { "item": "tel_starstone:compressed_dust", "count": 1 }
   }
 }

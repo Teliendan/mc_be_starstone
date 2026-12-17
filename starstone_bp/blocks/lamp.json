@@ -2,10 +2,10 @@
   "format_version": "1.26.70",
   "minecraft:block": {
     "description": {
-      "identifier": "starstone:lamp",
+      "identifier": "tel_starstone:lamp",
       "menu_category": {
         "category": "items",
-        "group": "starstone:itemGroup.name.devices"
+        "group": "tel_starstone:itemGroup.name.devices"
       },
       "traits": {
         "minecraft:placement_position": {
@@ -15,7 +15,7 @@
         }
       },
       "states": {
-        "starstone:powered": [
+        "tel_starstone:powered": [
           false,
           true
         ]
@@ -42,9 +42,9 @@
           "all"
         ]
       },
-      "starstone:piston_support": {},
+      "tel_starstone:piston_support": {},
       "minecraft:light_dampening": 0,
-      "starstone:surface": {},
+      "tel_starstone:surface": {},
       "minecraft:selection_box": {
         "origin": [
           -8,
@@ -74,13 +74,13 @@
       "minecraft:destructible_by_mining": {
         "base_time_to_destroy": 0.3
       },
-      "minecraft:loot": "loot_tables/blocks/lamp.json",
+      "minecraft:loot": "loot_tables/tel/starstone/blocks/lamp.json",
       "minecraft:geometry": {
-        "identifier": "geometry.starstone_surface_device"
+        "identifier": "geometry.tel_starstone.surface_device"
       },
       "minecraft:material_instances": {
         "*": {
-          "texture": "starstone:lamp_off",
+          "texture": "tel_starstone:lamp_off",
           "render_method": "alpha_test",
           "face_dimming": false,
           "ambient_occlusion": 0.0
@@ -167,11 +167,11 @@
         }
       },
       {
-        "condition": "query.block_state('starstone:powered') == true",
+        "condition": "query.block_state('tel_starstone:powered') == true",
         "components": {
           "minecraft:material_instances": {
             "*": {
-              "texture": "starstone:lamp_on",
+              "texture": "tel_starstone:lamp_on",
               "render_method": "alpha_test",
               "face_dimming": false,
               "ambient_occlusion": 0.0

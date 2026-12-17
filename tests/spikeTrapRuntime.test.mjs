@@ -30,15 +30,15 @@ f.dim.getEntities = ({ type, tags = [], location, maxDistance = Infinity } = {})
 f.dim.playSound = () => {};
 mc.world.getEntity = id => (hidden.has(id) ? undefined : entities.get(id));
 mc.system.runTimeout = (cb) => { timeouts.push(cb); return timeouts.length; };
-const displays = () => [...entities.values()].filter(e => e.typeId === 'starstone:spike_trap_display');
+const displays = () => [...entities.values()].filter(e => e.typeId === 'tel_starstone:spike_trap_display');
 const at = tick => { mc.system.currentTick = tick; };
 
 // Two traps aimed at the same space (1,1,0): one from the west, one from the east.
 // Working face -> stored facing_direction (the way the placing player looked: the opposite).
 const LOOKED = { east: 'west', west: 'east', north: 'south', south: 'north', up: 'down', down: 'up' };
-const trapState = face => ({ 'minecraft:facing_direction': LOOKED[face], 'starstone:setting': 0, 'starstone:powered': true });
-const west = f.put('starstone:spike_trap', 0, 1, 0, trapState('east'));
-const east = f.put('starstone:spike_trap', 2, 1, 0, trapState('west'));
+const trapState = face => ({ 'minecraft:facing_direction': LOOKED[face], 'tel_starstone:setting': 0, 'tel_starstone:powered': true });
+const west = f.put('tel_starstone:spike_trap', 0, 1, 0, trapState('east'));
+const east = f.put('tel_starstone:spike_trap', 2, 1, 0, trapState('west'));
 
 at(100);
 armTrap(west);
@@ -68,7 +68,7 @@ at(130); beatAt(130);
 assert.deepEqual([westDisplay.animations.length, eastDisplay.animations.length], [1, 1], 'magenta quick: nothing between beats');
 
 // Switched off: the trap is dropped at its next strike and takes only its own spikes.
-west.setPermutation(west.permutation.withState('starstone:powered', false));
+west.setPermutation(west.permutation.withState('tel_starstone:powered', false));
 at(140); beatAt(140);
 assert.equal(armedCount(), 1);
 assert.ok(!westDisplay.isValid, 'unpowered trap: spikes removed');
@@ -91,9 +91,9 @@ const block = JSON.parse(readFileSync('starstone_bp/blocks/spike_trap.json', 'ut
 const custom = comps => Object.keys(comps).filter(k => k.includes(':') && !k.startsWith('minecraft:'));
 for (const p of block.permutations) {
     const listed = custom(p.components);
-    if (listed.length) assert.ok(listed.includes('starstone:spike_trap'), `${p.condition}: keeps the interaction component`);
+    if (listed.length) assert.ok(listed.includes('tel_starstone:spike_trap'), `${p.condition}: keeps the interaction component`);
 }
-const armedPerm = block.permutations.find(p => p.components['starstone:spike_trap_armed']);
+const armedPerm = block.permutations.find(p => p.components['tel_starstone:spike_trap_armed']);
 assert.ok(armedPerm.components['minecraft:tick'], 'the onTick component sits next to minecraft:tick');
 
 console.log('spike trap runtime: ok');

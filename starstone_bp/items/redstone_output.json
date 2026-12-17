@@ -2,19 +2,19 @@
   "format_version": "1.26.70",
   "minecraft:item": {
     "description": {
-      "identifier": "starstone:redstone_output",
+      "identifier": "tel_starstone:redstone_output",
       "menu_category": {
         "category": "items",
-        "group": "starstone:itemGroup.name.network"
+        "group": "tel_starstone:itemGroup.name.network"
       }
     },
     "components": {
-      "minecraft:icon": "starstone_redstone_output",
+      "minecraft:icon": "tel_starstone:redstone_output",
       "minecraft:display_name": {
-        "value": "tile.starstone:redstone_output.name"
+        "value": "tile.tel_starstone:redstone_output.name"
       },
       "minecraft:block_placer": {
-        "block": "starstone:redstone_output",
+        "block": "tel_starstone:redstone_output",
         "replace_block_item": true
       }
     }

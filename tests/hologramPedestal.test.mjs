@@ -10,7 +10,7 @@ const {
 } = await import('../starstone_bp/scripts/hologramPedestal.js');
 const { placementIndex } = await import('../starstone_bp/scripts/persistence.js');
 const { deviceSwitchConfigured } = await import('../starstone_bp/scripts/networkEvents.js');
-const ID = 'starstone:hologram_pedestal', DISPLAY = 'starstone:hologram_pedestal_display';
+const ID = 'tel_starstone:hologram_pedestal', DISPLAY = 'tel_starstone:hologram_pedestal_display';
 
 // --- Pure rules ---------------------------------------------------------------------------------------------
 assert.equal(SETTING_COUNT, 8);
@@ -18,8 +18,8 @@ assert.deepEqual([0, 1, 2, 3, 4, 5, 6, 7].map(nextSetting), [1, 2, 3, 4, 5, 6, 7
 assert.deepEqual([0, 1, 2, 3, 4, 5, 6, 7].map(litFace), ['north', 'east', 'south', 'west', 'north', 'east', 'south', 'west']);
 assert.deepEqual([0, 1, 2, 3, 4, 5, 6, 7].map(hasFlicker), [true, true, true, true, false, false, false, false], 'magenta flickers, yellow does not');
 const l = { x: 3, y: 64, z: -2 };
-assert.equal(storeKey('minecraft:overworld', l), 'starstone:pedestal:minecraft:overworld|3|64|-2');
-assert.equal(displayTag(l), 'starstone:pedestal@3,64,-2');
+assert.equal(storeKey('minecraft:overworld', l), 'tel_starstone:pedestal:minecraft:overworld|3|64|-2');
+assert.equal(displayTag(l), 'tel_starstone:pedestal@3,64,-2');
 assert.equal(interactAction({ powered: false, held: 'minecraft:apple', stored: undefined }), 'unpowered');
 assert.equal(interactAction({ powered: true, held: undefined, stored: 'minecraft:apple' }), 'clear');
 assert.equal(interactAction({ powered: true, held: undefined, stored: undefined }), 'none');
@@ -72,8 +72,8 @@ assert.equal(classifyItem('minecraft:diamond_sword'), 'tool');
 const defs = new Map();
 mc.system.beforeEvents = { startup: { subscribe(cb) { cb({ blockComponentRegistry: { registerCustomComponent(id, d) { defs.set(id, d); } } }); } } };
 registerHologramPedestal();
-assert.equal(defs.get('starstone:hologram_pedestal'), pedestalComponent);
-assert.equal(defs.get('starstone:hologram_pedestal_on'), onComponent);
+assert.equal(defs.get('tel_starstone:hologram_pedestal'), pedestalComponent);
+assert.equal(defs.get('tel_starstone:hologram_pedestal_on'), onComponent);
 assert.equal(typeof pedestalComponent.beforeOnPlayerPlace, 'function', 'the shared surface hooks come along');
 assert.equal(typeof pedestalComponent.onPlayerBreak, 'function');
 assert.ok(deviceSwitchConfigured(), 'the power writer can reach the pedestal');
@@ -85,7 +85,7 @@ function user(held) {
     return p;
 }
 const use = (block, player) => pedestalComponent.onPlayerInteract({ block, dimension: f.dim, player });
-const pedestal = f.put(ID, 0, 0, 0, { 'starstone:setting': 0, 'starstone:powered': true });
+const pedestal = f.put(ID, 0, 0, 0, { 'tel_starstone:setting': 0, 'tel_starstone:powered': true });
 const here = pedestal.location;
 const stored = () => props.get(storeKey(f.dim.id, here));
 const sounds = () => f.dim.sounds.map(s => `${s.id}@${s.options?.pitch}`);
@@ -99,8 +99,8 @@ let d = displays()[0];
 assert.ok(d.tags.has(displayTag(here)));
 assert.deepEqual(d.location, { x: 0.5, y: 0, z: 0.5 });
 assert.equal(d.rotation, 0);
-assert.equal(d.properties['starstone:setting'], 0);
-assert.equal(d.properties['starstone:style'], STYLE_INDEX.flat);
+assert.equal(d.properties['tel_starstone:setting'], 0);
+assert.equal(d.properties['tel_starstone:style'], STYLE_INDEX.flat);
 assert.deepEqual(d.commands, ['replaceitem entity @s slot.weapon.mainhand 0 minecraft:apple 1']);
 runTimeouts();
 assert.equal(d.commands.length, 2, 'equipped once more a tick later');
@@ -112,8 +112,8 @@ assert.deepEqual(pedestalStats(), { registered: 1, live: 1 });
 for (let i = 1; i <= 8; i++) {
     use(pedestal, alex);
     const want = i % 8;
-    assert.equal(pedestal.permutation.getState('starstone:setting'), want, `cycle ${i}`);
-    assert.equal(d.properties['starstone:setting'], want);
+    assert.equal(pedestal.permutation.getState('tel_starstone:setting'), want, `cycle ${i}`);
+    assert.equal(d.properties['tel_starstone:setting'], want);
     assert.equal(displays().length, 1, 'still one display');
 }
 assert.equal(alex.bars.length, 0, 'cycling the setting shows no action-bar message (owner 2026-12-04): the lights are the display');
@@ -122,22 +122,22 @@ assert.equal(f.dim.sounds.at(-1).id, SOUNDS.cycle.id);
 // a different item replaces the type and restyles (a block, then a tool)
 use(pedestal, user('minecraft:stone'));
 assert.equal(stored(), 'minecraft:stone');
-assert.equal(d.properties['starstone:style'], STYLE_INDEX.block);
+assert.equal(d.properties['tel_starstone:style'], STYLE_INDEX.block);
 assert.equal(d.commands.at(-1), 'replaceitem entity @s slot.weapon.mainhand 0 minecraft:stone 1');
 use(pedestal, user('minecraft:diamond_sword'));
-assert.equal(d.properties['starstone:style'], STYLE_INDEX.tool);
+assert.equal(d.properties['tel_starstone:style'], STYLE_INDEX.tool);
 assert.equal(displays().length, 1);
 
 // unpowered: a hint, nothing else
-const cold = f.put(ID, 5, 0, 0, { 'starstone:setting': 2, 'starstone:powered': false });
+const cold = f.put(ID, 5, 0, 0, { 'tel_starstone:setting': 2, 'tel_starstone:powered': false });
 const sam = user('minecraft:apple');
 use(cold, sam);
 assert.equal(sam.bars.length, 1);
-assert.equal(sam.bars[0].translate, 'starstone.message.pedestal.unpowered');
+assert.equal(sam.bars[0].translate, 'tel_starstone.message.pedestal.unpowered');
 assert.equal(renderRawMessage(sam.bars[0]), 'Needs Starstone power');
 assert.equal(props.get(storeKey(f.dim.id, cold.location)), undefined, 'nothing stored while unpowered');
 assert.equal(displays().length, 1);
-assert.equal(cold.permutation.getState('starstone:setting'), 2);
+assert.equal(cold.permutation.getState('tel_starstone:setting'), 2);
 
 // power off hides the hologram and keeps the type; power on brings it back
 deviceSwitched(pedestal, false);
@@ -148,7 +148,7 @@ deviceSwitched(pedestal, true);
 assert.equal(displays().length, 1);
 d = displays()[0];
 assert.equal(d.commands[0], 'replaceitem entity @s slot.weapon.mainhand 0 minecraft:diamond_sword 1');
-assert.equal(d.properties['starstone:style'], STYLE_INDEX.tool);
+assert.equal(d.properties['tel_starstone:style'], STYLE_INDEX.tool);
 
 // the native tick re-ensures: alive display = nothing new; a hidden (unloaded) one is adopted, never doubled
 onComponent.onTick({ block: pedestal });

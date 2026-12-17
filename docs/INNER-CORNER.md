@@ -12,8 +12,8 @@ most 16 values; `bedrock-blocks` `block-permutations.md`):
 
 | Block | Face sets | States | Permutations |
 |---|---|---|---|
-| `starstone:inner_corner` | 39 with at most 6 external arms | `face_set_low/high` 8 x 5, `arms_low/high` 8 x 8, `powered` | 5,120 |
-| `starstone:inner_corner_trench` | 15 trench/tunnel sets (two opposite faces), 8 external arms | `face_set` 16, `arms_low/high` 16 x 16, `powered` | 8,192 |
+| `tel_starstone:inner_corner` | 39 with at most 6 external arms | `face_set_low/high` 8 x 5, `arms_low/high` 8 x 8, `powered` | 5,120 |
+| `tel_starstone:inner_corner_trench` | 15 trench/tunnel sets (two opposite faces), 8 external arms | `face_set` 16, `arms_low/high` 16 x 16, `powered` | 8,192 |
 
 - The owner chose to keep every shape (trenches, three-way corners, holes) and to split into two blocks instead of only
   indexing the sets (one block would be 27,648 permutations).
@@ -29,7 +29,7 @@ most 16 values; `bedrock-blocks` `block-permutations.md`):
 
 ## Geometry
 
-- One geometry `geometry.starstone_inner_corner`, 30 bones: a cable-sized centre per face and a cable-sized arm per (face,
+- One geometry `geometry.tel_starstone.inner_corner`, 30 bones: a cable-sized centre per face and a cable-sized arm per (face,
   tangent direction). Arm `arm_<face>_<toward>` is **internal** (the bend) when the face whose support lies at `toward` is
   active, always visible with both faces; otherwise **external**, visible only when its arm bit is set.
 - Each block has a fixed arm-bit table (`ARM_BIT`, a 6-colouring for the main block's 39 sets; `TRENCH_ARM_BIT`, an
@@ -37,9 +37,9 @@ most 16 values; `bedrock-blocks` `block-permutations.md`):
   depends on the face set's bit layout.
 - Built from world-space boxes with model X = -world X. The test compares every centre and arm against the cable's cube
   rotated by that face's cable rotation, so the corner inherits whatever the cable does in game.
-- Textures: arm strips sample the 6x2 conductor window of `starstone:cable_arm_off/on`, hubs the 4x4 window of
-  `starstone:cable_hub_off/on` (16x16 textures from `tools/make_block_art.py`, UVs from `tools/make_block_models.py`;
-  [GRAPHICS.md](GRAPHICS.md)). Adapter red arms use `starstone:redstone_arm_off/on`, lit by the adapter's redstone state.
+- Textures: arm strips sample the 6x2 conductor window of `tel_starstone:cable_arm_off/on`, hubs the 4x4 window of
+  `tel_starstone:cable_hub_off/on` (16x16 textures from `tools/make_block_art.py`, UVs from `tools/make_block_models.py`;
+  [GRAPHICS.md](GRAPHICS.md)). Adapter red arms use `tel_starstone:redstone_arm_off/on`, lit by the adapter's redstone state.
 
 ## Contact rule and refresh
 

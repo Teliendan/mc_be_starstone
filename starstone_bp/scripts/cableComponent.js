@@ -77,7 +77,7 @@ export function computeCableMask(block) {
     }
     const mask = cableConnectionMask(face, neighbors) |
         outerArmMask(face, diagonalReader(block.dimension, block.location));
-    return unknown ? mask | (block.permutation.getState("starstone:connections") & unknown) : mask;
+    return unknown ? mask | (block.permutation.getState("tel_starstone:connections") & unknown) : mask;
 }
 function removeUnsupported(block) {
     const { x,y,z } = block.location;
@@ -171,7 +171,7 @@ export function cornerPermutation(permutation, pair) {
     const { id, states } = faceSetStates(pair);
     if (permutation.type.id === id) return withFacePair(permutation, pair);
     return BlockPermutation.resolve(id, { ...states,
-        "starstone:powered": Boolean(permutation.getState("starstone:powered")) });
+        "tel_starstone:powered": Boolean(permutation.getState("tel_starstone:powered")) });
 }
 export function refreshInnerCorner(block, { notify = true } = {}) {
     if (!block?.isValid || !INNER_CORNER_IDS.has(block.type.id)) return;
@@ -197,8 +197,8 @@ export function refreshCable(block) {
     if (block?.isValid && INNER_CORNER_IDS.has(block.type.id)) refreshInnerCorner(block);
     if (block?.isValid && block.type.id === CABLE_ID) {
         const mask = computeCableMask(block);
-        if (block.permutation.getState("starstone:connections") !== mask) {
-            block.setPermutation(block.permutation.withState("starstone:connections", mask));
+        if (block.permutation.getState("tel_starstone:connections") !== mask) {
+            block.setPermutation(block.permutation.withState("tel_starstone:connections", mask));
         }
     }
 }
@@ -296,13 +296,13 @@ export const surfaceHooks = {
 export function registerCableComponent() {
     system.beforeEvents.startup.subscribe(init => {
         const surface = surfaceHooks;
-        init.blockComponentRegistry.registerCustomComponent("starstone:cable", surface);
-        init.blockComponentRegistry.registerCustomComponent("starstone:bridge", surface);
-        init.blockComponentRegistry.registerCustomComponent("starstone:surface", surface);
+        init.blockComponentRegistry.registerCustomComponent("tel_starstone:cable", surface);
+        init.blockComponentRegistry.registerCustomComponent("tel_starstone:bridge", surface);
+        init.blockComponentRegistry.registerCustomComponent("tel_starstone:surface", surface);
         // onRedstoneUpdate needs minecraft:redstone_consumer, which only the input block has.
-        init.blockComponentRegistry.registerCustomComponent("starstone:input_surface",
+        init.blockComponentRegistry.registerCustomComponent("tel_starstone:input_surface",
             { ...surface, onRedstoneUpdate: reactToRedstoneUpdate });
-        init.blockComponentRegistry.registerCustomComponent("starstone:inner_corner", {
+        init.blockComponentRegistry.registerCustomComponent("tel_starstone:inner_corner", {
             beforeOnPlayerPlace(event) {
                 try {
                     const face=String(event.face).toLowerCase();
@@ -346,7 +346,7 @@ export function registerCableComponent() {
             },
             onPlayerBreak({block}) {scheduleAffected(block);}
         });
-        init.blockComponentRegistry.registerCustomComponent("starstone:conduit", {
+        init.blockComponentRegistry.registerCustomComponent("tel_starstone:conduit", {
             // The axis comes from the native placement_direction trait (conduit.json), like a piston.
             onPlace({ block }) { schedulePlaced(block); }
         });

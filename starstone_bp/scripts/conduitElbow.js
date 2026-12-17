@@ -20,7 +20,7 @@ const POSITIVE = ["east", "up", "south"];
 const NEGATIVE = ["west", "down", "north"];
 // Bend state names list the earlier face of this order first (tools/make_conduit_elbow.py).
 const ORDER = ["up", "down", "north", "south", "east", "west"];
-export const HINT_PARTICLE = "starstone:elbow_hint";
+export const HINT_PARTICLE = "tel_starstone:elbow_hint";
 const HINT_INTERVAL = 2;      // ticks; the dot lives 0.2 s, so the line stays steady and follows a moving aim
 const HINT_DOTS = 7;
 const HINT_INSET = 0.07;      // the line sits just inside the targeted edge

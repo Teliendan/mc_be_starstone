@@ -2,13 +2,13 @@
   "format_version": "1.26.70",
   "minecraft:block": {
     "description": {
-      "identifier": "starstone:hardlight_panel",
+      "identifier": "tel_starstone:hardlight_panel",
       "menu_category": {
         "category": "items",
-        "group": "starstone:itemGroup.name.devices"
+        "group": "tel_starstone:itemGroup.name.devices"
       },
       "states": {
-        "starstone:facing": [
+        "tel_starstone:facing": [
           "south",
           "down",
           "up",
@@ -16,7 +16,7 @@
           "west",
           "east"
         ],
-        "starstone:powered": [
+        "tel_starstone:powered": [
           false,
           true
         ]
@@ -44,7 +44,7 @@
           }
         ]
       },
-      "minecraft:loot": "loot_tables/blocks/hardlight_panel.json",
+      "minecraft:loot": "loot_tables/tel/starstone/blocks/hardlight_panel.json",
       "minecraft:movable": {
         "movement_type": "immovable"
       },
@@ -53,9 +53,9 @@
         "shape": "stair"
       },
       "minecraft:geometry": {
-        "identifier": "geometry.starstone_hardlight_panel_up",
-        "culling": "starstone:culling.hardlight_panel_up",
-        "culling_layer": "starstone:culling_layer.hardlight_panel_up"
+        "identifier": "geometry.tel_starstone.hardlight_panel_up",
+        "culling": "tel_starstone:culling.hardlight_panel_up",
+        "culling_layer": "tel_starstone:culling_layer.hardlight_panel_up"
       },
       "minecraft:collision_box": false,
       "minecraft:selection_box": {
@@ -72,35 +72,35 @@
       },
       "minecraft:material_instances": {
         "*": {
-          "texture": "starstone:hardlight_off",
+          "texture": "tel_starstone:hardlight_off",
           "render_method": "blend",
           "face_dimming": false,
           "ambient_occlusion": 0
         },
         "edge_h": {
-          "texture": "starstone:hardlight_edge_off_h",
+          "texture": "tel_starstone:hardlight_edge_off_h",
           "render_method": "blend",
           "face_dimming": false,
           "ambient_occlusion": 0
         },
         "edge_v": {
-          "texture": "starstone:hardlight_edge_off_v",
+          "texture": "tel_starstone:hardlight_edge_off_v",
           "render_method": "blend",
           "face_dimming": false,
           "ambient_occlusion": 0
         }
       },
       "minecraft:light_emission": 0,
-      "starstone:hardlight_panel": {}
+      "tel_starstone:hardlight_panel": {}
     },
     "permutations": [
       {
-        "condition": "query.block_state('starstone:facing') == 'down' && query.block_state('starstone:powered') == true",
+        "condition": "query.block_state('tel_starstone:facing') == 'down' && query.block_state('tel_starstone:powered') == true",
         "components": {
           "minecraft:geometry": {
-            "identifier": "geometry.starstone_hardlight_panel_up",
-            "culling": "starstone:culling.hardlight_panel_up",
-            "culling_layer": "starstone:culling_layer.hardlight_panel_up"
+            "identifier": "geometry.tel_starstone.hardlight_panel_up",
+            "culling": "tel_starstone:culling.hardlight_panel_up",
+            "culling_layer": "tel_starstone:culling_layer.hardlight_panel_up"
           },
           "minecraft:collision_box": [
             {
@@ -130,19 +130,19 @@
           },
           "minecraft:material_instances": {
             "*": {
-              "texture": "starstone:hardlight_on",
+              "texture": "tel_starstone:hardlight_on",
               "render_method": "blend",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "edge_h": {
-              "texture": "starstone:hardlight_edge_on_h",
+              "texture": "tel_starstone:hardlight_edge_on_h",
               "render_method": "blend",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "edge_v": {
-              "texture": "starstone:hardlight_edge_on_v",
+              "texture": "tel_starstone:hardlight_edge_on_v",
               "render_method": "blend",
               "face_dimming": false,
               "ambient_occlusion": 0
@@ -170,12 +170,12 @@
         }
       },
       {
-        "condition": "query.block_state('starstone:facing') == 'down' && query.block_state('starstone:powered') == false",
+        "condition": "query.block_state('tel_starstone:facing') == 'down' && query.block_state('tel_starstone:powered') == false",
         "components": {
           "minecraft:geometry": {
-            "identifier": "geometry.starstone_hardlight_panel_up",
-            "culling": "starstone:culling.hardlight_panel_up",
-            "culling_layer": "starstone:culling_layer.hardlight_panel_up"
+            "identifier": "geometry.tel_starstone.hardlight_panel_up",
+            "culling": "tel_starstone:culling.hardlight_panel_up",
+            "culling_layer": "tel_starstone:culling_layer.hardlight_panel_up"
           },
           "minecraft:collision_box": false,
           "minecraft:selection_box": {
@@ -192,19 +192,19 @@
           },
           "minecraft:material_instances": {
             "*": {
-              "texture": "starstone:hardlight_off",
+              "texture": "tel_starstone:hardlight_off",
               "render_method": "blend",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "edge_h": {
-              "texture": "starstone:hardlight_edge_off_h",
+              "texture": "tel_starstone:hardlight_edge_off_h",
               "render_method": "blend",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "edge_v": {
-              "texture": "starstone:hardlight_edge_off_v",
+              "texture": "tel_starstone:hardlight_edge_off_v",
               "render_method": "blend",
               "face_dimming": false,
               "ambient_occlusion": 0
@@ -225,12 +225,12 @@
         }
       },
       {
-        "condition": "query.block_state('starstone:facing') == 'up' && query.block_state('starstone:powered') == true",
+        "condition": "query.block_state('tel_starstone:facing') == 'up' && query.block_state('tel_starstone:powered') == true",
         "components": {
           "minecraft:geometry": {
-            "identifier": "geometry.starstone_hardlight_panel_down",
-            "culling": "starstone:culling.hardlight_panel_down",
-            "culling_layer": "starstone:culling_layer.hardlight_panel_down"
+            "identifier": "geometry.tel_starstone.hardlight_panel_down",
+            "culling": "tel_starstone:culling.hardlight_panel_down",
+            "culling_layer": "tel_starstone:culling_layer.hardlight_panel_down"
           },
           "minecraft:collision_box": [
             {
@@ -260,19 +260,19 @@
           },
           "minecraft:material_instances": {
             "*": {
-              "texture": "starstone:hardlight_on",
+              "texture": "tel_starstone:hardlight_on",
               "render_method": "blend",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "edge_h": {
-              "texture": "starstone:hardlight_edge_on_h",
+              "texture": "tel_starstone:hardlight_edge_on_h",
               "render_method": "blend",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "edge_v": {
-              "texture": "starstone:hardlight_edge_on_v",
+              "texture": "tel_starstone:hardlight_edge_on_v",
               "render_method": "blend",
               "face_dimming": false,
               "ambient_occlusion": 0
@@ -300,12 +300,12 @@
         }
       },
       {
-        "condition": "query.block_state('starstone:facing') == 'up' && query.block_state('starstone:powered') == false",
+        "condition": "query.block_state('tel_starstone:facing') == 'up' && query.block_state('tel_starstone:powered') == false",
         "components": {
           "minecraft:geometry": {
-            "identifier": "geometry.starstone_hardlight_panel_down",
-            "culling": "starstone:culling.hardlight_panel_down",
-            "culling_layer": "starstone:culling_layer.hardlight_panel_down"
+            "identifier": "geometry.tel_starstone.hardlight_panel_down",
+            "culling": "tel_starstone:culling.hardlight_panel_down",
+            "culling_layer": "tel_starstone:culling_layer.hardlight_panel_down"
           },
           "minecraft:collision_box": false,
           "minecraft:selection_box": {
@@ -322,19 +322,19 @@
           },
           "minecraft:material_instances": {
             "*": {
-              "texture": "starstone:hardlight_off",
+              "texture": "tel_starstone:hardlight_off",
               "render_method": "blend",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "edge_h": {
-              "texture": "starstone:hardlight_edge_off_h",
+              "texture": "tel_starstone:hardlight_edge_off_h",
               "render_method": "blend",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "edge_v": {
-              "texture": "starstone:hardlight_edge_off_v",
+              "texture": "tel_starstone:hardlight_edge_off_v",
               "render_method": "blend",
               "face_dimming": false,
               "ambient_occlusion": 0
@@ -355,12 +355,12 @@
         }
       },
       {
-        "condition": "query.block_state('starstone:facing') == 'north' && query.block_state('starstone:powered') == true",
+        "condition": "query.block_state('tel_starstone:facing') == 'north' && query.block_state('tel_starstone:powered') == true",
         "components": {
           "minecraft:geometry": {
-            "identifier": "geometry.starstone_hardlight_panel_south",
-            "culling": "starstone:culling.hardlight_panel_south",
-            "culling_layer": "starstone:culling_layer.hardlight_panel_south"
+            "identifier": "geometry.tel_starstone.hardlight_panel_south",
+            "culling": "tel_starstone:culling.hardlight_panel_south",
+            "culling_layer": "tel_starstone:culling_layer.hardlight_panel_south"
           },
           "minecraft:collision_box": [
             {
@@ -390,19 +390,19 @@
           },
           "minecraft:material_instances": {
             "*": {
-              "texture": "starstone:hardlight_on",
+              "texture": "tel_starstone:hardlight_on",
               "render_method": "blend",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "edge_h": {
-              "texture": "starstone:hardlight_edge_on_h",
+              "texture": "tel_starstone:hardlight_edge_on_h",
               "render_method": "blend",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "edge_v": {
-              "texture": "starstone:hardlight_edge_on_v",
+              "texture": "tel_starstone:hardlight_edge_on_v",
               "render_method": "blend",
               "face_dimming": false,
               "ambient_occlusion": 0
@@ -430,12 +430,12 @@
         }
       },
       {
-        "condition": "query.block_state('starstone:facing') == 'north' && query.block_state('starstone:powered') == false",
+        "condition": "query.block_state('tel_starstone:facing') == 'north' && query.block_state('tel_starstone:powered') == false",
         "components": {
           "minecraft:geometry": {
-            "identifier": "geometry.starstone_hardlight_panel_south",
-            "culling": "starstone:culling.hardlight_panel_south",
-            "culling_layer": "starstone:culling_layer.hardlight_panel_south"
+            "identifier": "geometry.tel_starstone.hardlight_panel_south",
+            "culling": "tel_starstone:culling.hardlight_panel_south",
+            "culling_layer": "tel_starstone:culling_layer.hardlight_panel_south"
           },
           "minecraft:collision_box": false,
           "minecraft:selection_box": {
@@ -452,19 +452,19 @@
           },
           "minecraft:material_instances": {
             "*": {
-              "texture": "starstone:hardlight_off",
+              "texture": "tel_starstone:hardlight_off",
               "render_method": "blend",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "edge_h": {
-              "texture": "starstone:hardlight_edge_off_h",
+              "texture": "tel_starstone:hardlight_edge_off_h",
               "render_method": "blend",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "edge_v": {
-              "texture": "starstone:hardlight_edge_off_v",
+              "texture": "tel_starstone:hardlight_edge_off_v",
               "render_method": "blend",
               "face_dimming": false,
               "ambient_occlusion": 0
@@ -485,12 +485,12 @@
         }
       },
       {
-        "condition": "query.block_state('starstone:facing') == 'south' && query.block_state('starstone:powered') == true",
+        "condition": "query.block_state('tel_starstone:facing') == 'south' && query.block_state('tel_starstone:powered') == true",
         "components": {
           "minecraft:geometry": {
-            "identifier": "geometry.starstone_hardlight_panel_north",
-            "culling": "starstone:culling.hardlight_panel_north",
-            "culling_layer": "starstone:culling_layer.hardlight_panel_north"
+            "identifier": "geometry.tel_starstone.hardlight_panel_north",
+            "culling": "tel_starstone:culling.hardlight_panel_north",
+            "culling_layer": "tel_starstone:culling_layer.hardlight_panel_north"
           },
           "minecraft:collision_box": [
             {
@@ -520,19 +520,19 @@
           },
           "minecraft:material_instances": {
             "*": {
-              "texture": "starstone:hardlight_on",
+              "texture": "tel_starstone:hardlight_on",
               "render_method": "blend",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "edge_h": {
-              "texture": "starstone:hardlight_edge_on_h",
+              "texture": "tel_starstone:hardlight_edge_on_h",
               "render_method": "blend",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "edge_v": {
-              "texture": "starstone:hardlight_edge_on_v",
+              "texture": "tel_starstone:hardlight_edge_on_v",
               "render_method": "blend",
               "face_dimming": false,
               "ambient_occlusion": 0
@@ -560,12 +560,12 @@
         }
       },
       {
-        "condition": "query.block_state('starstone:facing') == 'south' && query.block_state('starstone:powered') == false",
+        "condition": "query.block_state('tel_starstone:facing') == 'south' && query.block_state('tel_starstone:powered') == false",
         "components": {
           "minecraft:geometry": {
-            "identifier": "geometry.starstone_hardlight_panel_north",
-            "culling": "starstone:culling.hardlight_panel_north",
-            "culling_layer": "starstone:culling_layer.hardlight_panel_north"
+            "identifier": "geometry.tel_starstone.hardlight_panel_north",
+            "culling": "tel_starstone:culling.hardlight_panel_north",
+            "culling_layer": "tel_starstone:culling_layer.hardlight_panel_north"
           },
           "minecraft:collision_box": false,
           "minecraft:selection_box": {
@@ -582,19 +582,19 @@
           },
           "minecraft:material_instances": {
             "*": {
-              "texture": "starstone:hardlight_off",
+              "texture": "tel_starstone:hardlight_off",
               "render_method": "blend",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "edge_h": {
-              "texture": "starstone:hardlight_edge_off_h",
+              "texture": "tel_starstone:hardlight_edge_off_h",
               "render_method": "blend",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "edge_v": {
-              "texture": "starstone:hardlight_edge_off_v",
+              "texture": "tel_starstone:hardlight_edge_off_v",
               "render_method": "blend",
               "face_dimming": false,
               "ambient_occlusion": 0
@@ -615,12 +615,12 @@
         }
       },
       {
-        "condition": "query.block_state('starstone:facing') == 'west' && query.block_state('starstone:powered') == true",
+        "condition": "query.block_state('tel_starstone:facing') == 'west' && query.block_state('tel_starstone:powered') == true",
         "components": {
           "minecraft:geometry": {
-            "identifier": "geometry.starstone_hardlight_panel_east",
-            "culling": "starstone:culling.hardlight_panel_east",
-            "culling_layer": "starstone:culling_layer.hardlight_panel_east"
+            "identifier": "geometry.tel_starstone.hardlight_panel_east",
+            "culling": "tel_starstone:culling.hardlight_panel_east",
+            "culling_layer": "tel_starstone:culling_layer.hardlight_panel_east"
           },
           "minecraft:collision_box": [
             {
@@ -650,19 +650,19 @@
           },
           "minecraft:material_instances": {
             "*": {
-              "texture": "starstone:hardlight_on",
+              "texture": "tel_starstone:hardlight_on",
               "render_method": "blend",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "edge_h": {
-              "texture": "starstone:hardlight_edge_on_h",
+              "texture": "tel_starstone:hardlight_edge_on_h",
               "render_method": "blend",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "edge_v": {
-              "texture": "starstone:hardlight_edge_on_v",
+              "texture": "tel_starstone:hardlight_edge_on_v",
               "render_method": "blend",
               "face_dimming": false,
               "ambient_occlusion": 0
@@ -690,12 +690,12 @@
         }
       },
       {
-        "condition": "query.block_state('starstone:facing') == 'west' && query.block_state('starstone:powered') == false",
+        "condition": "query.block_state('tel_starstone:facing') == 'west' && query.block_state('tel_starstone:powered') == false",
         "components": {
           "minecraft:geometry": {
-            "identifier": "geometry.starstone_hardlight_panel_east",
-            "culling": "starstone:culling.hardlight_panel_east",
-            "culling_layer": "starstone:culling_layer.hardlight_panel_east"
+            "identifier": "geometry.tel_starstone.hardlight_panel_east",
+            "culling": "tel_starstone:culling.hardlight_panel_east",
+            "culling_layer": "tel_starstone:culling_layer.hardlight_panel_east"
           },
           "minecraft:collision_box": false,
           "minecraft:selection_box": {
@@ -712,19 +712,19 @@
           },
           "minecraft:material_instances": {
             "*": {
-              "texture": "starstone:hardlight_off",
+              "texture": "tel_starstone:hardlight_off",
               "render_method": "blend",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "edge_h": {
-              "texture": "starstone:hardlight_edge_off_h",
+              "texture": "tel_starstone:hardlight_edge_off_h",
               "render_method": "blend",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "edge_v": {
-              "texture": "starstone:hardlight_edge_off_v",
+              "texture": "tel_starstone:hardlight_edge_off_v",
               "render_method": "blend",
               "face_dimming": false,
               "ambient_occlusion": 0
@@ -745,12 +745,12 @@
         }
       },
       {
-        "condition": "query.block_state('starstone:facing') == 'east' && query.block_state('starstone:powered') == true",
+        "condition": "query.block_state('tel_starstone:facing') == 'east' && query.block_state('tel_starstone:powered') == true",
         "components": {
           "minecraft:geometry": {
-            "identifier": "geometry.starstone_hardlight_panel_west",
-            "culling": "starstone:culling.hardlight_panel_west",
-            "culling_layer": "starstone:culling_layer.hardlight_panel_west"
+            "identifier": "geometry.tel_starstone.hardlight_panel_west",
+            "culling": "tel_starstone:culling.hardlight_panel_west",
+            "culling_layer": "tel_starstone:culling_layer.hardlight_panel_west"
           },
           "minecraft:collision_box": [
             {
@@ -780,19 +780,19 @@
           },
           "minecraft:material_instances": {
             "*": {
-              "texture": "starstone:hardlight_on",
+              "texture": "tel_starstone:hardlight_on",
               "render_method": "blend",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "edge_h": {
-              "texture": "starstone:hardlight_edge_on_h",
+              "texture": "tel_starstone:hardlight_edge_on_h",
               "render_method": "blend",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "edge_v": {
-              "texture": "starstone:hardlight_edge_on_v",
+              "texture": "tel_starstone:hardlight_edge_on_v",
               "render_method": "blend",
               "face_dimming": false,
               "ambient_occlusion": 0
@@ -820,12 +820,12 @@
         }
       },
       {
-        "condition": "query.block_state('starstone:facing') == 'east' && query.block_state('starstone:powered') == false",
+        "condition": "query.block_state('tel_starstone:facing') == 'east' && query.block_state('tel_starstone:powered') == false",
         "components": {
           "minecraft:geometry": {
-            "identifier": "geometry.starstone_hardlight_panel_west",
-            "culling": "starstone:culling.hardlight_panel_west",
-            "culling_layer": "starstone:culling_layer.hardlight_panel_west"
+            "identifier": "geometry.tel_starstone.hardlight_panel_west",
+            "culling": "tel_starstone:culling.hardlight_panel_west",
+            "culling_layer": "tel_starstone:culling_layer.hardlight_panel_west"
           },
           "minecraft:collision_box": false,
           "minecraft:selection_box": {
@@ -842,19 +842,19 @@
           },
           "minecraft:material_instances": {
             "*": {
-              "texture": "starstone:hardlight_off",
+              "texture": "tel_starstone:hardlight_off",
               "render_method": "blend",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "edge_h": {
-              "texture": "starstone:hardlight_edge_off_h",
+              "texture": "tel_starstone:hardlight_edge_off_h",
               "render_method": "blend",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "edge_v": {
-              "texture": "starstone:hardlight_edge_off_v",
+              "texture": "tel_starstone:hardlight_edge_off_v",
               "render_method": "blend",
               "face_dimming": false,
               "ambient_occlusion": 0

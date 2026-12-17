@@ -2,11 +2,11 @@
   "format_version": "1.26.70",
   "minecraft:entity": {
     "description": {
-      "identifier": "starstone:spike_trap_display",
+      "identifier": "tel_starstone:spike_trap_display",
       "is_spawnable": false,
       "is_summonable": true,
       "properties": {
-        "starstone:vertical": {
+        "tel_starstone:vertical": {
           "type": "int",
           "range": [
             0,
@@ -20,7 +20,7 @@
     "components": {
       "minecraft:type_family": {
         "family": [
-          "starstone_spike_display",
+          "tel_starstone_spike_display",
           "inanimate"
         ]
       },

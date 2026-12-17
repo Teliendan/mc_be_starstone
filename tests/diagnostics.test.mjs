@@ -12,29 +12,29 @@ mc.world.getDynamicPropertyTotalByteCount = () => { byteQueries++; return 1234; 
 let handler, options;
 mc.system.afterEvents = { scriptEventReceive: { subscribe(cb, filter) { handler = cb; options = filter; } } };
 diagnostics.registerDiagnostics();
-assert.deepEqual(options, { namespaces: ['starstone'] });
+assert.deepEqual(options, { namespaces: ['tel_starstone'] });
 const { dim, put } = fixture();
-const generator = put('starstone:generator',0,0,0);
-const cable = put('starstone:cable',1,0,0);
-const lamp = put('starstone:lamp',2,0,0);
+const generator = put('tel_starstone:generator',0,0,0);
+const cable = put('tel_starstone:cable',1,0,0);
+const lamp = put('tel_starstone:lamp',2,0,0);
 put('minecraft:stone',1,-1,0); put('minecraft:stone',2,-1,0);
 const user = player(dim, cable);
-handler({ id: 'starstone:diagnose', sourceEntity: user });
+handler({ id: 'tel_starstone:diagnose', sourceEntity: user });
 assert.equal(user.messages.length,1);
 assert.match(user.messages[0], /networks=0/);
 assert.match(user.messages[0], /powerQueue=0 peak=0 planning=0/);
 assert.match(user.messages[0], /inputSources=0 inputPolled=0/);
 assert.match(user.messages[0], /addon world dynamic-property bytes=1234/);
 assert.equal(byteQueries,1);
-assert.ok(user.rawMessages[0].rawtext.every(part=>part.translate.startsWith('starstone.message.') && (part.with===undefined || part.with.rawtext.every(arg=>typeof arg.text==='string'))));
+assert.ok(user.rawMessages[0].rawtext.every(part=>part.translate.startsWith('tel_starstone.message.') && (part.with===undefined || part.with.rawtext.every(arg=>typeof arg.text==='string'))));
 assert.equal(cable.writes,0);
 assert.equal(diagnostics.startRebuildNearby(user,{ radius:2, height:1 }),true);
 assert.equal(diagnostics.startRebuildNearby(user),false);
 await drain();
 assert.equal(diagnostics.isRebuildRunning(),false);
-assert.ok(user.rawMessages.filter(raw=>raw.translate).every(raw=>raw.translate.startsWith('starstone.message.')),'rebuild messages use resource keys');
-assert.throws(()=>renderRawMessage({translate:'starstone.message.missing',with:undefined}),/Missing message translation/);
-assert.throws(()=>renderRawMessage({translate:'starstone.message.rebuild.start',with:{rawtext:[{text:'8'}]}}),/Translation argument count/);
+assert.ok(user.rawMessages.filter(raw=>raw.translate).every(raw=>raw.translate.startsWith('tel_starstone.message.')),'rebuild messages use resource keys');
+assert.throws(()=>renderRawMessage({translate:'tel_starstone.message.missing',with:undefined}),/Missing message translation/);
+assert.throws(()=>renderRawMessage({translate:'tel_starstone.message.rebuild.start',with:{rawtext:[{text:'8'}]}}),/Translation argument count/);
 
 // Explicit load probes are bounded and cannot accidentally load/read blocks.
 const queries=[];
@@ -47,7 +47,7 @@ const probe=player(probeDimension);
 probe.location.y=42.75;
 probe.getBlockFromViewDirection=()=>{ throw new Error('chunk probe must not raycast'); };
 const bytesBefore=byteQueries;
-handler({id:'starstone:diagnose',sourceEntity:probe,message:'chunk -2 3 70'});
+handler({id:'tel_starstone:diagnose',sourceEntity:probe,message:'chunk -2 3 70'});
 assert.deepEqual(queries,[{x:-24,y:70,z:56}]);
 assert.match(probe.messages.at(-1),/dimension=minecraft:overworld chunk=\(-2,3\) y=70 loaded=false/);
 probeDimension.isChunkLoaded=position=>{queries.push(position); return true;};
@@ -68,17 +68,17 @@ diagnostics.diagnose(user);
 assert.match(user.messages.at(-1),/dynamic-property bytes=\?/,'failed byte counter is not reported as zero');
 assert.equal(runtime.networkCount(),1);
 assert.equal(runtime.nodeCount(),3);
-assert.equal(lamp.permutation.getState('starstone:powered'),true);
-assert.equal(cable.permutation.getState('starstone:connections'),10);
+assert.equal(lamp.permutation.getState('tel_starstone:powered'),true);
+assert.equal(cable.permutation.getState('tel_starstone:connections'),10);
 const cableWrites=cable.writes;
-handler({id:'starstone:diagnose',sourceEntity:user,message:'cable'});
+handler({id:'tel_starstone:diagnose',sourceEntity:user,message:'cable'});
 assert.match(user.messages.at(-1),/cable=\(1,0,0\) face=up mask=10 arms=off:n\(0,0,-1\) on:e\(1,0,0\) off:s\(0,0,1\) on:w\(-1,0,0\)/);
 assert.equal(cable.writes,cableWrites,'cable probe is read-only');
-const eastOnly=put('starstone:cable',6,0,0,{'starstone:connections':2});
+const eastOnly=put('tel_starstone:cable',6,0,0,{'tel_starstone:connections':2});
 const eastViewer=player(dim,eastOnly);
 diagnostics.diagnose(eastViewer,'cable');
 assert.match(eastViewer.messages.at(-1),/mask=2 arms=off:n\(0,0,-1\) on:e\(1,0,0\) off:s\(0,0,1\) off:w\(-1,0,0\)/);
-const invalidCable=put('starstone:cable',5,0,0,{'starstone:connections':32});
+const invalidCable=put('tel_starstone:cable',5,0,0,{'tel_starstone:connections':32});
 const invalidViewer=player(dim,invalidCable);
 diagnostics.diagnose(invalidViewer,'cable');
 assert.match(invalidViewer.messages.at(-1),/unreadable face or connection mask/);
@@ -111,7 +111,7 @@ let panelViewer;
 {
     const { dim: pd, put: pput } = fixture();
     pd.id = 'test:diag-panel';
-    const panel = pput('starstone:hardlight_panel', 0, 0, 0);
+    const panel = pput('tel_starstone:hardlight_panel', 0, 0, 0);
     const viewer = player(pd, panel);
     diagnostics.diagnose(viewer);
     assert.match(viewer.messages[0], /panelGroups=0 feeders=0 logicalPanelGroups=0/);
@@ -120,7 +120,7 @@ let panelViewer;
     diagnostics.diagnose(viewer);
     assert.match(viewer.messages[1], /panelGroups=1 feeders=1 logicalPanelGroups=0/);
     assert.match(viewer.messages[1], /panel group: 1 panels, 1 feeds, powered yes/);
-    assert.ok(viewer.rawMessages[1].rawtext.every(part => part.translate.startsWith('starstone.message.')));
+    assert.ok(viewer.rawMessages[1].rawtext.every(part => part.translate.startsWith('tel_starstone.message.')));
     runtime.clearNetworks();
     panelViewer = viewer;
 }
@@ -136,7 +136,7 @@ function remember(raw) {
 for(const account of [user,observer,probe,noTarget,empty,invalidViewer,eastViewer,panelViewer]) for(const raw of account.rawMessages) remember(raw);
 const languageText=readFileSync('starstone_rp/texts/en_US.lang','utf8');
 // Placement notices are exercised by innerCorner.test.mjs and the Hologram Pedestal's by hologramPedestal.test.mjs, not the diagnostic commands.
-const runtimeTemplates=languageText.split(/\r?\n/).filter(line=>line.startsWith('starstone.message.') && !line.startsWith('starstone.message.corner.') && !line.startsWith('starstone.message.pedestal.')).map(line=>{
+const runtimeTemplates=languageText.split(/\r?\n/).filter(line=>line.startsWith('tel_starstone.message.') && !line.startsWith('tel_starstone.message.corner.') && !line.startsWith('tel_starstone.message.pedestal.')).map(line=>{
     const equals=line.indexOf('='); return [line.slice(0,equals),line.slice(equals+1)];
 });
 for(const [key,template] of runtimeTemplates) {

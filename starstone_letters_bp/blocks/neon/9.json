@@ -2,13 +2,13 @@
   "format_version": "1.26.70",
   "minecraft:block": {
     "description": {
-      "identifier": "starstone:neon_9",
+      "identifier": "tel_starstone:neon_9",
       "menu_category": {
         "category": "items",
-        "group": "starstone:itemGroup.name.neon_letters"
+        "group": "tel_starstone:itemGroup.name.neon_letters"
       },
       "states": {
-        "starstone:mount": [
+        "tel_starstone:mount": [
           "north",
           "south",
           "east",
@@ -22,17 +22,17 @@
           "down_south",
           "down_west"
         ],
-        "starstone:powered": [
+        "tel_starstone:powered": [
           false,
           true
         ]
       }
     },
     "components": {
-      "minecraft:geometry": "geometry.starstone_neon_9",
+      "minecraft:geometry": "geometry.tel_starstone.neon_9",
       "minecraft:material_instances": {
         "*": {
-          "texture": "starstone:neon_starstone_off",
+          "texture": "tel_starstone:neon_starstone_off",
           "render_method": "alpha_test",
           "face_dimming": true,
           "ambient_occlusion": 1
@@ -89,8 +89,8 @@
       "minecraft:sound": {
         "sound": "glass"
       },
-      "minecraft:loot": "loot_tables/blocks/neon/9.json",
-      "starstone:surface": {},
+      "minecraft:loot": "loot_tables/tel/starstone/blocks/neon/9.json",
+      "tel_starstone:surface": {},
       "minecraft:neighbor_change": {
         "neighbor_directions": [
           "all"
@@ -99,11 +99,11 @@
       "minecraft:support": {
         "shape": "stair"
       },
-      "starstone:piston_support": {}
+      "tel_starstone:piston_support": {}
     },
     "permutations": [
       {
-        "condition": "query.block_state('starstone:mount') == 'north'",
+        "condition": "query.block_state('tel_starstone:mount') == 'north'",
         "components": {
           "minecraft:transformation": {
             "rotation": [
@@ -115,7 +115,7 @@
         }
       },
       {
-        "condition": "query.block_state('starstone:mount') == 'south'",
+        "condition": "query.block_state('tel_starstone:mount') == 'south'",
         "components": {
           "minecraft:transformation": {
             "rotation": [
@@ -127,7 +127,7 @@
         }
       },
       {
-        "condition": "query.block_state('starstone:mount') == 'east'",
+        "condition": "query.block_state('tel_starstone:mount') == 'east'",
         "components": {
           "minecraft:transformation": {
             "rotation": [
@@ -139,7 +139,7 @@
         }
       },
       {
-        "condition": "query.block_state('starstone:mount') == 'west'",
+        "condition": "query.block_state('tel_starstone:mount') == 'west'",
         "components": {
           "minecraft:transformation": {
             "rotation": [
@@ -151,7 +151,7 @@
         }
       },
       {
-        "condition": "query.block_state('starstone:mount') == 'up_north'",
+        "condition": "query.block_state('tel_starstone:mount') == 'up_north'",
         "components": {
           "minecraft:transformation": {
             "rotation": [
@@ -163,7 +163,7 @@
         }
       },
       {
-        "condition": "query.block_state('starstone:mount') == 'up_east'",
+        "condition": "query.block_state('tel_starstone:mount') == 'up_east'",
         "components": {
           "minecraft:transformation": {
             "rotation": [
@@ -175,7 +175,7 @@
         }
       },
       {
-        "condition": "query.block_state('starstone:mount') == 'up_south'",
+        "condition": "query.block_state('tel_starstone:mount') == 'up_south'",
         "components": {
           "minecraft:transformation": {
             "rotation": [
@@ -187,7 +187,7 @@
         }
       },
       {
-        "condition": "query.block_state('starstone:mount') == 'up_west'",
+        "condition": "query.block_state('tel_starstone:mount') == 'up_west'",
         "components": {
           "minecraft:transformation": {
             "rotation": [
@@ -199,7 +199,7 @@
         }
       },
       {
-        "condition": "query.block_state('starstone:mount') == 'down_north'",
+        "condition": "query.block_state('tel_starstone:mount') == 'down_north'",
         "components": {
           "minecraft:transformation": {
             "rotation": [
@@ -211,7 +211,7 @@
         }
       },
       {
-        "condition": "query.block_state('starstone:mount') == 'down_east'",
+        "condition": "query.block_state('tel_starstone:mount') == 'down_east'",
         "components": {
           "minecraft:transformation": {
             "rotation": [
@@ -223,7 +223,7 @@
         }
       },
       {
-        "condition": "query.block_state('starstone:mount') == 'down_south'",
+        "condition": "query.block_state('tel_starstone:mount') == 'down_south'",
         "components": {
           "minecraft:transformation": {
             "rotation": [
@@ -235,7 +235,7 @@
         }
       },
       {
-        "condition": "query.block_state('starstone:mount') == 'down_west'",
+        "condition": "query.block_state('tel_starstone:mount') == 'down_west'",
         "components": {
           "minecraft:transformation": {
             "rotation": [
@@ -247,11 +247,11 @@
         }
       },
       {
-        "condition": "query.block_state('starstone:powered') == false",
+        "condition": "query.block_state('tel_starstone:powered') == false",
         "components": {
           "minecraft:material_instances": {
             "*": {
-              "texture": "starstone:neon_starstone_off",
+              "texture": "tel_starstone:neon_starstone_off",
               "render_method": "alpha_test",
               "face_dimming": true,
               "ambient_occlusion": 1
@@ -260,11 +260,11 @@
         }
       },
       {
-        "condition": "query.block_state('starstone:powered') == true",
+        "condition": "query.block_state('tel_starstone:powered') == true",
         "components": {
           "minecraft:material_instances": {
             "*": {
-              "texture": "starstone:neon_starstone_on",
+              "texture": "tel_starstone:neon_starstone_on",
               "render_method": "alpha_test",
               "face_dimming": false,
               "ambient_occlusion": 0

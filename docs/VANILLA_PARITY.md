@@ -12,7 +12,7 @@ redstone adapters: [ADAPTER-API.md](ADAPTER-API.md); generator toggling: [DESIGN
 - **Ore**: iron/diamond/netherite pickaxes, custom 2-4 Dust (capped Fortune), Silk Touch self-drop, light 3,
   `instrument_sound.up = note.bd`, furnace and blast furnace give 1 Dust (no XP field exists in Bedrock recipes).
   [in game] Fortune and Silk Touch; Silk-Touched ore smelting gives no XP.
-- **Ore XP**: an after-break event (filtered to `starstone:ore`) for Survival/Adventure, not Silk Touch, `doTileDrops` not
+- **Ore XP**: an after-break event (filtered to `tel_starstone:ore`) for Survival/Adventure, not Silk Touch, `doTileDrops` not
   false: random 1-5, spawned with native `Dimension.spawnXp(block.center(), n)`, one call per orb with the split `[1] [1,1] [3]
   [3,1] [3,1,1]`; native pickup owns Mending and the award. Wrong-tool breaks are cancelled by `harvestGate`, so the handler
   does not re-check the tool. The `doTileDrops:false` gate is a guess (Java does it), not verified Bedrock parity.
@@ -38,7 +38,7 @@ redstone adapters: [ADAPTER-API.md](ADAPTER-API.md); generator toggling: [DESIGN
 
 ## Water [in game]: Starstone components work underwater
 
-| Block (`starstone:`) | Bucket waterlogging | Incoming flow |
+| Block (`tel_starstone:`) | Bucket waterlogging | Incoming flow |
 | --- | --- | --- |
 | cable, inner_corner, bridge, redstone_input, redstone_output | yes | survives; flow goes through (Bedrock repeater/comparator parity) |
 | lamp | yes | survives; flow through; stays lit when powered (owner accepted this custom panel policy) |
@@ -120,9 +120,9 @@ block), conduits, generator, Flame Jet, Spike Trap `#4c3e5c` (nearest to the dar
   Nukkit, PowerNukkitX and Allay; vanilla's own data covers newer blocks only). Untested in game.
 - **Creative pick-block**: a cable and both inner corner blocks gave their own raw block item, which neither stacks with the
   crafted item nor fits recipes; `registerPickFix` (`neonLetters.js`) turns it into the item the block drops. [in game]
-- **Generator by hand** plays `starstone.generator.on/off` (a generated clunk, [DESIGN.md](DESIGN.md)); switched by redstone
+- **Generator by hand** plays `tel_starstone.generator.on/off` (a generated clunk, [DESIGN.md](DESIGN.md)); switched by redstone
   it is silent.
-- **Arm swing**: recolouring a letter plays `animation.starstone.swing` (RP `animations/swing.animation.json`, written by
+- **Arm swing**: recolouring a letter plays `animation.tel_starstone.swing` (RP `animations/swing.animation.json`, written by
   `.claude/skills/bedrock-scripting/scripts/gen_swing_animation.py`): other players and F5 see it, the own first-person view
   does not.
 - The spike and hologram display entities need no sounds or poses: no damage, cannot be attacked, never saved.

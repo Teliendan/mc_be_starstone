@@ -1,7 +1,7 @@
 """Generator switch sounds: original synthesis of a heavy breaker clunk with an electrical hum (on rises, off falls).
 
 Run from the workspace root:  python -I mods/starstone/tools/make_generator_sounds.py [--check]
-Writes starstone_rp/sounds/generator/on.ogg and off.ogg, mono, 44.1 kHz, peak -6 dBFS.
+Writes starstone_rp/sounds/tel/starstone/generator/on.ogg and off.ogg, mono, 44.1 kHz, peak -6 dBFS.
 The intermediate wav files go to temp/starstone-sound-build-generator/ (deleted afterwards). Deterministic: fixed seeds and
 ffmpeg with bitexact flags, so a rerun gives the same bytes. --check rebuilds in scratch and exits 1 if a file on disk differs.
 No sampled audio: oscillators, noise and envelopes only. The owner chose a generated, technical sound over random.click (too cold); this is the variant picked by ear.
@@ -102,7 +102,7 @@ def make(kind):
 
 
 WORKSPACE = Path(__file__).resolve().parents[3]
-TARGET = WORKSPACE / "mods" / "starstone" / "starstone_rp" / "sounds" / "generator"
+TARGET = WORKSPACE / "mods" / "starstone" / "starstone_rp" / "sounds" / "tel" / "starstone" / "generator"
 SCRATCH = WORKSPACE / "temp" / "starstone-sound-build-generator"
 KINDS = ("on", "off")
 

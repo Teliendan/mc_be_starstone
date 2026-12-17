@@ -56,7 +56,7 @@ export function registerPistonController() {
     if (registered) return;
     system.beforeEvents.startup.subscribe(({ blockComponentRegistry }) => {
         // Surface onPlace already validates a new device; later changes arrive as neighbour events only.
-        blockComponentRegistry.registerCustomComponent("starstone:piston_support", {
+        blockComponentRegistry.registerCustomComponent("tel_starstone:piston_support", {
             onNeighborChanged(event) { pistonSupport.onNeighborChanged(event); }
         });
     });

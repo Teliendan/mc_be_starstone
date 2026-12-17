@@ -1,51 +1,51 @@
 {
     "format_version": "1.21.40",
-    "starstone:cable": {
+    "tel_starstone:cable": {
         "sound": "wood"
     },
-    "starstone:bridge": {
+    "tel_starstone:bridge": {
         "sound": "wood"
     },
-    "starstone:generator": {
+    "tel_starstone:generator": {
         "sound": "stone"
     },
-    "starstone:lamp": {
+    "tel_starstone:lamp": {
         "sound": "glass"
     },
-    "starstone:conduit": {
+    "tel_starstone:conduit": {
         "sound": "stone"
     },
-    "starstone:redstone_input": {
+    "tel_starstone:redstone_input": {
         "sound": "wood"
     },
-    "starstone:redstone_output": {
+    "tel_starstone:redstone_output": {
         "sound": "wood"
     },
-    "starstone:ore": {
+    "tel_starstone:ore": {
         "sound": "stone"
     },
-    "starstone:starstone_block": {
+    "tel_starstone:starstone_block": {
         "sound": "stone"
     },
-    "starstone:inner_corner": {
+    "tel_starstone:inner_corner": {
         "sound": "wood"
     },
-    "starstone:inner_corner_trench": {
+    "tel_starstone:inner_corner_trench": {
         "sound": "wood"
     },
-    "starstone:spike_trap": {
+    "tel_starstone:spike_trap": {
         "sound": "stone"
     },
-    "starstone:flame_jet": {
+    "tel_starstone:flame_jet": {
         "sound": "stone"
     },
-    "starstone:hardlight_panel": {
+    "tel_starstone:hardlight_panel": {
         "sound": "stone"
     },
-    "starstone:conduit_elbow": {
+    "tel_starstone:conduit_elbow": {
         "sound": "stone"
     },
-    "starstone:hologram_pedestal": {
+    "tel_starstone:hologram_pedestal": {
         "sound": "glass"
     }
 }

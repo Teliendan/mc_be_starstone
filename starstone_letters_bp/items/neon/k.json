@@ -2,19 +2,19 @@
   "format_version": "1.26.70",
   "minecraft:item": {
     "description": {
-      "identifier": "starstone:neon_k",
+      "identifier": "tel_starstone:neon_k",
       "menu_category": {
         "category": "items",
-        "group": "starstone:itemGroup.name.neon_letters"
+        "group": "tel_starstone:itemGroup.name.neon_letters"
       }
     },
     "components": {
-      "minecraft:icon": "starstone_neon_k",
+      "minecraft:icon": "tel_starstone:neon_k",
       "minecraft:display_name": {
-        "value": "tile.starstone:neon_k.name"
+        "value": "tile.tel_starstone:neon_k.name"
       },
       "minecraft:block_placer": {
-        "block": "starstone:neon_k",
+        "block": "tel_starstone:neon_k",
         "replace_block_item": true
       }
     }

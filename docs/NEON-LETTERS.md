@@ -9,7 +9,7 @@ cell. [in game] lighting, dye and Dust, looks, and the pack switched off.
   shared `starstone_rp`, like Vending's feature packs: permutations come only from BP block definitions, so a world
   without the pack pays none. Generator `tools/make_neon_letters.py` writes the whole BP, merges RP art into the atlases and
   `blocks.json`, and the catalog names in nine locales.
-- **Blocks**: `starstone:neon_<key>` (Starstone blue: mount 12 x powered 2) and hidden `starstone:neon_<key>_dyed` (mount 12
+- **Blocks**: `tel_starstone:neon_<key>` (Starstone blue: mount 12 x powered 2) and hidden `tel_starstone:neon_<key>_dyed` (mount 12
   x 16 dyes x powered 2): 44 x 408 = **17,952** permutations. Keys: a-z, 0-9, colon exclamation question plus hyphen period
   apostrophe at.
 - **Why a separate plain block**: a block state array takes at most 16 values and the integer range form is rejected, so 16
@@ -20,7 +20,7 @@ cell. [in game] lighting, dye and Dust, looks, and the pack switched off.
   plain letter, like a dyed sign. A click with a block in hand places that block against the letter, no sneaking (the
   surface component has no `onPlayerInteract`).
 - **Script (core pack)**: letters are flat consumers like the Lamp (`constants.js` `NEON_IDS` in `KIND_BY_ID`,
-  `SURFACE_IDS`; `powerPropagation` and `support` sets). `mountFaceOf` turns `starstone:mount` into the face the network
+  `SURFACE_IDS`; `powerPropagation` and `support` sets). `mountFaceOf` turns `tel_starstone:mount` into the face the network
   uses (`up_north` -> `up`). `neonLetters.js`: the mount (from the shared surface placement hook, after its support
   check), the break split (the surface component's break hook, `electricalBreak.js`), and the recolour (a
   `world.beforeEvents.playerInteractWithBlock` handler: dye and Dust swap plain <-> dyed keeping mount and power; one item
@@ -57,11 +57,11 @@ cell. [in game] lighting, dye and Dust, looks, and the pack switched off.
   `starstone_rp/blocks.json`: with the pack off, `blocks.json` lines naming absent blocks fill the log (about 76 lines). The
   generator writes none; `block_materials.json` records the sound as `property_checks["minecraft:sound"]` (counterpart
   redstone lamp).
-- **Component**: the letters attach the shared `starstone:surface`; there is no letter-only component. The core registers
+- **Component**: the letters attach the shared `tel_starstone:surface`; there is no letter-only component. The core registers
   its components whether or not the optional pack is on, and `BlockTypes.get` is not allowed in early execution, so the core
   cannot tell; a registered component used by no block is a log line, and registering conditionally was rejected (a block
   using an unregistered component becomes an unknown block).
-- Vibrant Visuals light (owner): no coloured light, a known limitation (wiki `starstone:neon_letters/vv-light`).
+- Vibrant Visuals light (owner): no coloured light, a known limitation (wiki `tel_starstone:neon_letters/vv-light`).
   `local_lighting.json` takes a block id, never a state, and the 16 dyes are a state of one `_dyed` block; 16 ids per glyph
   (704 more block types) was rejected for load cost. Plain and dyed letters keep the standard colour (absent records
   written by the generator).

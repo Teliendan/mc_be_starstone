@@ -2,14 +2,14 @@
   "format_version": "1.20.10",
   "minecraft:recipe_shaped": {
     "description": {
-      "identifier": "starstone:conduit_elbow_recipe"
+      "identifier": "tel_starstone:conduit_elbow_recipe"
     },
     "tags": [
       "crafting_table"
     ],
     "unlock": [
       {
-        "item": "starstone:dust"
+        "item": "tel_starstone:dust"
       }
     ],
     "pattern": [
@@ -19,7 +19,7 @@
     ],
     "key": {
       "D": {
-        "item": "starstone:dust"
+        "item": "tel_starstone:dust"
       },
       "C": {
         "item": "minecraft:copper_ingot"
@@ -29,7 +29,7 @@
       }
     },
     "result": {
-      "item": "starstone:conduit_elbow",
+      "item": "tel_starstone:conduit_elbow",
       "count": 2
     }
   }

@@ -123,7 +123,7 @@ assert.equal(warnings.length,1,'the lazy scan does not repeat a corrupt-chunk wa
 }
 
 const f = fixture();
-f.put('starstone:cable',15,0,0,{'minecraft:block_face':'west'});
+f.put('tel_starstone:cable',15,0,0,{'minecraft:block_face':'west'});
 const actualGet = f.dim.getBlock;
 f.dim.isChunkLoaded = p=>Math.floor(p.x/16)===0;
 f.dim.getBlock = p=>{ assert.equal(f.dim.isChunkLoaded(p),true,'no unloaded block read'); return actualGet(p); };

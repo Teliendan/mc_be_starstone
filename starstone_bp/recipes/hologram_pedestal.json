@@ -2,14 +2,14 @@
   "format_version": "1.20.10",
   "minecraft:recipe_shaped": {
     "description": {
-      "identifier": "starstone:hologram_pedestal_recipe"
+      "identifier": "tel_starstone:hologram_pedestal_recipe"
     },
     "tags": [
       "crafting_table"
     ],
     "unlock": [
       {
-        "item": "starstone:crystal"
+        "item": "tel_starstone:crystal"
       }
     ],
     "pattern": [
@@ -22,14 +22,14 @@
         "item": "minecraft:glass_pane"
       },
       "C": {
-        "item": "starstone:crystal"
+        "item": "tel_starstone:crystal"
       },
       "S": {
         "item": "minecraft:smooth_stone_slab"
       }
     },
     "result": {
-      "item": "starstone:hologram_pedestal",
+      "item": "tel_starstone:hologram_pedestal",
       "count": 1
     }
   }

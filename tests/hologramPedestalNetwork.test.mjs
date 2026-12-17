@@ -15,9 +15,9 @@ const { discoverNetwork } = await import('../starstone_bp/scripts/networkGraph.j
 const { configureDeviceSwitch } = await import('../starstone_bp/scripts/networkEvents.js');
 const { handleElectricalBreak } = await import('../starstone_bp/scripts/electricalBreak.js');
 
-const ID = 'starstone:hologram_pedestal';
+const ID = 'tel_starstone:hologram_pedestal';
 const placed = async block => { cable.schedulePlaced(block); cable.flushPending(); await drain(); return block; };
-const powered = block => block.permutation.getState('starstone:powered');
+const powered = block => block.permutation.getState('tel_starstone:powered');
 const names = descriptor => [...descriptor.lanes[0].ports].sort();
 
 // --- Constants -------------------------------------------------------------------------------------------
@@ -26,8 +26,8 @@ assert.equal(KIND_BY_ID[ID], 'consumer');
 assert.ok(SURFACE_IDS.has(ID) && CORE_ELECTRICAL_IDS.includes(ID), 'engine break filter and surface set know it');
 assert.equal(FIXED_MOUNT_FACE[ID], 'up');
 const perm = (states, id = ID) => ({ type: { id }, getState: key => states[key] });
-assert.equal(mountFaceOf(perm({ 'starstone:setting': 3 })), 'up', 'no mount state: the fixed face');
-assert.equal(mountFaceOf(perm({ 'minecraft:block_face': 'north' }, 'starstone:lamp')), 'north', 'a Lamp keeps its own face');
+assert.equal(mountFaceOf(perm({ 'tel_starstone:setting': 3 })), 'up', 'no mount state: the fixed face');
+assert.equal(mountFaceOf(perm({ 'minecraft:block_face': 'north' }, 'tel_starstone:lamp')), 'north', 'a Lamp keeps its own face');
 assert.equal(mountFaceOf({ getState: () => undefined }), undefined);
 
 // --- Descriptor: a Lamp-shaped consumer; the back contact over a Generator, a vertical Conduit, an up-facing trap ---
@@ -36,19 +36,19 @@ assert.equal(mountFaceOf({ getState: () => undefined }), undefined);
     const f = fixture();
     f.put('minecraft:stone', 0, -1, 0);
     const pedestal = f.put(ID, 0, 0, 0);
-    const lamp = f.put('starstone:lamp', 5, 0, 0, { 'minecraft:block_face': 'up' });
+    const lamp = f.put('tel_starstone:lamp', 5, 0, 0, { 'minecraft:block_face': 'up' });
     f.put('minecraft:stone', 5, -1, 0);
     const d = descriptorForBlock(pedestal);
     assert.equal(d.kind, 'consumer');
     assert.equal(d.mountFace, 'up');
     assert.deepEqual(d, descriptorForBlock(lamp), 'same descriptor as a Lamp on the floor');
     assert.deepEqual(names(d), ['world_east', 'world_north', 'world_south', 'world_west'], 'four tangent ports, no back over stone');
-    for (const [below, states] of [['starstone:generator', {}], ['starstone:conduit', { 'minecraft:facing_direction': 'up' }],
-        ['starstone:spike_trap', { 'minecraft:facing_direction': 'up' }]]) {
+    for (const [below, states] of [['tel_starstone:generator', {}], ['tel_starstone:conduit', { 'minecraft:facing_direction': 'up' }],
+        ['tel_starstone:spike_trap', { 'minecraft:facing_direction': 'up' }]]) {
         f.put(below, 0, -1, 0, states);
         assert.ok(names(descriptorForBlock(pedestal)).includes('back'), `${below} below gives a back contact`);
     }
-    f.put('starstone:conduit', 0, -1, 0, { 'minecraft:facing_direction': 'north' });
+    f.put('tel_starstone:conduit', 0, -1, 0, { 'minecraft:facing_direction': 'north' });
     assert.ok(!names(descriptorForBlock(pedestal)).includes('back'), 'a sideways Conduit gives none');
 }
 
@@ -57,18 +57,18 @@ assert.equal(mountFaceOf({ getState: () => undefined }), undefined);
     runtime.clearNetworks();
     const f = fixture();
     for (let x = 1; x <= 3; x++) f.put('minecraft:stone', x, -1, 0);
-    await placed(f.put('starstone:generator', 0, 0, 0));
-    const wire = await placed(f.put('starstone:cable', 1, 0, 0, { 'minecraft:block_face': 'up' }));
+    await placed(f.put('tel_starstone:generator', 0, 0, 0));
+    const wire = await placed(f.put('tel_starstone:cable', 1, 0, 0, { 'minecraft:block_face': 'up' }));
     // The power writer tells the pedestal when its state flips (the hologram follows the power).
     const switches = [];
     configureDeviceSwitch({ switched: (block, on) => switches.push(`${block.location.x}:${on}`) });
     const first = await placed(f.put(ID, 2, 0, 0));
-    const second = await placed(f.put(ID, 3, 0, 0, { 'starstone:setting': 5 }));
+    const second = await placed(f.put(ID, 3, 0, 0, { 'tel_starstone:setting': 5 }));
     assert.deepEqual(switches.sort(), ['2:true', '3:true'], 'both pedestals were switched on by the writer');
     assert.equal(powered(first), true, 'the pedestal next to the cable lights');
     assert.equal(powered(second), true, 'the next pedestal lights through it');
-    assert.equal(second.permutation.getState('starstone:setting'), 5, 'power writes keep the setting');
-    assert.ok(wire.permutation.getState('starstone:connections') > 0);
+    assert.equal(second.permutation.getState('tel_starstone:setting'), 5, 'power writes keep the setting');
+    assert.ok(wire.permutation.getState('tel_starstone:connections') > 0);
 
     // Breaking the middle one splits the row (handleElectricalBreak, the engine-filtered break path).
     const brokenBlockPermutation = first.permutation;
@@ -94,10 +94,10 @@ assert.equal(mountFaceOf({ getState: () => undefined }), undefined);
     runtime.clearNetworks();
     const f = fixture();
     for (let x = 1; x <= 5; x++) f.put('minecraft:stone', x, -1, 0);
-    await placed(f.put('starstone:generator', 0, 0, 0));
-    await placed(f.put('starstone:cable', 1, 0, 0, { 'minecraft:block_face': 'up' }));
-    const far = await placed(f.put('starstone:cable', 4, 0, 0, { 'minecraft:block_face': 'up' }));
-    const end = await placed(f.put('starstone:lamp', 5, 0, 0, { 'minecraft:block_face': 'up' }));
+    await placed(f.put('tel_starstone:generator', 0, 0, 0));
+    await placed(f.put('tel_starstone:cable', 1, 0, 0, { 'minecraft:block_face': 'up' }));
+    const far = await placed(f.put('tel_starstone:cable', 4, 0, 0, { 'minecraft:block_face': 'up' }));
+    const end = await placed(f.put('tel_starstone:lamp', 5, 0, 0, { 'minecraft:block_face': 'up' }));
     assert.equal(powered(far), false, 'the far cable is its own, unpowered network');
     assert.equal(powered(end), false);
     await placed(f.put(ID, 2, 0, 0));
@@ -126,19 +126,19 @@ assert.equal(mountFaceOf({ getState: () => undefined }), undefined);
     const f = fixture();
     f.put('minecraft:stone', 0, -1, 0);
     const placing = (face, at) => ({ face, cancel: false, block: f.dim.getBlock(at), dimension: f.dim, player: { getRotation: () => ({ x: 0, y: 0 }) },
-        permutationToPlace: mc.BlockPermutation.resolve(ID, { 'starstone:setting': 0, 'starstone:powered': false }) });
+        permutationToPlace: mc.BlockPermutation.resolve(ID, { 'tel_starstone:setting': 0, 'tel_starstone:powered': false }) });
     for (const face of ['North', 'Up', 'West']) {
         const ok = placing(face, { x: 0, y: 0, z: 0 });
-        defs.get('starstone:surface').beforeOnPlayerPlace(ok);
+        defs.get('tel_starstone:surface').beforeOnPlayerPlace(ok);
         assert.equal(ok.cancel, false, `${face} click over stone: allowed`);
         const bad = placing(face, { x: 6, y: 0, z: 6 });
-        defs.get('starstone:surface').beforeOnPlayerPlace(bad);
+        defs.get('tel_starstone:surface').beforeOnPlayerPlace(bad);
         assert.equal(bad.cancel, true, `${face} click over air: cancelled (the cell below is checked, not the clicked side)`);
     }
     // A Lamp still checks behind the clicked face.
     const lamp = { face: 'North', cancel: false, block: f.dim.getBlock({ x: 0, y: 0, z: 0 }), dimension: f.dim, player: { getRotation: () => ({ x: 0, y: 0 }) },
-        permutationToPlace: mc.BlockPermutation.resolve('starstone:lamp', { 'starstone:powered': false }) };
-    defs.get('starstone:surface').beforeOnPlayerPlace(lamp);
+        permutationToPlace: mc.BlockPermutation.resolve('tel_starstone:lamp', { 'tel_starstone:powered': false }) };
+    defs.get('tel_starstone:surface').beforeOnPlayerPlace(lamp);
     assert.equal(lamp.cancel, true, 'a Lamp on a north click needs a support to the south: none');
 }
 
@@ -161,7 +161,7 @@ assert.equal(mountFaceOf({ getState: () => undefined }), undefined);
     const e = (x, y, z, block) => ({ location: { x, y, z }, descriptor: descriptorForBlock(block) });
     const f = fixture();
     const pedestal = f.put(ID, 15, 0, 0);
-    const wire = f.put('starstone:cable', 16, 0, 0, { 'minecraft:block_face': 'up' });
+    const wire = f.put('tel_starstone:cable', 16, 0, 0, { 'minecraft:block_face': 'up' });
     f.put('minecraft:stone', 15, -1, 0); f.put('minecraft:stone', 16, -1, 0);
     const left = buildChunkSegments(dimId, 0, 0, [e(15, 0, 0, pedestal)]);
     const right = buildChunkSegments(dimId, 1, 0, [e(16, 0, 0, wire)]);
@@ -178,8 +178,8 @@ assert.equal(mountFaceOf({ getState: () => undefined }), undefined);
 {
     const f = fixture(); f.dim.id = 'test:pedestal-edge';
     f.put('minecraft:stone', 0, 0, 0);
-    const source = f.put('starstone:generator', 1, -1, 0);
-    const wire = f.put('starstone:cable', 1, 0, 0, { 'minecraft:block_face': 'east' });
+    const source = f.put('tel_starstone:generator', 1, -1, 0);
+    const wire = f.put('tel_starstone:cable', 1, 0, 0, { 'minecraft:block_face': 'east' });
     const pedestal = f.put(ID, 0, 1, 0);
     cable.scheduleAffected(wire); cable.scheduleAffected(pedestal); cable.flushPending(); cable.flushPending();
     const promise = discoverNetwork(source); await drain();

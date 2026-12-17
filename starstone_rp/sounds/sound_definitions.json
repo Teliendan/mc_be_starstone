@@ -1,38 +1,38 @@
 {
   "format_version": "1.14.0",
   "sound_definitions": {
-    "starstone.hardlight_panel.on": {
+    "tel_starstone.hardlight_panel.on": {
       "category": "block",
       "sounds": [
         {
-          "name": "sounds/hardlight_panel/on",
+          "name": "sounds/tel/starstone/hardlight_panel/on",
           "volume": 0.6
         }
       ]
     },
-    "starstone.hardlight_panel.off": {
+    "tel_starstone.hardlight_panel.off": {
       "category": "block",
       "sounds": [
         {
-          "name": "sounds/hardlight_panel/off",
+          "name": "sounds/tel/starstone/hardlight_panel/off",
           "volume": 0.6
         }
       ]
     },
-    "starstone.generator.on": {
+    "tel_starstone.generator.on": {
       "category": "block",
       "sounds": [
         {
-          "name": "sounds/generator/on",
+          "name": "sounds/tel/starstone/generator/on",
           "volume": 0.6
         }
       ]
     },
-    "starstone.generator.off": {
+    "tel_starstone.generator.off": {
       "category": "block",
       "sounds": [
         {
-          "name": "sounds/generator/off",
+          "name": "sounds/tel/starstone/generator/off",
           "volume": 0.6
         }
       ]

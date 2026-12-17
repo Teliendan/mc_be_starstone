@@ -53,7 +53,7 @@ registerChunkController();
 // main.js wires this through registerPanelController; the test wires it directly.
 (await import('../starstone_bp/scripts/networkEvents.js')).configurePanelFeeds({ feederChanged: (await import('../starstone_bp/scripts/networkController.js')).panelFeederChanged });
 
-const P = 'starstone:hardlight_panel';
+const P = 'tel_starstone:hardlight_panel';
 const order = [];
 const writeCounter2 = block => {
     const w = block.setPermutation;
@@ -72,21 +72,21 @@ const cables = [];
 for (let x = 0; x < 45; x++) for (let z = 0; z < 45; z++) {
     f.put('minecraft:stone', x, 63, z);
     if (x === 0 && z === 0) continue;
-    const b = writeCounter2(f.put('starstone:cable', x, 64, z, { 'starstone:connections': 0, 'minecraft:block_face': 'up' }));
+    const b = writeCounter2(f.put('tel_starstone:cable', x, 64, z, { 'tel_starstone:connections': 0, 'minecraft:block_face': 'up' }));
     placementIndex.record(b); scheduleAffected(b); cables.push(b);
 }
 const wall = [];
 for (let x = 0; x < 20; x++) for (let y = 64; y < 84; y++) {
-    const b = writeCounter2(f.put(P, x, y, -1, { 'starstone:facing': 'north', 'starstone:powered': false }));
+    const b = writeCounter2(f.put(P, x, y, -1, { 'tel_starstone:facing': 'north', 'tel_starstone:powered': false }));
     if ((x + y) % 5 === 0) b.isWaterlogged = true;
     placementIndex.record(b); wall.push(b);
 }
-const gen = writeCounter2(f.put('starstone:generator', 0, 64, 0, { 'starstone:enabled': true }));
+const gen = writeCounter2(f.put('tel_starstone:generator', 0, 64, 0, { 'tel_starstone:enabled': true }));
 schedulePlaced(gen); await drain();
 for (const b of wall) schedulePlaced(b);
 await drain();
 pollLoadedChunks(); await drain();
-const on = b => Boolean(b.permutation.getState('starstone:powered'));
+const on = b => Boolean(b.permutation.getState('tel_starstone:powered'));
 assert.equal(runtime.panelGroupCount() >= 1, true, 'the wall is one live group');
 assert.ok(wall.every(on), 'the wall is on');
 const limit = (what, v, max) => assert.ok(v <= max, `${what}: ${v} > ${max}`);
@@ -102,7 +102,7 @@ const reset = () => { for (const k of Object.keys(worst)) worst[k] = 0; calls = 
 for (const enabled of [false, true]) {
     reset();
     if (enabled) for (const b of wall.filter(b => (b.location.x + b.location.y) % 5 === 0)) b.isWaterlogged = true;
-    gen.setPermutation(gen.permutation.withState('starstone:enabled', enabled));
+    gen.setPermutation(gen.permutation.withState('tel_starstone:enabled', enabled));
     const before = { ...c };
     call(() => reactToGeneratorToggle(f.dim, 0, 64, 0));
     assert.ok(c.read - before.read <= 8 && c.write - before.write <= 8, `the callback stays O(1): ${c.read - before.read} reads`);
@@ -110,7 +110,7 @@ for (const enabled of [false, true]) {
     report(`W1 toggle generator ${enabled ? 'on' : 'off'} (400 panels, 2,024 cables)`);
     assert.ok(wall.every(b => on(b) === enabled), 'every panel switched');
     assert.ok(cables.every(b => on(b) === enabled), 'every cable switched');
-    assert.deepEqual(sounds.map(s => s.id), [enabled ? 'starstone.hardlight_panel.on' : 'starstone.hardlight_panel.off'], 'exactly one sound');
+    assert.deepEqual(sounds.map(s => s.id), [enabled ? 'tel_starstone.hardlight_panel.on' : 'tel_starstone.hardlight_panel.off'], 'exactly one sound');
     const lastPanel = order.lastIndexOf('panel'), firstPanel = order.indexOf('panel');
     const cablesBefore = order.slice(0, lastPanel).filter(x => x === 'cable').length;
     console.log(`  panel writes ${firstPanel}..${lastPanel} of ${order.length}; cable writes before the last panel: ${cablesBefore}`);
@@ -121,7 +121,7 @@ for (const enabled of [false, true]) {
 // W2: placing and removing a wall panel stays within budget.
 reset();
 {
-    const extra = writeCounter2(f.put(P, 20, 64, -1, { 'starstone:facing': 'north', 'starstone:powered': false }));
+    const extra = writeCounter2(f.put(P, 20, 64, -1, { 'tel_starstone:facing': 'north', 'tel_starstone:powered': false }));
     call(() => { schedulePlaced(extra); });
     await drain();
     report('W2 place one panel into the wall');
@@ -147,7 +147,7 @@ reset();
     await drain();
     report('W3 break a feeding cable');
     reset();
-    const back = writeCounter2(f.put('starstone:cable', 8, 64, 0, { 'starstone:connections': 0, 'minecraft:block_face': 'up' }));
+    const back = writeCounter2(f.put('tel_starstone:cable', 8, 64, 0, { 'tel_starstone:connections': 0, 'minecraft:block_face': 'up' }));
     call(() => { schedulePlaced(back); });
     await drain();
     report('W3 place the feeding cable again');

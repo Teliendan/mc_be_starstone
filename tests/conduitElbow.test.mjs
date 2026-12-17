@@ -34,15 +34,15 @@ function settle(...blocks) {
 
 // --- Pack: 12 bends, the Conduit's textures mapped per face ------------------------------------------------------
 const block = JSON.parse(readFileSync('starstone_bp/blocks/conduit_elbow.json', 'utf8'))['minecraft:block'];
-const bends = block.description.states['starstone:bend'];
+const bends = block.description.states['tel_starstone:bend'];
 assert.equal(new Set(bends).size, 12, 'one bend per pair of perpendicular faces');
 assert.ok(!block.description.traits, 'no native placement trait: the script sets the bend');
-assert.equal(block.components['starstone:conduit_elbow'] !== undefined, true, 'placement component');
+assert.equal(block.components['tel_starstone:conduit_elbow'] !== undefined, true, 'placement component');
 assert.equal(block.components['minecraft:movable'].movement_type, 'push_pull', 'moves with pistons like the Conduit');
-const condition = (bend, on) => `query.block_state('starstone:bend') == '${bend}' && query.block_state('starstone:powered') == ${on}`;
+const condition = (bend, on) => `query.block_state('tel_starstone:bend') == '${bend}' && query.block_state('tel_starstone:powered') == ${on}`;
 const ventVertical = (face, axis) => AXIS[face] === 'y' ? axis === 'z' : axis === 'y';
 for (const bend of bends) {
-    const ports = conduitPortFaces({ type: { id: 'starstone:conduit_elbow' }, getState: () => bend });
+    const ports = conduitPortFaces({ type: { id: 'tel_starstone:conduit_elbow' }, getState: () => bend });
     assert.deepEqual(ports, bend.split('_'), `${bend}: port faces`);
     assert.notEqual(AXIS[ports[0]], AXIS[ports[1]], `${bend}: perpendicular`);
     for (const on of [false, true]) {
@@ -51,8 +51,8 @@ for (const bend of bends) {
         const mats = permutation.components['minecraft:material_instances'];
         const off = on ? '' : '_off';
         for (const face of Object.keys(AXIS)) {
-            if (ports.includes(face)) { assert.equal(mats[face].texture, `starstone:conduit_end${off}`, `${bend} ${face} port`); continue; }
-            assert.match(mats[face].texture, new RegExp(`^starstone:conduit_side(_v)?${off}$`), `${bend} ${face} casing`);
+            if (ports.includes(face)) { assert.equal(mats[face].texture, `tel_starstone:conduit_end${off}`, `${bend} ${face} port`); continue; }
+            assert.match(mats[face].texture, new RegExp(`^tel_starstone:conduit_side(_v)?${off}$`), `${bend} ${face} casing`);
             // The face behind a port shows the power turning toward the other port.
             const other = ports.find(port => OPPOSITE[port] === face) === ports[0] ? ports[1] : ports[0];
             if (ports.some(port => OPPOSITE[port] === face)) {
@@ -64,20 +64,20 @@ for (const bend of bends) {
 }
 const recipe = JSON.parse(readFileSync('starstone_bp/recipes/conduit_elbow.json', 'utf8'))['minecraft:recipe_shaped'];
 assert.deepEqual(recipe.pattern, [' C ', 'CSD', ' D '], "the Conduit's recipe with the top Dust and right Copper swapped");
-assert.deepEqual(recipe.result, { item: 'starstone:conduit_elbow', count: 2 });
-assert.match(readFileSync('starstone_rp/texts/en_US.lang', 'utf8'), /^tile\.starstone:conduit_elbow\.name=/m);
+assert.deepEqual(recipe.result, { item: 'tel_starstone:conduit_elbow', count: 2 });
+assert.match(readFileSync('starstone_rp/texts/en_US.lang', 'utf8'), /^tile\.tel_starstone:conduit_elbow\.name=/m);
 console.log('conduit elbow: 12 bends, end textures on the ports, casing vents, recipe and name passed');
 
 // --- Network: a Z under a floor, side contacts refused, saved segments agree ------------------------------------
 {
     const f = fixture(); f.dim.id = 'test:elbow-z';
-    const source = f.put('starstone:generator', 0, -1, 1);
-    const run = f.put('starstone:conduit', 0, -1, 2, { 'minecraft:facing_direction': 'north' });
-    const lower = f.put('starstone:conduit_elbow', 0, -1, 3, { 'starstone:bend': 'up_north' });
-    const upper = f.put('starstone:conduit_elbow', 0, 0, 3, { 'starstone:bend': 'down_south' });
-    const out = f.put('starstone:conduit', 0, 0, 4, { 'minecraft:facing_direction': 'south' });
-    const lamp = f.put('starstone:lamp', 0, 0, 5, { 'minecraft:block_face': 'south' });
-    const side = f.put('starstone:conduit', 1, -1, 3, { 'minecraft:facing_direction': 'east' });
+    const source = f.put('tel_starstone:generator', 0, -1, 1);
+    const run = f.put('tel_starstone:conduit', 0, -1, 2, { 'minecraft:facing_direction': 'north' });
+    const lower = f.put('tel_starstone:conduit_elbow', 0, -1, 3, { 'tel_starstone:bend': 'up_north' });
+    const upper = f.put('tel_starstone:conduit_elbow', 0, 0, 3, { 'tel_starstone:bend': 'down_south' });
+    const out = f.put('tel_starstone:conduit', 0, 0, 4, { 'minecraft:facing_direction': 'south' });
+    const lamp = f.put('tel_starstone:lamp', 0, 0, 5, { 'minecraft:block_face': 'south' });
+    const side = f.put('tel_starstone:conduit', 1, -1, 3, { 'minecraft:facing_direction': 'east' });
     assert.ok(await reaches(f, source, 0, 0, 5), 'generator -> conduit -> elbow -> elbow -> conduit -> lamp');
     assert.ok(!(await reaches(f, source, 1, -1, 3)), "an elbow's side carries nothing");
     const networks = savedNetworks(f, [source, run, lower, upper, out, lamp, side]);
@@ -92,23 +92,23 @@ console.log('conduit elbow: 12 bends, end textures on the ports, casing vents, r
 for (const [x, y, z, face, expected, label] of [[1, 0, 2, 'east', true, 'a lamp on the east port takes power through its back'],
     [0, 1, 2, 'up', false, 'a lamp on top (no port) does not'], [-1, 0, 2, 'west', false, 'a lamp on the west side (no port) does not']]) {
     const f = fixture(); f.dim.id = 'test:elbow-back';
-    const source = f.put('starstone:generator', 0, 0, 0);
+    const source = f.put('tel_starstone:generator', 0, 0, 0);
     // A Conduit between, so the Generator's own outer-edge wrap cannot reach the lamp.
-    f.put('starstone:conduit', 0, 0, 1, { 'minecraft:facing_direction': 'north' });
-    f.put('starstone:conduit_elbow', 0, 0, 2, { 'starstone:bend': 'north_east' });
-    f.put('starstone:lamp', x, y, z, { 'minecraft:block_face': face });
+    f.put('tel_starstone:conduit', 0, 0, 1, { 'minecraft:facing_direction': 'north' });
+    f.put('tel_starstone:conduit_elbow', 0, 0, 2, { 'tel_starstone:bend': 'north_east' });
+    f.put('tel_starstone:lamp', x, y, z, { 'minecraft:block_face': face });
     assert.equal(await reaches(f, source, x, y, z), expected, label);
 }
 // A floor cable beside an elbow's horizontal port reaches into it, as with a Conduit end.
 {
     const f = fixture(); f.dim.id = 'test:elbow-cable';
     f.put('minecraft:stone', 1, -1, 0); f.put('minecraft:stone', 2, -1, 0);
-    const source = f.put('starstone:generator', 0, -1, 0);
-    f.put('starstone:conduit_elbow', 0, 0, 0, { 'starstone:bend': 'down_east' });
-    const cable = f.put('starstone:cable', 1, 0, 0, { 'minecraft:block_face': 'up' });
-    f.put('starstone:lamp', 2, 0, 0, { 'minecraft:block_face': 'up' });
+    const source = f.put('tel_starstone:generator', 0, -1, 0);
+    f.put('tel_starstone:conduit_elbow', 0, 0, 0, { 'tel_starstone:bend': 'down_east' });
+    const cable = f.put('tel_starstone:cable', 1, 0, 0, { 'minecraft:block_face': 'up' });
+    f.put('tel_starstone:lamp', 2, 0, 0, { 'minecraft:block_face': 'up' });
     settle(cable);
-    assert.ok(cable.permutation.getState('starstone:connections') & 8, 'the cable arm reaches west into the port');
+    assert.ok(cable.permutation.getState('tel_starstone:connections') & 8, 'the cable arm reaches west into the port');
     assert.ok(await reaches(f, source, 2, 0, 0), 'generator -> elbow (down, east) -> floor cable -> lamp');
 }
 console.log('conduit elbow: Z route, side refusal, back contacts, cable arms and saved segments passed');
@@ -143,12 +143,12 @@ const definitions = new Map();
 mc.system.beforeEvents = { startup: { subscribe(cb) { cb({ blockComponentRegistry: { registerCustomComponent(id, d) { definitions.set(id, d); } } }); } } };
 mc.system.currentTick = 40;
 elbow.registerConduitElbow();
-const component = definitions.get('starstone:conduit_elbow');
+const component = definitions.get('tel_starstone:conduit_elbow');
 assert.ok(component?.beforeOnPlayerPlace && component.onPlace, 'placement component registered');
 const interact = globalThis.__mcWorldBeforeSubscribers.playerInteractWithBlock.at(-1);
 const player = { id: 'p1', getHeadLocation: () => ({ x: 5.5, y: 66.6, z: 9 }) };
-const permutation = (bend) => ({ bend, withState(key, value) { assert.equal(key, 'starstone:bend'); return permutation(value); } });
-function place(clickedAt, face, faceLocation, cell, item = 'starstone:conduit_elbow', tick = 40) {
+const permutation = (bend) => ({ bend, withState(key, value) { assert.equal(key, 'tel_starstone:bend'); return permutation(value); } });
+function place(clickedAt, face, faceLocation, cell, item = 'tel_starstone:conduit_elbow', tick = 40) {
     mc.system.currentTick = 40;
     interact({ player, itemStack: { typeId: item }, block: { location: clickedAt }, blockFace: face, faceLocation });
     mc.system.currentTick = tick;
@@ -163,7 +163,7 @@ assert.equal(place({ x: 5, y: 64, z: 5 }, 'Up', { x: 5.5, y: 65, z: 5.1 }, { x: 
 // North face near its top edge -> south into the block, up out.
 assert.equal(place({ x: 5, y: 64, z: 5 }, 'North', { x: 0.5, y: 0.9, z: 0 }, { x: 5, y: 64, z: 4 }), 'up_south');
 // A stale or mismatched click falls back toward the player (eyes south-above of a cell at z=4: up wins over south).
-assert.equal(place({ x: 5, y: 64, z: 5 }, 'North', { x: 0.9, y: 0.5, z: 0 }, { x: 5, y: 64, z: 4 }, 'starstone:conduit_elbow', 45), 'up_south');
+assert.equal(place({ x: 5, y: 64, z: 5 }, 'North', { x: 0.9, y: 0.5, z: 0 }, { x: 5, y: 64, z: 4 }, 'tel_starstone:conduit_elbow', 45), 'up_south');
 assert.equal(place({ x: 9, y: 64, z: 5 }, 'North', { x: 0.9, y: 0.5, z: 0 }, { x: 5, y: 64, z: 4 }), 'up_south');
 // A click with another item records nothing.
 assert.equal(place({ x: 5, y: 64, z: 5 }, 'North', { x: 0.9, y: 0.5, z: 0 }, { x: 5, y: 64, z: 4 }, 'minecraft:stone'), 'up_south');
@@ -205,18 +205,18 @@ const holder = (item, hit) => ({
     spawnParticle: (id, location) => particles.push({ id, location })
 });
 const target = { isValid: true, location: { x: 2, y: 10, z: -4 } };
-globalThis.__mcPlayers = [holder('starstone:conduit_elbow', { block: target, face: 'Up', faceLocation: { x: 0.5, y: 1, z: 0.1 } }),
-    holder('starstone:conduit', { block: target, face: 'Up', faceLocation: { x: 0.5, y: 1, z: 0.1 } })];
+globalThis.__mcPlayers = [holder('tel_starstone:conduit_elbow', { block: target, face: 'Up', faceLocation: { x: 0.5, y: 1, z: 0.1 } }),
+    holder('tel_starstone:conduit', { block: target, face: 'Up', faceLocation: { x: 0.5, y: 1, z: 0.1 } })];
 tick();
 assert.equal(particles.length, 7, 'only the Elbow holder sees the hint');
-assert.ok(particles.every(p => p.id === 'starstone:elbow_hint'));
+assert.ok(particles.every(p => p.id === 'tel_starstone:elbow_hint'));
 assert.deepEqual(particles.map(p => p.location), points);
 particles.length = 0;
 f.dim.getBlock = () => ({ isValid: true, isAir: false, isLiquid: false });
 tick();
 assert.equal(particles.length, 0, 'no hint where the cell in front is taken');
 f.dim.getBlock = () => air;
-globalThis.__mcPlayers = [holder('starstone:conduit_elbow', { block: target, face: 'Up', faceLocation: { x: 0.5, y: 1, z: 0.5 } })];
+globalThis.__mcPlayers = [holder('tel_starstone:conduit_elbow', { block: target, face: 'Up', faceLocation: { x: 0.5, y: 1, z: 0.5 } })];
 tick();
 assert.equal(particles.length, 0, 'no hint on dead centre');
 globalThis.__mcPlayers = [];

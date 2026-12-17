@@ -22,8 +22,8 @@ const names=['arm_n','arm_e','arm_s','arm_w'];
 const opposite=[2,3,0,1];
 for(const [face,vectors] of Object.entries(directions)) for(let i=0;i<4;i++) {
   const [dx,dy,dz]=vectors[i], f=fixture();
-  const first=f.put('starstone:cable',0,10,0,{'minecraft:block_face':face});
-  const second=f.put('starstone:cable',dx,10+dy,dz,{'minecraft:block_face':face});
+  const first=f.put('tel_starstone:cable',0,10,0,{'minecraft:block_face':face});
+  const second=f.put('tel_starstone:cable',dx,10+dy,dz,{'minecraft:block_face':face});
   const firstMask=computeCableMask(first),secondMask=computeCableMask(second);
   assert.equal(firstMask,1<<i,`${face} neighbor ${i} selects its actual outgoing arm`);
   assert.equal(secondMask,1<<opposite[i],`${face} neighbor ${i} selects the reciprocal arm`);
@@ -40,8 +40,8 @@ for(const [face,vectors] of Object.entries(directions)) for(let i=0;i<4;i++) {
 // Exact regression from the reported floor cable pair at x=-37 and x=-36.
 {
   const f=fixture();
-  const west=f.put('starstone:cable',-37,-12,72,{'minecraft:block_face':'up'});
-  const east=f.put('starstone:cable',-36,-12,72,{'minecraft:block_face':'up'});
+  const west=f.put('tel_starstone:cable',-37,-12,72,{'minecraft:block_face':'up'});
+  const east=f.put('tel_starstone:cable',-36,-12,72,{'minecraft:block_face':'up'});
   assert.equal(computeCableMask(west),2);
   assert.equal(computeCableMask(east),8);
   assert.equal(bones.get('arm_e').cubes[0].origin[0],-8.14);

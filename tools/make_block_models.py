@@ -19,12 +19,12 @@ MODELS = RP / 'models' / 'blocks'
 TEXTURE_SIZE = 16
 # Which texture region each bone samples, per geometry; anything unlisted is a conductor arm.
 ROLES = {
-    'geometry.starstone_cable': {'center': 'hub'},
-    'geometry.starstone_inner_corner': {'center_': 'hub'},
-    'geometry.starstone_adapter': {'center': 'plate8'},
-    'geometry.starstone_bridge': {'body': 'port', 'hub': 'xhub'},
-    'geometry.starstone_surface_device': {'panel': 'panel', 'contacts': 'contact'},
-    'geometry.starstone_conduit': {'conduit': 'full'},
+    'geometry.tel_starstone.cable': {'center': 'hub'},
+    'geometry.tel_starstone.inner_corner': {'center_': 'hub'},
+    'geometry.tel_starstone.adapter': {'center': 'plate8'},
+    'geometry.tel_starstone.bridge': {'body': 'port', 'hub': 'xhub'},
+    'geometry.tel_starstone.surface_device': {'panel': 'panel', 'contacts': 'contact'},
+    'geometry.tel_starstone.conduit': {'conduit': 'full'},
 }
 # Face -> indices of the cube size that run along its U and V.
 FACE_AXES = {'up': (0, 2), 'down': (0, 2), 'north': (0, 1), 'south': (0, 1), 'east': (2, 1), 'west': (2, 1)}
@@ -86,7 +86,7 @@ def assign_uvs(geometry):
 
 def main():
     # Only the hand-made models: the other geometries are written by their own generators.
-    hand_made = set(ROLES) - {'geometry.starstone_inner_corner'}  # inner corner: build_inner_corner.py calls assign_uvs itself
+    hand_made = set(ROLES) - {'geometry.tel_starstone.inner_corner'}  # inner corner: build_inner_corner.py calls assign_uvs itself
     for path in sorted(MODELS.glob('*.geo.json')):
         data = json.loads(path.read_text(encoding='utf-8'))
         todo = [g for g in data['minecraft:geometry'] if g['description']['identifier'] in hand_made]

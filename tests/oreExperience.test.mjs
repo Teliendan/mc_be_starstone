@@ -4,7 +4,7 @@ const {handleOreExperience,registerOreExperience,spawnOreExperience} = await imp
 mc.world.gameRules={doTileDrops:true};
 const f=fixture();
 const event=(tool='minecraft:iron_pickaxe',mode='Survival',silk=false)=>({
-  brokenBlockPermutation:{type:{id:'starstone:ore'}},
+  brokenBlockPermutation:{type:{id:'tel_starstone:ore'}},
   block:{dimension:f.dim,location:{x:-2,y:70,z:4},center:()=>({x:-1.5,y:70.5,z:4.5})},player:{getGameMode:()=>mode},
   itemStackBeforeBreak:tool ? {typeId:tool,getComponent:()=>({hasEnchantment:id=>silk&&id==='silk_touch'})}:undefined
 });

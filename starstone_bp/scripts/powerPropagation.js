@@ -4,10 +4,10 @@
 // runtime network, write the network's `powered` result into every node's
 // applicable block state:
 //
-//   * ordinary cable, conduit, lamp and output adapter use `starstone:powered`
-//   * input adapter uses `starstone:star_powered` for its blue conductor; its
-//     `starstone:powered` state remains the independent redstone source value
-//   * a bridge lane uses `starstone:powered_ns` for #ns and `starstone:powered_ew`
+//   * ordinary cable, conduit, lamp and output adapter use `tel_starstone:powered`
+//   * input adapter uses `tel_starstone:star_powered` for its blue conductor; its
+//     `tel_starstone:powered` state remains the independent redstone source value
+//   * a bridge lane uses `tel_starstone:powered_ns` for #ns and `tel_starstone:powered_ew`
 //     for #ew, so the two lanes update independently
 //
 // Only blocks whose applicable powered state actually changes are written, and

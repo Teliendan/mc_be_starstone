@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 
 const read = file => JSON.parse(fs.readFileSync(`starstone_bp/${file}`, 'utf8'));
-const ore = read('loot_tables/blocks/ore.json');
+const ore = read('loot_tables/tel/starstone/blocks/ore.json');
 function matches(condition, tool) {
     assert.equal(condition.condition, 'match_tool');
     const result = !!tool && condition.enchantments.every(({enchantment, levels}) => {
@@ -33,18 +33,18 @@ function contract(table) {
     for (const fortune of [undefined, 1, 2, 3, 4, 255]) {
         const tool = fortune === undefined ? {} : {fortune};
         const bonus = Math.min(fortune ?? 0, 3);
-        assert.deepEqual(drops(table, tool), [{item: 'starstone:dust', count: 2 + bonus}]);
-        assert.deepEqual(drops(table, tool, true), [{item: 'starstone:dust', count: 4 + bonus}]);
-        assert.deepEqual(drops(table, {...tool, silk_touch: 1}), [{item: 'starstone:ore', count: 1}]);
+        assert.deepEqual(drops(table, tool), [{item: 'tel_starstone:dust', count: 2 + bonus}]);
+        assert.deepEqual(drops(table, tool, true), [{item: 'tel_starstone:dust', count: 4 + bonus}]);
+        assert.deepEqual(drops(table, {...tool, silk_touch: 1}), [{item: 'tel_starstone:ore', count: 1}]);
     }
-    assert.deepEqual(drops(table, undefined), [{item: 'starstone:dust', count: 2}],
+    assert.deepEqual(drops(table, undefined), [{item: 'tel_starstone:dust', count: 2}],
         'environmental no-tool context must select the base native branch');
 }
 contract(ore);
 for (const id of ['conduit', 'generator']) {
-    const table = read(`loot_tables/blocks/${id}.json`);
-    assert.deepEqual(drops(table, undefined), [{item: `starstone:${id}`, count: 1}]);
-    assert.deepEqual(drops(table, {silk_touch:1, fortune:3}), [{item:`starstone:${id}`, count:1}]);
+    const table = read(`loot_tables/tel/starstone/blocks/${id}.json`);
+    assert.deepEqual(drops(table, undefined), [{item: `tel_starstone:${id}`, count: 1}]);
+    assert.deepEqual(drops(table, {silk_touch:1, fortune:3}), [{item:`tel_starstone:${id}`, count:1}]);
 }
 const engine = read('manifest.json').header.min_engine_version;
 assert.ok(engine[1] >= 26 && (engine[1] > 26 || engine[2] >= 50), 'condition negation requires 26.50');

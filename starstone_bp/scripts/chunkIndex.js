@@ -11,8 +11,8 @@ import { innerNeighborAllowed, facesOfPair } from "./innerCorner.js";
 import { SLICE_BUILD, SLICE_NODES, drive } from "./slicing.js";
 
 export const CHUNK_SCHEMA_VERSION = 1;
-export const CHUNK_PROPERTY_PREFIX = "starstone:segments:";
-export const CHUNK_SOURCES_PREFIX = "starstone:sources:";
+export const CHUNK_PROPERTY_PREFIX = "tel_starstone:segments:";
+export const CHUNK_SOURCES_PREFIX = "tel_starstone:sources:";
 export const CHUNK_MAX_OVERLAY_SOURCES = 256;
 export const CHUNK_PAGE_BYTES = 24000;
 export const CHUNK_MAX_PAGES = 4096;
@@ -395,7 +395,7 @@ function* snapshotText(snapshot) {
 // write is recognised without any property read. checksums: base -> that text's checksum.
 //
 // Source overlay (schema v1 unchanged): a toggle writes only
-//   starstone:sources:<encoded dimension>|cx|cz = {"v":1,"base":<head checksum>,"on":[sorted refs]}
+//   tel_starstone:sources:<encoded dimension>|cx|cz = {"v":1,"base":<head checksum>,"on":[sorted refs]}
 // and readChunk/chunks() return the snapshot with every segment's activeSources taken from
 // it (filtered to that segment's sources). A rebuild commit writes the full snapshot (its
 // activeSources come from block state) and deletes the overlay; the `base` checksum makes a

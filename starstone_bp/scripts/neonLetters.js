@@ -1,7 +1,7 @@
 // neonLetters.js
 //
 // Neon letters (optional pack starstone_letters_bp; design in docs/NEON-LETTERS.md). Each glyph is two blocks:
-// `starstone:neon_<key>` in Starstone blue (item, recipe, drop) and the hidden `starstone:neon_<key>_dyed` with
+// `tel_starstone:neon_<key>` in Starstone blue (item, recipe, drop) and the hidden `tel_starstone:neon_<key>_dyed` with
 // the 16 dye colours. A dye on a letter swaps to the dyed block, Starstone Dust swaps back; one item is used
 // outside Creative, like dyeing sign text. Both are flat consumers like the Lamp (constants.js KIND_BY_ID).
 //
@@ -14,13 +14,13 @@ import { handleElectricalBreak } from "./electricalBreak.js";
 
 export const NEON_DYES = ["white", "light_gray", "gray", "black", "brown", "red", "orange", "yellow", "lime",
     "green", "cyan", "light_blue", "blue", "purple", "magenta", "pink"];
-const DUST_ID = "starstone:dust";
+const DUST_ID = "tel_starstone:dust";
 const DYED_SUFFIX = "_dyed";
 
 // Scripted arm swing (RP animations/swing.animation.json): the engine does not swing for dye or Dust on a letter. Others
 // and F5 see it, the player's own first-person view does not (bedrock-scripting arm-swing.md).
-const SWING = "animation.starstone.swing";
-const SWING_OPTIONS = { controller: "starstone.swing", stopExpression: "query.all_animations_finished", blendOutTime: 0 };
+const SWING = "animation.tel_starstone.swing";
+const SWING_OPTIONS = { controller: "tel_starstone.swing", stopExpression: "query.all_animations_finished", blendOutTime: 0 };
 
 // The ids of `ids` that this world registers: letter ids exist only while the letters pack is on, and engine
 // filters are given registered types only.
@@ -91,7 +91,7 @@ function recolor({ block, player }, itemTypeId) {
 }
 
 // Letters have no component of their own (the core would register it whether or not the optional pack is on, and
-// the Content Log warns about a component no block uses): they attach the shared `starstone:surface`, whose hooks
+// the Content Log warns about a component no block uses): they attach the shared `tel_starstone:surface`, whose hooks
 // call these two. Placement against a letter therefore works like against a Lamp.
 // Placement: a block whose permutation has the mount state takes it from the clicked face and the player.
 export function applyMountOnPlace(event) {
@@ -138,8 +138,8 @@ export function registerNeonRecolor() {
 // and fits no recipe. Nothing else can put one in an inventory but /give. It becomes the item the block drops.
 // No includeItems filter: engine filters never name letter ids (the pack may be off); the check is one Map lookup.
 const PICKED_ITEM = new Map([
-    [CABLE_ID, "starstone:cable_item"],
-    ...[...INNER_CORNER_IDS].map(id => [id, "starstone:inner_corner_item"]),
+    [CABLE_ID, "tel_starstone:cable_item"],
+    ...[...INNER_CORNER_IDS].map(id => [id, "tel_starstone:inner_corner_item"]),
     ...NEON_DYED_IDS.map(id => [id, id.slice(0, -DYED_SUFFIX.length)])
 ]);
 export function pickedItemOf(typeId) {

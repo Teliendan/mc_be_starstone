@@ -62,12 +62,12 @@ for (const [id,block] of Object.entries(blocks)) {
     cornerPermutations+=permutations;
     assert.equal(block.permutations.length,1,'only the powered material is a permutation');
     const powered=block.permutations[0].components['minecraft:material_instances'];
-    assert.equal(powered['*'].texture,'starstone:cable_arm_on');
-    assert.equal(powered.hub.texture,'starstone:cable_hub_on');
-    assert.equal(block.components['minecraft:material_instances'].hub.texture,'starstone:cable_hub_off');
-    assert.ok(block.components['starstone:inner_corner'] && block.components['starstone:piston_support'],`${id} runs the corner components`);
+    assert.equal(powered['*'].texture,'tel_starstone:cable_arm_on');
+    assert.equal(powered.hub.texture,'tel_starstone:cable_hub_on');
+    assert.equal(block.components['minecraft:material_instances'].hub.texture,'tel_starstone:cable_hub_off');
+    assert.ok(block.components['tel_starstone:inner_corner'] && block.components['tel_starstone:piston_support'],`${id} runs the corner components`);
     assert.deepEqual(block.components['minecraft:neighbor_change'],{neighbor_directions:['all']},`${id} listens to its support cells`);
-    assert.equal(block.components['minecraft:loot'],'loot_tables/blocks/inner_corner.json',`${id} drops the Inner Corner item`);
+    assert.equal(block.components['minecraft:loot'],'loot_tables/tel/starstone/blocks/inner_corner.json',`${id} drops the Inner Corner item`);
     const visibility=block.components['minecraft:geometry'].bone_visibility;
     const compiled=compiledBy[id]=Object.fromEntries(Object.entries(visibility).map(([bone,expr])=>{
         assert.match(expr,/^[\s()|&=0-9a-z_.':]+$/,`${bone} uses only state equality`);
@@ -172,14 +172,14 @@ assert.deepEqual(cubeOf(cornerGeo,'center_up').uv,cubeOf(cableGeo,'center').uv);
 const definitions=new Map();
 mc.system.beforeEvents={startup:{subscribe(callback){callback({blockComponentRegistry:{registerCustomComponent(id,component){definitions.set(id,component);}}});}}};
 registerCableComponent();
-const component=definitions.get('starstone:inner_corner');
+const component=definitions.get('tel_starstone:inner_corner');
 assert.ok(component?.beforeOnPlayerPlace);
 const unsupportedFixture=fixture();
-const unsupported=unsupportedFixture.put('starstone:inner_corner',0,0,0);
+const unsupported=unsupportedFixture.put('tel_starstone:inner_corner',0,0,0);
 const placingPlayer=player();
 component.onPlace({block:unsupported,player:placingPlayer});
 await drain();
-assert.equal(placingPlayer.rawMessages[0].translate,'starstone.message.corner.support');
+assert.equal(placingPlayer.rawMessages[0].translate,'tel_starstone.message.corner.support');
 assert.match(placingPlayer.messages[0],/two perpendicular solid support faces/);
 assert.equal(unsupportedFixture.store.has('0,0,0'),false,'invalid placement still removes the corner');
 function visibleBones(corner) {
@@ -191,7 +191,7 @@ const bones=(...names)=>names.sort();
 // the block created from the chosen permutation.
 function place(f,x,y,z,face) {
     const air=f.put('minecraft:air',x,y,z);
-    const initial=f.put('starstone:inner_corner',x,y,z);
+    const initial=f.put('tel_starstone:inner_corner',x,y,z);
     const event={dimension:f.dim,block:air,face,cancel:false,permutationToPlace:initial.permutation};
     f.put('minecraft:air',x,y,z);
     component.beforeOnPlayerPlace(event);
@@ -221,31 +221,31 @@ f.store.delete('-1,0,0');
 assert.equal(isSupportValid(corner),false,'loss of either support invalidates a two-face bend');
 f.put('minecraft:stone',-1,0,0);
 
-const floor=f.put('starstone:cable',1,0,0,{'minecraft:block_face':'up'});
+const floor=f.put('tel_starstone:cable',1,0,0,{'minecraft:block_face':'up'});
 settle(floor);
 assert.equal(armsFromPermutation(corner.permutation),1<<ARM_BIT.up.east,'floor cable draws the floor arm only');
 assert.ok(visibleBones(corner).includes('arm_up_east'));
 assert.ok(!visibleBones(corner).includes('arm_east_north') && !visibleBones(corner).includes('arm_east_south'));
-assert.equal(floor.permutation.getState('starstone:connections'),8,'floor cable draws its west arm into the bend');
-const wall=f.put('starstone:cable',0,1,0,{'minecraft:block_face':'east'});
+assert.equal(floor.permutation.getState('tel_starstone:connections'),8,'floor cable draws its west arm into the bend');
+const wall=f.put('tel_starstone:cable',0,1,0,{'minecraft:block_face':'east'});
 settle(wall);
 assert.equal(armsFromPermutation(corner.permutation),(1<<ARM_BIT.up.east)|(1<<ARM_BIT.east.up));
-assert.equal(wall.permutation.getState('starstone:connections'),4,'wall cable draws its down arm into the bend');
+assert.equal(wall.permutation.getState('tel_starstone:connections'),4,'wall cable draws its down arm into the bend');
 // A cable on a face this corner does not support is not a contact.
-const stranger=f.put('starstone:cable',0,0,1,{'minecraft:block_face':'west'});
+const stranger=f.put('tel_starstone:cable',0,0,1,{'minecraft:block_face':'west'});
 settle(stranger);
 assert.equal(pairFromPermutation(corner.permutation),'up_east','an unsupported face never grows');
 assert.equal(armsFromPermutation(corner.permutation),(1<<ARM_BIT.up.east)|(1<<ARM_BIT.east.up),'missing neighbor faces draw no arm');
-assert.equal(stranger.permutation.getState('starstone:connections'),0);
+assert.equal(stranger.permutation.getState('tel_starstone:connections'),0);
 f.store.delete('0,0,1');
 // Breaking a neighbor removes only that arm.
 f.store.delete('0,1,0');
 settle(wall);
 assert.equal(armsFromPermutation(corner.permutation),1<<ARM_BIT.up.east,'broken neighbor arm disappears');
-settle(f.put('starstone:cable',0,1,0,{'minecraft:block_face':'east'}));
+settle(f.put('tel_starstone:cable',0,1,0,{'minecraft:block_face':'east'}));
 
-const source=f.put('starstone:generator',2,0,0);
-const lamp=f.put('starstone:lamp',0,2,0,{'minecraft:block_face':'east'});
+const source=f.put('tel_starstone:generator',2,0,0);
+const lamp=f.put('tel_starstone:lamp',0,2,0,{'minecraft:block_face':'east'});
 settle(source,lamp);
 const livePromise=discoverNetwork(source); await drain();
 const live=await livePromise;
@@ -260,18 +260,18 @@ assert.equal(graph.networks[0].powered,true);
 // edge also crosses a chunk border.
 const lul=fixture(); lul.dim.id='test:left_up_left';
 stones(lul,[[16,-1,0],[17,-1,0],[15,0,0],[14,0,0],[13,0,0]]);
-const lulSource=lul.put('starstone:generator',18,0,0);
-const lulFloor=lul.put('starstone:cable',17,0,0,{'minecraft:block_face':'up'});
-const lulTop=lul.put('starstone:cable',15,1,0,{'minecraft:block_face':'up'});
-const lulTop2=lul.put('starstone:cable',14,1,0,{'minecraft:block_face':'up'});
-const lulLamp=lul.put('starstone:lamp',13,1,0,{'minecraft:block_face':'up'});
+const lulSource=lul.put('tel_starstone:generator',18,0,0);
+const lulFloor=lul.put('tel_starstone:cable',17,0,0,{'minecraft:block_face':'up'});
+const lulTop=lul.put('tel_starstone:cable',15,1,0,{'minecraft:block_face':'up'});
+const lulTop2=lul.put('tel_starstone:cable',14,1,0,{'minecraft:block_face':'up'});
+const lulLamp=lul.put('tel_starstone:lamp',13,1,0,{'minecraft:block_face':'up'});
 const lulCorner=place(lul,16,0,0,'up');
 settle(lulCorner,lulFloor,lulTop,lulTop2,lulLamp,lulSource);
 assert.equal(pairFromPermutation(lulCorner.permutation),'up_east');
 assert.equal(armsFromPermutation(lulCorner.permutation),(1<<ARM_BIT.up.east)|(1<<ARM_BIT.east.up),
     'the wall face draws its arm up to the outside edge');
 assert.ok(visibleBones(lulCorner).includes('arm_east_up'));
-assert.equal(lulTop.permutation.getState('starstone:connections'),2|8,'wall-top cable draws its arm over the edge to the corner');
+assert.equal(lulTop.permutation.getState('tel_starstone:connections'),2|8,'wall-top cable draws its arm over the edge to the corner');
 const lulPromise=discoverNetwork(lulSource); await drain();
 assert.ok((await lulPromise).nodes.has('test:left_up_left|13|1|0#main'),'power runs floor -> inner corner -> over the edge');
 const lulSegments=[0,1].map(cx=>buildChunkSegments(lul.dim.id,cx,0,[lulSource,lulFloor,lulCorner,lulTop,lulTop2,lulLamp]
@@ -306,8 +306,8 @@ settle(low,high);
 assert.equal(pairFromPermutation(high.permutation),'north_east');
 assert.equal(armsFromPermutation(low.permutation),(1<<ARM_BIT.north.up)|(1<<ARM_BIT.east.up),'lower corner draws both shared faces up');
 assert.equal(armsFromPermutation(high.permutation),(1<<ARM_BIT.north.down)|(1<<ARM_BIT.east.down),'upper corner draws both shared faces down');
-const stGenerator=st.put('starstone:generator',0,-1,0);
-const stLamp=st.put('starstone:lamp',0,2,0,{'minecraft:block_face':'east'});
+const stGenerator=st.put('tel_starstone:generator',0,-1,0);
+const stLamp=st.put('tel_starstone:lamp',0,2,0,{'minecraft:block_face':'east'});
 settle(stGenerator,stLamp);
 assert.equal(pairFromPermutation(low.permutation),'north_east','a generator below is a contact, not a new floor face');
 assert.ok(armsFromPermutation(high.permutation)&(1<<ARM_BIT.east.up),'upper corner reaches the lamp');
@@ -323,10 +323,10 @@ assert.equal(stackGraph.networks[0].powered,true);
 // --- Floor with several walls ------------------------------------------------------
 const tr=fixture(); tr.dim.id='test:trench';
 stones(tr,[[0,-1,0],[-1,0,0],[1,0,0],[0,-1,-1],[-1,0,-1],[1,0,-1]]);
-tr.put('starstone:cable',0,0,-1,{'minecraft:block_face':'up'});
+tr.put('tel_starstone:cable',0,0,-1,{'minecraft:block_face':'up'});
 const trench=place(tr,0,0,0,'up');
 assert.equal(pairFromPermutation(trench.permutation),'up_east_west','a floor contact alone uses both trench walls');
-assert.equal(trench.typeId,'starstone:inner_corner_trench','a trench face set is placed as the trench block');
+assert.equal(trench.typeId,'tel_starstone:inner_corner_trench','a trench face set is placed as the trench block');
 assert.deepEqual(visibleBones(trench),bones('center_up','center_east','center_west','arm_up_west','arm_up_east',
     'arm_east_down','arm_west_down','arm_up_north'));
 
@@ -336,13 +336,13 @@ stones(gr,[[0,-1,0],[-1,0,0],[1,0,-1]]);
 const grow=place(gr,0,0,0,'up');
 assert.equal(pairFromPermutation(grow.permutation),'up_east');
 gr.put('minecraft:stone',0,0,-1);
-const southCable=gr.put('starstone:cable',1,0,0,{'minecraft:block_face':'south'});
+const southCable=gr.put('tel_starstone:cable',1,0,0,{'minecraft:block_face':'south'});
 settle(southCable);
 assert.equal(pairFromPermutation(grow.permutation),'up_south_east','a cable on a supported face grows the corner');
 assert.equal(armsFromPermutation(grow.permutation),1<<ARM_BIT.south.east);
 assert.ok(visibleBones(grow).includes('arm_south_west') && visibleBones(grow).includes('arm_south_down'),'new face bends into the others');
-assert.equal(southCable.permutation.getState('starstone:connections'),computeCableMask(southCable));
-assert.notEqual(southCable.permutation.getState('starstone:connections'),0,'grown face gives the cable an arm');
+assert.equal(southCable.permutation.getState('tel_starstone:connections'),computeCableMask(southCable));
+assert.notEqual(southCable.permutation.getState('tel_starstone:connections'),0,'grown face gives the cable an arm');
 await drain();
 const growPromise=discoverNetwork(southCable); await drain();
 assert.ok((await growPromise).nodes.has('test:grow|0|0|0#main'),'grown face joins the network');
@@ -356,22 +356,22 @@ assert.equal(armsFromPermutation(grow.permutation),0);
 const sw=fixture(); sw.dim.id='test:swap';
 stones(sw,[[0,-1,0],[-1,0,0]]);
 const swap=place(sw,0,0,0,'up');
-assert.equal(swap.typeId,'starstone:inner_corner');
-const lit=cornerPermutation(swap.permutation.withState('starstone:powered',true),'up_east_west');
-assert.equal(lit.type.id,'starstone:inner_corner_trench');
-assert.equal(lit.getState('starstone:powered'),true,'a block swap keeps the powered look');
+assert.equal(swap.typeId,'tel_starstone:inner_corner');
+const lit=cornerPermutation(swap.permutation.withState('tel_starstone:powered',true),'up_east_west');
+assert.equal(lit.type.id,'tel_starstone:inner_corner_trench');
+assert.equal(lit.getState('tel_starstone:powered'),true,'a block swap keeps the powered look');
 assert.equal(pairFromPermutation(lit),'up_east_west');
 stones(sw,[[1,0,0],[1,0,-1]]);
-const westCable=sw.put('starstone:cable',0,0,-1,{'minecraft:block_face':'west'});
+const westCable=sw.put('tel_starstone:cable',0,0,-1,{'minecraft:block_face':'west'});
 settle(westCable);
 const swapped=sw.store.get('0,0,0');
-assert.equal(swapped.typeId,'starstone:inner_corner_trench','growing the second wall swaps the block');
+assert.equal(swapped.typeId,'tel_starstone:inner_corner_trench','growing the second wall swaps the block');
 assert.equal(pairFromPermutation(swapped.permutation),'up_east_west');
 assert.equal(armsFromPermutation(swapped.permutation),1<<TRENCH_ARM_BIT.west.north,'trench arms use the trench bits');
 assert.ok(visibleBones(swapped).includes('arm_west_north'));
 sw.store.delete('1,0,0');
 settle(swapped);
-assert.equal(swapped.typeId,'starstone:inner_corner','losing that wall swaps back');
+assert.equal(swapped.typeId,'tel_starstone:inner_corner','losing that wall swaps back');
 assert.equal(pairFromPermutation(swapped.permutation),'up_east');
 assert.equal(armsFromPermutation(swapped.permutation),0);
 
@@ -382,10 +382,10 @@ const holeCorner=place(hl,0,0,0,'up');
 assert.equal(pairFromPermutation(holeCorner.permutation),'up_north_south_east_west');
 const deferredAir=hl.put('minecraft:air',5,0,0);
 const deferred={dimension:{getBlock(){return undefined;}},block:deferredAir,face:'up',cancel:false,
-    permutationToPlace:hl.put('starstone:inner_corner',6,0,0).permutation};
+    permutationToPlace:hl.put('tel_starstone:inner_corner',6,0,0).permutation};
 component.beforeOnPlayerPlace(deferred);
 assert.equal(deferred.cancel,false,'unavailable pre-place reads must not silently cancel placement');
-const unresolved=hl.put('starstone:inner_corner',0,0,0);
+const unresolved=hl.put('tel_starstone:inner_corner',0,0,0);
 component.onPlace({block:unresolved});
 assert.equal(pairFromPermutation(unresolved.permutation),'up_north_south_east_west',
     'onPlace resolves all supported faces when the before event could not read them');
@@ -396,8 +396,8 @@ assert.equal(pairFromPermutation(unresolved.permutation),'up_north_south_east');
 
 const sel=fixture(); sel.dim.id='test:selective';
 stones(sel,[[0,-1,0],[-1,0,0],[1,0,0],[0,0,-1],[0,0,1],[0,1,0],[1,-1,0],[-1,1,0]]);
-sel.put('starstone:cable',1,0,0,{'minecraft:block_face':'up'});
-sel.put('starstone:cable',0,1,0,{'minecraft:block_face':'east'});
+sel.put('tel_starstone:cable',1,0,0,{'minecraft:block_face':'up'});
+sel.put('tel_starstone:cable',0,1,0,{'minecraft:block_face':'east'});
 const selective=place(sel,0,0,0,'up');
 assert.equal(pairFromPermutation(selective.permutation),'up_east',
     'bare walls and ceiling do not acquire wire when two contacted faces are known');
@@ -445,8 +445,8 @@ assert.equal(multiGraph.networks[0].nodes.size,6);
 const liveHub=fixture(); liveHub.dim.id='test:multi_live';
 const hubState=faceSetStates('up_north_south_east_west');
 const center=liveHub.put(hubState.id,0,0,0,hubState.states);
-for (const [p,face] of branches) liveHub.put('starstone:cable',...p,
-    {'minecraft:block_face':face,'starstone:connections':15});
+for (const [p,face] of branches) liveHub.put('tel_starstone:cable',...p,
+    {'minecraft:block_face':face,'tel_starstone:connections':15});
 const joinedPromise=discoverNetwork(center); await drain();
 assert.equal((await joinedPromise).nodes.size,6,'live traversal reaches every selected face');
 

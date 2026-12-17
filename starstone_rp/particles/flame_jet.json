@@ -2,10 +2,10 @@
   "format_version": "1.10.0",
   "particle_effect": {
     "description": {
-      "identifier": "starstone:flame_jet",
+      "identifier": "tel_starstone:flame_jet",
       "basic_render_parameters": {
         "material": "particles_blend",
-        "texture": "textures/particle/starstone_flame"
+        "texture": "textures/tel/starstone/particle/flame"
       }
     },
     "components": {

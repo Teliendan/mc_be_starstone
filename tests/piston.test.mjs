@@ -26,7 +26,7 @@ function setup() {
     f.dim.runCommand = command => { commands.push(command); return run(command); };
     return {...f, commands};
 }
-const support = () => definitions.get('starstone:piston_support');
+const support = () => definitions.get('tel_starstone:piston_support');
 // The engine's neighbour event: the cell on `direction` changed from `before` to `after` (the world already shows `after`).
 function neighbour(f, block, direction, before, after, more = []) {
     support().onNeighborChanged({ block: f.dim.getBlock(block.location), dimension: f.dim, getChanges: () =>
@@ -54,12 +54,12 @@ assert.deepEqual(PISTON_AXES, [{x:0,y:-1,z:0},{x:0,y:1,z:0},{x:0,y:0,z:1},
 // A piston head that replaces the support pops the cable once (departure), and the network splits.
 {
     const f=setup();
-    const source=f.put('starstone:generator',-1,0,0);
-    const cable=f.put('starstone:cable',0,0,0);
+    const source=f.put('tel_starstone:generator',-1,0,0);
+    const cable=f.put('tel_starstone:cable',0,0,0);
     f.put('minecraft:stone',0,-1,0);
-    const lamp=f.put('starstone:lamp',1,0,0); f.put('minecraft:stone',1,-1,0);
+    const lamp=f.put('tel_starstone:lamp',1,0,0); f.put('minecraft:stone',1,-1,0);
     await discover(source);
-    assert.equal(lamp.permutation.getState('starstone:powered'),true);
+    assert.equal(lamp.permutation.getState('tel_starstone:powered'),true);
     f.put('minecraft:piston_arm_collision',0,-1,0);
     neighbour(f,cable,'Down','minecraft:stone','minecraft:piston_arm_collision');
     neighbour(f,cable,'Down','minecraft:stone','minecraft:piston_arm_collision'); // a duplicate event
@@ -68,7 +68,7 @@ assert.deepEqual(PISTON_AXES, [{x:0,y:-1,z:0},{x:0,y:1,z:0},{x:0,y:0,z:1},
     assert.equal(f.dim.getBlock(cable.location).typeId,'minecraft:air');
     assert.equal(f.commands.filter(c=>c.includes('setblock 0 0 0 air destroy')).length,1);
     assert.equal(indexed(f,cable.location),false);
-    assert.equal(lamp.permutation.getState('starstone:powered'),false,'support motion splits electrical network');
+    assert.equal(lamp.permutation.getState('tel_starstone:powered'),false,'support motion splits electrical network');
     assert.equal(runtime.networkIdOf(`${f.dim.id}|0|0|0#main`),undefined);
     assert.equal(runtime.invariantHolds(),true);
     assert.equal(isPending(f.dim,{x:0,y:0,z:0}),false,'the piston job released its cells');
@@ -77,7 +77,7 @@ assert.deepEqual(PISTON_AXES, [{x:0,y:-1,z:0},{x:0,y:1,z:0},{x:0,y:0,z:1},
 // A valid block that takes the place of the pushed support still pops the device (vanilla dust and torch parity).
 for (const id of ['cable','bridge','lamp','redstone_input','redstone_output']) {
     const f=setup();
-    const block=f.put(`starstone:${id}`,0,0,0); f.put('minecraft:stone',0,-1,0);
+    const block=f.put(`tel_starstone:${id}`,0,0,0); f.put('minecraft:stone',0,-1,0);
     neighbour(f,block,'Down','minecraft:stone','minecraft:moving_block');
     await drain();
     assert.equal(f.dim.getBlock(block.location).typeId,'minecraft:air',`${id}: popped although stone stands below again`);
@@ -87,7 +87,7 @@ for (const id of ['cable','bridge','lamp','redstone_input','redstone_output']) {
 // An inner corner's selected support departing pops the whole device, even if another pair could remain.
 {
     const f=setup();
-    const block=f.put('starstone:inner_corner',0,0,0,faceSetStates('up_north').states);
+    const block=f.put('tel_starstone:inner_corner',0,0,0,faceSetStates('up_north').states);
     f.put('minecraft:stone',0,-1,0); f.put('minecraft:stone',0,0,1);
     f.put('minecraft:moving_block',0,-1,0);
     neighbour(f,block,'Down','minecraft:stone','minecraft:moving_block');
@@ -100,7 +100,7 @@ for (const id of ['cable','bridge','lamp','redstone_input','redstone_output']) {
 // Any other support loss only schedules the refresh, which decides (an inner corner may shrink or pop): one removal in all.
 {
     const f=setup();
-    const block=f.put('starstone:inner_corner',0,0,0,faceSetStates('up_north').states);
+    const block=f.put('tel_starstone:inner_corner',0,0,0,faceSetStates('up_north').states);
     f.put('minecraft:stone',0,-1,0); f.put('minecraft:stone',0,0,1);
     f.store.delete('0,-1,0');
     neighbour(f,block,'Down','minecraft:stone','minecraft:air');
@@ -123,7 +123,7 @@ for (const id of ['cable','bridge','lamp','redstone_input','redstone_output']) {
 // Unknown support (unloaded, or still moving) is no evidence; a valid support stays.
 {
     const f=setup();
-    const block=f.put('starstone:cable',0,0,0); f.put('minecraft:stone',0,-1,0);
+    const block=f.put('tel_starstone:cable',0,0,0); f.put('minecraft:stone',0,-1,0);
     f.unloaded.add('0,-1,0');
     neighbour(f,block,'Down','minecraft:stone','minecraft:air'); await drain();
     f.unloaded.clear();
@@ -132,14 +132,14 @@ for (const id of ['cable','bridge','lamp','redstone_input','redstone_output']) {
     f.put('minecraft:stone',0,-1,0);
     neighbour(f,block,'Down','minecraft:dirt','minecraft:stone'); await drain();
     assert.equal(f.commands.length,0);
-    assert.equal(f.dim.getBlock(block.location).typeId,'starstone:cable');
+    assert.equal(f.dim.getBlock(block.location).typeId,'tel_starstone:cable');
 }
 
 // Budget: a power toggle next to 1,000 cables delivers one event each for a non-support direction and reads no block.
 {
     const f=setup();
     const cables=[];
-    for (let x=0;x<1000;x++) { cables.push(f.put('starstone:cable',x,0,0)); f.put('minecraft:stone',x,-1,0); }
+    for (let x=0;x<1000;x++) { cables.push(f.put('tel_starstone:cable',x,0,0)); f.put('minecraft:stone',x,-1,0); }
     let reads=0;
     const getBlock=f.dim.getBlock, loaded=f.dim.isChunkLoaded;
     f.dim.getBlock=p=>{ reads++; return getBlock(p); };
@@ -164,17 +164,17 @@ for (const name of ['pistonController.js']) {
 for (const id of ['generator','conduit','conduit_elbow']) {
     const node=JSON.parse((await import('node:fs')).readFileSync(`starstone_bp/blocks/${id}.json`,'utf8'))['minecraft:block'];
     for (const group of [node.components,...(node.permutations||[]).map(p=>p.components)]) {
-        assert.equal(group['starstone:piston_support'],undefined,`${id}: no support component`);
+        assert.equal(group['tel_starstone:piston_support'],undefined,`${id}: no support component`);
         assert.equal(group['minecraft:neighbor_change'],undefined,`${id}: no neighbour listener`);
     }
     const f=setup();
-    assert.equal(describePistonBlock(f.put(`starstone:${id}`,0,0,0)),undefined,id);
+    assert.equal(describePistonBlock(f.put(`tel_starstone:${id}`,0,0,0)),undefined,id);
 }
 
 // Native popping does not need onPlayerBreak to clear old electrical ownership.
 for (const id of ['cable','bridge','lamp','redstone_input','redstone_output']) {
     const f=setup();
-    const block=f.put(`starstone:${id}`,0,0,0); f.put('minecraft:stone',0,-1,0);
+    const block=f.put(`tel_starstone:${id}`,0,0,0); f.put('minecraft:stone',0,-1,0);
     placementIndex.record(block); await discover(block);
     f.store.delete('0,0,0');
     fire(f,[{x:0,y:0,z:0}],{origin:{x:-1,y:0,z:0}});
@@ -187,7 +187,7 @@ for (const id of ['cable','bridge','lamp','redstone_input','redstone_output']) {
 // While a piston job runs, its cells and their neighbours are pending; the job releases them when it ends.
 {
     const f=setup();
-    f.put('starstone:cable',0,0,0);
+    f.put('tel_starstone:cable',0,0,0);
     fire(f,[{x:0,y:-1,z:0}]);
     assert.equal(isPending(f.dim,{x:0,y:-1,z:0}),true);
     assert.equal(isPending(f.dim,{x:0,y:0,z:0}),true,'a neighbour of a moving cell');
@@ -201,17 +201,17 @@ for (const id of ['cable','bridge','lamp','redstone_input','redstone_output']) {
 // Cross x=15/16 also checks independently persisted chunk snapshots.
 for (const enabled of [true,false]) {
     const f=setup();
-    const source=f.put('starstone:generator',15,0,0,{'starstone:enabled':enabled});
-    const oldLamp=f.put('starstone:lamp',15,0,-1); f.put('minecraft:stone',15,-1,-1);
-    const newLamp=f.put('starstone:lamp',16,0,1); f.put('minecraft:stone',16,-1,1);
+    const source=f.put('tel_starstone:generator',15,0,0,{'tel_starstone:enabled':enabled});
+    const oldLamp=f.put('tel_starstone:lamp',15,0,-1); f.put('minecraft:stone',15,-1,-1);
+    const newLamp=f.put('tel_starstone:lamp',16,0,1); f.put('minecraft:stone',16,-1,1);
     await discover(source); await discover(newLamp);
     f.store.delete('15,0,0');
-    const moved=f.put('starstone:generator',16,0,0,{'starstone:enabled':enabled});
+    const moved=f.put('tel_starstone:generator',16,0,0,{'tel_starstone:enabled':enabled});
     fire(f,[{x:15,y:0,z:0},{x:16,y:0,z:0}],{origin:{x:14,y:0,z:0}});
     await drain();
-    assert.equal(oldLamp.permutation.getState('starstone:powered'),false);
-    assert.equal(newLamp.permutation.getState('starstone:powered'),enabled);
-    assert.equal(moved.permutation.getState('starstone:enabled'),enabled);
+    assert.equal(oldLamp.permutation.getState('tel_starstone:powered'),false);
+    assert.equal(newLamp.permutation.getState('tel_starstone:powered'),enabled);
+    assert.equal(moved.permutation.getState('tel_starstone:enabled'),enabled);
     assert.equal(indexed(f,source.location),false);
     assert.equal(indexed(f,moved.location),true);
     const snapshots=[...chunkIndex.chunks()].filter(s=>s.dimensionId===f.dim.id);
@@ -223,9 +223,9 @@ for (const enabled of [true,false]) {
 // Two same-type cubes in a chain must retain every final occupied hint and axis.
 {
     const f=setup();
-    for (const x of [0,1]) { const b=f.put('starstone:conduit',x,0,0,{'minecraft:facing_direction':'east'}); placementIndex.record(b); }
+    for (const x of [0,1]) { const b=f.put('tel_starstone:conduit',x,0,0,{'minecraft:facing_direction':'east'}); placementIndex.record(b); }
     f.store.delete('0,0,0');
-    f.put('starstone:conduit',2,0,0,{'minecraft:facing_direction':'east'});
+    f.put('tel_starstone:conduit',2,0,0,{'minecraft:facing_direction':'east'});
     fire(f,[{x:0,y:0,z:0},{x:1,y:0,z:0},{x:2,y:0,z:0}],{origin:{x:-1,y:0,z:0}});
     await drain();
     assert.equal(indexed(f,{x:0,y:0,z:0}),false);
@@ -243,13 +243,13 @@ console.log('pistons: neighbour departure and invalid support, network teardown,
 // Breaking the block behind a trap must leave it in place (owner report 2026-11-30).
 for (const id of ['spike_trap','flame_jet']) {
     const f=setup();
-    const trap=f.put(`starstone:${id}`,0,0,0,{'minecraft:facing_direction':'west','starstone:setting':0});
+    const trap=f.put(`tel_starstone:${id}`,0,0,0,{'minecraft:facing_direction':'west','tel_starstone:setting':0});
     const wall=f.put('minecraft:stone',-1,0,0);
     f.store.delete('-1,0,0');
     assert.equal(describePistonBlock(trap),undefined,`${id}: no support to track`);
     neighbour(f,trap,'West','minecraft:stone','minecraft:air');
     assert.ok(wall);
     await drain();
-    assert.equal(f.dim.getBlock(trap.location).typeId,`starstone:${id}`,`${id}: survives losing the block behind it`);
+    assert.equal(f.dim.getBlock(trap.location).typeId,`tel_starstone:${id}`,`${id}: survives losing the block behind it`);
     assert.equal(f.commands.filter(c=>c.includes('setblock 0 0 0')).length,0,`${id}: no support drop`);
 }

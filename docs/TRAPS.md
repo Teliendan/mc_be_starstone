@@ -20,8 +20,8 @@ Tests: suite `spike-trap` (`spikeTrap*.test.mjs`, `flameJet.test.mjs`). Both tra
   - A native looping `minecraft:tick` (20 ticks) exists only in the armed permutation and keeps an armed device registered
     (the Lothlorien button pattern). One shared 1-tick script interval fires the strikes and runs only while a device is
     registered. A trap that is gone, unpowered or unloaded at its strike is dropped and its display removed.
-  - The armed permutation lists both custom components (`starstone:spike_trap` for placement and interaction,
-    `starstone:spike_trap_armed` for `onTick`): a permutation's custom components replace the base list, and with only the
+  - The armed permutation lists both custom components (`tel_starstone:spike_trap` for placement and interaction,
+    `tel_starstone:spike_trap_armed` for `onTick`): a permutation's custom components replace the base list, and with only the
     tick component the settings could not be changed while powered. The native tick alone cannot align to the world beat
     (it counts from arming).
 - **One damage step for all devices.** A device never damages directly; it reports (entity, amount, attacker). After the
@@ -98,7 +98,7 @@ The Spike Trap's block, power, settings, indicators, interaction, immovability, 
 generator, `trap_block()`). Differences:
 
 - **Working face**: brushed iron with one round central nozzle (owner: "only one central hole"); symmetric, so one texture
-  `starstone:flame_jet_face` serves every orientation. **Casing**: the Spike Trap's with warm vents (the two slots hold
+  `tel_starstone:flame_jet_face` serves every orientation. **Casing**: the Spike Trap's with warm vents (the two slots hold
   embers: dim unpowered, glowing armed); back face an ember port.
 - **Reach: two cells.** Per cell (`flameRule`): air passes; water, lava or a waterlogged block quenches the flame there
   (a fizz when it is the first cell); the spikes' pop class (plants, crops, torches, anything water washes away or flows
@@ -109,9 +109,9 @@ generator, `trap_block()`). Differences:
   (owner: less than the spikes' 4). Fire-immune mobs (`minecraft:fire_immune`) and Fire Resistance take neither. In rain or
   water the burn does not stick (engine rule of `setOnFire`); the hit still lands. Dropped items are not targets; burning
   mobs drop cooked meat as in vanilla.
-- **Look**: no entity. One `spawnParticle("starstone:flame_jet")` per strike at the nozzle with `variable.direction` (unit
+- **Look**: no entity. One `spawnParticle("tel_starstone:flame_jet")` per strike at the nozzle with `variable.direction` (unit
   vector) and `variable.reach` (cells); the particle (`particles/flame_jet.json`, 4-frame 8x32 flipbook
-  `textures/particle/starstone_flame.png`, both generated) flies 10 blocks/s for `reach / 10` s, so it ends where the flame
+  `textures/tel/starstone/particle/flame.png`, both generated) flies 10 blocks/s for `reach / 10` s, so it ends where the flame
   ends. No settle wait. Sound `mob.blaze.shoot`; quenched `random.fizz`. The flame gives no light.
 - **Recipe**: `III` / `BRB` / `BSB` makes 2; `R` blaze rod, otherwise the Spike Trap's.
 - Not checked in game: XP for a mob whose last burn tick kills it (that tick has no attacker; vanilla credits a recent

@@ -22,8 +22,8 @@ function world() {
 }
 const run = generator => { let r; do r = generator.next(); while (!r.done); return r.value; };
 async function line(f, count) {
-    f.put('starstone:generator', 0, 0, 0);
-    for (let x = 1; x < count; x++) { f.put('starstone:cable', x, 0, 0); f.put('minecraft:stone', x, -1, 0); }
+    f.put('tel_starstone:generator', 0, 0, 0);
+    for (let x = 1; x < count; x++) { f.put('tel_starstone:cable', x, 0, 0); f.put('minecraft:stone', x, -1, 0); }
     cable.schedulePlaced(f.dim.getBlock({ x: 0, y: 0, z: 0 }));
     for (let x = 1; x < count; x++) cable.schedulePlaced(f.dim.getBlock({ x, y: 0, z: 0 }));
     cable.flushPending(); await drain();
@@ -37,7 +37,7 @@ const snapshot = (f, cx) => JSON.parse(JSON.stringify(chunkIndex.readChunk(f.dim
     assert.ok(chunkIndex.readChunk(f.dim.id, 0, 0) && chunkIndex.readChunk(f.dim.id, 1, 0));
     const positions = placementIndex.stats().positions;
     const before = controller.chunkStats();
-    f.put('starstone:cable', 31, 0, 1); f.put('minecraft:stone', 31, -1, 1);
+    f.put('tel_starstone:cable', 31, 0, 1); f.put('minecraft:stone', 31, -1, 1);
     cable.schedulePlaced(f.dim.getBlock({ x: 31, y: 0, z: 1 })); cable.flushPending(); await drain();
     const after = controller.chunkStats();
     assert.equal(after.builds - before.builds, 1, 'one chunk build');
@@ -50,11 +50,11 @@ const snapshot = (f, cx) => JSON.parse(JSON.stringify(chunkIndex.readChunk(f.dim
 {
     const f = world();
     for (const [x, y, z] of [[15, -1, 0], [15, 0, -1], [15, 0, 1], [14, 0, 0], [16, 0, 0], [15, 1, 0]]) f.put('minecraft:stone', x, y, z);
-    const first = f.put('starstone:cable', 15, 0, 0, { 'minecraft:block_face': 'up' });
+    const first = f.put('tel_starstone:cable', 15, 0, 0, { 'minecraft:block_face': 'up' });
     cable.schedulePlaced(first); cable.flushPending(); await drain();
     const faces = () => snapshot(f, 0).segments.flatMap(s => s.boundaries.map(b => b.mountFace));
     assert.ok(faces().includes('up'));
-    const replaced = f.put('starstone:cable', 15, 0, 0, { 'minecraft:block_face': 'north' });
+    const replaced = f.put('tel_starstone:cable', 15, 0, 0, { 'minecraft:block_face': 'north' });
     cable.schedulePlaced(replaced); cable.flushPending(); await drain();
     const now = faces();
     assert.ok(now.length && !now.includes('up') && now.includes('north'), `mount face rewritten: ${now}`);
@@ -64,8 +64,8 @@ const snapshot = (f, cx) => JSON.parse(JSON.stringify(chunkIndex.readChunk(f.dim
 {
     const f = world();
     for (const [x, y, z] of [[15, -1, 0], [15, 0, -1], [15, 0, 1], [14, 0, 0], [15, 1, 0]]) f.put('minecraft:stone', x, y, z);
-    cable.schedulePlaced(f.put('starstone:cable', 15, 0, 0, { 'minecraft:block_face': 'up' })); cable.flushPending(); await drain();
-    f.put('starstone:cable', 15, 0, 0, { 'minecraft:block_face': 'north' }); // silent in-place change
+    cable.schedulePlaced(f.put('tel_starstone:cable', 15, 0, 0, { 'minecraft:block_face': 'up' })); cable.flushPending(); await drain();
+    f.put('tel_starstone:cable', 15, 0, 0, { 'minecraft:block_face': 'north' }); // silent in-place change
     mutation.queueMutation(f.dim, { x: 15, y: 0, z: 0 }); await drain();
     const faces = snapshot(f, 0).segments.flatMap(s => s.boundaries.map(b => b.mountFace));
     assert.ok(faces.includes('north') && !faces.includes('up'), `reconcile rewrote the snapshot: ${faces}`);
@@ -88,13 +88,13 @@ const snapshot = (f, cx) => JSON.parse(JSON.stringify(chunkIndex.readChunk(f.dim
 // on generators and conduits), so saved snapshots compare unchanged.
 {
     const f = world();
-    f.put('starstone:generator', 0, 0, 0); f.put('starstone:conduit', 4, 0, 0);
+    f.put('tel_starstone:generator', 0, 0, 0); f.put('tel_starstone:conduit', 4, 0, 0);
     const blocks = [
-        f.put('starstone:cable', 0, 1, 0, { 'minecraft:block_face': 'up' }),
-        f.put('starstone:cable', 1, 0, 0, { 'minecraft:block_face': 'up' }), f.put('minecraft:stone', 1, -1, 0),
-        f.put('starstone:cable', 4, 1, 0, { 'minecraft:block_face': 'up' }),
-        f.put('starstone:lamp', 5, 0, 0, { 'minecraft:block_face': 'up' }), f.put('minecraft:stone', 5, -1, 0),
-        f.put('starstone:generator', 0, 0, 0), f.put('starstone:conduit', 4, 0, 0)
+        f.put('tel_starstone:cable', 0, 1, 0, { 'minecraft:block_face': 'up' }),
+        f.put('tel_starstone:cable', 1, 0, 0, { 'minecraft:block_face': 'up' }), f.put('minecraft:stone', 1, -1, 0),
+        f.put('tel_starstone:cable', 4, 1, 0, { 'minecraft:block_face': 'up' }),
+        f.put('tel_starstone:lamp', 5, 0, 0, { 'minecraft:block_face': 'up' }), f.put('minecraft:stone', 5, -1, 0),
+        f.put('tel_starstone:generator', 0, 0, 0), f.put('tel_starstone:conduit', 4, 0, 0)
     ];
     for (const b of blocks) placementIndex.record(b);
     const without = run(buildIndexedChunkSegments(f.dim, 0, 0, placementIndex));

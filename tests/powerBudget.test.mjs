@@ -8,7 +8,7 @@ const { applyPower, powerStats, pendingUnresolved, poweredStateForLane } = await
 
 const f = fixture(), refs = new Set();
 for (let x=0;x<257;x++) {
-    f.put(x===256?'starstone:lamp':'starstone:cable',x,0,0);
+    f.put(x===256?'tel_starstone:lamp':'tel_starstone:cable',x,0,0);
     refs.add(`${f.dim.id}|${x}|0|0#main`);
 }
 let reads=0, writes=0;
@@ -18,7 +18,7 @@ f.dim.getBlock=p=>{
     reads++; return getBlock(p);
 };
 const cell=x=>getBlock({x,y:0,z:0});
-const powered=x=>cell(x).permutation.getState('starstone:powered');
+const powered=x=>cell(x).permutation.getState('tel_starstone:powered');
 // Count permutation writes and the order they happen in.
 const writeOrder=[];
 for (let x=0;x<257;x++) {
@@ -101,13 +101,13 @@ assert.equal(powered(256),false);
 assert.ok(!pendingUnresolved().has(farLamp));
 
 // Bridge lanes stay independent.
-const bridge=f.put('starstone:bridge',300,0,0);
+const bridge=f.put('tel_starstone:bridge',300,0,0);
 const ns=`${f.dim.id}|300|0|0#ns`, ew=`${f.dim.id}|300|0|0#ew`;
 applyPower({nodes:new Set([...refs,ns,ew]),powered:true},f.dim);
 applyPower({nodes:new Set([ew]),powered:false},f.dim);
 await drain();
-assert.equal(bridge.permutation.getState('starstone:powered_ns'),true);
-assert.equal(bridge.permutation.getState('starstone:powered_ew'),false,'per-lane target keys preserve bridge lane isolation');
+assert.equal(bridge.permutation.getState('tel_starstone:powered_ns'),true);
+assert.equal(bridge.permutation.getState('tel_starstone:powered_ew'),false,'per-lane target keys preserve bridge lane isolation');
 
 // A failing scheduler does not lock the writer; the next request runs.
 const measured=globalThis.__mcRunJob;
@@ -124,34 +124,34 @@ globalThis.__mcRunJob=runJob;
 // Formerly powerPropagation.test.mjs: which state each lane owns, one write per changed
 // node, the generator never written, only the changed bridge lane written, and an input
 // adapter taking the blue conductor state rather than its redstone source value.
-assert.equal(poweredStateForLane('ns'),'starstone:powered_ns');
-assert.equal(poweredStateForLane('ew'),'starstone:powered_ew');
-assert.equal(poweredStateForLane('main'),'starstone:powered');
+assert.equal(poweredStateForLane('ns'),'tel_starstone:powered_ns');
+assert.equal(poweredStateForLane('ew'),'tel_starstone:powered_ew');
+assert.equal(poweredStateForLane('main'),'tel_starstone:powered');
 {
     const g=fixture(), id=x=>`${g.dim.id}|${x}|0|0#main`;
-    const cells=[g.put('starstone:generator',0,0,0),g.put('starstone:cable',1,0,0),g.put('starstone:cable',2,0,0),g.put('starstone:lamp',3,0,0)];
+    const cells=[g.put('tel_starstone:generator',0,0,0),g.put('tel_starstone:cable',1,0,0),g.put('tel_starstone:cable',2,0,0),g.put('tel_starstone:lamp',3,0,0)];
     const result=applyPower({nodes:new Set([0,1,2,3].map(id)),powered:true},g.dim);
     assert.equal(result.written,0,'nothing is written synchronously');
     await drain();
     assert.equal(result.written,3,'three changed nodes are written');
     assert.equal(result.unresolved,0);
     assert.equal(cells[0].writes,0,'the generator source is never written here');
-    assert.ok(cells.slice(1).every(block=>block.writes===1&&block.permutation.getState('starstone:powered')===true),'each block is written exactly once');
-    assert.equal(cells[0].permutation.getState('starstone:powered'),undefined);
+    assert.ok(cells.slice(1).every(block=>block.writes===1&&block.permutation.getState('tel_starstone:powered')===true),'each block is written exactly once');
+    assert.equal(cells[0].permutation.getState('tel_starstone:powered'),undefined);
 
-    const lanes=g.put('starstone:bridge',5,0,0);
+    const lanes=g.put('tel_starstone:bridge',5,0,0);
     const lane=name=>`${g.dim.id}|5|0|0#${name}`;
     applyPower({nodes:new Set([lane('ns'),lane('ew')]),powered:true},g.dim); await drain();
     applyPower({nodes:new Set([lane('ns')]),powered:false},g.dim); await drain();
-    assert.equal(lanes.permutation.getState('starstone:powered_ns'),false);
-    assert.equal(lanes.permutation.getState('starstone:powered_ew'),true,'the other lane keeps its state');
+    assert.equal(lanes.permutation.getState('tel_starstone:powered_ns'),false);
+    assert.equal(lanes.permutation.getState('tel_starstone:powered_ew'),true,'the other lane keeps its state');
     const before=lanes.writes;
     applyPower({nodes:new Set([lane('ns'),lane('ew')]),powered:true},g.dim); await drain();
     assert.equal(lanes.writes-before,1,'only the changed lane is written');
 
-    const input=g.put('starstone:redstone_input',6,0,0);
+    const input=g.put('tel_starstone:redstone_input',6,0,0);
     applyPower({nodes:new Set([id(6)]),powered:true},g.dim); await drain();
-    assert.equal(input.permutation.getState('starstone:star_powered'),true);
-    assert.equal(input.permutation.getState('starstone:powered'),false,'the redstone source value is independent');
+    assert.equal(input.permutation.getState('tel_starstone:star_powered'),true);
+    assert.equal(input.permutation.getState('tel_starstone:powered'),false,'the redstone source value is independent');
 }
 console.log('power writer: one read and one write per job step, consumers first, no-op, superseding targets, unloaded nodes, bridge lanes and scheduler failure passed');

@@ -2,19 +2,19 @@
   "format_version": "1.10.0",
   "minecraft:client_entity": {
     "description": {
-      "identifier": "starstone:hologram_pedestal_display",
+      "identifier": "tel_starstone:hologram_pedestal_display",
       "materials": {
         "additive": "entity_beam_additive"
       },
       "textures": {
-        "default": "textures/entity/hologram_pedestal"
+        "default": "textures/tel/starstone/entity/hologram_pedestal"
       },
       "geometry": {
-        "default": "geometry.starstone.hologram_pedestal_display"
+        "default": "geometry.tel_starstone.hologram_pedestal_display"
       },
       "animations": {
-        "spin": "animation.starstone.hologram_pedestal.spin",
-        "rings": "animation.starstone.hologram_pedestal.rings"
+        "spin": "animation.tel_starstone.hologram_pedestal.spin",
+        "rings": "animation.tel_starstone.hologram_pedestal.rings"
       },
       "scripts": {
         "initialize": [
@@ -28,10 +28,10 @@
           "v.since = (v.q == v.lq) ? v.since + q.delta_time * 20 : 0;",
           "v.lq = v.q;",
           "v.t = (v.step == 1) ? v.q + q.frame_alpha : v.q + math.min(v.since, v.step);",
-          "v.s = q.property('starstone:setting');",
+          "v.s = q.property('tel_starstone:setting');",
           "v.ring = math.mod(v.t, 40) / 40;",
           "v.att = q.equipped_item_is_attachable(0);",
-          "v.cls = v.att ? 4 : q.property('starstone:style');",
+          "v.cls = v.att ? 4 : q.property('tel_starstone:style');",
           "v.face = (v.cls == 0) ? -90.0 : ((v.cls == 2) ? 90.0 : ((v.cls == 4) ? 90.0 : 0.0));",
           "v.fx = (v.cls == 0) ? 4.06 : ((v.cls == 2) ? 0.12 : ((v.cls == 4) ? -0.23 : -2.09));",
           "v.fy = (v.cls == 0) ? 0.75 : ((v.cls == 2) ? -7.34 : ((v.cls == 4) ? -2.46 : -6.8));",
@@ -52,7 +52,7 @@
         ]
       },
       "render_controllers": [
-        "controller.render.starstone.hologram_pedestal"
+        "controller.render.tel_starstone.hologram_pedestal"
       ],
       "enable_attachables": true,
       "held_item_ignores_lighting": true

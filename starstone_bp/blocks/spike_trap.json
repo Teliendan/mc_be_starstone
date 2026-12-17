@@ -2,10 +2,10 @@
   "format_version": "1.26.70",
   "minecraft:block": {
     "description": {
-      "identifier": "starstone:spike_trap",
+      "identifier": "tel_starstone:spike_trap",
       "menu_category": {
         "category": "items",
-        "group": "starstone:itemGroup.name.devices"
+        "group": "tel_starstone:itemGroup.name.devices"
       },
       "traits": {
         "minecraft:placement_direction": {
@@ -15,7 +15,7 @@
         }
       },
       "states": {
-        "starstone:setting": [
+        "tel_starstone:setting": [
           0,
           1,
           2,
@@ -23,7 +23,7 @@
           4,
           5
         ],
-        "starstone:powered": [
+        "tel_starstone:powered": [
           false,
           true
         ]
@@ -50,14 +50,14 @@
         ]
       },
       "minecraft:map_color": "#4c3e5c",
-      "minecraft:loot": "loot_tables/blocks/spike_trap.json",
+      "minecraft:loot": "loot_tables/tel/starstone/blocks/spike_trap.json",
       "minecraft:geometry": "minecraft:geometry.full_block",
       "minecraft:redstone_conductivity": {
         "redstone_conductor": true
       },
       "minecraft:material_instances": {
         "*": {
-          "texture": "starstone:spike_trap_casing_0_off",
+          "texture": "tel_starstone:spike_trap_casing_0_off",
           "face_dimming": false,
           "ambient_occlusion": 0
         }
@@ -66,45 +66,45 @@
         "movement_type": "immovable"
       },
       "minecraft:light_emission": 0,
-      "starstone:spike_trap": {}
+      "tel_starstone:spike_trap": {}
     },
     "permutations": [
       {
-        "condition": "query.block_state('minecraft:facing_direction') == 'up' && query.block_state('starstone:setting') == 0 && query.block_state('starstone:powered') == false",
+        "condition": "query.block_state('minecraft:facing_direction') == 'up' && query.block_state('tel_starstone:setting') == 0 && query.block_state('tel_starstone:powered') == false",
         "components": {
           "minecraft:material_instances": {
             "*": {
-              "texture": "starstone:spike_trap_casing_0_off",
+              "texture": "tel_starstone:spike_trap_casing_0_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "north": {
-              "texture": "starstone:spike_trap_casing_0_v_off",
+              "texture": "tel_starstone:spike_trap_casing_0_v_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "south": {
-              "texture": "starstone:spike_trap_casing_0_v_off",
+              "texture": "tel_starstone:spike_trap_casing_0_v_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "west": {
-              "texture": "starstone:spike_trap_casing_0_v_off",
+              "texture": "tel_starstone:spike_trap_casing_0_v_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "east": {
-              "texture": "starstone:spike_trap_casing_0_v_off",
+              "texture": "tel_starstone:spike_trap_casing_0_v_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "down": {
-              "texture": "starstone:spike_trap_face_down",
+              "texture": "tel_starstone:spike_trap_face_down",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "up": {
-              "texture": "starstone:spike_trap_back_off",
+              "texture": "tel_starstone:spike_trap_back_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             }
@@ -112,41 +112,41 @@
         }
       },
       {
-        "condition": "query.block_state('minecraft:facing_direction') == 'up' && query.block_state('starstone:setting') == 0 && query.block_state('starstone:powered') == true",
+        "condition": "query.block_state('minecraft:facing_direction') == 'up' && query.block_state('tel_starstone:setting') == 0 && query.block_state('tel_starstone:powered') == true",
         "components": {
           "minecraft:material_instances": {
             "*": {
-              "texture": "starstone:spike_trap_casing_0_on",
+              "texture": "tel_starstone:spike_trap_casing_0_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "north": {
-              "texture": "starstone:spike_trap_casing_0_v_on",
+              "texture": "tel_starstone:spike_trap_casing_0_v_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "south": {
-              "texture": "starstone:spike_trap_casing_0_v_on",
+              "texture": "tel_starstone:spike_trap_casing_0_v_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "west": {
-              "texture": "starstone:spike_trap_casing_0_v_on",
+              "texture": "tel_starstone:spike_trap_casing_0_v_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "east": {
-              "texture": "starstone:spike_trap_casing_0_v_on",
+              "texture": "tel_starstone:spike_trap_casing_0_v_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "down": {
-              "texture": "starstone:spike_trap_face_down",
+              "texture": "tel_starstone:spike_trap_face_down",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "up": {
-              "texture": "starstone:spike_trap_back_on",
+              "texture": "tel_starstone:spike_trap_back_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             }
@@ -154,41 +154,41 @@
         }
       },
       {
-        "condition": "query.block_state('minecraft:facing_direction') == 'up' && query.block_state('starstone:setting') == 1 && query.block_state('starstone:powered') == false",
+        "condition": "query.block_state('minecraft:facing_direction') == 'up' && query.block_state('tel_starstone:setting') == 1 && query.block_state('tel_starstone:powered') == false",
         "components": {
           "minecraft:material_instances": {
             "*": {
-              "texture": "starstone:spike_trap_casing_1_off",
+              "texture": "tel_starstone:spike_trap_casing_1_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "north": {
-              "texture": "starstone:spike_trap_casing_1_v_off",
+              "texture": "tel_starstone:spike_trap_casing_1_v_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "south": {
-              "texture": "starstone:spike_trap_casing_1_v_off",
+              "texture": "tel_starstone:spike_trap_casing_1_v_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "west": {
-              "texture": "starstone:spike_trap_casing_1_v_off",
+              "texture": "tel_starstone:spike_trap_casing_1_v_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "east": {
-              "texture": "starstone:spike_trap_casing_1_v_off",
+              "texture": "tel_starstone:spike_trap_casing_1_v_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "down": {
-              "texture": "starstone:spike_trap_face_down",
+              "texture": "tel_starstone:spike_trap_face_down",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "up": {
-              "texture": "starstone:spike_trap_back_off",
+              "texture": "tel_starstone:spike_trap_back_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             }
@@ -196,41 +196,41 @@
         }
       },
       {
-        "condition": "query.block_state('minecraft:facing_direction') == 'up' && query.block_state('starstone:setting') == 1 && query.block_state('starstone:powered') == true",
+        "condition": "query.block_state('minecraft:facing_direction') == 'up' && query.block_state('tel_starstone:setting') == 1 && query.block_state('tel_starstone:powered') == true",
         "components": {
           "minecraft:material_instances": {
             "*": {
-              "texture": "starstone:spike_trap_casing_1_on",
+              "texture": "tel_starstone:spike_trap_casing_1_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "north": {
-              "texture": "starstone:spike_trap_casing_1_v_on",
+              "texture": "tel_starstone:spike_trap_casing_1_v_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "south": {
-              "texture": "starstone:spike_trap_casing_1_v_on",
+              "texture": "tel_starstone:spike_trap_casing_1_v_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "west": {
-              "texture": "starstone:spike_trap_casing_1_v_on",
+              "texture": "tel_starstone:spike_trap_casing_1_v_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "east": {
-              "texture": "starstone:spike_trap_casing_1_v_on",
+              "texture": "tel_starstone:spike_trap_casing_1_v_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "down": {
-              "texture": "starstone:spike_trap_face_down",
+              "texture": "tel_starstone:spike_trap_face_down",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "up": {
-              "texture": "starstone:spike_trap_back_on",
+              "texture": "tel_starstone:spike_trap_back_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             }
@@ -238,41 +238,41 @@
         }
       },
       {
-        "condition": "query.block_state('minecraft:facing_direction') == 'up' && query.block_state('starstone:setting') == 2 && query.block_state('starstone:powered') == false",
+        "condition": "query.block_state('minecraft:facing_direction') == 'up' && query.block_state('tel_starstone:setting') == 2 && query.block_state('tel_starstone:powered') == false",
         "components": {
           "minecraft:material_instances": {
             "*": {
-              "texture": "starstone:spike_trap_casing_2_off",
+              "texture": "tel_starstone:spike_trap_casing_2_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "north": {
-              "texture": "starstone:spike_trap_casing_2_v_off",
+              "texture": "tel_starstone:spike_trap_casing_2_v_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "south": {
-              "texture": "starstone:spike_trap_casing_2_v_off",
+              "texture": "tel_starstone:spike_trap_casing_2_v_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "west": {
-              "texture": "starstone:spike_trap_casing_2_v_off",
+              "texture": "tel_starstone:spike_trap_casing_2_v_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "east": {
-              "texture": "starstone:spike_trap_casing_2_v_off",
+              "texture": "tel_starstone:spike_trap_casing_2_v_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "down": {
-              "texture": "starstone:spike_trap_face_down",
+              "texture": "tel_starstone:spike_trap_face_down",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "up": {
-              "texture": "starstone:spike_trap_back_off",
+              "texture": "tel_starstone:spike_trap_back_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             }
@@ -280,41 +280,41 @@
         }
       },
       {
-        "condition": "query.block_state('minecraft:facing_direction') == 'up' && query.block_state('starstone:setting') == 2 && query.block_state('starstone:powered') == true",
+        "condition": "query.block_state('minecraft:facing_direction') == 'up' && query.block_state('tel_starstone:setting') == 2 && query.block_state('tel_starstone:powered') == true",
         "components": {
           "minecraft:material_instances": {
             "*": {
-              "texture": "starstone:spike_trap_casing_2_on",
+              "texture": "tel_starstone:spike_trap_casing_2_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "north": {
-              "texture": "starstone:spike_trap_casing_2_v_on",
+              "texture": "tel_starstone:spike_trap_casing_2_v_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "south": {
-              "texture": "starstone:spike_trap_casing_2_v_on",
+              "texture": "tel_starstone:spike_trap_casing_2_v_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "west": {
-              "texture": "starstone:spike_trap_casing_2_v_on",
+              "texture": "tel_starstone:spike_trap_casing_2_v_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "east": {
-              "texture": "starstone:spike_trap_casing_2_v_on",
+              "texture": "tel_starstone:spike_trap_casing_2_v_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "down": {
-              "texture": "starstone:spike_trap_face_down",
+              "texture": "tel_starstone:spike_trap_face_down",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "up": {
-              "texture": "starstone:spike_trap_back_on",
+              "texture": "tel_starstone:spike_trap_back_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             }
@@ -322,41 +322,41 @@
         }
       },
       {
-        "condition": "query.block_state('minecraft:facing_direction') == 'up' && query.block_state('starstone:setting') == 3 && query.block_state('starstone:powered') == false",
+        "condition": "query.block_state('minecraft:facing_direction') == 'up' && query.block_state('tel_starstone:setting') == 3 && query.block_state('tel_starstone:powered') == false",
         "components": {
           "minecraft:material_instances": {
             "*": {
-              "texture": "starstone:spike_trap_casing_3_off",
+              "texture": "tel_starstone:spike_trap_casing_3_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "north": {
-              "texture": "starstone:spike_trap_casing_3_v_off",
+              "texture": "tel_starstone:spike_trap_casing_3_v_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "south": {
-              "texture": "starstone:spike_trap_casing_3_v_off",
+              "texture": "tel_starstone:spike_trap_casing_3_v_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "west": {
-              "texture": "starstone:spike_trap_casing_3_v_off",
+              "texture": "tel_starstone:spike_trap_casing_3_v_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "east": {
-              "texture": "starstone:spike_trap_casing_3_v_off",
+              "texture": "tel_starstone:spike_trap_casing_3_v_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "down": {
-              "texture": "starstone:spike_trap_face_down",
+              "texture": "tel_starstone:spike_trap_face_down",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "up": {
-              "texture": "starstone:spike_trap_back_off",
+              "texture": "tel_starstone:spike_trap_back_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             }
@@ -364,41 +364,41 @@
         }
       },
       {
-        "condition": "query.block_state('minecraft:facing_direction') == 'up' && query.block_state('starstone:setting') == 3 && query.block_state('starstone:powered') == true",
+        "condition": "query.block_state('minecraft:facing_direction') == 'up' && query.block_state('tel_starstone:setting') == 3 && query.block_state('tel_starstone:powered') == true",
         "components": {
           "minecraft:material_instances": {
             "*": {
-              "texture": "starstone:spike_trap_casing_3_on",
+              "texture": "tel_starstone:spike_trap_casing_3_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "north": {
-              "texture": "starstone:spike_trap_casing_3_v_on",
+              "texture": "tel_starstone:spike_trap_casing_3_v_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "south": {
-              "texture": "starstone:spike_trap_casing_3_v_on",
+              "texture": "tel_starstone:spike_trap_casing_3_v_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "west": {
-              "texture": "starstone:spike_trap_casing_3_v_on",
+              "texture": "tel_starstone:spike_trap_casing_3_v_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "east": {
-              "texture": "starstone:spike_trap_casing_3_v_on",
+              "texture": "tel_starstone:spike_trap_casing_3_v_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "down": {
-              "texture": "starstone:spike_trap_face_down",
+              "texture": "tel_starstone:spike_trap_face_down",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "up": {
-              "texture": "starstone:spike_trap_back_on",
+              "texture": "tel_starstone:spike_trap_back_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             }
@@ -406,41 +406,41 @@
         }
       },
       {
-        "condition": "query.block_state('minecraft:facing_direction') == 'up' && query.block_state('starstone:setting') == 4 && query.block_state('starstone:powered') == false",
+        "condition": "query.block_state('minecraft:facing_direction') == 'up' && query.block_state('tel_starstone:setting') == 4 && query.block_state('tel_starstone:powered') == false",
         "components": {
           "minecraft:material_instances": {
             "*": {
-              "texture": "starstone:spike_trap_casing_4_off",
+              "texture": "tel_starstone:spike_trap_casing_4_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "north": {
-              "texture": "starstone:spike_trap_casing_4_v_off",
+              "texture": "tel_starstone:spike_trap_casing_4_v_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "south": {
-              "texture": "starstone:spike_trap_casing_4_v_off",
+              "texture": "tel_starstone:spike_trap_casing_4_v_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "west": {
-              "texture": "starstone:spike_trap_casing_4_v_off",
+              "texture": "tel_starstone:spike_trap_casing_4_v_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "east": {
-              "texture": "starstone:spike_trap_casing_4_v_off",
+              "texture": "tel_starstone:spike_trap_casing_4_v_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "down": {
-              "texture": "starstone:spike_trap_face_down",
+              "texture": "tel_starstone:spike_trap_face_down",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "up": {
-              "texture": "starstone:spike_trap_back_off",
+              "texture": "tel_starstone:spike_trap_back_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             }
@@ -448,41 +448,41 @@
         }
       },
       {
-        "condition": "query.block_state('minecraft:facing_direction') == 'up' && query.block_state('starstone:setting') == 4 && query.block_state('starstone:powered') == true",
+        "condition": "query.block_state('minecraft:facing_direction') == 'up' && query.block_state('tel_starstone:setting') == 4 && query.block_state('tel_starstone:powered') == true",
         "components": {
           "minecraft:material_instances": {
             "*": {
-              "texture": "starstone:spike_trap_casing_4_on",
+              "texture": "tel_starstone:spike_trap_casing_4_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "north": {
-              "texture": "starstone:spike_trap_casing_4_v_on",
+              "texture": "tel_starstone:spike_trap_casing_4_v_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "south": {
-              "texture": "starstone:spike_trap_casing_4_v_on",
+              "texture": "tel_starstone:spike_trap_casing_4_v_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "west": {
-              "texture": "starstone:spike_trap_casing_4_v_on",
+              "texture": "tel_starstone:spike_trap_casing_4_v_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "east": {
-              "texture": "starstone:spike_trap_casing_4_v_on",
+              "texture": "tel_starstone:spike_trap_casing_4_v_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "down": {
-              "texture": "starstone:spike_trap_face_down",
+              "texture": "tel_starstone:spike_trap_face_down",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "up": {
-              "texture": "starstone:spike_trap_back_on",
+              "texture": "tel_starstone:spike_trap_back_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             }
@@ -490,41 +490,41 @@
         }
       },
       {
-        "condition": "query.block_state('minecraft:facing_direction') == 'up' && query.block_state('starstone:setting') == 5 && query.block_state('starstone:powered') == false",
+        "condition": "query.block_state('minecraft:facing_direction') == 'up' && query.block_state('tel_starstone:setting') == 5 && query.block_state('tel_starstone:powered') == false",
         "components": {
           "minecraft:material_instances": {
             "*": {
-              "texture": "starstone:spike_trap_casing_5_off",
+              "texture": "tel_starstone:spike_trap_casing_5_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "north": {
-              "texture": "starstone:spike_trap_casing_5_v_off",
+              "texture": "tel_starstone:spike_trap_casing_5_v_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "south": {
-              "texture": "starstone:spike_trap_casing_5_v_off",
+              "texture": "tel_starstone:spike_trap_casing_5_v_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "west": {
-              "texture": "starstone:spike_trap_casing_5_v_off",
+              "texture": "tel_starstone:spike_trap_casing_5_v_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "east": {
-              "texture": "starstone:spike_trap_casing_5_v_off",
+              "texture": "tel_starstone:spike_trap_casing_5_v_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "down": {
-              "texture": "starstone:spike_trap_face_down",
+              "texture": "tel_starstone:spike_trap_face_down",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "up": {
-              "texture": "starstone:spike_trap_back_off",
+              "texture": "tel_starstone:spike_trap_back_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             }
@@ -532,41 +532,41 @@
         }
       },
       {
-        "condition": "query.block_state('minecraft:facing_direction') == 'up' && query.block_state('starstone:setting') == 5 && query.block_state('starstone:powered') == true",
+        "condition": "query.block_state('minecraft:facing_direction') == 'up' && query.block_state('tel_starstone:setting') == 5 && query.block_state('tel_starstone:powered') == true",
         "components": {
           "minecraft:material_instances": {
             "*": {
-              "texture": "starstone:spike_trap_casing_5_on",
+              "texture": "tel_starstone:spike_trap_casing_5_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "north": {
-              "texture": "starstone:spike_trap_casing_5_v_on",
+              "texture": "tel_starstone:spike_trap_casing_5_v_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "south": {
-              "texture": "starstone:spike_trap_casing_5_v_on",
+              "texture": "tel_starstone:spike_trap_casing_5_v_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "west": {
-              "texture": "starstone:spike_trap_casing_5_v_on",
+              "texture": "tel_starstone:spike_trap_casing_5_v_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "east": {
-              "texture": "starstone:spike_trap_casing_5_v_on",
+              "texture": "tel_starstone:spike_trap_casing_5_v_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "down": {
-              "texture": "starstone:spike_trap_face_down",
+              "texture": "tel_starstone:spike_trap_face_down",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "up": {
-              "texture": "starstone:spike_trap_back_on",
+              "texture": "tel_starstone:spike_trap_back_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             }
@@ -574,41 +574,41 @@
         }
       },
       {
-        "condition": "query.block_state('minecraft:facing_direction') == 'down' && query.block_state('starstone:setting') == 0 && query.block_state('starstone:powered') == false",
+        "condition": "query.block_state('minecraft:facing_direction') == 'down' && query.block_state('tel_starstone:setting') == 0 && query.block_state('tel_starstone:powered') == false",
         "components": {
           "minecraft:material_instances": {
             "*": {
-              "texture": "starstone:spike_trap_casing_0_off",
+              "texture": "tel_starstone:spike_trap_casing_0_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "north": {
-              "texture": "starstone:spike_trap_casing_0_v_off",
+              "texture": "tel_starstone:spike_trap_casing_0_v_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "south": {
-              "texture": "starstone:spike_trap_casing_0_v_off",
+              "texture": "tel_starstone:spike_trap_casing_0_v_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "west": {
-              "texture": "starstone:spike_trap_casing_0_v_off",
+              "texture": "tel_starstone:spike_trap_casing_0_v_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "east": {
-              "texture": "starstone:spike_trap_casing_0_v_off",
+              "texture": "tel_starstone:spike_trap_casing_0_v_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "up": {
-              "texture": "starstone:spike_trap_face_up",
+              "texture": "tel_starstone:spike_trap_face_up",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "down": {
-              "texture": "starstone:spike_trap_back_off",
+              "texture": "tel_starstone:spike_trap_back_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             }
@@ -616,41 +616,41 @@
         }
       },
       {
-        "condition": "query.block_state('minecraft:facing_direction') == 'down' && query.block_state('starstone:setting') == 0 && query.block_state('starstone:powered') == true",
+        "condition": "query.block_state('minecraft:facing_direction') == 'down' && query.block_state('tel_starstone:setting') == 0 && query.block_state('tel_starstone:powered') == true",
         "components": {
           "minecraft:material_instances": {
             "*": {
-              "texture": "starstone:spike_trap_casing_0_on",
+              "texture": "tel_starstone:spike_trap_casing_0_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "north": {
-              "texture": "starstone:spike_trap_casing_0_v_on",
+              "texture": "tel_starstone:spike_trap_casing_0_v_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "south": {
-              "texture": "starstone:spike_trap_casing_0_v_on",
+              "texture": "tel_starstone:spike_trap_casing_0_v_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "west": {
-              "texture": "starstone:spike_trap_casing_0_v_on",
+              "texture": "tel_starstone:spike_trap_casing_0_v_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "east": {
-              "texture": "starstone:spike_trap_casing_0_v_on",
+              "texture": "tel_starstone:spike_trap_casing_0_v_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "up": {
-              "texture": "starstone:spike_trap_face_up",
+              "texture": "tel_starstone:spike_trap_face_up",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "down": {
-              "texture": "starstone:spike_trap_back_on",
+              "texture": "tel_starstone:spike_trap_back_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             }
@@ -658,41 +658,41 @@
         }
       },
       {
-        "condition": "query.block_state('minecraft:facing_direction') == 'down' && query.block_state('starstone:setting') == 1 && query.block_state('starstone:powered') == false",
+        "condition": "query.block_state('minecraft:facing_direction') == 'down' && query.block_state('tel_starstone:setting') == 1 && query.block_state('tel_starstone:powered') == false",
         "components": {
           "minecraft:material_instances": {
             "*": {
-              "texture": "starstone:spike_trap_casing_1_off",
+              "texture": "tel_starstone:spike_trap_casing_1_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "north": {
-              "texture": "starstone:spike_trap_casing_1_v_off",
+              "texture": "tel_starstone:spike_trap_casing_1_v_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "south": {
-              "texture": "starstone:spike_trap_casing_1_v_off",
+              "texture": "tel_starstone:spike_trap_casing_1_v_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "west": {
-              "texture": "starstone:spike_trap_casing_1_v_off",
+              "texture": "tel_starstone:spike_trap_casing_1_v_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "east": {
-              "texture": "starstone:spike_trap_casing_1_v_off",
+              "texture": "tel_starstone:spike_trap_casing_1_v_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "up": {
-              "texture": "starstone:spike_trap_face_up",
+              "texture": "tel_starstone:spike_trap_face_up",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "down": {
-              "texture": "starstone:spike_trap_back_off",
+              "texture": "tel_starstone:spike_trap_back_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             }
@@ -700,41 +700,41 @@
         }
       },
       {
-        "condition": "query.block_state('minecraft:facing_direction') == 'down' && query.block_state('starstone:setting') == 1 && query.block_state('starstone:powered') == true",
+        "condition": "query.block_state('minecraft:facing_direction') == 'down' && query.block_state('tel_starstone:setting') == 1 && query.block_state('tel_starstone:powered') == true",
         "components": {
           "minecraft:material_instances": {
             "*": {
-              "texture": "starstone:spike_trap_casing_1_on",
+              "texture": "tel_starstone:spike_trap_casing_1_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "north": {
-              "texture": "starstone:spike_trap_casing_1_v_on",
+              "texture": "tel_starstone:spike_trap_casing_1_v_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "south": {
-              "texture": "starstone:spike_trap_casing_1_v_on",
+              "texture": "tel_starstone:spike_trap_casing_1_v_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "west": {
-              "texture": "starstone:spike_trap_casing_1_v_on",
+              "texture": "tel_starstone:spike_trap_casing_1_v_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "east": {
-              "texture": "starstone:spike_trap_casing_1_v_on",
+              "texture": "tel_starstone:spike_trap_casing_1_v_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "up": {
-              "texture": "starstone:spike_trap_face_up",
+              "texture": "tel_starstone:spike_trap_face_up",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "down": {
-              "texture": "starstone:spike_trap_back_on",
+              "texture": "tel_starstone:spike_trap_back_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             }
@@ -742,41 +742,41 @@
         }
       },
       {
-        "condition": "query.block_state('minecraft:facing_direction') == 'down' && query.block_state('starstone:setting') == 2 && query.block_state('starstone:powered') == false",
+        "condition": "query.block_state('minecraft:facing_direction') == 'down' && query.block_state('tel_starstone:setting') == 2 && query.block_state('tel_starstone:powered') == false",
         "components": {
           "minecraft:material_instances": {
             "*": {
-              "texture": "starstone:spike_trap_casing_2_off",
+              "texture": "tel_starstone:spike_trap_casing_2_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "north": {
-              "texture": "starstone:spike_trap_casing_2_v_off",
+              "texture": "tel_starstone:spike_trap_casing_2_v_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "south": {
-              "texture": "starstone:spike_trap_casing_2_v_off",
+              "texture": "tel_starstone:spike_trap_casing_2_v_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "west": {
-              "texture": "starstone:spike_trap_casing_2_v_off",
+              "texture": "tel_starstone:spike_trap_casing_2_v_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "east": {
-              "texture": "starstone:spike_trap_casing_2_v_off",
+              "texture": "tel_starstone:spike_trap_casing_2_v_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "up": {
-              "texture": "starstone:spike_trap_face_up",
+              "texture": "tel_starstone:spike_trap_face_up",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "down": {
-              "texture": "starstone:spike_trap_back_off",
+              "texture": "tel_starstone:spike_trap_back_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             }
@@ -784,41 +784,41 @@
         }
       },
       {
-        "condition": "query.block_state('minecraft:facing_direction') == 'down' && query.block_state('starstone:setting') == 2 && query.block_state('starstone:powered') == true",
+        "condition": "query.block_state('minecraft:facing_direction') == 'down' && query.block_state('tel_starstone:setting') == 2 && query.block_state('tel_starstone:powered') == true",
         "components": {
           "minecraft:material_instances": {
             "*": {
-              "texture": "starstone:spike_trap_casing_2_on",
+              "texture": "tel_starstone:spike_trap_casing_2_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "north": {
-              "texture": "starstone:spike_trap_casing_2_v_on",
+              "texture": "tel_starstone:spike_trap_casing_2_v_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "south": {
-              "texture": "starstone:spike_trap_casing_2_v_on",
+              "texture": "tel_starstone:spike_trap_casing_2_v_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "west": {
-              "texture": "starstone:spike_trap_casing_2_v_on",
+              "texture": "tel_starstone:spike_trap_casing_2_v_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "east": {
-              "texture": "starstone:spike_trap_casing_2_v_on",
+              "texture": "tel_starstone:spike_trap_casing_2_v_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "up": {
-              "texture": "starstone:spike_trap_face_up",
+              "texture": "tel_starstone:spike_trap_face_up",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "down": {
-              "texture": "starstone:spike_trap_back_on",
+              "texture": "tel_starstone:spike_trap_back_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             }
@@ -826,41 +826,41 @@
         }
       },
       {
-        "condition": "query.block_state('minecraft:facing_direction') == 'down' && query.block_state('starstone:setting') == 3 && query.block_state('starstone:powered') == false",
+        "condition": "query.block_state('minecraft:facing_direction') == 'down' && query.block_state('tel_starstone:setting') == 3 && query.block_state('tel_starstone:powered') == false",
         "components": {
           "minecraft:material_instances": {
             "*": {
-              "texture": "starstone:spike_trap_casing_3_off",
+              "texture": "tel_starstone:spike_trap_casing_3_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "north": {
-              "texture": "starstone:spike_trap_casing_3_v_off",
+              "texture": "tel_starstone:spike_trap_casing_3_v_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "south": {
-              "texture": "starstone:spike_trap_casing_3_v_off",
+              "texture": "tel_starstone:spike_trap_casing_3_v_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "west": {
-              "texture": "starstone:spike_trap_casing_3_v_off",
+              "texture": "tel_starstone:spike_trap_casing_3_v_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "east": {
-              "texture": "starstone:spike_trap_casing_3_v_off",
+              "texture": "tel_starstone:spike_trap_casing_3_v_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "up": {
-              "texture": "starstone:spike_trap_face_up",
+              "texture": "tel_starstone:spike_trap_face_up",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "down": {
-              "texture": "starstone:spike_trap_back_off",
+              "texture": "tel_starstone:spike_trap_back_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             }
@@ -868,41 +868,41 @@
         }
       },
       {
-        "condition": "query.block_state('minecraft:facing_direction') == 'down' && query.block_state('starstone:setting') == 3 && query.block_state('starstone:powered') == true",
+        "condition": "query.block_state('minecraft:facing_direction') == 'down' && query.block_state('tel_starstone:setting') == 3 && query.block_state('tel_starstone:powered') == true",
         "components": {
           "minecraft:material_instances": {
             "*": {
-              "texture": "starstone:spike_trap_casing_3_on",
+              "texture": "tel_starstone:spike_trap_casing_3_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "north": {
-              "texture": "starstone:spike_trap_casing_3_v_on",
+              "texture": "tel_starstone:spike_trap_casing_3_v_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "south": {
-              "texture": "starstone:spike_trap_casing_3_v_on",
+              "texture": "tel_starstone:spike_trap_casing_3_v_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "west": {
-              "texture": "starstone:spike_trap_casing_3_v_on",
+              "texture": "tel_starstone:spike_trap_casing_3_v_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "east": {
-              "texture": "starstone:spike_trap_casing_3_v_on",
+              "texture": "tel_starstone:spike_trap_casing_3_v_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "up": {
-              "texture": "starstone:spike_trap_face_up",
+              "texture": "tel_starstone:spike_trap_face_up",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "down": {
-              "texture": "starstone:spike_trap_back_on",
+              "texture": "tel_starstone:spike_trap_back_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             }
@@ -910,41 +910,41 @@
         }
       },
       {
-        "condition": "query.block_state('minecraft:facing_direction') == 'down' && query.block_state('starstone:setting') == 4 && query.block_state('starstone:powered') == false",
+        "condition": "query.block_state('minecraft:facing_direction') == 'down' && query.block_state('tel_starstone:setting') == 4 && query.block_state('tel_starstone:powered') == false",
         "components": {
           "minecraft:material_instances": {
             "*": {
-              "texture": "starstone:spike_trap_casing_4_off",
+              "texture": "tel_starstone:spike_trap_casing_4_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "north": {
-              "texture": "starstone:spike_trap_casing_4_v_off",
+              "texture": "tel_starstone:spike_trap_casing_4_v_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "south": {
-              "texture": "starstone:spike_trap_casing_4_v_off",
+              "texture": "tel_starstone:spike_trap_casing_4_v_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "west": {
-              "texture": "starstone:spike_trap_casing_4_v_off",
+              "texture": "tel_starstone:spike_trap_casing_4_v_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "east": {
-              "texture": "starstone:spike_trap_casing_4_v_off",
+              "texture": "tel_starstone:spike_trap_casing_4_v_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "up": {
-              "texture": "starstone:spike_trap_face_up",
+              "texture": "tel_starstone:spike_trap_face_up",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "down": {
-              "texture": "starstone:spike_trap_back_off",
+              "texture": "tel_starstone:spike_trap_back_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             }
@@ -952,41 +952,41 @@
         }
       },
       {
-        "condition": "query.block_state('minecraft:facing_direction') == 'down' && query.block_state('starstone:setting') == 4 && query.block_state('starstone:powered') == true",
+        "condition": "query.block_state('minecraft:facing_direction') == 'down' && query.block_state('tel_starstone:setting') == 4 && query.block_state('tel_starstone:powered') == true",
         "components": {
           "minecraft:material_instances": {
             "*": {
-              "texture": "starstone:spike_trap_casing_4_on",
+              "texture": "tel_starstone:spike_trap_casing_4_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "north": {
-              "texture": "starstone:spike_trap_casing_4_v_on",
+              "texture": "tel_starstone:spike_trap_casing_4_v_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "south": {
-              "texture": "starstone:spike_trap_casing_4_v_on",
+              "texture": "tel_starstone:spike_trap_casing_4_v_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "west": {
-              "texture": "starstone:spike_trap_casing_4_v_on",
+              "texture": "tel_starstone:spike_trap_casing_4_v_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "east": {
-              "texture": "starstone:spike_trap_casing_4_v_on",
+              "texture": "tel_starstone:spike_trap_casing_4_v_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "up": {
-              "texture": "starstone:spike_trap_face_up",
+              "texture": "tel_starstone:spike_trap_face_up",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "down": {
-              "texture": "starstone:spike_trap_back_on",
+              "texture": "tel_starstone:spike_trap_back_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             }
@@ -994,41 +994,41 @@
         }
       },
       {
-        "condition": "query.block_state('minecraft:facing_direction') == 'down' && query.block_state('starstone:setting') == 5 && query.block_state('starstone:powered') == false",
+        "condition": "query.block_state('minecraft:facing_direction') == 'down' && query.block_state('tel_starstone:setting') == 5 && query.block_state('tel_starstone:powered') == false",
         "components": {
           "minecraft:material_instances": {
             "*": {
-              "texture": "starstone:spike_trap_casing_5_off",
+              "texture": "tel_starstone:spike_trap_casing_5_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "north": {
-              "texture": "starstone:spike_trap_casing_5_v_off",
+              "texture": "tel_starstone:spike_trap_casing_5_v_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "south": {
-              "texture": "starstone:spike_trap_casing_5_v_off",
+              "texture": "tel_starstone:spike_trap_casing_5_v_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "west": {
-              "texture": "starstone:spike_trap_casing_5_v_off",
+              "texture": "tel_starstone:spike_trap_casing_5_v_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "east": {
-              "texture": "starstone:spike_trap_casing_5_v_off",
+              "texture": "tel_starstone:spike_trap_casing_5_v_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "up": {
-              "texture": "starstone:spike_trap_face_up",
+              "texture": "tel_starstone:spike_trap_face_up",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "down": {
-              "texture": "starstone:spike_trap_back_off",
+              "texture": "tel_starstone:spike_trap_back_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             }
@@ -1036,41 +1036,41 @@
         }
       },
       {
-        "condition": "query.block_state('minecraft:facing_direction') == 'down' && query.block_state('starstone:setting') == 5 && query.block_state('starstone:powered') == true",
+        "condition": "query.block_state('minecraft:facing_direction') == 'down' && query.block_state('tel_starstone:setting') == 5 && query.block_state('tel_starstone:powered') == true",
         "components": {
           "minecraft:material_instances": {
             "*": {
-              "texture": "starstone:spike_trap_casing_5_on",
+              "texture": "tel_starstone:spike_trap_casing_5_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "north": {
-              "texture": "starstone:spike_trap_casing_5_v_on",
+              "texture": "tel_starstone:spike_trap_casing_5_v_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "south": {
-              "texture": "starstone:spike_trap_casing_5_v_on",
+              "texture": "tel_starstone:spike_trap_casing_5_v_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "west": {
-              "texture": "starstone:spike_trap_casing_5_v_on",
+              "texture": "tel_starstone:spike_trap_casing_5_v_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "east": {
-              "texture": "starstone:spike_trap_casing_5_v_on",
+              "texture": "tel_starstone:spike_trap_casing_5_v_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "up": {
-              "texture": "starstone:spike_trap_face_up",
+              "texture": "tel_starstone:spike_trap_face_up",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "down": {
-              "texture": "starstone:spike_trap_back_on",
+              "texture": "tel_starstone:spike_trap_back_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             }
@@ -1078,41 +1078,41 @@
         }
       },
       {
-        "condition": "query.block_state('minecraft:facing_direction') == 'south' && query.block_state('starstone:setting') == 0 && query.block_state('starstone:powered') == false",
+        "condition": "query.block_state('minecraft:facing_direction') == 'south' && query.block_state('tel_starstone:setting') == 0 && query.block_state('tel_starstone:powered') == false",
         "components": {
           "minecraft:material_instances": {
             "*": {
-              "texture": "starstone:spike_trap_casing_0_off",
+              "texture": "tel_starstone:spike_trap_casing_0_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "down": {
-              "texture": "starstone:spike_trap_casing_0_v_off",
+              "texture": "tel_starstone:spike_trap_casing_0_v_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "up": {
-              "texture": "starstone:spike_trap_casing_0_v_off",
+              "texture": "tel_starstone:spike_trap_casing_0_v_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "west": {
-              "texture": "starstone:spike_trap_casing_0_off",
+              "texture": "tel_starstone:spike_trap_casing_0_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "east": {
-              "texture": "starstone:spike_trap_casing_0_off",
+              "texture": "tel_starstone:spike_trap_casing_0_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "north": {
-              "texture": "starstone:spike_trap_face_side",
+              "texture": "tel_starstone:spike_trap_face_side",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "south": {
-              "texture": "starstone:spike_trap_back_off",
+              "texture": "tel_starstone:spike_trap_back_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             }
@@ -1120,41 +1120,41 @@
         }
       },
       {
-        "condition": "query.block_state('minecraft:facing_direction') == 'south' && query.block_state('starstone:setting') == 0 && query.block_state('starstone:powered') == true",
+        "condition": "query.block_state('minecraft:facing_direction') == 'south' && query.block_state('tel_starstone:setting') == 0 && query.block_state('tel_starstone:powered') == true",
         "components": {
           "minecraft:material_instances": {
             "*": {
-              "texture": "starstone:spike_trap_casing_0_on",
+              "texture": "tel_starstone:spike_trap_casing_0_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "down": {
-              "texture": "starstone:spike_trap_casing_0_v_on",
+              "texture": "tel_starstone:spike_trap_casing_0_v_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "up": {
-              "texture": "starstone:spike_trap_casing_0_v_on",
+              "texture": "tel_starstone:spike_trap_casing_0_v_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "west": {
-              "texture": "starstone:spike_trap_casing_0_on",
+              "texture": "tel_starstone:spike_trap_casing_0_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "east": {
-              "texture": "starstone:spike_trap_casing_0_on",
+              "texture": "tel_starstone:spike_trap_casing_0_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "north": {
-              "texture": "starstone:spike_trap_face_side",
+              "texture": "tel_starstone:spike_trap_face_side",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "south": {
-              "texture": "starstone:spike_trap_back_on",
+              "texture": "tel_starstone:spike_trap_back_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             }
@@ -1162,41 +1162,41 @@
         }
       },
       {
-        "condition": "query.block_state('minecraft:facing_direction') == 'south' && query.block_state('starstone:setting') == 1 && query.block_state('starstone:powered') == false",
+        "condition": "query.block_state('minecraft:facing_direction') == 'south' && query.block_state('tel_starstone:setting') == 1 && query.block_state('tel_starstone:powered') == false",
         "components": {
           "minecraft:material_instances": {
             "*": {
-              "texture": "starstone:spike_trap_casing_1_off",
+              "texture": "tel_starstone:spike_trap_casing_1_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "down": {
-              "texture": "starstone:spike_trap_casing_1_v_off",
+              "texture": "tel_starstone:spike_trap_casing_1_v_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "up": {
-              "texture": "starstone:spike_trap_casing_1_v_off",
+              "texture": "tel_starstone:spike_trap_casing_1_v_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "west": {
-              "texture": "starstone:spike_trap_casing_1_off",
+              "texture": "tel_starstone:spike_trap_casing_1_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "east": {
-              "texture": "starstone:spike_trap_casing_1_off",
+              "texture": "tel_starstone:spike_trap_casing_1_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "north": {
-              "texture": "starstone:spike_trap_face_side",
+              "texture": "tel_starstone:spike_trap_face_side",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "south": {
-              "texture": "starstone:spike_trap_back_off",
+              "texture": "tel_starstone:spike_trap_back_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             }
@@ -1204,41 +1204,41 @@
         }
       },
       {
-        "condition": "query.block_state('minecraft:facing_direction') == 'south' && query.block_state('starstone:setting') == 1 && query.block_state('starstone:powered') == true",
+        "condition": "query.block_state('minecraft:facing_direction') == 'south' && query.block_state('tel_starstone:setting') == 1 && query.block_state('tel_starstone:powered') == true",
         "components": {
           "minecraft:material_instances": {
             "*": {
-              "texture": "starstone:spike_trap_casing_1_on",
+              "texture": "tel_starstone:spike_trap_casing_1_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "down": {
-              "texture": "starstone:spike_trap_casing_1_v_on",
+              "texture": "tel_starstone:spike_trap_casing_1_v_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "up": {
-              "texture": "starstone:spike_trap_casing_1_v_on",
+              "texture": "tel_starstone:spike_trap_casing_1_v_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "west": {
-              "texture": "starstone:spike_trap_casing_1_on",
+              "texture": "tel_starstone:spike_trap_casing_1_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "east": {
-              "texture": "starstone:spike_trap_casing_1_on",
+              "texture": "tel_starstone:spike_trap_casing_1_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "north": {
-              "texture": "starstone:spike_trap_face_side",
+              "texture": "tel_starstone:spike_trap_face_side",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "south": {
-              "texture": "starstone:spike_trap_back_on",
+              "texture": "tel_starstone:spike_trap_back_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             }
@@ -1246,41 +1246,41 @@
         }
       },
       {
-        "condition": "query.block_state('minecraft:facing_direction') == 'south' && query.block_state('starstone:setting') == 2 && query.block_state('starstone:powered') == false",
+        "condition": "query.block_state('minecraft:facing_direction') == 'south' && query.block_state('tel_starstone:setting') == 2 && query.block_state('tel_starstone:powered') == false",
         "components": {
           "minecraft:material_instances": {
             "*": {
-              "texture": "starstone:spike_trap_casing_2_off",
+              "texture": "tel_starstone:spike_trap_casing_2_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "down": {
-              "texture": "starstone:spike_trap_casing_2_v_off",
+              "texture": "tel_starstone:spike_trap_casing_2_v_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "up": {
-              "texture": "starstone:spike_trap_casing_2_v_off",
+              "texture": "tel_starstone:spike_trap_casing_2_v_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "west": {
-              "texture": "starstone:spike_trap_casing_2_off",
+              "texture": "tel_starstone:spike_trap_casing_2_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "east": {
-              "texture": "starstone:spike_trap_casing_2_off",
+              "texture": "tel_starstone:spike_trap_casing_2_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "north": {
-              "texture": "starstone:spike_trap_face_side",
+              "texture": "tel_starstone:spike_trap_face_side",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "south": {
-              "texture": "starstone:spike_trap_back_off",
+              "texture": "tel_starstone:spike_trap_back_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             }
@@ -1288,41 +1288,41 @@
         }
       },
       {
-        "condition": "query.block_state('minecraft:facing_direction') == 'south' && query.block_state('starstone:setting') == 2 && query.block_state('starstone:powered') == true",
+        "condition": "query.block_state('minecraft:facing_direction') == 'south' && query.block_state('tel_starstone:setting') == 2 && query.block_state('tel_starstone:powered') == true",
         "components": {
           "minecraft:material_instances": {
             "*": {
-              "texture": "starstone:spike_trap_casing_2_on",
+              "texture": "tel_starstone:spike_trap_casing_2_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "down": {
-              "texture": "starstone:spike_trap_casing_2_v_on",
+              "texture": "tel_starstone:spike_trap_casing_2_v_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "up": {
-              "texture": "starstone:spike_trap_casing_2_v_on",
+              "texture": "tel_starstone:spike_trap_casing_2_v_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "west": {
-              "texture": "starstone:spike_trap_casing_2_on",
+              "texture": "tel_starstone:spike_trap_casing_2_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "east": {
-              "texture": "starstone:spike_trap_casing_2_on",
+              "texture": "tel_starstone:spike_trap_casing_2_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "north": {
-              "texture": "starstone:spike_trap_face_side",
+              "texture": "tel_starstone:spike_trap_face_side",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "south": {
-              "texture": "starstone:spike_trap_back_on",
+              "texture": "tel_starstone:spike_trap_back_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             }
@@ -1330,41 +1330,41 @@
         }
       },
       {
-        "condition": "query.block_state('minecraft:facing_direction') == 'south' && query.block_state('starstone:setting') == 3 && query.block_state('starstone:powered') == false",
+        "condition": "query.block_state('minecraft:facing_direction') == 'south' && query.block_state('tel_starstone:setting') == 3 && query.block_state('tel_starstone:powered') == false",
         "components": {
           "minecraft:material_instances": {
             "*": {
-              "texture": "starstone:spike_trap_casing_3_off",
+              "texture": "tel_starstone:spike_trap_casing_3_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "down": {
-              "texture": "starstone:spike_trap_casing_3_v_off",
+              "texture": "tel_starstone:spike_trap_casing_3_v_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "up": {
-              "texture": "starstone:spike_trap_casing_3_v_off",
+              "texture": "tel_starstone:spike_trap_casing_3_v_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "west": {
-              "texture": "starstone:spike_trap_casing_3_off",
+              "texture": "tel_starstone:spike_trap_casing_3_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "east": {
-              "texture": "starstone:spike_trap_casing_3_off",
+              "texture": "tel_starstone:spike_trap_casing_3_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "north": {
-              "texture": "starstone:spike_trap_face_side",
+              "texture": "tel_starstone:spike_trap_face_side",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "south": {
-              "texture": "starstone:spike_trap_back_off",
+              "texture": "tel_starstone:spike_trap_back_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             }
@@ -1372,41 +1372,41 @@
         }
       },
       {
-        "condition": "query.block_state('minecraft:facing_direction') == 'south' && query.block_state('starstone:setting') == 3 && query.block_state('starstone:powered') == true",
+        "condition": "query.block_state('minecraft:facing_direction') == 'south' && query.block_state('tel_starstone:setting') == 3 && query.block_state('tel_starstone:powered') == true",
         "components": {
           "minecraft:material_instances": {
             "*": {
-              "texture": "starstone:spike_trap_casing_3_on",
+              "texture": "tel_starstone:spike_trap_casing_3_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "down": {
-              "texture": "starstone:spike_trap_casing_3_v_on",
+              "texture": "tel_starstone:spike_trap_casing_3_v_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "up": {
-              "texture": "starstone:spike_trap_casing_3_v_on",
+              "texture": "tel_starstone:spike_trap_casing_3_v_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "west": {
-              "texture": "starstone:spike_trap_casing_3_on",
+              "texture": "tel_starstone:spike_trap_casing_3_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "east": {
-              "texture": "starstone:spike_trap_casing_3_on",
+              "texture": "tel_starstone:spike_trap_casing_3_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "north": {
-              "texture": "starstone:spike_trap_face_side",
+              "texture": "tel_starstone:spike_trap_face_side",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "south": {
-              "texture": "starstone:spike_trap_back_on",
+              "texture": "tel_starstone:spike_trap_back_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             }
@@ -1414,41 +1414,41 @@
         }
       },
       {
-        "condition": "query.block_state('minecraft:facing_direction') == 'south' && query.block_state('starstone:setting') == 4 && query.block_state('starstone:powered') == false",
+        "condition": "query.block_state('minecraft:facing_direction') == 'south' && query.block_state('tel_starstone:setting') == 4 && query.block_state('tel_starstone:powered') == false",
         "components": {
           "minecraft:material_instances": {
             "*": {
-              "texture": "starstone:spike_trap_casing_4_off",
+              "texture": "tel_starstone:spike_trap_casing_4_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "down": {
-              "texture": "starstone:spike_trap_casing_4_v_off",
+              "texture": "tel_starstone:spike_trap_casing_4_v_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "up": {
-              "texture": "starstone:spike_trap_casing_4_v_off",
+              "texture": "tel_starstone:spike_trap_casing_4_v_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "west": {
-              "texture": "starstone:spike_trap_casing_4_off",
+              "texture": "tel_starstone:spike_trap_casing_4_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "east": {
-              "texture": "starstone:spike_trap_casing_4_off",
+              "texture": "tel_starstone:spike_trap_casing_4_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "north": {
-              "texture": "starstone:spike_trap_face_side",
+              "texture": "tel_starstone:spike_trap_face_side",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "south": {
-              "texture": "starstone:spike_trap_back_off",
+              "texture": "tel_starstone:spike_trap_back_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             }
@@ -1456,41 +1456,41 @@
         }
       },
       {
-        "condition": "query.block_state('minecraft:facing_direction') == 'south' && query.block_state('starstone:setting') == 4 && query.block_state('starstone:powered') == true",
+        "condition": "query.block_state('minecraft:facing_direction') == 'south' && query.block_state('tel_starstone:setting') == 4 && query.block_state('tel_starstone:powered') == true",
         "components": {
           "minecraft:material_instances": {
             "*": {
-              "texture": "starstone:spike_trap_casing_4_on",
+              "texture": "tel_starstone:spike_trap_casing_4_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "down": {
-              "texture": "starstone:spike_trap_casing_4_v_on",
+              "texture": "tel_starstone:spike_trap_casing_4_v_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "up": {
-              "texture": "starstone:spike_trap_casing_4_v_on",
+              "texture": "tel_starstone:spike_trap_casing_4_v_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "west": {
-              "texture": "starstone:spike_trap_casing_4_on",
+              "texture": "tel_starstone:spike_trap_casing_4_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "east": {
-              "texture": "starstone:spike_trap_casing_4_on",
+              "texture": "tel_starstone:spike_trap_casing_4_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "north": {
-              "texture": "starstone:spike_trap_face_side",
+              "texture": "tel_starstone:spike_trap_face_side",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "south": {
-              "texture": "starstone:spike_trap_back_on",
+              "texture": "tel_starstone:spike_trap_back_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             }
@@ -1498,41 +1498,41 @@
         }
       },
       {
-        "condition": "query.block_state('minecraft:facing_direction') == 'south' && query.block_state('starstone:setting') == 5 && query.block_state('starstone:powered') == false",
+        "condition": "query.block_state('minecraft:facing_direction') == 'south' && query.block_state('tel_starstone:setting') == 5 && query.block_state('tel_starstone:powered') == false",
         "components": {
           "minecraft:material_instances": {
             "*": {
-              "texture": "starstone:spike_trap_casing_5_off",
+              "texture": "tel_starstone:spike_trap_casing_5_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "down": {
-              "texture": "starstone:spike_trap_casing_5_v_off",
+              "texture": "tel_starstone:spike_trap_casing_5_v_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "up": {
-              "texture": "starstone:spike_trap_casing_5_v_off",
+              "texture": "tel_starstone:spike_trap_casing_5_v_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "west": {
-              "texture": "starstone:spike_trap_casing_5_off",
+              "texture": "tel_starstone:spike_trap_casing_5_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "east": {
-              "texture": "starstone:spike_trap_casing_5_off",
+              "texture": "tel_starstone:spike_trap_casing_5_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "north": {
-              "texture": "starstone:spike_trap_face_side",
+              "texture": "tel_starstone:spike_trap_face_side",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "south": {
-              "texture": "starstone:spike_trap_back_off",
+              "texture": "tel_starstone:spike_trap_back_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             }
@@ -1540,41 +1540,41 @@
         }
       },
       {
-        "condition": "query.block_state('minecraft:facing_direction') == 'south' && query.block_state('starstone:setting') == 5 && query.block_state('starstone:powered') == true",
+        "condition": "query.block_state('minecraft:facing_direction') == 'south' && query.block_state('tel_starstone:setting') == 5 && query.block_state('tel_starstone:powered') == true",
         "components": {
           "minecraft:material_instances": {
             "*": {
-              "texture": "starstone:spike_trap_casing_5_on",
+              "texture": "tel_starstone:spike_trap_casing_5_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "down": {
-              "texture": "starstone:spike_trap_casing_5_v_on",
+              "texture": "tel_starstone:spike_trap_casing_5_v_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "up": {
-              "texture": "starstone:spike_trap_casing_5_v_on",
+              "texture": "tel_starstone:spike_trap_casing_5_v_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "west": {
-              "texture": "starstone:spike_trap_casing_5_on",
+              "texture": "tel_starstone:spike_trap_casing_5_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "east": {
-              "texture": "starstone:spike_trap_casing_5_on",
+              "texture": "tel_starstone:spike_trap_casing_5_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "north": {
-              "texture": "starstone:spike_trap_face_side",
+              "texture": "tel_starstone:spike_trap_face_side",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "south": {
-              "texture": "starstone:spike_trap_back_on",
+              "texture": "tel_starstone:spike_trap_back_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             }
@@ -1582,41 +1582,41 @@
         }
       },
       {
-        "condition": "query.block_state('minecraft:facing_direction') == 'north' && query.block_state('starstone:setting') == 0 && query.block_state('starstone:powered') == false",
+        "condition": "query.block_state('minecraft:facing_direction') == 'north' && query.block_state('tel_starstone:setting') == 0 && query.block_state('tel_starstone:powered') == false",
         "components": {
           "minecraft:material_instances": {
             "*": {
-              "texture": "starstone:spike_trap_casing_0_off",
+              "texture": "tel_starstone:spike_trap_casing_0_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "down": {
-              "texture": "starstone:spike_trap_casing_0_v_off",
+              "texture": "tel_starstone:spike_trap_casing_0_v_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "up": {
-              "texture": "starstone:spike_trap_casing_0_v_off",
+              "texture": "tel_starstone:spike_trap_casing_0_v_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "west": {
-              "texture": "starstone:spike_trap_casing_0_off",
+              "texture": "tel_starstone:spike_trap_casing_0_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "east": {
-              "texture": "starstone:spike_trap_casing_0_off",
+              "texture": "tel_starstone:spike_trap_casing_0_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "south": {
-              "texture": "starstone:spike_trap_face_side",
+              "texture": "tel_starstone:spike_trap_face_side",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "north": {
-              "texture": "starstone:spike_trap_back_off",
+              "texture": "tel_starstone:spike_trap_back_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             }
@@ -1624,41 +1624,41 @@
         }
       },
       {
-        "condition": "query.block_state('minecraft:facing_direction') == 'north' && query.block_state('starstone:setting') == 0 && query.block_state('starstone:powered') == true",
+        "condition": "query.block_state('minecraft:facing_direction') == 'north' && query.block_state('tel_starstone:setting') == 0 && query.block_state('tel_starstone:powered') == true",
         "components": {
           "minecraft:material_instances": {
             "*": {
-              "texture": "starstone:spike_trap_casing_0_on",
+              "texture": "tel_starstone:spike_trap_casing_0_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "down": {
-              "texture": "starstone:spike_trap_casing_0_v_on",
+              "texture": "tel_starstone:spike_trap_casing_0_v_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "up": {
-              "texture": "starstone:spike_trap_casing_0_v_on",
+              "texture": "tel_starstone:spike_trap_casing_0_v_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "west": {
-              "texture": "starstone:spike_trap_casing_0_on",
+              "texture": "tel_starstone:spike_trap_casing_0_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "east": {
-              "texture": "starstone:spike_trap_casing_0_on",
+              "texture": "tel_starstone:spike_trap_casing_0_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "south": {
-              "texture": "starstone:spike_trap_face_side",
+              "texture": "tel_starstone:spike_trap_face_side",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "north": {
-              "texture": "starstone:spike_trap_back_on",
+              "texture": "tel_starstone:spike_trap_back_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             }
@@ -1666,41 +1666,41 @@
         }
       },
       {
-        "condition": "query.block_state('minecraft:facing_direction') == 'north' && query.block_state('starstone:setting') == 1 && query.block_state('starstone:powered') == false",
+        "condition": "query.block_state('minecraft:facing_direction') == 'north' && query.block_state('tel_starstone:setting') == 1 && query.block_state('tel_starstone:powered') == false",
         "components": {
           "minecraft:material_instances": {
             "*": {
-              "texture": "starstone:spike_trap_casing_1_off",
+              "texture": "tel_starstone:spike_trap_casing_1_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "down": {
-              "texture": "starstone:spike_trap_casing_1_v_off",
+              "texture": "tel_starstone:spike_trap_casing_1_v_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "up": {
-              "texture": "starstone:spike_trap_casing_1_v_off",
+              "texture": "tel_starstone:spike_trap_casing_1_v_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "west": {
-              "texture": "starstone:spike_trap_casing_1_off",
+              "texture": "tel_starstone:spike_trap_casing_1_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "east": {
-              "texture": "starstone:spike_trap_casing_1_off",
+              "texture": "tel_starstone:spike_trap_casing_1_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "south": {
-              "texture": "starstone:spike_trap_face_side",
+              "texture": "tel_starstone:spike_trap_face_side",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "north": {
-              "texture": "starstone:spike_trap_back_off",
+              "texture": "tel_starstone:spike_trap_back_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             }
@@ -1708,41 +1708,41 @@
         }
       },
       {
-        "condition": "query.block_state('minecraft:facing_direction') == 'north' && query.block_state('starstone:setting') == 1 && query.block_state('starstone:powered') == true",
+        "condition": "query.block_state('minecraft:facing_direction') == 'north' && query.block_state('tel_starstone:setting') == 1 && query.block_state('tel_starstone:powered') == true",
         "components": {
           "minecraft:material_instances": {
             "*": {
-              "texture": "starstone:spike_trap_casing_1_on",
+              "texture": "tel_starstone:spike_trap_casing_1_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "down": {
-              "texture": "starstone:spike_trap_casing_1_v_on",
+              "texture": "tel_starstone:spike_trap_casing_1_v_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "up": {
-              "texture": "starstone:spike_trap_casing_1_v_on",
+              "texture": "tel_starstone:spike_trap_casing_1_v_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "west": {
-              "texture": "starstone:spike_trap_casing_1_on",
+              "texture": "tel_starstone:spike_trap_casing_1_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "east": {
-              "texture": "starstone:spike_trap_casing_1_on",
+              "texture": "tel_starstone:spike_trap_casing_1_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "south": {
-              "texture": "starstone:spike_trap_face_side",
+              "texture": "tel_starstone:spike_trap_face_side",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "north": {
-              "texture": "starstone:spike_trap_back_on",
+              "texture": "tel_starstone:spike_trap_back_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             }
@@ -1750,41 +1750,41 @@
         }
       },
       {
-        "condition": "query.block_state('minecraft:facing_direction') == 'north' && query.block_state('starstone:setting') == 2 && query.block_state('starstone:powered') == false",
+        "condition": "query.block_state('minecraft:facing_direction') == 'north' && query.block_state('tel_starstone:setting') == 2 && query.block_state('tel_starstone:powered') == false",
         "components": {
           "minecraft:material_instances": {
             "*": {
-              "texture": "starstone:spike_trap_casing_2_off",
+              "texture": "tel_starstone:spike_trap_casing_2_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "down": {
-              "texture": "starstone:spike_trap_casing_2_v_off",
+              "texture": "tel_starstone:spike_trap_casing_2_v_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "up": {
-              "texture": "starstone:spike_trap_casing_2_v_off",
+              "texture": "tel_starstone:spike_trap_casing_2_v_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "west": {
-              "texture": "starstone:spike_trap_casing_2_off",
+              "texture": "tel_starstone:spike_trap_casing_2_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "east": {
-              "texture": "starstone:spike_trap_casing_2_off",
+              "texture": "tel_starstone:spike_trap_casing_2_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "south": {
-              "texture": "starstone:spike_trap_face_side",
+              "texture": "tel_starstone:spike_trap_face_side",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "north": {
-              "texture": "starstone:spike_trap_back_off",
+              "texture": "tel_starstone:spike_trap_back_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             }
@@ -1792,41 +1792,41 @@
         }
       },
       {
-        "condition": "query.block_state('minecraft:facing_direction') == 'north' && query.block_state('starstone:setting') == 2 && query.block_state('starstone:powered') == true",
+        "condition": "query.block_state('minecraft:facing_direction') == 'north' && query.block_state('tel_starstone:setting') == 2 && query.block_state('tel_starstone:powered') == true",
         "components": {
           "minecraft:material_instances": {
             "*": {
-              "texture": "starstone:spike_trap_casing_2_on",
+              "texture": "tel_starstone:spike_trap_casing_2_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "down": {
-              "texture": "starstone:spike_trap_casing_2_v_on",
+              "texture": "tel_starstone:spike_trap_casing_2_v_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "up": {
-              "texture": "starstone:spike_trap_casing_2_v_on",
+              "texture": "tel_starstone:spike_trap_casing_2_v_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "west": {
-              "texture": "starstone:spike_trap_casing_2_on",
+              "texture": "tel_starstone:spike_trap_casing_2_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "east": {
-              "texture": "starstone:spike_trap_casing_2_on",
+              "texture": "tel_starstone:spike_trap_casing_2_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "south": {
-              "texture": "starstone:spike_trap_face_side",
+              "texture": "tel_starstone:spike_trap_face_side",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "north": {
-              "texture": "starstone:spike_trap_back_on",
+              "texture": "tel_starstone:spike_trap_back_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             }
@@ -1834,41 +1834,41 @@
         }
       },
       {
-        "condition": "query.block_state('minecraft:facing_direction') == 'north' && query.block_state('starstone:setting') == 3 && query.block_state('starstone:powered') == false",
+        "condition": "query.block_state('minecraft:facing_direction') == 'north' && query.block_state('tel_starstone:setting') == 3 && query.block_state('tel_starstone:powered') == false",
         "components": {
           "minecraft:material_instances": {
             "*": {
-              "texture": "starstone:spike_trap_casing_3_off",
+              "texture": "tel_starstone:spike_trap_casing_3_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "down": {
-              "texture": "starstone:spike_trap_casing_3_v_off",
+              "texture": "tel_starstone:spike_trap_casing_3_v_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "up": {
-              "texture": "starstone:spike_trap_casing_3_v_off",
+              "texture": "tel_starstone:spike_trap_casing_3_v_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "west": {
-              "texture": "starstone:spike_trap_casing_3_off",
+              "texture": "tel_starstone:spike_trap_casing_3_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "east": {
-              "texture": "starstone:spike_trap_casing_3_off",
+              "texture": "tel_starstone:spike_trap_casing_3_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "south": {
-              "texture": "starstone:spike_trap_face_side",
+              "texture": "tel_starstone:spike_trap_face_side",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "north": {
-              "texture": "starstone:spike_trap_back_off",
+              "texture": "tel_starstone:spike_trap_back_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             }
@@ -1876,41 +1876,41 @@
         }
       },
       {
-        "condition": "query.block_state('minecraft:facing_direction') == 'north' && query.block_state('starstone:setting') == 3 && query.block_state('starstone:powered') == true",
+        "condition": "query.block_state('minecraft:facing_direction') == 'north' && query.block_state('tel_starstone:setting') == 3 && query.block_state('tel_starstone:powered') == true",
         "components": {
           "minecraft:material_instances": {
             "*": {
-              "texture": "starstone:spike_trap_casing_3_on",
+              "texture": "tel_starstone:spike_trap_casing_3_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "down": {
-              "texture": "starstone:spike_trap_casing_3_v_on",
+              "texture": "tel_starstone:spike_trap_casing_3_v_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "up": {
-              "texture": "starstone:spike_trap_casing_3_v_on",
+              "texture": "tel_starstone:spike_trap_casing_3_v_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "west": {
-              "texture": "starstone:spike_trap_casing_3_on",
+              "texture": "tel_starstone:spike_trap_casing_3_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "east": {
-              "texture": "starstone:spike_trap_casing_3_on",
+              "texture": "tel_starstone:spike_trap_casing_3_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "south": {
-              "texture": "starstone:spike_trap_face_side",
+              "texture": "tel_starstone:spike_trap_face_side",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "north": {
-              "texture": "starstone:spike_trap_back_on",
+              "texture": "tel_starstone:spike_trap_back_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             }
@@ -1918,41 +1918,41 @@
         }
       },
       {
-        "condition": "query.block_state('minecraft:facing_direction') == 'north' && query.block_state('starstone:setting') == 4 && query.block_state('starstone:powered') == false",
+        "condition": "query.block_state('minecraft:facing_direction') == 'north' && query.block_state('tel_starstone:setting') == 4 && query.block_state('tel_starstone:powered') == false",
         "components": {
           "minecraft:material_instances": {
             "*": {
-              "texture": "starstone:spike_trap_casing_4_off",
+              "texture": "tel_starstone:spike_trap_casing_4_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "down": {
-              "texture": "starstone:spike_trap_casing_4_v_off",
+              "texture": "tel_starstone:spike_trap_casing_4_v_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "up": {
-              "texture": "starstone:spike_trap_casing_4_v_off",
+              "texture": "tel_starstone:spike_trap_casing_4_v_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "west": {
-              "texture": "starstone:spike_trap_casing_4_off",
+              "texture": "tel_starstone:spike_trap_casing_4_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "east": {
-              "texture": "starstone:spike_trap_casing_4_off",
+              "texture": "tel_starstone:spike_trap_casing_4_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "south": {
-              "texture": "starstone:spike_trap_face_side",
+              "texture": "tel_starstone:spike_trap_face_side",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "north": {
-              "texture": "starstone:spike_trap_back_off",
+              "texture": "tel_starstone:spike_trap_back_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             }
@@ -1960,41 +1960,41 @@
         }
       },
       {
-        "condition": "query.block_state('minecraft:facing_direction') == 'north' && query.block_state('starstone:setting') == 4 && query.block_state('starstone:powered') == true",
+        "condition": "query.block_state('minecraft:facing_direction') == 'north' && query.block_state('tel_starstone:setting') == 4 && query.block_state('tel_starstone:powered') == true",
         "components": {
           "minecraft:material_instances": {
             "*": {
-              "texture": "starstone:spike_trap_casing_4_on",
+              "texture": "tel_starstone:spike_trap_casing_4_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "down": {
-              "texture": "starstone:spike_trap_casing_4_v_on",
+              "texture": "tel_starstone:spike_trap_casing_4_v_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "up": {
-              "texture": "starstone:spike_trap_casing_4_v_on",
+              "texture": "tel_starstone:spike_trap_casing_4_v_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "west": {
-              "texture": "starstone:spike_trap_casing_4_on",
+              "texture": "tel_starstone:spike_trap_casing_4_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "east": {
-              "texture": "starstone:spike_trap_casing_4_on",
+              "texture": "tel_starstone:spike_trap_casing_4_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "south": {
-              "texture": "starstone:spike_trap_face_side",
+              "texture": "tel_starstone:spike_trap_face_side",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "north": {
-              "texture": "starstone:spike_trap_back_on",
+              "texture": "tel_starstone:spike_trap_back_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             }
@@ -2002,41 +2002,41 @@
         }
       },
       {
-        "condition": "query.block_state('minecraft:facing_direction') == 'north' && query.block_state('starstone:setting') == 5 && query.block_state('starstone:powered') == false",
+        "condition": "query.block_state('minecraft:facing_direction') == 'north' && query.block_state('tel_starstone:setting') == 5 && query.block_state('tel_starstone:powered') == false",
         "components": {
           "minecraft:material_instances": {
             "*": {
-              "texture": "starstone:spike_trap_casing_5_off",
+              "texture": "tel_starstone:spike_trap_casing_5_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "down": {
-              "texture": "starstone:spike_trap_casing_5_v_off",
+              "texture": "tel_starstone:spike_trap_casing_5_v_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "up": {
-              "texture": "starstone:spike_trap_casing_5_v_off",
+              "texture": "tel_starstone:spike_trap_casing_5_v_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "west": {
-              "texture": "starstone:spike_trap_casing_5_off",
+              "texture": "tel_starstone:spike_trap_casing_5_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "east": {
-              "texture": "starstone:spike_trap_casing_5_off",
+              "texture": "tel_starstone:spike_trap_casing_5_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "south": {
-              "texture": "starstone:spike_trap_face_side",
+              "texture": "tel_starstone:spike_trap_face_side",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "north": {
-              "texture": "starstone:spike_trap_back_off",
+              "texture": "tel_starstone:spike_trap_back_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             }
@@ -2044,41 +2044,41 @@
         }
       },
       {
-        "condition": "query.block_state('minecraft:facing_direction') == 'north' && query.block_state('starstone:setting') == 5 && query.block_state('starstone:powered') == true",
+        "condition": "query.block_state('minecraft:facing_direction') == 'north' && query.block_state('tel_starstone:setting') == 5 && query.block_state('tel_starstone:powered') == true",
         "components": {
           "minecraft:material_instances": {
             "*": {
-              "texture": "starstone:spike_trap_casing_5_on",
+              "texture": "tel_starstone:spike_trap_casing_5_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "down": {
-              "texture": "starstone:spike_trap_casing_5_v_on",
+              "texture": "tel_starstone:spike_trap_casing_5_v_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "up": {
-              "texture": "starstone:spike_trap_casing_5_v_on",
+              "texture": "tel_starstone:spike_trap_casing_5_v_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "west": {
-              "texture": "starstone:spike_trap_casing_5_on",
+              "texture": "tel_starstone:spike_trap_casing_5_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "east": {
-              "texture": "starstone:spike_trap_casing_5_on",
+              "texture": "tel_starstone:spike_trap_casing_5_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "south": {
-              "texture": "starstone:spike_trap_face_side",
+              "texture": "tel_starstone:spike_trap_face_side",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "north": {
-              "texture": "starstone:spike_trap_back_on",
+              "texture": "tel_starstone:spike_trap_back_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             }
@@ -2086,41 +2086,41 @@
         }
       },
       {
-        "condition": "query.block_state('minecraft:facing_direction') == 'east' && query.block_state('starstone:setting') == 0 && query.block_state('starstone:powered') == false",
+        "condition": "query.block_state('minecraft:facing_direction') == 'east' && query.block_state('tel_starstone:setting') == 0 && query.block_state('tel_starstone:powered') == false",
         "components": {
           "minecraft:material_instances": {
             "*": {
-              "texture": "starstone:spike_trap_casing_0_off",
+              "texture": "tel_starstone:spike_trap_casing_0_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "down": {
-              "texture": "starstone:spike_trap_casing_0_off",
+              "texture": "tel_starstone:spike_trap_casing_0_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "up": {
-              "texture": "starstone:spike_trap_casing_0_off",
+              "texture": "tel_starstone:spike_trap_casing_0_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "north": {
-              "texture": "starstone:spike_trap_casing_0_off",
+              "texture": "tel_starstone:spike_trap_casing_0_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "south": {
-              "texture": "starstone:spike_trap_casing_0_off",
+              "texture": "tel_starstone:spike_trap_casing_0_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "west": {
-              "texture": "starstone:spike_trap_face_side",
+              "texture": "tel_starstone:spike_trap_face_side",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "east": {
-              "texture": "starstone:spike_trap_back_off",
+              "texture": "tel_starstone:spike_trap_back_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             }
@@ -2128,41 +2128,41 @@
         }
       },
       {
-        "condition": "query.block_state('minecraft:facing_direction') == 'east' && query.block_state('starstone:setting') == 0 && query.block_state('starstone:powered') == true",
+        "condition": "query.block_state('minecraft:facing_direction') == 'east' && query.block_state('tel_starstone:setting') == 0 && query.block_state('tel_starstone:powered') == true",
         "components": {
           "minecraft:material_instances": {
             "*": {
-              "texture": "starstone:spike_trap_casing_0_on",
+              "texture": "tel_starstone:spike_trap_casing_0_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "down": {
-              "texture": "starstone:spike_trap_casing_0_on",
+              "texture": "tel_starstone:spike_trap_casing_0_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "up": {
-              "texture": "starstone:spike_trap_casing_0_on",
+              "texture": "tel_starstone:spike_trap_casing_0_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "north": {
-              "texture": "starstone:spike_trap_casing_0_on",
+              "texture": "tel_starstone:spike_trap_casing_0_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "south": {
-              "texture": "starstone:spike_trap_casing_0_on",
+              "texture": "tel_starstone:spike_trap_casing_0_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "west": {
-              "texture": "starstone:spike_trap_face_side",
+              "texture": "tel_starstone:spike_trap_face_side",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "east": {
-              "texture": "starstone:spike_trap_back_on",
+              "texture": "tel_starstone:spike_trap_back_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             }
@@ -2170,41 +2170,41 @@
         }
       },
       {
-        "condition": "query.block_state('minecraft:facing_direction') == 'east' && query.block_state('starstone:setting') == 1 && query.block_state('starstone:powered') == false",
+        "condition": "query.block_state('minecraft:facing_direction') == 'east' && query.block_state('tel_starstone:setting') == 1 && query.block_state('tel_starstone:powered') == false",
         "components": {
           "minecraft:material_instances": {
             "*": {
-              "texture": "starstone:spike_trap_casing_1_off",
+              "texture": "tel_starstone:spike_trap_casing_1_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "down": {
-              "texture": "starstone:spike_trap_casing_1_off",
+              "texture": "tel_starstone:spike_trap_casing_1_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "up": {
-              "texture": "starstone:spike_trap_casing_1_off",
+              "texture": "tel_starstone:spike_trap_casing_1_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "north": {
-              "texture": "starstone:spike_trap_casing_1_off",
+              "texture": "tel_starstone:spike_trap_casing_1_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "south": {
-              "texture": "starstone:spike_trap_casing_1_off",
+              "texture": "tel_starstone:spike_trap_casing_1_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "west": {
-              "texture": "starstone:spike_trap_face_side",
+              "texture": "tel_starstone:spike_trap_face_side",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "east": {
-              "texture": "starstone:spike_trap_back_off",
+              "texture": "tel_starstone:spike_trap_back_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             }
@@ -2212,41 +2212,41 @@
         }
       },
       {
-        "condition": "query.block_state('minecraft:facing_direction') == 'east' && query.block_state('starstone:setting') == 1 && query.block_state('starstone:powered') == true",
+        "condition": "query.block_state('minecraft:facing_direction') == 'east' && query.block_state('tel_starstone:setting') == 1 && query.block_state('tel_starstone:powered') == true",
         "components": {
           "minecraft:material_instances": {
             "*": {
-              "texture": "starstone:spike_trap_casing_1_on",
+              "texture": "tel_starstone:spike_trap_casing_1_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "down": {
-              "texture": "starstone:spike_trap_casing_1_on",
+              "texture": "tel_starstone:spike_trap_casing_1_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "up": {
-              "texture": "starstone:spike_trap_casing_1_on",
+              "texture": "tel_starstone:spike_trap_casing_1_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "north": {
-              "texture": "starstone:spike_trap_casing_1_on",
+              "texture": "tel_starstone:spike_trap_casing_1_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "south": {
-              "texture": "starstone:spike_trap_casing_1_on",
+              "texture": "tel_starstone:spike_trap_casing_1_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "west": {
-              "texture": "starstone:spike_trap_face_side",
+              "texture": "tel_starstone:spike_trap_face_side",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "east": {
-              "texture": "starstone:spike_trap_back_on",
+              "texture": "tel_starstone:spike_trap_back_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             }
@@ -2254,41 +2254,41 @@
         }
       },
       {
-        "condition": "query.block_state('minecraft:facing_direction') == 'east' && query.block_state('starstone:setting') == 2 && query.block_state('starstone:powered') == false",
+        "condition": "query.block_state('minecraft:facing_direction') == 'east' && query.block_state('tel_starstone:setting') == 2 && query.block_state('tel_starstone:powered') == false",
         "components": {
           "minecraft:material_instances": {
             "*": {
-              "texture": "starstone:spike_trap_casing_2_off",
+              "texture": "tel_starstone:spike_trap_casing_2_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "down": {
-              "texture": "starstone:spike_trap_casing_2_off",
+              "texture": "tel_starstone:spike_trap_casing_2_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "up": {
-              "texture": "starstone:spike_trap_casing_2_off",
+              "texture": "tel_starstone:spike_trap_casing_2_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "north": {
-              "texture": "starstone:spike_trap_casing_2_off",
+              "texture": "tel_starstone:spike_trap_casing_2_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "south": {
-              "texture": "starstone:spike_trap_casing_2_off",
+              "texture": "tel_starstone:spike_trap_casing_2_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "west": {
-              "texture": "starstone:spike_trap_face_side",
+              "texture": "tel_starstone:spike_trap_face_side",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "east": {
-              "texture": "starstone:spike_trap_back_off",
+              "texture": "tel_starstone:spike_trap_back_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             }
@@ -2296,41 +2296,41 @@
         }
       },
       {
-        "condition": "query.block_state('minecraft:facing_direction') == 'east' && query.block_state('starstone:setting') == 2 && query.block_state('starstone:powered') == true",
+        "condition": "query.block_state('minecraft:facing_direction') == 'east' && query.block_state('tel_starstone:setting') == 2 && query.block_state('tel_starstone:powered') == true",
         "components": {
           "minecraft:material_instances": {
             "*": {
-              "texture": "starstone:spike_trap_casing_2_on",
+              "texture": "tel_starstone:spike_trap_casing_2_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "down": {
-              "texture": "starstone:spike_trap_casing_2_on",
+              "texture": "tel_starstone:spike_trap_casing_2_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "up": {
-              "texture": "starstone:spike_trap_casing_2_on",
+              "texture": "tel_starstone:spike_trap_casing_2_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "north": {
-              "texture": "starstone:spike_trap_casing_2_on",
+              "texture": "tel_starstone:spike_trap_casing_2_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "south": {
-              "texture": "starstone:spike_trap_casing_2_on",
+              "texture": "tel_starstone:spike_trap_casing_2_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "west": {
-              "texture": "starstone:spike_trap_face_side",
+              "texture": "tel_starstone:spike_trap_face_side",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "east": {
-              "texture": "starstone:spike_trap_back_on",
+              "texture": "tel_starstone:spike_trap_back_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             }
@@ -2338,41 +2338,41 @@
         }
       },
       {
-        "condition": "query.block_state('minecraft:facing_direction') == 'east' && query.block_state('starstone:setting') == 3 && query.block_state('starstone:powered') == false",
+        "condition": "query.block_state('minecraft:facing_direction') == 'east' && query.block_state('tel_starstone:setting') == 3 && query.block_state('tel_starstone:powered') == false",
         "components": {
           "minecraft:material_instances": {
             "*": {
-              "texture": "starstone:spike_trap_casing_3_off",
+              "texture": "tel_starstone:spike_trap_casing_3_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "down": {
-              "texture": "starstone:spike_trap_casing_3_off",
+              "texture": "tel_starstone:spike_trap_casing_3_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "up": {
-              "texture": "starstone:spike_trap_casing_3_off",
+              "texture": "tel_starstone:spike_trap_casing_3_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "north": {
-              "texture": "starstone:spike_trap_casing_3_off",
+              "texture": "tel_starstone:spike_trap_casing_3_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "south": {
-              "texture": "starstone:spike_trap_casing_3_off",
+              "texture": "tel_starstone:spike_trap_casing_3_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "west": {
-              "texture": "starstone:spike_trap_face_side",
+              "texture": "tel_starstone:spike_trap_face_side",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "east": {
-              "texture": "starstone:spike_trap_back_off",
+              "texture": "tel_starstone:spike_trap_back_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             }
@@ -2380,41 +2380,41 @@
         }
       },
       {
-        "condition": "query.block_state('minecraft:facing_direction') == 'east' && query.block_state('starstone:setting') == 3 && query.block_state('starstone:powered') == true",
+        "condition": "query.block_state('minecraft:facing_direction') == 'east' && query.block_state('tel_starstone:setting') == 3 && query.block_state('tel_starstone:powered') == true",
         "components": {
           "minecraft:material_instances": {
             "*": {
-              "texture": "starstone:spike_trap_casing_3_on",
+              "texture": "tel_starstone:spike_trap_casing_3_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "down": {
-              "texture": "starstone:spike_trap_casing_3_on",
+              "texture": "tel_starstone:spike_trap_casing_3_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "up": {
-              "texture": "starstone:spike_trap_casing_3_on",
+              "texture": "tel_starstone:spike_trap_casing_3_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "north": {
-              "texture": "starstone:spike_trap_casing_3_on",
+              "texture": "tel_starstone:spike_trap_casing_3_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "south": {
-              "texture": "starstone:spike_trap_casing_3_on",
+              "texture": "tel_starstone:spike_trap_casing_3_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "west": {
-              "texture": "starstone:spike_trap_face_side",
+              "texture": "tel_starstone:spike_trap_face_side",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "east": {
-              "texture": "starstone:spike_trap_back_on",
+              "texture": "tel_starstone:spike_trap_back_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             }
@@ -2422,41 +2422,41 @@
         }
       },
       {
-        "condition": "query.block_state('minecraft:facing_direction') == 'east' && query.block_state('starstone:setting') == 4 && query.block_state('starstone:powered') == false",
+        "condition": "query.block_state('minecraft:facing_direction') == 'east' && query.block_state('tel_starstone:setting') == 4 && query.block_state('tel_starstone:powered') == false",
         "components": {
           "minecraft:material_instances": {
             "*": {
-              "texture": "starstone:spike_trap_casing_4_off",
+              "texture": "tel_starstone:spike_trap_casing_4_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "down": {
-              "texture": "starstone:spike_trap_casing_4_off",
+              "texture": "tel_starstone:spike_trap_casing_4_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "up": {
-              "texture": "starstone:spike_trap_casing_4_off",
+              "texture": "tel_starstone:spike_trap_casing_4_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "north": {
-              "texture": "starstone:spike_trap_casing_4_off",
+              "texture": "tel_starstone:spike_trap_casing_4_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "south": {
-              "texture": "starstone:spike_trap_casing_4_off",
+              "texture": "tel_starstone:spike_trap_casing_4_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "west": {
-              "texture": "starstone:spike_trap_face_side",
+              "texture": "tel_starstone:spike_trap_face_side",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "east": {
-              "texture": "starstone:spike_trap_back_off",
+              "texture": "tel_starstone:spike_trap_back_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             }
@@ -2464,41 +2464,41 @@
         }
       },
       {
-        "condition": "query.block_state('minecraft:facing_direction') == 'east' && query.block_state('starstone:setting') == 4 && query.block_state('starstone:powered') == true",
+        "condition": "query.block_state('minecraft:facing_direction') == 'east' && query.block_state('tel_starstone:setting') == 4 && query.block_state('tel_starstone:powered') == true",
         "components": {
           "minecraft:material_instances": {
             "*": {
-              "texture": "starstone:spike_trap_casing_4_on",
+              "texture": "tel_starstone:spike_trap_casing_4_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "down": {
-              "texture": "starstone:spike_trap_casing_4_on",
+              "texture": "tel_starstone:spike_trap_casing_4_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "up": {
-              "texture": "starstone:spike_trap_casing_4_on",
+              "texture": "tel_starstone:spike_trap_casing_4_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "north": {
-              "texture": "starstone:spike_trap_casing_4_on",
+              "texture": "tel_starstone:spike_trap_casing_4_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "south": {
-              "texture": "starstone:spike_trap_casing_4_on",
+              "texture": "tel_starstone:spike_trap_casing_4_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "west": {
-              "texture": "starstone:spike_trap_face_side",
+              "texture": "tel_starstone:spike_trap_face_side",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "east": {
-              "texture": "starstone:spike_trap_back_on",
+              "texture": "tel_starstone:spike_trap_back_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             }
@@ -2506,41 +2506,41 @@
         }
       },
       {
-        "condition": "query.block_state('minecraft:facing_direction') == 'east' && query.block_state('starstone:setting') == 5 && query.block_state('starstone:powered') == false",
+        "condition": "query.block_state('minecraft:facing_direction') == 'east' && query.block_state('tel_starstone:setting') == 5 && query.block_state('tel_starstone:powered') == false",
         "components": {
           "minecraft:material_instances": {
             "*": {
-              "texture": "starstone:spike_trap_casing_5_off",
+              "texture": "tel_starstone:spike_trap_casing_5_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "down": {
-              "texture": "starstone:spike_trap_casing_5_off",
+              "texture": "tel_starstone:spike_trap_casing_5_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "up": {
-              "texture": "starstone:spike_trap_casing_5_off",
+              "texture": "tel_starstone:spike_trap_casing_5_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "north": {
-              "texture": "starstone:spike_trap_casing_5_off",
+              "texture": "tel_starstone:spike_trap_casing_5_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "south": {
-              "texture": "starstone:spike_trap_casing_5_off",
+              "texture": "tel_starstone:spike_trap_casing_5_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "west": {
-              "texture": "starstone:spike_trap_face_side",
+              "texture": "tel_starstone:spike_trap_face_side",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "east": {
-              "texture": "starstone:spike_trap_back_off",
+              "texture": "tel_starstone:spike_trap_back_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             }
@@ -2548,41 +2548,41 @@
         }
       },
       {
-        "condition": "query.block_state('minecraft:facing_direction') == 'east' && query.block_state('starstone:setting') == 5 && query.block_state('starstone:powered') == true",
+        "condition": "query.block_state('minecraft:facing_direction') == 'east' && query.block_state('tel_starstone:setting') == 5 && query.block_state('tel_starstone:powered') == true",
         "components": {
           "minecraft:material_instances": {
             "*": {
-              "texture": "starstone:spike_trap_casing_5_on",
+              "texture": "tel_starstone:spike_trap_casing_5_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "down": {
-              "texture": "starstone:spike_trap_casing_5_on",
+              "texture": "tel_starstone:spike_trap_casing_5_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "up": {
-              "texture": "starstone:spike_trap_casing_5_on",
+              "texture": "tel_starstone:spike_trap_casing_5_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "north": {
-              "texture": "starstone:spike_trap_casing_5_on",
+              "texture": "tel_starstone:spike_trap_casing_5_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "south": {
-              "texture": "starstone:spike_trap_casing_5_on",
+              "texture": "tel_starstone:spike_trap_casing_5_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "west": {
-              "texture": "starstone:spike_trap_face_side",
+              "texture": "tel_starstone:spike_trap_face_side",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "east": {
-              "texture": "starstone:spike_trap_back_on",
+              "texture": "tel_starstone:spike_trap_back_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             }
@@ -2590,41 +2590,41 @@
         }
       },
       {
-        "condition": "query.block_state('minecraft:facing_direction') == 'west' && query.block_state('starstone:setting') == 0 && query.block_state('starstone:powered') == false",
+        "condition": "query.block_state('minecraft:facing_direction') == 'west' && query.block_state('tel_starstone:setting') == 0 && query.block_state('tel_starstone:powered') == false",
         "components": {
           "minecraft:material_instances": {
             "*": {
-              "texture": "starstone:spike_trap_casing_0_off",
+              "texture": "tel_starstone:spike_trap_casing_0_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "down": {
-              "texture": "starstone:spike_trap_casing_0_off",
+              "texture": "tel_starstone:spike_trap_casing_0_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "up": {
-              "texture": "starstone:spike_trap_casing_0_off",
+              "texture": "tel_starstone:spike_trap_casing_0_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "north": {
-              "texture": "starstone:spike_trap_casing_0_off",
+              "texture": "tel_starstone:spike_trap_casing_0_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "south": {
-              "texture": "starstone:spike_trap_casing_0_off",
+              "texture": "tel_starstone:spike_trap_casing_0_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "east": {
-              "texture": "starstone:spike_trap_face_side",
+              "texture": "tel_starstone:spike_trap_face_side",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "west": {
-              "texture": "starstone:spike_trap_back_off",
+              "texture": "tel_starstone:spike_trap_back_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             }
@@ -2632,41 +2632,41 @@
         }
       },
       {
-        "condition": "query.block_state('minecraft:facing_direction') == 'west' && query.block_state('starstone:setting') == 0 && query.block_state('starstone:powered') == true",
+        "condition": "query.block_state('minecraft:facing_direction') == 'west' && query.block_state('tel_starstone:setting') == 0 && query.block_state('tel_starstone:powered') == true",
         "components": {
           "minecraft:material_instances": {
             "*": {
-              "texture": "starstone:spike_trap_casing_0_on",
+              "texture": "tel_starstone:spike_trap_casing_0_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "down": {
-              "texture": "starstone:spike_trap_casing_0_on",
+              "texture": "tel_starstone:spike_trap_casing_0_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "up": {
-              "texture": "starstone:spike_trap_casing_0_on",
+              "texture": "tel_starstone:spike_trap_casing_0_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "north": {
-              "texture": "starstone:spike_trap_casing_0_on",
+              "texture": "tel_starstone:spike_trap_casing_0_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "south": {
-              "texture": "starstone:spike_trap_casing_0_on",
+              "texture": "tel_starstone:spike_trap_casing_0_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "east": {
-              "texture": "starstone:spike_trap_face_side",
+              "texture": "tel_starstone:spike_trap_face_side",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "west": {
-              "texture": "starstone:spike_trap_back_on",
+              "texture": "tel_starstone:spike_trap_back_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             }
@@ -2674,41 +2674,41 @@
         }
       },
       {
-        "condition": "query.block_state('minecraft:facing_direction') == 'west' && query.block_state('starstone:setting') == 1 && query.block_state('starstone:powered') == false",
+        "condition": "query.block_state('minecraft:facing_direction') == 'west' && query.block_state('tel_starstone:setting') == 1 && query.block_state('tel_starstone:powered') == false",
         "components": {
           "minecraft:material_instances": {
             "*": {
-              "texture": "starstone:spike_trap_casing_1_off",
+              "texture": "tel_starstone:spike_trap_casing_1_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "down": {
-              "texture": "starstone:spike_trap_casing_1_off",
+              "texture": "tel_starstone:spike_trap_casing_1_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "up": {
-              "texture": "starstone:spike_trap_casing_1_off",
+              "texture": "tel_starstone:spike_trap_casing_1_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "north": {
-              "texture": "starstone:spike_trap_casing_1_off",
+              "texture": "tel_starstone:spike_trap_casing_1_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "south": {
-              "texture": "starstone:spike_trap_casing_1_off",
+              "texture": "tel_starstone:spike_trap_casing_1_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "east": {
-              "texture": "starstone:spike_trap_face_side",
+              "texture": "tel_starstone:spike_trap_face_side",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "west": {
-              "texture": "starstone:spike_trap_back_off",
+              "texture": "tel_starstone:spike_trap_back_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             }
@@ -2716,41 +2716,41 @@
         }
       },
       {
-        "condition": "query.block_state('minecraft:facing_direction') == 'west' && query.block_state('starstone:setting') == 1 && query.block_state('starstone:powered') == true",
+        "condition": "query.block_state('minecraft:facing_direction') == 'west' && query.block_state('tel_starstone:setting') == 1 && query.block_state('tel_starstone:powered') == true",
         "components": {
           "minecraft:material_instances": {
             "*": {
-              "texture": "starstone:spike_trap_casing_1_on",
+              "texture": "tel_starstone:spike_trap_casing_1_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "down": {
-              "texture": "starstone:spike_trap_casing_1_on",
+              "texture": "tel_starstone:spike_trap_casing_1_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "up": {
-              "texture": "starstone:spike_trap_casing_1_on",
+              "texture": "tel_starstone:spike_trap_casing_1_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "north": {
-              "texture": "starstone:spike_trap_casing_1_on",
+              "texture": "tel_starstone:spike_trap_casing_1_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "south": {
-              "texture": "starstone:spike_trap_casing_1_on",
+              "texture": "tel_starstone:spike_trap_casing_1_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "east": {
-              "texture": "starstone:spike_trap_face_side",
+              "texture": "tel_starstone:spike_trap_face_side",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "west": {
-              "texture": "starstone:spike_trap_back_on",
+              "texture": "tel_starstone:spike_trap_back_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             }
@@ -2758,41 +2758,41 @@
         }
       },
       {
-        "condition": "query.block_state('minecraft:facing_direction') == 'west' && query.block_state('starstone:setting') == 2 && query.block_state('starstone:powered') == false",
+        "condition": "query.block_state('minecraft:facing_direction') == 'west' && query.block_state('tel_starstone:setting') == 2 && query.block_state('tel_starstone:powered') == false",
         "components": {
           "minecraft:material_instances": {
             "*": {
-              "texture": "starstone:spike_trap_casing_2_off",
+              "texture": "tel_starstone:spike_trap_casing_2_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "down": {
-              "texture": "starstone:spike_trap_casing_2_off",
+              "texture": "tel_starstone:spike_trap_casing_2_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "up": {
-              "texture": "starstone:spike_trap_casing_2_off",
+              "texture": "tel_starstone:spike_trap_casing_2_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "north": {
-              "texture": "starstone:spike_trap_casing_2_off",
+              "texture": "tel_starstone:spike_trap_casing_2_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "south": {
-              "texture": "starstone:spike_trap_casing_2_off",
+              "texture": "tel_starstone:spike_trap_casing_2_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "east": {
-              "texture": "starstone:spike_trap_face_side",
+              "texture": "tel_starstone:spike_trap_face_side",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "west": {
-              "texture": "starstone:spike_trap_back_off",
+              "texture": "tel_starstone:spike_trap_back_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             }
@@ -2800,41 +2800,41 @@
         }
       },
       {
-        "condition": "query.block_state('minecraft:facing_direction') == 'west' && query.block_state('starstone:setting') == 2 && query.block_state('starstone:powered') == true",
+        "condition": "query.block_state('minecraft:facing_direction') == 'west' && query.block_state('tel_starstone:setting') == 2 && query.block_state('tel_starstone:powered') == true",
         "components": {
           "minecraft:material_instances": {
             "*": {
-              "texture": "starstone:spike_trap_casing_2_on",
+              "texture": "tel_starstone:spike_trap_casing_2_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "down": {
-              "texture": "starstone:spike_trap_casing_2_on",
+              "texture": "tel_starstone:spike_trap_casing_2_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "up": {
-              "texture": "starstone:spike_trap_casing_2_on",
+              "texture": "tel_starstone:spike_trap_casing_2_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "north": {
-              "texture": "starstone:spike_trap_casing_2_on",
+              "texture": "tel_starstone:spike_trap_casing_2_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "south": {
-              "texture": "starstone:spike_trap_casing_2_on",
+              "texture": "tel_starstone:spike_trap_casing_2_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "east": {
-              "texture": "starstone:spike_trap_face_side",
+              "texture": "tel_starstone:spike_trap_face_side",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "west": {
-              "texture": "starstone:spike_trap_back_on",
+              "texture": "tel_starstone:spike_trap_back_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             }
@@ -2842,41 +2842,41 @@
         }
       },
       {
-        "condition": "query.block_state('minecraft:facing_direction') == 'west' && query.block_state('starstone:setting') == 3 && query.block_state('starstone:powered') == false",
+        "condition": "query.block_state('minecraft:facing_direction') == 'west' && query.block_state('tel_starstone:setting') == 3 && query.block_state('tel_starstone:powered') == false",
         "components": {
           "minecraft:material_instances": {
             "*": {
-              "texture": "starstone:spike_trap_casing_3_off",
+              "texture": "tel_starstone:spike_trap_casing_3_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "down": {
-              "texture": "starstone:spike_trap_casing_3_off",
+              "texture": "tel_starstone:spike_trap_casing_3_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "up": {
-              "texture": "starstone:spike_trap_casing_3_off",
+              "texture": "tel_starstone:spike_trap_casing_3_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "north": {
-              "texture": "starstone:spike_trap_casing_3_off",
+              "texture": "tel_starstone:spike_trap_casing_3_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "south": {
-              "texture": "starstone:spike_trap_casing_3_off",
+              "texture": "tel_starstone:spike_trap_casing_3_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "east": {
-              "texture": "starstone:spike_trap_face_side",
+              "texture": "tel_starstone:spike_trap_face_side",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "west": {
-              "texture": "starstone:spike_trap_back_off",
+              "texture": "tel_starstone:spike_trap_back_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             }
@@ -2884,41 +2884,41 @@
         }
       },
       {
-        "condition": "query.block_state('minecraft:facing_direction') == 'west' && query.block_state('starstone:setting') == 3 && query.block_state('starstone:powered') == true",
+        "condition": "query.block_state('minecraft:facing_direction') == 'west' && query.block_state('tel_starstone:setting') == 3 && query.block_state('tel_starstone:powered') == true",
         "components": {
           "minecraft:material_instances": {
             "*": {
-              "texture": "starstone:spike_trap_casing_3_on",
+              "texture": "tel_starstone:spike_trap_casing_3_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "down": {
-              "texture": "starstone:spike_trap_casing_3_on",
+              "texture": "tel_starstone:spike_trap_casing_3_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "up": {
-              "texture": "starstone:spike_trap_casing_3_on",
+              "texture": "tel_starstone:spike_trap_casing_3_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "north": {
-              "texture": "starstone:spike_trap_casing_3_on",
+              "texture": "tel_starstone:spike_trap_casing_3_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "south": {
-              "texture": "starstone:spike_trap_casing_3_on",
+              "texture": "tel_starstone:spike_trap_casing_3_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "east": {
-              "texture": "starstone:spike_trap_face_side",
+              "texture": "tel_starstone:spike_trap_face_side",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "west": {
-              "texture": "starstone:spike_trap_back_on",
+              "texture": "tel_starstone:spike_trap_back_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             }
@@ -2926,41 +2926,41 @@
         }
       },
       {
-        "condition": "query.block_state('minecraft:facing_direction') == 'west' && query.block_state('starstone:setting') == 4 && query.block_state('starstone:powered') == false",
+        "condition": "query.block_state('minecraft:facing_direction') == 'west' && query.block_state('tel_starstone:setting') == 4 && query.block_state('tel_starstone:powered') == false",
         "components": {
           "minecraft:material_instances": {
             "*": {
-              "texture": "starstone:spike_trap_casing_4_off",
+              "texture": "tel_starstone:spike_trap_casing_4_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "down": {
-              "texture": "starstone:spike_trap_casing_4_off",
+              "texture": "tel_starstone:spike_trap_casing_4_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "up": {
-              "texture": "starstone:spike_trap_casing_4_off",
+              "texture": "tel_starstone:spike_trap_casing_4_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "north": {
-              "texture": "starstone:spike_trap_casing_4_off",
+              "texture": "tel_starstone:spike_trap_casing_4_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "south": {
-              "texture": "starstone:spike_trap_casing_4_off",
+              "texture": "tel_starstone:spike_trap_casing_4_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "east": {
-              "texture": "starstone:spike_trap_face_side",
+              "texture": "tel_starstone:spike_trap_face_side",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "west": {
-              "texture": "starstone:spike_trap_back_off",
+              "texture": "tel_starstone:spike_trap_back_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             }
@@ -2968,41 +2968,41 @@
         }
       },
       {
-        "condition": "query.block_state('minecraft:facing_direction') == 'west' && query.block_state('starstone:setting') == 4 && query.block_state('starstone:powered') == true",
+        "condition": "query.block_state('minecraft:facing_direction') == 'west' && query.block_state('tel_starstone:setting') == 4 && query.block_state('tel_starstone:powered') == true",
         "components": {
           "minecraft:material_instances": {
             "*": {
-              "texture": "starstone:spike_trap_casing_4_on",
+              "texture": "tel_starstone:spike_trap_casing_4_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "down": {
-              "texture": "starstone:spike_trap_casing_4_on",
+              "texture": "tel_starstone:spike_trap_casing_4_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "up": {
-              "texture": "starstone:spike_trap_casing_4_on",
+              "texture": "tel_starstone:spike_trap_casing_4_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "north": {
-              "texture": "starstone:spike_trap_casing_4_on",
+              "texture": "tel_starstone:spike_trap_casing_4_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "south": {
-              "texture": "starstone:spike_trap_casing_4_on",
+              "texture": "tel_starstone:spike_trap_casing_4_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "east": {
-              "texture": "starstone:spike_trap_face_side",
+              "texture": "tel_starstone:spike_trap_face_side",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "west": {
-              "texture": "starstone:spike_trap_back_on",
+              "texture": "tel_starstone:spike_trap_back_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             }
@@ -3010,41 +3010,41 @@
         }
       },
       {
-        "condition": "query.block_state('minecraft:facing_direction') == 'west' && query.block_state('starstone:setting') == 5 && query.block_state('starstone:powered') == false",
+        "condition": "query.block_state('minecraft:facing_direction') == 'west' && query.block_state('tel_starstone:setting') == 5 && query.block_state('tel_starstone:powered') == false",
         "components": {
           "minecraft:material_instances": {
             "*": {
-              "texture": "starstone:spike_trap_casing_5_off",
+              "texture": "tel_starstone:spike_trap_casing_5_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "down": {
-              "texture": "starstone:spike_trap_casing_5_off",
+              "texture": "tel_starstone:spike_trap_casing_5_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "up": {
-              "texture": "starstone:spike_trap_casing_5_off",
+              "texture": "tel_starstone:spike_trap_casing_5_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "north": {
-              "texture": "starstone:spike_trap_casing_5_off",
+              "texture": "tel_starstone:spike_trap_casing_5_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "south": {
-              "texture": "starstone:spike_trap_casing_5_off",
+              "texture": "tel_starstone:spike_trap_casing_5_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "east": {
-              "texture": "starstone:spike_trap_face_side",
+              "texture": "tel_starstone:spike_trap_face_side",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "west": {
-              "texture": "starstone:spike_trap_back_off",
+              "texture": "tel_starstone:spike_trap_back_off",
               "face_dimming": false,
               "ambient_occlusion": 0
             }
@@ -3052,41 +3052,41 @@
         }
       },
       {
-        "condition": "query.block_state('minecraft:facing_direction') == 'west' && query.block_state('starstone:setting') == 5 && query.block_state('starstone:powered') == true",
+        "condition": "query.block_state('minecraft:facing_direction') == 'west' && query.block_state('tel_starstone:setting') == 5 && query.block_state('tel_starstone:powered') == true",
         "components": {
           "minecraft:material_instances": {
             "*": {
-              "texture": "starstone:spike_trap_casing_5_on",
+              "texture": "tel_starstone:spike_trap_casing_5_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "down": {
-              "texture": "starstone:spike_trap_casing_5_on",
+              "texture": "tel_starstone:spike_trap_casing_5_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "up": {
-              "texture": "starstone:spike_trap_casing_5_on",
+              "texture": "tel_starstone:spike_trap_casing_5_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "north": {
-              "texture": "starstone:spike_trap_casing_5_on",
+              "texture": "tel_starstone:spike_trap_casing_5_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "south": {
-              "texture": "starstone:spike_trap_casing_5_on",
+              "texture": "tel_starstone:spike_trap_casing_5_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "east": {
-              "texture": "starstone:spike_trap_face_side",
+              "texture": "tel_starstone:spike_trap_face_side",
               "face_dimming": false,
               "ambient_occlusion": 0
             },
             "west": {
-              "texture": "starstone:spike_trap_back_on",
+              "texture": "tel_starstone:spike_trap_back_on",
               "face_dimming": false,
               "ambient_occlusion": 0
             }
@@ -3094,7 +3094,7 @@
         }
       },
       {
-        "condition": "query.block_state('starstone:powered') == true",
+        "condition": "query.block_state('tel_starstone:powered') == true",
         "components": {
           "minecraft:tick": {
             "interval_range": [
@@ -3104,8 +3104,8 @@
             "looping": true
           },
           "minecraft:light_emission": 1,
-          "starstone:spike_trap": {},
-          "starstone:spike_trap_armed": {}
+          "tel_starstone:spike_trap": {},
+          "tel_starstone:spike_trap_armed": {}
         }
       }
     ]

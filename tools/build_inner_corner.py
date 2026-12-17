@@ -4,9 +4,9 @@ One geometry holds a cable-sized center per face and an arm per face and tangent
 direction. The 54 face sets (any set with a perpendicular pair) live on two
 blocks, because a block's permutations are the product of its state sizes:
 
-* starstone:inner_corner - the 39 sets with at most 6 external arms;
+* tel_starstone:inner_corner - the 39 sets with at most 6 external arms;
   face_set_low/high (8 x 5) = 1 + the set's index, arms_low/high (8 x 8) = 6 arm bits;
-* starstone:inner_corner_trench - the 15 trench and tunnel sets (two opposite
+* tel_starstone:inner_corner_trench - the 15 trench and tunnel sets (two opposite
   faces), 8 external arms; face_set (16), arms_low/high (16 x 16).
 
 Face-set value 0, the default state, means no faces chosen yet (onPlace picks them).
@@ -115,12 +115,12 @@ for mask in range(1 << len(FACE_NAMES)):
     if any(perpendicular(a, b) for i, a in enumerate(faces) for b in faces[i+1:]):
         FACE_SETS.append(faces)
 LAYOUTS = {
-    'starstone:inner_corner': {'sets': [s for s in FACE_SETS if len(external(s)) <= 6],
+    'tel_starstone:inner_corner': {'sets': [s for s in FACE_SETS if len(external(s)) <= 6],
         'arm_bit': ARM_BIT, 'arm_shift': 3,
-        'face_states': [('starstone:face_set_low', 8), ('starstone:face_set_high', 5)]},
-    'starstone:inner_corner_trench': {'sets': [s for s in FACE_SETS if len(external(s)) > 6],
+        'face_states': [('tel_starstone:face_set_low', 8), ('tel_starstone:face_set_high', 5)]},
+    'tel_starstone:inner_corner_trench': {'sets': [s for s in FACE_SETS if len(external(s)) > 6],
         'arm_bit': TRENCH_ARM_BIT, 'arm_shift': 4,
-        'face_states': [('starstone:face_set', 16)]},
+        'face_states': [('tel_starstone:face_set', 16)]},
 }
 for layout in LAYOUTS.values():
     assert len(layout['sets']) + 1 <= math.prod(size for _, size in layout['face_states'])
@@ -144,7 +144,7 @@ def set_condition(layout, indices):
 
 def arm_bit(layout, bit):
     shift = layout['arm_shift']
-    state = 'starstone:arms_low' if bit < shift else 'starstone:arms_high'
+    state = 'tel_starstone:arms_low' if bit < shift else 'tel_starstone:arms_high'
     return any_of(state, [v for v in range(1 << shift) if v & (1 << (bit % shift))])
 
 def visibility(layout):
@@ -168,7 +168,7 @@ bones += [{'name': f'arm_{face}_{toward}', 'pivot': [0,0,0], 'cubes': [arm(face,
 
 write(RP/'models/blocks/starstone_inner_corner.geo.json',
       {'format_version':'1.21.0','minecraft:geometry':[assign_uvs({
-          'description':{'identifier':'geometry.starstone_inner_corner',
+          'description':{'identifier':'geometry.tel_starstone.inner_corner',
               'texture_width':16,'texture_height':16,'visible_bounds_width':2,
               'visible_bounds_height':2,'visible_bounds_offset':[0,.5,0]},
           'bones':bones})]})
@@ -177,15 +177,15 @@ if '--model-only' in sys.argv:
 
 def material(state):
     base = {'render_method':'alpha_test','face_dimming':False,'ambient_occlusion':0.0}
-    return {'*': {'texture': f'starstone:cable_arm_{state}', **base},
-            'hub': {'texture': f'starstone:cable_hub_{state}', **base}}
+    return {'*': {'texture': f'tel_starstone:cable_arm_{state}', **base},
+            'hub': {'texture': f'tel_starstone:cable_hub_{state}', **base}}
 
 def block(identifier):
     layout = LAYOUTS[identifier]
     states = {name: list(range(size)) for name, size in layout['face_states']}
-    states['starstone:arms_low'] = list(range(1 << layout['arm_shift']))
-    states['starstone:arms_high'] = list(range(1 << layout['arm_shift']))
-    states['starstone:powered'] = [False, True]
+    states['tel_starstone:arms_low'] = list(range(1 << layout['arm_shift']))
+    states['tel_starstone:arms_high'] = list(range(1 << layout['arm_shift']))
+    states['tel_starstone:powered'] = [False, True]
     return {'format_version':block_format.CURRENT_FORMAT,'minecraft:block':{
         'description':{'identifier':identifier,'menu_category':{'category':'none'},'states':states},
         'components':{'minecraft:flammable':False,
@@ -196,33 +196,33 @@ def block(identifier):
             'minecraft:neighbor_change':{'neighbor_directions':['all']},
             # Gives no support to vanilla attachments (bedrock-blocks support-collision-properties.md, `stair` shape, no traits).
             'minecraft:support':{'shape':'stair'},
-            'starstone:piston_support':{},'minecraft:light_dampening':0,
+            'tel_starstone:piston_support':{},'minecraft:light_dampening':0,
             'minecraft:selection_box':{'origin':[-8,0,-8],'size':[16,16,16]},
             'minecraft:collision_box':False,
             'minecraft:destructible_by_mining':block_format.mining(0,block_format.CURRENT_FORMAT),
-            'minecraft:loot':'loot_tables/blocks/inner_corner.json',
-            'minecraft:geometry':{'identifier':'geometry.starstone_inner_corner',
+            'minecraft:loot':'loot_tables/tel/starstone/blocks/inner_corner.json',
+            'minecraft:geometry':{'identifier':'geometry.tel_starstone.inner_corner',
                                   'bone_visibility':visibility(layout)},
             'minecraft:material_instances':material('off'),
-            'starstone:inner_corner':{},
+            'tel_starstone:inner_corner':{},
             'minecraft:movable':{'movement_type':'popped'},
             'minecraft:light_emission':0},
         'permutations':[
-            {'condition':"query.block_state('starstone:powered') == true",
+            {'condition':"query.block_state('tel_starstone:powered') == true",
              'components':{'minecraft:material_instances':material('on'),
                            'minecraft:light_emission':1}}]}}
 
-write(BP/'blocks/inner_corner.json', block('starstone:inner_corner'))
-write(BP/'blocks/inner_corner_trench.json', block('starstone:inner_corner_trench'))
+write(BP/'blocks/inner_corner.json', block('tel_starstone:inner_corner'))
+write(BP/'blocks/inner_corner_trench.json', block('tel_starstone:inner_corner_trench'))
 write(BP/'items/inner_corner_item.json',{'format_version':block_format.CURRENT_FORMAT,'minecraft:item':{
-    'description':{'identifier':'starstone:inner_corner_item','menu_category':{'category':'items','group':'starstone:itemGroup.name.network'}},
-    'components':{'minecraft:max_stack_size':64,'minecraft:icon':'starstone_inner_corner',
-        'minecraft:block_placer':{'block':'starstone:inner_corner'},
-        'minecraft:display_name':{'value':'item.starstone:inner_corner_item'}}}})
-write(BP/'loot_tables/blocks/inner_corner.json',{'format_version':'1.0.0','pools':[
-    {'name':'main','rolls':1,'entries':[{'type':'item','name':'starstone:inner_corner_item'}]}]})
+    'description':{'identifier':'tel_starstone:inner_corner_item','menu_category':{'category':'items','group':'tel_starstone:itemGroup.name.network'}},
+    'components':{'minecraft:max_stack_size':64,'minecraft:icon':'tel_starstone:inner_corner',
+        'minecraft:block_placer':{'block':'tel_starstone:inner_corner'},
+        'minecraft:display_name':{'value':'item.tel_starstone:inner_corner_item'}}}})
+write(BP/'loot_tables/tel/starstone/blocks/inner_corner.json',{'format_version':'1.0.0','pools':[
+    {'name':'main','rolls':1,'entries':[{'type':'item','name':'tel_starstone:inner_corner_item'}]}]})
 write(BP/'recipes/inner_corner.json',{'format_version':'1.20.10','minecraft:recipe_shaped':{
-    'description':{'identifier':'starstone:inner_corner_recipe'},'tags':['crafting_table'],
-    'unlock':[{'item':'starstone:cable_item'}],'pattern':['C ',' C'],
-    'key':{'C':{'item':'starstone:cable_item'}},
-    'result':{'item':'starstone:inner_corner_item','count':1}}})
+    'description':{'identifier':'tel_starstone:inner_corner_recipe'},'tags':['crafting_table'],
+    'unlock':[{'item':'tel_starstone:cable_item'}],'pattern':['C ',' C'],
+    'key':{'C':{'item':'tel_starstone:cable_item'}},
+    'result':{'item':'tel_starstone:inner_corner_item','count':1}}})

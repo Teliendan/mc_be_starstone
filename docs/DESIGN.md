@@ -51,7 +51,7 @@ A separate electrical network that takes over the wiring role of redstone, with 
 
 Electrical blocks: cable, bridge (two isolated lanes), conduit, conduit elbow, generator, lamp, redstone input and output,
 Force Field, Hologram Pedestal, Spike Trap, Flame Jet, plus the Inner Corner item. Survival materials: Ore, Dust,
-Compressed Dust, Crystal ([SURVIVAL.md](SURVIVAL.md)). `/give @s starstone:cable_item` gives a cable.
+Compressed Dust, Crystal ([SURVIVAL.md](SURVIVAL.md)). `/give @s tel_starstone:cable_item` gives a cable.
 
 - **Lighting**: ore always 3. Active cables, conduits, generators and adapters 1, inactive 0. A bridge emits 1 when either
   lane is powered (lane textures stay independent). Powered lamp 15. Block of Starstone 6.
@@ -60,14 +60,14 @@ Compressed Dust, Crystal ([SURVIVAL.md](SURVIVAL.md)). `/give @s starstone:cable
   its support cube, so a lamp on top of a block meets a cable on its side. The Inner Corner (crafted from two Cables)
   fills an empty inside-corner cell and joins both runs ([INNER-CORNER.md](INNER-CORNER.md)). [in game]
 - **Conduit**: placed like a piston: the native `minecraft:placement_direction` trait stores `minecraft:facing_direction`;
-  the axis is that direction's axis (`conduitAxisOf`). No `starstone:axis` state, no placement script. It conducts only
+  the axis is that direction's axis (`conduitAxisOf`). No `tel_starstone:axis` state, no placement script. It conducts only
   between its two opposite ends; a device mounted on an end, or any arm beside an end pointing into it, connects there;
   its sides never connect. A matching conduit or full generator supplies a back contact. Break and replace to change the
   axis. [in game]
   - Compatibility: 0.5.0 conduits (which had an axis state) load with the default facing.
 - **Conduit Elbow**: an L-shaped Conduit for corners (power under a floor rising into the floor's last tile and leaving
   forward into a Force Field; two Elbows make a Z). [in game]
-  - Ports on two perpendicular faces (`starstone:bend`, 12 values `<a>_<b>`). Otherwise a Conduit: kind `conduit`, one
+  - Ports on two perpendicular faces (`tel_starstone:bend`, 12 values `<a>_<b>`). Otherwise a Conduit: kind `conduit`, one
     main lane with two world ports (`conduitElbowDescriptor`), back contact for a device on either port face
     (`conduitPortFaces` in `constants.js`), sides never connect, moves with pistons, same material, light, drops.
   - No rotate tool (break and place again). Recipe: the Conduit's with top Dust and right Copper Ingot swapped; makes 2.
@@ -79,23 +79,23 @@ Compressed Dust, Crystal ([SURVIVAL.md](SURVIVAL.md)). `/give @s starstone:cable
     turns where the dots point (the client click point and the server ray can land in different zones at a shallow angle).
     Fallback (e.g. a touch tap off the screen centre): the click point recorded by `playerInteractWithBlock`, if it was on
     the block placed against in the same or previous tick (`beforeOnPlayerPlace` has no click point). Touch: untested.
-  - **Placement hint**: while a player holds the Elbow, every 2 ticks a line of 7 cyan dots (`starstone:elbow_hint`, 0.2 s,
+  - **Placement hint**: while a player holds the Elbow, every 2 ticks a line of 7 cyan dots (`tel_starstone:elbow_hint`, 0.2 s,
     `Player.spawnParticle`, seen only by that player) marks the edge it would turn to; none on dead centre or when the cell
     in front is not air or liquid. Vibrant Visuals emissive 64/255 at 80 % opacity (full emissive was far too bright).
-- **Generator**: starts enabled; interaction toggles it with a generated breaker clunk and hum (`starstone.generator.on`
+- **Generator**: starts enabled; interaction toggles it with a generated breaker clunk and hum (`tel_starstone.generator.on`
   rising / `.off` falling; `tools/make_generator_sounds.py`; owner picked one of three variants by ear). Redstone switching
   is silent. Any active source powers its whole connected component. It also wraps every outside edge of its cube like a
   lamp in its cell; two diagonal generators do not join (`outer-corner` suite).
   - **Redstone toggles it like a copper bulb**: native `redstone_consumer` (`propagates_power: true`) and
-    `onRedstoneUpdate`; each rising edge (0 to any power) flips `starstone:enabled`; holding or losing power does nothing.
-    The last seen power is the state `starstone:redstone_powered`, so it survives reloads and pistons. Placement adopts
+    `onRedstoneUpdate`; each rising edge (0 to any power) flips `tel_starstone:enabled`; holding or losing power does nothing.
+    The last seen power is the state `tel_starstone:redstone_powered`, so it survives reloads and pistons. Placement adopts
     the power it finds (`getRedstonePower()` in `onPlace`) instead of flipping; a piston push into power does not flip it.
     A redstone flip clears the generator's kill credit (redstone carries no player). [in game]
 - **Support and motion**: removing a support drops a surface device once and repairs the network. Generator, conduit and
   ore move with pistons; mounted devices pop when pushed or when a selected original support moves, even if a valid block
   replaces it. Explosions are reconciled in one deduplicated, yielded batch. [in game, before the 1.26.70 redesign]
   Partial-block support classification is untested ([SUPPORT-MOTION.md](SUPPORT-MOTION.md)).
-- **Diagnostics**: `/scriptevent starstone:diagnose` (counts, bounded work, retries, property bytes, panels, pedestals, the looked-at block), `diagnose chunk <x> <z> <y>` (chunk availability without reading a block),
+- **Diagnostics**: `/scriptevent tel_starstone:diagnose` (counts, bounded work, retries, property bytes, panels, pedestals, the looked-at block), `diagnose chunk <x> <z> <y>` (chunk availability without reading a block),
   `rebuild_nearby`. Normal play sends no chat and logs nothing; player-facing text is localized.
 
 ## Block of Starstone

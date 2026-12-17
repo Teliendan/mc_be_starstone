@@ -12,11 +12,11 @@ const dim = 'minecraft:overworld';
 // generator that is off.
 const V1_PROPERTIES = [
   [
-    "starstone:segments:minecraft%3Aoverworld|0|0:0:0",
+    "tel_starstone:segments:minecraft%3Aoverworld|0|0:0:0",
     "{\"v\":1,\"dimensionId\":\"minecraft:overworld\",\"cx\":0,\"cz\":0,\"segments\":[{\"key\":\"minecraft:overworld|0|0|0#main\",\"members\":[\"minecraft:overworld|0|0|0#main\",\"minecraft:overworld|1|0|0#main\",\"minecraft:overworld|2|0|0#main\"],\"sources\":[\"minecraft:overworld|0|0|0#main\"],\"activeSources\":[\"minecraft:overworld|0|0|0#main\"],\"consumers\":[],\"boundaries\":[{\"ref\":\"minecraft:overworld|0|0|0#main\",\"direction\":[-1,0,0],\"destination\":[-1,0],\"kind\":\"source\",\"mountFace\":null,\"facePair\":null},{\"ref\":\"minecraft:overworld|0|0|0#main\",\"direction\":[0,0,-1],\"destination\":[0,-1],\"kind\":\"source\",\"mountFace\":null,\"facePair\":null},{\"ref\":\"minecraft:overworld|1|0|0#main\",\"direction\":[0,-1,-1],\"destination\":[0,-1],\"kind\":\"cable\",\"mountFace\":\"up\",\"facePair\":null},{\"ref\":\"minecraft:overworld|1|0|0#main\",\"direction\":[0,0,-1],\"destination\":[0,-1],\"kind\":\"cable\",\"mountFace\":\"up\",\"facePair\":null},{\"ref\":\"minecraft:overworld|2|0|0#main\",\"direction\":[0,-1,-1],\"destination\":[0,-1],\"kind\":\"cable\",\"mountFace\":\"up\",\"facePair\":null},{\"ref\":\"minecraft:overworld|2|0|0#main\",\"direction\":[0,0,-1],\"destination\":[0,-1],\"kind\":\"cable\",\"mountFace\":\"up\",\"facePair\":null}]},{\"key\":\"minecraft:overworld|15|0|8#main\",\"members\":[\"minecraft:overworld|15|0|8#main\"],\"sources\":[\"minecraft:overworld|15|0|8#main\"],\"activeSources\":[],\"consumers\":[],\"boundaries\":[{\"ref\":\"minecraft:overworld|15|0|8#main\",\"direction\":[1,0,0],\"destination\":[1,0],\"kind\":\"source\",\"mountFace\":null,\"facePair\":null}]}]}"
   ],
   [
-    "starstone:segments:minecraft%3Aoverworld|0|0:head",
+    "tel_starstone:segments:minecraft%3Aoverworld|0|0:head",
     "{\"v\":1,\"bank\":0,\"pages\":1,\"length\":1452,\"checksum\":\"ad98f135\"}"
   ]
 ];
@@ -49,7 +49,7 @@ const active = snapshot => snapshot.segments.flatMap(s => s.activeSources).sort(
 
 
 const OVERLAY = `${CHUNK_SOURCES_PREFIX}minecraft%3Aoverworld|0|0`;
-const topology = storage => [...storage.data].filter(([key]) => key.startsWith('starstone:segments:'));
+const topology = storage => [...storage.data].filter(([key]) => key.startsWith('tel_starstone:segments:'));
 
 // A toggle writes under 300 bytes, only the overlay; a fresh index (restart) sees the same view.
 {

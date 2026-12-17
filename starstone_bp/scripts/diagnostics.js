@@ -2,7 +2,7 @@
 //
 // Bounded diagnostics for the Starstone runtime.
 //
-// Two /scriptevent starstone:* commands, all handled in the after event so the
+// Two /scriptevent tel_starstone:* commands, all handled in the after event so the
 // world stays writable for dynamic properties and player messages:
 //
 //   diagnose        count cached networks/nodes/rebuild jobs and describe the
@@ -120,7 +120,7 @@ export function diagnoseCable(player) {
         return;
     }
     const face = block.permutation.getState("minecraft:block_face");
-    const mask = block.permutation.getState("starstone:connections");
+    const mask = block.permutation.getState("tel_starstone:connections");
     if (!isValidFace(face) || !Number.isInteger(mask) || mask < 0 || mask > 15) {
         player.sendMessage(message("cable.invalid"));
         return;
@@ -160,8 +160,8 @@ export function registerDiagnostics() {
     system.afterEvents.scriptEventReceive.subscribe(
         (event) => {
             if (
-                event.id !== "starstone:diagnose" &&
-                event.id !== "starstone:rebuild_nearby"
+                event.id !== "tel_starstone:diagnose" &&
+                event.id !== "tel_starstone:rebuild_nearby"
             ) {
                 return;
             }
@@ -171,10 +171,10 @@ export function registerDiagnostics() {
             }
             try {
                 switch (event.id) {
-                    case "starstone:diagnose":
+                    case "tel_starstone:diagnose":
                         diagnose(player, event.message);
                         break;
-                    case "starstone:rebuild_nearby":
+                    case "tel_starstone:rebuild_nearby":
                         startRebuildNearby(player);
                         break;
                 }
@@ -182,7 +182,7 @@ export function registerDiagnostics() {
                 console.warn(`${TAG} Could not handle ${event.id}: ${err.message}`);
             }
         },
-        { namespaces: ["starstone"] }
+        { namespaces: ["tel_starstone"] }
     );
 }
 

@@ -57,9 +57,9 @@ generators are listed in `tools/generators.json`; `.\mods regen starstone` prove
 
 ## Cables and edge joins
 
-- `geometry.starstone_cable`: a permanent `center` bone and four optional `arm_n/e/s/w` bones (bits 1, 2, 4, 8 of
-  `starstone:connections`). Arms reach 0.14 model units past the cell edge so adjoining arms meet without a seam, also around
-  the outside edge of a support cube. Materials `starstone:cable_off` / `starstone:cable_on`. The four arms of an ordinary
+- `geometry.tel_starstone.cable`: a permanent `center` bone and four optional `arm_n/e/s/w` bones (bits 1, 2, 4, 8 of
+  `tel_starstone:connections`). Arms reach 0.14 model units past the cell edge so adjoining arms meet without a seam, also around
+  the outside edge of a support cube. Materials `tel_starstone:cable_off` / `tel_starstone:cable_on`. The four arms of an ordinary
   cable form one joined lane; a four-arm intersection is not an isolated crossing.
 - An arm whose neighbour cell (direct or around an outside edge) is in an unloaded chunk keeps its drawn state on a refresh
   (`unloadedArms.test.mjs`); inner corners follow the same rule (`pendingCatchUp.test.mjs`).
@@ -67,13 +67,13 @@ generators are listed in `tools/generators.json`; `.\mods regen starstone` prove
 
 ## Flat devices and full cubes
 
-- Lamp: `geometry.starstone_surface_device`, a thin panel and contacts; a consumer that also carries power between its four
+- Lamp: `geometry.tel_starstone.surface_device`, a thin panel and contacts; a consumer that also carries power between its four
   surface ports.
-- `geometry.starstone_bridge`: narrow north-south and east-west lanes to opposite cell edges, electrically isolated, mapped to
-  on/off cable materials by `starstone:powered_ns` / `powered_ew`. Bones: `lane_ns` (two 6-long arms), `hub` (the 4x4 dot,
+- `geometry.tel_starstone.bridge`: narrow north-south and east-west lanes to opposite cell edges, electrically isolated, mapped to
+  on/off cable materials by `tel_starstone:powered_ns` / `powered_ew`. Bones: `lane_ns` (two 6-long arms), `hub` (the 4x4 dot,
   window `xhub`), `lane_ew` (two 4-long arms, window `arm4`), `body` (two 2x4 port housings, windows `port*`).
-- `geometry.starstone_adapter`: a grounded centre box with independently masked blue Starstone arms and red redstone arms;
+- `geometry.tel_starstone.adapter`: a grounded centre box with independently masked blue Starstone arms and red redstone arms;
   unused arms disappear; a blue arm also shows toward an outside edge that wraps to a conductor. Masks must refresh when
   touching blocks change ([ADAPTER-API.md](ADAPTER-API.md)).
-- Generator: `starstone:generator_off` while disabled, `starstone:generator` while enabled. Conduit: dark
+- Generator: `tel_starstone:generator_off` while disabled, `tel_starstone:generator` while enabled. Conduit: dark
   `conduit_end_off` / `conduit_side_off` unpowered, bright `conduit_end` / `conduit_side` powered. Light: [DESIGN.md](DESIGN.md).

@@ -6,187 +6,187 @@
   ],
   "coverage": [
     {
-      "featureId": "starstone:network",
+      "featureId": "tel_starstone:network",
       "pattern": "starstone_bp/scripts/blockKeys.js"
     },
     {
-      "featureId": "starstone:network",
+      "featureId": "tel_starstone:network",
       "pattern": "starstone_bp/scripts/cableComponent.js"
     },
     {
-      "featureId": "starstone:network",
+      "featureId": "tel_starstone:network",
       "pattern": "starstone_bp/scripts/cableTopology.js"
     },
     {
-      "featureId": "starstone:network",
+      "featureId": "tel_starstone:network",
       "pattern": "starstone_bp/scripts/chunkController.js"
     },
     {
-      "featureId": "starstone:network",
+      "featureId": "tel_starstone:network",
       "pattern": "starstone_bp/scripts/chunkIndex.js"
     },
     {
-      "featureId": "starstone:conduit_elbow",
+      "featureId": "tel_starstone:conduit_elbow",
       "pattern": "starstone_bp/scripts/conduitElbow.js"
     },
     {
-      "featureId": "starstone:network",
+      "featureId": "tel_starstone:network",
       "pattern": "starstone_bp/scripts/constants.js"
     },
     {
-      "featureId": "starstone:network",
+      "featureId": "tel_starstone:network",
       "pattern": "starstone_bp/scripts/cornerTopology.js"
     },
     {
-      "featureId": "starstone:spike_trap",
+      "featureId": "tel_starstone:spike_trap",
       "pattern": "starstone_bp/scripts/damageStep.js"
     },
     {
-      "featureId": "starstone:network",
+      "featureId": "tel_starstone:network",
       "pattern": "starstone_bp/scripts/diagnostics.js"
     },
     {
-      "featureId": "starstone:network",
+      "featureId": "tel_starstone:network",
       "pattern": "starstone_bp/scripts/electricalBlocks.js"
     },
     {
-      "featureId": "starstone:network",
+      "featureId": "tel_starstone:network",
       "pattern": "starstone_bp/scripts/electricalBreak.js"
     },
     {
-      "featureId": "starstone:network",
+      "featureId": "tel_starstone:network",
       "pattern": "starstone_bp/scripts/generatorComponent.js"
     },
     {
-      "featureId": "starstone:network",
+      "featureId": "tel_starstone:network",
       "pattern": "starstone_bp/scripts/harvestGate.js"
     },
     {
-      "featureId": "starstone:network",
+      "featureId": "tel_starstone:network",
       "pattern": "starstone_bp/scripts/harvestWear.js"
     },
     {
-      "featureId": "starstone:hologram_pedestal",
+      "featureId": "tel_starstone:hologram_pedestal",
       "pattern": "starstone_bp/scripts/hologramPedestal.js"
     },
     {
-      "featureId": "starstone:network",
+      "featureId": "tel_starstone:network",
       "pattern": "starstone_bp/scripts/innerCorner.js"
     },
     {
-      "featureId": "starstone:network",
+      "featureId": "tel_starstone:network",
       "pattern": "starstone_bp/scripts/jobs.js"
     },
     {
-      "featureId": "starstone:spike_trap",
+      "featureId": "tel_starstone:spike_trap",
       "pattern": "starstone_bp/scripts/killCredit.js"
     },
     {
-      "featureId": "starstone:network",
+      "featureId": "tel_starstone:network",
       "pattern": "starstone_bp/scripts/main.js"
     },
     {
-      "featureId": "starstone:network",
+      "featureId": "tel_starstone:network",
       "pattern": "starstone_bp/scripts/message_helper.js"
     },
     {
-      "featureId": "starstone:network",
+      "featureId": "tel_starstone:network",
       "pattern": "starstone_bp/scripts/messages.js"
     },
     {
-      "featureId": "starstone:network",
+      "featureId": "tel_starstone:network",
       "pattern": "starstone_bp/scripts/mutationController.js"
     },
     {
-      "featureId": "starstone:neon_letters",
+      "featureId": "tel_starstone:neon_letters",
       "pattern": "starstone_bp/scripts/neonLetters.js"
     },
     {
-      "featureId": "starstone:network",
+      "featureId": "tel_starstone:network",
       "pattern": "starstone_bp/scripts/networkController.js"
     },
     {
-      "featureId": "starstone:network",
+      "featureId": "tel_starstone:network",
       "pattern": "starstone_bp/scripts/networkEvents.js"
     },
     {
-      "featureId": "starstone:network",
+      "featureId": "tel_starstone:network",
       "pattern": "starstone_bp/scripts/networkGraph.js"
     },
     {
-      "featureId": "starstone:network",
+      "featureId": "tel_starstone:network",
       "pattern": "starstone_bp/scripts/networkPower.js"
     },
     {
-      "featureId": "starstone:network",
+      "featureId": "tel_starstone:network",
       "pattern": "starstone_bp/scripts/networkRuntime.js"
     },
     {
-      "featureId": "starstone:network",
+      "featureId": "tel_starstone:network",
       "pattern": "starstone_bp/scripts/networkWalks.js"
     },
     {
-      "featureId": "starstone:network",
+      "featureId": "tel_starstone:network",
       "pattern": "starstone_bp/scripts/oreExperience.js"
     },
     {
-      "featureId": "starstone:hardlight_panel",
+      "featureId": "tel_starstone:hardlight_panel",
       "pattern": "starstone_bp/scripts/panelComponent.js"
     },
     {
-      "featureId": "starstone:network",
+      "featureId": "tel_starstone:network",
       "pattern": "starstone_bp/scripts/persistence.js"
     },
     {
-      "featureId": "starstone:network",
+      "featureId": "tel_starstone:network",
       "pattern": "starstone_bp/scripts/pistonController.js"
     },
     {
-      "featureId": "starstone:network",
+      "featureId": "tel_starstone:network",
       "pattern": "starstone_bp/scripts/pistonRepair.js"
     },
     {
-      "featureId": "starstone:network",
+      "featureId": "tel_starstone:network",
       "pattern": "starstone_bp/scripts/portDirections.js"
     },
     {
-      "featureId": "starstone:network",
+      "featureId": "tel_starstone:network",
       "pattern": "starstone_bp/scripts/powerPropagation.js"
     },
     {
-      "featureId": "starstone:network",
+      "featureId": "tel_starstone:network",
       "pattern": "starstone_bp/scripts/redstoneAdapters.js"
     },
     {
-      "featureId": "starstone:network",
+      "featureId": "tel_starstone:network",
       "pattern": "starstone_bp/scripts/repair.js"
     },
     {
-      "featureId": "starstone:network",
+      "featureId": "tel_starstone:network",
       "pattern": "starstone_bp/scripts/segmentGraph.js"
     },
     {
-      "featureId": "starstone:network",
+      "featureId": "tel_starstone:network",
       "pattern": "starstone_bp/scripts/slicing.js"
     },
     {
-      "featureId": "starstone:network",
+      "featureId": "tel_starstone:network",
       "pattern": "starstone_bp/scripts/support.js"
     },
     {
-      "featureId": "starstone:network",
+      "featureId": "tel_starstone:network",
       "pattern": "starstone_bp/scripts/supportPolicy.js"
     },
     {
-      "featureId": "starstone:network",
+      "featureId": "tel_starstone:network",
       "pattern": "starstone_bp/scripts/support_neighbor.js"
     },
     {
-      "featureId": "starstone:network",
+      "featureId": "tel_starstone:network",
       "pattern": "starstone_bp/scripts/surfaceFrame.js"
     },
     {
-      "featureId": "starstone:spike_trap",
+      "featureId": "tel_starstone:spike_trap",
       "pattern": "starstone_bp/scripts/timedDevices.js"
     }
   ],
@@ -194,97 +194,97 @@
   "locale": "en_US",
   "name": "Starstone",
   "nativeForms": {
-    "starstone:cable": "Placed conduit",
-    "starstone:inner_corner": "Placed inner corner",
-    "starstone:inner_corner_trench": "Placed inner corner in a trench",
-    "starstone:neon_a": "Neon Letter A",
-    "starstone:neon_a_dyed": "Dyed Neon Letter A",
-    "starstone:neon_b": "Neon Letter B",
-    "starstone:neon_b_dyed": "Dyed Neon Letter B",
-    "starstone:neon_c": "Neon Letter C",
-    "starstone:neon_c_dyed": "Dyed Neon Letter C",
-    "starstone:neon_d": "Neon Letter D",
-    "starstone:neon_d_dyed": "Dyed Neon Letter D",
-    "starstone:neon_e": "Neon Letter E",
-    "starstone:neon_e_dyed": "Dyed Neon Letter E",
-    "starstone:neon_f": "Neon Letter F",
-    "starstone:neon_f_dyed": "Dyed Neon Letter F",
-    "starstone:neon_g": "Neon Letter G",
-    "starstone:neon_g_dyed": "Dyed Neon Letter G",
-    "starstone:neon_h": "Neon Letter H",
-    "starstone:neon_h_dyed": "Dyed Neon Letter H",
-    "starstone:neon_i": "Neon Letter I",
-    "starstone:neon_i_dyed": "Dyed Neon Letter I",
-    "starstone:neon_j": "Neon Letter J",
-    "starstone:neon_j_dyed": "Dyed Neon Letter J",
-    "starstone:neon_k": "Neon Letter K",
-    "starstone:neon_k_dyed": "Dyed Neon Letter K",
-    "starstone:neon_l": "Neon Letter L",
-    "starstone:neon_l_dyed": "Dyed Neon Letter L",
-    "starstone:neon_m": "Neon Letter M",
-    "starstone:neon_m_dyed": "Dyed Neon Letter M",
-    "starstone:neon_n": "Neon Letter N",
-    "starstone:neon_n_dyed": "Dyed Neon Letter N",
-    "starstone:neon_o": "Neon Letter O",
-    "starstone:neon_o_dyed": "Dyed Neon Letter O",
-    "starstone:neon_p": "Neon Letter P",
-    "starstone:neon_p_dyed": "Dyed Neon Letter P",
-    "starstone:neon_q": "Neon Letter Q",
-    "starstone:neon_q_dyed": "Dyed Neon Letter Q",
-    "starstone:neon_r": "Neon Letter R",
-    "starstone:neon_r_dyed": "Dyed Neon Letter R",
-    "starstone:neon_s": "Neon Letter S",
-    "starstone:neon_s_dyed": "Dyed Neon Letter S",
-    "starstone:neon_t": "Neon Letter T",
-    "starstone:neon_t_dyed": "Dyed Neon Letter T",
-    "starstone:neon_u": "Neon Letter U",
-    "starstone:neon_u_dyed": "Dyed Neon Letter U",
-    "starstone:neon_v": "Neon Letter V",
-    "starstone:neon_v_dyed": "Dyed Neon Letter V",
-    "starstone:neon_w": "Neon Letter W",
-    "starstone:neon_w_dyed": "Dyed Neon Letter W",
-    "starstone:neon_x": "Neon Letter X",
-    "starstone:neon_x_dyed": "Dyed Neon Letter X",
-    "starstone:neon_y": "Neon Letter Y",
-    "starstone:neon_y_dyed": "Dyed Neon Letter Y",
-    "starstone:neon_z": "Neon Letter Z",
-    "starstone:neon_z_dyed": "Dyed Neon Letter Z",
-    "starstone:neon_0": "Neon Digit 0",
-    "starstone:neon_0_dyed": "Dyed Neon Digit 0",
-    "starstone:neon_1": "Neon Digit 1",
-    "starstone:neon_1_dyed": "Dyed Neon Digit 1",
-    "starstone:neon_2": "Neon Digit 2",
-    "starstone:neon_2_dyed": "Dyed Neon Digit 2",
-    "starstone:neon_3": "Neon Digit 3",
-    "starstone:neon_3_dyed": "Dyed Neon Digit 3",
-    "starstone:neon_4": "Neon Digit 4",
-    "starstone:neon_4_dyed": "Dyed Neon Digit 4",
-    "starstone:neon_5": "Neon Digit 5",
-    "starstone:neon_5_dyed": "Dyed Neon Digit 5",
-    "starstone:neon_6": "Neon Digit 6",
-    "starstone:neon_6_dyed": "Dyed Neon Digit 6",
-    "starstone:neon_7": "Neon Digit 7",
-    "starstone:neon_7_dyed": "Dyed Neon Digit 7",
-    "starstone:neon_8": "Neon Digit 8",
-    "starstone:neon_8_dyed": "Dyed Neon Digit 8",
-    "starstone:neon_9": "Neon Digit 9",
-    "starstone:neon_9_dyed": "Dyed Neon Digit 9",
-    "starstone:neon_colon": "Neon Symbol Colon",
-    "starstone:neon_colon_dyed": "Dyed Neon Symbol Colon",
-    "starstone:neon_exclamation": "Neon Symbol Exclamation Mark",
-    "starstone:neon_exclamation_dyed": "Dyed Neon Symbol Exclamation Mark",
-    "starstone:neon_question": "Neon Symbol Question Mark",
-    "starstone:neon_question_dyed": "Dyed Neon Symbol Question Mark",
-    "starstone:neon_plus": "Neon Symbol Plus",
-    "starstone:neon_plus_dyed": "Dyed Neon Symbol Plus",
-    "starstone:neon_hyphen": "Neon Symbol Hyphen",
-    "starstone:neon_hyphen_dyed": "Dyed Neon Symbol Hyphen",
-    "starstone:neon_period": "Neon Symbol Period",
-    "starstone:neon_period_dyed": "Dyed Neon Symbol Period",
-    "starstone:neon_apostrophe": "Neon Symbol Apostrophe",
-    "starstone:neon_apostrophe_dyed": "Dyed Neon Symbol Apostrophe",
-    "starstone:neon_at": "Neon Symbol At Sign",
-    "starstone:neon_at_dyed": "Dyed Neon Symbol At Sign"
+    "tel_starstone:cable": "Placed conduit",
+    "tel_starstone:inner_corner": "Placed inner corner",
+    "tel_starstone:inner_corner_trench": "Placed inner corner in a trench",
+    "tel_starstone:neon_a": "Neon Letter A",
+    "tel_starstone:neon_a_dyed": "Dyed Neon Letter A",
+    "tel_starstone:neon_b": "Neon Letter B",
+    "tel_starstone:neon_b_dyed": "Dyed Neon Letter B",
+    "tel_starstone:neon_c": "Neon Letter C",
+    "tel_starstone:neon_c_dyed": "Dyed Neon Letter C",
+    "tel_starstone:neon_d": "Neon Letter D",
+    "tel_starstone:neon_d_dyed": "Dyed Neon Letter D",
+    "tel_starstone:neon_e": "Neon Letter E",
+    "tel_starstone:neon_e_dyed": "Dyed Neon Letter E",
+    "tel_starstone:neon_f": "Neon Letter F",
+    "tel_starstone:neon_f_dyed": "Dyed Neon Letter F",
+    "tel_starstone:neon_g": "Neon Letter G",
+    "tel_starstone:neon_g_dyed": "Dyed Neon Letter G",
+    "tel_starstone:neon_h": "Neon Letter H",
+    "tel_starstone:neon_h_dyed": "Dyed Neon Letter H",
+    "tel_starstone:neon_i": "Neon Letter I",
+    "tel_starstone:neon_i_dyed": "Dyed Neon Letter I",
+    "tel_starstone:neon_j": "Neon Letter J",
+    "tel_starstone:neon_j_dyed": "Dyed Neon Letter J",
+    "tel_starstone:neon_k": "Neon Letter K",
+    "tel_starstone:neon_k_dyed": "Dyed Neon Letter K",
+    "tel_starstone:neon_l": "Neon Letter L",
+    "tel_starstone:neon_l_dyed": "Dyed Neon Letter L",
+    "tel_starstone:neon_m": "Neon Letter M",
+    "tel_starstone:neon_m_dyed": "Dyed Neon Letter M",
+    "tel_starstone:neon_n": "Neon Letter N",
+    "tel_starstone:neon_n_dyed": "Dyed Neon Letter N",
+    "tel_starstone:neon_o": "Neon Letter O",
+    "tel_starstone:neon_o_dyed": "Dyed Neon Letter O",
+    "tel_starstone:neon_p": "Neon Letter P",
+    "tel_starstone:neon_p_dyed": "Dyed Neon Letter P",
+    "tel_starstone:neon_q": "Neon Letter Q",
+    "tel_starstone:neon_q_dyed": "Dyed Neon Letter Q",
+    "tel_starstone:neon_r": "Neon Letter R",
+    "tel_starstone:neon_r_dyed": "Dyed Neon Letter R",
+    "tel_starstone:neon_s": "Neon Letter S",
+    "tel_starstone:neon_s_dyed": "Dyed Neon Letter S",
+    "tel_starstone:neon_t": "Neon Letter T",
+    "tel_starstone:neon_t_dyed": "Dyed Neon Letter T",
+    "tel_starstone:neon_u": "Neon Letter U",
+    "tel_starstone:neon_u_dyed": "Dyed Neon Letter U",
+    "tel_starstone:neon_v": "Neon Letter V",
+    "tel_starstone:neon_v_dyed": "Dyed Neon Letter V",
+    "tel_starstone:neon_w": "Neon Letter W",
+    "tel_starstone:neon_w_dyed": "Dyed Neon Letter W",
+    "tel_starstone:neon_x": "Neon Letter X",
+    "tel_starstone:neon_x_dyed": "Dyed Neon Letter X",
+    "tel_starstone:neon_y": "Neon Letter Y",
+    "tel_starstone:neon_y_dyed": "Dyed Neon Letter Y",
+    "tel_starstone:neon_z": "Neon Letter Z",
+    "tel_starstone:neon_z_dyed": "Dyed Neon Letter Z",
+    "tel_starstone:neon_0": "Neon Digit 0",
+    "tel_starstone:neon_0_dyed": "Dyed Neon Digit 0",
+    "tel_starstone:neon_1": "Neon Digit 1",
+    "tel_starstone:neon_1_dyed": "Dyed Neon Digit 1",
+    "tel_starstone:neon_2": "Neon Digit 2",
+    "tel_starstone:neon_2_dyed": "Dyed Neon Digit 2",
+    "tel_starstone:neon_3": "Neon Digit 3",
+    "tel_starstone:neon_3_dyed": "Dyed Neon Digit 3",
+    "tel_starstone:neon_4": "Neon Digit 4",
+    "tel_starstone:neon_4_dyed": "Dyed Neon Digit 4",
+    "tel_starstone:neon_5": "Neon Digit 5",
+    "tel_starstone:neon_5_dyed": "Dyed Neon Digit 5",
+    "tel_starstone:neon_6": "Neon Digit 6",
+    "tel_starstone:neon_6_dyed": "Dyed Neon Digit 6",
+    "tel_starstone:neon_7": "Neon Digit 7",
+    "tel_starstone:neon_7_dyed": "Dyed Neon Digit 7",
+    "tel_starstone:neon_8": "Neon Digit 8",
+    "tel_starstone:neon_8_dyed": "Dyed Neon Digit 8",
+    "tel_starstone:neon_9": "Neon Digit 9",
+    "tel_starstone:neon_9_dyed": "Dyed Neon Digit 9",
+    "tel_starstone:neon_colon": "Neon Symbol Colon",
+    "tel_starstone:neon_colon_dyed": "Dyed Neon Symbol Colon",
+    "tel_starstone:neon_exclamation": "Neon Symbol Exclamation Mark",
+    "tel_starstone:neon_exclamation_dyed": "Dyed Neon Symbol Exclamation Mark",
+    "tel_starstone:neon_question": "Neon Symbol Question Mark",
+    "tel_starstone:neon_question_dyed": "Dyed Neon Symbol Question Mark",
+    "tel_starstone:neon_plus": "Neon Symbol Plus",
+    "tel_starstone:neon_plus_dyed": "Dyed Neon Symbol Plus",
+    "tel_starstone:neon_hyphen": "Neon Symbol Hyphen",
+    "tel_starstone:neon_hyphen_dyed": "Dyed Neon Symbol Hyphen",
+    "tel_starstone:neon_period": "Neon Symbol Period",
+    "tel_starstone:neon_period_dyed": "Dyed Neon Symbol Period",
+    "tel_starstone:neon_apostrophe": "Neon Symbol Apostrophe",
+    "tel_starstone:neon_apostrophe_dyed": "Dyed Neon Symbol Apostrophe",
+    "tel_starstone:neon_at": "Neon Symbol At Sign",
+    "tel_starstone:neon_at_dyed": "Dyed Neon Symbol At Sign"
   },
   "resourcePacks": [
     "starstone_rp"
@@ -292,152 +292,152 @@
   "ruleValues": [
     {
       "file": "starstone_bp/feature_rules/ore_underground.json",
-      "id": "starstone:ore/min-y",
+      "id": "tel_starstone:ore/min-y",
       "label": "Lower ore search height",
       "pointer": "/minecraft:feature_rules/distribution/y/extent/0",
       "unit": "Y coordinate"
     },
     {
       "file": "starstone_bp/feature_rules/ore_underground.json",
-      "id": "starstone:ore/max-y",
+      "id": "tel_starstone:ore/max-y",
       "label": "Upper ore search height",
       "pointer": "/minecraft:feature_rules/distribution/y/extent/1",
       "unit": "Y coordinate"
     },
     {
       "file": "starstone_bp/feature_rules/ore_deep.json",
-      "id": "starstone:ore/deep-y",
+      "id": "tel_starstone:ore/deep-y",
       "label": "Deeper ore band",
       "pointer": "/minecraft:feature_rules/distribution/y/extent/1",
       "unit": "Y coordinate"
     },
     {
       "file": "starstone_bp/blocks/lamp.json",
-      "id": "starstone:lamp/powered-light",
+      "id": "tel_starstone:lamp/powered-light",
       "label": "Powered light level",
       "pointer": "/minecraft:block/permutations/6/components/minecraft:light_emission",
       "unit": "light levels",
-      "featureId": "starstone:lamp"
+      "featureId": "tel_starstone:lamp"
     },
     {
       "file": "starstone_bp/blocks/starstone_block.json",
-      "id": "starstone:starstone_block/light",
+      "id": "tel_starstone:starstone_block/light",
       "label": "Light level",
       "pointer": "/minecraft:block/components/minecraft:light_emission",
       "unit": "light levels"
     },
     {
       "file": "starstone_bp/scripts/timedDevices.js",
-      "id": "starstone:spike_trap/damage",
+      "id": "tel_starstone:spike_trap/damage",
       "constant": "SPIKE_DAMAGE",
       "label": "Damage per trap and strike",
       "unit": "damage",
-      "featureId": "starstone:spike_trap"
+      "featureId": "tel_starstone:spike_trap"
     },
     {
       "file": "starstone_bp/scripts/timedDevices.js",
-      "id": "starstone:spike_trap/quick",
+      "id": "tel_starstone:spike_trap/quick",
       "constant": "PERIODS",
       "member": "/0",
       "scale": 0.05,
       "label": "Quick: time between strikes",
       "unit": "seconds",
-      "featureId": "starstone:spike_trap"
+      "featureId": "tel_starstone:spike_trap"
     },
     {
       "file": "starstone_bp/scripts/timedDevices.js",
-      "id": "starstone:spike_trap/normal",
+      "id": "tel_starstone:spike_trap/normal",
       "constant": "PERIODS",
       "member": "/1",
       "scale": 0.05,
       "label": "Normal: time between strikes",
       "unit": "seconds",
-      "featureId": "starstone:spike_trap"
+      "featureId": "tel_starstone:spike_trap"
     },
     {
       "file": "starstone_bp/scripts/timedDevices.js",
-      "id": "starstone:spike_trap/slow",
+      "id": "tel_starstone:spike_trap/slow",
       "constant": "PERIODS",
       "member": "/2",
       "scale": 0.05,
       "label": "Slow: time between strikes",
       "unit": "seconds",
-      "featureId": "starstone:spike_trap"
+      "featureId": "tel_starstone:spike_trap"
     },
     {
       "file": "starstone_bp/scripts/timedDevices.js",
-      "id": "starstone:flame_jet/damage",
+      "id": "tel_starstone:flame_jet/damage",
       "constant": "FLAME_DAMAGE",
       "label": "Damage per jet and burst",
       "unit": "damage",
-      "featureId": "starstone:flame_jet"
+      "featureId": "tel_starstone:flame_jet"
     },
     {
       "file": "starstone_bp/scripts/timedDevices.js",
-      "id": "starstone:flame_jet/fire",
+      "id": "tel_starstone:flame_jet/fire",
       "constant": "FLAME_FIRE_SECONDS",
       "label": "Burn time per burst",
       "unit": "seconds",
-      "featureId": "starstone:flame_jet"
+      "featureId": "tel_starstone:flame_jet"
     },
     {
       "file": "starstone_bp/scripts/timedDevices.js",
-      "id": "starstone:flame_jet/reach",
+      "id": "tel_starstone:flame_jet/reach",
       "constant": "FLAME_REACH",
       "label": "Flame length",
       "unit": "blocks",
-      "featureId": "starstone:flame_jet"
+      "featureId": "tel_starstone:flame_jet"
     },
     {
       "file": "starstone_bp/scripts/timedDevices.js",
-      "id": "starstone:flame_jet/quick",
+      "id": "tel_starstone:flame_jet/quick",
       "constant": "PERIODS",
       "member": "/0",
       "scale": 0.05,
       "label": "Quick: time between bursts",
       "unit": "seconds",
-      "featureId": "starstone:flame_jet"
+      "featureId": "tel_starstone:flame_jet"
     },
     {
       "file": "starstone_bp/scripts/timedDevices.js",
-      "id": "starstone:flame_jet/normal",
+      "id": "tel_starstone:flame_jet/normal",
       "constant": "PERIODS",
       "member": "/1",
       "scale": 0.05,
       "label": "Normal: time between bursts",
       "unit": "seconds",
-      "featureId": "starstone:flame_jet"
+      "featureId": "tel_starstone:flame_jet"
     },
     {
       "file": "starstone_bp/scripts/timedDevices.js",
-      "id": "starstone:flame_jet/slow",
+      "id": "tel_starstone:flame_jet/slow",
       "constant": "PERIODS",
       "member": "/2",
       "scale": 0.05,
       "label": "Slow: time between bursts",
       "unit": "seconds",
-      "featureId": "starstone:flame_jet"
+      "featureId": "tel_starstone:flame_jet"
     },
     {
       "file": "starstone_bp/blocks/hardlight_panel.json",
-      "id": "starstone:hardlight_panel/powered-light",
+      "id": "tel_starstone:hardlight_panel/powered-light",
       "label": "Powered light level",
       "pointer": "/minecraft:block/permutations/0/components/minecraft:light_emission",
       "unit": "light levels",
-      "featureId": "starstone:hardlight_panel"
+      "featureId": "tel_starstone:hardlight_panel"
     },
     {
       "file": "starstone_bp/blocks/hologram_pedestal.json",
-      "id": "starstone:hologram_pedestal/powered-light",
+      "id": "tel_starstone:hologram_pedestal/powered-light",
       "label": "Powered light level",
       "pointer": "/minecraft:block/permutations/0/components/minecraft:light_emission",
       "unit": "light levels",
-      "featureId": "starstone:hologram_pedestal"
+      "featureId": "tel_starstone:hologram_pedestal"
     },
     {
-      "featureId": "starstone:neon_letters",
+      "featureId": "tel_starstone:neon_letters",
       "file": "starstone_letters_bp/blocks/neon/a.json",
-      "id": "starstone:neon_letters/powered-light",
+      "id": "tel_starstone:neon_letters/powered-light",
       "label": "Powered light level",
       "pointer": "/minecraft:block/permutations/13/components/minecraft:light_emission",
       "unit": "light levels"
@@ -446,12 +446,12 @@
   "schemaVersion": 2,
   "displayNameExceptions": [
     {
-      "featureId": "starstone:neon_letters",
+      "featureId": "tel_starstone:neon_letters",
       "inGameName": "Neon Letter A",
       "reason": "One page for all 44 neon letter, digit and symbol blocks; each block is named after its character."
     }
   ],
   "inventoryItems": {
-    "starstone:neon_letters": "starstone:neon_a"
+    "tel_starstone:neon_letters": "tel_starstone:neon_a"
   }
 }

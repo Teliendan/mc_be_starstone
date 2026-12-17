@@ -17,7 +17,7 @@ for (const registry of [terrain,items]) for (const entry of Object.values(regist
 const evaluate = (expression, states) => Function(`return (${expression.replace(/query.block_state\('([^']+)'\)/g,(_,key) => JSON.stringify(states[key]))});`)();
 for (const name of fs.readdirSync(`${bp}/blocks`)) {
     const block = read(`${bp}/blocks/${name}`)['minecraft:block'];
-    if (block.components['starstone:piston_support']) {
+    if (block.components['tel_starstone:piston_support']) {
         assert.equal(block.components['minecraft:tick'],undefined,`${name}: no scheduled support polling`);
         // Mounted devices hear their support through the engine's neighbour change (26.70); the pedestal stands on
         // its block below only, every other mount may face any side.
@@ -25,7 +25,7 @@ for (const name of fs.readdirSync(`${bp}/blocks`)) {
             {neighbor_directions:name==='hologram_pedestal.json'?['down']:['all']},`${name}: neighbour directions`);
     } else assert.equal(block.components['minecraft:neighbor_change'],undefined,`${name}: no listener without the support component`);
     if (['generator.json','conduit.json','conduit_elbow.json'].includes(name))
-        assert.equal(block.components['starstone:piston_support'],undefined,`${name}: a push/pull cube has no support component`);
+        assert.equal(block.components['tel_starstone:piston_support'],undefined,`${name}: a push/pull cube has no support component`);
     for (const [state,definition] of Object.entries(block.description.states || {})) {
         const values = Array.isArray(definition) ? definition : definition?.values;
         if (Array.isArray(values)) assert.ok(values.length<=16,`${name}: ${state} exceeds Bedrock's 16 values per state`);
@@ -49,25 +49,25 @@ for (const name of fs.readdirSync(`${bp}/blocks`)) {
 }
 const cable = read(`${bp}/blocks/cable.json`)['minecraft:block'];
 for (const powered of [false,true]) for (let mask=0;mask<16;mask++) {
-    const states = { 'minecraft:block_face':'up', 'starstone:powered':powered, 'starstone:connections':mask };
+    const states = { 'minecraft:block_face':'up', 'tel_starstone:powered':powered, 'tel_starstone:connections':mask };
     let material = cable.components['minecraft:material_instances'];
     for (const p of cable.permutations) if (evaluate(p.condition,states) && p.components['minecraft:material_instances']) material = p.components['minecraft:material_instances'];
-    assert.equal(material['*'].texture,powered ? 'starstone:cable_arm_on':'starstone:cable_arm_off');
+    assert.equal(material['*'].texture,powered ? 'tel_starstone:cable_arm_on':'tel_starstone:cable_arm_off');
     const bones = cable.components['minecraft:geometry'].bone_visibility;
     for (const [index,arm] of ['n','e','s','w'].entries()) assert.equal(Boolean(evaluate(bones[`arm_${arm}`],states)),Boolean(mask & (1<<index)));
 }
-const uv = geometries.get('geometry.starstone_conduit').bones[0].cubes[0].uv;
+const uv = geometries.get('geometry.tel_starstone.conduit').bones[0].cubes[0].uv;
 for (const [face,definition] of Object.entries(uv)) assert.equal(definition.material_instance,face);
 const item = read(`${bp}/items/cable_item.json`)['minecraft:item'];
 assert.equal(typeof item.components['minecraft:display_name'].value,'string');
 assert.ok(items[item.components['minecraft:icon']]);
-assert.equal(items.starstone_inner_corner.textures,'textures/items/starstone_inner_corner');
+assert.equal(items['tel_starstone:inner_corner'].textures,'textures/tel/starstone/items/inner_corner');
 // Thin devices are held as flat item sprites, not floating block models: each has
 // a same-ID native block-item replacement, or a separate placer item (cable, corner).
 for (const id of ['bridge','lamp','redstone_input','redstone_output']) {
     const replacement = read(`${bp}/items/${id}.json`)['minecraft:item'];
-    assert.equal(replacement.description.identifier,`starstone:${id}`);
-    assert.deepEqual(replacement.components['minecraft:block_placer'],{block:`starstone:${id}`,replace_block_item:true},`${id} item replaces its block item`);
+    assert.equal(replacement.description.identifier,`tel_starstone:${id}`);
+    assert.deepEqual(replacement.components['minecraft:block_placer'],{block:`tel_starstone:${id}`,replace_block_item:true},`${id} item replaces its block item`);
     assert.ok(items[replacement.components['minecraft:icon']],`${id} item icon is registered`);
 }
 const manifest = read(`${bp}/manifest.json`);
@@ -78,11 +78,11 @@ for (const pack of [bp,rp]) {
     assert.equal(icon.readUInt32BE(16),256);
     assert.equal(icon.readUInt32BE(20),256);
 }
-for (const [on,off] of [['starstone_generator.png','starstone_generator_off.png'],
-    ['starstone_conduit_end.png','starstone_conduit_end_off.png'],
-    ['starstone_conduit_side.png','starstone_conduit_side_off.png']]) {
-    const onBytes=fs.readFileSync(`${rp}/textures/blocks/${on}`);
-    const offBytes=fs.readFileSync(`${rp}/textures/blocks/${off}`);
+for (const [on,off] of [['generator.png','generator_off.png'],
+    ['conduit_end.png','conduit_end_off.png'],
+    ['conduit_side.png','conduit_side_off.png']]) {
+    const onBytes=fs.readFileSync(`${rp}/textures/tel/starstone/blocks/${on}`);
+    const offBytes=fs.readFileSync(`${rp}/textures/tel/starstone/blocks/${off}`);
     assert.equal(offBytes.readUInt32BE(16),16);
     assert.equal(offBytes.readUInt32BE(20),16);
     assert.equal(onBytes.equals(offBytes),false,`${off} must be visibly distinct from powered texture`);
@@ -92,19 +92,19 @@ console.log('pack contracts: assets, geometry bindings, all cable masks/power vi
 // Cutout lamp textures must retain alpha support in both power states.
 const lamp = read(`${bp}/blocks/lamp.json`)['minecraft:block'];
 for (const powered of [false,true]) {
-    const states = { 'minecraft:block_face':'up', 'starstone:powered':powered };
+    const states = { 'minecraft:block_face':'up', 'tel_starstone:powered':powered };
     let components = { ...lamp.components };
     for (const p of lamp.permutations) if (evaluate(p.condition,states)) components = { ...components,...p.components };
     assert.equal(components['minecraft:material_instances']['*'].render_method,'alpha_test');
-    assert.equal(components['minecraft:material_instances']['*'].texture,powered ? 'starstone:lamp_on':'starstone:lamp_off');
+    assert.equal(components['minecraft:material_instances']['*'].texture,powered ? 'tel_starstone:lamp_on':'tel_starstone:lamp_off');
 }
 const generator = read(`${bp}/blocks/generator.json`)['minecraft:block'];
 for (const enabled of [false, true]) {
-    const states = { 'starstone:enabled':enabled };
+    const states = { 'tel_starstone:enabled':enabled };
     let components = { ...generator.components };
     for (const p of generator.permutations) if (evaluate(p.condition,states)) components = { ...components,...p.components };
     assert.equal(components['minecraft:material_instances']['*'].texture,
-        enabled ? 'starstone:generator' : 'starstone:generator_off');
+        enabled ? 'tel_starstone:generator' : 'tel_starstone:generator_off');
     assert.equal(components['minecraft:light_emission'],enabled ? 1 : 0);
 }
 // Vent lines run along the device's axis on every casing face (owner 2026-11-30). A full block shows each face's
@@ -120,12 +120,12 @@ const resolved = (block, states) => {
 const conduit = read(`${bp}/blocks/conduit.json`)['minecraft:block'];
 for (const ends of [['east','west'],['up','down'],['north','south']]) for (const facing of ends) {
     for (const powered of [false,true]) {
-        const components = resolved(conduit, { 'minecraft:facing_direction':facing, 'starstone:powered':powered });
+        const components = resolved(conduit, { 'minecraft:facing_direction':facing, 'tel_starstone:powered':powered });
         const mats = components['minecraft:material_instances'];
         const off = powered ? '' : '_off';
         for (const face of Object.keys(uv)) assert.equal((mats[face] || mats['*']).texture,
-            ends.includes(face) ? `starstone:conduit_end${off}`
-                : `starstone:conduit_side${ventVertical(face, AXIS[facing]) ? '_v' : ''}${off}`, `conduit ${facing} ${face}`);
+            ends.includes(face) ? `tel_starstone:conduit_end${off}`
+                : `tel_starstone:conduit_side${ventVertical(face, AXIS[facing]) ? '_v' : ''}${off}`, `conduit ${facing} ${face}`);
         assert.equal(components['minecraft:light_emission'],powered ? 1 : 0);
     }
 }
@@ -133,13 +133,13 @@ for (const ends of [['east','west'],['up','down'],['north','south']]) for (const
 for (const id of ['spike_trap','flame_jet']) {
     const trap = read(`${bp}/blocks/${id}.json`)['minecraft:block'];
     for (const facing of Object.keys(AXIS)) for (const setting of [0,5]) for (const powered of [false,true]) {
-        const mats = resolved(trap, { 'minecraft:facing_direction':facing, 'starstone:setting':setting,
-            'starstone:powered':powered })['minecraft:material_instances'];
+        const mats = resolved(trap, { 'minecraft:facing_direction':facing, 'tel_starstone:setting':setting,
+            'tel_starstone:powered':powered })['minecraft:material_instances'];
         const s = powered ? 'on' : 'off';
-        assert.match(mats[OPPOSITE[facing]].texture, new RegExp(`^starstone:${id}_face`), `${id} ${facing}: working face`);
-        assert.equal(mats[facing].texture, `starstone:${id}_back_${s}`, `${id} ${facing}: back`);
+        assert.match(mats[OPPOSITE[facing]].texture, new RegExp(`^tel_starstone:${id}_face`), `${id} ${facing}: working face`);
+        assert.equal(mats[facing].texture, `tel_starstone:${id}_back_${s}`, `${id} ${facing}: back`);
         for (const face of Object.keys(AXIS)) if (AXIS[face] !== AXIS[facing]) assert.equal(mats[face].texture,
-            `starstone:${id}_casing_${setting}${ventVertical(face, AXIS[facing]) ? '_v' : ''}_${s}`, `${id} ${facing} ${face}`);
+            `tel_starstone:${id}_casing_${setting}${ventVertical(face, AXIS[facing]) ? '_v' : ''}_${s}`, `${id} ${facing} ${face}`);
     }
 }
 // Creative inventory: the ore sits with the vanilla ores (Nature tab, Ores group; owner 2026-11-17).
@@ -153,11 +153,11 @@ assert.deepEqual(read(`${bp}/blocks/ore.json`)['minecraft:block'].description.me
     const groupOf = new Map();
     for (const g of catalog[0].groups) for (const id of g.items) groupOf.set(id, g.group_identifier.name);
     assert.deepEqual(catalog[0].groups.map(g => g.group_identifier.name),
-        ['network', 'devices', 'materials'].map(n => `starstone:itemGroup.name.${n}`));
+        ['network', 'devices', 'materials'].map(n => `tel_starstone:itemGroup.name.${n}`));
     const defs = [];
     for (const kind of ['items', 'blocks']) for (const file of fs.readdirSync(`${bp}/${kind}`)) {
         const def = read(`${bp}/${kind}/${file}`)[kind === 'items' ? 'minecraft:item' : 'minecraft:block'].description;
-        if (def.menu_category.category !== 'none' && def.identifier !== 'starstone:ore') defs.push(def);
+        if (def.menu_category.category !== 'none' && def.identifier !== 'tel_starstone:ore') defs.push(def);
     }
     for (const def of defs) assert.deepEqual(def.menu_category, { category: 'items', group: groupOf.get(def.identifier) },
         `${def.identifier}: listed in the catalog and in its group`);

@@ -101,22 +101,22 @@ for (const kind of ['blue','red']) for (const [arm,axis,edge] of [['n',2,-8.14],
 }
 
 const bridge = readJson(bp, 'blocks', 'bridge.json')['minecraft:block'];
-assert.deepEqual(bridge.description.states['starstone:powered_ns'], [false, true]);
-assert.deepEqual(bridge.description.states['starstone:powered_ew'], [false, true]);
+assert.deepEqual(bridge.description.states['tel_starstone:powered_ns'], [false, true]);
+assert.deepEqual(bridge.description.states['tel_starstone:powered_ew'], [false, true]);
 for (const materials of [bridge.components, ...bridge.permutations.map((entry) => entry.components)]
   .map((components) => components['minecraft:material_instances']).filter(Boolean)) {
-  assert.equal(materials.body.texture, 'starstone:bridge');
+  assert.equal(materials.body.texture, 'tel_starstone:bridge');
   assert.ok(materials.lane_ns && materials.lane_ew, 'every bridge state preserves both lane materials');
 }
 for (const [ns, ew, nsTexture, ewTexture] of [
-  [false, false, 'starstone:cable_arm_off', 'starstone:cable_arm_off'],
-  [true, false, 'starstone:cable_arm_on', 'starstone:cable_arm_off'],
-  [false, true, 'starstone:cable_arm_off', 'starstone:cable_arm_on'],
-  [true, true, 'starstone:cable_arm_on', 'starstone:cable_arm_on'],
+  [false, false, 'tel_starstone:cable_arm_off', 'tel_starstone:cable_arm_off'],
+  [true, false, 'tel_starstone:cable_arm_on', 'tel_starstone:cable_arm_off'],
+  [false, true, 'tel_starstone:cable_arm_off', 'tel_starstone:cable_arm_on'],
+  [true, true, 'tel_starstone:cable_arm_on', 'tel_starstone:cable_arm_on'],
 ]) {
   const permutation = bridge.permutations.find((entry) =>
-    entry.condition.includes(`'starstone:powered_ns') == ${ns}`)
-    && entry.condition.includes(`'starstone:powered_ew') == ${ew}`));
+    entry.condition.includes(`'tel_starstone:powered_ns') == ${ns}`)
+    && entry.condition.includes(`'tel_starstone:powered_ew') == ${ew}`));
   assert.ok(permutation, `bridge has a material state for ns=${ns}, ew=${ew}`);
   const materials = permutation.components['minecraft:material_instances'];
   assert.equal(materials.lane_ns.texture, nsTexture);
@@ -124,11 +124,11 @@ for (const [ns, ew, nsTexture, ewTexture] of [
 }
 
 const terrain = readJson(rp, 'textures', 'terrain_texture.json').texture_data;
-assert.equal(terrain['starstone:bridge'].textures, 'textures/blocks/starstone_bridge');
-assert.equal(fs.existsSync(path.join(rp, 'textures', 'blocks', 'starstone_bridge.png')), true);
+assert.equal(terrain['tel_starstone:bridge'].textures, 'textures/tel/starstone/blocks/bridge');
+assert.equal(fs.existsSync(path.join(rp, 'textures/tel/starstone/blocks/bridge.png')), true);
 for (const id of ['redstone_input', 'redstone_output']) {
-  assert.equal(typeof terrain[`starstone:${id}`]?.textures, 'string');
-  assert.equal(fs.existsSync(path.join(rp, 'textures', 'blocks', `starstone_${id}.png`)), true);
+  assert.equal(typeof terrain[`tel_starstone:${id}`]?.textures, 'string');
+  assert.equal(fs.existsSync(path.join(rp, 'textures/tel/starstone/blocks', `${id}.png`)), true);
 }
 
 for (const file of ['bridge.json', 'redstone_input.json', 'redstone_output.json']) {
@@ -141,7 +141,7 @@ for (const file of ['bridge.json', 'redstone_input.json', 'redstone_output.json'
 
 for (const file of ['redstone_input.json', 'redstone_output.json']) {
   const block = readJson(bp, 'blocks', file)['minecraft:block'];
-  assert.deepEqual(block.description.states['starstone:powered'], [false, true], `${file} preserves its powered state`);
+  assert.deepEqual(block.description.states['tel_starstone:powered'], [false, true], `${file} preserves its powered state`);
   assert.equal(block.components['minecraft:selection_box'].size[1], 3, `${file} selection matches adapter height`);
   const [collision] = block.components['minecraft:collision_box'];
   assert.equal(collision.max[1] - collision.min[1], 3, `${file} collision matches adapter height`);

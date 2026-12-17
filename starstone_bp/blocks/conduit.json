@@ -2,10 +2,10 @@
     "format_version": "1.26.70",
     "minecraft:block": {
         "description": {
-            "identifier": "starstone:conduit",
+            "identifier": "tel_starstone:conduit",
             "menu_category": {
                 "category": "items",
-                "group": "starstone:itemGroup.name.network"
+                "group": "tel_starstone:itemGroup.name.network"
             },
             "traits": {
                 "minecraft:placement_direction": {
@@ -15,7 +15,7 @@
                 }
             },
             "states": {
-                "starstone:powered": [
+                "tel_starstone:powered": [
                     false,
                     true
                 ]
@@ -42,18 +42,18 @@
                     }
                 ]
             },
-            "starstone:conduit": {},
+            "tel_starstone:conduit": {},
             "minecraft:map_color": "#4c3e5c",
             "minecraft:destructible_by_mining": {
                 "base_time_to_destroy": 5
             },
-            "minecraft:loot": "loot_tables/blocks/conduit.json",
+            "minecraft:loot": "loot_tables/tel/starstone/blocks/conduit.json",
             "minecraft:geometry": {
-                "identifier": "geometry.starstone_conduit"
+                "identifier": "geometry.tel_starstone.conduit"
             },
             "minecraft:material_instances": {
                 "*": {
-                    "texture": "starstone:conduit_side_off",
+                    "texture": "tel_starstone:conduit_side_off",
                     "face_dimming": false,
                     "ambient_occlusion": 0
                 }
@@ -65,41 +65,41 @@
         },
         "permutations": [
             {
-                "condition": "(query.block_state('minecraft:facing_direction') == 'east' || query.block_state('minecraft:facing_direction') == 'west') && query.block_state('starstone:powered') == false",
+                "condition": "(query.block_state('minecraft:facing_direction') == 'east' || query.block_state('minecraft:facing_direction') == 'west') && query.block_state('tel_starstone:powered') == false",
                 "components": {
                     "minecraft:material_instances": {
                         "*": {
-                            "texture": "starstone:conduit_side_off",
+                            "texture": "tel_starstone:conduit_side_off",
                             "face_dimming": false,
                             "ambient_occlusion": 0
                         },
                         "down": {
-                            "texture": "starstone:conduit_side_off",
+                            "texture": "tel_starstone:conduit_side_off",
                             "face_dimming": false,
                             "ambient_occlusion": 0
                         },
                         "up": {
-                            "texture": "starstone:conduit_side_off",
+                            "texture": "tel_starstone:conduit_side_off",
                             "face_dimming": false,
                             "ambient_occlusion": 0
                         },
                         "north": {
-                            "texture": "starstone:conduit_side_off",
+                            "texture": "tel_starstone:conduit_side_off",
                             "face_dimming": false,
                             "ambient_occlusion": 0
                         },
                         "south": {
-                            "texture": "starstone:conduit_side_off",
+                            "texture": "tel_starstone:conduit_side_off",
                             "face_dimming": false,
                             "ambient_occlusion": 0
                         },
                         "west": {
-                            "texture": "starstone:conduit_end_off",
+                            "texture": "tel_starstone:conduit_end_off",
                             "face_dimming": false,
                             "ambient_occlusion": 0
                         },
                         "east": {
-                            "texture": "starstone:conduit_end_off",
+                            "texture": "tel_starstone:conduit_end_off",
                             "face_dimming": false,
                             "ambient_occlusion": 0
                         }
@@ -108,41 +108,41 @@
                 }
             },
             {
-                "condition": "(query.block_state('minecraft:facing_direction') == 'east' || query.block_state('minecraft:facing_direction') == 'west') && query.block_state('starstone:powered') == true",
+                "condition": "(query.block_state('minecraft:facing_direction') == 'east' || query.block_state('minecraft:facing_direction') == 'west') && query.block_state('tel_starstone:powered') == true",
                 "components": {
                     "minecraft:material_instances": {
                         "*": {
-                            "texture": "starstone:conduit_side",
+                            "texture": "tel_starstone:conduit_side",
                             "face_dimming": false,
                             "ambient_occlusion": 0
                         },
                         "down": {
-                            "texture": "starstone:conduit_side",
+                            "texture": "tel_starstone:conduit_side",
                             "face_dimming": false,
                             "ambient_occlusion": 0
                         },
                         "up": {
-                            "texture": "starstone:conduit_side",
+                            "texture": "tel_starstone:conduit_side",
                             "face_dimming": false,
                             "ambient_occlusion": 0
                         },
                         "north": {
-                            "texture": "starstone:conduit_side",
+                            "texture": "tel_starstone:conduit_side",
                             "face_dimming": false,
                             "ambient_occlusion": 0
                         },
                         "south": {
-                            "texture": "starstone:conduit_side",
+                            "texture": "tel_starstone:conduit_side",
                             "face_dimming": false,
                             "ambient_occlusion": 0
                         },
                         "west": {
-                            "texture": "starstone:conduit_end",
+                            "texture": "tel_starstone:conduit_end",
                             "face_dimming": false,
                             "ambient_occlusion": 0
                         },
                         "east": {
-                            "texture": "starstone:conduit_end",
+                            "texture": "tel_starstone:conduit_end",
                             "face_dimming": false,
                             "ambient_occlusion": 0
                         }
@@ -151,41 +151,41 @@
                 }
             },
             {
-                "condition": "(query.block_state('minecraft:facing_direction') == 'up' || query.block_state('minecraft:facing_direction') == 'down') && query.block_state('starstone:powered') == false",
+                "condition": "(query.block_state('minecraft:facing_direction') == 'up' || query.block_state('minecraft:facing_direction') == 'down') && query.block_state('tel_starstone:powered') == false",
                 "components": {
                     "minecraft:material_instances": {
                         "*": {
-                            "texture": "starstone:conduit_side_off",
+                            "texture": "tel_starstone:conduit_side_off",
                             "face_dimming": false,
                             "ambient_occlusion": 0
                         },
                         "down": {
-                            "texture": "starstone:conduit_end_off",
+                            "texture": "tel_starstone:conduit_end_off",
                             "face_dimming": false,
                             "ambient_occlusion": 0
                         },
                         "up": {
-                            "texture": "starstone:conduit_end_off",
+                            "texture": "tel_starstone:conduit_end_off",
                             "face_dimming": false,
                             "ambient_occlusion": 0
                         },
                         "north": {
-                            "texture": "starstone:conduit_side_v_off",
+                            "texture": "tel_starstone:conduit_side_v_off",
                             "face_dimming": false,
                             "ambient_occlusion": 0
                         },
                         "south": {
-                            "texture": "starstone:conduit_side_v_off",
+                            "texture": "tel_starstone:conduit_side_v_off",
                             "face_dimming": false,
                             "ambient_occlusion": 0
                         },
                         "west": {
-                            "texture": "starstone:conduit_side_v_off",
+                            "texture": "tel_starstone:conduit_side_v_off",
                             "face_dimming": false,
                             "ambient_occlusion": 0
                         },
                         "east": {
-                            "texture": "starstone:conduit_side_v_off",
+                            "texture": "tel_starstone:conduit_side_v_off",
                             "face_dimming": false,
                             "ambient_occlusion": 0
                         }
@@ -194,41 +194,41 @@
                 }
             },
             {
-                "condition": "(query.block_state('minecraft:facing_direction') == 'up' || query.block_state('minecraft:facing_direction') == 'down') && query.block_state('starstone:powered') == true",
+                "condition": "(query.block_state('minecraft:facing_direction') == 'up' || query.block_state('minecraft:facing_direction') == 'down') && query.block_state('tel_starstone:powered') == true",
                 "components": {
                     "minecraft:material_instances": {
                         "*": {
-                            "texture": "starstone:conduit_side",
+                            "texture": "tel_starstone:conduit_side",
                             "face_dimming": false,
                             "ambient_occlusion": 0
                         },
                         "down": {
-                            "texture": "starstone:conduit_end",
+                            "texture": "tel_starstone:conduit_end",
                             "face_dimming": false,
                             "ambient_occlusion": 0
                         },
                         "up": {
-                            "texture": "starstone:conduit_end",
+                            "texture": "tel_starstone:conduit_end",
                             "face_dimming": false,
                             "ambient_occlusion": 0
                         },
                         "north": {
-                            "texture": "starstone:conduit_side_v",
+                            "texture": "tel_starstone:conduit_side_v",
                             "face_dimming": false,
                             "ambient_occlusion": 0
                         },
                         "south": {
-                            "texture": "starstone:conduit_side_v",
+                            "texture": "tel_starstone:conduit_side_v",
                             "face_dimming": false,
                             "ambient_occlusion": 0
                         },
                         "west": {
-                            "texture": "starstone:conduit_side_v",
+                            "texture": "tel_starstone:conduit_side_v",
                             "face_dimming": false,
                             "ambient_occlusion": 0
                         },
                         "east": {
-                            "texture": "starstone:conduit_side_v",
+                            "texture": "tel_starstone:conduit_side_v",
                             "face_dimming": false,
                             "ambient_occlusion": 0
                         }
@@ -237,41 +237,41 @@
                 }
             },
             {
-                "condition": "(query.block_state('minecraft:facing_direction') == 'north' || query.block_state('minecraft:facing_direction') == 'south') && query.block_state('starstone:powered') == false",
+                "condition": "(query.block_state('minecraft:facing_direction') == 'north' || query.block_state('minecraft:facing_direction') == 'south') && query.block_state('tel_starstone:powered') == false",
                 "components": {
                     "minecraft:material_instances": {
                         "*": {
-                            "texture": "starstone:conduit_side_off",
+                            "texture": "tel_starstone:conduit_side_off",
                             "face_dimming": false,
                             "ambient_occlusion": 0
                         },
                         "down": {
-                            "texture": "starstone:conduit_side_v_off",
+                            "texture": "tel_starstone:conduit_side_v_off",
                             "face_dimming": false,
                             "ambient_occlusion": 0
                         },
                         "up": {
-                            "texture": "starstone:conduit_side_v_off",
+                            "texture": "tel_starstone:conduit_side_v_off",
                             "face_dimming": false,
                             "ambient_occlusion": 0
                         },
                         "north": {
-                            "texture": "starstone:conduit_end_off",
+                            "texture": "tel_starstone:conduit_end_off",
                             "face_dimming": false,
                             "ambient_occlusion": 0
                         },
                         "south": {
-                            "texture": "starstone:conduit_end_off",
+                            "texture": "tel_starstone:conduit_end_off",
                             "face_dimming": false,
                             "ambient_occlusion": 0
                         },
                         "west": {
-                            "texture": "starstone:conduit_side_off",
+                            "texture": "tel_starstone:conduit_side_off",
                             "face_dimming": false,
                             "ambient_occlusion": 0
                         },
                         "east": {
-                            "texture": "starstone:conduit_side_off",
+                            "texture": "tel_starstone:conduit_side_off",
                             "face_dimming": false,
                             "ambient_occlusion": 0
                         }
@@ -280,41 +280,41 @@
                 }
             },
             {
-                "condition": "(query.block_state('minecraft:facing_direction') == 'north' || query.block_state('minecraft:facing_direction') == 'south') && query.block_state('starstone:powered') == true",
+                "condition": "(query.block_state('minecraft:facing_direction') == 'north' || query.block_state('minecraft:facing_direction') == 'south') && query.block_state('tel_starstone:powered') == true",
                 "components": {
                     "minecraft:material_instances": {
                         "*": {
-                            "texture": "starstone:conduit_side",
+                            "texture": "tel_starstone:conduit_side",
                             "face_dimming": false,
                             "ambient_occlusion": 0
                         },
                         "down": {
-                            "texture": "starstone:conduit_side_v",
+                            "texture": "tel_starstone:conduit_side_v",
                             "face_dimming": false,
                             "ambient_occlusion": 0
                         },
                         "up": {
-                            "texture": "starstone:conduit_side_v",
+                            "texture": "tel_starstone:conduit_side_v",
                             "face_dimming": false,
                             "ambient_occlusion": 0
                         },
                         "north": {
-                            "texture": "starstone:conduit_end",
+                            "texture": "tel_starstone:conduit_end",
                             "face_dimming": false,
                             "ambient_occlusion": 0
                         },
                         "south": {
-                            "texture": "starstone:conduit_end",
+                            "texture": "tel_starstone:conduit_end",
                             "face_dimming": false,
                             "ambient_occlusion": 0
                         },
                         "west": {
-                            "texture": "starstone:conduit_side",
+                            "texture": "tel_starstone:conduit_side",
                             "face_dimming": false,
                             "ambient_occlusion": 0
                         },
                         "east": {
-                            "texture": "starstone:conduit_side",
+                            "texture": "tel_starstone:conduit_side",
                             "face_dimming": false,
                             "ambient_occlusion": 0
                         }

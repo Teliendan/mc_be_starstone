@@ -4,10 +4,10 @@ import { damageRejectedTool } from "./harvestWear.js";
 const ORE_PICKS = new Set([
     "minecraft:iron_pickaxe", "minecraft:diamond_pickaxe", "minecraft:netherite_pickaxe"
 ]);
-const GATED_BLOCKS = new Set(["starstone:ore"]);
+const GATED_BLOCKS = new Set(["tel_starstone:ore"]);
 
 export function canCollect(blockId, tool) {
-    if (blockId === "starstone:ore") return ORE_PICKS.has(tool?.typeId);
+    if (blockId === "tel_starstone:ore") return ORE_PICKS.has(tool?.typeId);
     return true;
 }
 

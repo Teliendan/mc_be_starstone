@@ -2,7 +2,7 @@
 (tools/render/pack_icon.py; spec: .claude/skills/bedrock-art/references/pack-icons.md).
 
 The subject is the shipped glyph models of A, B and C, powered (neon_starstone_on, face_dimming false as in game), each
-in its wall mount (`starstone:mount` south: rotation [90, 0, 0]) on a row of vanilla deepslate bricks, through the
+in its wall mount (`tel_starstone:mount` south: rotation [90, 0, 0]) on a row of vanilla deepslate bricks, through the
 shared orthographic camera. The halo stands for the glyphs' light level 12. The pack is a sub-pack of Starstone, so it
 takes its own accent hue (neon violet) instead of the core packs' night blue.
 
@@ -26,18 +26,18 @@ BRICKS = WORKSPACE / 'reference/vanilla/current/resource_packs/vanilla_1.21.90/t
 ACCENT = (44, 26, 72)        # neon violet: Starstone's sub-pack hue
 NEON = (90, 180, 255)        # halo colour of the powered glyphs
 GLYPHS = 'abc'
-MOUNT = [90, 0, 0]           # starstone:mount 'south' (the block's permutation transformation)
+MOUNT = [90, 0, 0]           # tel_starstone:mount 'south' (the block's permutation transformation)
 YAW = -30
 SCALE = 4.6
 
 
 def glyph_geometry(key):
     data = json.loads((RP / 'models/blocks/starstone_neon.geo.json').read_text(encoding='utf-8'))
-    return next(g for g in data['minecraft:geometry'] if g['description']['identifier'] == f'geometry.starstone_neon_{key}')
+    return next(g for g in data['minecraft:geometry'] if g['description']['identifier'] == f'geometry.tel_starstone.neon_{key}')
 
 
 def scene(variant):
-    neon = Image.open(RP / 'textures/blocks/neon/neon_starstone_on.png').convert('RGBA')
+    neon = Image.open(RP / 'textures/tel/starstone/blocks/neon/neon_starstone_on.png').convert('RGBA')
     mat = {'*': {'asset': 'neon', 'renderMethod': 'alpha_test', 'faceDimming': False}}
     quads = []
     for i, key in enumerate(GLYPHS):
