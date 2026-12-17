@@ -64,14 +64,6 @@ function blockDescription(block) {
     } catch { return undefined; }
 }
 
-// Retain the existing plain description API. Chat uses the localized form.
-export function describeBlock(block) {
-    const info = blockDescription(block);
-    if (!info) return "no block targeted";
-    if (!info.kind) return `${info.id}: not an electrical block`;
-    return `${info.id} (${info.kind}), ${info.lanes} lane(s), ${info.powered} powered`;
-}
-
 // The live panel group of a looked-at panel: its size, feed count and power, or "-" when no live record owns it.
 function panelGroupMessage(block) {
     let panels = "-", feeds = "-", powered = "-";

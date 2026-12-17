@@ -67,8 +67,3 @@ export function creditedPlayer(dimension, location) {
     if (!best) return undefined;
     return world.getAllPlayers().find(player => player.id === best.p);
 }
-
-// Tests reset the in-memory copy.
-export function resetKillCreditForTests() {
-    credits = undefined;
-}

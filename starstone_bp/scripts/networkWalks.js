@@ -9,20 +9,15 @@ import { system } from "@minecraft/server";
 const queue = [];
 let current;
 let running = false;
-let completed = 0, cancelledCount = 0;
-
-export function walkStats() {
-    return { queued: queue.length, running: running ? 1 : 0, completed, cancelled: cancelledCount };
-}
 
 // steps(cancelled) returns the walk's generator; cancelled() turns true once a newer
 // walk with the same key was requested.
 export function enqueueWalk(key, steps) {
     if (key !== undefined && key !== null) {
         for (let i = queue.length - 1; i >= 0; i--) {
-            if (queue[i].key === key) { queue[i].cancelled = true; queue.splice(i, 1); cancelledCount++; }
+            if (queue[i].key === key) { queue[i].cancelled = true; queue.splice(i, 1); }
         }
-        if (current?.key === key) { current.cancelled = true; cancelledCount++; }
+        if (current?.key === key) { current.cancelled = true; }
     }
     queue.push({ key, steps, cancelled: false });
     start();
@@ -42,7 +37,6 @@ function* runner() {
             try { yield* walk.steps(() => walk.cancelled); }
             catch (error) { console.warn(`[Starstone] Power walk failed: ${error.message}`); }
             current = undefined;
-            completed++;
             yield;
         }
     } finally {

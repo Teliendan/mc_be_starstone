@@ -17,7 +17,6 @@ export const CONDUIT_ID = "starstone:conduit";
 // Conduit Elbow (docs/DESIGN.md "Conduit Elbow"): a Conduit whose two ports sit on two perpendicular faces.
 export const CONDUIT_ELBOW_ID = "starstone:conduit_elbow";
 export const CONDUIT_IDS = new Set([CONDUIT_ID, CONDUIT_ELBOW_ID]);
-export const ORE_ID = "starstone:ore";
 export const GENERATOR_ID = "starstone:generator";
 export const LAMP_ID = "starstone:lamp";
 export const REDSTONE_INPUT_ID = "starstone:redstone_input";

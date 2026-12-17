@@ -23,26 +23,6 @@ import { ARM_NAMES, ARM_BITS } from "./constants.js";
 import { worldDirOfPort } from "./portDirections.js";
 import { innerNeighborAllowed } from "./innerCorner.js";
 
-// World vectors for the world_* port names, in Bedrock axes (+X east, +Y up,
-// +Z south). Only used for descriptors that express ports in world space.
-const WORLD_PORTS = {
-    world_up: [0, 1, 0],
-    world_down: [0, -1, 0],
-    world_north: [0, 0, -1],
-    world_south: [0, 0, 1],
-    world_east: [1, 0, 0],
-    world_west: [-1, 0, 0]
-};
-
-// World direction of a single port on the neighbor's own surface. The neighbor
-// shares this cable's mounting face, so its local frame is identical.
-function portWorldDir(face, port) {
-    if (port in WORLD_PORTS) {
-        return WORLD_PORTS[port];
-    }
-    return worldOffset(face, port);
-}
-
 // True when the neighbor exposes a port pointing back at this cable, i.e. a
 // reciprocal port on the same surface, or a full block's port facing it.
 export function hasReciprocalPort(face, neighbor, recipWorldDir) {
@@ -89,7 +69,6 @@ export function cableConnectionMask(face, neighbors) {
 }
 
 export default {
-    WORLD_PORTS,
     hasReciprocalPort,
     cableConnectionMask
 };

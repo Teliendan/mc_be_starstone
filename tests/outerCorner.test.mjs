@@ -6,7 +6,7 @@ const { buildChunkSegments, validateChunkSegments } = await import('../starstone
 const { buildSegmentGraph } = await import('../starstone_bp/scripts/segmentGraph.js');
 const { captureRemovedNetworks, removeAndSplitNetwork } = await import('../starstone_bp/scripts/networkController.js');
 const runtime = (await import('../starstone_bp/scripts/networkRuntime.js')).default;
-const { outerCornerOffset, outerCornerContact } = await import('../starstone_bp/scripts/cornerTopology.js');
+const { outerCornerOffset } = await import('../starstone_bp/scripts/cornerTopology.js');
 const { faceNormal } = await import('../starstone_bp/scripts/surfaceFrame.js');
 const { FACE_LIST } = await import('../starstone_bp/scripts/constants.js');
 
@@ -22,8 +22,6 @@ for (const a of FACE_LIST) for (const b of FACE_LIST) {
     const delta=outerCornerOffset(a,b);
     if (!delta) continue;
     assert.deepEqual(outerCornerOffset(b,a),delta.map(v=>v===0?0:-v),`${a}/${b} reciprocal offset`);
-    assert.equal(outerCornerContact({kind:'cable',mountFace:a},{kind:'cable',mountFace:b},
-        delta,faceNormal(b),faceNormal(a)),true,`${a}/${b} connects at shared support edge`);
 }
 assert.equal(computeCableMask(floor)&2,2,'floor arm reaches east outside edge');
 assert.equal(computeCableMask(wall)&1,1,'wall arm reaches up outside edge');
@@ -101,7 +99,4 @@ const twinSeg=buildChunkSegments(g.dim.id,1,0,[{location:{x:31,y:1,z:0},descript
     {location:{x:30,y:0,z:0},descriptor:generator}]);
 assert.equal(twinSeg.segments.length,2,'diagonal generators stay separate segments');
 
-// Same-cell inner turns cannot hold two different face states in this block
-// format; the helper must never invent an electrical edge for coincident cells.
-assert.equal(outerCornerContact(cable('up'),cable('west'),[0,0,0],[0,0,0],[0,0,0]),false);
 console.log('outer corners: reciprocal masks, live graph, chunk-boundary metadata and inner-corner limit passed');

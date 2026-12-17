@@ -15,16 +15,6 @@ export function outerCornerOffset(fromFace, toFace) {
     return b.map((value, i) => value - a[i]);
 }
 
-export function outerCornerContact(from, to, delta, fromPort, toPort) {
-    if (from?.kind !== "cable" || to?.kind !== "cable" ||
-        !from.mountFace || !to.mountFace) return false;
-    const expected = outerCornerOffset(from.mountFace, to.mountFace);
-    if (!expected || !vecEquals(expected, delta)) return false;
-    const a = faceNormal(from.mountFace), b = faceNormal(to.mountFace);
-    // Each arm must actually point toward the shared outside edge.
-    return vecEquals(fromPort, b) && vecEquals(toPort, a);
-}
-
 // A full cube that wraps every edge: the generator (a source with no mount face).
 const isGenerator = descriptor => descriptor?.kind === "source" && !descriptor.mountFace;
 

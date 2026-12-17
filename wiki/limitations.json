@@ -19,7 +19,7 @@
       },
       {
         "path": "starstone_bp/scripts/cableTopology.js",
-        "sha256": "35d668f19cfa29ea3e596d5d4ee85090cc609bb4353f8652f5bdc76e02457e45"
+        "sha256": "21e994265cbaa2998fff3fa598f53e2a9ca126f07fe4d87e9fa6733d12feaa76"
       },
       {
         "path": "starstone_bp/scripts/chunkController.js",
@@ -31,15 +31,15 @@
       },
       {
         "path": "starstone_bp/scripts/constants.js",
-        "sha256": "9194254d7f1b1f4184d11c8bc71aa34975084d6e6da7481a8394b3d48e5c7345"
+        "sha256": "bddf5c7f6b8e9094d18a6c6e774500e0a425f76f40eb51d6a8ece8c69d11a3bd"
       },
       {
         "path": "starstone_bp/scripts/cornerTopology.js",
-        "sha256": "bd84890a60455bd49beace7ae9b01cb21205f191ecf7f94e4666a2dabe433fce"
+        "sha256": "d902ebe54ee11be87999ea0ca7b89c247b285ccf70105da832307fcf6e14486a"
       },
       {
         "path": "starstone_bp/scripts/diagnostics.js",
-        "sha256": "8d534c208c87e928df32707e215b3b17ab2fef7e817f898e1e797f12d91f0647"
+        "sha256": "00f5bb7b7b3234de5cd3457e36d6c99c76c72ee3b1eac602685e1760d39612c4"
       },
       {
         "path": "starstone_bp/scripts/electricalBlocks.js",
