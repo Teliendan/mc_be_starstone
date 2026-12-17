@@ -80,7 +80,7 @@ export async function discoverAndRegisterNetwork(seed, lane) {
     return registerAndApplyNetworkAsync(discovered, powered, seed.dimension);
 }
 
-// --- Hardlight Panel groups (docs/DESIGN.md "Hardlight Panel") ------------------------------------------------------
+// --- Hardlight Panel groups (docs/FORCE-FIELD.md) ------------------------------------------------------
 // A group is a runtime record flagged `panel`; the lanes that feed it are `feeds`, and runtime.networksFedBy(ref)
 // answers which groups a feeder lane feeds. A feeder's power change (powerPropagation hook, networkEvents) re-evaluates
 // the groups it feeds as a keyed refresh walk; the feeding network never learns about the panels.

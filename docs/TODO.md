@@ -1,18 +1,27 @@
-# Starstone backlog
+# Starstone status
 
-## Later (owner, 2026-11-22)
+Release blockers: none known. Open work: the in-game manual ([IDEAS.md](IDEAS.md)).
 
-- In-game manual (guide book item or a form opened from an item): power networks, redstone adapters,
-  wall placement, inner corners, conduits through walls, bridges for crossings. Wiring rules are not
-  discoverable alone; the release notes stay short and the long description lives on the owner's website.
-  Refined 2026-11-30 (also recipe unlocks, route and open decisions): [IDEAS.md](IDEAS.md) "In-game manual".
+## Open in-game checks (only the game can settle them)
 
-## Next (owner, 2026-11-29)
+| Check | How | Why open |
+|---|---|---|
+| Pistons after the `neighbor_change` redesign | Cable on stone, push the stone and put another in its place: cable drops once, network splits. Push a generator: power continues from its new cell. Toggle a large network: no hitch | 0.7.0, tested offline only ([SUPPORT-MOTION.md](SUPPORT-MOTION.md)) |
+| Unloaded middle chunk | Generator in A, line through B, lamp in C; confirm B unloaded with `diagnose chunk <x> <z> <y>`; toggle A: C shows the latest state, B returns without duplicates | Offline only ([CHUNK-SEGMENTS.md](CHUNK-SEGMENTS.md)) |
+| Real-tick cost | 1,000-cable line toggled on PC and tablet: time to the far lamp, stutter, watchdog; then 5k and 10k. Lever if the tablet stutters: drop light emission on powered cables | Offline only ([PERFORMANCE.md](PERFORMANCE.md)) |
+| Hologram grid on the tablet | Many powered Hologram Pedestals | Client cost of the display entity unmeasured |
+| Fixes never re-run | Cable at the loaded-area edge keeps its arm; no stale source state after a toggle; a returning chunk shows the latest state within about 1 s | Fixed after a failed test, not repeated |
+| Not run | A redstone clock into a Redstone Input; an old (0.5.0 / 0.6.0) world loads; letters give a clean Content Log with the pack on and off | |
+| Optional | World past 2^24 ticks (hologram clock); Conduit Elbow touch tap off-centre; dust bends into a Redstone Output (MCPE-242204; if so close the watch note in workspace `docs/workarounds.md`); partial-block support classification; ore XP 1-5 per break, two quick breaks, `doTileDrops` false; ore generation frequency in a new world; Flame Jet XP when the last burn tick kills; note block under ore plays the bass drum | |
 
-- Accepted: Spike Trap, Flame Jet, variant cleanup, neon letters, Conduit Elbow (2026-12-03, `29b4756`) and the Hardlight Panel, player name
-  "Force Field" (2026-12-03 at `fd7de8e`, design [DESIGN.md](DESIGN.md) "Hardlight Panel"; its scratch in
-  `temp/` deleted).
-- Hologram Pedestal: **accepted in game 2026-12-04** (Bedrock 1.26.65, commit `360531e`; design [DESIGN.md](DESIGN.md) "Hologram Pedestal",
-  results in [TEST-WORLD.md](TEST-WORLD.md)). Still open, optional: a tablet cost run of a pedestal grid; the world clock past 2^24 ticks.
-- Non-trap device ideas, owner triage 2026-11-30: [IDEAS.md](IDEAS.md) (build: Hardlight Panel, Glow Glass,
-  Sorter, Elytra Launch Pad, Fill Gauge, Hologram Pedestal; maybe: Keycard Reader; later: Mob Sensor, teleports).
+## Known issues and limits
+
+- Other add-ons' blocks can attach to thin Starstone blocks and Force Fields; carpets and signs place on a Force Field.
+- No pulse-fidelity promise through large networks; very short pulses can merge.
+- Silk-Touched ore smelts without furnace XP. Command removals leave a pedestal hologram until chunk unload.
+- Hologram items the game draws as flat sprites lie tilted ([HOLOGRAM.md](HOLOGRAM.md) accepted limits).
+- 0.5.0 inner corners and adapter arms were lost on 0.6.0 (release-noted; owner decision: no migration).
+
+## Later
+
+- In-game manual; other unbuilt devices: [IDEAS.md](IDEAS.md). Crystal Kiln: [DESIGN.md](DESIGN.md).

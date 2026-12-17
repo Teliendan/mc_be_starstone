@@ -1,8 +1,7 @@
-# Starstone piston policy
+# Pistons and support
 
-Accepted rollout 2026-10-09 (Bedrock 1.26.52). Redesigned 2026-12-10 for Bedrock 1.26.70 (`@minecraft/server` 2.12.0):
-the released `minecraft:neighbor_change` replaced the script support service. The redesign is documented and unit
-tested; the owner has not checked it in game yet (checks at the end).
+Bedrock 1.26.70, `@minecraft/server` 2.12.0: the released `minecraft:neighbor_change` replaced the older script support
+service. Documented and unit tested; **not yet checked in game** (open checks in [TODO.md](TODO.md)).
 
 ## Policy
 
@@ -20,7 +19,7 @@ any other support loss only schedules the normal refresh, which lets an inner co
   always declared (verifier rule). Generator, conduit and elbow carry neither. JSON owners: hand-written `bridge`,
   `cable`, `lamp`, `redstone_input`, `redstone_output`; generators `build_inner_corner.py`, `make_neon_letters.py`,
   `make_hologram_pedestal.py`; the elbow copies the conduit's base components.
-- `scripts/pistonController.js`: `describePistonBlock` (mounted devices only; cubes, timed devices and the Hardlight
+- `scripts/pistonController.js`: `describePistonBlock` (mounted devices only; cubes, timed devices and the Force Field
   Panel return nothing) feeds the shared `support_neighbor.js` (canonical copy `tools/shared/`, `.\mods sync-shared`):
   an event matters only when a changed direction is one of the device's support cells; a support cell that became
   `moving_block` or a piston head is a departure, otherwise one live read decides; removals run through one
@@ -40,7 +39,7 @@ any other support loss only schedules the normal refresh, which lets an inner co
 ## Limits
 
 - Mojang 26.60 notes: at most 100 neighbour events per chunk per tick are delivered and 4,096 queued; no fallback
-  (owner decision 2026-12-10). A dropped event loses only a cosmetic pop; the indexed validation (100 ticks, six
+  (owner decision). A dropped event loses only a cosmetic pop; the indexed validation (100 ticks, six
   positions, `mutationController.js`) still re-checks support.
 - Unavailable chunks and moving blocks read as unknown (nothing happens).
 - Power-state changes beside a cable also deliver events ("all" directions); the handler returns before any block read
@@ -48,22 +47,12 @@ any other support loss only schedules the normal refresh, which lets an inner co
 
 ## Tests
 
-`tests/piston.test.mjs` (neighbour departure incl. valid replacement, inner corner drop vs shrink, unknown support,
-read budget, cube index migration, chains, chunk snapshots, native pop cleanup, pending cells),
-`packContract`, `innerCorner`, `neonLetters`, `hologramPedestalPack`, `eventWiring` (JSON directions, one piston
-subscription). `.\mods verify starstone`.
+`tests/piston.test.mjs` (neighbour departure incl. valid replacement, inner corner drop vs shrink, unknown support, read
+budget, cube index migration, chains, chunk snapshots, native pop cleanup, pending cells), `packContract`, `innerCorner`,
+`neonLetters`, `hologramPedestalPack`, `eventWiring` (JSON directions, one piston subscription).
 
-## Owner checks (open, 1.26.70)
+## Lessons
 
-1. Cable on stone; a piston pushes the stone and another stone takes its place: the cable drops once, the network splits.
-2. Powered network; push a generator with a piston: power continues from its new cell.
-3. Toggle a large network on and off a few times: no hitch.
-
-## History (script service, 1.26.52 to 1.26.65)
-
-Rollout 2026-10-09 with the shared `support_motion_service.js` (records per attachment, reverse index, piston sampling,
-random-tick recovery); the world-load warm-up was removed 2026-11-21 (~24 objects per cable kept alive). Performance
-correction 2026-10-11: removing all eight looping [2,2] support timers alone removed the reported lag (qualitative, not a
-benchmark; do not attribute it to later electrical optimisations). The 18-case engine probe of the native support recipe
-passed; six-direction cube travel was calibrated in game (1.26.52). Reusable lessons:
-`.claude/skills/bedrock-scripting/references/performance.md`, `.claude/skills/bedrock-blocks/references/support-and-pistons.md`.
+An earlier script support service with looping support timers caused lag that vanished when the timers went; the engine
+lessons are in workspace `.claude/skills/bedrock-scripting/references/performance.md` and
+`.claude/skills/bedrock-blocks/references/support-and-pistons.md`.

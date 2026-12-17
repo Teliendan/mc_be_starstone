@@ -1,6 +1,6 @@
 // panelComponent.js
 //
-// Hardlight Panel: placement discovery for the one custom component (docs/DESIGN.md "Hardlight Panel").
+// Hardlight Panel: placement discovery for the one custom component (docs/FORCE-FIELD.md).
 // Facing (starstone:facing, set on placement) and on/off (starstone:powered) are block states, so the component
 // has no other behaviour: a placed panel is discovered like any other Starstone block, merges into its panel
 // group and the group's power is evaluated in slices (networkController.js).
@@ -14,7 +14,7 @@ import { panelFeederChanged } from "./networkController.js";
 // gave full support to vanilla attachments even with `support: stair` (Bedrock 1.26.70); with
 // an own state the block's `minecraft:support {"shape": "stair"}` makes the engine itself refuse buttons, torches,
 // lanterns, levers, rails and the 1.26.70 face-attached growths. No refusal list in script. Known limit: custom blocks of
-// other mods (Lothlorien antlers) can still attach until beta Block.canPlace is stable (docs/VANILLA_PARITY.md).
+// other mods (Lothlorien antlers) can still attach until beta Block.canPlace is stable (docs/FORCE-FIELD.md).
 //
 // Value = what facing_direction would be: the way the player looked. Vertical rule is the one verified in game against a
 // real piston (bedrock-blocks powered-devices.md "Piston-style facing"): eyes within 2 blocks horizontally of the cell

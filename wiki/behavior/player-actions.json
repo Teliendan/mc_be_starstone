@@ -3,7 +3,7 @@
   "evidence": [
    {
     "path": "starstone_bp/block_materials.json",
-    "sha256": "993e9891060cfe4e0e5564e1d35ec910bef049b80d0a2aff03823f314d9f8fe9"
+    "sha256": "7a0f750efe061a3c463c57bfcafb9721dcc13b2a67465bb501c90fb989005c7f"
    },
    {
     "path": "starstone_bp/blocks/cable.json",
@@ -154,7 +154,7 @@
   "evidence": [
    {
     "path": "starstone_bp/block_materials.json",
-    "sha256": "993e9891060cfe4e0e5564e1d35ec910bef049b80d0a2aff03823f314d9f8fe9"
+    "sha256": "7a0f750efe061a3c463c57bfcafb9721dcc13b2a67465bb501c90fb989005c7f"
    },
    {
     "path": "starstone_bp/blocks/inner_corner.json",
@@ -196,7 +196,7 @@
   "evidence": [
    {
     "path": "starstone_bp/block_materials.json",
-    "sha256": "993e9891060cfe4e0e5564e1d35ec910bef049b80d0a2aff03823f314d9f8fe9"
+    "sha256": "7a0f750efe061a3c463c57bfcafb9721dcc13b2a67465bb501c90fb989005c7f"
    },
    {
     "path": "starstone_bp/blocks/bridge.json",
@@ -208,7 +208,7 @@
    },
    {
     "path": "starstone_bp/scripts/electricalBlocks.js",
-    "sha256": "3ad735c6a85c621dedd301dfa6b624db8613ce6cab018f860503b44cf2da9aef"
+    "sha256": "36dc4459a0bad112c29375c0be4cf82771985024eb30286aee4d7182a5f4ca4f"
    }
   ],
   "featureId": "starstone:bridge",
@@ -219,7 +219,7 @@
   "evidence": [
    {
     "path": "starstone_bp/block_materials.json",
-    "sha256": "993e9891060cfe4e0e5564e1d35ec910bef049b80d0a2aff03823f314d9f8fe9"
+    "sha256": "7a0f750efe061a3c463c57bfcafb9721dcc13b2a67465bb501c90fb989005c7f"
    },
    {
     "path": "starstone_bp/blocks/conduit.json",
@@ -235,7 +235,7 @@
    },
    {
     "path": "starstone_bp/scripts/electricalBlocks.js",
-    "sha256": "3ad735c6a85c621dedd301dfa6b624db8613ce6cab018f860503b44cf2da9aef"
+    "sha256": "36dc4459a0bad112c29375c0be4cf82771985024eb30286aee4d7182a5f4ca4f"
    },
    {
     "path": "starstone_bp/scripts/innerCorner.js",
@@ -258,7 +258,7 @@
    },
    {
     "path": "starstone_bp/scripts/electricalBlocks.js",
-    "sha256": "3ad735c6a85c621dedd301dfa6b624db8613ce6cab018f860503b44cf2da9aef"
+    "sha256": "36dc4459a0bad112c29375c0be4cf82771985024eb30286aee4d7182a5f4ca4f"
    },
    {
     "path": "starstone_bp/scripts/innerCorner.js",
@@ -281,7 +281,7 @@
    },
    {
     "path": "starstone_bp/scripts/electricalBlocks.js",
-    "sha256": "3ad735c6a85c621dedd301dfa6b624db8613ce6cab018f860503b44cf2da9aef"
+    "sha256": "36dc4459a0bad112c29375c0be4cf82771985024eb30286aee4d7182a5f4ca4f"
    }
   ],
   "featureId": "starstone:conduit_elbow",
@@ -300,7 +300,7 @@
    },
    {
     "path": "starstone_bp/scripts/electricalBlocks.js",
-    "sha256": "3ad735c6a85c621dedd301dfa6b624db8613ce6cab018f860503b44cf2da9aef"
+    "sha256": "36dc4459a0bad112c29375c0be4cf82771985024eb30286aee4d7182a5f4ca4f"
    }
   ],
   "featureId": "starstone:conduit_elbow",
@@ -311,7 +311,7 @@
   "evidence": [
    {
     "path": "starstone_bp/block_materials.json",
-    "sha256": "993e9891060cfe4e0e5564e1d35ec910bef049b80d0a2aff03823f314d9f8fe9"
+    "sha256": "7a0f750efe061a3c463c57bfcafb9721dcc13b2a67465bb501c90fb989005c7f"
    },
    {
     "path": "starstone_bp/blocks/generator.json",
@@ -331,7 +331,7 @@
    },
    {
     "path": "starstone_bp/scripts/killCredit.js",
-    "sha256": "9a3e08e4852919761ebf989b3c805a20b24a3bbbbb21b19c1dcf626577879403"
+    "sha256": "35a7e78a4865335fc7c6de94c3cdd81406b9c11d9d3d2826e7787c9fb05a1be6"
    }
   ],
   "featureId": "starstone:generator",
@@ -354,7 +354,7 @@
    },
    {
     "path": "starstone_bp/scripts/killCredit.js",
-    "sha256": "9a3e08e4852919761ebf989b3c805a20b24a3bbbbb21b19c1dcf626577879403"
+    "sha256": "35a7e78a4865335fc7c6de94c3cdd81406b9c11d9d3d2826e7787c9fb05a1be6"
    }
   ],
   "featureId": "starstone:generator",
@@ -377,7 +377,7 @@
    },
    {
     "path": "starstone_bp/scripts/killCredit.js",
-    "sha256": "9a3e08e4852919761ebf989b3c805a20b24a3bbbbb21b19c1dcf626577879403"
+    "sha256": "35a7e78a4865335fc7c6de94c3cdd81406b9c11d9d3d2826e7787c9fb05a1be6"
    }
   ],
   "featureId": "starstone:generator",
@@ -400,7 +400,7 @@
    },
    {
     "path": "starstone_bp/scripts/killCredit.js",
-    "sha256": "9a3e08e4852919761ebf989b3c805a20b24a3bbbbb21b19c1dcf626577879403"
+    "sha256": "35a7e78a4865335fc7c6de94c3cdd81406b9c11d9d3d2826e7787c9fb05a1be6"
    }
   ],
   "featureId": "starstone:generator",
@@ -411,7 +411,7 @@
   "evidence": [
    {
     "path": "starstone_bp/block_materials.json",
-    "sha256": "993e9891060cfe4e0e5564e1d35ec910bef049b80d0a2aff03823f314d9f8fe9"
+    "sha256": "7a0f750efe061a3c463c57bfcafb9721dcc13b2a67465bb501c90fb989005c7f"
    },
    {
     "path": "starstone_bp/blocks/lamp.json",
@@ -484,7 +484,7 @@
   "evidence": [
    {
     "path": "starstone_bp/block_materials.json",
-    "sha256": "993e9891060cfe4e0e5564e1d35ec910bef049b80d0a2aff03823f314d9f8fe9"
+    "sha256": "7a0f750efe061a3c463c57bfcafb9721dcc13b2a67465bb501c90fb989005c7f"
    },
    {
     "path": "starstone_bp/blocks/redstone_input.json",
@@ -511,7 +511,7 @@
   "evidence": [
    {
     "path": "starstone_bp/block_materials.json",
-    "sha256": "993e9891060cfe4e0e5564e1d35ec910bef049b80d0a2aff03823f314d9f8fe9"
+    "sha256": "7a0f750efe061a3c463c57bfcafb9721dcc13b2a67465bb501c90fb989005c7f"
    },
    {
     "path": "starstone_bp/blocks/redstone_output.json",
@@ -538,7 +538,7 @@
   "evidence": [
    {
     "path": "starstone_bp/scripts/electricalBlocks.js",
-    "sha256": "3ad735c6a85c621dedd301dfa6b624db8613ce6cab018f860503b44cf2da9aef"
+    "sha256": "36dc4459a0bad112c29375c0be4cf82771985024eb30286aee4d7182a5f4ca4f"
    },
    {
     "path": "starstone_bp/scripts/generatorComponent.js",
@@ -553,7 +553,7 @@
   "evidence": [
    {
     "path": "starstone_bp/scripts/electricalBlocks.js",
-    "sha256": "3ad735c6a85c621dedd301dfa6b624db8613ce6cab018f860503b44cf2da9aef"
+    "sha256": "36dc4459a0bad112c29375c0be4cf82771985024eb30286aee4d7182a5f4ca4f"
    },
    {
     "path": "starstone_bp/scripts/cableTopology.js",
@@ -572,7 +572,7 @@
   "evidence": [
    {
     "path": "starstone_bp/scripts/electricalBlocks.js",
-    "sha256": "3ad735c6a85c621dedd301dfa6b624db8613ce6cab018f860503b44cf2da9aef"
+    "sha256": "36dc4459a0bad112c29375c0be4cf82771985024eb30286aee4d7182a5f4ca4f"
    },
    {
     "path": "starstone_bp/scripts/cableTopology.js",
@@ -591,7 +591,7 @@
   "evidence": [
    {
     "path": "starstone_bp/scripts/electricalBlocks.js",
-    "sha256": "3ad735c6a85c621dedd301dfa6b624db8613ce6cab018f860503b44cf2da9aef"
+    "sha256": "36dc4459a0bad112c29375c0be4cf82771985024eb30286aee4d7182a5f4ca4f"
    },
    {
     "path": "starstone_bp/scripts/cableTopology.js",
@@ -630,7 +630,7 @@
    },
    {
     "path": "starstone_bp/scripts/constants.js",
-    "sha256": "161487c605d946957533d8b7e56c5cd21e2a6bb7b72ab5867700abf20bc7df31"
+    "sha256": "2650ec8308bdd0defd1c04a03a3dc2de47d7b3e586d2be2ea037fab2f807947b"
    },
    {
     "path": "starstone_bp/scripts/cornerTopology.js",
@@ -642,7 +642,7 @@
    },
    {
     "path": "starstone_bp/scripts/electricalBlocks.js",
-    "sha256": "3ad735c6a85c621dedd301dfa6b624db8613ce6cab018f860503b44cf2da9aef"
+    "sha256": "36dc4459a0bad112c29375c0be4cf82771985024eb30286aee4d7182a5f4ca4f"
    },
    {
     "path": "starstone_bp/scripts/generatorComponent.js",
@@ -662,7 +662,7 @@
    },
    {
     "path": "starstone_bp/scripts/main.js",
-    "sha256": "65dc692c60fac859bbadf697789441c32b4f13dc69c1da191c5b60de04186f82"
+    "sha256": "107904a9d5d21e504985680b24375692438d504bdf90162c1fdb1a175c9af8b8"
    },
    {
     "path": "starstone_bp/scripts/messages.js",
@@ -674,7 +674,7 @@
    },
    {
     "path": "starstone_bp/scripts/networkController.js",
-    "sha256": "83495fee2b8c763f7224a93a7111b5b9b7b0e2813e82a88c0f75cf0aa2d47b95"
+    "sha256": "5b748794d0e59537be78ceb600eba816b6066b8512e176d65c5a0d7e42791ec8"
    },
    {
     "path": "starstone_bp/scripts/networkEvents.js",
@@ -757,15 +757,15 @@
    },
    {
     "path": "starstone_bp/scripts/damageStep.js",
-    "sha256": "9932f2daaeeddcb923fdc9e8a738deb6dbe653d165adba607f10a1e4035df831"
+    "sha256": "f7de5f9ea6743e1e2e0e1a861186540a15e6814dd2162272c877e19a314bea2a"
    },
    {
     "path": "starstone_bp/scripts/killCredit.js",
-    "sha256": "9a3e08e4852919761ebf989b3c805a20b24a3bbbbb21b19c1dcf626577879403"
+    "sha256": "35a7e78a4865335fc7c6de94c3cdd81406b9c11d9d3d2826e7787c9fb05a1be6"
    },
    {
     "path": "starstone_bp/scripts/timedDevices.js",
-    "sha256": "d0e95920e239402f0f8d2231b0838849bb9644559f6a8abd66d27dd7917f6bbd"
+    "sha256": "77be413109a6837574b05a8a363fa910fcf4c8d2229ad5867ab834ecfb6fbc97"
    }
   ],
   "featureId": "starstone:spike_trap",
@@ -780,15 +780,15 @@
    },
    {
     "path": "starstone_bp/scripts/damageStep.js",
-    "sha256": "9932f2daaeeddcb923fdc9e8a738deb6dbe653d165adba607f10a1e4035df831"
+    "sha256": "f7de5f9ea6743e1e2e0e1a861186540a15e6814dd2162272c877e19a314bea2a"
    },
    {
     "path": "starstone_bp/scripts/killCredit.js",
-    "sha256": "9a3e08e4852919761ebf989b3c805a20b24a3bbbbb21b19c1dcf626577879403"
+    "sha256": "35a7e78a4865335fc7c6de94c3cdd81406b9c11d9d3d2826e7787c9fb05a1be6"
    },
    {
     "path": "starstone_bp/scripts/timedDevices.js",
-    "sha256": "d0e95920e239402f0f8d2231b0838849bb9644559f6a8abd66d27dd7917f6bbd"
+    "sha256": "77be413109a6837574b05a8a363fa910fcf4c8d2229ad5867ab834ecfb6fbc97"
    }
   ],
   "featureId": "starstone:spike_trap",
@@ -803,15 +803,15 @@
    },
    {
     "path": "starstone_bp/scripts/damageStep.js",
-    "sha256": "9932f2daaeeddcb923fdc9e8a738deb6dbe653d165adba607f10a1e4035df831"
+    "sha256": "f7de5f9ea6743e1e2e0e1a861186540a15e6814dd2162272c877e19a314bea2a"
    },
    {
     "path": "starstone_bp/scripts/killCredit.js",
-    "sha256": "9a3e08e4852919761ebf989b3c805a20b24a3bbbbb21b19c1dcf626577879403"
+    "sha256": "35a7e78a4865335fc7c6de94c3cdd81406b9c11d9d3d2826e7787c9fb05a1be6"
    },
    {
     "path": "starstone_bp/scripts/timedDevices.js",
-    "sha256": "d0e95920e239402f0f8d2231b0838849bb9644559f6a8abd66d27dd7917f6bbd"
+    "sha256": "77be413109a6837574b05a8a363fa910fcf4c8d2229ad5867ab834ecfb6fbc97"
    }
   ],
   "featureId": "starstone:spike_trap",
@@ -826,15 +826,15 @@
    },
    {
     "path": "starstone_bp/scripts/damageStep.js",
-    "sha256": "9932f2daaeeddcb923fdc9e8a738deb6dbe653d165adba607f10a1e4035df831"
+    "sha256": "f7de5f9ea6743e1e2e0e1a861186540a15e6814dd2162272c877e19a314bea2a"
    },
    {
     "path": "starstone_bp/scripts/killCredit.js",
-    "sha256": "9a3e08e4852919761ebf989b3c805a20b24a3bbbbb21b19c1dcf626577879403"
+    "sha256": "35a7e78a4865335fc7c6de94c3cdd81406b9c11d9d3d2826e7787c9fb05a1be6"
    },
    {
     "path": "starstone_bp/scripts/timedDevices.js",
-    "sha256": "d0e95920e239402f0f8d2231b0838849bb9644559f6a8abd66d27dd7917f6bbd"
+    "sha256": "77be413109a6837574b05a8a363fa910fcf4c8d2229ad5867ab834ecfb6fbc97"
    }
   ],
   "featureId": "starstone:spike_trap",
@@ -849,15 +849,15 @@
    },
    {
     "path": "starstone_bp/scripts/damageStep.js",
-    "sha256": "9932f2daaeeddcb923fdc9e8a738deb6dbe653d165adba607f10a1e4035df831"
+    "sha256": "f7de5f9ea6743e1e2e0e1a861186540a15e6814dd2162272c877e19a314bea2a"
    },
    {
     "path": "starstone_bp/scripts/killCredit.js",
-    "sha256": "9a3e08e4852919761ebf989b3c805a20b24a3bbbbb21b19c1dcf626577879403"
+    "sha256": "35a7e78a4865335fc7c6de94c3cdd81406b9c11d9d3d2826e7787c9fb05a1be6"
    },
    {
     "path": "starstone_bp/scripts/timedDevices.js",
-    "sha256": "d0e95920e239402f0f8d2231b0838849bb9644559f6a8abd66d27dd7917f6bbd"
+    "sha256": "77be413109a6837574b05a8a363fa910fcf4c8d2229ad5867ab834ecfb6fbc97"
    }
   ],
   "featureId": "starstone:spike_trap",
@@ -872,15 +872,15 @@
    },
    {
     "path": "starstone_bp/scripts/damageStep.js",
-    "sha256": "9932f2daaeeddcb923fdc9e8a738deb6dbe653d165adba607f10a1e4035df831"
+    "sha256": "f7de5f9ea6743e1e2e0e1a861186540a15e6814dd2162272c877e19a314bea2a"
    },
    {
     "path": "starstone_bp/scripts/killCredit.js",
-    "sha256": "9a3e08e4852919761ebf989b3c805a20b24a3bbbbb21b19c1dcf626577879403"
+    "sha256": "35a7e78a4865335fc7c6de94c3cdd81406b9c11d9d3d2826e7787c9fb05a1be6"
    },
    {
     "path": "starstone_bp/scripts/timedDevices.js",
-    "sha256": "d0e95920e239402f0f8d2231b0838849bb9644559f6a8abd66d27dd7917f6bbd"
+    "sha256": "77be413109a6837574b05a8a363fa910fcf4c8d2229ad5867ab834ecfb6fbc97"
    }
   ],
   "featureId": "starstone:spike_trap",
@@ -895,15 +895,15 @@
    },
    {
     "path": "starstone_bp/scripts/damageStep.js",
-    "sha256": "9932f2daaeeddcb923fdc9e8a738deb6dbe653d165adba607f10a1e4035df831"
+    "sha256": "f7de5f9ea6743e1e2e0e1a861186540a15e6814dd2162272c877e19a314bea2a"
    },
    {
     "path": "starstone_bp/scripts/killCredit.js",
-    "sha256": "9a3e08e4852919761ebf989b3c805a20b24a3bbbbb21b19c1dcf626577879403"
+    "sha256": "35a7e78a4865335fc7c6de94c3cdd81406b9c11d9d3d2826e7787c9fb05a1be6"
    },
    {
     "path": "starstone_bp/scripts/timedDevices.js",
-    "sha256": "d0e95920e239402f0f8d2231b0838849bb9644559f6a8abd66d27dd7917f6bbd"
+    "sha256": "77be413109a6837574b05a8a363fa910fcf4c8d2229ad5867ab834ecfb6fbc97"
    }
   ],
   "featureId": "starstone:spike_trap",
@@ -918,15 +918,15 @@
    },
    {
     "path": "starstone_bp/scripts/damageStep.js",
-    "sha256": "9932f2daaeeddcb923fdc9e8a738deb6dbe653d165adba607f10a1e4035df831"
+    "sha256": "f7de5f9ea6743e1e2e0e1a861186540a15e6814dd2162272c877e19a314bea2a"
    },
    {
     "path": "starstone_bp/scripts/killCredit.js",
-    "sha256": "9a3e08e4852919761ebf989b3c805a20b24a3bbbbb21b19c1dcf626577879403"
+    "sha256": "35a7e78a4865335fc7c6de94c3cdd81406b9c11d9d3d2826e7787c9fb05a1be6"
    },
    {
     "path": "starstone_bp/scripts/timedDevices.js",
-    "sha256": "d0e95920e239402f0f8d2231b0838849bb9644559f6a8abd66d27dd7917f6bbd"
+    "sha256": "77be413109a6837574b05a8a363fa910fcf4c8d2229ad5867ab834ecfb6fbc97"
    }
   ],
   "featureId": "starstone:spike_trap",
@@ -941,15 +941,15 @@
    },
    {
     "path": "starstone_bp/scripts/damageStep.js",
-    "sha256": "9932f2daaeeddcb923fdc9e8a738deb6dbe653d165adba607f10a1e4035df831"
+    "sha256": "f7de5f9ea6743e1e2e0e1a861186540a15e6814dd2162272c877e19a314bea2a"
    },
    {
     "path": "starstone_bp/scripts/killCredit.js",
-    "sha256": "9a3e08e4852919761ebf989b3c805a20b24a3bbbbb21b19c1dcf626577879403"
+    "sha256": "35a7e78a4865335fc7c6de94c3cdd81406b9c11d9d3d2826e7787c9fb05a1be6"
    },
    {
     "path": "starstone_bp/scripts/timedDevices.js",
-    "sha256": "d0e95920e239402f0f8d2231b0838849bb9644559f6a8abd66d27dd7917f6bbd"
+    "sha256": "77be413109a6837574b05a8a363fa910fcf4c8d2229ad5867ab834ecfb6fbc97"
    }
   ],
   "featureId": "starstone:spike_trap",
@@ -968,15 +968,15 @@
    },
    {
     "path": "starstone_bp/scripts/damageStep.js",
-    "sha256": "9932f2daaeeddcb923fdc9e8a738deb6dbe653d165adba607f10a1e4035df831"
+    "sha256": "f7de5f9ea6743e1e2e0e1a861186540a15e6814dd2162272c877e19a314bea2a"
    },
    {
     "path": "starstone_bp/scripts/killCredit.js",
-    "sha256": "9a3e08e4852919761ebf989b3c805a20b24a3bbbbb21b19c1dcf626577879403"
+    "sha256": "35a7e78a4865335fc7c6de94c3cdd81406b9c11d9d3d2826e7787c9fb05a1be6"
    },
    {
     "path": "starstone_bp/scripts/timedDevices.js",
-    "sha256": "d0e95920e239402f0f8d2231b0838849bb9644559f6a8abd66d27dd7917f6bbd"
+    "sha256": "77be413109a6837574b05a8a363fa910fcf4c8d2229ad5867ab834ecfb6fbc97"
    }
   ],
   "featureId": "starstone:flame_jet",
@@ -995,15 +995,15 @@
    },
    {
     "path": "starstone_bp/scripts/damageStep.js",
-    "sha256": "9932f2daaeeddcb923fdc9e8a738deb6dbe653d165adba607f10a1e4035df831"
+    "sha256": "f7de5f9ea6743e1e2e0e1a861186540a15e6814dd2162272c877e19a314bea2a"
    },
    {
     "path": "starstone_bp/scripts/killCredit.js",
-    "sha256": "9a3e08e4852919761ebf989b3c805a20b24a3bbbbb21b19c1dcf626577879403"
+    "sha256": "35a7e78a4865335fc7c6de94c3cdd81406b9c11d9d3d2826e7787c9fb05a1be6"
    },
    {
     "path": "starstone_bp/scripts/timedDevices.js",
-    "sha256": "d0e95920e239402f0f8d2231b0838849bb9644559f6a8abd66d27dd7917f6bbd"
+    "sha256": "77be413109a6837574b05a8a363fa910fcf4c8d2229ad5867ab834ecfb6fbc97"
    }
   ],
   "featureId": "starstone:flame_jet",
@@ -1022,15 +1022,15 @@
    },
    {
     "path": "starstone_bp/scripts/damageStep.js",
-    "sha256": "9932f2daaeeddcb923fdc9e8a738deb6dbe653d165adba607f10a1e4035df831"
+    "sha256": "f7de5f9ea6743e1e2e0e1a861186540a15e6814dd2162272c877e19a314bea2a"
    },
    {
     "path": "starstone_bp/scripts/killCredit.js",
-    "sha256": "9a3e08e4852919761ebf989b3c805a20b24a3bbbbb21b19c1dcf626577879403"
+    "sha256": "35a7e78a4865335fc7c6de94c3cdd81406b9c11d9d3d2826e7787c9fb05a1be6"
    },
    {
     "path": "starstone_bp/scripts/timedDevices.js",
-    "sha256": "d0e95920e239402f0f8d2231b0838849bb9644559f6a8abd66d27dd7917f6bbd"
+    "sha256": "77be413109a6837574b05a8a363fa910fcf4c8d2229ad5867ab834ecfb6fbc97"
    }
   ],
   "featureId": "starstone:flame_jet",
@@ -1049,15 +1049,15 @@
    },
    {
     "path": "starstone_bp/scripts/damageStep.js",
-    "sha256": "9932f2daaeeddcb923fdc9e8a738deb6dbe653d165adba607f10a1e4035df831"
+    "sha256": "f7de5f9ea6743e1e2e0e1a861186540a15e6814dd2162272c877e19a314bea2a"
    },
    {
     "path": "starstone_bp/scripts/killCredit.js",
-    "sha256": "9a3e08e4852919761ebf989b3c805a20b24a3bbbbb21b19c1dcf626577879403"
+    "sha256": "35a7e78a4865335fc7c6de94c3cdd81406b9c11d9d3d2826e7787c9fb05a1be6"
    },
    {
     "path": "starstone_bp/scripts/timedDevices.js",
-    "sha256": "d0e95920e239402f0f8d2231b0838849bb9644559f6a8abd66d27dd7917f6bbd"
+    "sha256": "77be413109a6837574b05a8a363fa910fcf4c8d2229ad5867ab834ecfb6fbc97"
    }
   ],
   "featureId": "starstone:flame_jet",
@@ -1076,15 +1076,15 @@
    },
    {
     "path": "starstone_bp/scripts/damageStep.js",
-    "sha256": "9932f2daaeeddcb923fdc9e8a738deb6dbe653d165adba607f10a1e4035df831"
+    "sha256": "f7de5f9ea6743e1e2e0e1a861186540a15e6814dd2162272c877e19a314bea2a"
    },
    {
     "path": "starstone_bp/scripts/killCredit.js",
-    "sha256": "9a3e08e4852919761ebf989b3c805a20b24a3bbbbb21b19c1dcf626577879403"
+    "sha256": "35a7e78a4865335fc7c6de94c3cdd81406b9c11d9d3d2826e7787c9fb05a1be6"
    },
    {
     "path": "starstone_bp/scripts/timedDevices.js",
-    "sha256": "d0e95920e239402f0f8d2231b0838849bb9644559f6a8abd66d27dd7917f6bbd"
+    "sha256": "77be413109a6837574b05a8a363fa910fcf4c8d2229ad5867ab834ecfb6fbc97"
    }
   ],
   "featureId": "starstone:flame_jet",
@@ -1103,15 +1103,15 @@
    },
    {
     "path": "starstone_bp/scripts/damageStep.js",
-    "sha256": "9932f2daaeeddcb923fdc9e8a738deb6dbe653d165adba607f10a1e4035df831"
+    "sha256": "f7de5f9ea6743e1e2e0e1a861186540a15e6814dd2162272c877e19a314bea2a"
    },
    {
     "path": "starstone_bp/scripts/killCredit.js",
-    "sha256": "9a3e08e4852919761ebf989b3c805a20b24a3bbbbb21b19c1dcf626577879403"
+    "sha256": "35a7e78a4865335fc7c6de94c3cdd81406b9c11d9d3d2826e7787c9fb05a1be6"
    },
    {
     "path": "starstone_bp/scripts/timedDevices.js",
-    "sha256": "d0e95920e239402f0f8d2231b0838849bb9644559f6a8abd66d27dd7917f6bbd"
+    "sha256": "77be413109a6837574b05a8a363fa910fcf4c8d2229ad5867ab834ecfb6fbc97"
    }
   ],
   "featureId": "starstone:flame_jet",
@@ -1130,15 +1130,15 @@
    },
    {
     "path": "starstone_bp/scripts/damageStep.js",
-    "sha256": "9932f2daaeeddcb923fdc9e8a738deb6dbe653d165adba607f10a1e4035df831"
+    "sha256": "f7de5f9ea6743e1e2e0e1a861186540a15e6814dd2162272c877e19a314bea2a"
    },
    {
     "path": "starstone_bp/scripts/killCredit.js",
-    "sha256": "9a3e08e4852919761ebf989b3c805a20b24a3bbbbb21b19c1dcf626577879403"
+    "sha256": "35a7e78a4865335fc7c6de94c3cdd81406b9c11d9d3d2826e7787c9fb05a1be6"
    },
    {
     "path": "starstone_bp/scripts/timedDevices.js",
-    "sha256": "d0e95920e239402f0f8d2231b0838849bb9644559f6a8abd66d27dd7917f6bbd"
+    "sha256": "77be413109a6837574b05a8a363fa910fcf4c8d2229ad5867ab834ecfb6fbc97"
    }
   ],
   "featureId": "starstone:flame_jet",
@@ -1157,15 +1157,15 @@
    },
    {
     "path": "starstone_bp/scripts/damageStep.js",
-    "sha256": "9932f2daaeeddcb923fdc9e8a738deb6dbe653d165adba607f10a1e4035df831"
+    "sha256": "f7de5f9ea6743e1e2e0e1a861186540a15e6814dd2162272c877e19a314bea2a"
    },
    {
     "path": "starstone_bp/scripts/killCredit.js",
-    "sha256": "9a3e08e4852919761ebf989b3c805a20b24a3bbbbb21b19c1dcf626577879403"
+    "sha256": "35a7e78a4865335fc7c6de94c3cdd81406b9c11d9d3d2826e7787c9fb05a1be6"
    },
    {
     "path": "starstone_bp/scripts/timedDevices.js",
-    "sha256": "d0e95920e239402f0f8d2231b0838849bb9644559f6a8abd66d27dd7917f6bbd"
+    "sha256": "77be413109a6837574b05a8a363fa910fcf4c8d2229ad5867ab834ecfb6fbc97"
    }
   ],
   "featureId": "starstone:flame_jet",
@@ -1272,7 +1272,7 @@
   "evidence": [
    {
     "path": "starstone_bp/block_materials.json",
-    "sha256": "993e9891060cfe4e0e5564e1d35ec910bef049b80d0a2aff03823f314d9f8fe9"
+    "sha256": "7a0f750efe061a3c463c57bfcafb9721dcc13b2a67465bb501c90fb989005c7f"
    },
    {
     "path": "starstone_bp/blocks/hardlight_panel.json",
@@ -1284,11 +1284,11 @@
    },
    {
     "path": "starstone_bp/scripts/networkPower.js",
-    "sha256": "076c25e0c73eae8e4d2b5a0743df7f6e79e86433ab3b999cadd70db1d978de75"
+    "sha256": "41dee4b5d849a7bb4088e96a30886d262a8163a648a9e381a930adacf6c97572"
    },
    {
     "path": "starstone_bp/scripts/panelComponent.js",
-    "sha256": "1b3e55030fbf38729d8ad11ec877cf567713b506d45abb8d161d78aa17c02cf1"
+    "sha256": "09ca2a0203171bd652f0ad3c8aba9034ea700791a95f49522e5314dcf6a7cdd6"
    },
    {
     "path": "starstone_rp/local_lighting/local_lighting.json",
@@ -1307,11 +1307,11 @@
    },
    {
     "path": "starstone_bp/scripts/networkPower.js",
-    "sha256": "076c25e0c73eae8e4d2b5a0743df7f6e79e86433ab3b999cadd70db1d978de75"
+    "sha256": "41dee4b5d849a7bb4088e96a30886d262a8163a648a9e381a930adacf6c97572"
    },
    {
     "path": "starstone_bp/scripts/panelComponent.js",
-    "sha256": "1b3e55030fbf38729d8ad11ec877cf567713b506d45abb8d161d78aa17c02cf1"
+    "sha256": "09ca2a0203171bd652f0ad3c8aba9034ea700791a95f49522e5314dcf6a7cdd6"
    }
   ],
   "featureId": "starstone:hardlight_panel",
@@ -1326,11 +1326,11 @@
    },
    {
     "path": "starstone_bp/scripts/networkPower.js",
-    "sha256": "076c25e0c73eae8e4d2b5a0743df7f6e79e86433ab3b999cadd70db1d978de75"
+    "sha256": "41dee4b5d849a7bb4088e96a30886d262a8163a648a9e381a930adacf6c97572"
    },
    {
     "path": "starstone_bp/scripts/panelComponent.js",
-    "sha256": "1b3e55030fbf38729d8ad11ec877cf567713b506d45abb8d161d78aa17c02cf1"
+    "sha256": "09ca2a0203171bd652f0ad3c8aba9034ea700791a95f49522e5314dcf6a7cdd6"
    }
   ],
   "featureId": "starstone:hardlight_panel",
@@ -1345,11 +1345,11 @@
    },
    {
     "path": "starstone_bp/scripts/networkPower.js",
-    "sha256": "076c25e0c73eae8e4d2b5a0743df7f6e79e86433ab3b999cadd70db1d978de75"
+    "sha256": "41dee4b5d849a7bb4088e96a30886d262a8163a648a9e381a930adacf6c97572"
    },
    {
     "path": "starstone_bp/scripts/panelComponent.js",
-    "sha256": "1b3e55030fbf38729d8ad11ec877cf567713b506d45abb8d161d78aa17c02cf1"
+    "sha256": "09ca2a0203171bd652f0ad3c8aba9034ea700791a95f49522e5314dcf6a7cdd6"
    }
   ],
   "featureId": "starstone:hardlight_panel",
@@ -1379,11 +1379,11 @@
    },
    {
     "path": "starstone_bp/scripts/networkPower.js",
-    "sha256": "076c25e0c73eae8e4d2b5a0743df7f6e79e86433ab3b999cadd70db1d978de75"
+    "sha256": "41dee4b5d849a7bb4088e96a30886d262a8163a648a9e381a930adacf6c97572"
    },
    {
     "path": "starstone_bp/scripts/panelComponent.js",
-    "sha256": "1b3e55030fbf38729d8ad11ec877cf567713b506d45abb8d161d78aa17c02cf1"
+    "sha256": "09ca2a0203171bd652f0ad3c8aba9034ea700791a95f49522e5314dcf6a7cdd6"
    }
   ],
   "featureId": "starstone:hardlight_panel",
@@ -1394,7 +1394,7 @@
   "evidence": [
    {
     "path": "starstone_bp/block_materials.json",
-    "sha256": "993e9891060cfe4e0e5564e1d35ec910bef049b80d0a2aff03823f314d9f8fe9"
+    "sha256": "7a0f750efe061a3c463c57bfcafb9721dcc13b2a67465bb501c90fb989005c7f"
    },
    {
     "path": "starstone_bp/blocks/hologram_pedestal.json",
@@ -1406,7 +1406,7 @@
    },
    {
     "path": "starstone_bp/scripts/hologramPedestal.js",
-    "sha256": "1b4fdd294ca416973d011af12e0eaf4d1e454134a925797fdc8c76bb19fae6bd"
+    "sha256": "173748587fd808d0a4babb58318c9919c3b24e7aeee3d761ef9503e66223dfb4"
    },
    {
     "path": "starstone_rp/local_lighting/local_lighting.json",
@@ -1425,7 +1425,7 @@
    },
    {
     "path": "starstone_bp/scripts/hologramPedestal.js",
-    "sha256": "1b4fdd294ca416973d011af12e0eaf4d1e454134a925797fdc8c76bb19fae6bd"
+    "sha256": "173748587fd808d0a4babb58318c9919c3b24e7aeee3d761ef9503e66223dfb4"
    }
   ],
   "featureId": "starstone:hologram_pedestal",
@@ -1440,7 +1440,7 @@
    },
    {
     "path": "starstone_bp/scripts/hologramPedestal.js",
-    "sha256": "1b4fdd294ca416973d011af12e0eaf4d1e454134a925797fdc8c76bb19fae6bd"
+    "sha256": "173748587fd808d0a4babb58318c9919c3b24e7aeee3d761ef9503e66223dfb4"
    }
   ],
   "featureId": "starstone:hologram_pedestal",
@@ -1455,7 +1455,7 @@
    },
    {
     "path": "starstone_bp/scripts/hologramPedestal.js",
-    "sha256": "1b4fdd294ca416973d011af12e0eaf4d1e454134a925797fdc8c76bb19fae6bd"
+    "sha256": "173748587fd808d0a4babb58318c9919c3b24e7aeee3d761ef9503e66223dfb4"
    }
   ],
   "featureId": "starstone:hologram_pedestal",
@@ -1470,7 +1470,7 @@
    },
    {
     "path": "starstone_bp/scripts/hologramPedestal.js",
-    "sha256": "1b4fdd294ca416973d011af12e0eaf4d1e454134a925797fdc8c76bb19fae6bd"
+    "sha256": "173748587fd808d0a4babb58318c9919c3b24e7aeee3d761ef9503e66223dfb4"
    }
   ],
   "featureId": "starstone:hologram_pedestal",
@@ -1485,7 +1485,7 @@
    },
    {
     "path": "starstone_bp/scripts/hologramPedestal.js",
-    "sha256": "1b4fdd294ca416973d011af12e0eaf4d1e454134a925797fdc8c76bb19fae6bd"
+    "sha256": "173748587fd808d0a4babb58318c9919c3b24e7aeee3d761ef9503e66223dfb4"
    }
   ],
   "featureId": "starstone:hologram_pedestal",
@@ -1500,7 +1500,7 @@
    },
    {
     "path": "starstone_bp/scripts/hologramPedestal.js",
-    "sha256": "1b4fdd294ca416973d011af12e0eaf4d1e454134a925797fdc8c76bb19fae6bd"
+    "sha256": "173748587fd808d0a4babb58318c9919c3b24e7aeee3d761ef9503e66223dfb4"
    }
   ],
   "featureId": "starstone:hologram_pedestal",
@@ -1515,7 +1515,7 @@
    },
    {
     "path": "starstone_bp/scripts/hologramPedestal.js",
-    "sha256": "1b4fdd294ca416973d011af12e0eaf4d1e454134a925797fdc8c76bb19fae6bd"
+    "sha256": "173748587fd808d0a4babb58318c9919c3b24e7aeee3d761ef9503e66223dfb4"
    }
   ],
   "featureId": "starstone:hologram_pedestal",

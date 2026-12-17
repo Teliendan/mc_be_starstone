@@ -1,6 +1,6 @@
 // killCredit.js
 //
-// Kill credit for timed devices (docs/DESIGN.md, "Kill credit, the trident way"): a trap's hits name
+// Kill credit for timed devices (docs/TRAPS.md, "Kill credit, the trident way"): a trap's hits name
 // the player who last switched on a generator that is still on in the trap's network. Placing a
 // generator counts (it starts enabled); switching one off removes its credit. Redstone inputs carry
 // no player, so a network powered only through them credits nobody (drops, no XP).

@@ -5,7 +5,7 @@
 //
 // An ordinary network is on when any of its sources is on (anySourceOnSteps). A Hardlight Panel group has no sources:
 // it is on when any lane that feeds it is on (panelPoweredSteps), and the feeding network never learns about it
-// (docs/DESIGN.md "Hardlight Panel": one-way links, a feed contact is never an edge).
+// (docs/FORCE-FIELD.md: one-way links, a feed contact is never an edge).
 
 import runtime, { isCompleteNetwork, warmProbes } from "./networkRuntime.js";
 import { descriptorForBlock } from "./electricalBlocks.js";

@@ -4,7 +4,7 @@ Run from the workspace root:  python -I mods/starstone/tools/make_hardlight_pane
 Writes every file listed in build() (path -> bytes). --check builds all of them in memory, compares with disk and exits 1
 on any difference, without writing. The sounds come from make_hardlight_sounds.py.
 
-Design (IDEAS/DESIGN.md "Hardlight Panel", owner picks 2026-12-01): thin 3 px sheet flush with one cell side, placed with its own
+Design (docs/FORCE-FIELD.md, owner picks): thin 3 px sheet flush with one cell side, placed with its own
 starstone:facing state (6 facings x on/off = 12 permutations); on = solid and lit, off = no collision. The art is
 the owner's A2b (on, fill scaled to 50 %) and Off 1; only the lines glow (MERS). Box numbers come from the probe rounds.
 """

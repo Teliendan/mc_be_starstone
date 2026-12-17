@@ -1,5 +1,5 @@
 // Spike Trap: shared beat, front-cell rule, damage step, kill credit choice and network topology
-// (docs/DESIGN.md "Timed devices and the Spike Trap").
+// (docs/TRAPS.md).
 import assert from 'node:assert/strict';
 import { fixture, drain } from './runtimeFixture.mjs';
 const { beatOf, strikesAt, nextSetting, changesSetting, frontOf, frontRule, overlapsCell, PERIODS, SPIKE_DAMAGE } =

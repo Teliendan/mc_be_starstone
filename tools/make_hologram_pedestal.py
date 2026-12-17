@@ -1,10 +1,10 @@
-"""Generate the Hologram Pedestal (docs/DESIGN.md "Hologram Pedestal"; probe history in docs/IDEAS.md).
+"""Generate the Hologram Pedestal (docs/HOLOGRAM.md).
 
 Run from the workspace root:  python -I mods/starstone/tools/make_hologram_pedestal.py [--check]
 Writes every file listed in build() (path -> bytes). --check builds all of them in memory, compares with disk and exits 1
 on any difference.
 
-Owner decisions that are still open (docs/DESIGN.md "Hologram Pedestal, open decisions") live in DECISIONS below: each is one
+Owner decisions that are still open (docs/HOLOGRAM.md "Decisions D1-D9") live in DECISIONS below: each is one
 value. The display constants live in tools/hologram_calibration.json only (the contract with the measuring station: every
 constant is its own `v.xx = ` line of the client entity's pre_animation).
 """
@@ -39,7 +39,7 @@ COMPONENTS = ["starstone:hologram_pedestal", "starstone:piston_support", "starst
 CALIBRATION = json.loads((MOD / "tools" / "hologram_calibration.json").read_text(encoding="utf-8"))
 
 # Open owner decisions (plan section C, 2026-12-04): the planner's recommended option is the default. Change one value here,
-# run the generator, then follow the "Changing a decision" list in docs/DESIGN.md (names are in localization/catalog.json).
+# run the generator, then follow the line after the D1-D9 table in docs/HOLOGRAM.md (names are in localization/catalog.json).
 DECISIONS = {
     # D2 selection box [x, y, z] in model units: [14, 16, 14] = the floating item is clickable; [14, 4, 14] = base only.
     "selection_size": [14, 16, 14],
@@ -262,7 +262,7 @@ def entity_geo():
 
 
 def clock_lines():
-    """The world clock (docs/DESIGN.md "Hologram Pedestal", the clock) behind the rings, the bob and the flicker. Below 2^24
+    """The world clock (docs/HOLOGRAM.md, "The world clock") behind the rings, the bob and the flicker. Below 2^24
     ticks q.time_stamp is exact and this is mod(T, 80) + frame_alpha. Above it the stamp steps (float32), so every client
     interpolates between steps."""
     turn = CALIBRATION["clock_ticks"]

@@ -1,9 +1,9 @@
 # Starstone idea list
 
-Non-trap uses for Starstone networks. Owner triage 2026-11-30 (Bedrock 1.26.65); nothing here is built
-except the Block of Starstone (accepted) and the Hardlight Panel (owner check pending). Traps and timed-device rules: [DESIGN.md](DESIGN.md).
+Non-trap uses for Starstone networks, owner-triaged. Nothing listed here is built; built devices are in
+[DESIGN.md](DESIGN.md), [TRAPS.md](TRAPS.md), [FORCE-FIELD.md](FORCE-FIELD.md) and [HOLOGRAM.md](HOLOGRAM.md).
 
-## Ground rules (owner, 2026-11-30)
+## Ground rules (owner)
 
 - **No item generators.** Devices move, sort, show or switch things; they never create items or durability.
 - **No copies of vanilla redstone components.** If a vanilla block already does it (daylight sensor,
@@ -14,10 +14,6 @@ except the Block of Starstone (accepted) and the Hardlight Panel (owner check pe
   tablet is the performance target.
 
 ## Build (owner wants these)
-
-### Hardlight Panel (force field)
-
-Built 2026-12-02 (`f17e623`, `0e91cfa`); design, decisions and probe results moved to [DESIGN.md](DESIGN.md) "Hardlight Panel".
 
 ### Glow Glass
 
@@ -30,8 +26,8 @@ Open decisions:
 - Light when on: 15 like the Lamp, or lower so it reads as glowing glass rather than a lamp.
 - Drops itself (like the Redstone Lamp; recommended, it contains Crystal) or only with Silk Touch (glass
   parity).
-- One colour first; dye colours and a pane variant later (each costs block permutations: the budget work
-  in `f3d3847` applies).
+- One colour first; dye colours and a pane variant later (each costs block permutations: see the budget in
+  [NEON-LETTERS.md](NEON-LETTERS.md)).
 
 ### Starstone Sorter (one-block item filter)
 
@@ -70,12 +66,12 @@ Open decisions:
 Probe first: does a sorter checking every few ticks catch every item passing through the hopper above
 (hopper transfer timing in Bedrock), and the cost of 30 armed sorters on the tablet.
 
-### Elytra Launch Pad (owner, 2026-11-30)
+### Elytra Launch Pad (owner)
 
 A powered pad that throws whatever stands on it upward: an elytra takeoff without a firework or a tower,
 a jump pad, a mob or item launcher. Takeoff only, no boost in flight; fireworks still pay for distance.
 
-Owner decisions 2026-11-30 (simplified; **no complicated scripts**: no tracking of launched players, no
+Owner decisions (simplified; **no complicated scripts**: no tracking of launched players, no
 per-tick checks):
 
 - **Launches everybody** on the pad: players, mobs, maybe items (players by `applyKnockback`, other
@@ -103,7 +99,7 @@ the tablet in multiplayer (server-driven movement can rubber-band); the elytra o
 `onEntityFallOn` fires before the fall damage on the same tick (else the landing route needs another
 approach); whether landing on a waterlogged pad counts as landing in water.
 
-### Fill Gauge (owner idea and go-ahead, 2026-11-30)
+### Fill Gauge (owner idea and go-ahead)
 
 A strip mounted on a container's face that shows how full it is while powered. Chests, barrels, shulker
 boxes, hoppers: anything with an inventory. A display, not a redstone copy: it outputs nothing.
@@ -123,7 +119,7 @@ boxes, hoppers: anything with an inventory. A display, not a redstone copy: it o
 Open decisions:
 
 - Step count: 8 or 15 (comparator parity). Each step multiplies the block's permutations (face, level,
-  powered, contacts): check against the permutation budget (`f3d3847`).
+  powered, contacts): check against the permutation budget ([NEON-LETTERS.md](NEON-LETTERS.md)).
 - Vertical or horizontal strip.
 - Later, maybe: a mode that powers the network when the container is full ("chest full" alarm). This
   overlaps the comparator, so check it against the no-copies rule.
@@ -131,34 +127,12 @@ Open decisions:
 Probe: mounting on a chest side (the chest model is inset, and partial-block support is unvalidated;
 barrels are full cubes); a double chest reports all 54 slots; polling cost of 20 gauges on the tablet.
 
-### Hologram Pedestal (owner idea; accepted in game 2026-12-04, Bedrock 1.26.65)
-
-Final design, decisions and accepted limits: `DESIGN.md` "Hologram Pedestal". A vanilla glow item frame covers
-much of this; the pedestal's extra value is floating, facing the viewer, switchable with power, and showing blocks in 3D.
-
-### Block of Starstone (owner idea, 2026-11-30) - built, accepted in game 2026-11-30 (Bedrock 1.26.65), commit `4ab4bb1`
-
-Storage block of pure Starstone, the counterpart of the Block of Redstone: 9 Starstone Dust craft one block,
-one block crafts back into 9 dust. It stores and decorates.
-
-- **Light 6** (owner): between the ore (3, faint) and the Lamp (15, shines); never a cheaper light than the Lamp.
-- **Not a power source** (owner confirmed): a powering block would copy the Generator. It conducts ordinary
-  redstone like a gold block.
-- Material as the Block of Redstone (`redstone_block` profile, any tool collects it); pistons push and pull it;
-  Items tab, where vanilla keeps the Block of Redstone.
-- Look (owner pick from variant sheets): powered-energy colours, **lit from inside** (brightest middle), a
-  one-texel dark frame, three white sparks (`make_block_art.py` `starstone_block`). Rejected: a darker blue
-  with a light vanilla frame (too dark; a light frame breaks the light-inside look), no frame (blocks merge),
-  the palest ramp (reads as ice).
-- Vibrant Visuals: graded glow on every tone but the dark frame (`pbr_spec.json`). Glow on the bright middle
-  only left the mid cyan grey-teal at night, "like lichen" (owner in game).
-
-### In-game manual (owner idea, 2026-11-22 and 2026-11-30)
+### In-game manual (owner idea)
 
 A guide book item, "like all the cool mods have", that explains what a player cannot discover alone:
 power networks, wiring rules (wall placement, inner corners, conduits through walls, bridges for crossings,
 redstone adapters) and **recipe unlocks** (a recipe appears when its material is first picked up, so a new
-player sees no Starstone recipes until they find Dust). Also in [TODO.md](TODO.md), "Later".
+player sees no Starstone recipes until they find Dust).
 
 Route: a custom item that opens `@minecraft/server-ui` forms on use (a contents page of buttons, one
 `ActionFormData` page per topic with back navigation). Click-driven, nothing runs in the background.
@@ -179,7 +153,7 @@ Open decisions:
 ### Keycard Reader
 
 A source that turns on when a player interacts holding the matching key item (e.g. a renamed Crystal).
-Click-driven, nothing runs in the background. Pairs with the Hardlight Panel as a locked door.
+Click-driven, nothing runs in the background. Pairs with the Force Field as a locked door.
 
 ## Later
 
@@ -197,7 +171,7 @@ Known issue: the destination may be in an unloaded chunk, so pads need a saved p
 ## Not discussed yet (check against the no-redstone-copies rule)
 
 - Lift Pads: jump up, sneak down to the next pad in the column; only players on pads are checked.
-- Speed pads (the launch pad moved to Build).
+- Speed pads (the launch pad is under Build).
 - Item Link: sender on a container, receivers on the same network, a few items per beat, filtered;
   long-distance item transport over the network.
 - Fan: pushes mobs and items in front, every few ticks.

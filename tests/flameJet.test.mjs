@@ -1,5 +1,5 @@
 // Flame Jet: flame rule, reach, particle, burn and hit, network topology and block definition
-// (docs/DESIGN.md "Flame Jet").
+// (docs/TRAPS.md "Flame Jet").
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { fixture, drain, mc } from './runtimeFixture.mjs';

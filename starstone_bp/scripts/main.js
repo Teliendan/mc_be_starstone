@@ -43,10 +43,10 @@ registerChunkController();
 registerRedstoneAdapters();
 registerPistonController();
 
-// Spike Trap: shared beat, display entity, damage step and kill credit (docs/DESIGN.md).
+// Spike Trap: shared beat, display entity, damage step and kill credit (docs/TRAPS.md).
 registerTimedDevices();
 
-// Hardlight Panel: placement discovery; panel groups follow their feeding networks (docs/DESIGN.md).
+// Hardlight Panel: placement discovery; panel groups follow their feeding networks (docs/FORCE-FIELD.md).
 registerPanelController();
 
 // Creative pick-block on a dyed letter, cable or inner corner gives the normal item; dye and Dust recolour a letter.
@@ -56,5 +56,5 @@ registerNeonRecolor();
 // Conduit Elbow: the bend from the clicked face and edge, and the held-item placement hint.
 registerConduitElbow();
 
-// Hologram Pedestal: item display, spin settings and the power-driven hologram (docs/DESIGN.md).
+// Hologram Pedestal: item display, settings and the power-driven hologram (docs/HOLOGRAM.md).
 registerHologramPedestal();

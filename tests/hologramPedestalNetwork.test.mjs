@@ -1,4 +1,4 @@
-// Hologram Pedestal, network side (docs/DESIGN.md "Hologram Pedestal"): a floor-only consumer with a FIXED mount face
+// Hologram Pedestal, network side (docs/HOLOGRAM.md): a floor-only consumer with a FIXED mount face
 // (constants.js FIXED_MOUNT_FACE) that follows the Lamp's rules everywhere: descriptor, live walk, break split, support,
 // pistons, chunk segments, outer-edge wraps. The display and the item are tested in hologramPedestal.test.mjs.
 import assert from 'node:assert/strict';

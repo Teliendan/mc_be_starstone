@@ -265,7 +265,7 @@ PACKED = hexes('#1b58d6', '#2484ee', '#2aa6ff', '#45c2ff', '#5fdcff', '#9eedff',
 def starstone_block():
     """Block of Starstone (owner accepted in game 2026-11-30): nine Dust packed in the layout of the vanilla redstone
     block (a frame around a grainy field), but lit from inside: brightest in the middle, darker to a one-texel
-    dark frame; three white sparks. A light frame broke the light-inside look (docs/IDEAS.md)."""
+    dark frame; three white sparks. A light frame broke the light-inside look (docs/DESIGN.md "Block of Starstone")."""
     c = Canvas()
 
     def value(x, y):
@@ -440,7 +440,7 @@ def lamp(powered):
 
 # ---------------------------------------------------------------- spike trap
 
-# Indicator lamps in the casing's rivet corners (docs/DESIGN.md, Spike Trap "Indicators"): the phase lamp
+# Indicator lamps in the casing's rivet corners (docs/TRAPS.md, Spike Trap "Indicators"): the phase lamp
 # top-left (Magenta / Yellow, vanilla dye names); white speed pips fill clockwise from the next corner
 # (owner 2026-11-29): top-right (slow), + bottom-right (normal), + bottom-left (quick). Every face of the
 # trap shows its texture unmirrored (top and bottom only turned), so the fill reads clockwise on all of them.
@@ -546,7 +546,7 @@ def spike_trap_face(family):
 
 # ---------------------------------------------------------------- flame jet
 
-# Flame Jet (docs/DESIGN.md "Flame Jet"): the Spike Trap casing and lamps with warm vents, so a placed jet reads
+# Flame Jet (docs/TRAPS.md "Flame Jet"): the Spike Trap casing and lamps with warm vents, so a placed jet reads
 # as fire from the side (owner pick 2026-11-30): the two vent slots hold embers, dim unpowered, glowing armed.
 # Working face: the same brushed iron with one round nozzle in the middle (owner 2026-11-30: "only one central
 # hole"); symmetric, so one texture serves every orientation.

@@ -260,7 +260,7 @@
           "counterpart": "minecraft:redstone_block",
           "expected": 6,
           "reason": "Owner 2026-11-30: pure Starstone glows, more than the ore (3) and far less than the Lamp (15). Vanilla Block of Redstone emits 0.",
-          "source": "mods/starstone/docs/GRAPHICS.md; mods/starstone/docs/IDEAS.md"
+          "source": "mods/starstone/docs/DESIGN.md"
         },
         "minecraft:redstone_conductivity": {
           "counterpart": "minecraft:gold_block",

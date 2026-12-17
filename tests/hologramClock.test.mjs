@@ -1,4 +1,4 @@
-// Hologram Pedestal world clock (rings, bob, flicker) (docs/DESIGN.md "Hologram Pedestal", the clock). q.time_stamp is a float32 tick count: above
+// Hologram Pedestal world clock (rings, bob, flicker) (docs/HOLOGRAM.md, "The world clock"). q.time_stamp is a float32 tick count: above
 // 2^24 ticks (about 9.7 days of play) it steps by 2, 4, 8... and a plain `time_stamp + frame_alpha` would stutter. The client
 // entity's pre_animation lines interpolate between steps. This test runs a float32 mirror of those exact lines over 60 fps
 // frames against 20 TPS ticks, for two entities created at different frames. DOCUMENTED/INFERRED, NOT YET CHECKED IN GAME.

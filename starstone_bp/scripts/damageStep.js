@@ -1,6 +1,6 @@
 // damageStep.js
 //
-// The one damage step shared by every timed device (docs/DESIGN.md, "One damage step for all
+// The one damage step shared by every timed device (docs/TRAPS.md, "One damage step for all
 // devices"). A device never damages an entity itself: it queues (entity, amount, attacker), and the
 // flush gives each entity ONE hit with the summed amount. Several same-tick hits would otherwise be
 // swallowed by the hurt cooldown (a six-trap chamber dealt one trap's damage per

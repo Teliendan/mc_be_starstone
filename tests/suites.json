@@ -139,24 +139,6 @@
     "walk-cache": [
       "walkCache.test.mjs"
     ],
-    "ore-parity": [
-      "oreExperience.test.mjs",
-      "oreLoot.test.mjs",
-      "harvestGate.test.mjs",
-      "eventWiring.test.mjs"
-    ],
-    "input-investigation": [
-      "redstoneAdapters.test.mjs",
-      "powerBudget.test.mjs",
-      "staleMetadata.test.mjs"
-    ],
-    "native-input": [
-      "redstoneAdapters.test.mjs",
-      "supportConnections.test.mjs",
-      "eventWiring.test.mjs",
-      "powerBudget.test.mjs",
-      "staleMetadata.test.mjs"
-    ],
     "geometry-tables": [
       "geometryTables.test.mjs"
     ],

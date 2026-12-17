@@ -1,42 +1,51 @@
-# Redstone adapter API and behavior
+# Redstone adapters (Redstone Input and Output)
 
-Owner-approved native input, 2026-10-21. Bedrock1.26.52; written against server API 2.8.0 (the manifest now uses 2.12.0, Bedrock 1.26.70).
-Input and output block format 1.26.70 (moved 2026-12-10 from 1.26.0 and 1.21.120), both with explicit `use_liquid_clipping:true`. No experimental features.
+The only bridge between vanilla redstone and a Starstone network; code `redstoneAdapters.js`. Both blocks are block format
+1.26.70 with an explicit `use_liquid_clipping: true` (do not drop it) and use no experimental features, no `firstUpdate`,
+no beta API.
 
 ## Output
 
-`minecraft:redstone_producer` supplies0/15 on all six connected faces. The
-canonical strong face is down, toward mounting support; `transform_relative:true`
-rotates it with wall/ceiling mounts. Existing output fields and network budgets
-are unchanged. [Official producer reference](https://learn.microsoft.com/en-us/minecraft/creator/reference/content/blockreference/examples/blockcomponents/minecraftblock_redstone_producer?view=minecraft-bedrock-stable).
+- `minecraft:redstone_producer` gives 0/15 on all six connected faces. The canonical strong face is down, toward the
+  mounting support; `transform_relative: true` rotates it with wall and ceiling mounts.
+- Network write budgets are unchanged ([PERFORMANCE.md](PERFORMANCE.md)); writes coalesce newer levels, so there is no
+  pulse-fidelity promise through large networks ([TODO.md](TODO.md) known limits).
 
 ## Input
 
-The base `minecraft:redstone_consumer` uses `min_power:0` and
-`propagates_power:false`. The existing `starstone:surface` component's stable
-`onRedstoneUpdate` hook forwards current receiver power to the adapter controller:
-positive means on, zero means off. Analog positive-to-positive changes do not
-create binary transitions. Actual/committed state supplies deduplication;
-previous tick power is not treated as the previous callback state.
+- Base `minecraft:redstone_consumer {min_power: 0, propagates_power: false}`. The shared `starstone:surface` component's
+  `onRedstoneUpdate` hook forwards the received power to the adapter controller: positive = on, zero = off. A change from
+  one positive level to another is not a transition.
+- **Callbacks are the only power authority.** Deduplication is against the committed state, not the previous tick's power.
+  Only the signal the engine delivers to the block counts: a powered neighbour alone no longer turns the input on (the older
+  "maximum of six neighbours" rule is gone). The durable `sourceChanged` owner and the loaded-network fallback remain.
+- Starstone power never writes the input's source flag (no feedback through its own visual state). An unavailable support
+  keeps the previous state.
+- **Initial read**: a newly tracked input (load, placement, network discovery; not a first callback) gets one deferred
+  `block.getRedstonePower()` read. Diagnostics report `initialReads`.
+- **Periodic pass**: every 100 ticks known inputs are queued, 32 per deferred run, for a visuals-only refresh of the contact
+  masks. It never reads or commits power. Stale loaded entries are dropped; the timer stops when no input is tracked. There
+  is no neighbour-power fallback, per-tick service or world scan.
+- Topology is not rebuilt per edge. No native passthrough, conductor or producer is added to the input. Mounting guards,
+  water behaviour, shapes, ports and saved identifiers are unchanged.
 
-This deliberately replaces the old maximum-of-six-neighbors rule. A neighboring
-powered block alone no longer enables input: native delivery determines the
-received signal. Source updates keep the durable `sourceChanged` owner and the
-existing loaded-network fallback. Starstone power never writes the input's source flag, which prevents feedback through its
-own visual state; unavailable supports retain the previous state. The adapter's emblem is a
-conversion arrow, not a placement direction. Red `starstone:powered` and blue
-`starstone:star_powered` remain independent. Topology is not rebuilt per edge.
+## Looks and states
 
-A newly tracked input (load, placement, network discovery; not a first callback) gets one
-deferred `getRedstonePower()` read. Every 100 game ticks known inputs are queued (32 per
-deferred run) for a visuals-only refresh of the contact masks; this pass never reads or
-commits power, because callbacks are the only authority. No neighbor-power fallback,
-per-tick service or world scan. Stale loaded entries are removed and the timer stops when
-no inputs remain. Diagnostics report `initialReads`.
+- The adapter's emblem is a conversion arrow, not a placement direction. Red `starstone:powered` (redstone side) and blue
+  `starstone:star_powered` (Starstone side) are independent.
+- Arm edges (`adapterArms` / `withAdapterArms`): each of the four edges shows nothing, a blue arm or a red arm
+  (`arms_ne`, `arms_sw` of 9 values each). **Blue wins an edge that meets both**: only an outside-edge wrap beside a
+  redstone part can produce that, and both arms are the same box (they z-fought).
+- Permutations: Input 9 x 9 x 2 x 2 x 6 faces = 1,944; Output 9 x 9 x 2 x 6 = 972 ([NEON-LETTERS.md](NEON-LETTERS.md) budget).
 
-Input migration explicitly preserves prior `use_liquid_clipping:true`. Existing
-mounting guards, water behavior, shapes, network ports and saved identifiers
-remain. No native passthrough/conductor/producer is added to the input. There is
-no dependency on pre-release `firstUpdate`, neighbor-change APIs or Beta APIs.
+## Compatibility
 
-Final design, decisions and in-game checks: [VANILLA_PARITY.md](VANILLA_PARITY.md).
+- Adapters placed in 0.5.0 worlds may lose their arms (release-noted in 0.6.0; owner decision: no migration). Saved identifiers are otherwise
+  unchanged.
+
+## Redstone toggling a Generator
+
+Not an adapter: the Generator is its own `redstone_consumer` ([DESIGN.md](DESIGN.md)). Owner in game: button, lever and
+observer pulse flip it once each; placed beside a lit lever it stays enabled; dust is still powered through the casing
+(`propagates_power: true`); a piston push into a powered position does not flip it. Untested: a redstone clock into a
+Redstone Input.

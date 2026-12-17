@@ -1,6 +1,6 @@
 // timedDevices.js
 //
-// Timed devices: the Spike Trap and the Flame Jet (docs/DESIGN.md "Timed devices and the Spike Trap",
+// Timed devices: the Spike Trap and the Flame Jet (docs/TRAPS.md,
 // "Flame Jet").
 //
 // - Power arms a device; it keeps its own rhythm. The network never carries a periodic signal.

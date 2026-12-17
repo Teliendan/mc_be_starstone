@@ -1,6 +1,6 @@
 // hologramPedestal.js
 //
-// Hologram Pedestal (docs/DESIGN.md "Hologram Pedestal").
+// Hologram Pedestal (docs/HOLOGRAM.md).
 //
 // - The block is a floor consumer powered by the Lamp rule (constants.js FIXED_MOUNT_FACE; nothing here touches the network).
 // - Use an item on it: its TYPE is stored (world dynamic property per pedestal) and a display entity shows it: it faces each player, floats and may flicker.
@@ -21,7 +21,7 @@ import { message } from "./messages.js";
 
 const TAG = "[Starstone]";
 
-// --- Owner-tunable choices (docs/DESIGN.md "Hologram Pedestal, open decisions") ---------------------------------------
+// --- Owner-tunable choices (docs/HOLOGRAM.md "Decisions D1-D9") ---------------------------------------
 // Sounds: set / clear / cycle. One entry each: id, volume, pitch.
 export const SOUNDS = {
     set: { id: "random.pop", volume: 0.6, pitch: 1.0 },

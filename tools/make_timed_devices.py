@@ -7,7 +7,7 @@ art in make_block_art.py also reads, so sockets and spikes cannot drift apart.
 Flame Jet: the flame particle effect and its 4-frame flipbook texture (no entity).
 
 Run from the workspace root:  python -I mods/starstone/tools/make_timed_devices.py
-Design: docs/DESIGN.md "Timed devices and the Spike Trap", "Flame Jet".
+Design: docs/TRAPS.md.
 """
 import json
 import random

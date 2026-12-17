@@ -24,17 +24,17 @@ export const REDSTONE_OUTPUT_ID = "starstone:redstone_output";
 export const SPIKE_TRAP_ID = "starstone:spike_trap";
 export const SPIKE_DISPLAY_ID = "starstone:spike_trap_display";
 export const FLAME_JET_ID = "starstone:flame_jet";
-// Hologram Pedestal (docs/DESIGN.md "Hologram Pedestal"): a floor-only consumer powered by the Lamp rule; its display entity
+// Hologram Pedestal (docs/HOLOGRAM.md): a floor-only consumer powered by the Lamp rule; its display entity
 // shows the item type stored in the block's world property. The mount face is fixed (FIXED_MOUNT_FACE below).
 export const HOLOGRAM_PEDESTAL_ID = "starstone:hologram_pedestal";
 export const HOLOGRAM_DISPLAY_ID = "starstone:hologram_pedestal_display";
-// Hardlight Panel (docs/DESIGN.md): a thin switching sheet that conducts only to other panels; networks feed it, it never feeds back.
+// Force Field, block hardlight_panel (docs/FORCE-FIELD.md): a thin switching sheet that conducts only to other panels; networks feed it, it never feeds back.
 export const HARDLIGHT_PANEL_ID = "starstone:hardlight_panel";
 export const PANEL_SOUND_ON = "starstone.hardlight_panel.on";
 export const PANEL_SOUND_OFF = "starstone.hardlight_panel.off";
 export const GENERATOR_SOUND_ON = "starstone.generator.on";
 export const GENERATOR_SOUND_OFF = "starstone.generator.off";
-// Full-cube timed devices (docs/DESIGN.md "Timed devices"): kind "machine", contacts on all but the working face.
+// Full-cube timed devices (docs/TRAPS.md): kind "machine", contacts on all but the working face.
 export const MACHINE_IDS = new Set([SPIKE_TRAP_ID, FLAME_JET_ID]);
 // Neon letters (optional pack starstone_letters_bp, docs/NEON-LETTERS.md): a plain Starstone-blue block and a
 // hidden dyed block per glyph, both flat consumers like the Lamp. Their ids exist only when that pack is on, so

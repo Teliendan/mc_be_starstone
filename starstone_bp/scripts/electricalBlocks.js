@@ -134,7 +134,7 @@ export function panelDescriptor({ powered = false } = {}) {
 // whose world direction is `dir` (a cable arm, a Conduit end, any Generator face, a flat device's tangent port, a
 // Spike Trap back, a Bridge arm). The surface `back` port never feeds, outer-edge wraps never reach a panel (the
 // graph does not ask), and an Inner Corner feeds only along a route its rules allow (FULL_KINDS lists "panel").
-// A panel feeds nothing. One pure helper shared by the live walk and the snapshot builder (docs/DESIGN.md).
+// A panel feeds nothing. One pure helper shared by the live walk and the snapshot builder (docs/FORCE-FIELD.md).
 export function feedLaneToward(descriptor, dir) {
     if (!descriptor?.lanes || descriptor.kind === KIND_PANEL) return undefined;
     if (descriptor.kind === KIND_INNER_CORNER && !innerNeighborAllowed(descriptor, { kind: KIND_PANEL }, dir)) return undefined;

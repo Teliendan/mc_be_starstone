@@ -15,7 +15,7 @@ assert.deepEqual(block.description.states, { 'starstone:setting': [0, 1, 2, 3, 4
 assert.equal(block.description.traits, undefined, 'no placement trait: the mount face is fixed in constants.js');
 assert.deepEqual(block.description.menu_category, { category: 'items', group: 'starstone:itemGroup.name.devices' });
 const states = Object.values(block.description.states).reduce((n, values) => n * values.length, 1);
-assert.equal(states, 16, 'docs/VARIANT-CLEANUP.md budget: 16 permutations');
+assert.equal(states, 16, 'docs/NEON-LETTERS.md budget: 16 permutations');
 
 // Boxes: a low base to walk on, a taller selection (owner decision D2: the floating item is clickable)
 const c = block.components;

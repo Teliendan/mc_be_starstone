@@ -1,4 +1,4 @@
-// Hologram Pedestal runtime (docs/DESIGN.md "Hologram Pedestal"): what a use does, the display entity's life (spawn, adopt,
+// Hologram Pedestal runtime (docs/HOLOGRAM.md): what a use does, the display entity's life (spawn, adopt,
 // hide on power off, forget on every removal path), the stored type and the hold-style rule, against a mock world.
 import assert from 'node:assert/strict';
 import { fixture, mc, drain, worldProperties, renderRawMessage } from './runtimeFixture.mjs';
