@@ -1,4 +1,4 @@
-// M50 (owner, 2026-11-17): a cable at the edge of the loaded area kept only one arm after a
+// A cable at the edge of the loaded area kept only one arm after a
 // repair pass. An unloaded neighbour is not proof that it is gone: the arm toward an
 // unloaded cell (direct or around an outside edge) keeps the state it has.
 import assert from 'node:assert/strict';

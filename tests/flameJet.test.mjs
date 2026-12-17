@@ -1,5 +1,5 @@
 // Flame Jet: flame rule, reach, particle, burn and hit, network topology and block definition
-// (docs/DESIGN.md "Flame Jet"; owner decisions 2026-11-30).
+// (docs/DESIGN.md "Flame Jet").
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { fixture, drain, mc } from './runtimeFixture.mjs';
@@ -9,7 +9,7 @@ const { descriptorForBlock } = await import('../starstone_bp/scripts/electricalB
 const { discoverNetwork } = await import('../starstone_bp/scripts/networkGraph.js');
 
 // --- Owner numbers ---------------------------------------------------------------------------------
-assert.equal(FLAME_DAMAGE, 2, 'owner 2026-11-30');
+assert.equal(FLAME_DAMAGE, 2, 'owner decision');
 assert.ok(FLAME_DAMAGE < SPIKE_DAMAGE, 'less than the spikes');
 assert.equal(FLAME_FIRE_SECONDS, 4, 'Fire Aspect I burn time');
 assert.equal(FLAME_REACH, 2, 'two blocks long');

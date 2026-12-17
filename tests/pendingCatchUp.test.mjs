@@ -1,4 +1,4 @@
-// M50 (owner, 2026-11-17): skipped power writes and inner-corner arms around unloaded chunks.
+// Skipped power writes and inner-corner arms around unloaded chunks.
 //  1. Writes to an unloaded chunk are remembered per chunk (latest desired state wins) and
 //     re-applied by catchUpPending a few ticks after the chunk is back, touching only that
 //     chunk's nodes; cost follows the number of pending chunks and is zero with none.

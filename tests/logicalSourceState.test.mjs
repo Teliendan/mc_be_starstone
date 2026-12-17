@@ -1,4 +1,4 @@
-// M49 (owner, 2026-11-17): after a generator toggle, a later topology commit of ANOTHER
+// After a generator toggle, a later topology commit of ANOTHER
 // chunk of the same logical network must not bring back the source state the graph saw
 // before the toggle. Layout: generator in chunk 0, cables through chunk 1 (unloaded at
 // toggle time), lamp in chunk 2; a cable placed beside the lamp re-commits chunk 2.

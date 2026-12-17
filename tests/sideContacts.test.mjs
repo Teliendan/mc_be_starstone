@@ -1,4 +1,4 @@
-// Owner test feedback 2026-10-26: contacts a player builds beside a device
+// Contacts a player builds beside a device
 // rather than on it.
 //   1. A floor cable beside a horizontal conduit's end reaches into it.
 //   2. An inner corner laid over a conduit end carries the conduit's power.

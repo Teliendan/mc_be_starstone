@@ -1,4 +1,4 @@
-// SS-09: power visuals are written by one engine-paced job. Every job step reads
+// Power visuals are written by one engine-paced job. Every job step reads
 // one block and writes at most one permutation; a newer state supersedes an older
 // unread one; unloaded nodes stay pending. Fixture turns run ONE step of every
 // job per turn, so a turn equals a job step here.

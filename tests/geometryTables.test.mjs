@@ -1,6 +1,6 @@
 // Geometry and descriptor tables: surface frames, port directions, cable neighbour masks,
-// descriptors and bridge lanes (formerly surfaceFrame, portDirections, cableTopology, descriptor
-// and graphNeighbor tests). Pure rules over the face tables; each section keeps its own scope.
+// descriptors and bridge lanes (surfaceFrame, portDirections, cableTopology, descriptor
+// and graphNeighbor sections). Pure rules over the face tables; each section keeps its own scope.
 import assert from 'node:assert/strict';
 import "./runtimeFixture.mjs"; // registers the @minecraft/server loader for networkGraph
 import { FACE_LIST, ARM_NAMES, ARM_BITS, AXIS_X, AXIS_Y, AXIS_Z, AXIS_FOR_FACE } from "../starstone_bp/scripts/constants.js";
@@ -14,7 +14,7 @@ const { findReciprocalLane } = await import("../starstone_bp/scripts/networkGrap
 
 // ======================================================================
 // surfaceFrame.test.mjs
-// Surface-frame table tests for Task 1.4.
+// Surface-frame table tests.
 //
 // ======================================================================
 {
@@ -32,7 +32,7 @@ const { findReciprocalLane } = await import("../starstone_bp/scripts/networkGrap
 
   // Six explicit expected mappings: the four local arms and the support offset for
   // every mounting face. This table is the source of truth the RP transformation
-  // table is checked against (Task 1.5).
+  // table is checked against.
   const EXPECTED = {
     up: {
       normal: [0, 1, 0],
@@ -118,7 +118,7 @@ const { findReciprocalLane } = await import("../starstone_bp/scripts/networkGrap
 
 // ======================================================================
 // portDirections.test.mjs
-// Port-direction back-contact tests for Task 3.5A.
+// Port-direction back-contact tests.
 //
 // Prove the repaired graph direction logic: a surface element's "back" port
 // resolves to supportOffset(mountFace), never to worldOffset, and absolute
@@ -220,7 +220,7 @@ const { findReciprocalLane } = await import("../starstone_bp/scripts/networkGrap
 
 // ======================================================================
 // cableTopology.test.mjs
-// Cable neighbor rule tests for Task 2.1.
+// Cable neighbor rule tests.
 //
 // ======================================================================
 {
@@ -317,7 +317,7 @@ const { findReciprocalLane } = await import("../starstone_bp/scripts/networkGrap
 
 // ======================================================================
 // descriptor.test.mjs
-// Descriptor contract tests for Task 3.3.
+// Descriptor contract tests.
 //
 // Prove the plan section 5.4 descriptor contract: cables expose their current
 // world-space tangent ports, flat sources and consumers expose four joined
@@ -604,7 +604,7 @@ const { findReciprocalLane } = await import("../starstone_bp/scripts/networkGrap
 
 // ======================================================================
 // graphNeighbor.test.mjs
-// Graph neighbor rule tests for Task 2.7.
+// Graph neighbor rule tests.
 //
 // Prove bridge lane isolation: a single bridge contributes two isolated node
 // references, a neighboring cable joins only its matching lane, and two

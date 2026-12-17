@@ -60,4 +60,9 @@ for (const mutate of [
     const broken = structuredClone(ore); mutate(broken);
     assert.throws(() => contract(broken), 'exclusive yield/decay contract must reject broken fixture');
 }
+// Decisions: native pickaxe effectiveness (no hand-tuned item speeds); ore veins never discard on air exposure.
+const oreBlock = read('blocks/ore.json')['minecraft:block'];
+assert.equal(oreBlock.components['minecraft:destructible_by_mining'].item_specific_speeds, undefined,
+    'native pickaxe effectiveness replaces hand-tuned tier times');
+assert.equal(Object.hasOwn(read('features/ore_feature.json')['minecraft:ore_feature'], 'discard_chance_on_air_exposure'), false);
 console.log('native ore loot: approved yield, all Fortune branches, Silk exclusivity, environmental ownership, decay and broken fixtures passed');

@@ -1,4 +1,4 @@
-// Budget test (S1-S4 of the 2026-11-21 performance audit): no job step, callback or microtask burst may do
+// Budget test: no job step, callback or microtask burst may do
 // work that grows with the world. A counting dimension/world counts native calls per call; the drain loop
 // treats every system.run callback, every job step and every callback trigger as one call.
 // Limits per call (performance.md "When a call needs a job"): <= 128 block reads, <= 16 block writes,

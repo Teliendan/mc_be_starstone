@@ -1,4 +1,4 @@
-// generatorToggle tests for Task 4.6.
+// Generator toggle tests.
 //
 // Prove that toggling a generator recomputes only the containing network's
 // powered value, applies power only on a change, and never rebuilds topology:

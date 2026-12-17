@@ -1,4 +1,4 @@
-// Milestone 5 placement-index acceptance tests.  These use the production
+// Placement-index acceptance tests.  These use the production
 // factory with only Bedrock's dynamic-property surface replaced by a Map.
 import assert from 'node:assert/strict';
 import { fixture } from './runtimeFixture.mjs';

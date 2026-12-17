@@ -1,4 +1,4 @@
-// SS-07 structural: a placement merges cached network records instead of
+// A placement merges cached network records instead of
 // re-walking the whole network. The oracle in miniature compares every runtime
 // network with a full rediscovery after each placement.
 import assert from 'node:assert/strict';

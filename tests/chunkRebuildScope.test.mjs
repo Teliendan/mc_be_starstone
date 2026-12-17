@@ -1,4 +1,4 @@
-// SS-01 steps 1-3: an edit rebuilds only the chunk it changed; in-place state
+// An edit rebuilds only the chunk it changed; in-place state
 // changes at an indexed position still reach the chunk snapshot.
 import assert from 'node:assert/strict';
 import { mc, fixture, drain, worldProperties } from './runtimeFixture.mjs';

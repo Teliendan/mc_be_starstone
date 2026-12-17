@@ -1,4 +1,4 @@
-// Budget test for Hardlight Panel walls (milestone M2, same harness as sliceBudget.test.mjs): no job step, callback or microtask burst may do
+// Budget test for Hardlight Panel walls (same harness as sliceBudget.test.mjs): no job step, callback or microtask burst may do
 // work that grows with the world. A counting dimension/world counts native calls per call; the drain loop
 // treats every system.run callback, every job step and every callback trigger as one call.
 // Limits per call (performance.md "When a call needs a job"): <= 128 block reads, <= 16 block writes,

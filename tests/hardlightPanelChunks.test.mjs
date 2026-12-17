@@ -1,4 +1,4 @@
-// Hardlight Panel, M2: panel segments in chunk snapshots (A), logical panel groups across chunks (B), and the chunk
+// Hardlight Panel: panel segments in chunk snapshots (A), logical panel groups across chunks (B), and the chunk
 // controller with unloaded chunks and a fresh session (C).
 import assert from 'node:assert/strict';
 import { fixture, drain, worldProperties } from './runtimeFixture.mjs';

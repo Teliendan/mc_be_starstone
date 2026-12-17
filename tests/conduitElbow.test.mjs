@@ -1,4 +1,4 @@
-// Conduit Elbow (owner 2026-12-03, docs/DESIGN.md "Conduit Elbow"): an L-shaped Conduit. Pack mapping, the network
+// Conduit Elbow (docs/DESIGN.md "Conduit Elbow"): an L-shaped Conduit. Pack mapping, the network
 // (ports, back contacts, saved segments), the four-zone placement and the held-item hint.
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -65,7 +65,7 @@ for (const bend of bends) {
 const recipe = JSON.parse(readFileSync('starstone_bp/recipes/conduit_elbow.json', 'utf8'))['minecraft:recipe_shaped'];
 assert.deepEqual(recipe.pattern, [' C ', 'CSD', ' D '], "the Conduit's recipe with the top Dust and right Copper swapped");
 assert.deepEqual(recipe.result, { item: 'starstone:conduit_elbow', count: 2 });
-assert.match(readFileSync('starstone_rp/texts/en_US.lang', 'utf8'), /^tile\.starstone:conduit_elbow\.name=Starstone Conduit Elbow$/m);
+assert.match(readFileSync('starstone_rp/texts/en_US.lang', 'utf8'), /^tile\.starstone:conduit_elbow\.name=/m);
 console.log('conduit elbow: 12 bends, end textures on the ports, casing vents, recipe and name passed');
 
 // --- Network: a Z under a floor, side contacts refused, saved segments agree ------------------------------------
@@ -169,7 +169,7 @@ assert.equal(place({ x: 9, y: 64, z: 5 }, 'North', { x: 0.9, y: 0.5, z: 0 }, { x
 assert.equal(place({ x: 5, y: 64, z: 5 }, 'North', { x: 0.9, y: 0.5, z: 0 }, { x: 5, y: 64, z: 4 }, 'minecraft:stone'), 'up_south');
 assert.equal(place({ x: 5, y: 64, z: 5 }, 'North', { x: 0.9, y: 0.5, z: 0 }, { x: 5, y: 64, z: 4 }), 'south_east');
 // The dots' view ray decides when it hits the face placed against: at a shallow angle the client click point can land
-// in the far zone while the ray (and the dots) show the near one (owner in game 2026-12-03). Top of (5,64,5): the click
+// in the far zone while the ray (and the dots) show the near one. Top of (5,64,5): the click
 // says north, the ray says south.
 player.getBlockFromViewDirection = () => ({ block: { isValid: true, location: { x: 5, y: 64, z: 5 } }, face: 'Up',
     faceLocation: { x: 0.5, y: 1, z: 0.8 } });

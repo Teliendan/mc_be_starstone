@@ -1,4 +1,4 @@
-// Milestone 5 recovery acceptance tests.  Every reconstruction below goes
+// Recovery acceptance tests.  Every reconstruction below goes
 // through the production worker and the regular run/runJob fixture scheduler.
 import assert from 'node:assert/strict';
 import { mc, fixture, player, drain } from './runtimeFixture.mjs';

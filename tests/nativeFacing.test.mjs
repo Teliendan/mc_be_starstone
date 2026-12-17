@@ -1,4 +1,4 @@
-// Piston-style placement (owner 2026-11-30): Spike Trap, Flame Jet and Conduit take their direction from the
+// Piston-style placement: Spike Trap, Flame Jet and Conduit take their direction from the
 // native placement_direction trait. In the owner's game check a real piston and this trait ended the same way.
 // minecraft:facing_direction is the way the placing player looked: a device's working face is its opposite,
 // a conduit runs along its axis. No script placement hook, so nothing rotates after the block appears.

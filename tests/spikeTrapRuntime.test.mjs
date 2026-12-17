@@ -1,5 +1,4 @@
-// Spike Trap runtime: arming, display ownership and timing, against a mock world (owner reports
-// 2026-11-29: first strike showed nothing, two traps on one space shared spikes, settings could not be
+// Spike Trap runtime: arming, display ownership and timing, against a mock world (guards: the first strike shows, two traps on one space do not share spikes, settings can be
 // changed while powered).
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';

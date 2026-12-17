@@ -130,9 +130,6 @@
     "support-policy": [
       "supportPolicy.test.mjs"
     ],
-    "survival": [
-      "survival.test.mjs"
-    ],
     "unloaded-arms": [
       "unloadedArms.test.mjs"
     ],
@@ -146,8 +143,7 @@
       "oreExperience.test.mjs",
       "oreLoot.test.mjs",
       "harvestGate.test.mjs",
-      "eventWiring.test.mjs",
-      "survival.test.mjs"
+      "eventWiring.test.mjs"
     ],
     "input-investigation": [
       "redstoneAdapters.test.mjs",

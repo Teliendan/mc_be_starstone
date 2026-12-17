@@ -1,4 +1,4 @@
-// Milestone 7 acceptance tests: construct chunk snapshots from pure descriptor
+// Acceptance tests: construct chunk snapshots from pure descriptor
 // fixtures, then prove the metadata-only graph has exactly the permitted edges.
 import assert from 'node:assert/strict';
 import './runtimeFixture.mjs'; // installs the @minecraft/server resolver for chunkIndex

@@ -1,5 +1,5 @@
 // Chunk snapshot schema v1 stays readable, and a source toggle writes only a small
-// overlay property (SS-06, owner choice C 2026-11-12): older saved worlds load unchanged,
+// overlay property: older saved worlds load unchanged,
 // older mod versions still read the snapshot, a rebuild folds the overlay in.
 import assert from 'node:assert/strict';
 import { fixture } from './runtimeFixture.mjs';

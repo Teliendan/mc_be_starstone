@@ -1,4 +1,4 @@
-// Runtime network index tests for Task 4.1.
+// Runtime network index tests.
 //
 // Prove that pure tests can add/remove networks, that every NodeRef belongs to
 // at most one runtime network, and that one bridge block can legally contribute
@@ -110,7 +110,7 @@ assert.equal(nearby.id, 3, "a non-overlapping discovery is simply allocated");
 assert.equal(rt.networkCount(), 3, "the unrelated networks are left in place");
 assert.ok(rt.networkIdOf(CABLE_A) === 1 && rt.networkIdOf(LAMP_C) === 2, "unrelated networks keep their ids and nodes");
 
-// --- Task 4.4 merge-and-apply contract (formerly networkMerge.test.mjs) ---
+// --- Merge-and-apply contract ---
 {
     const A = "overworld|0|0|0#main";
     const B = "overworld|1|0|0#main";

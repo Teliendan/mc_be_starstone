@@ -1,4 +1,4 @@
-// Task 4.5 split-after-removal contract, plus verification that main.js keys the
+// Split-after-removal contract, plus verification that main.js keys the
 // removal filter on the broken permutation rather than the (already replaced)
 // current block. Run with:
 // node tests/networkSplit.test.mjs
