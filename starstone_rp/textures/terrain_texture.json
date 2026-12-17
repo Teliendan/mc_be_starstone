@@ -233,6 +233,42 @@
         "starstone:flame_jet_casing_5_v_on": {
             "textures": "textures/blocks/starstone_flame_jet_casing_5_v_on"
         },
+        "starstone:hardlight_on": {
+            "textures": "textures/blocks/hardlight/hardlight_on"
+        },
+        "starstone:hardlight_off": {
+            "textures": "textures/blocks/hardlight/hardlight_off"
+        },
+        "starstone:hardlight_edge_on_h": {
+            "textures": "textures/blocks/hardlight/hardlight_edge_on_h"
+        },
+        "starstone:hardlight_edge_on_v": {
+            "textures": "textures/blocks/hardlight/hardlight_edge_on_v"
+        },
+        "starstone:hardlight_edge_off_h": {
+            "textures": "textures/blocks/hardlight/hardlight_edge_off_h"
+        },
+        "starstone:hardlight_edge_off_v": {
+            "textures": "textures/blocks/hardlight/hardlight_edge_off_v"
+        },
+        "starstone:hologram_side": {
+            "textures": "textures/blocks/hologram/side"
+        },
+        "starstone:hologram_top_off": {
+            "textures": "textures/blocks/hologram/top_off"
+        },
+        "starstone:hologram_top_on": {
+            "textures": "textures/blocks/hologram/top_on"
+        },
+        "starstone:hologram_light_off": {
+            "textures": "textures/blocks/hologram/light_off"
+        },
+        "starstone:hologram_light_magenta": {
+            "textures": "textures/blocks/hologram/light_magenta"
+        },
+        "starstone:hologram_light_yellow": {
+            "textures": "textures/blocks/hologram/light_yellow"
+        },
         "starstone:neon_starstone_off": {
             "textures": "textures/blocks/neon/neon_starstone_off"
         },
@@ -334,42 +370,6 @@
         },
         "starstone:neon_pink_on": {
             "textures": "textures/blocks/neon/neon_pink_on"
-        },
-        "starstone:hardlight_on": {
-            "textures": "textures/blocks/hardlight/hardlight_on"
-        },
-        "starstone:hardlight_off": {
-            "textures": "textures/blocks/hardlight/hardlight_off"
-        },
-        "starstone:hardlight_edge_on_h": {
-            "textures": "textures/blocks/hardlight/hardlight_edge_on_h"
-        },
-        "starstone:hardlight_edge_on_v": {
-            "textures": "textures/blocks/hardlight/hardlight_edge_on_v"
-        },
-        "starstone:hardlight_edge_off_h": {
-            "textures": "textures/blocks/hardlight/hardlight_edge_off_h"
-        },
-        "starstone:hardlight_edge_off_v": {
-            "textures": "textures/blocks/hardlight/hardlight_edge_off_v"
-        },
-        "starstone:hologram_side": {
-            "textures": "textures/blocks/hologram/side"
-        },
-        "starstone:hologram_top_off": {
-            "textures": "textures/blocks/hologram/top_off"
-        },
-        "starstone:hologram_top_on": {
-            "textures": "textures/blocks/hologram/top_on"
-        },
-        "starstone:hologram_light_off": {
-            "textures": "textures/blocks/hologram/light_off"
-        },
-        "starstone:hologram_light_magenta": {
-            "textures": "textures/blocks/hologram/light_magenta"
-        },
-        "starstone:hologram_light_yellow": {
-            "textures": "textures/blocks/hologram/light_yellow"
         }
     }
 }

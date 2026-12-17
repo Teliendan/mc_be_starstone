@@ -29,6 +29,12 @@
         "starstone_compressed_dust": {
             "textures": "textures/items/starstone_compressed_dust"
         },
+        "starstone_hardlight_panel": {
+            "textures": "textures/items/starstone_hardlight_panel"
+        },
+        "starstone_hologram_pedestal": {
+            "textures": "textures/items/starstone_hologram_pedestal"
+        },
         "starstone_neon_a": {
             "textures": "textures/items/neon/a"
         },
@@ -160,12 +166,6 @@
         },
         "starstone_neon_at": {
             "textures": "textures/items/neon/at"
-        },
-        "starstone_hardlight_panel": {
-            "textures": "textures/items/starstone_hardlight_panel"
-        },
-        "starstone_hologram_pedestal": {
-            "textures": "textures/items/starstone_hologram_pedestal"
         }
     }
 }
