@@ -32,10 +32,9 @@ assert.equal(diagnostics.startRebuildNearby(user,{ radius:2, height:1 }),true);
 assert.equal(diagnostics.startRebuildNearby(user),false);
 await drain();
 assert.equal(diagnostics.isRebuildRunning(),false);
-assert.ok(user.rawMessages.filter(raw=>raw.translate).every(raw=>raw.translate.startsWith('starstone.message.')),'debug and rebuild messages use resource keys');
+assert.ok(user.rawMessages.filter(raw=>raw.translate).every(raw=>raw.translate.startsWith('starstone.message.')),'rebuild messages use resource keys');
 assert.throws(()=>renderRawMessage({translate:'starstone.message.missing',with:undefined}),/Missing message translation/);
 assert.throws(()=>renderRawMessage({translate:'starstone.message.rebuild.start',with:{rawtext:[{text:'8'}]}}),/Translation argument count/);
-assert.throws(()=>renderRawMessage({translate:'starstone.message.debug.on',with:{rawtext:[{text:'unused'}]}}),/Translation argument count/);
 
 // Explicit load probes are bounded and cannot accidentally load/read blocks.
 const queries=[];
@@ -84,12 +83,6 @@ const invalidViewer=player(dim,invalidCable);
 diagnostics.diagnose(invalidViewer,'cable');
 assert.match(invalidViewer.messages.at(-1),/unreadable face or connection mask/);
 assert.equal(generator.writes,0);
-handler({ id: 'starstone:debug', sourceEntity:user, message:'on' });
-assert.equal(diagnostics.debugEnabled(),true);
-handler({ id: 'starstone:debug', sourceEntity:{ ...user, typeId:'minecraft:pig' }, message:'off' });
-assert.equal(diagnostics.debugEnabled(),true);
-handler({ id: 'starstone:debug', sourceEntity:user, message:'off' });
-assert.equal(diagnostics.debugEnabled(),false);
 const stone = put('minecraft:stone',4,0,0);
 const observer = player(dim,stone);
 diagnostics.diagnose(observer);
@@ -99,7 +92,7 @@ assert.match(observer.messages.at(-1),/Look directly at a Starstone cable/);
 const disconnected = player(dim); disconnected.sendMessage = () => { throw new Error('gone'); };
 assert.throws(() => diagnostics.startRebuildNearby(disconnected));
 assert.equal(diagnostics.isRebuildRunning(),false);
-console.log('diagnostics: registration, read-only diagnose, real rebuild, concurrent rejection, debug and cleanup passed');
+console.log('diagnostics: registration, read-only diagnose, real rebuild, concurrent rejection and cleanup passed');
 
 // Requests cannot silently increase the scan budget, even through internal APIs.
 let scanned = 0;
@@ -134,11 +127,7 @@ let panelViewer;
 
 // Exercise remaining conditional keys and verify only the runtime namespace.
 const noTarget=player(dim);
-diagnostics.setDebugEnabled(true);
 diagnostics.diagnose(noTarget);
-diagnostics.handleDebug(noTarget,'');
-diagnostics.setDebugEnabled(false);
-diagnostics.handleDebug(noTarget,'');
 const emitted=new Set();
 function remember(raw) {
     if (raw.rawtext) for(const part of raw.rawtext) remember(part);

@@ -34,7 +34,7 @@ registerCableComponent();
 // containing network, never a topology rebuild.
 registerGeneratorController();
 
-// Expose the bounded /scriptevent diagnostics, rebuild, and debug
+// Expose the bounded /scriptevent diagnostics and rebuild
 // commands to players.
 registerDiagnostics();
 registerRecovery();

@@ -2,7 +2,7 @@
 //
 // Bounded diagnostics for the Starstone runtime.
 //
-// Three /scriptevent starstone:* commands, all handled in the after event so the
+// Two /scriptevent starstone:* commands, all handled in the after event so the
 // world stays writable for dynamic properties and player messages:
 //
 //   diagnose        count cached networks/nodes/rebuild jobs and describe the
@@ -11,7 +11,6 @@
 //   rebuild_nearby  start one bounded rebuild scan around the invoking player,
 //                   spread across runJob ticks. A second call while one is
 //                   running is rejected instead of stacked.
-//   debug on|off    store concise-logs state in a world dynamic property.
 //
 // Runtime counts come from networkRuntime.js; repair.js owns recovery jobs.
 
@@ -33,21 +32,8 @@ import { ARM_NAMES } from "./constants.js";
 
 const TAG = "[Starstone]";
 
-// The world dynamic property that persists debug-logs state across reloads.
-const DEBUG_PROPERTY = "starstone:diagnostics:debug";
-
 // How far a player's look can reach when diagnose targets a block.
 const DIAGNOSE_DISTANCE = 6;
-
-// Read debug state: on when the property is exactly "on", off otherwise.
-export function debugEnabled() {
-    return world.getDynamicProperty(DEBUG_PROPERTY) === "on";
-}
-
-// Persist debug state in the world dynamic property.
-export function setDebugEnabled(on) {
-    world.setDynamicProperty(DEBUG_PROPERTY, on ? "on" : "off");
-}
 
 // A concise, single-line description of an electrical block's descriptor, or a
 // fixed string for anything that is not an electrical block. Never throws.
@@ -121,9 +107,6 @@ export function diagnose(player, rawMessage = "") {
         message("diagnose.pedestals", pedestalStats().registered, pedestalStats().live)
     ];
     lines.push(...targetMessage(targetedElectricalBlock(player)));
-    if (debugEnabled()) {
-        lines.push(message("debug.active"));
-    }
     player.sendMessage({ rawtext: lines });
 }
 
@@ -172,31 +155,13 @@ export function diagnoseChunk(player, request) {
     player.sendMessage(message(`chunk.${status}`, dimension.id, cx, cz, y));
 }
 
-// Handle the "on|off" argument of the debug command, reporting the current state
-// when the argument is missing or unrecognized.
-export function handleDebug(player, rawMessage) {
-    const arg = (rawMessage || "").trim().toLowerCase();
-    if (arg === "on") {
-        setDebugEnabled(true);
-        player.sendMessage(message("debug.on"));
-        return;
-    }
-    if (arg === "off") {
-        setDebugEnabled(false);
-        player.sendMessage(message("debug.off"));
-        return;
-    }
-    player.sendMessage(message(debugEnabled() ? "debug.usage_on" : "debug.usage_off"));
-}
-
-// Subscribe the three commands to the namespaced /scriptevent after event.
+// Subscribe the two commands to the namespaced /scriptevent after event.
 export function registerDiagnostics() {
     system.afterEvents.scriptEventReceive.subscribe(
         (event) => {
             if (
                 event.id !== "starstone:diagnose" &&
-                event.id !== "starstone:rebuild_nearby" &&
-                event.id !== "starstone:debug"
+                event.id !== "starstone:rebuild_nearby"
             ) {
                 return;
             }
@@ -212,9 +177,6 @@ export function registerDiagnostics() {
                     case "starstone:rebuild_nearby":
                         startRebuildNearby(player);
                         break;
-                    case "starstone:debug":
-                        handleDebug(player, event.message);
-                        break;
                 }
             } catch (err) {
                 console.warn(`${TAG} Could not handle ${event.id}: ${err.message}`);
@@ -224,4 +186,4 @@ export function registerDiagnostics() {
     );
 }
 
-export { DEBUG_PROPERTY, REBUILD_RADIUS, REBUILD_HEIGHT };
+export { REBUILD_RADIUS, REBUILD_HEIGHT };

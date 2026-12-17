@@ -13,7 +13,6 @@
 import { system, world } from "@minecraft/server";
 import { CONDUIT_ELBOW_ID, STATE_BEND, OPPOSITE_FACE } from "./constants.js";
 import { schedulePlaced } from "./cableComponent.js";
-import { debugEnabled } from "./diagnostics.js";
 
 const VECTOR = { up: [0, 1, 0], down: [0, -1, 0], north: [0, 0, -1], south: [0, 0, 1], east: [1, 0, 0], west: [-1, 0, 0] };
 const AXIS_INDEX = { east: 0, west: 0, up: 1, down: 1, north: 2, south: 2 };
@@ -167,12 +166,6 @@ export function registerConduitElbow() {
                     : placedBend(face, matches ? click.faceLocation : undefined,
                         { x: x + 0.5, y: y + 0.5, z: z + 0.5 }, eyes || { x: x + 0.5, y: y + 2, z: z + 0.5 });
                 if (bend) event.permutationToPlace = event.permutationToPlace.withState(STATE_BEND, bend);
-                // `/scriptevent starstone:debug on`: both readings in the Content Log, to compare ray and click in game.
-                if (debugEnabled()) {
-                    const round = v => v && [v.x, v.y, v.z].map(n => Math.round(n * 100) / 100).join(",");
-                    console.warn(`[Starstone] Elbow on ${face}: ray ${aim ? `${aim.face} ${aim.free}` : "none"}, click ${
-                        matches ? `${zoneDirection(face, click.faceLocation)} at ${round(click.faceLocation)}` : "none"} -> ${bend}`);
-                }
             },
             onPlace({ block }) { schedulePlaced(block); }
         });

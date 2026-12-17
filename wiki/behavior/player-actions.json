@@ -237,7 +237,7 @@
       },
       {
         "path": "starstone_bp/scripts/conduitElbow.js",
-        "sha256": "2d1d6f2f45996683c704f208812b72aa95d99fab647e60e52d950399d1d88da2"
+        "sha256": "207ecc9a17c834ac1b62fdadeef1b2c61b1821b50df6772adab510ff35eaa511"
       },
       {
         "path": "starstone_bp/scripts/electricalBlocks.js",
@@ -260,7 +260,7 @@
       },
       {
         "path": "starstone_bp/scripts/conduitElbow.js",
-        "sha256": "2d1d6f2f45996683c704f208812b72aa95d99fab647e60e52d950399d1d88da2"
+        "sha256": "207ecc9a17c834ac1b62fdadeef1b2c61b1821b50df6772adab510ff35eaa511"
       },
       {
         "path": "starstone_bp/scripts/electricalBlocks.js",
@@ -618,7 +618,7 @@
       },
       {
         "path": "starstone_bp/scripts/diagnostics.js",
-        "sha256": "00f5bb7b7b3234de5cd3457e36d6c99c76c72ee3b1eac602685e1760d39612c4"
+        "sha256": "e37d968fced388d32501d19fbb92db11e91990aa1928ee8c13f2410486c52b73"
       },
       {
         "path": "starstone_bp/scripts/electricalBlocks.js",
@@ -642,7 +642,7 @@
       },
       {
         "path": "starstone_bp/scripts/main.js",
-        "sha256": "48f85c2d150b0daaef3cf6f4e8848b19f10b5b9b9d8506f9aaf1f0d2205575e3"
+        "sha256": "65dc692c60fac859bbadf697789441c32b4f13dc69c1da191c5b60de04186f82"
       },
       {
         "path": "starstone_bp/scripts/messages.js",

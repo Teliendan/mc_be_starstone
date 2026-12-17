@@ -80,8 +80,6 @@ for (const last of ['generator','lamp','cable']) {
 }
 const f = liveFixture();
 const user = player(f.dim);
-commandHandler({id:'starstone:debug',sourceEntity:user,message:'on'});
-assert.equal(props.get('starstone:diagnostics:debug'),'on');
 commandHandler({id:'starstone:rebuild_nearby',sourceEntity:user,message:''});
 await drain();
 assert.ok(user.messages.some(message => message.includes('Rebuild complete')),'main command must actually dispatch rebuild');
