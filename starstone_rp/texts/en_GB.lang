@@ -38,7 +38,7 @@ tel_starstone.message.cable.invalid=[Starstone] Cable has an unreadable face or 
 tel_starstone.message.cable.state=[Starstone] cable=(%s,%s,%s) face=%s mask=%s arms=%s
 tel_starstone.message.corner.support=[Starstone] Inner Corner needs two perpendicular solid support faces.
 pack.name=Starstone — Resource Pack
-pack.description=v0.7.0 · Updates & wiki: teliendan.com · Starstone resource pack: textures, models and text.
+pack.description=v0.8.0 · Updates & wiki: teliendan.com · Starstone resource pack: textures, models and text.
 tile.tel_starstone:spike_trap.name=Spike Trap
 tile.tel_starstone:flame_jet.name=Flame Jet
 entity.tel_starstone:spike_trap_display.name=Spikes

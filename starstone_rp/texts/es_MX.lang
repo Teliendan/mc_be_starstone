@@ -37,7 +37,7 @@ tel_starstone.message.cable.invalid=[Starstone] No se puede leer la cara o la m�
 tel_starstone.message.cable.state=[Starstone] cable=(%s,%s,%s) cara=%s máscara=%s brazos=%s
 tel_starstone.message.corner.support=[Starstone] La esquina interior debe apoyarse en dos caras sólidas perpendiculares.
 pack.name=Starstone — Pack de recursos
-pack.description=v0.7.0 · Actualizaciones y wiki: teliendan.com · Pack de recursos de Starstone: texturas, modelos y textos.
+pack.description=v0.8.0 · Actualizaciones y wiki: teliendan.com · Pack de recursos de Starstone: texturas, modelos y textos.
 tile.tel_starstone:spike_trap.name=Trampa de pinchos
 tile.tel_starstone:flame_jet.name=Lanzallamas
 entity.tel_starstone:spike_trap_display.name=Pinchos

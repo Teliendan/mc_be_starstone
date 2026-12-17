@@ -2,6 +2,25 @@
 
 Player-facing changes of each published release, newest first.
 
+## 0.8.0 (2026-12-17)
+
+> ⚠ Changes marked ⚠ change or remove content in existing worlds. Back up your worlds first.
+
+### New
+
+- With Vibrant Visuals on, the Starstone Lamp, Force Field, Hologram Pedestal and Block of Starstone give Starstone-blue light, and Starstone Ore glows pale blue.
+
+### Changed
+
+- **Starstone Generator**: Switching it by hand now makes a relay clunk with an electrical hum: rising when it switches on, falling when it switches off.
+- Maps now use the colours of vanilla maps. Cables, bridges, adapters, lamps, neon letters, Force Fields and Hologram Pedestals are no longer drawn, so the block below shows, as with redstone dust. Starstone Ore looks like deepslate on maps and no longer stands out.
+- All internal names changed. Convert existing worlds with the world converter linked at the top before you update, or Starstone blocks and items in them disappear. New worlds are not affected. ⚠
+
+### Fixed
+
+- **Neon Letters**: Other players now see your arm swing when you recolour a letter.
+- In Creative, pick block on a Starstone Cable or Inner Corner now gives the normal item, which stacks with crafted ones and works in recipes.
+
 ## 0.7.0 (2026-12-14)
 
 > ⚠ Changes marked ⚠ change or remove content in existing worlds. Back up your worlds first.

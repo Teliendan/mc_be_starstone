@@ -37,7 +37,7 @@ tel_starstone.message.cable.invalid=[Starstone] Kabelfläche oder Verbindungsmas
 tel_starstone.message.cable.state=[Starstone] Kabel=(%s,%s,%s) Fläche=%s Maske=%s Arme=%s
 tel_starstone.message.corner.support=[Starstone] Die Starstone-Innenecke braucht Halt an zwei festen Blockseiten, die im rechten Winkel zueinander stehen.
 pack.name=Starstone — Ressourcenpaket
-pack.description=v0.7.0 · Updates und Wiki: teliendan.com · Ressourcenpaket für Starstone: Texturen, Modelle und Texte.
+pack.description=v0.8.0 · Updates und Wiki: teliendan.com · Ressourcenpaket für Starstone: Texturen, Modelle und Texte.
 tile.tel_starstone:spike_trap.name=Stachelfalle
 tile.tel_starstone:flame_jet.name=Flammenwerfer
 entity.tel_starstone:spike_trap_display.name=Stacheln
