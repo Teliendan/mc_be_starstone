@@ -38,10 +38,13 @@ export function bookSheets(present) {
   return sheets.map((s) => ({ ...s, index: (seen[s.chapter] = (seen[s.chapter] ?? 0) + 1), count: count[s.chapter] }));
 }
 
-/** The notes of one sheet as one rawtext: numbered paragraphs, cyan headings, a list paragraph one item per line. */
+/** The notes of one sheet as one rawtext: numbered paragraphs under cyan headings (no blank line between them; a
+ * paragraph without a heading gets one), a list paragraph one item per line. */
 export function notesText(sheet) {
   const parts = [];
+  const gaps = [];
   for (const para of sheet.paras) {
+    gaps.push(para.label || para.head ? "\n" : "\n\n"); // the cyan heading separates; a blank line only before plain text
     const p = [];
     if (para.label || para.head) {
       p.push({ text: CYAN + (para.label ? `${para.label}  ` : "") });
@@ -54,7 +57,7 @@ export function notesText(sheet) {
     });
     parts.push(p);
   }
-  return { rawtext: parts.flatMap((p, i) => (i ? [{ text: "\n\n" }, ...p] : p)) };
+  return { rawtext: parts.flatMap((p, i) => (i ? [{ text: gaps[i] }, ...p] : p)) };
 }
 
 /** The form for these packs, opening on sheet `home` (an index into bookSheets(present)). */

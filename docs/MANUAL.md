@@ -65,6 +65,9 @@ reference `guide-books.md`.
 - 114 x 140, drawn 1:1 in a 312 x 212 casing; the notes panel takes the rest (13 lines; longer notes scroll, a fade
   on the bottom edge shows that more follows). Text in the vanilla 8-px font.
 - No words: only numbers, symbols and icons. Notes are translated; pictures are not.
+- Notes: a cyan heading per paragraph and no blank line between paragraphs; a blank line only before a paragraph
+  without a heading. Budget about 13 lines in English (other locales run 1-3 longer). Keep every fact a player acts
+  on; drop what another sheet already says and anything the picture shows on its own.
 - The general rules for schematic pictures (iso proportions, flat faces, centring, leaders, whole-number scaling) and
   the checks that enforce them: `bedrock-scripting` reference `guide-books.md`, "Schematic pictures".
 - Starstone rules (owner):

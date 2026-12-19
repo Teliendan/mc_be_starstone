@@ -25,9 +25,9 @@ def P(label=None, head=True, body=True, args=(), lines=None):
 SHEETS = [
     {"id": "ore", "chapter": 1, "paras": [P("1", args=["ore_max_y", "ore_min_y"]), P("2", args=["ore_deep_y"]), P()]},
     {"id": "refining", "chapter": 1, "paras": [P("1"), P("2"), P("3")]},
-    {"id": "unlocks", "chapter": 1, "paras": [P(head=False), P("1"), P("2"), P("3"), P(head=False)]},
+    {"id": "unlocks", "chapter": 1, "paras": [P(head=False), P("1"), P("2"), P("3")]},
     {"id": "cables", "chapter": 2, "paras": [P(), P("1"), P("2")]},
-    {"id": "corners", "chapter": 2, "paras": [P("1"), P("2"), P("3")]},
+    {"id": "corners", "chapter": 2, "paras": [P("1"), P("2")]},
     {"id": "crossings", "chapter": 2, "paras": [P("1")]},
     {"id": "conduit", "chapter": 2, "paras": [P("1"), P("2"), P()]},
     {"id": "elbow", "chapter": 2, "paras": [P("1"), P("2")]},

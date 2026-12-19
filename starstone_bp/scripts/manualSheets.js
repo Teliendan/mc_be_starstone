@@ -136,16 +136,6 @@ export const SHEETS = [
             "args": []
           }
         ]
-      },
-      {
-        "label": null,
-        "head": null,
-        "lines": [
-          {
-            "body": "tel_starstone.manual.unlocks.p5",
-            "args": []
-          }
-        ]
       }
     ]
   },
@@ -215,16 +205,6 @@ export const SHEETS = [
         "lines": [
           {
             "body": "tel_starstone.manual.corners.p2",
-            "args": []
-          }
-        ]
-      },
-      {
-        "label": "3",
-        "head": "tel_starstone.manual.corners.h3",
-        "lines": [
-          {
-            "body": "tel_starstone.manual.corners.p3",
             "args": []
           }
         ]

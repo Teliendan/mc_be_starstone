@@ -11,6 +11,7 @@ margins) live in manual_art.py and fail make_manual.py; this tool is for looking
 import json
 import sys
 import traceback
+import unicodedata
 from pathlib import Path
 
 from PIL import Image, ImageDraw
@@ -33,13 +34,20 @@ def catalog():
     return json.loads((MOD / "localization/catalog.json").read_text(encoding="utf-8"))["packs"]["starstone_rp"]["entries"]
 
 
+def plain(text):
+    """The mock font (default8) has no accented letters: draw and measure each as its base letter (close in width;
+    the game uses its full font)."""
+    out = unicodedata.normalize("NFKD", text).encode("ascii", "ignore").decode()
+    return out.replace("\u00df", "ss")
+
+
 class Texts:
     def __init__(self, loc="en_US"):
         self.cat, self.loc = catalog(), loc
 
     def __call__(self, key):
         e = self.cat[key]
-        return e["source"] if self.loc == "en_US" else e["translations"][self.loc]["text"]
+        return plain(e["source"] if self.loc == "en_US" else e["translations"][self.loc]["text"])
 
 
 def sheets(values):
@@ -71,7 +79,9 @@ def wrap(kit, text, width):
 
 def note_lines(kit, sheet, T):
     lines = []
-    for p in sheet["paras"]:
+    for i, p in enumerate(sheet["paras"]):
+        if i and not (p["label"] or p["head"]):   # manual.js: a blank line only before a paragraph without a heading
+            lines.append(("w", ""))
         if p["label"] or p["head"]:
             head = (p["label"] + "  " if p["label"] else "") + (T(p["head"]) if p["head"] else "")
             lines += [("c", t) for t in wrap(kit, head, NOTE_WIDTH)]
@@ -82,8 +92,7 @@ def note_lines(kit, sheet, T):
                 body = body.replace("%s", a, 1)
             parts.append(body)
         lines += [("w", t) for t in wrap(kit, "\n".join(parts), NOTE_WIDTH)]
-        lines.append(("w", ""))
-    return lines[:-1]
+    return lines
 
 
 def page(kit, chrome, sheet, T, values):

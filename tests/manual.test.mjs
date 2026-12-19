@@ -134,4 +134,8 @@ const timing = manual.notesText(SHEETS.find((s) => s.id === 'trap_timing')).rawt
 const items = timing.filter((r) => /trap_timing\.p2_\d$/.test(r.translate ?? ''));
 assert.equal(items.length, 3);
 for (const item of items.slice(1)) assert.equal(timing[timing.indexOf(item) - 1].text, '\n', 'line break before each item');
+// Headed paragraphs follow without a blank line; a paragraph without a heading gets one.
+const gapsOf = (id) => manual.notesText(SHEETS.find((s) => s.id === id)).rawtext.filter((r) => /^\n+$/.test(r.text ?? '')).map((r) => r.text);
+assert.ok(gapsOf('cables').every((g) => g === '\n'), 'cables: headed paragraphs, single breaks');
+assert.ok(gapsOf('generator_redstone').includes('\n\n'), 'generator_redstone: blank line before its plain last paragraph');
 console.log('manual: layout variants, home mark, selection, gift');

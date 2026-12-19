@@ -527,7 +527,6 @@ def pic_corners(kit, v):
     note(kit, s, [s.p(1.5, 1, .5), s.p(1, 1.5, .5)], (30, -34), "1")   # both faces it covers
     note(kit, s, s.p(1, 3, .5), (18, -10), "2")
     note(kit, s, s.p(2.5, 1, 1), (-22, 22), "2")
-    note(kit, s, s.p(2.5, 1, .5), (24, -22), "3")
     return scene_png(s)
 
 
