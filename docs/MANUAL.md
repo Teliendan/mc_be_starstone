@@ -51,7 +51,7 @@ reference `guide-books.md`.
   already hovered [in game]. Going round the end of the book needs one mouse movement.
 - **Starting focus** draws the hover look, so at open it goes to the invisible home toggle. [in game]
 - **Close** is the only real button that acts: it saves the sheet on screen in `tel_starstone:manual_sheet`. Esc is
-  mapped onto Close (untested; without it Esc closes without saving).
+  mapped onto Close, so it saves too [in game].
 - **One at a time.** A doubled click is dropped while that player's manual is open or waiting to open; otherwise its
   `UserBusy` retry would reopen the manual right after it is closed.
 - **Optional packs.** A sheet with `"requires"` (Neon Letters: the letters pack, probed by `tel_starstone:neon_a`) is in

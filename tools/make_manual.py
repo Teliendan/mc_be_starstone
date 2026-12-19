@@ -231,8 +231,7 @@ def form_button(name, index, size, visuals, icon=None):
 def close_button(index):
     button = form_button("close", index, [12, 12], ("close", "close_hover"))
     body = button["close@common.button"]
-    # Esc presses this page's Close, so the sheet is saved however the manual is closed (untested; without it Esc
-    # still closes, only without saving).
+    # Esc presses this page's Close, so the sheet is saved however the manual is closed [in game].
     body["button_mappings"] = [
         {"from_button_id": "button.menu_select", "to_button_id": "button.form_button_click", "mapping_type": "pressed"},
         {"from_button_id": "button.menu_ok", "to_button_id": "button.form_button_click", "mapping_type": "focused"},
