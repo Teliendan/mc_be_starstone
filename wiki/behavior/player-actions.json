@@ -41,7 +41,7 @@
    },
    {
     "path": "starstone_bp/verification_exceptions.json",
-    "sha256": "7b053e9d4e4daa0b10317816fc31b00c6caec4ad0fbad079d8e3c06feff5e868"
+    "sha256": "c2b26b3cb7edc1d540fd38378bd6c31d16427b3783e4397bcf02cb9d297bac77"
    }
   ]
  },
@@ -188,7 +188,7 @@
    },
    {
     "path": "starstone_bp/verification_exceptions.json",
-    "sha256": "7b053e9d4e4daa0b10317816fc31b00c6caec4ad0fbad079d8e3c06feff5e868"
+    "sha256": "c2b26b3cb7edc1d540fd38378bd6c31d16427b3783e4397bcf02cb9d297bac77"
    }
   ]
  },
@@ -662,7 +662,7 @@
    },
    {
     "path": "starstone_bp/scripts/main.js",
-    "sha256": "107904a9d5d21e504985680b24375692438d504bdf90162c1fdb1a175c9af8b8"
+    "sha256": "4e26d1148f28a3c3310e72e8030ae4ece059b233b52bbe4ac8f0cae352723bb8"
    },
    {
     "path": "starstone_bp/scripts/messages.js",
