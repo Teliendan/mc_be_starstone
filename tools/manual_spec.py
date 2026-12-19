@@ -11,8 +11,10 @@ CHAPTERS = [
     {"id": "materials", "icon": "textures/tel/starstone/items/dust"},
     {"id": "wiring", "icon": "textures/tel/starstone/items/cable"},
     {"id": "power", "icon": "textures/tel/starstone/blocks/generator"},
-    {"id": "devices", "icon": "textures/tel/starstone/blocks/spike_trap_face_side"},
+    {"id": "devices", "icon": "textures/tel/starstone/items/lamp"},
 ]
+for _c in CHAPTERS:   # the chapter's name, shown in the sheet heading
+    _c["title"] = "tel_starstone.manual.chapter." + _c["id"]
 
 
 def P(label=None, head=True, body=True, args=(), lines=None):

@@ -281,6 +281,14 @@ tel_starstone.message.diagnose.pedestals=[Starstone] pedestals=%s displays=%s
 item.tel_starstone:field_manual=Starstone Field Manual
 ## Context: Title of the manual's window; same as the item name.
 tel_starstone.manual.title=Starstone Field Manual
+## Context: Chapter name of the Starstone Field Manual, shown in cyan before each sheet's title in the heading (chapter 'materials').
+tel_starstone.manual.chapter.materials=Materials
+## Context: Chapter name of the Starstone Field Manual, shown in cyan before each sheet's title in the heading (chapter 'wiring').
+tel_starstone.manual.chapter.wiring=Wiring
+## Context: Chapter name of the Starstone Field Manual, shown in cyan before each sheet's title in the heading (chapter 'power').
+tel_starstone.manual.chapter.power=Power
+## Context: Chapter name of the Starstone Field Manual, shown in cyan before each sheet's title in the heading (chapter 'devices').
+tel_starstone.manual.chapter.devices=Devices
 ## Context: Footer counter: the current sheet's number within its chapter, then the chapter's sheet count.
 tel_starstone.manual.counter=Sheet %s/%s
 ## Context: Button: previous sheet.
@@ -352,11 +360,11 @@ tel_starstone.manual.corners.title=Corners and edges
 ## Context: Heading of a note on manual sheet 2.2, next to callout number 1; the body follows on the next line: "Place a Starstone Inner Corner (crafted from 2 Cables) in the space where a floor meets a wall, or two walls meet."
 tel_starstone.manual.corners.h1=Inner corner
 ## Context: Note on manual sheet 2.2 (Corners and edges); its heading is "Inner corner".
-tel_starstone.manual.corners.p1=Place a Starstone Inner Corner (crafted from 2 Cables) in the space where a floor meets a wall, or two walls meet.
+tel_starstone.manual.corners.p1=Place a Starstone Inner Corner in the space where a floor meets a wall, or two walls meet.
 ## Context: Heading of a note on manual sheet 2.2, next to callout number 2; the body follows on the next line: "A line carries on over the edge of a block by itself."
 tel_starstone.manual.corners.h2=Outer edge
 ## Context: Note on manual sheet 2.2 (Corners and edges); its heading is "Outer edge".
-tel_starstone.manual.corners.p2=A line carries on over the edge of a block by itself.
+tel_starstone.manual.corners.p2=Cables join over an outside edge on their own; no extra part needed.
 ## Context: Heading of a note on manual sheet 2.2, next to callout number 3; the body follows on the next line: "Cables side by side on one surface join up."
 tel_starstone.manual.corners.h3=Junction
 ## Context: Note on manual sheet 2.2 (Corners and edges); its heading is "Junction".
@@ -476,7 +484,7 @@ tel_starstone.manual.generator_redstone.h3=Lever
 ## Context: Note on manual sheet 3.4 (Redstone and the Generator); its heading is "Lever".
 tel_starstone.manual.generator_redstone.p3=Flips it each time you switch the lever on; switching the lever off does nothing.
 ## Context: Note on manual sheet 3.4 (Redstone and the Generator).
-tel_starstone.manual.generator_redstone.p4=Placed next to a signal that is already on, it does not flip. Redstone switching gives no kill credit (sheet 3.2).
+tel_starstone.manual.generator_redstone.p4=Placed next to a signal that is already on, it does not flip. Redstone switching gives no kill credit.
 ## Context: Title of manual sheet 3.5 (redstone_out).
 tel_starstone.manual.redstone_out.title=Redstone out
 ## Context: Heading of a note on manual sheet 3.5, next to callout number 1; the body follows on the next line: "While its network is on, it gives a full-strength signal, 15, to redstone parts touching it."

@@ -1534,7 +1534,7 @@
    },
    {
     "path": "starstone_bp/scripts/manual.js",
-    "sha256": "69a7a608096f8404acdd8eef992171e7c1e5c2bca3ef54e27814beb15ccba85f"
+    "sha256": "f401193b2679d8a815f146d50d0924d6db738b5449c6d6363adaf8ae3a322988"
    }
   ],
   "featureId": "tel_starstone:field_manual",

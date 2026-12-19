@@ -381,7 +381,7 @@
                         {
                           "icon": {
                             "type": "image",
-                            "texture": "textures/tel/starstone/blocks/spike_trap_face_side",
+                            "texture": "textures/tel/starstone/items/lamp",
                             "size": [
                               16,
                               16
@@ -400,7 +400,7 @@
                         {
                           "icon": {
                             "type": "image",
-                            "texture": "textures/tel/starstone/blocks/spike_trap_face_side",
+                            "texture": "textures/tel/starstone/items/lamp",
                             "size": [
                               16,
                               16
@@ -419,7 +419,7 @@
                         {
                           "icon": {
                             "type": "image",
-                            "texture": "textures/tel/starstone/blocks/spike_trap_face_side",
+                            "texture": "textures/tel/starstone/items/lamp",
                             "size": [
                               16,
                               16
@@ -523,7 +523,7 @@
                 "type": "stack_panel",
                 "orientation": "vertical",
                 "size": [
-                  200,
+                  240,
                   10
                 ],
                 "anchor_from": "top_left",
@@ -567,13 +567,13 @@
                 "type": "stack_panel",
                 "orientation": "vertical",
                 "size": [
-                  128,
+                  142,
                   142
                 ],
                 "anchor_from": "top_left",
                 "anchor_to": "top_left",
                 "offset": [
-                  169,
+                  155,
                   32
                 ],
                 "layer": 4,
@@ -583,7 +583,7 @@
                     "notes@server_form.sst_manual_notes": {
                       "collection_index": 5,
                       "size": [
-                        128,
+                        142,
                         142
                       ],
                       "$body_index": 5
@@ -641,7 +641,7 @@
                 "type": "stack_panel",
                 "orientation": "vertical",
                 "size": [
-                  126,
+                  114,
                   140
                 ],
                 "anchor_from": "top_left",
@@ -658,7 +658,7 @@
                       "type": "image",
                       "collection_index": 7,
                       "size": [
-                        126,
+                        114,
                         140
                       ],
                       "bindings": [
@@ -928,7 +928,7 @@
                 "type": "stack_panel",
                 "orientation": "vertical",
                 "size": [
-                  200,
+                  240,
                   10
                 ],
                 "anchor_from": "top_left",
@@ -972,13 +972,13 @@
                 "type": "stack_panel",
                 "orientation": "vertical",
                 "size": [
-                  128,
+                  142,
                   142
                 ],
                 "anchor_from": "top_left",
                 "anchor_to": "top_left",
                 "offset": [
-                  169,
+                  155,
                   32
                 ],
                 "layer": 4,
@@ -988,7 +988,7 @@
                     "notes@server_form.sst_manual_notes": {
                       "collection_index": 11,
                       "size": [
-                        128,
+                        142,
                         142
                       ],
                       "$body_index": 11
@@ -1046,7 +1046,7 @@
                 "type": "stack_panel",
                 "orientation": "vertical",
                 "size": [
-                  126,
+                  114,
                   140
                 ],
                 "anchor_from": "top_left",
@@ -1063,7 +1063,7 @@
                       "type": "image",
                       "collection_index": 13,
                       "size": [
-                        126,
+                        114,
                         140
                       ],
                       "bindings": [
@@ -1333,7 +1333,7 @@
                 "type": "stack_panel",
                 "orientation": "vertical",
                 "size": [
-                  200,
+                  240,
                   10
                 ],
                 "anchor_from": "top_left",
@@ -1377,13 +1377,13 @@
                 "type": "stack_panel",
                 "orientation": "vertical",
                 "size": [
-                  128,
+                  142,
                   142
                 ],
                 "anchor_from": "top_left",
                 "anchor_to": "top_left",
                 "offset": [
-                  169,
+                  155,
                   32
                 ],
                 "layer": 4,
@@ -1393,7 +1393,7 @@
                     "notes@server_form.sst_manual_notes": {
                       "collection_index": 17,
                       "size": [
-                        128,
+                        142,
                         142
                       ],
                       "$body_index": 17
@@ -1451,7 +1451,7 @@
                 "type": "stack_panel",
                 "orientation": "vertical",
                 "size": [
-                  126,
+                  114,
                   140
                 ],
                 "anchor_from": "top_left",
@@ -1468,7 +1468,7 @@
                       "type": "image",
                       "collection_index": 19,
                       "size": [
-                        126,
+                        114,
                         140
                       ],
                       "bindings": [
@@ -1738,7 +1738,7 @@
                 "type": "stack_panel",
                 "orientation": "vertical",
                 "size": [
-                  200,
+                  240,
                   10
                 ],
                 "anchor_from": "top_left",
@@ -1782,13 +1782,13 @@
                 "type": "stack_panel",
                 "orientation": "vertical",
                 "size": [
-                  128,
+                  142,
                   142
                 ],
                 "anchor_from": "top_left",
                 "anchor_to": "top_left",
                 "offset": [
-                  169,
+                  155,
                   32
                 ],
                 "layer": 4,
@@ -1798,7 +1798,7 @@
                     "notes@server_form.sst_manual_notes": {
                       "collection_index": 23,
                       "size": [
-                        128,
+                        142,
                         142
                       ],
                       "$body_index": 23
@@ -1856,7 +1856,7 @@
                 "type": "stack_panel",
                 "orientation": "vertical",
                 "size": [
-                  126,
+                  114,
                   140
                 ],
                 "anchor_from": "top_left",
@@ -1873,7 +1873,7 @@
                       "type": "image",
                       "collection_index": 25,
                       "size": [
-                        126,
+                        114,
                         140
                       ],
                       "bindings": [
@@ -2143,7 +2143,7 @@
                 "type": "stack_panel",
                 "orientation": "vertical",
                 "size": [
-                  200,
+                  240,
                   10
                 ],
                 "anchor_from": "top_left",
@@ -2187,13 +2187,13 @@
                 "type": "stack_panel",
                 "orientation": "vertical",
                 "size": [
-                  128,
+                  142,
                   142
                 ],
                 "anchor_from": "top_left",
                 "anchor_to": "top_left",
                 "offset": [
-                  169,
+                  155,
                   32
                 ],
                 "layer": 4,
@@ -2203,7 +2203,7 @@
                     "notes@server_form.sst_manual_notes": {
                       "collection_index": 29,
                       "size": [
-                        128,
+                        142,
                         142
                       ],
                       "$body_index": 29
@@ -2261,7 +2261,7 @@
                 "type": "stack_panel",
                 "orientation": "vertical",
                 "size": [
-                  126,
+                  114,
                   140
                 ],
                 "anchor_from": "top_left",
@@ -2278,7 +2278,7 @@
                       "type": "image",
                       "collection_index": 31,
                       "size": [
-                        126,
+                        114,
                         140
                       ],
                       "bindings": [
@@ -2548,7 +2548,7 @@
                 "type": "stack_panel",
                 "orientation": "vertical",
                 "size": [
-                  200,
+                  240,
                   10
                 ],
                 "anchor_from": "top_left",
@@ -2592,13 +2592,13 @@
                 "type": "stack_panel",
                 "orientation": "vertical",
                 "size": [
-                  128,
+                  142,
                   142
                 ],
                 "anchor_from": "top_left",
                 "anchor_to": "top_left",
                 "offset": [
-                  169,
+                  155,
                   32
                 ],
                 "layer": 4,
@@ -2608,7 +2608,7 @@
                     "notes@server_form.sst_manual_notes": {
                       "collection_index": 35,
                       "size": [
-                        128,
+                        142,
                         142
                       ],
                       "$body_index": 35
@@ -2666,7 +2666,7 @@
                 "type": "stack_panel",
                 "orientation": "vertical",
                 "size": [
-                  126,
+                  114,
                   140
                 ],
                 "anchor_from": "top_left",
@@ -2683,7 +2683,7 @@
                       "type": "image",
                       "collection_index": 37,
                       "size": [
-                        126,
+                        114,
                         140
                       ],
                       "bindings": [
@@ -2953,7 +2953,7 @@
                 "type": "stack_panel",
                 "orientation": "vertical",
                 "size": [
-                  200,
+                  240,
                   10
                 ],
                 "anchor_from": "top_left",
@@ -2997,13 +2997,13 @@
                 "type": "stack_panel",
                 "orientation": "vertical",
                 "size": [
-                  128,
+                  142,
                   142
                 ],
                 "anchor_from": "top_left",
                 "anchor_to": "top_left",
                 "offset": [
-                  169,
+                  155,
                   32
                 ],
                 "layer": 4,
@@ -3013,7 +3013,7 @@
                     "notes@server_form.sst_manual_notes": {
                       "collection_index": 41,
                       "size": [
-                        128,
+                        142,
                         142
                       ],
                       "$body_index": 41
@@ -3071,7 +3071,7 @@
                 "type": "stack_panel",
                 "orientation": "vertical",
                 "size": [
-                  126,
+                  114,
                   140
                 ],
                 "anchor_from": "top_left",
@@ -3088,7 +3088,7 @@
                       "type": "image",
                       "collection_index": 43,
                       "size": [
-                        126,
+                        114,
                         140
                       ],
                       "bindings": [
@@ -3358,7 +3358,7 @@
                 "type": "stack_panel",
                 "orientation": "vertical",
                 "size": [
-                  200,
+                  240,
                   10
                 ],
                 "anchor_from": "top_left",
@@ -3402,13 +3402,13 @@
                 "type": "stack_panel",
                 "orientation": "vertical",
                 "size": [
-                  128,
+                  142,
                   142
                 ],
                 "anchor_from": "top_left",
                 "anchor_to": "top_left",
                 "offset": [
-                  169,
+                  155,
                   32
                 ],
                 "layer": 4,
@@ -3418,7 +3418,7 @@
                     "notes@server_form.sst_manual_notes": {
                       "collection_index": 47,
                       "size": [
-                        128,
+                        142,
                         142
                       ],
                       "$body_index": 47
@@ -3476,7 +3476,7 @@
                 "type": "stack_panel",
                 "orientation": "vertical",
                 "size": [
-                  126,
+                  114,
                   140
                 ],
                 "anchor_from": "top_left",
@@ -3493,7 +3493,7 @@
                       "type": "image",
                       "collection_index": 49,
                       "size": [
-                        126,
+                        114,
                         140
                       ],
                       "bindings": [
@@ -3763,7 +3763,7 @@
                 "type": "stack_panel",
                 "orientation": "vertical",
                 "size": [
-                  200,
+                  240,
                   10
                 ],
                 "anchor_from": "top_left",
@@ -3807,13 +3807,13 @@
                 "type": "stack_panel",
                 "orientation": "vertical",
                 "size": [
-                  128,
+                  142,
                   142
                 ],
                 "anchor_from": "top_left",
                 "anchor_to": "top_left",
                 "offset": [
-                  169,
+                  155,
                   32
                 ],
                 "layer": 4,
@@ -3823,7 +3823,7 @@
                     "notes@server_form.sst_manual_notes": {
                       "collection_index": 53,
                       "size": [
-                        128,
+                        142,
                         142
                       ],
                       "$body_index": 53
@@ -3881,7 +3881,7 @@
                 "type": "stack_panel",
                 "orientation": "vertical",
                 "size": [
-                  126,
+                  114,
                   140
                 ],
                 "anchor_from": "top_left",
@@ -3898,7 +3898,7 @@
                       "type": "image",
                       "collection_index": 55,
                       "size": [
-                        126,
+                        114,
                         140
                       ],
                       "bindings": [
@@ -4168,7 +4168,7 @@
                 "type": "stack_panel",
                 "orientation": "vertical",
                 "size": [
-                  200,
+                  240,
                   10
                 ],
                 "anchor_from": "top_left",
@@ -4212,13 +4212,13 @@
                 "type": "stack_panel",
                 "orientation": "vertical",
                 "size": [
-                  128,
+                  142,
                   142
                 ],
                 "anchor_from": "top_left",
                 "anchor_to": "top_left",
                 "offset": [
-                  169,
+                  155,
                   32
                 ],
                 "layer": 4,
@@ -4228,7 +4228,7 @@
                     "notes@server_form.sst_manual_notes": {
                       "collection_index": 59,
                       "size": [
-                        128,
+                        142,
                         142
                       ],
                       "$body_index": 59
@@ -4286,7 +4286,7 @@
                 "type": "stack_panel",
                 "orientation": "vertical",
                 "size": [
-                  126,
+                  114,
                   140
                 ],
                 "anchor_from": "top_left",
@@ -4303,7 +4303,7 @@
                       "type": "image",
                       "collection_index": 61,
                       "size": [
-                        126,
+                        114,
                         140
                       ],
                       "bindings": [
@@ -4573,7 +4573,7 @@
                 "type": "stack_panel",
                 "orientation": "vertical",
                 "size": [
-                  200,
+                  240,
                   10
                 ],
                 "anchor_from": "top_left",
@@ -4617,13 +4617,13 @@
                 "type": "stack_panel",
                 "orientation": "vertical",
                 "size": [
-                  128,
+                  142,
                   142
                 ],
                 "anchor_from": "top_left",
                 "anchor_to": "top_left",
                 "offset": [
-                  169,
+                  155,
                   32
                 ],
                 "layer": 4,
@@ -4633,7 +4633,7 @@
                     "notes@server_form.sst_manual_notes": {
                       "collection_index": 65,
                       "size": [
-                        128,
+                        142,
                         142
                       ],
                       "$body_index": 65
@@ -4691,7 +4691,7 @@
                 "type": "stack_panel",
                 "orientation": "vertical",
                 "size": [
-                  126,
+                  114,
                   140
                 ],
                 "anchor_from": "top_left",
@@ -4708,7 +4708,7 @@
                       "type": "image",
                       "collection_index": 67,
                       "size": [
-                        126,
+                        114,
                         140
                       ],
                       "bindings": [
@@ -4978,7 +4978,7 @@
                 "type": "stack_panel",
                 "orientation": "vertical",
                 "size": [
-                  200,
+                  240,
                   10
                 ],
                 "anchor_from": "top_left",
@@ -5022,13 +5022,13 @@
                 "type": "stack_panel",
                 "orientation": "vertical",
                 "size": [
-                  128,
+                  142,
                   142
                 ],
                 "anchor_from": "top_left",
                 "anchor_to": "top_left",
                 "offset": [
-                  169,
+                  155,
                   32
                 ],
                 "layer": 4,
@@ -5038,7 +5038,7 @@
                     "notes@server_form.sst_manual_notes": {
                       "collection_index": 71,
                       "size": [
-                        128,
+                        142,
                         142
                       ],
                       "$body_index": 71
@@ -5096,7 +5096,7 @@
                 "type": "stack_panel",
                 "orientation": "vertical",
                 "size": [
-                  126,
+                  114,
                   140
                 ],
                 "anchor_from": "top_left",
@@ -5113,7 +5113,7 @@
                       "type": "image",
                       "collection_index": 73,
                       "size": [
-                        126,
+                        114,
                         140
                       ],
                       "bindings": [
@@ -5383,7 +5383,7 @@
                 "type": "stack_panel",
                 "orientation": "vertical",
                 "size": [
-                  200,
+                  240,
                   10
                 ],
                 "anchor_from": "top_left",
@@ -5427,13 +5427,13 @@
                 "type": "stack_panel",
                 "orientation": "vertical",
                 "size": [
-                  128,
+                  142,
                   142
                 ],
                 "anchor_from": "top_left",
                 "anchor_to": "top_left",
                 "offset": [
-                  169,
+                  155,
                   32
                 ],
                 "layer": 4,
@@ -5443,7 +5443,7 @@
                     "notes@server_form.sst_manual_notes": {
                       "collection_index": 77,
                       "size": [
-                        128,
+                        142,
                         142
                       ],
                       "$body_index": 77
@@ -5501,7 +5501,7 @@
                 "type": "stack_panel",
                 "orientation": "vertical",
                 "size": [
-                  126,
+                  114,
                   140
                 ],
                 "anchor_from": "top_left",
@@ -5518,7 +5518,7 @@
                       "type": "image",
                       "collection_index": 79,
                       "size": [
-                        126,
+                        114,
                         140
                       ],
                       "bindings": [
@@ -5788,7 +5788,7 @@
                 "type": "stack_panel",
                 "orientation": "vertical",
                 "size": [
-                  200,
+                  240,
                   10
                 ],
                 "anchor_from": "top_left",
@@ -5832,13 +5832,13 @@
                 "type": "stack_panel",
                 "orientation": "vertical",
                 "size": [
-                  128,
+                  142,
                   142
                 ],
                 "anchor_from": "top_left",
                 "anchor_to": "top_left",
                 "offset": [
-                  169,
+                  155,
                   32
                 ],
                 "layer": 4,
@@ -5848,7 +5848,7 @@
                     "notes@server_form.sst_manual_notes": {
                       "collection_index": 83,
                       "size": [
-                        128,
+                        142,
                         142
                       ],
                       "$body_index": 83
@@ -5906,7 +5906,7 @@
                 "type": "stack_panel",
                 "orientation": "vertical",
                 "size": [
-                  126,
+                  114,
                   140
                 ],
                 "anchor_from": "top_left",
@@ -5923,7 +5923,7 @@
                       "type": "image",
                       "collection_index": 85,
                       "size": [
-                        126,
+                        114,
                         140
                       ],
                       "bindings": [
@@ -6193,7 +6193,7 @@
                 "type": "stack_panel",
                 "orientation": "vertical",
                 "size": [
-                  200,
+                  240,
                   10
                 ],
                 "anchor_from": "top_left",
@@ -6237,13 +6237,13 @@
                 "type": "stack_panel",
                 "orientation": "vertical",
                 "size": [
-                  128,
+                  142,
                   142
                 ],
                 "anchor_from": "top_left",
                 "anchor_to": "top_left",
                 "offset": [
-                  169,
+                  155,
                   32
                 ],
                 "layer": 4,
@@ -6253,7 +6253,7 @@
                     "notes@server_form.sst_manual_notes": {
                       "collection_index": 89,
                       "size": [
-                        128,
+                        142,
                         142
                       ],
                       "$body_index": 89
@@ -6311,7 +6311,7 @@
                 "type": "stack_panel",
                 "orientation": "vertical",
                 "size": [
-                  126,
+                  114,
                   140
                 ],
                 "anchor_from": "top_left",
@@ -6328,7 +6328,7 @@
                       "type": "image",
                       "collection_index": 91,
                       "size": [
-                        126,
+                        114,
                         140
                       ],
                       "bindings": [
@@ -6598,7 +6598,7 @@
                 "type": "stack_panel",
                 "orientation": "vertical",
                 "size": [
-                  200,
+                  240,
                   10
                 ],
                 "anchor_from": "top_left",
@@ -6642,13 +6642,13 @@
                 "type": "stack_panel",
                 "orientation": "vertical",
                 "size": [
-                  128,
+                  142,
                   142
                 ],
                 "anchor_from": "top_left",
                 "anchor_to": "top_left",
                 "offset": [
-                  169,
+                  155,
                   32
                 ],
                 "layer": 4,
@@ -6658,7 +6658,7 @@
                     "notes@server_form.sst_manual_notes": {
                       "collection_index": 95,
                       "size": [
-                        128,
+                        142,
                         142
                       ],
                       "$body_index": 95
@@ -6716,7 +6716,7 @@
                 "type": "stack_panel",
                 "orientation": "vertical",
                 "size": [
-                  126,
+                  114,
                   140
                 ],
                 "anchor_from": "top_left",
@@ -6733,7 +6733,7 @@
                       "type": "image",
                       "collection_index": 97,
                       "size": [
-                        126,
+                        114,
                         140
                       ],
                       "bindings": [
@@ -7003,7 +7003,7 @@
                 "type": "stack_panel",
                 "orientation": "vertical",
                 "size": [
-                  200,
+                  240,
                   10
                 ],
                 "anchor_from": "top_left",
@@ -7047,13 +7047,13 @@
                 "type": "stack_panel",
                 "orientation": "vertical",
                 "size": [
-                  128,
+                  142,
                   142
                 ],
                 "anchor_from": "top_left",
                 "anchor_to": "top_left",
                 "offset": [
-                  169,
+                  155,
                   32
                 ],
                 "layer": 4,
@@ -7063,7 +7063,7 @@
                     "notes@server_form.sst_manual_notes": {
                       "collection_index": 101,
                       "size": [
-                        128,
+                        142,
                         142
                       ],
                       "$body_index": 101
@@ -7121,7 +7121,7 @@
                 "type": "stack_panel",
                 "orientation": "vertical",
                 "size": [
-                  126,
+                  114,
                   140
                 ],
                 "anchor_from": "top_left",
@@ -7138,7 +7138,7 @@
                       "type": "image",
                       "collection_index": 103,
                       "size": [
-                        126,
+                        114,
                         140
                       ],
                       "bindings": [
@@ -7408,7 +7408,7 @@
                 "type": "stack_panel",
                 "orientation": "vertical",
                 "size": [
-                  200,
+                  240,
                   10
                 ],
                 "anchor_from": "top_left",
@@ -7452,13 +7452,13 @@
                 "type": "stack_panel",
                 "orientation": "vertical",
                 "size": [
-                  128,
+                  142,
                   142
                 ],
                 "anchor_from": "top_left",
                 "anchor_to": "top_left",
                 "offset": [
-                  169,
+                  155,
                   32
                 ],
                 "layer": 4,
@@ -7468,7 +7468,7 @@
                     "notes@server_form.sst_manual_notes": {
                       "collection_index": 107,
                       "size": [
-                        128,
+                        142,
                         142
                       ],
                       "$body_index": 107
@@ -7526,7 +7526,7 @@
                 "type": "stack_panel",
                 "orientation": "vertical",
                 "size": [
-                  126,
+                  114,
                   140
                 ],
                 "anchor_from": "top_left",
@@ -7543,7 +7543,7 @@
                       "type": "image",
                       "collection_index": 109,
                       "size": [
-                        126,
+                        114,
                         140
                       ],
                       "bindings": [
@@ -7813,7 +7813,7 @@
                 "type": "stack_panel",
                 "orientation": "vertical",
                 "size": [
-                  200,
+                  240,
                   10
                 ],
                 "anchor_from": "top_left",
@@ -7857,13 +7857,13 @@
                 "type": "stack_panel",
                 "orientation": "vertical",
                 "size": [
-                  128,
+                  142,
                   142
                 ],
                 "anchor_from": "top_left",
                 "anchor_to": "top_left",
                 "offset": [
-                  169,
+                  155,
                   32
                 ],
                 "layer": 4,
@@ -7873,7 +7873,7 @@
                     "notes@server_form.sst_manual_notes": {
                       "collection_index": 113,
                       "size": [
-                        128,
+                        142,
                         142
                       ],
                       "$body_index": 113
@@ -7931,7 +7931,7 @@
                 "type": "stack_panel",
                 "orientation": "vertical",
                 "size": [
-                  126,
+                  114,
                   140
                 ],
                 "anchor_from": "top_left",
@@ -7948,7 +7948,7 @@
                       "type": "image",
                       "collection_index": 115,
                       "size": [
-                        126,
+                        114,
                         140
                       ],
                       "bindings": [
@@ -8218,7 +8218,7 @@
                 "type": "stack_panel",
                 "orientation": "vertical",
                 "size": [
-                  200,
+                  240,
                   10
                 ],
                 "anchor_from": "top_left",
@@ -8262,13 +8262,13 @@
                 "type": "stack_panel",
                 "orientation": "vertical",
                 "size": [
-                  128,
+                  142,
                   142
                 ],
                 "anchor_from": "top_left",
                 "anchor_to": "top_left",
                 "offset": [
-                  169,
+                  155,
                   32
                 ],
                 "layer": 4,
@@ -8278,7 +8278,7 @@
                     "notes@server_form.sst_manual_notes": {
                       "collection_index": 119,
                       "size": [
-                        128,
+                        142,
                         142
                       ],
                       "$body_index": 119
@@ -8336,7 +8336,7 @@
                 "type": "stack_panel",
                 "orientation": "vertical",
                 "size": [
-                  126,
+                  114,
                   140
                 ],
                 "anchor_from": "top_left",
@@ -8353,7 +8353,7 @@
                       "type": "image",
                       "collection_index": 121,
                       "size": [
-                        126,
+                        114,
                         140
                       ],
                       "bindings": [
@@ -8623,7 +8623,7 @@
                 "type": "stack_panel",
                 "orientation": "vertical",
                 "size": [
-                  200,
+                  240,
                   10
                 ],
                 "anchor_from": "top_left",
@@ -8667,13 +8667,13 @@
                 "type": "stack_panel",
                 "orientation": "vertical",
                 "size": [
-                  128,
+                  142,
                   142
                 ],
                 "anchor_from": "top_left",
                 "anchor_to": "top_left",
                 "offset": [
-                  169,
+                  155,
                   32
                 ],
                 "layer": 4,
@@ -8683,7 +8683,7 @@
                     "notes@server_form.sst_manual_notes": {
                       "collection_index": 125,
                       "size": [
-                        128,
+                        142,
                         142
                       ],
                       "$body_index": 125
@@ -8741,7 +8741,7 @@
                 "type": "stack_panel",
                 "orientation": "vertical",
                 "size": [
-                  126,
+                  114,
                   140
                 ],
                 "anchor_from": "top_left",
@@ -8758,7 +8758,7 @@
                       "type": "image",
                       "collection_index": 127,
                       "size": [
-                        126,
+                        114,
                         140
                       ],
                       "bindings": [
@@ -9028,7 +9028,7 @@
                 "type": "stack_panel",
                 "orientation": "vertical",
                 "size": [
-                  200,
+                  240,
                   10
                 ],
                 "anchor_from": "top_left",
@@ -9072,13 +9072,13 @@
                 "type": "stack_panel",
                 "orientation": "vertical",
                 "size": [
-                  128,
+                  142,
                   142
                 ],
                 "anchor_from": "top_left",
                 "anchor_to": "top_left",
                 "offset": [
-                  169,
+                  155,
                   32
                 ],
                 "layer": 4,
@@ -9088,7 +9088,7 @@
                     "notes@server_form.sst_manual_notes": {
                       "collection_index": 131,
                       "size": [
-                        128,
+                        142,
                         142
                       ],
                       "$body_index": 131
@@ -9146,7 +9146,7 @@
                 "type": "stack_panel",
                 "orientation": "vertical",
                 "size": [
-                  126,
+                  114,
                   140
                 ],
                 "anchor_from": "top_left",
@@ -9163,7 +9163,7 @@
                       "type": "image",
                       "collection_index": 133,
                       "size": [
-                        126,
+                        114,
                         140
                       ],
                       "bindings": [
@@ -9433,7 +9433,7 @@
                 "type": "stack_panel",
                 "orientation": "vertical",
                 "size": [
-                  200,
+                  240,
                   10
                 ],
                 "anchor_from": "top_left",
@@ -9477,13 +9477,13 @@
                 "type": "stack_panel",
                 "orientation": "vertical",
                 "size": [
-                  128,
+                  142,
                   142
                 ],
                 "anchor_from": "top_left",
                 "anchor_to": "top_left",
                 "offset": [
-                  169,
+                  155,
                   32
                 ],
                 "layer": 4,
@@ -9493,7 +9493,7 @@
                     "notes@server_form.sst_manual_notes": {
                       "collection_index": 137,
                       "size": [
-                        128,
+                        142,
                         142
                       ],
                       "$body_index": 137
@@ -9551,7 +9551,7 @@
                 "type": "stack_panel",
                 "orientation": "vertical",
                 "size": [
-                  126,
+                  114,
                   140
                 ],
                 "anchor_from": "top_left",
@@ -9568,7 +9568,7 @@
                       "type": "image",
                       "collection_index": 139,
                       "size": [
-                        126,
+                        114,
                         140
                       ],
                       "bindings": [
@@ -9838,7 +9838,7 @@
                 "type": "stack_panel",
                 "orientation": "vertical",
                 "size": [
-                  200,
+                  240,
                   10
                 ],
                 "anchor_from": "top_left",
@@ -9882,13 +9882,13 @@
                 "type": "stack_panel",
                 "orientation": "vertical",
                 "size": [
-                  128,
+                  142,
                   142
                 ],
                 "anchor_from": "top_left",
                 "anchor_to": "top_left",
                 "offset": [
-                  169,
+                  155,
                   32
                 ],
                 "layer": 4,
@@ -9898,7 +9898,7 @@
                     "notes@server_form.sst_manual_notes": {
                       "collection_index": 143,
                       "size": [
-                        128,
+                        142,
                         142
                       ],
                       "$body_index": 143
@@ -9956,7 +9956,7 @@
                 "type": "stack_panel",
                 "orientation": "vertical",
                 "size": [
-                  126,
+                  114,
                   140
                 ],
                 "anchor_from": "top_left",
@@ -9973,7 +9973,7 @@
                       "type": "image",
                       "collection_index": 145,
                       "size": [
-                        126,
+                        114,
                         140
                       ],
                       "bindings": [
@@ -10243,7 +10243,7 @@
                 "type": "stack_panel",
                 "orientation": "vertical",
                 "size": [
-                  200,
+                  240,
                   10
                 ],
                 "anchor_from": "top_left",
@@ -10287,13 +10287,13 @@
                 "type": "stack_panel",
                 "orientation": "vertical",
                 "size": [
-                  128,
+                  142,
                   142
                 ],
                 "anchor_from": "top_left",
                 "anchor_to": "top_left",
                 "offset": [
-                  169,
+                  155,
                   32
                 ],
                 "layer": 4,
@@ -10303,7 +10303,7 @@
                     "notes@server_form.sst_manual_notes": {
                       "collection_index": 149,
                       "size": [
-                        128,
+                        142,
                         142
                       ],
                       "$body_index": 149
@@ -10361,7 +10361,7 @@
                 "type": "stack_panel",
                 "orientation": "vertical",
                 "size": [
-                  126,
+                  114,
                   140
                 ],
                 "anchor_from": "top_left",
@@ -10378,7 +10378,7 @@
                       "type": "image",
                       "collection_index": 151,
                       "size": [
-                        126,
+                        114,
                         140
                       ],
                       "bindings": [
@@ -10672,6 +10672,23 @@
             "100% - 4px"
           ]
         }
+      },
+      {
+        "fade": {
+          "type": "image",
+          "texture": "textures/tel/starstone/manual/notes_fade",
+          "size": [
+            134,
+            7
+          ],
+          "layer": 20,
+          "anchor_from": "bottom_left",
+          "anchor_to": "bottom_left",
+          "offset": [
+            0,
+            -2
+          ]
+        }
       }
     ]
   },
@@ -10770,7 +10787,7 @@
           "type": "panel",
           "size": [
             "100%",
-            3
+            8
           ]
         }
       }

@@ -8087,6 +8087,238 @@
             }
           }
         },
+        "tel_starstone.manual.chapter.materials": {
+          "source": "Materials",
+          "context": {
+            "meaning": "Chapter name of the Starstone Field Manual, shown in cyan before each sheet's title in the heading (chapter 'materials').",
+            "location": "starstone_rp: Field Manual window title (shown only if the styled layout is missing)",
+            "trigger": "Player opens the Starstone Field Manual item and turns to this sheet.",
+            "tone": "Technical manual: plain, short, instructive.",
+            "grammar": "A one- or two-word noun, no final punctuation.",
+            "constraints": "Preserve namespace IDs, commands, numbers and placeholder order. Use the official Minecraft names for vanilla items, blocks and mechanics and the catalog's Starstone names. Short sentences; the notes panel is narrow (about 22 characters per line) and scrolls. No assumed player gender; address the player informally as vanilla does.",
+            "source_paths": [
+              "starstone_bp/scripts/manual.js",
+              "tools/manual_spec.py"
+            ]
+          },
+          "placeholders": [],
+          "translations": {
+            "cs_CZ": {
+              "text": "Materiály",
+              "based_on": "1bc6747183380eec89779b009d1338e820b25c3839991c13c4c78bdbe9dd1caa",
+              "status": "ai-draft"
+            },
+            "pl_PL": {
+              "text": "Materiały",
+              "based_on": "1bc6747183380eec89779b009d1338e820b25c3839991c13c4c78bdbe9dd1caa",
+              "status": "ai-draft"
+            },
+            "es_ES": {
+              "text": "Materiales",
+              "based_on": "1bc6747183380eec89779b009d1338e820b25c3839991c13c4c78bdbe9dd1caa",
+              "status": "ai-draft"
+            },
+            "es_MX": {
+              "text": "Materiales",
+              "based_on": "1bc6747183380eec89779b009d1338e820b25c3839991c13c4c78bdbe9dd1caa",
+              "status": "ai-draft"
+            },
+            "pt_PT": {
+              "text": "Materiais",
+              "based_on": "1bc6747183380eec89779b009d1338e820b25c3839991c13c4c78bdbe9dd1caa",
+              "status": "ai-draft"
+            },
+            "pt_BR": {
+              "text": "Materiais",
+              "based_on": "1bc6747183380eec89779b009d1338e820b25c3839991c13c4c78bdbe9dd1caa",
+              "status": "ai-draft"
+            },
+            "de_DE": {
+              "text": "Materialien",
+              "based_on": "1bc6747183380eec89779b009d1338e820b25c3839991c13c4c78bdbe9dd1caa",
+              "status": "ai-draft"
+            },
+            "fr_FR": {
+              "text": "Matériaux",
+              "based_on": "1bc6747183380eec89779b009d1338e820b25c3839991c13c4c78bdbe9dd1caa",
+              "status": "ai-draft"
+            }
+          }
+        },
+        "tel_starstone.manual.chapter.wiring": {
+          "source": "Wiring",
+          "context": {
+            "meaning": "Chapter name of the Starstone Field Manual, shown in cyan before each sheet's title in the heading (chapter 'wiring').",
+            "location": "starstone_rp: Field Manual window title (shown only if the styled layout is missing)",
+            "trigger": "Player opens the Starstone Field Manual item and turns to this sheet.",
+            "tone": "Technical manual: plain, short, instructive.",
+            "grammar": "A one- or two-word noun, no final punctuation.",
+            "constraints": "Preserve namespace IDs, commands, numbers and placeholder order. Use the official Minecraft names for vanilla items, blocks and mechanics and the catalog's Starstone names. Short sentences; the notes panel is narrow (about 22 characters per line) and scrolls. No assumed player gender; address the player informally as vanilla does.",
+            "source_paths": [
+              "starstone_bp/scripts/manual.js",
+              "tools/manual_spec.py"
+            ]
+          },
+          "placeholders": [],
+          "translations": {
+            "cs_CZ": {
+              "text": "Kabeláž",
+              "based_on": "907c759783a3a964b19d68abe37acdd6238c2950626ff3543da5ce826bb16fd2",
+              "status": "ai-draft"
+            },
+            "pl_PL": {
+              "text": "Okablowanie",
+              "based_on": "907c759783a3a964b19d68abe37acdd6238c2950626ff3543da5ce826bb16fd2",
+              "status": "ai-draft"
+            },
+            "es_ES": {
+              "text": "Cableado",
+              "based_on": "907c759783a3a964b19d68abe37acdd6238c2950626ff3543da5ce826bb16fd2",
+              "status": "ai-draft"
+            },
+            "es_MX": {
+              "text": "Cableado",
+              "based_on": "907c759783a3a964b19d68abe37acdd6238c2950626ff3543da5ce826bb16fd2",
+              "status": "ai-draft"
+            },
+            "pt_PT": {
+              "text": "Cablagem",
+              "based_on": "907c759783a3a964b19d68abe37acdd6238c2950626ff3543da5ce826bb16fd2",
+              "status": "ai-draft"
+            },
+            "pt_BR": {
+              "text": "Fiação",
+              "based_on": "907c759783a3a964b19d68abe37acdd6238c2950626ff3543da5ce826bb16fd2",
+              "status": "ai-draft"
+            },
+            "de_DE": {
+              "text": "Verkabelung",
+              "based_on": "907c759783a3a964b19d68abe37acdd6238c2950626ff3543da5ce826bb16fd2",
+              "status": "ai-draft"
+            },
+            "fr_FR": {
+              "text": "Câblage",
+              "based_on": "907c759783a3a964b19d68abe37acdd6238c2950626ff3543da5ce826bb16fd2",
+              "status": "ai-draft"
+            }
+          }
+        },
+        "tel_starstone.manual.chapter.power": {
+          "source": "Power",
+          "context": {
+            "meaning": "Chapter name of the Starstone Field Manual, shown in cyan before each sheet's title in the heading (chapter 'power').",
+            "location": "starstone_rp: Field Manual window title (shown only if the styled layout is missing)",
+            "trigger": "Player opens the Starstone Field Manual item and turns to this sheet.",
+            "tone": "Technical manual: plain, short, instructive.",
+            "grammar": "A one- or two-word noun, no final punctuation.",
+            "constraints": "Preserve namespace IDs, commands, numbers and placeholder order. Use the official Minecraft names for vanilla items, blocks and mechanics and the catalog's Starstone names. Short sentences; the notes panel is narrow (about 22 characters per line) and scrolls. No assumed player gender; address the player informally as vanilla does.",
+            "source_paths": [
+              "starstone_bp/scripts/manual.js",
+              "tools/manual_spec.py"
+            ]
+          },
+          "placeholders": [],
+          "translations": {
+            "cs_CZ": {
+              "text": "Napájení",
+              "based_on": "acf90411be9d260183ce413a7da837722a1093a3c599efb0f2b97b0a9c5aaae8",
+              "status": "ai-draft"
+            },
+            "pl_PL": {
+              "text": "Zasilanie",
+              "based_on": "acf90411be9d260183ce413a7da837722a1093a3c599efb0f2b97b0a9c5aaae8",
+              "status": "ai-draft"
+            },
+            "es_ES": {
+              "text": "Energía",
+              "based_on": "acf90411be9d260183ce413a7da837722a1093a3c599efb0f2b97b0a9c5aaae8",
+              "status": "ai-draft"
+            },
+            "es_MX": {
+              "text": "Energía",
+              "based_on": "acf90411be9d260183ce413a7da837722a1093a3c599efb0f2b97b0a9c5aaae8",
+              "status": "ai-draft"
+            },
+            "pt_PT": {
+              "text": "Energia",
+              "based_on": "acf90411be9d260183ce413a7da837722a1093a3c599efb0f2b97b0a9c5aaae8",
+              "status": "ai-draft"
+            },
+            "pt_BR": {
+              "text": "Energia",
+              "based_on": "acf90411be9d260183ce413a7da837722a1093a3c599efb0f2b97b0a9c5aaae8",
+              "status": "ai-draft"
+            },
+            "de_DE": {
+              "text": "Strom",
+              "based_on": "acf90411be9d260183ce413a7da837722a1093a3c599efb0f2b97b0a9c5aaae8",
+              "status": "ai-draft"
+            },
+            "fr_FR": {
+              "text": "Alimentation",
+              "based_on": "acf90411be9d260183ce413a7da837722a1093a3c599efb0f2b97b0a9c5aaae8",
+              "status": "ai-draft"
+            }
+          }
+        },
+        "tel_starstone.manual.chapter.devices": {
+          "source": "Devices",
+          "context": {
+            "meaning": "Chapter name of the Starstone Field Manual, shown in cyan before each sheet's title in the heading (chapter 'devices').",
+            "location": "starstone_rp: Field Manual window title (shown only if the styled layout is missing)",
+            "trigger": "Player opens the Starstone Field Manual item and turns to this sheet.",
+            "tone": "Technical manual: plain, short, instructive.",
+            "grammar": "A one- or two-word noun, no final punctuation.",
+            "constraints": "Preserve namespace IDs, commands, numbers and placeholder order. Use the official Minecraft names for vanilla items, blocks and mechanics and the catalog's Starstone names. Short sentences; the notes panel is narrow (about 22 characters per line) and scrolls. No assumed player gender; address the player informally as vanilla does.",
+            "source_paths": [
+              "starstone_bp/scripts/manual.js",
+              "tools/manual_spec.py"
+            ]
+          },
+          "placeholders": [],
+          "translations": {
+            "cs_CZ": {
+              "text": "Zařízení",
+              "based_on": "34d2dfea5b0e4d8e567171ef206e817f19ac19b6f44e144ce8f5b52284854324",
+              "status": "ai-draft"
+            },
+            "pl_PL": {
+              "text": "Urządzenia",
+              "based_on": "34d2dfea5b0e4d8e567171ef206e817f19ac19b6f44e144ce8f5b52284854324",
+              "status": "ai-draft"
+            },
+            "es_ES": {
+              "text": "Dispositivos",
+              "based_on": "34d2dfea5b0e4d8e567171ef206e817f19ac19b6f44e144ce8f5b52284854324",
+              "status": "ai-draft"
+            },
+            "es_MX": {
+              "text": "Dispositivos",
+              "based_on": "34d2dfea5b0e4d8e567171ef206e817f19ac19b6f44e144ce8f5b52284854324",
+              "status": "ai-draft"
+            },
+            "pt_PT": {
+              "text": "Dispositivos",
+              "based_on": "34d2dfea5b0e4d8e567171ef206e817f19ac19b6f44e144ce8f5b52284854324",
+              "status": "ai-draft"
+            },
+            "pt_BR": {
+              "text": "Dispositivos",
+              "based_on": "34d2dfea5b0e4d8e567171ef206e817f19ac19b6f44e144ce8f5b52284854324",
+              "status": "ai-draft"
+            },
+            "de_DE": {
+              "text": "Geräte",
+              "based_on": "34d2dfea5b0e4d8e567171ef206e817f19ac19b6f44e144ce8f5b52284854324",
+              "status": "ai-draft"
+            },
+            "fr_FR": {
+              "text": "Appareils",
+              "based_on": "34d2dfea5b0e4d8e567171ef206e817f19ac19b6f44e144ce8f5b52284854324",
+              "status": "ai-draft"
+            }
+          }
+        },
         "tel_starstone.manual.counter": {
           "source": "Sheet %s/%s",
           "context": {
@@ -10146,7 +10378,7 @@
           }
         },
         "tel_starstone.manual.corners.p1": {
-          "source": "Place a Starstone Inner Corner (crafted from 2 Cables) in the space where a floor meets a wall, or two walls meet.",
+          "source": "Place a Starstone Inner Corner in the space where a floor meets a wall, or two walls meet.",
           "context": {
             "meaning": "Note on manual sheet 2.2 (Corners and edges); its heading is \"Inner corner\".",
             "location": "starstone_rp: Field Manual sheet 2.2 notes",
@@ -10162,43 +10394,43 @@
           "placeholders": [],
           "translations": {
             "cs_CZ": {
-              "text": "Starstonový vnitřní roh (vyrobený ze 2 kabelů) položte do prostoru, kde se stýká podlaha se stěnou nebo dvě stěny.",
-              "based_on": "18af2733df3782ed13b7180ba3730736dc1a0b75705b20542eb5fa256af0635c",
+              "text": "Starstonový vnitřní roh položte do prostoru, kde se stýká podlaha se stěnou nebo dvě stěny.",
+              "based_on": "f4fe8944a3e8c365d9b125ac6699ccfa2523b52468f40e4921871236b6eb61a9",
               "status": "ai-draft"
             },
             "pl_PL": {
-              "text": "Narożnik wewnętrzny Starstone (z 2 kabli) postaw w miejscu, gdzie podłoga styka się ze ścianą albo dwie ściany ze sobą.",
-              "based_on": "18af2733df3782ed13b7180ba3730736dc1a0b75705b20542eb5fa256af0635c",
+              "text": "Narożnik wewnętrzny Starstone postaw w miejscu, gdzie podłoga styka się ze ścianą albo dwie ściany ze sobą.",
+              "based_on": "f4fe8944a3e8c365d9b125ac6699ccfa2523b52468f40e4921871236b6eb61a9",
               "status": "ai-draft"
             },
             "es_ES": {
-              "text": "Coloca una esquina interior de Starstone (se fabrica con 2 cables) en el hueco donde el suelo se junta con una pared o donde se juntan dos paredes.",
-              "based_on": "18af2733df3782ed13b7180ba3730736dc1a0b75705b20542eb5fa256af0635c",
+              "text": "Coloca una esquina interior de Starstone en el hueco donde el suelo se junta con una pared o donde se juntan dos paredes.",
+              "based_on": "f4fe8944a3e8c365d9b125ac6699ccfa2523b52468f40e4921871236b6eb61a9",
               "status": "ai-draft"
             },
             "es_MX": {
-              "text": "Coloca una esquina interior de Starstone (se fabrica con 2 cables) en el hueco donde el suelo se junta con una pared o donde se juntan dos paredes.",
-              "based_on": "18af2733df3782ed13b7180ba3730736dc1a0b75705b20542eb5fa256af0635c",
+              "text": "Coloca una esquina interior de Starstone en el hueco donde el suelo se junta con una pared o donde se juntan dos paredes.",
+              "based_on": "f4fe8944a3e8c365d9b125ac6699ccfa2523b52468f40e4921871236b6eb61a9",
               "status": "ai-draft"
             },
             "pt_PT": {
-              "text": "Põe um Canto Interior de Starstone (feito com 2 Cabos) no espaço onde o chão encontra uma parede, ou onde duas paredes se encontram.",
-              "based_on": "18af2733df3782ed13b7180ba3730736dc1a0b75705b20542eb5fa256af0635c",
+              "text": "Põe um Canto Interior de Starstone no espaço onde o chão encontra uma parede, ou onde duas paredes se encontram.",
+              "based_on": "f4fe8944a3e8c365d9b125ac6699ccfa2523b52468f40e4921871236b6eb61a9",
               "status": "ai-draft"
             },
             "pt_BR": {
-              "text": "Coloque um Canto Interno de Starstone (feito com 2 Cabos) no espaço onde o chão encontra uma parede ou onde duas paredes se encontram.",
-              "based_on": "18af2733df3782ed13b7180ba3730736dc1a0b75705b20542eb5fa256af0635c",
+              "text": "Coloque um Canto Interno de Starstone no espaço onde o chão encontra uma parede ou onde duas paredes se encontram.",
+              "based_on": "f4fe8944a3e8c365d9b125ac6699ccfa2523b52468f40e4921871236b6eb61a9",
               "status": "ai-draft"
             },
             "de_DE": {
-              "text": "Setze eine Starstone-Innenecke (aus 2 Kabeln hergestellt) in den Raum, wo Boden und Wand oder zwei Wände aufeinandertreffen.",
-              "based_on": "18af2733df3782ed13b7180ba3730736dc1a0b75705b20542eb5fa256af0635c",
+              "text": "Setze eine Starstone-Innenecke in den Raum, wo Boden und Wand oder zwei Wände aufeinandertreffen.",
+              "based_on": "f4fe8944a3e8c365d9b125ac6699ccfa2523b52468f40e4921871236b6eb61a9",
               "status": "ai-draft"
             },
             "fr_FR": {
-              "text": "Posez un Angle intérieur de Starstone (fabriqué avec 2 Câbles) dans l'espace où un sol rencontre un mur, ou deux murs se rencontrent.",
-              "based_on": "18af2733df3782ed13b7180ba3730736dc1a0b75705b20542eb5fa256af0635c",
+              "text": "Posez un Angle intérieur de Starstone dans l'espace où un sol rencontre un mur, ou deux murs se rencontrent.",
+              "based_on": "f4fe8944a3e8c365d9b125ac6699ccfa2523b52468f40e4921871236b6eb61a9",
               "status": "ai-draft"
             }
           }
@@ -10262,7 +10494,7 @@
           }
         },
         "tel_starstone.manual.corners.p2": {
-          "source": "A line carries on over the edge of a block by itself.",
+          "source": "Cables join over an outside edge on their own; no extra part needed.",
           "context": {
             "meaning": "Note on manual sheet 2.2 (Corners and edges); its heading is \"Outer edge\".",
             "location": "starstone_rp: Field Manual sheet 2.2 notes",
@@ -10278,43 +10510,43 @@
           "placeholders": [],
           "translations": {
             "cs_CZ": {
-              "text": "Přes hranu bloku pokračuje vedení samo.",
-              "based_on": "e74abd7ac2a5a154d6537fb6cd98592b6c71b9a955887a935b13dd3afe36a21d",
+              "text": "Přes vnější hranu se kabely spojí samy, nic dalšího není potřeba.",
+              "based_on": "49211652ac426d3643e714c9cedbbea577723248a1206c8ccf6273b55942bbb8",
               "status": "ai-draft"
             },
             "pl_PL": {
-              "text": "Linia sama przechodzi przez krawędź bloku.",
-              "based_on": "e74abd7ac2a5a154d6537fb6cd98592b6c71b9a955887a935b13dd3afe36a21d",
+              "text": "Przez zewnętrzną krawędź kable łączą się same, bez dodatkowych części.",
+              "based_on": "49211652ac426d3643e714c9cedbbea577723248a1206c8ccf6273b55942bbb8",
               "status": "ai-draft"
             },
             "es_ES": {
-              "text": "Una línea sigue sola por encima del borde de un bloque.",
-              "based_on": "e74abd7ac2a5a154d6537fb6cd98592b6c71b9a955887a935b13dd3afe36a21d",
+              "text": "Los cables se unen solos por encima de un borde exterior; no hace falta ninguna pieza más.",
+              "based_on": "49211652ac426d3643e714c9cedbbea577723248a1206c8ccf6273b55942bbb8",
               "status": "ai-draft"
             },
             "es_MX": {
-              "text": "Una línea sigue sola por encima del borde de un bloque.",
-              "based_on": "e74abd7ac2a5a154d6537fb6cd98592b6c71b9a955887a935b13dd3afe36a21d",
+              "text": "Los cables se unen solos por encima de un borde exterior; no hace falta ninguna pieza más.",
+              "based_on": "49211652ac426d3643e714c9cedbbea577723248a1206c8ccf6273b55942bbb8",
               "status": "ai-draft"
             },
             "pt_PT": {
-              "text": "Uma linha contorna sozinha a aresta de um bloco.",
-              "based_on": "e74abd7ac2a5a154d6537fb6cd98592b6c71b9a955887a935b13dd3afe36a21d",
+              "text": "Os cabos ligam-se sozinhos por cima de uma aresta exterior; não é preciso mais nenhuma peça.",
+              "based_on": "49211652ac426d3643e714c9cedbbea577723248a1206c8ccf6273b55942bbb8",
               "status": "ai-draft"
             },
             "pt_BR": {
-              "text": "Uma linha contorna sozinha a borda de um bloco.",
-              "based_on": "e74abd7ac2a5a154d6537fb6cd98592b6c71b9a955887a935b13dd3afe36a21d",
+              "text": "Os cabos se conectam sozinhos por cima de uma borda externa; não é preciso nenhuma peça extra.",
+              "based_on": "49211652ac426d3643e714c9cedbbea577723248a1206c8ccf6273b55942bbb8",
               "status": "ai-draft"
             },
             "de_DE": {
-              "text": "Ein Strang läuft von selbst über die Kante eines Blocks weiter.",
-              "based_on": "e74abd7ac2a5a154d6537fb6cd98592b6c71b9a955887a935b13dd3afe36a21d",
+              "text": "Über eine Außenkante verbinden sich Kabel von selbst, ohne zusätzliches Teil.",
+              "based_on": "49211652ac426d3643e714c9cedbbea577723248a1206c8ccf6273b55942bbb8",
               "status": "ai-draft"
             },
             "fr_FR": {
-              "text": "Une ligne passe d'elle-même par-dessus l'arête d'un bloc.",
-              "based_on": "e74abd7ac2a5a154d6537fb6cd98592b6c71b9a955887a935b13dd3afe36a21d",
+              "text": "Les câbles se rejoignent d'eux-mêmes par-dessus une arête extérieure ; aucune pièce en plus n'est nécessaire.",
+              "based_on": "49211652ac426d3643e714c9cedbbea577723248a1206c8ccf6273b55942bbb8",
               "status": "ai-draft"
             }
           }
@@ -13742,7 +13974,7 @@
           }
         },
         "tel_starstone.manual.generator_redstone.p4": {
-          "source": "Placed next to a signal that is already on, it does not flip. Redstone switching gives no kill credit (sheet 3.2).",
+          "source": "Placed next to a signal that is already on, it does not flip. Redstone switching gives no kill credit.",
           "context": {
             "meaning": "Note on manual sheet 3.4 (Redstone and the Generator).",
             "location": "starstone_rp: Field Manual sheet 3.4 notes",
@@ -13758,43 +13990,43 @@
           "placeholders": [],
           "translations": {
             "cs_CZ": {
-              "text": "Položený vedle signálu, který už je zapnutý, se nepřepne. Při přepnutí ruditem se zabití nikomu nepočítají (list 3.2).",
-              "based_on": "3e47bc4d825a611549a2d7b0179afcb717855b4c3d4f5184353fda7dafdf0a92",
+              "text": "Položený vedle signálu, který už je zapnutý, se nepřepne. Při přepnutí ruditem se zabití nikomu nepočítají.",
+              "based_on": "e44160bbb8f3e117130bac65614c8672d0db96269d20e00eb7b5f394e548c450",
               "status": "ai-draft"
             },
             "pl_PL": {
-              "text": "Postawiony obok już włączonego sygnału nie przełącza się. Przy przełączaniu czerwienitem zabójstwa nie liczą się nikomu (arkusz 3.2).",
-              "based_on": "3e47bc4d825a611549a2d7b0179afcb717855b4c3d4f5184353fda7dafdf0a92",
+              "text": "Postawiony obok już włączonego sygnału nie przełącza się. Przy przełączaniu czerwienitem zabójstwa nie liczą się nikomu.",
+              "based_on": "e44160bbb8f3e117130bac65614c8672d0db96269d20e00eb7b5f394e548c450",
               "status": "ai-draft"
             },
             "es_ES": {
-              "text": "Si lo colocas junto a una señal ya activa, no cambia. Conmutarlo con redstone no te atribuye las muertes (hoja 3.2).",
-              "based_on": "3e47bc4d825a611549a2d7b0179afcb717855b4c3d4f5184353fda7dafdf0a92",
+              "text": "Si lo colocas junto a una señal ya activa, no cambia. Conmutarlo con redstone no te atribuye las muertes.",
+              "based_on": "e44160bbb8f3e117130bac65614c8672d0db96269d20e00eb7b5f394e548c450",
               "status": "ai-draft"
             },
             "es_MX": {
-              "text": "Si lo colocas junto a una señal ya activa, no cambia. Conmutarlo con redstone no te atribuye las muertes (hoja 3.2).",
-              "based_on": "3e47bc4d825a611549a2d7b0179afcb717855b4c3d4f5184353fda7dafdf0a92",
+              "text": "Si lo colocas junto a una señal ya activa, no cambia. Conmutarlo con redstone no te atribuye las muertes.",
+              "based_on": "e44160bbb8f3e117130bac65614c8672d0db96269d20e00eb7b5f394e548c450",
               "status": "ai-draft"
             },
             "pt_PT": {
-              "text": "Se for colocado junto a um sinal já ligado, não muda de estado. Ligar por redstone não dá crédito pelas mortes (folha 3.2).",
-              "based_on": "3e47bc4d825a611549a2d7b0179afcb717855b4c3d4f5184353fda7dafdf0a92",
+              "text": "Se for colocado junto a um sinal já ligado, não muda de estado. Ligar por redstone não dá crédito pelas mortes.",
+              "based_on": "e44160bbb8f3e117130bac65614c8672d0db96269d20e00eb7b5f394e548c450",
               "status": "ai-draft"
             },
             "pt_BR": {
-              "text": "Colocado ao lado de um sinal já ligado, ele não muda de estado. Ligar por redstone não dá crédito pelas mortes (folha 3.2).",
-              "based_on": "3e47bc4d825a611549a2d7b0179afcb717855b4c3d4f5184353fda7dafdf0a92",
+              "text": "Colocado ao lado de um sinal já ligado, ele não muda de estado. Ligar por redstone não dá crédito pelas mortes.",
+              "based_on": "e44160bbb8f3e117130bac65614c8672d0db96269d20e00eb7b5f394e548c450",
               "status": "ai-draft"
             },
             "de_DE": {
-              "text": "Wird er neben ein schon aktives Signal gesetzt, schaltet er nicht um. Per Redstone geschaltet zählen Kills für niemanden (Blatt 3.2).",
-              "based_on": "3e47bc4d825a611549a2d7b0179afcb717855b4c3d4f5184353fda7dafdf0a92",
+              "text": "Wird er neben ein schon aktives Signal gesetzt, schaltet er nicht um. Per Redstone geschaltet zählen Kills für niemanden.",
+              "based_on": "e44160bbb8f3e117130bac65614c8672d0db96269d20e00eb7b5f394e548c450",
               "status": "ai-draft"
             },
             "fr_FR": {
-              "text": "Posé à côté d'un signal déjà actif, il ne bascule pas. Si la redstone l'allume, les victimes ne comptent pour personne (fiche 3.2).",
-              "based_on": "3e47bc4d825a611549a2d7b0179afcb717855b4c3d4f5184353fda7dafdf0a92",
+              "text": "Posé à côté d'un signal déjà actif, il ne bascule pas. Si la redstone l'allume, les victimes ne comptent pour personne.",
+              "based_on": "e44160bbb8f3e117130bac65614c8672d0db96269d20e00eb7b5f394e548c450",
               "status": "ai-draft"
             }
           }

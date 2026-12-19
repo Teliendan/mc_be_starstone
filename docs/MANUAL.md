@@ -31,7 +31,7 @@ ore feature rules, the blocks' `light_emission`, and the `PERIODS`/damage/fire/r
 The form is one `ActionFormData` whose title starts with the family marker `§t§n§d` plus this layout's `§s§s§m`. The
 RP layout restyles only that form: route "form + JSON UI" in the `bedrock-scripting` reference `guide-books.md`.
 
-- **Uniform pages.** Each UI page has the same six entries: header (code + title), notes label, counter label, picture
+- **Uniform pages.** Each UI page has the same six entries: header (chapter name + sheet title; the footer counter numbers the sheet), notes label, counter label, picture
   button, rail-mark button, close button. The four chapter tabs come first. `SLOT_ENTRIES` and `TABS` are shared by
   the generator, the script and the test.
 - **Rotation.** Vanilla radio toggles always start on UI page 0, and the server cannot choose another page. So the
@@ -49,7 +49,8 @@ RP layout restyles only that form: route "form + JSON UI" in the `bedrock-script
 
 ## Pictures
 
-- 126 x 140, drawn 1:1 in a 312 x 212 casing; text in the vanilla 8-px font.
+- 114 x 140, drawn 1:1 in a 312 x 212 casing; the notes panel takes the rest (about 13 lines; longer notes scroll,
+  and a fade on the bottom edge hints at more). Text in the vanilla 8-px font.
 - No words: only numbers, symbols and icons. Notes are translated; pictures are not.
 - Owner rules:
   - A centre dot on every face that carries cable.
@@ -57,4 +58,6 @@ RP layout restyles only that form: route "form + JSON UI" in the `bedrock-script
   - The Inner Corner is drawn in the inside edge, with a centre on each of its faces and the bend in the edge.
   - No unused blocks.
   - The signal graph puts blocks on the X axis and a dark-to-bright red scale on the Y axis.
+  - Cables are straight 2-px lines in one colour (`CABLE`); leaders are dotted and dim, so they never read as cable.
+  - Iso scale is a multiple of 4 (asserted), so face centres and edge midpoints land on whole pixels.
 - Review: render a contact sheet and check every picture against the mechanics it explains before handing it over.

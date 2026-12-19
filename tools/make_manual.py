@@ -30,6 +30,8 @@ MARKER = "§s§s§m"   # this layout
 SLOT_ENTRIES = 6    # per page: header, notes, counter, picture, rail mark, close (order shared with manual.js)
 TABS = len(spec.CHAPTERS)
 SCREEN = (36, 12)   # sheet origin inside the 312 x 212 casing
+NOTES_X = 118       # notes panel left edge in the sheet (picture area 3..116)
+NINESLICE = {"scroll_rail": 1, "scroll_handle": 1}
 TEXT = [0.91, 0.96, 1.0]
 TEXT_DIM = [0.59, 0.75, 0.84]
 COLL = {"binding_type": "collection", "binding_collection_name": "form_buttons"}
@@ -95,10 +97,10 @@ def chrome(kit):
     d.rectangle((34, 183, 301, 206), fill=art.CASE_D)
     _bevel(d, (34, 183, 301, 206), art.CASE_OUT, art.CASE_L)
     _bevel(d, (SCREEN[0] - 1, SCREEN[1] - 1, SCREEN[0] + 264, SCREEN[1] + 166), art.CASE_OUT, art.CASE_L)
-    cx = 168
-    d.polygon([(cx, 2), (cx + 4, 6), (cx, 10), (cx - 4, 6)], fill=art.CYAN, outline=art.CASE_OUT)
-    d.point((cx - 1, 5), fill=art.WHITE)
-    kit.text(c, 300 - kit.text_w("STARSTONE"), 2, "STARSTONE", art.DIM)
+    cx = 168   # crystal light and brand sit between the casing rim (y 0-2) and the screen bevel (y 11)
+    d.polygon([(cx, 4), (cx + 3, 7), (cx, 10), (cx - 3, 7)], fill=art.CYAN, outline=art.CASE_OUT)
+    d.point((cx - 1, 6), fill=art.WHITE)
+    kit.text(c, 300 - kit.text_w("STARSTONE"), 4, "STARSTONE", art.DIM)
     out["casing"] = c
 
     # sheet: dark grid, border with zone ticks, header strip, notes panel
@@ -109,11 +111,10 @@ def chrome(kit):
     for gy in range(0, 166, 8):
         d.line((0, gy, 264, gy), fill=art.GRID_MAJ if gy % 32 == 0 else art.GRID_MIN)
     d.rectangle((0, 0, 263, 165), outline=art.BORDER)
-    for zx in range(33, 262, 33):
-        d.line((zx, 0, zx, 2), fill=art.BORDER)
+    for zx in range(33, NOTES_X, 33):   # zone ticks along the drawing area only
         d.line((zx, 163, zx, 165), fill=art.BORDER)
     d.rectangle((0, 0, 263, 16), fill=art.NOTE, outline=art.BORDER)
-    d.rectangle((132, 19, 261, 162), fill=art.NOTE, outline=art.CYAN_D)
+    d.rectangle((NOTES_X, 19, 261, 162), fill=art.NOTE, outline=art.CYAN_D)
     out["sheet"] = s
 
     for name, fill, line in (("tab", art.CASE_D, art.CASE_OUT), ("tab_hover", art.CASE_L, art.CYAN_D)):
@@ -142,9 +143,19 @@ def chrome(kit):
         d.line((3, 3, 8, 8), fill=col)
         d.line((3, 8, 8, 3), fill=col)
         out[name] = x
-    rail = Image.new("RGBA", (3, 8), art.CYAN_DD)
+    # scroll parts stretch over the notes' height: nine-slice files beside them (NINESLICE)
+    rail = Image.new("RGBA", (3, 8), art.CLEAR)
+    ImageDraw.Draw(rail).line((1, 0, 1, 7), fill=art.CYAN_DD)
     handle = Image.new("RGBA", (3, 8), art.CYAN_D)
+    d = ImageDraw.Draw(handle)
+    d.line((0, 0, 2, 0), fill=art.CYAN)
+    d.line((0, 7, 2, 7), fill=art.CYAN)
     out["scroll_rail"], out["scroll_handle"] = rail, handle
+    # the notes fade out at the bottom edge: a hint that more text follows below
+    fade = Image.new("RGBA", (134, 7), art.CLEAR)
+    for y in range(7):
+        ImageDraw.Draw(fade).line((0, y, 133, y), fill=art.NOTE[:3] + (round(255 * (y + 1) / 7),))
+    out["notes_fade"] = fade
     return out
 
 
@@ -255,11 +266,11 @@ def page(i, n):
     return {"page_{}".format(i): {
         "type": "panel", "size": ["100%", "100%"], "layer": 3, "bindings": visible_when_selected(i, n),
         "controls": [
-            holder("header", [200, 10], [sx + 5, sy + 4], [{"label": {
+            holder("header", [240, 10], [sx + 5, sy + 4], [{"label": {
                 "type": "label", "collection_index": base, "size": ["100%", 10], "color": TEXT, "shadow": True,
                 "text": "#form_button_text", "bindings": [text_binding()]}}]),
-            holder("notes_holder", [128, 142], [sx + 133, sy + 20], [{"notes@server_form.sst_manual_notes": {
-                "collection_index": base + 1, "size": [128, 142], "$body_index": base + 1}}]),
+            holder("notes_holder", [142, 142], [sx + NOTES_X + 1, sy + 20], [{"notes@server_form.sst_manual_notes": {
+                "collection_index": base + 1, "size": [142, 142], "$body_index": base + 1}}]),
             holder("counter", [92, 10], [sx + 86, 191], [{"label": {
                 "type": "label", "collection_index": base + 2, "size": ["100%", 10], "color": TEXT_DIM,
                 "text_alignment": "center", "text": "#form_button_text", "bindings": [text_binding()]}}]),
@@ -310,7 +321,9 @@ def build_ui(n):
             {"label": {"type": "label", "text": "$nav_text", "color": TEXT, "shadow": True, "layer": 1}}]}
            for name, tex in (("sst_manual_nav_off", "nav"), ("sst_manual_nav_hover", "nav_hover"))},
         "sst_manual_notes": {"type": "panel", "controls": [
-            {"scroll@server_form.sst_manual_scroll": {"size": ["100% - 4px", "100% - 4px"]}}]},
+            {"scroll@server_form.sst_manual_scroll": {"size": ["100% - 4px", "100% - 4px"]}},
+            {"fade": {"type": "image", "texture": TEX + "notes_fade", "size": [134, 7], "layer": 20,
+                      "anchor_from": "bottom_left", "anchor_to": "bottom_left", "offset": [0, -2]}}]},
         "sst_manual_scroll_rail": {"type": "image", "texture": TEX + "scroll_rail", "size": [3, "100%"], "layer": 3},
         "sst_manual_scroll_handle": {"type": "image", "texture": TEX + "scroll_handle", "size": [3, "100%"],
                                      "layer": 4},
@@ -330,7 +343,7 @@ def build_ui(n):
                 {"body_label": {"type": "label", "collection_index": "$body_index", "size": ["100% - 4px", "default"],
                                 "offset": [3, 0], "color": TEXT, "shadow": True, "text": "#form_button_text",
                                 "bindings": [text_binding()]}},
-                {"bottom_padding": {"type": "panel", "size": ["100%", 3]}}]},
+                {"bottom_padding": {"type": "panel", "size": ["100%", 8]}}]},   # clears the fade
     }
 
 
@@ -356,6 +369,7 @@ def sheets_js(values):
             paras.append({"label": p["label"], "head": spec.key(sheet["id"], "h{}".format(i)) if p["head"] else None,
                           "lines": lines})
         rows.append({"id": sheet["id"], "chapter": sheet["chapter"], "code": codes[sheet["id"]],
+                     "chapterTitle": spec.CHAPTERS[sheet["chapter"] - 1]["title"],
                      "title": spec.key(sheet["id"], "title"), "picture": TEX + "pic_" + sheet["id"],
                      "rail": TEX + "rail_{}".format(sheet["chapter"]), "index": index[sheet["id"]],
                      "count": counts[sheet["chapter"]], "paras": paras})
@@ -387,6 +401,9 @@ def main():
     tex_dir = MOD / "starstone_rp" / TEX
     for name, img in chrome(kit).items():
         write_png(img, tex_dir / (name + ".png"))
+        if name in NINESLICE:
+            write_text(json.dumps({"nineslice_size": NINESLICE[name], "base_size": list(img.size)}) + "\n",
+                       tex_dir / (name + ".json"))
     missing = [s["id"] for s in spec.SHEETS if s["id"] not in art.PICTURES]
     assert not missing, missing
     for sheet in spec.SHEETS:

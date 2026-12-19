@@ -11,7 +11,7 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw
 
-PIC_W, PIC_H = 126, 140
+PIC_W, PIC_H = 114, 140
 
 # Palette: dark drafting sheet, Starstone cyan, trap-light magenta and yellow, red only for redstone.
 CASE_OUT = (12, 14, 20, 255)
@@ -38,6 +38,9 @@ FACE_TOP = (30, 62, 92, 255)
 FACE_S = (20, 46, 72, 255)
 FACE_E = (15, 36, 58, 255)
 OFF = (70, 96, 116, 255)
+CABLE = (150, 236, 255, 255)      # every cable line, one colour; hubs WHITE
+LEAD = (120, 160, 190, 255)       # callout leaders: dotted, never mistaken for wiring
+HILITE = (60, 150, 190, 110)      # soft marker behind a part the sheet is about
 CLEAR = (0, 0, 0, 0)
 
 
@@ -104,8 +107,35 @@ def callout(kit, img, d, x, y, label, col=CYAN):
     kit.text(img, x - kit.text_w(label) // 2, y - 3, label, col)
 
 
-def leader(d, a, b, col=CYAN):
-    d.line((a, b), fill=col)
+def pixels(a, b):
+    """Pixel-art line from a to b: integer steps, a 2:1 slope gives clean pairs (iso edges, cables)."""
+    x0, y0 = (int(round(v)) for v in a)
+    x1, y1 = (int(round(v)) for v in b)
+    dx, dy = x1 - x0, y1 - y0
+    n = max(abs(dx), abs(dy))
+    if n == 0:
+        return [(x0, y0)]
+    sx, sy = (dx > 0) - (dx < 0), (dy > 0) - (dy < 0)
+    if abs(dx) >= abs(dy):
+        return [(x0 + i * sx, y0 + sy * ((i * abs(dy)) // abs(dx))) for i in range(abs(dx) + 1)]
+    return [(x0 + sx * ((i * abs(dx)) // abs(dy)), y0 + i * sy) for i in range(abs(dy) + 1)]
+
+
+def pline(d, a, b, col, w=1):
+    """A straight pixel line; w=2 doubles it across its main direction (below a flat line, right of a steep one)."""
+    pts = pixels(a, b)
+    flat = abs(pts[-1][0] - pts[0][0]) >= abs(pts[-1][1] - pts[0][1])
+    for x, y in pts:
+        d.point((x, y), fill=col)
+        if w > 1:
+            d.point((x, y + 1) if flat else (x + 1, y), fill=col)
+
+
+def leader(d, a, b, col=LEAD):
+    """Dotted callout leader."""
+    for i, q in enumerate(pixels(a, b)):
+        if i % 2 == 0:
+            d.point(q, fill=col)
 
 
 def cross(d, x, y, r=3, col=RED):
@@ -157,6 +187,7 @@ class Iso:
     """2:1 pixel isometric. The viewer sees the up, south (+z) and east (+x) faces."""
 
     def __init__(self, s=20, size=(240, 240), origin=(120, 120)):
+        assert s % 4 == 0, "iso scale must be a multiple of 4: face centres and edge midpoints land on whole pixels"
         self.s = s
         self.img = Image.new("RGBA", size, CLEAR)
         self.d = ImageDraw.Draw(self.img)
@@ -179,7 +210,9 @@ class Iso:
                     ([P(x, y, z1), P(x1, y, z1), P(x1, y1, z1), P(x, y1, z1)], south),
                     ([P(x1, y, z), P(x1, y, z1), P(x1, y1, z1), P(x1, y1, z)], east)):
                 if col is not None:
-                    self.d.polygon(pts, fill=col, outline=line)
+                    self.d.polygon(pts, fill=col)
+                    for a, b in zip(pts, pts[1:] + pts[:1]):
+                        pline(self.d, a, b, line)
         self.cubes = []
 
     # face geometry: centre and edge midpoints of a block face
@@ -201,18 +234,27 @@ class Iso:
         }
         return table[face][toward]
 
-    def cable(self, b, face, arms, col=CYAN, hub=WHITE, width=None):
-        """A cable cell: an arm from the face centre to each named edge, then the centre dot on top."""
-        w = width or max(2, self.s // 7)
+    def cable(self, b, face, arms, col=CABLE, hub=WHITE):
+        """A cable cell: a 2-px arm from the face centre to each named edge, then the centre dot on top."""
         c = self.p(*self.face_centre(b, face))
         for toward in arms:
-            self.d.line((c, self.p(*self.edge_mid(b, face, toward))), fill=col, width=w)
+            pline(self.d, c, self.p(*self.edge_mid(b, face, toward)), col, 2)
         self.dot(c, hub)
         return c
 
+    def wire(self, a, b, col=CABLE):
+        """A cable run between two model points (bends, inner corners)."""
+        pline(self.d, self.p(*a), self.p(*b), col, 2)
+
     def dot(self, c, col=WHITE, r=None):
-        r = r if r is not None else max(1, self.s // 10)
-        self.d.rectangle((c[0] - r, c[1] - r, c[0] + r, c[1] + r), fill=col)
+        """Centre hub, centred on the 2-px cable band."""
+        self.d.rectangle((c[0] - 1, c[1] - 1, c[0] + 2, c[1] + 2), fill=col)
+
+    def quad(self, pts, col):
+        """A filled quad, blended (a translucent highlight behind a part)."""
+        layer = Image.new("RGBA", self.img.size, CLEAR)
+        ImageDraw.Draw(layer).polygon([self.p(*q) for q in pts], fill=col)
+        self.img.alpha_composite(layer)
 
     def plate(self, b, face, col, inset=0.22, line=None):
         """A flat square device on a face (lamp, adapter)."""
@@ -258,7 +300,7 @@ def pic_ore(kit, v):
     img = Image.new("RGBA", (PIC_W, PIC_H), CLEAR)
     d = ImageDraw.Draw(img)
     top_y, bot_y = 40, v["ore_min_y"]            # world Y range shown: surface-ish down to the bottom
-    gx0, gx1 = 34, 66
+    gx0, gx1 = 40, 72
     y0px, y1px = 10, 132
 
     def Y(world_y):
@@ -280,9 +322,6 @@ def pic_ore(kit, v):
         d.line((gx0 - 3, Y(wy), gx0, Y(wy)), fill=DIM)
         kit.text(img, gx0 - 5 - kit.text_w(t), Y(wy) - 3, t, DIM)
     kit.text(img, gx0 - 5 - kit.text_w("Y"), y0px - 2, "Y", DIM)
-    # ore and pickaxe beside the bands
-    img.alpha_composite(kit.icon(kit.own("blocks/ore"), 16), (gx1 + 22, Y(v["ore_max_y"]) + 4))
-    img.alpha_composite(kit.icon(kit.van("items/iron_pickaxe"), 16), (gx1 + 40, Y(v["ore_max_y"]) + 4))
     callout(kit, img, d, gx1 + 12, (main[1] + Y(v["ore_deep_y"])) // 2, "1")
     leader(d, (gx1 + 6, (main[1] + Y(v["ore_deep_y"])) // 2), (gx1 - 1, (main[1] + Y(v["ore_deep_y"])) // 2))
     callout(kit, img, d, gx1 + 12, (deep[1] + deep[3]) // 2, "2")
@@ -359,10 +398,12 @@ def icons(kit):
         "field": o("items/hardlight_panel"), "pedestal": o("items/hologram_pedestal"), "neon": o("items/neon/s"),
         "generator": block_icon(kit, o("blocks/generator"), o("blocks/generator")),
         "conduit": block_icon(kit, o("blocks/conduit_end"), o("blocks/conduit_side")),
-        "elbow": block_icon(kit, o("blocks/conduit_end"), o("blocks/conduit_end"), o("blocks/conduit_side")),
+        "elbow": block_icon(kit, o("blocks/conduit_side"), o("blocks/conduit_end"), o("blocks/conduit_end")),
         "block": block_icon(kit, o("blocks/starstone_block"), o("blocks/starstone_block")),
-        "spike": block_icon(kit, o("blocks/spike_trap_face_up"), o("blocks/spike_trap_casing_0_off")),
-        "flame": block_icon(kit, o("blocks/flame_jet_face"), o("blocks/flame_jet_casing_0_off")),
+        "spike": block_icon(kit, o("blocks/spike_trap_casing_0_off"), o("blocks/spike_trap_casing_0_off"),
+                            o("blocks/spike_trap_face_side")),
+        "flame": block_icon(kit, o("blocks/flame_jet_casing_0_off"), o("blocks/flame_jet_casing_0_off"),
+                            o("blocks/flame_jet_face")),
     }
 
 
@@ -378,11 +419,11 @@ def pic_unlocks(kit, v):
         rows = (len(results) + 3) // 4
         mid = y + rows * 9
         callout(kit, img, d, 7, mid, label)
-        slot(kit, img, d, 15, mid - 9, ic[key], outline=CYAN)
-        arrow(d, 36, mid, 44, mid)
+        slot(kit, img, d, 14, mid - 9, ic[key], outline=CYAN)
+        arrow(d, 35, mid, 40, mid)
         for i, r in enumerate(results):
-            slot(kit, img, d, 48 + (i % 4) * 19, y + (i // 4) * 19, ic[r])
-        y += rows * 19 + 12
+            slot(kit, img, d, 42 + (i % 4) * 18, y + (i // 4) * 18, ic[r])
+        y += rows * 18 + 14
     return img
 
 
@@ -392,56 +433,63 @@ def scene_png(iso, box=(0, 0, PIC_W, PIC_H)):
     return img
 
 
+def floor_cables(s, cells, y=0):
+    """Cables on the top faces of (x, y, z) blocks; arms follow the game rule: every side-by-side neighbour joins."""
+    names = {(1, 0): "east", (-1, 0): "west", (0, 1): "south", (0, -1): "north"}
+    for (x, z) in cells:
+        s.cable((x, y, z), "up", [n for (dx, dz), n in names.items() if (x + dx, z + dz) in cells])
+
+
+def note(kit, s, point, offset, label, col=CYAN):
+    """A numbered callout at point + offset with a dotted leader to the point (drawn last, over everything)."""
+    px, py = point
+    cx, cy = px + offset[0], py + offset[1]
+    n = max(abs(offset[0]), abs(offset[1]))
+    stop = (cx - offset[0] * 7 / n, cy - offset[1] * 7 / n)
+    leader(s.d if hasattr(s, "d") else s, (px, py), stop)
+    callout(kit, s.img if hasattr(s, "img") else None, s.d, cx, cy, label, col)
+
+
 def pic_cables(kit, v):
     s = Iso(s=16)
     for x in range(4):
         for z in range(3):
             s.cube(x, 0, z)
     s.draw_cubes()
-    # cells on the top faces: (x, z): arms
-    cells = {(0, 1): "e", (1, 1): "wens", (2, 1): "we", (3, 1): "wns", (1, 0): "s", (1, 2): "n",
-             (3, 0): "sw", (2, 0): "e", (3, 2): "n"}
-    names = {"w": "west", "e": "east", "n": "north", "s": "south"}
-    for (x, z), arms in cells.items():
-        s.cable((x, 0, z), "up", [names[a] for a in arms])
-    p1 = s.p(1.5, 1, 1.5)
-    callout(kit, s.img, s.d, p1[0] - 26, p1[1] - 16, "1")
-    leader(s.d, (p1[0] - 20, p1[1] - 12), p1)
-    p2 = s.p(2.5, 0.5, 3)
-    callout(kit, s.img, s.d, p2[0] + 4, p2[1] + 18, "2")
-    leader(s.d, (p2[0] + 2, p2[1] + 13), p2)
+    # a crossing, a straight run and a corner; neighbours always join
+    floor_cables(s, {(1, 0), (0, 1), (1, 1), (2, 1), (1, 2), (3, 1), (3, 2)})
+    note(kit, s, s.p(1.5, 1, 1.5), (-22, -18), "1")
+    note(kit, s, s.p(3.5, 0.5, 3), (16, 14), "2")
     return scene_png(s)
 
 
 def pic_corners(kit, v):
-    s = Iso(s=19)
+    s = Iso(s=20)
     for x in range(4):
         s.cube(x, 0, 0)
     s.cube(0, 1, 0)
     s.cube(0, 2, 0)
     s.draw_cubes()
-    # Inner Corner in the air cell (1, 1, 0): a centre on its floor face and its wall face, the bend in the edge
-    floor_c = s.p(1.5, 1, .5)
-    wall_c = s.p(1, 1.5, .5)
-    bend = s.p(1, 1, .5)
-    w = max(2, s.s // 7)
-    s.d.line((floor_c, bend, wall_c), fill=WHITE, width=w)
-    s.d.line((floor_c, s.p(2, 1, .5)), fill=WHITE, width=w)          # its arm to the floor cable
-    s.d.line((wall_c, s.p(1, 2, .5)), fill=WHITE, width=w)           # its arm up to the wall cable
-    s.dot(floor_c)
-    s.dot(wall_c)
-    # cables: wall face above the corner, over the top edge, down the front face; floor run with a T
+    # Inner Corner in the air cell (1, 1, 0): in game it is cable on the floor face and on the wall face, bent through
+    # the edge; a soft L marks the part
+    s.quad([(1, 1, .2), (1.6, 1, .2), (1.6, 1, .8), (1, 1, .8)], HILITE)
+    s.quad([(1, 1, .2), (1, 1.6, .2), (1, 1.6, .8), (1, 1, .8)], HILITE)
+    s.wire((1.5, 1, .5), (1, 1, .5))
+    s.wire((1, 1, .5), (1, 1.5, .5))
+    s.wire((1.5, 1, .5), (2, 1, .5))
+    s.wire((1, 1.5, .5), (1, 2, .5))
+    s.dot(s.p(1.5, 1, .5))
+    s.dot(s.p(1, 1.5, .5))
+    # wall: up the column's side and over its top edge (2); floor: a T over the front edge (2, 3)
     s.cable((0, 2, 0), "east", ["down", "up"])
-    s.cable((0, 2, 0), "up", ["east", "south"])
-    s.cable((0, 2, 0), "south", ["up"])
+    s.cable((0, 2, 0), "up", ["east"])
     s.cable((2, 0, 0), "up", ["west", "east", "south"])
     s.cable((3, 0, 0), "up", ["west"])
     s.cable((2, 0, 0), "south", ["up"])
-    marks = [(bend, (-18, 10), "1"), (s.p(1, 3, .5), (16, -8), "2"), (s.p(2.5, 1, 1), (14, 12), "2"),
-             (s.p(2.5, 1, .5), (6, -18), "3")]
-    for (px, py), (dx, dy), n in marks:
-        leader(s.d, (px, py), (px + dx - (4 if dx > 0 else -4), py + dy))
-        callout(kit, s.img, s.d, px + dx, py + dy, n)
+    note(kit, s, s.p(1, 1, .5), (34, -40), "1")
+    note(kit, s, s.p(1, 3, .5), (18, -10), "2")
+    note(kit, s, s.p(2.5, 1, 1), (-22, 22), "2")
+    note(kit, s, s.p(2.5, 1, .5), (24, -22), "3")
     return scene_png(s)
 
 
@@ -479,89 +527,102 @@ def pic_crossings(kit, v):
     return img
 
 
+LIT = (200, 250, 255, 255)
+GEN_FACES = (CYAN_DD, (24, 70, 96, 255), (18, 56, 80, 255))
+
+
+def generator_block(s, b):
+    """A Generator: its own tone, a lit core on each visible face."""
+    for face in ("up", "south", "east"):
+        s.plate(b, face, CYAN_D, inset=0.32, line=CYAN)
+
+
+def conduit_marks(s, b, axis, ends_visible=()):
+    """A Conduit's lane: dashed along the visible side faces (x-ray), round ends where drawn."""
+    x, y, z = b
+    if axis == "x":
+        a, c = (x, y + .5, z + 1), (x + 1, y + .5, z + 1)
+    else:
+        a, c = (x + 1, y + .5, z), (x + 1, y + .5, z + 1)
+    for i, q in enumerate(pixels(s.p(*a), s.p(*c))):
+        if i % 4 < 2:
+            s.d.point(q, fill=CYAN)
+    for face in ends_visible:
+        s.ring(b, face, CYAN, r=0.26)
+
+
+CONDUIT_FACES = ((40, 52, 70, 255), (34, 44, 60, 255), (28, 36, 50, 255))
+
+
+def conduit_block(s, b, ends=()):
+    """A Conduit or Elbow seen from outside: metal tone, lane bars on its visible sides, rings on visible ends."""
+    for face in ("up", "south", "east"):
+        if face in ends:
+            s.ring(b, face, CYAN, r=0.26)
+
+
 def pic_conduit(kit, v):
-    img = Image.new("RGBA", (PIC_W, PIC_H), CLEAR)
-    d = ImageDraw.Draw(img)
-    b = 22
-    wx = 52
-    floor_y = 120
-    # wall column 3 blocks, cut (hatched); the middle block is the conduit
-    for k in range(4):
-        box = (wx, floor_y - (k + 1) * b, wx + b, floor_y - k * b)
-        if k == 1:
-            d.rectangle(box, fill=FACE_TOP, outline=CYAN)
-            d.line((wx, box[1] + b // 2, wx + b, box[1] + b // 2), fill=CYAN, width=2)       # the lane
-            for ex in (wx, wx + b):
-                d.ellipse((ex - 4, box[1] + b // 2 - 4, ex + 4, box[1] + b // 2 + 4), fill=NOTE, outline=CYAN)
-        else:
-            hatch_rect(d, box)
-    hatch_rect(d, (4, floor_y, PIC_W - 4, floor_y + 12))
-    cy = floor_y - b - b // 2
-    # left: a cable mounted on the conduit's end face, running up the wall face; right: a lit lamp on the other end
-    d.line((wx - 2, cy, wx - 2, floor_y - 3 * b - b // 2), fill=CYAN, width=2)
-    for yy in (cy, floor_y - 2 * b - b // 2, floor_y - 3 * b - b // 2):
-        d.rectangle((wx - 3, yy - 1, wx - 1, yy + 1), fill=WHITE)
-    d.rectangle((wx + b + 1, cy - 6, wx + b + 3, cy + 6), fill=CYAN)
-    for k in range(3):
-        d.line((wx + b + 6 + k * 3, cy - 4 + k * 4, wx + b + 9 + k * 3, cy - 4 + k * 4), fill=CYAN_D)
-    # sides never connect: a cable on the block above, its arm stopped at the conduit's side
-    callout(kit, img, d, wx + b // 2, cy + 22, "1")
-    leader(d, (wx + b // 2, cy + 17), (wx + b // 2, cy + 3))
-    cross(d, wx + b // 2, floor_y - 2 * b - 2, 3)
-    callout(kit, img, d, wx + b + 22, floor_y - 2 * b - 10, "2")
-    leader(d, (wx + b + 16, floor_y - 2 * b - 8), (wx + b // 2 + 5, floor_y - 2 * b - 3))
-    return img
-
-
-def elbow_block(d, box, ends, col=CYAN):
-    """A Conduit Elbow in a cut drawing: the lane from one end face's centre to the other's, round ends."""
-    x0, y0, x1, y1 = box
-    cx, cy = (x0 + x1) // 2, (y0 + y1) // 2
-    pts = {"left": (x0, cy), "right": (x1, cy), "up": (cx, y0), "down": (cx, y1)}
-    d.rectangle(box, fill=FACE_TOP, outline=col)
-    d.line((pts[ends[0]], (cx, cy), pts[ends[1]]), fill=col, width=2)
-    for e in ends:
-        ex, ey = pts[e]
-        d.ellipse((ex - 4, ey - 4, ex + 4, ey + 4), fill=NOTE, outline=col)
+    s = Iso(s=20)
+    for x in range(3):
+        s.cube(x, 0, 0)
+    s.draw_cubes()
+    # into the hidden west end: a floor cable pointing at it (drawn before the column, which hides its tip)
+    floor_cables(s, {(0, 0), (1, 0)})
+    s.wire((1.5, 1, .5), (2, 1, .5))
+    s.cube(2, 1, 0, faces=CONDUIT_FACES, line=CYAN)     # the Conduit: ends west and east
+    s.cube(2, 2, 0)
+    s.draw_cubes()
+    conduit_block(s, (2, 1, 0), ends=("east",))
+    lit = s.plate((2, 1, 0), "east", LIT, inset=0.24, line=WHITE)
+    # a lamp on its side stays dark: sides never connect
+    dark = s.plate((2, 1, 0), "south", OFF, inset=0.28, line=DIM)
+    cross(s.d, dark[0], dark[1], 3, YEL)
+    note(kit, s, s.p(3, 1.85, .5), (22, -22), "1")
+    note(kit, s, dark, (-8, 30), "2")
+    return scene_png(s)
 
 
 def pic_elbow(kit, v):
+    s = Iso(s=16)
+    for x in range(4):
+        s.cube(x, 0, 0, faces=CONDUIT_FACES, line=CYAN)
+    s.cube(0, 1, 0, faces=GEN_FACES, line=CYAN)
+    s.draw_cubes()
+    generator_block(s, (0, 1, 0))
+    # under the floor: Elbow (up and east) - Conduit - Conduit - Elbow (west and up), a lit lamp on top of the last
+    for x in (1, 2):
+        conduit_marks(s, (x, 0, 0), "x")
+    for i, q in enumerate(pixels(s.p(.5, .5, 1), s.p(1, .5, 1)) + pixels(s.p(.5, 1, 1), s.p(.5, .5, 1))
+                          + pixels(s.p(3, .5, 1), s.p(3.5, .5, 1)) + pixels(s.p(3.5, .5, 1), s.p(3.5, 1, 1))):
+        if i % 4 < 2:
+            s.d.point(q, fill=CYAN)
+    s.ring((3, 0, 0), "up", CYAN, r=0.26)
+    lamp = s.plate((3, 0, 0), "up", LIT, inset=0.22, line=WHITE)
+    note(kit, s, s.p(.5, .5, 1), (-14, 22), "1")
+    note(kit, s, s.p(3.5, .5, 1), (14, 22), "1")
     img = Image.new("RGBA", (PIC_W, PIC_H), CLEAR)
+    centred(img, s.img, (0, 0, PIC_W, 90))
     d = ImageDraw.Draw(img)
-    b = 20
-    fy = 40  # floor row top
-    xs = [6 + k * b for k in range(5)]
-    # floor row: elbow (up->right), conduit, conduit, elbow (left->up); a lamp on top of the last block
-    for k, x in enumerate(xs):
-        box = (x, fy, x + b, fy + b)
-        if k == 0:
-            elbow_block(d, box, ("up", "right"))
-        elif k == 4:
-            elbow_block(d, box, ("left", "up"))
-        else:
-            d.rectangle(box, fill=FACE_TOP, outline=CYAN)
-            d.line((x, fy + b // 2, x + b, fy + b // 2), fill=CYAN, width=2)
-    d.line((xs[0] + b // 2, 8, xs[0] + b // 2, fy), fill=CYAN, width=2)            # cable coming down a wall
-    d.rectangle((xs[0] + b // 2 - 1, 12, xs[0] + b // 2 + 1, 14), fill=WHITE)
-    d.rectangle((xs[4] + 4, fy - 3, xs[4] + b - 4, fy - 1), fill=CYAN)               # lamp on top
-    hatch_rect(d, (4, fy + b, PIC_W - 4, fy + b + 8))
-    callout(kit, img, d, xs[0] + b + 14, fy - 12, "1")
-    leader(d, (xs[0] + b + 8, fy - 9), (xs[0] + b - 4, fy + 4))
-    # placing: the clicked face split by its diagonals into four zones; the click is near the top edge,
-    # the dots mark that edge, so the free end turns up
-    fx, fyy, fs = 36, 86, 44
+    # placing: the clicked face, split by its diagonals into four zones; a click near the top edge lights the dots
+    # on that edge, and the free end turns that way
+    fx, fyy, fs = 32, 94, 40
     d.rectangle((fx, fyy, fx + fs, fyy + fs), fill=FACE_S, outline=CYAN_D)
-    d.line((fx, fyy, fx + fs, fyy + fs), fill=CYAN_DD)
-    d.line((fx + fs, fyy, fx, fyy + fs), fill=CYAN_DD)
+    pline(d, (fx, fyy), (fx + fs, fyy + fs), CYAN_DD)
+    pline(d, (fx + fs, fyy), (fx, fyy + fs), CYAN_DD)
     for k in range(7):
         x = fx + 4 + k * (fs - 8) // 6
         d.rectangle((x - 1, fyy + 2, x, fyy + 3), fill=CYAN)
     cxk, cyk = fx + fs // 2 + 3, fyy + 10
     d.line((cxk - 3, cyk, cxk + 3, cyk), fill=WHITE)
     d.line((cxk, cyk - 3, cxk, cyk + 3), fill=WHITE)
-    callout(kit, img, d, fx + fs + 16, fyy + 4, "2")
-    leader(d, (fx + fs + 10, fyy + 4), (fx + fs - 3, fyy + 3))
+    note(kit, ImageDrawProxy(img, d), (fx + fs - 2, fyy + 3), (22, 0), "2")
     return img
+
+
+class ImageDrawProxy:
+    """Lets note() draw on a flat picture."""
+    def __init__(self, img, d):
+        self.img, self.d = img, d
 
 
 def pic_carries(kit, v):
@@ -572,25 +633,24 @@ def pic_carries(kit, v):
             ("2", ["conduit", "elbow"], "ends"),
             ("3", ["field", "spike", "flame"], "in"),
             ("4", ["block"], "none")]
-    y = 6
+    y = 8
     for label, keys, kind in rows:
-        callout(kit, img, d, 7, y + 9, label)
+        callout(kit, img, d, 8, y + 4, label)
         for i, k in enumerate(keys):
-            slot(kit, img, d, 16 + i * 19, y, ic[k])
-        sx = 16 + 5 * 19 + 2
-        cy = y + 9
+            slot(kit, img, d, 20 + i * 18, y, ic[k])
+        sx, cy = 2, y + 15            # the symbol under the number
         if kind == "both":
-            arrow(d, sx + 6, cy, sx, cy, head=3)
-            arrow(d, sx + 6, cy, sx + 12, cy, head=3)
+            arrow(d, sx + 6, cy, sx, cy, head=2)
+            arrow(d, sx + 6, cy, sx + 12, cy, head=2)
         elif kind == "ends":
-            d.line((sx, cy, sx + 12, cy), fill=CYAN, width=2)
-            d.ellipse((sx - 3, cy - 3, sx + 3, cy + 3), fill=NOTE, outline=CYAN)
-            d.ellipse((sx + 9, cy - 3, sx + 15, cy + 3), fill=NOTE, outline=CYAN)
+            d.line((sx + 2, cy, sx + 10, cy), fill=CYAN)
+            d.ellipse((sx, cy - 2, sx + 4, cy + 2), fill=NOTE, outline=CYAN)
+            d.ellipse((sx + 9, cy - 2, sx + 13, cy + 2), fill=NOTE, outline=CYAN)
         elif kind == "in":
-            arrow(d, sx, cy, sx + 12, cy, head=3)
-            d.line((sx + 13, cy - 4, sx + 13, cy + 4), fill=CYAN)
+            arrow(d, sx, cy, sx + 11, cy, head=2)
+            d.line((sx + 12, cy - 3, sx + 12, cy + 3), fill=CYAN)
         else:
-            cross(d, sx + 6, cy, 4)
+            cross(d, sx + 6, cy, 3)
         y += 34
     return img
 
@@ -598,9 +658,9 @@ def pic_carries(kit, v):
 def pic_signal(kit, v):
     img = Image.new("RGBA", (PIC_W, PIC_H), CLEAR)
     d = ImageDraw.Draw(img)
-    blocks = 20
-    cell = 4
-    cx, cy, ch = 26, 12, 60                    # plot left, top, height; x axis is a row of blocks
+    blocks = 16
+    cell = 5
+    cx, cy, ch = 24, 18, 56                    # plot left, top, height; x axis is a row of blocks
     cw = blocks * cell
     X = lambda b: cx + b * cell
     Y = lambda lvl: cy + ch - round(lvl * ch / 15)
@@ -617,10 +677,9 @@ def pic_signal(kit, v):
     stone = kit.icon(kit.van("blocks/stone"), cell)
     for b in range(blocks):
         img.alpha_composite(stone, (X(b), cy + ch + 2))
-    for b in (0, 5, 10, 15):
+    for b in (0, 5, 10, 15):     # under the middle of that block
         t = str(b)
-        kit.text(img, min(X(b), X(blocks) - kit.text_w(t)) - (kit.text_w(t) // 2 if 0 < b < blocks else 0),
-                 cy + ch + 9, t, DIM)
+        kit.text(img, X(b) + cell // 2 - kit.text_w(t) // 2, cy + ch + 9, t, DIM)
     # redstone: 15 next to the source, one less per block; colour follows the strength
     for b in range(blocks):
         lvl = max(15 - b, 0)
@@ -631,14 +690,14 @@ def pic_signal(kit, v):
             d.line((X(b + 1) - 1, Y(lvl), X(b + 1) - 1, Y(lvl - 1)), fill=col, width=2)
     # Starstone: always on
     d.line((cx, Y(15) - 3, X(blocks), Y(15) - 3), fill=CYAN, width=2)
-    img.alpha_composite(kit.icon(kit.own("items/cable"), 10), (X(blocks) + 2, Y(15) - 8))
-    img.alpha_composite(kit.icon(kit.van("items/redstone_dust"), 10), (X(blocks) + 2, Y(0) - 8))
+    img.alpha_composite(kit.icon(kit.own("items/cable"), 10), (X(blocks) - 10, Y(15) - 15))
+    img.alpha_composite(kit.icon(kit.van("items/redstone_dust"), 10), (X(blocks) - 10, Y(0) - 12))
     callout(kit, img, d, X(12), Y(15) + 8, "1")
     callout(kit, img, d, X(4) - 2, Y(6), "2", RED)
     # under water: waves over a powered line with a lit lamp
     wy = 104
-    for k in range(6):
-        x = 8 + k * 18
+    for k in range(5):
+        x = 10 + k * 18
         d.arc((x, wy, x + 18, wy + 8), 200, 340, fill=WATER)
         d.arc((x, wy + 8, x + 18, wy + 16), 200, 340, fill=WATER)
     hatch_rect(d, (6, 132, PIC_W - 6, 139))
@@ -651,8 +710,8 @@ def pic_signal(kit, v):
 
 
 def pic_generator(kit, v):
-    s = Iso(s=19)
-    for x in range(4):
+    s = Iso(s=20)
+    for x in range(1, 4):
         s.cube(x, 0, 0)
     gen = (CYAN_DD, (24, 70, 96, 255), (18, 56, 80, 255))
     s.cube(1, 1, 0, faces=gen, line=CYAN)
@@ -696,24 +755,27 @@ def pic_credit(kit, v):
         for i, it in enumerate(items):
             slot(kit, img, d, x, y, it)
             if i < len(items) - 1:
-                arrow(d, x + 19, y + 9, x + 24, y + 9, col=col, head=2)
-            x += 27
+                arrow(d, x + 18, y + 9, x + 23, y + 9, col=col, head=2)
+            x += 24
     gen = ic["generator"]
     spike = ic["spike"]
     chain(14, [steve, gen, spike, zombie], "1", CYAN)
-    slot(kit, img, d, 69, 40, orb, outline=CYAN)
-    slot(kit, img, d, 96, 40, kit.icon(kit.van("items/diamond_sword")), outline=CYAN)
-    arrow(d, 105, 33, 105, 39, head=2)
-    arrow(d, 100, 33, 78, 39, head=2)
+    # the kill is yours: experience and player-only loot (Looting on your weapon counts)
+    slot(kit, img, d, 63, 42, orb, outline=CYAN)
+    slot(kit, img, d, 87, 42, kit.icon(kit.van("items/diamond_sword")), outline=CYAN)
+    d.line((96, 33, 96, 37), fill=CYAN)
+    d.line((72, 37, 96, 37), fill=CYAN)
+    arrow(d, 96, 37, 96, 41, head=2)
+    arrow(d, 72, 37, 72, 41, head=2)
     chain(82, [lever, gen, spike, zombie], "2", RED)
-    slot(kit, img, d, 96, 108, flesh, outline=CYAN_D)
-    arrow(d, 105, 101, 105, 107, col=RED, head=2)
+    slot(kit, img, d, 87, 110, flesh, outline=CYAN_D)
+    arrow(d, 96, 101, 96, 109, col=RED, head=2)
     return img
 
 
 def pic_redstone_in(kit, v):
-    s = Iso(s=19)
-    for x in range(4):
+    s = Iso(s=20)
+    for x in range(1, 4):
         s.cube(x, 0, 0)
     s.cube(1, 1, 0)
     s.draw_cubes()
@@ -737,12 +799,12 @@ def pic_redstone_in(kit, v):
 def pic_generator_redstone(kit, v):
     img = Image.new("RGBA", (PIC_W, PIC_H), CLEAR)
     d = ImageDraw.Draw(img)
-    x0, x1 = 24, 120
+    x0, x1 = 22, 110
     # input signal: two button presses, then a lever held on and switched off
-    sig = [(0, 0), (8, 1), (18, 0), (34, 1), (44, 0), (60, 1), (84, 0), (96, 0)]
-    state = [(0, 1), (8, 0), (34, 1), (60, 0), (96, 0)]   # starts on; flips on each rising edge only
-    rows = [(30, sig, RED, kit.icon(kit.van("items/redstone_dust"), 12)),
-            (86, state, CYAN, icons(kit)["generator"])]
+    sig = [(0, 0), (8, 1), (16, 0), (30, 1), (38, 0), (54, 1), (76, 0), (88, 0)]
+    state = [(0, 1), (8, 0), (30, 1), (54, 0), (88, 0)]   # starts on; flips on each rising edge only
+    rows = [(34, sig, RED, kit.icon(kit.van("items/redstone_dust"), 12)),
+            (94, state, CYAN, icons(kit)["generator"])]
     for base, pts, col, ic in rows:
         img.alpha_composite(ic if ic.size == (12, 12) else ic.resize((12, 12), Image.NEAREST), (4, base - 14))
         d.line((x0, base, x1, base), fill=CYAN_DD)
@@ -754,29 +816,29 @@ def pic_generator_redstone(kit, v):
                 d.line((px, prev[1], px, py), fill=col, width=2)
             prev = (px, py)
         d.line((prev[0], prev[1], x1, prev[1]), fill=col, width=2)
-    for t in (8, 34, 60):                          # rising edges: dashed guides down to the flips
-        for yy in range(32, 86, 4):
+    for t in (8, 30, 54):                          # rising edges: dotted guides down to the flips
+        for yy in range(36, 94, 4):
             d.point((x0 + t, yy), fill=DIM)
-    arrow(d, x0, 112, x1, 112, col=DIM)
-    callout(kit, img, d, x0 + 21, 52, "1")
-    callout(kit, img, d, x0 + 72, 52, "2")
+    arrow(d, x0, 118, x1, 118, col=DIM)            # time
+    callout(kit, img, d, x0 + 19, 56, "1")
+    callout(kit, img, d, x0 + 70, 56, "2")
     return img
 
 
 def pic_redstone_out(kit, v):
-    s = Iso(s=17)
-    for x in range(5):
+    s = Iso(s=16)
+    for x in range(4):
         s.cube(x, 0, 0)
     gen = (CYAN_DD, (24, 70, 96, 255), (18, 56, 80, 255))
     s.cube(0, 1, 0, faces=gen, line=CYAN)
     s.cube(2, 1, 0)                                  # the block the Output is mounted on
-    piston = ((150, 120, 80, 255), (110, 110, 110, 255), (90, 90, 90, 255))
+    piston = ((118, 118, 118, 255), (104, 104, 104, 255), (60, 56, 50, 255))   # pushed out east: the base shows
     s.cube(3, 1, 0, faces=piston, line=(200, 200, 200, 255))
     s.draw_cubes()
     for face in ("up", "south", "east"):
         s.plate((0, 1, 0), face, CYAN_D, inset=0.32, line=CYAN)
     # extended piston head and arm (east)
-    s.d.line((s.p(4, 1.5, .5), s.p(4.6, 1.5, .5)), fill=(150, 120, 80, 255), width=3)
+    pline(s.d, s.p(4, 1.5, .5), s.p(4.6, 1.5, .5), (150, 120, 80, 255), 2)
     s.d.polygon([s.p(4.6, 1.05, .05), s.p(4.6, 1.95, .05), s.p(4.6, 1.95, .95), s.p(4.6, 1.05, .95)],
                 fill=(150, 120, 80, 255), outline=(200, 200, 200, 255))
     # cable: generator's outside edge -> floor block front faces -> up the block's front face -> over the top edge
@@ -786,22 +848,19 @@ def pic_redstone_out(kit, v):
     s.cable((2, 1, 0), "south", ["down", "up"])
     out = s.plate((2, 1, 0), "up", (60, 30, 40, 255), inset=0.18, line=RED)
     s.dot(out, RED, r=2)
-    s.d.line((out, s.p(2.5, 2, 1)), fill=CYAN, width=2)
-    leader(s.d, out, (out[0] - 6, out[1] - 18))
-    callout(kit, s.img, s.d, out[0] - 8, out[1] - 22, "1")
-    side = s.p(2.5, 1.5, 1)
-    leader(s.d, side, (side[0] + 4, side[1] + 26))
-    callout(kit, s.img, s.d, side[0] + 6, side[1] + 30, "2")
+    pline(s.d, out, s.p(2.5, 2, 1), CABLE, 2)
+    note(kit, s, out, (-8, -24), "1")
+    note(kit, s, s.p(2.2, 1.3, 1), (-10, 30), "2")
     return scene_png(s)
 
 
 def pic_dark(kit, v):
-    s = Iso(s=15)
+    s = Iso(s=16)
     for x in range(6):
         s.cube(x, 0, 0)
     gen = (CYAN_DD, (24, 70, 96, 255), (18, 56, 80, 255))
     s.cube(0, 1, 0, faces=gen, line=CYAN)
-    s.cube(5, 1, 0, faces=(FACE_TOP, FACE_S, FACE_E), line=CYAN)   # a Conduit, its ends north and south
+    s.cube(5, 1, 0, faces=CONDUIT_FACES, line=CYAN)   # a Conduit, its ends north and south
     s.draw_cubes()
     for face in ("up", "south", "east"):
         s.plate((0, 1, 0), face, CYAN_D, inset=0.32, line=CYAN)
@@ -815,17 +874,15 @@ def pic_dark(kit, v):
     cross(s.d, g[0], g[1], 3, YEL)
     gs = s.p(0.5, 2, .5)
     callout(kit, s.img, s.d, gs[0], gs[1] - 12, "1")
-    callout(kit, s.img, s.d, g[0], g[1] - 16, "2")
-    leader(s.d, (g[0], g[1] - 11), (g[0], g[1] - 4))
+    note(kit, s, (g[0], g[1] - 4), (0, -14), "2")
     side = s.p(5, 1.5, .5)
     cross(s.d, side[0] + 1, side[1] + 1, 3, YEL)
-    callout(kit, s.img, s.d, side[0] - 2, side[1] - 24, "3")
-    leader(s.d, (side[0] - 1, side[1] - 19), (side[0], side[1] - 4))
+    note(kit, s, (side[0], side[1] - 4), (0, -22), "3")
     return scene_png(s)
 
 
 def pic_lamp(kit, v):
-    s = Iso(s=26)
+    s = Iso(s=24)
     s.cube(0, 0, 0)
     s.cube(1, 0, 0)
     s.draw_cubes()
@@ -833,9 +890,6 @@ def pic_lamp(kit, v):
     s.cable((0, 0, 0), "south", ["east"])
     l1 = s.plate((1, 0, 0), "south", lit, inset=0.2, line=WHITE)
     l2 = s.plate((1, 0, 0), "up", lit, inset=0.2, line=WHITE)
-    for c in (l1, l2):                                  # glow
-        for r in (14, 18):
-            s.d.arc((c[0] - r, c[1] - r // 2, c[0] + r, c[1] + r // 2), 0, 360, fill=CYAN_DD)
     edge = s.p(1.5, 1, 1)
     leader(s.d, edge, (edge[0] + 26, edge[1] + 8))
     callout(kit, s.img, s.d, edge[0] + 30, edge[1] + 8, "1")
@@ -866,24 +920,23 @@ def pic_force_field(kit, v):
     img = Image.new("RGBA", (PIC_W, PIC_H), CLEAR)
     d = ImageDraw.Draw(img)
     c = 18
-    x0, y0 = 40, 8
+    x0, y0 = 28, 14
     field_wall(d, x0, y0, 3, 2, c, True)
-    d.line((8, y0 + c + c // 2, x0, y0 + c + c // 2), fill=CYAN, width=2)        # the one feed
-    d.rectangle((7, y0 + c + c // 2 - 1, 9, y0 + c + c // 2 + 1), fill=WHITE)
+    d.line((4, y0 + c + c // 2, x0, y0 + c + c // 2), fill=CABLE, width=2)        # the one feed
+    d.rectangle((4, y0 + c + c // 2 - 1, 7, y0 + c + c // 2 + 2), fill=WHITE)
     for i in range(2):                                                          # power spreading panel to panel
         arrow(d, x0 + i * c + 12, y0 + c + 9, x0 + i * c + 24, y0 + c + 9, col=WHITE, head=2)
     arrow(d, x0 + 9, y0 + c + 4, x0 + 9, y0 + 12, col=WHITE, head=2)
-    callout(kit, img, d, 16, y0 + 12, "1")
-    leader(d, (21, y0 + 16), (26, y0 + c + c // 2 - 1))
-    figure(d, x0 + 3 * c + 12, y0 + 2 * c)
-    cross(d, x0 + 3 * c + 4, y0 + c, 3, YEL)
-    callout(kit, img, d, x0 + 3 * c + 24, y0 + 6, "2")
-    # off: open frame, the player walks through
-    y1 = 84
+    note(kit, ImageDrawProxy(img, d), (14, y0 + c + c // 2), (0, -20), "1")
+    figure(d, x0 + 3 * c + 14, y0 + 2 * c)
+    cross(d, x0 + 3 * c + 5, y0 + c, 3, YEL)
+    note(kit, ImageDrawProxy(img, d), (x0 + 3 * c + 5, y0 + c - 4), (16, -12), "2")
+    # off: an open frame, the player walks through
+    y1 = 88
     field_wall(d, x0, y1, 3, 2, c, False)
     figure(d, x0 + c + 9, y1 + 2 * c)
-    arrow(d, x0 + 3 * c + 20, y1 + c, x0 + 2 * c + 10, y1 + c, col=DIM)
-    callout(kit, img, d, 16, y1 + c, "3")
+    arrow(d, x0 + 3 * c + 24, y1 + c, x0 + 2 * c + 10, y1 + c, col=DIM)
+    callout(kit, img, d, 12, y1 + c, "3")
     return img
 
 
@@ -916,7 +969,7 @@ def pic_pedestal_settings(kit, v):
     img = Image.new("RGBA", (PIC_W, PIC_H), CLEAR)
     d = ImageDraw.Draw(img)
     # the base from above: four edge lights, one lit (the bob side), and the colour light
-    bx, by, bs = 39, 8, 48
+    bx, by, bs = 30, 10, 48
     d.rectangle((bx, by, bx + bs, by + bs), fill=(60, 66, 78, 255), outline=CYAN_D)
     d.ellipse((bx + 16, by + 16, bx + 32, by + 32), fill=CYAN_D, outline=CYAN)
     lights = {"n": (bx + bs // 2, by + 3), "e": (bx + bs - 3, by + bs // 2), "s": (bx + bs // 2, by + bs - 3),
@@ -955,13 +1008,13 @@ def pic_trap_timing(kit, v):
     img = Image.new("RGBA", (PIC_W, PIC_H), CLEAR)
     d = ImageDraw.Draw(img)
     for i, n in enumerate((1, 2, 3)):                   # slow, normal, quick
-        fx = 6 + i * 41
-        img.alpha_composite(trap_face(kit, 32, n, MAG), (fx, 6))
-        d.rectangle((fx - 1, 5, fx + 32, 38), outline=CYAN_D)
-        callout(kit, img, d, fx + 16, 48, str(n))
+        fx = 6 + i * 36
+        img.alpha_composite(trap_face(kit, 30, n, MAG), (fx, 8))
+        d.rectangle((fx - 1, 7, fx + 30, 38), outline=CYAN_D)
+        callout(kit, img, d, fx + 15, 48, str(n))
     # strikes over 8 seconds at the normal beat: magenta on the beat, yellow halfway between
     period = v["trap_normal"]
-    cx, cw, secs = 10, 110, 8
+    cx, cw, secs = 14, 92, 8
     T = lambda t: cx + round(t * cw / secs)
     for row, (col, off) in enumerate(((MAG, 0.0), (YEL, 0.5))):
         base = 78 + row * 22
@@ -974,14 +1027,13 @@ def pic_trap_timing(kit, v):
     ax = 112
     d.line((cx, ax, cx + cw, ax), fill=DIM)
     for t in range(0, secs + 1, 2):
-        d.line((T(t), ax, T(t), ax + 2), fill=DIM)
+        d.line((T(t), ax, T(t), ax + 2), fill=DIM)   # seconds
         kit.text(img, T(t) - kit.text_w(str(t)) // 2, ax + 4, str(t), DIM)
     return img
 
 
 def pic_trap_power(kit, v):
     s = Iso(s=20, size=(200, 140), origin=(80, 60))
-    s.cube(0, 0, 0)
     s.cube(1, 0, 0)
     s.cube(2, 0, 0)
     trap = ((70, 74, 84, 255), (60, 64, 74, 255), (52, 56, 66, 255))
@@ -990,15 +1042,14 @@ def pic_trap_power(kit, v):
     # working face west (hidden); round socket on the back (east face), a cable on the floor runs up to it
     sock = s.ring((1, 1, 0), "east", CYAN, r=0.3, width=2)
     s.cable((2, 0, 0), "up", ["west"])
-    leader(s.d, sock, (sock[0] + 18, sock[1] - 16))
-    callout(kit, s.img, s.d, sock[0] + 22, sock[1] - 20, "1")
+    note(kit, s, sock, (22, -20), "1")
     img = Image.new("RGBA", (PIC_W, PIC_H), CLEAR)
     centred(img, s.img, (0, 0, PIC_W, 84))
     d = ImageDraw.Draw(img)
     # 2: top view, two traps aimed at one space: one from the west, one from the south
     c = 16
-    x0, y0 = 30, 92
-    for i in range(3):
+    x0, y0 = 36, 94
+    for i in range(2):
         for j in range(2):
             d.rectangle((x0 + i * c, y0 + j * c, x0 + i * c + c - 1, y0 + j * c + c - 1), outline=CYAN_DD)
     trap_top = (60, 64, 74, 255)
@@ -1010,8 +1061,7 @@ def pic_trap_power(kit, v):
     img.alpha_composite(zombie, (x0 + c + 2, y0 + 2))
     arrow(d, x0 + c - 1, y0 + c // 2, x0 + c + 1, y0 + c // 2, col=WHITE, head=2)
     arrow(d, x0 + c + c // 2, y0 + c, x0 + c + c // 2, y0 + c - 2, col=WHITE, head=2)
-    callout(kit, img, d, x0 + 3 * c + 14, y0 + c // 2, "2")
-    leader(d, (x0 + 3 * c + 8, y0 + c // 2), (x0 + 2 * c - 2, y0 + c // 2))
+    note(kit, ImageDrawProxy(img, d), (x0 + 2 * c - 3, y0 + c // 2), (22, 0), "2")
     return img
 
 
@@ -1068,7 +1118,7 @@ def pic_flame_jet(kit, v):
     for k in range(reach + 1):                             # cell marks: the flame reaches `reach` blocks
         x = 8 + b + k * b
         d.line((x, 6, x, 10), fill=DIM)
-    callout(kit, img, d, 8 + b + reach * b // 2, 52, "1")
+    note(kit, ImageDrawProxy(img, d), (8 + b + reach * b // 2, 12 + b // 2 + 4), (0, 22), "1")
     # 2: water in front puts it out
     hatch_rect(d, (4, 112, PIC_W - 4, 118))
     spike_block(d, 8, 90, b)

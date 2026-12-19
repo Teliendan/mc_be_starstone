@@ -54,7 +54,7 @@ export function buildManual(start, neonPresent = true) {
   for (let k = 0; k < TABS; k++) form.button("");
   for (let page = 0; page < SHEETS.length; page++) {
     const sheet = SHEETS[(start + page) % SHEETS.length];
-    form.header({ rawtext: [{ text: `${sheet.code}  ` }, tr(sheet.title)] });
+    form.header({ rawtext: [{ text: CYAN }, tr(sheet.chapterTitle), { text: `${RESET}  ` }, tr(sheet.title)] });
     form.label(notesText(sheet, neonPresent));
     form.label(tr("tel_starstone.manual.counter", [String(sheet.index), String(sheet.count)]));
     form.button("", sheet.picture);
