@@ -565,8 +565,12 @@ tel_starstone.manual.trap_timing.title=Traps: timing
 tel_starstone.manual.trap_timing.p1=Spike Traps and Flame Jets strike on a beat while powered. Use any face except the working face to change the beat; sneak to place blocks against a trap.
 ## Context: Heading of a note on manual sheet 4.5, next to callout number 1-3; the body follows on the next line: "1 slow, every %s s. 2 normal, every %s s. 3 quick, every %s s."
 tel_starstone.manual.trap_timing.h2=White lights
-## Context: Note on manual sheet 4.5 (Traps: timing); its heading is "White lights".
-tel_starstone.manual.trap_timing.p2=1 slow, every %s s. 2 normal, every %s s. 3 quick, every %s s.
+## Context: Note on manual sheet 4.5 (Traps: timing); its heading is "White lights". Line 1 of 3: the trap setting with 1 white light(s); %s = seconds between strikes.
+tel_starstone.manual.trap_timing.p2_1=1 slow, every %s s.
+## Context: Note on manual sheet 4.5 (Traps: timing); its heading is "White lights". Line 2 of 3: the trap setting with 2 white light(s); %s = seconds between strikes.
+tel_starstone.manual.trap_timing.p2_2=2 normal, every %s s.
+## Context: Note on manual sheet 4.5 (Traps: timing); its heading is "White lights". Line 3 of 3: the trap setting with 3 white light(s); %s = seconds between strikes.
+tel_starstone.manual.trap_timing.p2_3=3 quick, every %s s.
 ## Context: Heading of a note on manual sheet 4.5; the body follows on the next line: "Traps with the same setting strike together; yellow strikes halfway between magenta."
 tel_starstone.manual.trap_timing.h3=Colour light
 ## Context: Note on manual sheet 4.5 (Traps: timing); its heading is "Colour light".

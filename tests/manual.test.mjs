@@ -57,11 +57,11 @@ const english = (key) => {
   return undefined;
 };
 for (const sheet of SHEETS) {
-  for (const key of [sheet.title, ...sheet.paras.flatMap((p) => [p.head, p.body]).filter(Boolean)])
+  for (const key of [sheet.title, ...sheet.paras.flatMap((p) => [p.head, ...p.lines.map((l) => l.body)]).filter(Boolean)])
     assert.ok(english(key) !== undefined, `catalog has ${key}`);
-  for (const p of sheet.paras) {
-    assert.equal((english(p.body).match(/%s/g) ?? []).length, p.args.length, p.body);
-    for (const a of p.args) assert.match(a, /^-?\d+(\.\d+)?$/, `${p.body} arg ${a}`);
+  for (const line of sheet.paras.flatMap((p) => p.lines)) {
+    assert.equal((english(line.body).match(/%s/g) ?? []).length, line.args.length, line.body);
+    for (const a of line.args) assert.match(a, /^-?\d+(\.\d+)?$/, `${line.body} arg ${a}`);
   }
 }
 
@@ -115,4 +115,9 @@ assert.equal(added.length, 0);
 spawn({ player, initialSpawn: true });
 spawn({ player, initialSpawn: true });
 assert.deepEqual(added.map((s) => [s.typeId, s.amount]), [[manual.MANUAL_ITEM, 1]]);
+// A list paragraph shows one item per line.
+const timing = manual.notesText(SHEETS.find((s) => s.id === 'trap_timing')).rawtext;
+const items = timing.filter((r) => /trap_timing\.p2_\d$/.test(r.translate ?? ''));
+assert.equal(items.length, 3);
+for (const item of items.slice(1)) assert.equal(timing[timing.indexOf(item) - 1].text, '\n', 'line break before each item');
 console.log('manual: layout, rotation, selection, gift');

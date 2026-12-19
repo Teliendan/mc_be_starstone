@@ -23,7 +23,7 @@ const RESET = code("r");
 const tr = (key, args = []) =>
   args.length ? { translate: key, with: { rawtext: args.map((text) => ({ text })) } } : { translate: key };
 
-/** The notes of one sheet as one rawtext: numbered paragraphs, cyan headings. */
+/** The notes of one sheet as one rawtext: numbered paragraphs, cyan headings, a list paragraph one item per line. */
 export function notesText(sheet, neonPresent = true) {
   const parts = [];
   if (sheet.id === "neon_letters" && !neonPresent) parts.push([tr(NEON_MISSING_KEY)]);
@@ -34,7 +34,10 @@ export function notesText(sheet, neonPresent = true) {
       if (para.head) p.push(tr(para.head));
       p.push({ text: RESET + "\n" });
     }
-    p.push(tr(para.body, para.args));
+    para.lines.forEach((line, i) => {
+      if (i) p.push({ text: "\n" });
+      p.push(tr(line.body, line.args));
+    });
     parts.push(p);
   }
   return { rawtext: parts.flatMap((p, i) => (i ? [{ text: "\n\n" }, ...p] : p)) };

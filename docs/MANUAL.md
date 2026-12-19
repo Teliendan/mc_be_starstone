@@ -22,7 +22,7 @@ picture match the notes.
 | `starstone_bp/scripts/manual.js` | item component, form, rotation, gift |
 | `tests/manual.test.mjs` | suite `manual`: form entries vs UI collection indices, rotation, selection, gift |
 
-Texts: catalog keys `tel_starstone.manual.<sheet>.title|h<i>|p<i>`, plus `.counter`, `.nav.back`, `.nav.next`,
+Texts: catalog keys `tel_starstone.manual.<sheet>.title|h<i>|p<i>` (a list paragraph: `p<i>_<n>`, one item per line, because a translated sentence list runs together), plus `.counter`, `.nav.back`, `.nav.next`,
 `.title`, `.neon_letters.missing`. Numbers are never written into texts. `make_manual.read_values` reads them from the
 ore feature rules, the blocks' `light_emission`, and the `PERIODS`/damage/fire/reach constants in `timedDevices.js`.
 

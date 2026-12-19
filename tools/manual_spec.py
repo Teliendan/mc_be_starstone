@@ -15,8 +15,9 @@ CHAPTERS = [
 ]
 
 
-def P(label=None, head=True, body=True, args=()):
-    return {"label": label, "head": head, "body": body, "args": list(args)}
+def P(label=None, head=True, body=True, args=(), lines=None):
+    """lines: one args list per line; the body is then keys p<i>_1.. shown one per line (a list that must not run on)."""
+    return {"label": label, "head": head, "body": body, "args": list(args), "lines": lines}
 
 
 SHEETS = [
@@ -41,7 +42,7 @@ SHEETS = [
     {"id": "pedestal", "chapter": 4, "paras": [P(head=False, args=["pedestal_light"]), P("1"), P("2"), P()]},
     {"id": "pedestal_settings", "chapter": 4, "paras": [P(head=False), P("1"), P("2")]},
     {"id": "trap_timing", "chapter": 4,
-     "paras": [P(head=False), P("1-3", args=["trap_slow", "trap_normal", "trap_quick"]), P()]},
+     "paras": [P(head=False), P("1-3", lines=[["trap_slow"], ["trap_normal"], ["trap_quick"]]), P()]},
     {"id": "trap_power", "chapter": 4, "paras": [P("1"), P(), P("2")]},
     {"id": "spike_trap", "chapter": 4, "paras": [P("1", args=["spike_damage"]), P("2")]},
     {"id": "flame_jet", "chapter": 4,

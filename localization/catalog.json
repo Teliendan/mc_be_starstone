@@ -16369,10 +16369,10 @@
             }
           }
         },
-        "tel_starstone.manual.trap_timing.p2": {
-          "source": "1 slow, every %s s. 2 normal, every %s s. 3 quick, every %s s.",
+        "tel_starstone.manual.trap_timing.p2_1": {
+          "source": "1 slow, every %s s.",
           "context": {
-            "meaning": "Note on manual sheet 4.5 (Traps: timing); its heading is \"White lights\".",
+            "meaning": "Note on manual sheet 4.5 (Traps: timing); its heading is \"White lights\". Line 1 of 3: the trap setting with 1 white light(s); %s = seconds between strikes.",
             "location": "starstone_rp: Field Manual sheet 4.5 notes",
             "trigger": "Player opens the Starstone Field Manual item and turns to this sheet.",
             "tone": "Technical manual: plain, short, instructive.",
@@ -16388,12 +16388,130 @@
               "name": "trap_slow",
               "type": "string",
               "meaning": "seconds between strikes, a number"
+            }
+          ],
+          "translations": {
+            "cs_CZ": {
+              "text": "1 pomalu, jednou za %s s.",
+              "based_on": "67c03d7042ab5530200aa66c55263e00b0744ea588dc87f423b9fed8d0c60a2f",
+              "status": "ai-draft"
             },
+            "pl_PL": {
+              "text": "1 wolno, co %s s.",
+              "based_on": "67c03d7042ab5530200aa66c55263e00b0744ea588dc87f423b9fed8d0c60a2f",
+              "status": "ai-draft"
+            },
+            "es_ES": {
+              "text": "1 lento, cada %s s.",
+              "based_on": "67c03d7042ab5530200aa66c55263e00b0744ea588dc87f423b9fed8d0c60a2f",
+              "status": "ai-draft"
+            },
+            "es_MX": {
+              "text": "1 lento, cada %s s.",
+              "based_on": "67c03d7042ab5530200aa66c55263e00b0744ea588dc87f423b9fed8d0c60a2f",
+              "status": "ai-draft"
+            },
+            "pt_PT": {
+              "text": "1 lento, a cada %s s.",
+              "based_on": "67c03d7042ab5530200aa66c55263e00b0744ea588dc87f423b9fed8d0c60a2f",
+              "status": "ai-draft"
+            },
+            "pt_BR": {
+              "text": "1 lento, a cada %s s.",
+              "based_on": "67c03d7042ab5530200aa66c55263e00b0744ea588dc87f423b9fed8d0c60a2f",
+              "status": "ai-draft"
+            },
+            "de_DE": {
+              "text": "1 langsam, alle %s s.",
+              "based_on": "67c03d7042ab5530200aa66c55263e00b0744ea588dc87f423b9fed8d0c60a2f",
+              "status": "ai-draft"
+            },
+            "fr_FR": {
+              "text": "1 lent, toutes les %s s.",
+              "based_on": "67c03d7042ab5530200aa66c55263e00b0744ea588dc87f423b9fed8d0c60a2f",
+              "status": "ai-draft"
+            }
+          }
+        },
+        "tel_starstone.manual.trap_timing.p2_2": {
+          "source": "2 normal, every %s s.",
+          "context": {
+            "meaning": "Note on manual sheet 4.5 (Traps: timing); its heading is \"White lights\". Line 2 of 3: the trap setting with 2 white light(s); %s = seconds between strikes.",
+            "location": "starstone_rp: Field Manual sheet 4.5 notes",
+            "trigger": "Player opens the Starstone Field Manual item and turns to this sheet.",
+            "tone": "Technical manual: plain, short, instructive.",
+            "grammar": "Heading: a short noun phrase, no final punctuation. Notes: full short sentences.",
+            "constraints": "Preserve namespace IDs, commands, numbers and placeholder order. Use the official Minecraft names for vanilla items, blocks and mechanics and the catalog's Starstone names. Short sentences; the notes panel is narrow (about 22 characters per line) and scrolls. No assumed player gender; address the player informally as vanilla does.",
+            "source_paths": [
+              "starstone_bp/scripts/manual.js",
+              "tools/manual_spec.py"
+            ]
+          },
+          "placeholders": [
             {
               "name": "trap_normal",
               "type": "string",
               "meaning": "seconds between strikes, a number"
+            }
+          ],
+          "translations": {
+            "cs_CZ": {
+              "text": "2 normálně, jednou za %s s.",
+              "based_on": "1bfbd0a9c1feb0d08f20f2b7c9b9395fc3d563b07ee289d18ca8193e876ee351",
+              "status": "ai-draft"
             },
+            "pl_PL": {
+              "text": "2 normalnie, co %s s.",
+              "based_on": "1bfbd0a9c1feb0d08f20f2b7c9b9395fc3d563b07ee289d18ca8193e876ee351",
+              "status": "ai-draft"
+            },
+            "es_ES": {
+              "text": "2 normal, cada %s s.",
+              "based_on": "1bfbd0a9c1feb0d08f20f2b7c9b9395fc3d563b07ee289d18ca8193e876ee351",
+              "status": "ai-draft"
+            },
+            "es_MX": {
+              "text": "2 normal, cada %s s.",
+              "based_on": "1bfbd0a9c1feb0d08f20f2b7c9b9395fc3d563b07ee289d18ca8193e876ee351",
+              "status": "ai-draft"
+            },
+            "pt_PT": {
+              "text": "2 normal, a cada %s s.",
+              "based_on": "1bfbd0a9c1feb0d08f20f2b7c9b9395fc3d563b07ee289d18ca8193e876ee351",
+              "status": "ai-draft"
+            },
+            "pt_BR": {
+              "text": "2 normal, a cada %s s.",
+              "based_on": "1bfbd0a9c1feb0d08f20f2b7c9b9395fc3d563b07ee289d18ca8193e876ee351",
+              "status": "ai-draft"
+            },
+            "de_DE": {
+              "text": "2 normal, alle %s s.",
+              "based_on": "1bfbd0a9c1feb0d08f20f2b7c9b9395fc3d563b07ee289d18ca8193e876ee351",
+              "status": "ai-draft"
+            },
+            "fr_FR": {
+              "text": "2 normal, toutes les %s s.",
+              "based_on": "1bfbd0a9c1feb0d08f20f2b7c9b9395fc3d563b07ee289d18ca8193e876ee351",
+              "status": "ai-draft"
+            }
+          }
+        },
+        "tel_starstone.manual.trap_timing.p2_3": {
+          "source": "3 quick, every %s s.",
+          "context": {
+            "meaning": "Note on manual sheet 4.5 (Traps: timing); its heading is \"White lights\". Line 3 of 3: the trap setting with 3 white light(s); %s = seconds between strikes.",
+            "location": "starstone_rp: Field Manual sheet 4.5 notes",
+            "trigger": "Player opens the Starstone Field Manual item and turns to this sheet.",
+            "tone": "Technical manual: plain, short, instructive.",
+            "grammar": "Heading: a short noun phrase, no final punctuation. Notes: full short sentences.",
+            "constraints": "Preserve namespace IDs, commands, numbers and placeholder order. Use the official Minecraft names for vanilla items, blocks and mechanics and the catalog's Starstone names. Short sentences; the notes panel is narrow (about 22 characters per line) and scrolls. No assumed player gender; address the player informally as vanilla does.",
+            "source_paths": [
+              "starstone_bp/scripts/manual.js",
+              "tools/manual_spec.py"
+            ]
+          },
+          "placeholders": [
             {
               "name": "trap_quick",
               "type": "string",
@@ -16402,43 +16520,43 @@
           ],
           "translations": {
             "cs_CZ": {
-              "text": "1 pomalu, jednou za %s s. 2 normálně, jednou za %s s. 3 rychle, jednou za %s s.",
-              "based_on": "8955f6e09173043860575c01653b47564e8a828d021c138e1447fda6815f8389",
+              "text": "3 rychle, jednou za %s s.",
+              "based_on": "b4dc5d93f88f8d0baff431b0d520d9fb2980af8324baec881181fae2767d25ed",
               "status": "ai-draft"
             },
             "pl_PL": {
-              "text": "1 wolno, co %s s. 2 normalnie, co %s s. 3 szybko, co %s s.",
-              "based_on": "8955f6e09173043860575c01653b47564e8a828d021c138e1447fda6815f8389",
+              "text": "3 szybko, co %s s.",
+              "based_on": "b4dc5d93f88f8d0baff431b0d520d9fb2980af8324baec881181fae2767d25ed",
               "status": "ai-draft"
             },
             "es_ES": {
-              "text": "1 lento, cada %s s. 2 normal, cada %s s. 3 rápido, cada %s s.",
-              "based_on": "8955f6e09173043860575c01653b47564e8a828d021c138e1447fda6815f8389",
+              "text": "3 rápido, cada %s s.",
+              "based_on": "b4dc5d93f88f8d0baff431b0d520d9fb2980af8324baec881181fae2767d25ed",
               "status": "ai-draft"
             },
             "es_MX": {
-              "text": "1 lento, cada %s s. 2 normal, cada %s s. 3 rápido, cada %s s.",
-              "based_on": "8955f6e09173043860575c01653b47564e8a828d021c138e1447fda6815f8389",
+              "text": "3 rápido, cada %s s.",
+              "based_on": "b4dc5d93f88f8d0baff431b0d520d9fb2980af8324baec881181fae2767d25ed",
               "status": "ai-draft"
             },
             "pt_PT": {
-              "text": "1 lento, a cada %s s. 2 normal, a cada %s s. 3 rápido, a cada %s s.",
-              "based_on": "8955f6e09173043860575c01653b47564e8a828d021c138e1447fda6815f8389",
+              "text": "3 rápido, a cada %s s.",
+              "based_on": "b4dc5d93f88f8d0baff431b0d520d9fb2980af8324baec881181fae2767d25ed",
               "status": "ai-draft"
             },
             "pt_BR": {
-              "text": "1 lento, a cada %s s. 2 normal, a cada %s s. 3 rápido, a cada %s s.",
-              "based_on": "8955f6e09173043860575c01653b47564e8a828d021c138e1447fda6815f8389",
+              "text": "3 rápido, a cada %s s.",
+              "based_on": "b4dc5d93f88f8d0baff431b0d520d9fb2980af8324baec881181fae2767d25ed",
               "status": "ai-draft"
             },
             "de_DE": {
-              "text": "1 langsam, alle %s s. 2 normal, alle %s s. 3 schnell, alle %s s.",
-              "based_on": "8955f6e09173043860575c01653b47564e8a828d021c138e1447fda6815f8389",
+              "text": "3 schnell, alle %s s.",
+              "based_on": "b4dc5d93f88f8d0baff431b0d520d9fb2980af8324baec881181fae2767d25ed",
               "status": "ai-draft"
             },
             "fr_FR": {
-              "text": "1 lent, toutes les %s s. 2 normal, toutes les %s s. 3 rapide, toutes les %s s.",
-              "based_on": "8955f6e09173043860575c01653b47564e8a828d021c138e1447fda6815f8389",
+              "text": "3 rapide, toutes les %s s.",
+              "based_on": "b4dc5d93f88f8d0baff431b0d520d9fb2980af8324baec881181fae2767d25ed",
               "status": "ai-draft"
             }
           }

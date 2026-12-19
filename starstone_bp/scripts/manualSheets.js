@@ -14,25 +14,37 @@ export const SHEETS = [
       {
         "label": "1",
         "head": "tel_starstone.manual.ore.h1",
-        "body": "tel_starstone.manual.ore.p1",
-        "args": [
-          "15",
-          "-64"
+        "lines": [
+          {
+            "body": "tel_starstone.manual.ore.p1",
+            "args": [
+              "15",
+              "-64"
+            ]
+          }
         ]
       },
       {
         "label": "2",
         "head": "tel_starstone.manual.ore.h2",
-        "body": "tel_starstone.manual.ore.p2",
-        "args": [
-          "-32"
+        "lines": [
+          {
+            "body": "tel_starstone.manual.ore.p2",
+            "args": [
+              "-32"
+            ]
+          }
         ]
       },
       {
         "label": null,
         "head": "tel_starstone.manual.ore.h3",
-        "body": "tel_starstone.manual.ore.p3",
-        "args": []
+        "lines": [
+          {
+            "body": "tel_starstone.manual.ore.p3",
+            "args": []
+          }
+        ]
       }
     ]
   },
@@ -49,20 +61,32 @@ export const SHEETS = [
       {
         "label": "1",
         "head": "tel_starstone.manual.refining.h1",
-        "body": "tel_starstone.manual.refining.p1",
-        "args": []
+        "lines": [
+          {
+            "body": "tel_starstone.manual.refining.p1",
+            "args": []
+          }
+        ]
       },
       {
         "label": "2",
         "head": "tel_starstone.manual.refining.h2",
-        "body": "tel_starstone.manual.refining.p2",
-        "args": []
+        "lines": [
+          {
+            "body": "tel_starstone.manual.refining.p2",
+            "args": []
+          }
+        ]
       },
       {
         "label": "3",
         "head": "tel_starstone.manual.refining.h3",
-        "body": "tel_starstone.manual.refining.p3",
-        "args": []
+        "lines": [
+          {
+            "body": "tel_starstone.manual.refining.p3",
+            "args": []
+          }
+        ]
       }
     ]
   },
@@ -79,32 +103,52 @@ export const SHEETS = [
       {
         "label": null,
         "head": null,
-        "body": "tel_starstone.manual.unlocks.p1",
-        "args": []
+        "lines": [
+          {
+            "body": "tel_starstone.manual.unlocks.p1",
+            "args": []
+          }
+        ]
       },
       {
         "label": "1",
         "head": "tel_starstone.manual.unlocks.h2",
-        "body": "tel_starstone.manual.unlocks.p2",
-        "args": []
+        "lines": [
+          {
+            "body": "tel_starstone.manual.unlocks.p2",
+            "args": []
+          }
+        ]
       },
       {
         "label": "2",
         "head": "tel_starstone.manual.unlocks.h3",
-        "body": "tel_starstone.manual.unlocks.p3",
-        "args": []
+        "lines": [
+          {
+            "body": "tel_starstone.manual.unlocks.p3",
+            "args": []
+          }
+        ]
       },
       {
         "label": "3",
         "head": "tel_starstone.manual.unlocks.h4",
-        "body": "tel_starstone.manual.unlocks.p4",
-        "args": []
+        "lines": [
+          {
+            "body": "tel_starstone.manual.unlocks.p4",
+            "args": []
+          }
+        ]
       },
       {
         "label": null,
         "head": null,
-        "body": "tel_starstone.manual.unlocks.p5",
-        "args": []
+        "lines": [
+          {
+            "body": "tel_starstone.manual.unlocks.p5",
+            "args": []
+          }
+        ]
       }
     ]
   },
@@ -121,20 +165,32 @@ export const SHEETS = [
       {
         "label": null,
         "head": "tel_starstone.manual.cables.h1",
-        "body": "tel_starstone.manual.cables.p1",
-        "args": []
+        "lines": [
+          {
+            "body": "tel_starstone.manual.cables.p1",
+            "args": []
+          }
+        ]
       },
       {
         "label": "1",
         "head": "tel_starstone.manual.cables.h2",
-        "body": "tel_starstone.manual.cables.p2",
-        "args": []
+        "lines": [
+          {
+            "body": "tel_starstone.manual.cables.p2",
+            "args": []
+          }
+        ]
       },
       {
         "label": "2",
         "head": "tel_starstone.manual.cables.h3",
-        "body": "tel_starstone.manual.cables.p3",
-        "args": []
+        "lines": [
+          {
+            "body": "tel_starstone.manual.cables.p3",
+            "args": []
+          }
+        ]
       }
     ]
   },
@@ -151,20 +207,32 @@ export const SHEETS = [
       {
         "label": "1",
         "head": "tel_starstone.manual.corners.h1",
-        "body": "tel_starstone.manual.corners.p1",
-        "args": []
+        "lines": [
+          {
+            "body": "tel_starstone.manual.corners.p1",
+            "args": []
+          }
+        ]
       },
       {
         "label": "2",
         "head": "tel_starstone.manual.corners.h2",
-        "body": "tel_starstone.manual.corners.p2",
-        "args": []
+        "lines": [
+          {
+            "body": "tel_starstone.manual.corners.p2",
+            "args": []
+          }
+        ]
       },
       {
         "label": "3",
         "head": "tel_starstone.manual.corners.h3",
-        "body": "tel_starstone.manual.corners.p3",
-        "args": []
+        "lines": [
+          {
+            "body": "tel_starstone.manual.corners.p3",
+            "args": []
+          }
+        ]
       }
     ]
   },
@@ -181,8 +249,12 @@ export const SHEETS = [
       {
         "label": "1",
         "head": "tel_starstone.manual.crossings.h1",
-        "body": "tel_starstone.manual.crossings.p1",
-        "args": []
+        "lines": [
+          {
+            "body": "tel_starstone.manual.crossings.p1",
+            "args": []
+          }
+        ]
       }
     ]
   },
@@ -199,20 +271,32 @@ export const SHEETS = [
       {
         "label": "1",
         "head": "tel_starstone.manual.conduit.h1",
-        "body": "tel_starstone.manual.conduit.p1",
-        "args": []
+        "lines": [
+          {
+            "body": "tel_starstone.manual.conduit.p1",
+            "args": []
+          }
+        ]
       },
       {
         "label": "2",
         "head": "tel_starstone.manual.conduit.h2",
-        "body": "tel_starstone.manual.conduit.p2",
-        "args": []
+        "lines": [
+          {
+            "body": "tel_starstone.manual.conduit.p2",
+            "args": []
+          }
+        ]
       },
       {
         "label": null,
         "head": "tel_starstone.manual.conduit.h3",
-        "body": "tel_starstone.manual.conduit.p3",
-        "args": []
+        "lines": [
+          {
+            "body": "tel_starstone.manual.conduit.p3",
+            "args": []
+          }
+        ]
       }
     ]
   },
@@ -229,14 +313,22 @@ export const SHEETS = [
       {
         "label": "1",
         "head": "tel_starstone.manual.elbow.h1",
-        "body": "tel_starstone.manual.elbow.p1",
-        "args": []
+        "lines": [
+          {
+            "body": "tel_starstone.manual.elbow.p1",
+            "args": []
+          }
+        ]
       },
       {
         "label": "2",
         "head": "tel_starstone.manual.elbow.h2",
-        "body": "tel_starstone.manual.elbow.p2",
-        "args": []
+        "lines": [
+          {
+            "body": "tel_starstone.manual.elbow.p2",
+            "args": []
+          }
+        ]
       }
     ]
   },
@@ -253,26 +345,42 @@ export const SHEETS = [
       {
         "label": "1",
         "head": "tel_starstone.manual.carries.h1",
-        "body": "tel_starstone.manual.carries.p1",
-        "args": []
+        "lines": [
+          {
+            "body": "tel_starstone.manual.carries.p1",
+            "args": []
+          }
+        ]
       },
       {
         "label": "2",
         "head": "tel_starstone.manual.carries.h2",
-        "body": "tel_starstone.manual.carries.p2",
-        "args": []
+        "lines": [
+          {
+            "body": "tel_starstone.manual.carries.p2",
+            "args": []
+          }
+        ]
       },
       {
         "label": "3",
         "head": "tel_starstone.manual.carries.h3",
-        "body": "tel_starstone.manual.carries.p3",
-        "args": []
+        "lines": [
+          {
+            "body": "tel_starstone.manual.carries.p3",
+            "args": []
+          }
+        ]
       },
       {
         "label": "4",
         "head": "tel_starstone.manual.carries.h4",
-        "body": "tel_starstone.manual.carries.p4",
-        "args": []
+        "lines": [
+          {
+            "body": "tel_starstone.manual.carries.p4",
+            "args": []
+          }
+        ]
       }
     ]
   },
@@ -289,26 +397,42 @@ export const SHEETS = [
       {
         "label": "1",
         "head": "tel_starstone.manual.signal.h1",
-        "body": "tel_starstone.manual.signal.p1",
-        "args": []
+        "lines": [
+          {
+            "body": "tel_starstone.manual.signal.p1",
+            "args": []
+          }
+        ]
       },
       {
         "label": "2",
         "head": "tel_starstone.manual.signal.h2",
-        "body": "tel_starstone.manual.signal.p2",
-        "args": []
+        "lines": [
+          {
+            "body": "tel_starstone.manual.signal.p2",
+            "args": []
+          }
+        ]
       },
       {
         "label": "3",
         "head": "tel_starstone.manual.signal.h3",
-        "body": "tel_starstone.manual.signal.p3",
-        "args": []
+        "lines": [
+          {
+            "body": "tel_starstone.manual.signal.p3",
+            "args": []
+          }
+        ]
       },
       {
         "label": null,
         "head": "tel_starstone.manual.signal.h4",
-        "body": "tel_starstone.manual.signal.p4",
-        "args": []
+        "lines": [
+          {
+            "body": "tel_starstone.manual.signal.p4",
+            "args": []
+          }
+        ]
       }
     ]
   },
@@ -325,26 +449,42 @@ export const SHEETS = [
       {
         "label": null,
         "head": null,
-        "body": "tel_starstone.manual.generator.p1",
-        "args": []
+        "lines": [
+          {
+            "body": "tel_starstone.manual.generator.p1",
+            "args": []
+          }
+        ]
       },
       {
         "label": "1",
         "head": "tel_starstone.manual.generator.h2",
-        "body": "tel_starstone.manual.generator.p2",
-        "args": []
+        "lines": [
+          {
+            "body": "tel_starstone.manual.generator.p2",
+            "args": []
+          }
+        ]
       },
       {
         "label": "2",
         "head": "tel_starstone.manual.generator.h3",
-        "body": "tel_starstone.manual.generator.p3",
-        "args": []
+        "lines": [
+          {
+            "body": "tel_starstone.manual.generator.p3",
+            "args": []
+          }
+        ]
       },
       {
         "label": null,
         "head": "tel_starstone.manual.generator.h4",
-        "body": "tel_starstone.manual.generator.p4",
-        "args": []
+        "lines": [
+          {
+            "body": "tel_starstone.manual.generator.p4",
+            "args": []
+          }
+        ]
       }
     ]
   },
@@ -361,14 +501,22 @@ export const SHEETS = [
       {
         "label": "1",
         "head": "tel_starstone.manual.credit.h1",
-        "body": "tel_starstone.manual.credit.p1",
-        "args": []
+        "lines": [
+          {
+            "body": "tel_starstone.manual.credit.p1",
+            "args": []
+          }
+        ]
       },
       {
         "label": "2",
         "head": "tel_starstone.manual.credit.h2",
-        "body": "tel_starstone.manual.credit.p2",
-        "args": []
+        "lines": [
+          {
+            "body": "tel_starstone.manual.credit.p2",
+            "args": []
+          }
+        ]
       }
     ]
   },
@@ -385,14 +533,22 @@ export const SHEETS = [
       {
         "label": "1",
         "head": "tel_starstone.manual.redstone_in.h1",
-        "body": "tel_starstone.manual.redstone_in.p1",
-        "args": []
+        "lines": [
+          {
+            "body": "tel_starstone.manual.redstone_in.p1",
+            "args": []
+          }
+        ]
       },
       {
         "label": null,
         "head": "tel_starstone.manual.redstone_in.h2",
-        "body": "tel_starstone.manual.redstone_in.p2",
-        "args": []
+        "lines": [
+          {
+            "body": "tel_starstone.manual.redstone_in.p2",
+            "args": []
+          }
+        ]
       }
     ]
   },
@@ -409,26 +565,42 @@ export const SHEETS = [
       {
         "label": null,
         "head": null,
-        "body": "tel_starstone.manual.generator_redstone.p1",
-        "args": []
+        "lines": [
+          {
+            "body": "tel_starstone.manual.generator_redstone.p1",
+            "args": []
+          }
+        ]
       },
       {
         "label": "1",
         "head": "tel_starstone.manual.generator_redstone.h2",
-        "body": "tel_starstone.manual.generator_redstone.p2",
-        "args": []
+        "lines": [
+          {
+            "body": "tel_starstone.manual.generator_redstone.p2",
+            "args": []
+          }
+        ]
       },
       {
         "label": "2",
         "head": "tel_starstone.manual.generator_redstone.h3",
-        "body": "tel_starstone.manual.generator_redstone.p3",
-        "args": []
+        "lines": [
+          {
+            "body": "tel_starstone.manual.generator_redstone.p3",
+            "args": []
+          }
+        ]
       },
       {
         "label": null,
         "head": null,
-        "body": "tel_starstone.manual.generator_redstone.p4",
-        "args": []
+        "lines": [
+          {
+            "body": "tel_starstone.manual.generator_redstone.p4",
+            "args": []
+          }
+        ]
       }
     ]
   },
@@ -445,14 +617,22 @@ export const SHEETS = [
       {
         "label": "1",
         "head": "tel_starstone.manual.redstone_out.h1",
-        "body": "tel_starstone.manual.redstone_out.p1",
-        "args": []
+        "lines": [
+          {
+            "body": "tel_starstone.manual.redstone_out.p1",
+            "args": []
+          }
+        ]
       },
       {
         "label": "2",
         "head": "tel_starstone.manual.redstone_out.h2",
-        "body": "tel_starstone.manual.redstone_out.p2",
-        "args": []
+        "lines": [
+          {
+            "body": "tel_starstone.manual.redstone_out.p2",
+            "args": []
+          }
+        ]
       }
     ]
   },
@@ -469,26 +649,42 @@ export const SHEETS = [
       {
         "label": "1",
         "head": "tel_starstone.manual.dark.h1",
-        "body": "tel_starstone.manual.dark.p1",
-        "args": []
+        "lines": [
+          {
+            "body": "tel_starstone.manual.dark.p1",
+            "args": []
+          }
+        ]
       },
       {
         "label": "2",
         "head": "tel_starstone.manual.dark.h2",
-        "body": "tel_starstone.manual.dark.p2",
-        "args": []
+        "lines": [
+          {
+            "body": "tel_starstone.manual.dark.p2",
+            "args": []
+          }
+        ]
       },
       {
         "label": "3",
         "head": "tel_starstone.manual.dark.h3",
-        "body": "tel_starstone.manual.dark.p3",
-        "args": []
+        "lines": [
+          {
+            "body": "tel_starstone.manual.dark.p3",
+            "args": []
+          }
+        ]
       },
       {
         "label": null,
         "head": "tel_starstone.manual.dark.h4",
-        "body": "tel_starstone.manual.dark.p4",
-        "args": []
+        "lines": [
+          {
+            "body": "tel_starstone.manual.dark.p4",
+            "args": []
+          }
+        ]
       }
     ]
   },
@@ -505,16 +701,24 @@ export const SHEETS = [
       {
         "label": null,
         "head": null,
-        "body": "tel_starstone.manual.lamp.p1",
-        "args": [
-          "15"
+        "lines": [
+          {
+            "body": "tel_starstone.manual.lamp.p1",
+            "args": [
+              "15"
+            ]
+          }
         ]
       },
       {
         "label": "1",
         "head": "tel_starstone.manual.lamp.h2",
-        "body": "tel_starstone.manual.lamp.p2",
-        "args": []
+        "lines": [
+          {
+            "body": "tel_starstone.manual.lamp.p2",
+            "args": []
+          }
+        ]
       }
     ]
   },
@@ -531,28 +735,44 @@ export const SHEETS = [
       {
         "label": "1",
         "head": "tel_starstone.manual.force_field.h1",
-        "body": "tel_starstone.manual.force_field.p1",
-        "args": []
+        "lines": [
+          {
+            "body": "tel_starstone.manual.force_field.p1",
+            "args": []
+          }
+        ]
       },
       {
         "label": "2",
         "head": "tel_starstone.manual.force_field.h2",
-        "body": "tel_starstone.manual.force_field.p2",
-        "args": [
-          "6"
+        "lines": [
+          {
+            "body": "tel_starstone.manual.force_field.p2",
+            "args": [
+              "6"
+            ]
+          }
         ]
       },
       {
         "label": "3",
         "head": "tel_starstone.manual.force_field.h3",
-        "body": "tel_starstone.manual.force_field.p3",
-        "args": []
+        "lines": [
+          {
+            "body": "tel_starstone.manual.force_field.p3",
+            "args": []
+          }
+        ]
       },
       {
         "label": null,
         "head": "tel_starstone.manual.force_field.h4",
-        "body": "tel_starstone.manual.force_field.p4",
-        "args": []
+        "lines": [
+          {
+            "body": "tel_starstone.manual.force_field.p4",
+            "args": []
+          }
+        ]
       }
     ]
   },
@@ -569,28 +789,44 @@ export const SHEETS = [
       {
         "label": null,
         "head": null,
-        "body": "tel_starstone.manual.pedestal.p1",
-        "args": [
-          "7"
+        "lines": [
+          {
+            "body": "tel_starstone.manual.pedestal.p1",
+            "args": [
+              "7"
+            ]
+          }
         ]
       },
       {
         "label": "1",
         "head": "tel_starstone.manual.pedestal.h2",
-        "body": "tel_starstone.manual.pedestal.p2",
-        "args": []
+        "lines": [
+          {
+            "body": "tel_starstone.manual.pedestal.p2",
+            "args": []
+          }
+        ]
       },
       {
         "label": "2",
         "head": "tel_starstone.manual.pedestal.h3",
-        "body": "tel_starstone.manual.pedestal.p3",
-        "args": []
+        "lines": [
+          {
+            "body": "tel_starstone.manual.pedestal.p3",
+            "args": []
+          }
+        ]
       },
       {
         "label": null,
         "head": "tel_starstone.manual.pedestal.h4",
-        "body": "tel_starstone.manual.pedestal.p4",
-        "args": []
+        "lines": [
+          {
+            "body": "tel_starstone.manual.pedestal.p4",
+            "args": []
+          }
+        ]
       }
     ]
   },
@@ -607,20 +843,32 @@ export const SHEETS = [
       {
         "label": null,
         "head": null,
-        "body": "tel_starstone.manual.pedestal_settings.p1",
-        "args": []
+        "lines": [
+          {
+            "body": "tel_starstone.manual.pedestal_settings.p1",
+            "args": []
+          }
+        ]
       },
       {
         "label": "1",
         "head": "tel_starstone.manual.pedestal_settings.h2",
-        "body": "tel_starstone.manual.pedestal_settings.p2",
-        "args": []
+        "lines": [
+          {
+            "body": "tel_starstone.manual.pedestal_settings.p2",
+            "args": []
+          }
+        ]
       },
       {
         "label": "2",
         "head": "tel_starstone.manual.pedestal_settings.h3",
-        "body": "tel_starstone.manual.pedestal_settings.p3",
-        "args": []
+        "lines": [
+          {
+            "body": "tel_starstone.manual.pedestal_settings.p3",
+            "args": []
+          }
+        ]
       }
     ]
   },
@@ -637,24 +885,46 @@ export const SHEETS = [
       {
         "label": null,
         "head": null,
-        "body": "tel_starstone.manual.trap_timing.p1",
-        "args": []
+        "lines": [
+          {
+            "body": "tel_starstone.manual.trap_timing.p1",
+            "args": []
+          }
+        ]
       },
       {
         "label": "1-3",
         "head": "tel_starstone.manual.trap_timing.h2",
-        "body": "tel_starstone.manual.trap_timing.p2",
-        "args": [
-          "4",
-          "2",
-          "1"
+        "lines": [
+          {
+            "body": "tel_starstone.manual.trap_timing.p2_1",
+            "args": [
+              "4"
+            ]
+          },
+          {
+            "body": "tel_starstone.manual.trap_timing.p2_2",
+            "args": [
+              "2"
+            ]
+          },
+          {
+            "body": "tel_starstone.manual.trap_timing.p2_3",
+            "args": [
+              "1"
+            ]
+          }
         ]
       },
       {
         "label": null,
         "head": "tel_starstone.manual.trap_timing.h3",
-        "body": "tel_starstone.manual.trap_timing.p3",
-        "args": []
+        "lines": [
+          {
+            "body": "tel_starstone.manual.trap_timing.p3",
+            "args": []
+          }
+        ]
       }
     ]
   },
@@ -671,20 +941,32 @@ export const SHEETS = [
       {
         "label": "1",
         "head": "tel_starstone.manual.trap_power.h1",
-        "body": "tel_starstone.manual.trap_power.p1",
-        "args": []
+        "lines": [
+          {
+            "body": "tel_starstone.manual.trap_power.p1",
+            "args": []
+          }
+        ]
       },
       {
         "label": null,
         "head": "tel_starstone.manual.trap_power.h2",
-        "body": "tel_starstone.manual.trap_power.p2",
-        "args": []
+        "lines": [
+          {
+            "body": "tel_starstone.manual.trap_power.p2",
+            "args": []
+          }
+        ]
       },
       {
         "label": "2",
         "head": "tel_starstone.manual.trap_power.h3",
-        "body": "tel_starstone.manual.trap_power.p3",
-        "args": []
+        "lines": [
+          {
+            "body": "tel_starstone.manual.trap_power.p3",
+            "args": []
+          }
+        ]
       }
     ]
   },
@@ -701,16 +983,24 @@ export const SHEETS = [
       {
         "label": "1",
         "head": "tel_starstone.manual.spike_trap.h1",
-        "body": "tel_starstone.manual.spike_trap.p1",
-        "args": [
-          "4"
+        "lines": [
+          {
+            "body": "tel_starstone.manual.spike_trap.p1",
+            "args": [
+              "4"
+            ]
+          }
         ]
       },
       {
         "label": "2",
         "head": "tel_starstone.manual.spike_trap.h2",
-        "body": "tel_starstone.manual.spike_trap.p2",
-        "args": []
+        "lines": [
+          {
+            "body": "tel_starstone.manual.spike_trap.p2",
+            "args": []
+          }
+        ]
       }
     ]
   },
@@ -727,24 +1017,36 @@ export const SHEETS = [
       {
         "label": "1",
         "head": "tel_starstone.manual.flame_jet.h1",
-        "body": "tel_starstone.manual.flame_jet.p1",
-        "args": [
-          "2",
-          "2",
-          "4"
+        "lines": [
+          {
+            "body": "tel_starstone.manual.flame_jet.p1",
+            "args": [
+              "2",
+              "2",
+              "4"
+            ]
+          }
         ]
       },
       {
         "label": null,
         "head": "tel_starstone.manual.flame_jet.h2",
-        "body": "tel_starstone.manual.flame_jet.p2",
-        "args": []
+        "lines": [
+          {
+            "body": "tel_starstone.manual.flame_jet.p2",
+            "args": []
+          }
+        ]
       },
       {
         "label": "2",
         "head": "tel_starstone.manual.flame_jet.h3",
-        "body": "tel_starstone.manual.flame_jet.p3",
-        "args": []
+        "lines": [
+          {
+            "body": "tel_starstone.manual.flame_jet.p3",
+            "args": []
+          }
+        ]
       }
     ]
   },
@@ -761,20 +1063,32 @@ export const SHEETS = [
       {
         "label": null,
         "head": null,
-        "body": "tel_starstone.manual.neon_letters.p1",
-        "args": []
+        "lines": [
+          {
+            "body": "tel_starstone.manual.neon_letters.p1",
+            "args": []
+          }
+        ]
       },
       {
         "label": "1",
         "head": "tel_starstone.manual.neon_letters.h2",
-        "body": "tel_starstone.manual.neon_letters.p2",
-        "args": []
+        "lines": [
+          {
+            "body": "tel_starstone.manual.neon_letters.p2",
+            "args": []
+          }
+        ]
       },
       {
         "label": "2",
         "head": "tel_starstone.manual.neon_letters.h3",
-        "body": "tel_starstone.manual.neon_letters.p3",
-        "args": []
+        "lines": [
+          {
+            "body": "tel_starstone.manual.neon_letters.p3",
+            "args": []
+          }
+        ]
       }
     ]
   }

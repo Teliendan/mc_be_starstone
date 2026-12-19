@@ -348,8 +348,13 @@ def sheets_js(values):
         first.setdefault(sheet["chapter"], n)
         paras = []
         for i, p in enumerate(sheet["paras"], 1):
+            if p["lines"]:
+                lines = [{"body": spec.key(sheet["id"], "p{}_{}".format(i, n)), "args": [str(values[a]) for a in args]}
+                         for n, args in enumerate(p["lines"], 1)]
+            else:
+                lines = [{"body": spec.key(sheet["id"], "p{}".format(i)), "args": [str(values[a]) for a in p["args"]]}]
             paras.append({"label": p["label"], "head": spec.key(sheet["id"], "h{}".format(i)) if p["head"] else None,
-                          "body": spec.key(sheet["id"], "p{}".format(i)), "args": [str(values[a]) for a in p["args"]]})
+                          "lines": lines})
         rows.append({"id": sheet["id"], "chapter": sheet["chapter"], "code": codes[sheet["id"]],
                      "title": spec.key(sheet["id"], "title"), "picture": TEX + "pic_" + sheet["id"],
                      "rail": TEX + "rail_{}".format(sheet["chapter"]), "index": index[sheet["id"]],
