@@ -35,6 +35,9 @@
         "tel_starstone:hologram_pedestal": {
             "textures": "textures/tel/starstone/items/hologram_pedestal"
         },
+        "tel_starstone:field_manual": {
+            "textures": "textures/tel/starstone/items/field_manual"
+        },
         "tel_starstone:neon_a": {
             "textures": "textures/tel/starstone/items/neon/a"
         },

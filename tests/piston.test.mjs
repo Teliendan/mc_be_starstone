@@ -3,7 +3,7 @@ import { mc, fixture, drain } from './runtimeFixture.mjs';
 const definitions = new Map();
 mc.system.beforeEvents = {startup:{subscribe(cb) { cb({blockComponentRegistry:{
     registerCustomComponent(id, definition) { definitions.set(id, definition); }
-}}); }}};
+}, itemComponentRegistry:{ registerCustomComponent() {} }}); }}};
 globalThis.__mcDimensions = new Map();
 await import('../starstone_bp/scripts/main.js');
 const { describePistonBlock } = await import('../starstone_bp/scripts/pistonController.js');

@@ -160,6 +160,10 @@ export function player(dim, target) {
     return {
         typeId: 'minecraft:player', isValid: true, dimension: dim, location: { x:0,y:0,z:0 }, messages: [], rawMessages: [],
         sendMessage(text) { this.messages.push(renderRawMessage(text)); this.rawMessages.push(text); },
-        getBlockFromViewDirection() { return target ? { block: target } : undefined; }
+        getBlockFromViewDirection() { return target ? { block: target } : undefined; },
+        properties: new Map(), items: [],
+        getDynamicProperty(key) { return this.properties.get(key); },
+        setDynamicProperty(key, value) { this.properties.set(key, value); },
+        getComponent(id) { return id === 'minecraft:inventory' ? { container: { addItem: (stack) => { this.items.push(stack); } } } : undefined; }
     };
 }

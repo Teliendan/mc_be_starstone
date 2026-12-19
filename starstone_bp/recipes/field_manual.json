@@ -1,0 +1,14 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": { "identifier": "tel_starstone:field_manual_recipe" },
+    "tags": ["crafting_table"],
+    "unlock": [{ "item": "tel_starstone:dust" }],
+    "pattern": ["P", "S"],
+    "key": {
+      "P": { "item": "minecraft:glass_pane" },
+      "S": { "item": "tel_starstone:dust" }
+    },
+    "result": { "item": "tel_starstone:field_manual", "count": 1 }
+  }
+}

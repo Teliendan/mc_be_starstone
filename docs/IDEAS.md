@@ -127,27 +127,6 @@ Open decisions:
 Probe: mounting on a chest side (the chest model is inset, and partial-block support is unvalidated;
 barrels are full cubes); a double chest reports all 54 slots; polling cost of 20 gauges on the tablet.
 
-### In-game manual (owner idea)
-
-A guide book item, "like all the cool mods have", that explains what a player cannot discover alone:
-power networks, wiring rules (wall placement, inner corners, conduits through walls, bridges for crossings,
-redstone adapters) and **recipe unlocks** (a recipe appears when its material is first picked up, so a new
-player sees no Starstone recipes until they find Dust).
-
-Route: a custom item that opens `@minecraft/server-ui` forms on use (a contents page of buttons, one
-`ActionFormData` page per topic with back navigation). Click-driven, nothing runs in the background.
-Not researched yet: whether an add-on can hand out a pre-written vanilla book instead; check before
-designing.
-
-Open decisions:
-
-- How the player gets it: craft it (book + Starstone Dust, unlocked by picking up Dust, so it appears
-  together with the first recipes) or given once on the first Dust pickup (needs a per-player flag).
-- Text only, or with pictures: forms can show an icon per button (item and block textures), not
-  free-standing diagrams; a wiring diagram would need custom images in the RP.
-- Content length: every page goes through the nine-locale catalog, so short pages with the website's
-  long guide linked as the deep reference.
-
 ## Maybe
 
 ### Keycard Reader

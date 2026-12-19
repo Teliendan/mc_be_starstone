@@ -2381,6 +2381,10 @@
   },
   "tel/starstone/particle/flame": {
    "like": "flame_atlas"
+  },
+  "tel/starstone/items/field_manual": {
+   "like": "items/book_normal",
+   "glow": 0.6
   }
  }
 }

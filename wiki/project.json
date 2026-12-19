@@ -188,6 +188,14 @@
     {
       "featureId": "tel_starstone:spike_trap",
       "pattern": "starstone_bp/scripts/timedDevices.js"
+    },
+    {
+      "featureId": "tel_starstone:field_manual",
+      "pattern": "starstone_bp/scripts/manual.js"
+    },
+    {
+      "featureId": "tel_starstone:field_manual",
+      "pattern": "starstone_bp/scripts/manualSheets.js"
     }
   ],
   "id": "starstone",

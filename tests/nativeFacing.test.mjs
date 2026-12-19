@@ -8,7 +8,7 @@ import { mc, fixture } from './runtimeFixture.mjs';
 const definitions = new Map();
 mc.system.beforeEvents = {startup:{subscribe(cb) { cb({blockComponentRegistry:{
     registerCustomComponent(id, definition) { definitions.set(id, definition); }
-}}); }}};
+}, itemComponentRegistry:{ registerCustomComponent() {} }}); }}};
 globalThis.__mcDimensions = new Map();
 await import('../starstone_bp/scripts/main.js');
 const { frontFaceOf, conduitAxisOf, mountFaceOf } = await import('../starstone_bp/scripts/constants.js');

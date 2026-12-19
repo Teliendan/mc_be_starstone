@@ -1,5 +1,5 @@
 // Resolve through Node so junction aliases share the same module instance.
 export async function resolve(specifier, context, nextResolve) {
-    return nextResolve(specifier === "@minecraft/server"
-        ? new URL("./minecraft-server.mjs", import.meta.url).href : specifier, context);
+    const shims = { "@minecraft/server": "./minecraft-server.mjs", "@minecraft/server-ui": "./minecraft-server-ui.mjs" };
+    return nextResolve(shims[specifier] ? new URL(shims[specifier], import.meta.url).href : specifier, context);
 }

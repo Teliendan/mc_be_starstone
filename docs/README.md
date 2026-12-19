@@ -8,6 +8,7 @@
 | [TRAPS.md](TRAPS.md) | timed-device rules, Spike Trap, Flame Jet |
 | [FORCE-FIELD.md](FORCE-FIELD.md) | Force Field (`hardlight_panel`) decisions and network model |
 | [HOLOGRAM.md](HOLOGRAM.md) | Hologram Pedestal: behaviour, motion, display lifecycle, hold styles, limits |
+| [MANUAL.md](MANUAL.md) | Field Manual: getting it, files, page model (rotation), picture rules |
 | [NEON-LETTERS.md](NEON-LETTERS.md) | optional letters pack, braille table, permutation budget |
 | [INNER-CORNER.md](INNER-CORNER.md) | corner states, geometry, contact rule |
 | [ADAPTER-API.md](ADAPTER-API.md) | Redstone Input and Output |

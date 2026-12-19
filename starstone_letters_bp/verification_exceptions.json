@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "exceptions": [
+    {
+      "rule": "coop.ui_or_font",
+      "path": "rp/ui",
+      "subject": "ui",
+      "reason": "The shared resource pack carries the Field Manual's form layout. server_form.json only adds a layout picked by an invisible title marker; every other form keeps the vanilla look.",
+      "evidence": "docs/MANUAL.md"
+    }
+  ]
+}

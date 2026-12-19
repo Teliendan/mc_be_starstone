@@ -14,6 +14,13 @@
       "subject": "tel_starstone:inner_corner",
       "reason": "Bedrock's block_placer.replace_block_item needs an item with the block's id, which would change an item id that worlds and recipes use. The script replaces the raw block item with tel_starstone:inner_corner_item as soon as it lands in an inventory (neonLetters.js registerPickFix).",
       "evidence": "docs/VANILLA_PARITY.md"
+    },
+    {
+      "rule": "coop.ui_or_font",
+      "path": "rp/ui",
+      "subject": "ui",
+      "reason": "The Field Manual needs its own form layout. server_form.json only adds a layout picked by an invisible title marker; every other form keeps the vanilla look.",
+      "evidence": "docs/MANUAL.md"
     }
   ]
 }

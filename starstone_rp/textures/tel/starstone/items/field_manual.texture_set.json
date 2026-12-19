@@ -1,0 +1,7 @@
+{
+  "format_version": "1.21.30",
+  "minecraft:texture_set": {
+    "color": "field_manual",
+    "metalness_emissive_roughness_subsurface": "field_manual_mers"
+  }
+}

@@ -43,7 +43,8 @@
               "tel_starstone:dust",
               "tel_starstone:compressed_dust",
               "tel_starstone:crystal",
-              "tel_starstone:starstone_block"
+              "tel_starstone:starstone_block",
+              "tel_starstone:field_manual"
             ]
           }
         ]

@@ -1521,5 +1521,24 @@
   "featureId": "tel_starstone:hologram_pedestal",
   "id": "tel_starstone:hologram_pedestal/flicker",
   "text": "A magenta light means the picture also flickers now and then, blinking out and jittering for a moment at uneven times; a yellow light means it does not. Each pedestal blinks at its own moments, so neighbours do not blink together even when they are set alike."
+ },
+ {
+  "evidence": [
+   {
+    "path": "starstone_bp/items/field_manual.json",
+    "sha256": "d11e7c526b75ee440230ca88cc86383c4e141060ad024cc6c9da0d5193a0925a"
+   },
+   {
+    "path": "starstone_bp/recipes/field_manual.json",
+    "sha256": "a7c4641ecea23f308c24f0fb25b46671400a4fd6ed8e1906e3b5db3a402c9943"
+   },
+   {
+    "path": "starstone_bp/scripts/manual.js",
+    "sha256": "69a7a608096f8404acdd8eef992171e7c1e5c2bca3ef54e27814beb15ccba85f"
+   }
+  ],
+  "featureId": "tel_starstone:field_manual",
+  "id": "tel_starstone:field_manual/use",
+  "text": "Use it to open a handheld manual: drawings with short notes on finding Starstone, wiring, power and every device. Back and Next turn the sheets, the tabs on the left jump to a chapter, and it opens again on the sheet you were reading."
  }
 ]

@@ -1133,6 +1133,45 @@
         }
       ],
       "slug": "neon-letters"
+    },
+    {
+      "aliases": [],
+      "evidence": [
+        {
+          "path": "starstone_bp/items/field_manual.json",
+          "sha256": "d11e7c526b75ee440230ca88cc86383c4e141060ad024cc6c9da0d5193a0925a"
+        },
+        {
+          "path": "starstone_bp/recipes/field_manual.json",
+          "sha256": "a7c4641ecea23f308c24f0fb25b46671400a4fd6ed8e1906e3b5db3a402c9943"
+        },
+        {
+          "path": "starstone_bp/scripts/manual.js",
+          "sha256": "69a7a608096f8404acdd8eef992171e7c1e5c2bca3ef54e27814beb15ccba85f"
+        }
+      ],
+      "id": "tel_starstone:field_manual",
+      "kind": "item",
+      "name": "Starstone Field Manual",
+      "nativeIds": [
+        "tel_starstone:field_manual"
+      ],
+      "obtaining": [
+        {
+          "id": "tel_starstone:field_manual/gift",
+          "kind": "gift",
+          "related": [],
+          "text": "Every player gets one the first time they join a world with Starstone on."
+        },
+        {
+          "id": "tel_starstone:field_manual/obtain",
+          "kind": "crafting",
+          "related": [],
+          "text": "Craft another at a crafting table from a Glass Pane above a Starstone Dust."
+        }
+      ],
+      "relations": [],
+      "slug": "field_manual"
     }
   ]
 }

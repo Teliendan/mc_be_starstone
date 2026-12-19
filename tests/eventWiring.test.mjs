@@ -11,9 +11,10 @@ globalThis.__mcRunInterval=(callback,period)=>{
 };
 globalThis.__mcClearRun=id=>scheduledIntervals.delete(id);
 const definitions = new Map();
+const itemDefinitions = new Map();
 mc.system.beforeEvents = { startup:{ subscribe(cb) { cb({ blockComponentRegistry:{ registerCustomComponent(id,definition) {
     assert.ok(!definitions.has(id),`duplicate registration ${id}`); definitions.set(id,definition);
-} } }); } } };
+} }, itemComponentRegistry:{ registerCustomComponent(id,definition) { itemDefinitions.set(id,definition); } } }); } } };
 let commandHandler;
 mc.system.afterEvents.scriptEventReceive.subscribe = cb => { commandHandler = cb; };
 const props = new Map();
