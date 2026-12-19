@@ -314,8 +314,8 @@ export const SHEETS = [
     "rail": "textures/tel/starstone/manual/rail_2",
     "paras": [
       {
-        "label": "1",
-        "head": "tel_starstone.manual.carries.h1",
+        "label": null,
+        "head": null,
         "lines": [
           {
             "body": "tel_starstone.manual.carries.p1",
@@ -324,7 +324,7 @@ export const SHEETS = [
         ]
       },
       {
-        "label": "2",
+        "label": "1",
         "head": "tel_starstone.manual.carries.h2",
         "lines": [
           {
@@ -334,7 +334,7 @@ export const SHEETS = [
         ]
       },
       {
-        "label": "3",
+        "label": "2",
         "head": "tel_starstone.manual.carries.h3",
         "lines": [
           {
@@ -344,11 +344,21 @@ export const SHEETS = [
         ]
       },
       {
-        "label": "4",
+        "label": "3",
         "head": "tel_starstone.manual.carries.h4",
         "lines": [
           {
             "body": "tel_starstone.manual.carries.p4",
+            "args": []
+          }
+        ]
+      },
+      {
+        "label": "4",
+        "head": "tel_starstone.manual.carries.h5",
+        "lines": [
+          {
+            "body": "tel_starstone.manual.carries.p5",
             "args": []
           }
         ]

@@ -31,7 +31,7 @@ SHEETS = [
     {"id": "crossings", "chapter": 2, "paras": [P("1")]},
     {"id": "conduit", "chapter": 2, "paras": [P("1"), P("2"), P()]},
     {"id": "elbow", "chapter": 2, "paras": [P("1"), P("2")]},
-    {"id": "carries", "chapter": 2, "paras": [P("1"), P("2"), P("3"), P("4")]},
+    {"id": "carries", "chapter": 2, "paras": [P(head=False), P("1"), P("2"), P("3"), P("4")]},
     {"id": "signal", "chapter": 2, "paras": [P("1"), P("2"), P("3"), P()]},
     {"id": "generator", "chapter": 3, "paras": [P(head=False), P("1"), P("2"), P()]},
     {"id": "credit", "chapter": 3, "paras": [P("1"), P("2")]},

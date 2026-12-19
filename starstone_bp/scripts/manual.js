@@ -1,6 +1,7 @@
 // Starstone Field Manual (docs/MANUAL.md): one styled ActionFormData carries every sheet; the RP's ui/server_form.json
 // (tools/make_manual.py) draws it as a data slate. Back, Next and the chapter tabs are UI-only toggles, so reading
-// never closes the form. The sheet the reader left open carries HOME_MARK in its rail entry; that page shows at open.
+// never closes the form. A copy of the sheet the reader left open follows the last sheet; that page shows at open, and
+// HOME_MARK in the original's rail entry tells the layout which Back and Next belong to it.
 // Entry order (shared with make_manual.py): per sheet header (chapter + title), label (notes), label (counter),
 // button (picture), button (rail mark; HOME_MARK on the open sheet), button (close).
 import { BlockTypes, ItemStack, system, world } from "@minecraft/server";
@@ -14,10 +15,13 @@ const BUTTONS_PER_PAGE = 3; // picture, rail mark, close
 const BUSY_RETRIES = 20;
 const BUSY_WAIT_TICKS = 5;
 
+/** Ids of players whose manual is open or waiting to open: a doubled click must not queue a second one. */
+const reading = new Set();
+
 // Formatting codes are built from their letters: the pack check refuses a literal that starts with the section sign.
 const code = (letters) => [...letters].map((c) => `\u00a7${c}`).join("");
 const TITLE_MARKER = code("tnd") + code("ssm"); // family marker, then this layout (make_manual.py FAMILY, MARKER)
-export const HOME_MARK = code("r"); // invisible text; the layout shows the page whose rail entry is not empty
+export const HOME_MARK = code("r"); // invisible text in the open sheet's rail entry
 const CYAN = code("b");
 const RESET = code("r");
 
@@ -64,7 +68,9 @@ export function notesText(sheet) {
 export function buildManual(home, present = new Set()) {
   const marker = TITLE_MARKER + code(String(variantOf(present))) + RESET;
   const form = new ActionFormData().title({ rawtext: [{ text: marker }, tr("tel_starstone.manual.title")] });
-  bookSheets(present).forEach((sheet, i) => {
+  const sheets = bookSheets(present);
+  // The last page is a copy of the open sheet: the layout shows it first; HOME_MARK picks its Back and Next.
+  [...sheets, sheets[home]].forEach((sheet, i) => {
     form.header({ rawtext: [{ text: CYAN }, tr(sheet.chapterTitle), { text: `${RESET}  ` }, tr(sheet.title)] });
     form.label(notesText(sheet));
     form.label(tr("tel_starstone.manual.counter", [String(sheet.index), String(sheet.count)]));
@@ -86,6 +92,17 @@ function presentPacks() {
   return new Set(Object.keys(OPTIONAL_PACKS).filter((pack) => BlockTypes.get(OPTIONAL_PACKS[pack]) !== undefined));
 }
 
+async function openManual(player) {
+  const id = player.id;
+  if (reading.has(id)) return;
+  reading.add(id);
+  try {
+    await showManual(player);
+  } finally {
+    reading.delete(id);
+  }
+}
+
 async function showManual(player) {
   const present = presentPacks();
   const sheets = bookSheets(present);
@@ -100,7 +117,8 @@ async function showManual(player) {
       await new Promise((resolve) => system.runTimeout(resolve, BUSY_WAIT_TICKS));
       continue;
     }
-    const closed = closedSheet(res.selection ?? -1);
+    let closed = closedSheet(res.selection ?? -1);
+    if (closed === sheets.length) closed = home; // closed on the opening page
     if (closed !== undefined && sheets[closed]) player.setDynamicProperty(SHEET_PROPERTY, sheets[closed].id);
     return;
   }
@@ -119,11 +137,13 @@ export function registerManual() {
   system.beforeEvents.startup.subscribe(({ itemComponentRegistry }) => {
     itemComponentRegistry.registerCustomComponent(MANUAL_ITEM, {
       onUse({ source }) {
-        system.run(() => showManual(source));
+        system.run(() => openManual(source));
       },
     });
   });
   world.afterEvents.playerSpawn.subscribe(({ player, initialSpawn }) => {
-    if (initialSpawn) giveOnce(player);
+    if (!initialSpawn) return;
+    reading.delete(player.id); // in case the last session ended with the manual open
+    giveOnce(player);
   });
 }

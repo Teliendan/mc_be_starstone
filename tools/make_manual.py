@@ -192,6 +192,11 @@ def item_icon():
 
 # ------------------------------------------------------------------ the form layout (JSON UI)
 
+NOTE_LINES = 13          # lines the notes panel shows without scrolling
+NOTES_PAD = (1, 5)       # above and below the text
+assert sum(NOTES_PAD) + NOTE_LINES * 10 < 138, "a page of NOTE_LINES would scroll (138 = panel 142 - 4)"
+
+
 def holder(name, size, offset, children, layer=4):
     """A stack panel naming the collection: its direct children may carry collection_index (vanilla pattern)."""
     return {name: {"type": "stack_panel", "orientation": "vertical", "size": size, "anchor_from": "top_left",
@@ -241,12 +246,16 @@ NAV_VISUALS = {"unchecked": "sst_manual_nav_off", "checked": "sst_manual_nav_off
                "unchecked_locked_hover": "sst_manual_nav_off", "checked_locked_hover": "sst_manual_nav_off"}
 TAB_VISUALS = {k: v.replace("nav", "tab") for k, v in NAV_VISUALS.items()}
 HOME_VISUALS = {k: "sst_manual_empty" for k in NAV_VISUALS}
+COPY_VISUALS = {k: "sst_manual_nav_hover" if v.endswith("hover") else "sst_manual_empty"
+                for k, v in NAV_VISUALS.items()}   # invisible until hovered
 
 
-def toggle(group, view_name, index, visuals, size, offset, extra=None, default=None):
+def toggle(group, view_name, index, visuals, size, offset, extra=None, default=None, share_hover=False):
     """UI-only radio toggle of a variant's page group: selecting it shows page `index`. The home toggle has its own
     index (one past the last page), so selecting it never checks a page toggle."""
     states = {"$" + k + "_control": "server_form." + v for k, v in visuals.items()}
+    if share_hover:     # the controls under this one are hovered too (turn_stack)
+        states["consume_hover_events"] = False
     return {"type": "panel", "size": size, "anchor_from": "top_left", "anchor_to": "top_left", "offset": offset,
             "layer": 5, "controls": [{view_name + "@common.toggle": {
                 "size": ["100%", "100%"], "$toggle_name": group, "$radio_toggle_group": True,
@@ -272,27 +281,33 @@ def chapter_first(sheets):
     return [first[c] for c in range(1, TABS + 1)]
 
 
-def page(v, i, sheets):
-    """Page i of variant v. It is a direct child of the variant's collection stack (height 0, so all pages overlap)
-    and reads its rail entry's text: the script writes HOME_MARK there on the sheet the reader left open."""
-    n = len(sheets)
-    base = i * SLOT_ENTRIES
+def nav(v, prefix, i, n):
+    """The Back and Next toggles of sheet i. Names are unique per place (a page, or the opening page's copy).
+    Starting focus draws the hover look, so at open it goes to the invisible home toggle (precedence 1), not to the
+    opening page's Next (0); after a page turn the sheet's Next (2) takes it, so a controller can keep pressing."""
+    group, name = "sst_manual_page_{}".format(v), "sst_manual_{}_{}".format(v, prefix)
+    return [
+        {"back": toggle(group, name + "back_{}".format(i), (i - 1) % n, NAV_VISUALS, [84, 20], [36, 185],
+                        {"$nav_text": "tel_starstone.manual.nav.back"}, (n,), share_hover=True)},
+        {"next": toggle(group, name + "next_{}".format(i), (i + 1) % n, NAV_VISUALS, [84, 20], [216, 185],
+                        {"$nav_text": "tel_starstone.manual.nav.next", "$default_focus_precedence": 0 if prefix else 2}, (n,),
+                        share_hover=True)}]
+
+
+def any_selected(names):
+    """Visible while any of these toggles is selected (the game tracks the selection per toggle, not per index)."""
+    binds = [{"binding_type": "view", "source_control_name": src, "source_property_name": "#toggle_state",
+              "target_property_name": "#sst_s{}".format(j)} for j, src in enumerate(names)]
+    binds.append({"binding_type": "view", "target_property_name": "#visible", "source_property_name":
+                  "({})".format(" or ".join("#sst_s{}".format(j) for j in range(len(names))))})
+    return binds
+
+
+def page_panel(name, base, sources, nav_controls):
+    """One sheet drawn from the six form entries starting at `base`."""
     sx, sy = SCREEN
-    name = "sst_manual_{}_".format(v)
-    sources = [name + "next_{}".format((i - 1) % n), name + "back_{}".format((i + 1) % n)]
-    sources += [name + "tab_{}".format(k) for k, f in enumerate(chapter_first(sheets)) if f == i]
-    binds = [{"binding_name": "#form_button_text", "binding_name_override": "#sst_mark", **COLL}]
-    binds += [{"binding_type": "view", "source_control_name": src, "source_property_name": "#toggle_state",
-               "target_property_name": "#sst_s{}".format(j)} for j, src in enumerate(sources)]
-    binds.append({"binding_type": "view", "source_control_name": name + "home", "source_property_name": "#toggle_state",
-                  "target_property_name": "#sst_home"})
-    cond = " or ".join("#sst_s{}".format(j) for j in range(len(sources)))
-    binds.append({"binding_type": "view", "target_property_name": "#visible",
-                  "source_property_name": "({} or (#sst_home and (not (#sst_mark = ''))))".format(cond)})
-    group = "sst_manual_page_{}".format(v)
-    home = (n,)
-    return {"page_{}".format(i): {
-        "type": "panel", "size": [312, 0], "collection_index": base + 4, "bindings": binds,
+    return {name: {
+        "type": "panel", "size": ["100%", "100%"], "bindings": any_selected(sources),
         "controls": [
             holder("header", [240, 10], [sx + 5, sy + 4], [{"label": {
                 "type": "label", "collection_index": base, "size": ["100%", 10], "color": TEXT, "shadow": True,
@@ -309,11 +324,64 @@ def page(v, i, sheets):
                 "type": "image", "collection_index": base + 4, "size": [26, 4 * 26], "bindings": image_bindings()}}],
                 layer=6),
             holder("close_holder", [12, 12], [sx + 250, sy + 2], [close_button(base + 5)]),
-            {"back": toggle(group, name + "back_{}".format(i), (i - 1) % n, NAV_VISUALS, [84, 20], [36, 185],
-                            {"$nav_text": "tel_starstone.manual.nav.back"}, home)},
-            {"next": toggle(group, name + "next_{}".format(i), (i + 1) % n, NAV_VISUALS, [84, 20], [216, 185],
-                            {"$nav_text": "tel_starstone.manual.nav.next", "$default_focus_precedence": 1}, home)},
+            *nav_controls,
         ]}}
+
+
+def page_sources(v, i, sheets):
+    """The toggles that lead to sheet i: its neighbours' Back and Next, their copies on the opening page and in the
+    hover stacks, and its chapter's tab."""
+    n = len(sheets)
+    name = "sst_manual_{}_".format(v)
+    sources = [name + p + t for p in ("", "open_")
+               for t in ("next_{}".format((i - 1) % n), "back_{}".format((i + 1) % n))]
+    sources += [name + "nextcopy_{}".format((i - 1) % n), name + "backcopy_{}".format((i + 1) % n)]
+    return sources + [name + "tab_{}".format(k) for k, f in enumerate(chapter_first(sheets)) if f == i]
+
+
+def page(v, i, sheets):
+    return page_panel("page_{}".format(i), i * SLOT_ENTRIES, page_sources(v, i, sheets), nav(v, "", i, len(sheets)))
+
+
+def turn_stack(v, sheets, part):
+    """Lets the reader click Next (part "next") or Back ("back") again without moving the mouse. The game finds the
+    hovered control only when the pointer moves, so a button that appears under a resting pointer does not react. Here a
+    copy of every sheet's button lies over the real one, all hovered at once (share_hover). Panels are nested, the copy
+    of the first sheet passed innermost and on top; the panel with sheet i's copy hides on the sheet that copy leads
+    to, and everything inside with it, so on sheet p the top copy is p's and the copies of the sheets still ahead lie
+    under it. The copies draw only their hover look and take no controller focus."""
+    n = len(sheets)
+    step, x = (1, 216) if part == "next" else (-1, 36)
+    inner = None
+    for i in range(n)[::step]:
+        controls = [{"copy": toggle("sst_manual_page_{}".format(v), "sst_manual_{}_{}copy_{}".format(v, part, i),
+                                    (i + step) % n, COPY_VISUALS, [84, 20], [x, 185],
+                                    {"$nav_text": "tel_starstone.manual.nav." + part, "$toggle_focus_enabled": False},
+                                    (n,), share_hover=True)}]
+        if inner:
+            controls.append(inner)
+        panel = {"type": "panel", "size": ["100%", "100%"], "layer": 1, "controls": controls}
+        if 0 <= i + step < n:
+            binds = any_selected(page_sources(v, i + step, sheets))
+            binds[-1]["source_property_name"] = "(not {})".format(binds[-1]["source_property_name"])
+            panel["bindings"] = binds
+        inner = {"copy_{}".format(i): panel}
+    return {part + "_stack": {"type": "panel", "size": ["100%", "100%"], "layer": 10, "controls": [inner]}}
+
+
+def opening_page(v, sheets):
+    """The page shown when the form opens: the script appends a copy of the saved sheet's entries after the last
+    sheet. Its neighbours depend on which sheet that is, so it holds every sheet's Back/Next pair and shows the pair
+    whose sheet carries HOME_MARK (the text of its rail entry; each pair is a direct child of the collection stack)."""
+    n = len(sheets)
+    pairs = [{"nav_{}".format(i): {
+        "type": "panel", "size": [312, 0], "collection_index": i * SLOT_ENTRIES + 4,
+        "bindings": [{"binding_name": "#form_button_text", "binding_name_override": "#sst_mark", **COLL},
+                     {"binding_type": "view", "source_property_name": "(not (#sst_mark = ''))",
+                      "target_property_name": "#visible"}],
+        "controls": nav(v, "open_", i, n)}} for i in range(n)]
+    return page_panel("opening", n * SLOT_ENTRIES, ["sst_manual_{}_home".format(v)],
+                      [holder("open_nav", [312, 212], [0, 0], pairs, layer=80)])   # over the hover stacks
 
 
 def variant_panel(v, sheets):
@@ -333,10 +401,12 @@ def variant_panel(v, sheets):
         "controls": [
             {"tabs": {"type": "stack_panel", "orientation": "vertical", "size": [22, 4 * 26], "anchor_from": "top_left",
                       "anchor_to": "top_left", "offset": [9, 14], "layer": 5, "controls": tabs}},
-            {"home": toggle(group, name + "home", n, HOME_VISUALS, [1, 1], [0, 0], default=home)},
-            {"pages": {"type": "stack_panel", "orientation": "vertical", "size": [312, 212],
-                       "anchor_from": "top_left", "anchor_to": "top_left", "collection_name": "form_buttons",
-                       "controls": [page(v, i, sheets) for i in range(n)]}},
+            {"home": toggle(group, name + "home", n, HOME_VISUALS, [1, 1], [0, 0],
+                            {"$default_focus_precedence": 1}, home)},
+            {"pages": {"type": "panel", "size": ["100%", "100%"],
+                       "controls": [*[page(v, i, sheets) for i in range(n)], opening_page(v, sheets)]}},
+            turn_stack(v, sheets, "next"),
+            turn_stack(v, sheets, "back"),
         ]}}
 
 
@@ -388,11 +458,11 @@ def build_ui():
             "type": "stack_panel", "orientation": "vertical", "size": ["100% - 4px", "100%c"],
             "anchor_from": "top_left", "anchor_to": "top_left", "collection_name": "form_buttons",
             "controls": [
-                {"top_padding": {"type": "panel", "size": ["100%", 2]}},
+                {"top_padding": {"type": "panel", "size": ["100%", NOTES_PAD[0]]}},
                 {"body_label": {"type": "label", "collection_index": "$body_index", "size": ["100% - 4px", "default"],
                                 "offset": [3, 0], "color": TEXT, "shadow": True, "text": "#form_button_text",
                                 "bindings": [text_binding()]}},
-                {"bottom_padding": {"type": "panel", "size": ["100%", 8]}}]},   # clears the fade
+                {"bottom_padding": {"type": "panel", "size": ["100%", NOTES_PAD[1]]}}]},   # clears the fade
     }
 
 
@@ -453,7 +523,8 @@ def main():
         write_png(pic, tex_dir / ("pic_" + sheet["id"] + ".png"))
     write_png(item_icon(), MOD / "starstone_rp/textures/tel/starstone/items/field_manual.png")
     ui = build_ui()
-    write_text(json.dumps(ui, indent=2, ensure_ascii=False) + "\n", MOD / "starstone_rp/ui/server_form.json")
+    # compact: indenting the nested Next copies would triple the file
+    write_text(json.dumps(ui, separators=(",", ":"), ensure_ascii=False) + "\n", MOD / "starstone_rp/ui/server_form.json")
     write_text(sheets_js(values), MOD / "starstone_bp/scripts/manualSheets.js")
     print("manual: {} sheets".format(len(spec.SHEETS)))
 

@@ -39,13 +39,21 @@ reference `guide-books.md`.
 - **Uniform pages.** Each sheet sends six entries: header (chapter name + sheet title), notes label, counter label,
   picture button, rail button, close button. `SLOT_ENTRIES` is shared by the generator, the script and the test.
 - **Nothing closes while reading.** Back, Next and the four chapter tabs are UI-only radio toggles of one group. A tab
-  toggle has the index of its chapter's first page; a page shows when any toggle that leads to it is selected.
-- **Opening on the saved sheet.** The script writes `HOME_MARK` (`§r`, invisible) as the text of that sheet's rail
-  button. Each page panel is a direct child of the collection stack panel (height 0, so pages overlap) bound to its
-  rail entry; it also shows while the hidden home toggle (its own index, one past the last page, selected at open) is
-  selected and its mark is not empty.
+  toggle has the index of its chapter's first page; a page shows while any toggle that leads to it is selected. Pages
+  are plain panels with only toggle states in their condition. [in game] Pages as children of the collection stack,
+  with the home mark in the same condition, do not work: the first page shows, every other page stays empty.
+- **Opening on the saved sheet.** The script appends a copy of that sheet's six entries after the last sheet; the layout's
+  opening page shows them while the hidden home toggle (its own index, selected at open) is on. The opening page holds
+  every sheet's Back/Next pair and shows the one whose rail entry carries `HOME_MARK` (`§r`, invisible). [in game]
+- **Clicking Next repeatedly.** The game finds the hovered control only when the pointer moves, so a Next that appears
+  under a resting pointer ignores the click [in game]. `turn_stack` lays a copy of every sheet's Next (and Back) over the
+  button, all hovered at once (`consume_hover_events: false`); each page turn hides the top one, so the following one is
+  already hovered [in game]. Going round the end of the book needs one mouse movement.
+- **Starting focus** draws the hover look, so at open it goes to the invisible home toggle. [in game]
 - **Close** is the only real button that acts: it saves the sheet on screen in `tel_starstone:manual_sheet`. Esc is
   mapped onto Close (untested; without it Esc closes without saving).
+- **One at a time.** A doubled click is dropped while that player's manual is open or waiting to open; otherwise its
+  `UserBusy` retry would reopen the manual right after it is closed.
 - **Optional packs.** A sheet with `"requires"` (Neon Letters: the letters pack, probed by `tel_starstone:neon_a`) is in
   the book only when its pack is on. The generator writes one layout variant per combination of optional packs, each
   with its own page count, tab targets and toggle names; the script picks the variant and computes the chapter
@@ -62,8 +70,11 @@ reference `guide-books.md`.
 
 ## Pictures
 
-- 114 x 140, drawn 1:1 in a 312 x 212 casing; the notes panel takes the rest (13 lines; longer notes scroll, a fade
-  on the bottom edge shows that more follows). Text in the vanilla 8-px font.
+- 114 x 140, drawn 1:1 in a 312 x 212 casing; the notes panel takes the rest (13 lines without scrolling, held by
+  `NOTE_LINES` and `NOTES_PAD`; longer notes scroll, a fade on the bottom edge shows that more follows). Text in the
+  vanilla 8-px font.
+- Leaders: solid, 1 px, grey, touching the number's circle (`note()`); dashes mean a hidden route (Elbow), dots a time
+  guide.
 - No words: only numbers, symbols and icons. Notes are translated; pictures are not.
 - Notes: a cyan heading per paragraph and no blank line between paragraphs; a blank line only before a paragraph
   without a heading. Budget about 13 lines in English (other locales run 1-3 longer). Keep every fact a player acts

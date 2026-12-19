@@ -395,22 +395,24 @@ tel_starstone.manual.elbow.h2=Placing
 tel_starstone.manual.elbow.p2=One end goes into the block you click; the other faces the edge of that face nearest your click, marked by glowing dots.
 ## Context: Title of manual sheet 2.6 (carries).
 tel_starstone.manual.carries.title=What carries power
-## Context: Heading of a note on manual sheet 2.6, next to callout number 1; the body follows on the next line: "Cables, Lamps, Hologram Pedestals, Neon Letters and Generators pass power on."
-tel_starstone.manual.carries.h1=Both ways
-## Context: Note on manual sheet 2.6 (What carries power); its heading is "Both ways".
-tel_starstone.manual.carries.p1=Cables, Lamps, Hologram Pedestals, Neon Letters and Generators.
-## Context: Heading of a note on manual sheet 2.6, next to callout number 2; the body follows on the next line: "Conduits and Conduit Elbows."
-tel_starstone.manual.carries.h2=Ends only
-## Context: Note on manual sheet 2.6 (What carries power); its heading is "Ends only".
-tel_starstone.manual.carries.p2=Conduits and Conduit Elbows.
-## Context: Heading of a note on manual sheet 2.6, next to callout number 3; the body follows on the next line: "Force Fields and traps take power and give none back. Force Fields share it only with each other."
-tel_starstone.manual.carries.h3=In only
+## Context: Opening line of manual sheet 2.6 (What carries power): says what the list below answers. The headings that follow are the answers (in and out / only at the ends / in only / neither).
+tel_starstone.manual.carries.p1=Where power goes in and out of each component:
+## Context: Heading on manual sheet 2.6, number 1: power can enter and leave these components on every side that connects.
+tel_starstone.manual.carries.h2=In and out
+## Context: Note on manual sheet 2.6 (What carries power); its heading is "In and out".
+tel_starstone.manual.carries.p2=Cables, Lamps, Hologram Pedestals, Neon Letters and Generators.
+## Context: Heading on manual sheet 2.6, number 2: power enters and leaves these components only at their two ends.
+tel_starstone.manual.carries.h3=Only at the ends
+## Context: Note on manual sheet 2.6 (What carries power); its heading is "Only at the ends".
+tel_starstone.manual.carries.p3=Conduits and Conduit Elbows.
+## Context: Heading on manual sheet 2.6, number 3: power goes into these components but not out again.
+tel_starstone.manual.carries.h4=In only
 ## Context: Note on manual sheet 2.6 (What carries power); its heading is "In only".
-tel_starstone.manual.carries.p3=Force Fields and traps. Force Fields share only with each other.
-## Context: Heading of a note on manual sheet 2.6, next to callout number 4; the body follows on the next line: "A Block of Starstone only glows."
-tel_starstone.manual.carries.h4=None
-## Context: Note on manual sheet 2.6 (What carries power); its heading is "None".
-tel_starstone.manual.carries.p4=A Block of Starstone only glows.
+tel_starstone.manual.carries.p4=Force Fields and traps. Force Fields share only with each other.
+## Context: Heading on manual sheet 2.6, number 4: power neither enters nor leaves this block.
+tel_starstone.manual.carries.h5=Neither
+## Context: Note on manual sheet 2.6 (What carries power); its heading is "Neither".
+tel_starstone.manual.carries.p5=A Block of Starstone only glows.
 ## Context: Title of manual sheet 2.7 (signal).
 tel_starstone.manual.signal.title=The signal
 ## Context: Heading of a note on manual sheet 2.7, next to callout number 1; the body follows on the next line: "On or off, with no strength: a line of any length stays on."
@@ -436,24 +438,24 @@ tel_starstone.manual.generator.p1=Needs no fuel. It starts switched on; use it t
 ## Context: Heading of a note on manual sheet 3.1, next to callout number 1; the body follows on the next line: "Parts touching any of its six faces connect."
 tel_starstone.manual.generator.h2=Faces
 ## Context: Note on manual sheet 3.1 (Generator); its heading is "Faces".
-tel_starstone.manual.generator.p2=Parts on any of its six faces connect.
+tel_starstone.manual.generator.p2=Cables, lamps and other components connect on any of its six faces.
 ## Context: Heading of a note on manual sheet 3.1, next to callout number 2; the body follows on the next line: "So do parts around the edges of its block, such as a cable on the side of the block it stands on."
 tel_starstone.manual.generator.h3=Outside edges
 ## Context: Note on manual sheet 3.1 (Generator); its heading is "Outside edges".
-tel_starstone.manual.generator.p3=So do parts around its edges, like a cable on the side of the block below.
+tel_starstone.manual.generator.p3=They also connect around its edges, like a cable on the side of the block below.
 ## Context: Heading of a note on manual sheet 3.1; the body follows on the next line: "One source that is on powers everything connected to it."
 tel_starstone.manual.generator.h4=Network
 ## Context: Note on manual sheet 3.1 (Generator); its heading is "Network".
 tel_starstone.manual.generator.p4=One source that is on powers the whole network.
-## Context: Title of manual sheet 3.2 (credit).
-tel_starstone.manual.credit.title=Switched on by hand
-## Context: Heading of a note on manual sheet 3.2, next to callout number 1; the body follows on the next line: "Trap kills count as yours if you were the last to switch on or place a generator that is still on: experience, player-only loot, and Looting on your weapon. You must be online. Struck mobs turn on you."
-tel_starstone.manual.credit.h1=By hand
-## Context: Note on manual sheet 3.2 (Switched on by hand); its heading is "By hand".
-tel_starstone.manual.credit.p1=Trap kills are yours if you were the last to switch on or place a Generator that is still on: experience, player-only loot and Looting on your weapon. You must be online. Struck mobs turn on you.
-## Context: Heading of a note on manual sheet 3.2, next to callout number 2; the body follows on the next line: "Kills count for nobody: ordinary loot only."
-tel_starstone.manual.credit.h2=By redstone
-## Context: Note on manual sheet 3.2 (Switched on by hand); its heading is "By redstone".
+## Context: Title of manual sheet 3.2 (credit): which player, if any, a trap's kill counts for (experience, player-only loot).
+tel_starstone.manual.credit.title=Who gets the kill
+## Context: Heading on manual sheet 3.2 (Who gets the kill), number 1: a player switched on or placed the generator that powers the trap.
+tel_starstone.manual.credit.h1=Powered by hand
+## Context: Note on manual sheet 3.2 (Who gets the kill); its heading is "Powered by hand".
+tel_starstone.manual.credit.p1=Trap kills are yours if you were the last to switch on or place the Generator that powers the trap: experience, player-only loot and Looting on your weapon. You must be online. Struck mobs turn on you.
+## Context: Heading on manual sheet 3.2 (Who gets the kill), number 2: redstone, not a player, switched on the power of the trap.
+tel_starstone.manual.credit.h2=Powered by redstone
+## Context: Note on manual sheet 3.2 (Who gets the kill); its heading is "Powered by redstone".
 tel_starstone.manual.credit.p2=Kills count for nobody: ordinary loot only.
 ## Context: Title of manual sheet 3.3 (redstone_in).
 tel_starstone.manual.redstone_in.title=Redstone in
@@ -488,7 +490,7 @@ tel_starstone.manual.redstone_out.p1=While its network is on, it gives full stre
 ## Context: Heading of a note on manual sheet 3.5, next to callout number 2; the body follows on the next line: "The block it is mounted on is strongly powered, so it can drive pistons, doors and redstone lamps."
 tel_starstone.manual.redstone_out.h2=Its block
 ## Context: Note on manual sheet 3.5 (Redstone out); its heading is "Its block".
-tel_starstone.manual.redstone_out.p2=Its block is strongly powered, so it can drive pistons, doors and redstone lamps.
+tel_starstone.manual.redstone_out.p2=The block it is on is strongly powered and drives pistons, doors and redstone lamps next to that block.
 ## Context: Title of manual sheet 3.6 (dark).
 tel_starstone.manual.dark.title=If it stays dark
 ## Context: Heading of a note on manual sheet 3.6, next to callout number 1; the body follows on the next line: "Is a Generator on, or a Redstone Input getting a signal?"
@@ -572,7 +574,7 @@ tel_starstone.manual.trap_timing.p2_1=1 slow, every %s s.
 ## Context: Note on manual sheet 4.5 (Traps: timing); its heading is "White lights". Line 2 of 3: the trap setting with 2 white light(s); %s = seconds between strikes.
 tel_starstone.manual.trap_timing.p2_2=2 normal, every %s s.
 ## Context: Note on manual sheet 4.5 (Traps: timing); its heading is "White lights". Line 3 of 3: the trap setting with 3 white light(s); %s = seconds between strikes.
-tel_starstone.manual.trap_timing.p2_3=3 quick, every %s s.
+tel_starstone.manual.trap_timing.p2_3=3 quick, every %s s (default).
 ## Context: Heading of a note on manual sheet 4.5; the body follows on the next line: "Traps with the same setting strike together; yellow strikes halfway between magenta."
 tel_starstone.manual.trap_timing.h3=Colour light
 ## Context: Note on manual sheet 4.5 (Traps: timing); its heading is "Colour light".
@@ -590,7 +592,7 @@ tel_starstone.manual.trap_power.p2=Like a piston, the working face points toward
 ## Context: Heading of a note on manual sheet 4.6, next to callout number 2; the body follows on the next line: "Traps aimed at one space hit as one stronger blow. They hit everyone in front, you included."
 tel_starstone.manual.trap_power.h3=Together
 ## Context: Note on manual sheet 4.6 (Traps: power); its heading is "Together".
-tel_starstone.manual.trap_power.p3=Traps aimed at one space hit as one stronger blow. They hit you too.
+tel_starstone.manual.trap_power.p3=Multiple traps aimed at one space hit as one stronger blow. They can hit you too.
 ## Context: Title of manual sheet 4.7 (spike_trap).
 tel_starstone.manual.spike_trap.title=Spike Trap
 ## Context: Heading of a note on manual sheet 4.7, next to callout number 1; the body follows on the next line: "Spikes shoot into the block in front: %s damage to every mob and player there."
@@ -626,4 +628,4 @@ tel_starstone.manual.neon_letters.p2=The character in braille: Dust for raised d
 ## Context: Heading of a note on manual sheet 4.9, next to callout number 2; the body follows on the next line: "Use a dye on a letter; Starstone Dust turns it back to blue."
 tel_starstone.manual.neon_letters.h3=Colour
 ## Context: Note on manual sheet 4.9 (Neon Letters); its heading is "Colour".
-tel_starstone.manual.neon_letters.p3=Use a dye on a letter; Starstone Dust turns it blue again.
+tel_starstone.manual.neon_letters.p3=Use a dye on a placed letter; Starstone Dust turns it blue again.

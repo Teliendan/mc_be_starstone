@@ -11421,10 +11421,68 @@
             }
           }
         },
-        "tel_starstone.manual.carries.h1": {
-          "source": "Both ways",
+        "tel_starstone.manual.carries.p1": {
+          "source": "Where power goes in and out of each component:",
           "context": {
-            "meaning": "Heading of a note on manual sheet 2.6, next to callout number 1; the body follows on the next line: \"Cables, Lamps, Hologram Pedestals, Neon Letters and Generators pass power on.\"",
+            "meaning": "Opening line of manual sheet 2.6 (What carries power): says what the list below answers. The headings that follow are the answers (in and out / only at the ends / in only / neither).",
+            "location": "starstone_rp: Field Manual sheet 2.6 notes",
+            "trigger": "Player opens the Starstone Field Manual item and turns to this sheet.",
+            "tone": "Technical manual: plain, short, instructive.",
+            "grammar": "Heading: a short noun phrase, no final punctuation. Notes: full short sentences.",
+            "constraints": "Preserve namespace IDs, commands, numbers and placeholder order. Use the official Minecraft names for vanilla items, blocks and mechanics and the catalog's Starstone names. Short sentences; the notes panel is narrow (about 22 characters per line) and scrolls. No assumed player gender; address the player informally as vanilla does.",
+            "source_paths": [
+              "starstone_bp/scripts/manual.js",
+              "tools/manual_spec.py"
+            ]
+          },
+          "placeholders": [],
+          "translations": {
+            "cs_CZ": {
+              "text": "Kudy energie do každé součásti vstupuje a kudy vystupuje:",
+              "based_on": "7334bd04c7595232488dfcbd9908f28b2b7d1b5817dfe419977443d5a35a5a58",
+              "status": "ai-draft"
+            },
+            "pl_PL": {
+              "text": "Którędy zasilanie wchodzi do elementu i z niego wychodzi:",
+              "based_on": "7334bd04c7595232488dfcbd9908f28b2b7d1b5817dfe419977443d5a35a5a58",
+              "status": "ai-draft"
+            },
+            "es_ES": {
+              "text": "Por dónde entra la energía en cada componente y por dónde sale:",
+              "based_on": "7334bd04c7595232488dfcbd9908f28b2b7d1b5817dfe419977443d5a35a5a58",
+              "status": "ai-draft"
+            },
+            "es_MX": {
+              "text": "Por dónde entra la energía en cada componente y por dónde sale:",
+              "based_on": "7334bd04c7595232488dfcbd9908f28b2b7d1b5817dfe419977443d5a35a5a58",
+              "status": "ai-draft"
+            },
+            "pt_PT": {
+              "text": "Por onde a energia entra em cada componente e sai dele:",
+              "based_on": "7334bd04c7595232488dfcbd9908f28b2b7d1b5817dfe419977443d5a35a5a58",
+              "status": "ai-draft"
+            },
+            "pt_BR": {
+              "text": "Por onde a energia entra em cada componente e sai dele:",
+              "based_on": "7334bd04c7595232488dfcbd9908f28b2b7d1b5817dfe419977443d5a35a5a58",
+              "status": "ai-draft"
+            },
+            "de_DE": {
+              "text": "Wo Strom in ein Bauteil hinein- und wieder hinausfließt:",
+              "based_on": "7334bd04c7595232488dfcbd9908f28b2b7d1b5817dfe419977443d5a35a5a58",
+              "status": "ai-draft"
+            },
+            "fr_FR": {
+              "text": "Par où l'énergie entre dans chaque composant et en sort :",
+              "based_on": "7334bd04c7595232488dfcbd9908f28b2b7d1b5817dfe419977443d5a35a5a58",
+              "status": "ai-draft"
+            }
+          }
+        },
+        "tel_starstone.manual.carries.h2": {
+          "source": "In and out",
+          "context": {
+            "meaning": "Heading on manual sheet 2.6, number 1: power can enter and leave these components on every side that connects.",
             "location": "starstone_rp: Field Manual sheet 2.6 notes heading",
             "trigger": "Player opens the Starstone Field Manual item and turns to this sheet.",
             "tone": "Technical manual: plain, short, instructive.",
@@ -11438,51 +11496,51 @@
           "placeholders": [],
           "translations": {
             "cs_CZ": {
-              "text": "Oběma směry",
-              "based_on": "6e756f99a9312c1b802b22a79766c0ffbb1ea21e237779d341386d5e65cffb88",
+              "text": "Dovnitř i ven",
+              "based_on": "7896dfc96e829012ea3d2df26b838cf8ebff6c9e8f567151259823e59e52b13d",
               "status": "ai-draft"
             },
             "pl_PL": {
-              "text": "W obie strony",
-              "based_on": "6e756f99a9312c1b802b22a79766c0ffbb1ea21e237779d341386d5e65cffb88",
+              "text": "Wejście i wyjście",
+              "based_on": "7896dfc96e829012ea3d2df26b838cf8ebff6c9e8f567151259823e59e52b13d",
               "status": "ai-draft"
             },
             "es_ES": {
-              "text": "En ambos sentidos",
-              "based_on": "6e756f99a9312c1b802b22a79766c0ffbb1ea21e237779d341386d5e65cffb88",
+              "text": "Entrada y salida",
+              "based_on": "7896dfc96e829012ea3d2df26b838cf8ebff6c9e8f567151259823e59e52b13d",
               "status": "ai-draft"
             },
             "es_MX": {
-              "text": "En ambos sentidos",
-              "based_on": "6e756f99a9312c1b802b22a79766c0ffbb1ea21e237779d341386d5e65cffb88",
+              "text": "Entrada y salida",
+              "based_on": "7896dfc96e829012ea3d2df26b838cf8ebff6c9e8f567151259823e59e52b13d",
               "status": "ai-draft"
             },
             "pt_PT": {
-              "text": "Nos dois sentidos",
-              "based_on": "6e756f99a9312c1b802b22a79766c0ffbb1ea21e237779d341386d5e65cffb88",
+              "text": "Entrada e saída",
+              "based_on": "7896dfc96e829012ea3d2df26b838cf8ebff6c9e8f567151259823e59e52b13d",
               "status": "ai-draft"
             },
             "pt_BR": {
-              "text": "Nos dois sentidos",
-              "based_on": "6e756f99a9312c1b802b22a79766c0ffbb1ea21e237779d341386d5e65cffb88",
+              "text": "Entrada e saída",
+              "based_on": "7896dfc96e829012ea3d2df26b838cf8ebff6c9e8f567151259823e59e52b13d",
               "status": "ai-draft"
             },
             "de_DE": {
-              "text": "In beide Richtungen",
-              "based_on": "6e756f99a9312c1b802b22a79766c0ffbb1ea21e237779d341386d5e65cffb88",
+              "text": "Hinein und hinaus",
+              "based_on": "7896dfc96e829012ea3d2df26b838cf8ebff6c9e8f567151259823e59e52b13d",
               "status": "ai-draft"
             },
             "fr_FR": {
-              "text": "Dans les deux sens",
-              "based_on": "6e756f99a9312c1b802b22a79766c0ffbb1ea21e237779d341386d5e65cffb88",
+              "text": "Entrée et sortie",
+              "based_on": "7896dfc96e829012ea3d2df26b838cf8ebff6c9e8f567151259823e59e52b13d",
               "status": "ai-draft"
             }
           }
         },
-        "tel_starstone.manual.carries.p1": {
+        "tel_starstone.manual.carries.p2": {
           "source": "Cables, Lamps, Hologram Pedestals, Neon Letters and Generators.",
           "context": {
-            "meaning": "Note on manual sheet 2.6 (What carries power); its heading is \"Both ways\".",
+            "meaning": "Note on manual sheet 2.6 (What carries power); its heading is \"In and out\".",
             "location": "starstone_rp: Field Manual sheet 2.6 notes",
             "trigger": "Player opens the Starstone Field Manual item and turns to this sheet.",
             "tone": "Technical manual: plain, short, instructive.",
@@ -11497,50 +11555,50 @@
           "translations": {
             "cs_CZ": {
               "text": "Kabely, lampy, holografické podstavce, neonová písmena a generátory.",
-              "based_on": "cc4fa86ed2a043e8e86801022956caf6aed222425448ec616c66fc3a87641c62",
+              "based_on": "e0021c931ea9b7a18d32d9a07ae3c13f22b7bf5ababb3ee05c20db341bf94b05",
               "status": "ai-draft"
             },
             "pl_PL": {
               "text": "Kable, lampy, holograficzne cokoły, neonowe litery i generatory.",
-              "based_on": "cc4fa86ed2a043e8e86801022956caf6aed222425448ec616c66fc3a87641c62",
+              "based_on": "e0021c931ea9b7a18d32d9a07ae3c13f22b7bf5ababb3ee05c20db341bf94b05",
               "status": "ai-draft"
             },
             "es_ES": {
               "text": "Los cables, las lámparas, los pedestales holográficos, las letras de neón y los generadores.",
-              "based_on": "cc4fa86ed2a043e8e86801022956caf6aed222425448ec616c66fc3a87641c62",
+              "based_on": "e0021c931ea9b7a18d32d9a07ae3c13f22b7bf5ababb3ee05c20db341bf94b05",
               "status": "ai-draft"
             },
             "es_MX": {
               "text": "Los cables, las lámparas, los pedestales holográficos, las letras de neón y los generadores.",
-              "based_on": "cc4fa86ed2a043e8e86801022956caf6aed222425448ec616c66fc3a87641c62",
+              "based_on": "e0021c931ea9b7a18d32d9a07ae3c13f22b7bf5ababb3ee05c20db341bf94b05",
               "status": "ai-draft"
             },
             "pt_PT": {
               "text": "Cabos, Candeeiros, Pedestais holográficos, Letras de néon e Geradores.",
-              "based_on": "cc4fa86ed2a043e8e86801022956caf6aed222425448ec616c66fc3a87641c62",
+              "based_on": "e0021c931ea9b7a18d32d9a07ae3c13f22b7bf5ababb3ee05c20db341bf94b05",
               "status": "ai-draft"
             },
             "pt_BR": {
               "text": "Cabos, Lâmpadas, Pedestais holográficos, Letras de neon e Geradores.",
-              "based_on": "cc4fa86ed2a043e8e86801022956caf6aed222425448ec616c66fc3a87641c62",
+              "based_on": "e0021c931ea9b7a18d32d9a07ae3c13f22b7bf5ababb3ee05c20db341bf94b05",
               "status": "ai-draft"
             },
             "de_DE": {
               "text": "Kabel, Lampen, Hologrammsockel, Neonbuchstaben und Generatoren.",
-              "based_on": "cc4fa86ed2a043e8e86801022956caf6aed222425448ec616c66fc3a87641c62",
+              "based_on": "e0021c931ea9b7a18d32d9a07ae3c13f22b7bf5ababb3ee05c20db341bf94b05",
               "status": "ai-draft"
             },
             "fr_FR": {
               "text": "Câbles, Lampes, Piédestaux holographiques, Lettres néon et Générateurs.",
-              "based_on": "cc4fa86ed2a043e8e86801022956caf6aed222425448ec616c66fc3a87641c62",
+              "based_on": "e0021c931ea9b7a18d32d9a07ae3c13f22b7bf5ababb3ee05c20db341bf94b05",
               "status": "ai-draft"
             }
           }
         },
-        "tel_starstone.manual.carries.h2": {
-          "source": "Ends only",
+        "tel_starstone.manual.carries.h3": {
+          "source": "Only at the ends",
           "context": {
-            "meaning": "Heading of a note on manual sheet 2.6, next to callout number 2; the body follows on the next line: \"Conduits and Conduit Elbows.\"",
+            "meaning": "Heading on manual sheet 2.6, number 2: power enters and leaves these components only at their two ends.",
             "location": "starstone_rp: Field Manual sheet 2.6 notes heading",
             "trigger": "Player opens the Starstone Field Manual item and turns to this sheet.",
             "tone": "Technical manual: plain, short, instructive.",
@@ -11554,51 +11612,51 @@
           "placeholders": [],
           "translations": {
             "cs_CZ": {
-              "text": "Jen konci",
-              "based_on": "f0918fa333a9d9ee9e2d9d765c2be97cd6e00081b6e10cd329b5bbdfcfe53208",
+              "text": "Jen na koncích",
+              "based_on": "6fe19ef09df20a57c7bc5aeec34f01a08aa3d10315ae94ae835d5789211c5d1a",
               "status": "ai-draft"
             },
             "pl_PL": {
-              "text": "Tylko końce",
-              "based_on": "f0918fa333a9d9ee9e2d9d765c2be97cd6e00081b6e10cd329b5bbdfcfe53208",
+              "text": "Tylko na końcach",
+              "based_on": "6fe19ef09df20a57c7bc5aeec34f01a08aa3d10315ae94ae835d5789211c5d1a",
               "status": "ai-draft"
             },
             "es_ES": {
               "text": "Solo por los extremos",
-              "based_on": "f0918fa333a9d9ee9e2d9d765c2be97cd6e00081b6e10cd329b5bbdfcfe53208",
+              "based_on": "6fe19ef09df20a57c7bc5aeec34f01a08aa3d10315ae94ae835d5789211c5d1a",
               "status": "ai-draft"
             },
             "es_MX": {
               "text": "Solo por los extremos",
-              "based_on": "f0918fa333a9d9ee9e2d9d765c2be97cd6e00081b6e10cd329b5bbdfcfe53208",
+              "based_on": "6fe19ef09df20a57c7bc5aeec34f01a08aa3d10315ae94ae835d5789211c5d1a",
               "status": "ai-draft"
             },
             "pt_PT": {
               "text": "Só nas pontas",
-              "based_on": "f0918fa333a9d9ee9e2d9d765c2be97cd6e00081b6e10cd329b5bbdfcfe53208",
+              "based_on": "6fe19ef09df20a57c7bc5aeec34f01a08aa3d10315ae94ae835d5789211c5d1a",
               "status": "ai-draft"
             },
             "pt_BR": {
               "text": "Só nas pontas",
-              "based_on": "f0918fa333a9d9ee9e2d9d765c2be97cd6e00081b6e10cd329b5bbdfcfe53208",
+              "based_on": "6fe19ef09df20a57c7bc5aeec34f01a08aa3d10315ae94ae835d5789211c5d1a",
               "status": "ai-draft"
             },
             "de_DE": {
               "text": "Nur an den Enden",
-              "based_on": "f0918fa333a9d9ee9e2d9d765c2be97cd6e00081b6e10cd329b5bbdfcfe53208",
+              "based_on": "6fe19ef09df20a57c7bc5aeec34f01a08aa3d10315ae94ae835d5789211c5d1a",
               "status": "ai-draft"
             },
             "fr_FR": {
-              "text": "Par les extrémités",
-              "based_on": "f0918fa333a9d9ee9e2d9d765c2be97cd6e00081b6e10cd329b5bbdfcfe53208",
+              "text": "Aux extrémités",
+              "based_on": "6fe19ef09df20a57c7bc5aeec34f01a08aa3d10315ae94ae835d5789211c5d1a",
               "status": "ai-draft"
             }
           }
         },
-        "tel_starstone.manual.carries.p2": {
+        "tel_starstone.manual.carries.p3": {
           "source": "Conduits and Conduit Elbows.",
           "context": {
-            "meaning": "Note on manual sheet 2.6 (What carries power); its heading is \"Ends only\".",
+            "meaning": "Note on manual sheet 2.6 (What carries power); its heading is \"Only at the ends\".",
             "location": "starstone_rp: Field Manual sheet 2.6 notes",
             "trigger": "Player opens the Starstone Field Manual item and turns to this sheet.",
             "tone": "Technical manual: plain, short, instructive.",
@@ -11613,50 +11671,50 @@
           "translations": {
             "cs_CZ": {
               "text": "Vodiče a kolena vodičů.",
-              "based_on": "a0d6f44c99693ec4be7e93639e23096e1e91ce1b9a1ef3d779cfe571b6d697f6",
+              "based_on": "f5586fb353bfc8f3ebf1bd70525f6bd0c4426751edef7ad2f3990a61fd90f88e",
               "status": "ai-draft"
             },
             "pl_PL": {
               "text": "Przewody i kolana przewodów.",
-              "based_on": "a0d6f44c99693ec4be7e93639e23096e1e91ce1b9a1ef3d779cfe571b6d697f6",
+              "based_on": "f5586fb353bfc8f3ebf1bd70525f6bd0c4426751edef7ad2f3990a61fd90f88e",
               "status": "ai-draft"
             },
             "es_ES": {
               "text": "Los conductos y los codos de conducto.",
-              "based_on": "a0d6f44c99693ec4be7e93639e23096e1e91ce1b9a1ef3d779cfe571b6d697f6",
+              "based_on": "f5586fb353bfc8f3ebf1bd70525f6bd0c4426751edef7ad2f3990a61fd90f88e",
               "status": "ai-draft"
             },
             "es_MX": {
               "text": "Los conductos y los codos de conducto.",
-              "based_on": "a0d6f44c99693ec4be7e93639e23096e1e91ce1b9a1ef3d779cfe571b6d697f6",
+              "based_on": "f5586fb353bfc8f3ebf1bd70525f6bd0c4426751edef7ad2f3990a61fd90f88e",
               "status": "ai-draft"
             },
             "pt_PT": {
               "text": "Condutas e Cotovelos de conduta.",
-              "based_on": "a0d6f44c99693ec4be7e93639e23096e1e91ce1b9a1ef3d779cfe571b6d697f6",
+              "based_on": "f5586fb353bfc8f3ebf1bd70525f6bd0c4426751edef7ad2f3990a61fd90f88e",
               "status": "ai-draft"
             },
             "pt_BR": {
               "text": "Condutos e Cotovelos de conduto.",
-              "based_on": "a0d6f44c99693ec4be7e93639e23096e1e91ce1b9a1ef3d779cfe571b6d697f6",
+              "based_on": "f5586fb353bfc8f3ebf1bd70525f6bd0c4426751edef7ad2f3990a61fd90f88e",
               "status": "ai-draft"
             },
             "de_DE": {
               "text": "Leitungen und Leitungsbögen.",
-              "based_on": "a0d6f44c99693ec4be7e93639e23096e1e91ce1b9a1ef3d779cfe571b6d697f6",
+              "based_on": "f5586fb353bfc8f3ebf1bd70525f6bd0c4426751edef7ad2f3990a61fd90f88e",
               "status": "ai-draft"
             },
             "fr_FR": {
               "text": "Conduits et Coudes de conduit.",
-              "based_on": "a0d6f44c99693ec4be7e93639e23096e1e91ce1b9a1ef3d779cfe571b6d697f6",
+              "based_on": "f5586fb353bfc8f3ebf1bd70525f6bd0c4426751edef7ad2f3990a61fd90f88e",
               "status": "ai-draft"
             }
           }
         },
-        "tel_starstone.manual.carries.h3": {
+        "tel_starstone.manual.carries.h4": {
           "source": "In only",
           "context": {
-            "meaning": "Heading of a note on manual sheet 2.6, next to callout number 3; the body follows on the next line: \"Force Fields and traps take power and give none back. Force Fields share it only with each other.\"",
+            "meaning": "Heading on manual sheet 2.6, number 3: power goes into these components but not out again.",
             "location": "starstone_rp: Field Manual sheet 2.6 notes heading",
             "trigger": "Player opens the Starstone Field Manual item and turns to this sheet.",
             "tone": "Technical manual: plain, short, instructive.",
@@ -11671,47 +11729,47 @@
           "translations": {
             "cs_CZ": {
               "text": "Jen dovnitř",
-              "based_on": "23081b40ef4cf662c23ed304542e55625ff748bcabe07c47e8327f9289f02887",
+              "based_on": "1119a7886ed77c080f4293063d1304116c2070511e4a6f5155878fead4baedee",
               "status": "ai-draft"
             },
             "pl_PL": {
               "text": "Tylko do środka",
-              "based_on": "23081b40ef4cf662c23ed304542e55625ff748bcabe07c47e8327f9289f02887",
+              "based_on": "1119a7886ed77c080f4293063d1304116c2070511e4a6f5155878fead4baedee",
               "status": "ai-draft"
             },
             "es_ES": {
               "text": "Solo entrada",
-              "based_on": "23081b40ef4cf662c23ed304542e55625ff748bcabe07c47e8327f9289f02887",
+              "based_on": "1119a7886ed77c080f4293063d1304116c2070511e4a6f5155878fead4baedee",
               "status": "ai-draft"
             },
             "es_MX": {
               "text": "Solo entrada",
-              "based_on": "23081b40ef4cf662c23ed304542e55625ff748bcabe07c47e8327f9289f02887",
+              "based_on": "1119a7886ed77c080f4293063d1304116c2070511e4a6f5155878fead4baedee",
               "status": "ai-draft"
             },
             "pt_PT": {
               "text": "Só entrada",
-              "based_on": "23081b40ef4cf662c23ed304542e55625ff748bcabe07c47e8327f9289f02887",
+              "based_on": "1119a7886ed77c080f4293063d1304116c2070511e4a6f5155878fead4baedee",
               "status": "ai-draft"
             },
             "pt_BR": {
               "text": "Só entrada",
-              "based_on": "23081b40ef4cf662c23ed304542e55625ff748bcabe07c47e8327f9289f02887",
+              "based_on": "1119a7886ed77c080f4293063d1304116c2070511e4a6f5155878fead4baedee",
               "status": "ai-draft"
             },
             "de_DE": {
               "text": "Nur hinein",
-              "based_on": "23081b40ef4cf662c23ed304542e55625ff748bcabe07c47e8327f9289f02887",
+              "based_on": "1119a7886ed77c080f4293063d1304116c2070511e4a6f5155878fead4baedee",
               "status": "ai-draft"
             },
             "fr_FR": {
               "text": "Entrée seule",
-              "based_on": "23081b40ef4cf662c23ed304542e55625ff748bcabe07c47e8327f9289f02887",
+              "based_on": "1119a7886ed77c080f4293063d1304116c2070511e4a6f5155878fead4baedee",
               "status": "ai-draft"
             }
           }
         },
-        "tel_starstone.manual.carries.p3": {
+        "tel_starstone.manual.carries.p4": {
           "source": "Force Fields and traps. Force Fields share only with each other.",
           "context": {
             "meaning": "Note on manual sheet 2.6 (What carries power); its heading is \"In only\".",
@@ -11769,10 +11827,10 @@
             }
           }
         },
-        "tel_starstone.manual.carries.h4": {
-          "source": "None",
+        "tel_starstone.manual.carries.h5": {
+          "source": "Neither",
           "context": {
-            "meaning": "Heading of a note on manual sheet 2.6, next to callout number 4; the body follows on the next line: \"A Block of Starstone only glows.\"",
+            "meaning": "Heading on manual sheet 2.6, number 4: power neither enters nor leaves this block.",
             "location": "starstone_rp: Field Manual sheet 2.6 notes heading",
             "trigger": "Player opens the Starstone Field Manual item and turns to this sheet.",
             "tone": "Technical manual: plain, short, instructive.",
@@ -11786,51 +11844,51 @@
           "placeholders": [],
           "translations": {
             "cs_CZ": {
-              "text": "Nic",
-              "based_on": "c6ab94e58fb99a683acaf825e3f35ddc8f090f0fee29a703dceb07231566f14a",
+              "text": "Ani dovnitř, ani ven",
+              "based_on": "b113703a318a122819ac83153610a83dd34a85e3bb6795dc2727f5a0280e8243",
               "status": "ai-draft"
             },
             "pl_PL": {
-              "text": "Nic",
-              "based_on": "c6ab94e58fb99a683acaf825e3f35ddc8f090f0fee29a703dceb07231566f14a",
+              "text": "Ani jedno, ani drugie",
+              "based_on": "b113703a318a122819ac83153610a83dd34a85e3bb6795dc2727f5a0280e8243",
               "status": "ai-draft"
             },
             "es_ES": {
-              "text": "Ninguna",
-              "based_on": "c6ab94e58fb99a683acaf825e3f35ddc8f090f0fee29a703dceb07231566f14a",
+              "text": "Ni entrada ni salida",
+              "based_on": "b113703a318a122819ac83153610a83dd34a85e3bb6795dc2727f5a0280e8243",
               "status": "ai-draft"
             },
             "es_MX": {
-              "text": "Ninguna",
-              "based_on": "c6ab94e58fb99a683acaf825e3f35ddc8f090f0fee29a703dceb07231566f14a",
+              "text": "Ni entrada ni salida",
+              "based_on": "b113703a318a122819ac83153610a83dd34a85e3bb6795dc2727f5a0280e8243",
               "status": "ai-draft"
             },
             "pt_PT": {
-              "text": "Não conduz",
-              "based_on": "c6ab94e58fb99a683acaf825e3f35ddc8f090f0fee29a703dceb07231566f14a",
+              "text": "Nem entrada nem saída",
+              "based_on": "b113703a318a122819ac83153610a83dd34a85e3bb6795dc2727f5a0280e8243",
               "status": "ai-draft"
             },
             "pt_BR": {
-              "text": "Não conduz",
-              "based_on": "c6ab94e58fb99a683acaf825e3f35ddc8f090f0fee29a703dceb07231566f14a",
+              "text": "Nem entrada nem saída",
+              "based_on": "b113703a318a122819ac83153610a83dd34a85e3bb6795dc2727f5a0280e8243",
               "status": "ai-draft"
             },
             "de_DE": {
-              "text": "Gar nicht",
-              "based_on": "c6ab94e58fb99a683acaf825e3f35ddc8f090f0fee29a703dceb07231566f14a",
+              "text": "Weder noch",
+              "based_on": "b113703a318a122819ac83153610a83dd34a85e3bb6795dc2727f5a0280e8243",
               "status": "ai-draft"
             },
             "fr_FR": {
-              "text": "Aucun",
-              "based_on": "c6ab94e58fb99a683acaf825e3f35ddc8f090f0fee29a703dceb07231566f14a",
+              "text": "Ni entrée ni sortie",
+              "based_on": "b113703a318a122819ac83153610a83dd34a85e3bb6795dc2727f5a0280e8243",
               "status": "ai-draft"
             }
           }
         },
-        "tel_starstone.manual.carries.p4": {
+        "tel_starstone.manual.carries.p5": {
           "source": "A Block of Starstone only glows.",
           "context": {
-            "meaning": "Note on manual sheet 2.6 (What carries power); its heading is \"None\".",
+            "meaning": "Note on manual sheet 2.6 (What carries power); its heading is \"Neither\".",
             "location": "starstone_rp: Field Manual sheet 2.6 notes",
             "trigger": "Player opens the Starstone Field Manual item and turns to this sheet.",
             "tone": "Technical manual: plain, short, instructive.",
@@ -11845,42 +11903,42 @@
           "translations": {
             "cs_CZ": {
               "text": "Starstonový blok jen svítí.",
-              "based_on": "25002afcf347c37477968bab7eb4d0b681f9f930b1c1ab06479fd94862e7a6ad",
+              "based_on": "09a885855c80c430550c761b84d29082a2a7d83c9099a422cd33c6da1bd7bc80",
               "status": "ai-draft"
             },
             "pl_PL": {
               "text": "Blok Starstone tylko świeci.",
-              "based_on": "25002afcf347c37477968bab7eb4d0b681f9f930b1c1ab06479fd94862e7a6ad",
+              "based_on": "09a885855c80c430550c761b84d29082a2a7d83c9099a422cd33c6da1bd7bc80",
               "status": "ai-draft"
             },
             "es_ES": {
               "text": "Un bloque de Starstone solo brilla.",
-              "based_on": "25002afcf347c37477968bab7eb4d0b681f9f930b1c1ab06479fd94862e7a6ad",
+              "based_on": "09a885855c80c430550c761b84d29082a2a7d83c9099a422cd33c6da1bd7bc80",
               "status": "ai-draft"
             },
             "es_MX": {
               "text": "Un bloque de Starstone solo brilla.",
-              "based_on": "25002afcf347c37477968bab7eb4d0b681f9f930b1c1ab06479fd94862e7a6ad",
+              "based_on": "09a885855c80c430550c761b84d29082a2a7d83c9099a422cd33c6da1bd7bc80",
               "status": "ai-draft"
             },
             "pt_PT": {
               "text": "Um Bloco de Starstone só brilha.",
-              "based_on": "25002afcf347c37477968bab7eb4d0b681f9f930b1c1ab06479fd94862e7a6ad",
+              "based_on": "09a885855c80c430550c761b84d29082a2a7d83c9099a422cd33c6da1bd7bc80",
               "status": "ai-draft"
             },
             "pt_BR": {
               "text": "Um Bloco de Starstone só brilha.",
-              "based_on": "25002afcf347c37477968bab7eb4d0b681f9f930b1c1ab06479fd94862e7a6ad",
+              "based_on": "09a885855c80c430550c761b84d29082a2a7d83c9099a422cd33c6da1bd7bc80",
               "status": "ai-draft"
             },
             "de_DE": {
               "text": "Ein Starstone-Block leuchtet nur.",
-              "based_on": "25002afcf347c37477968bab7eb4d0b681f9f930b1c1ab06479fd94862e7a6ad",
+              "based_on": "09a885855c80c430550c761b84d29082a2a7d83c9099a422cd33c6da1bd7bc80",
               "status": "ai-draft"
             },
             "fr_FR": {
               "text": "Un Bloc de Starstone ne fait que briller.",
-              "based_on": "25002afcf347c37477968bab7eb4d0b681f9f930b1c1ab06479fd94862e7a6ad",
+              "based_on": "09a885855c80c430550c761b84d29082a2a7d83c9099a422cd33c6da1bd7bc80",
               "status": "ai-draft"
             }
           }
@@ -12582,7 +12640,7 @@
           }
         },
         "tel_starstone.manual.generator.p2": {
-          "source": "Parts on any of its six faces connect.",
+          "source": "Cables, lamps and other components connect on any of its six faces.",
           "context": {
             "meaning": "Note on manual sheet 3.1 (Generator); its heading is \"Faces\".",
             "location": "starstone_rp: Field Manual sheet 3.1 notes",
@@ -12598,43 +12656,43 @@
           "placeholders": [],
           "translations": {
             "cs_CZ": {
-              "text": "Připojí se součásti na kterékoli z jeho šesti ploch.",
-              "based_on": "0f8f199a0f36c86386c83a69a8c391a846dddc5cbf6b29f9776864974f546209",
+              "text": "Kabely, lampy a další součásti se připojí na kteroukoli z jeho šesti ploch.",
+              "based_on": "dbd1fa1210d9b891a6b2cf94fcc50b0120d88c33e644c014987b1c4e414c7113",
               "status": "ai-draft"
             },
             "pl_PL": {
-              "text": "Łączą się elementy na dowolnej z jego sześciu stron.",
-              "based_on": "0f8f199a0f36c86386c83a69a8c391a846dddc5cbf6b29f9776864974f546209",
+              "text": "Kable, lampy i inne elementy łączą się z nim na każdej z sześciu stron.",
+              "based_on": "dbd1fa1210d9b891a6b2cf94fcc50b0120d88c33e644c014987b1c4e414c7113",
               "status": "ai-draft"
             },
             "es_ES": {
-              "text": "Se conectan las piezas en cualquiera de sus seis caras.",
-              "based_on": "0f8f199a0f36c86386c83a69a8c391a846dddc5cbf6b29f9776864974f546209",
+              "text": "Los cables, las lámparas y otros componentes se conectan en cualquiera de sus seis caras.",
+              "based_on": "dbd1fa1210d9b891a6b2cf94fcc50b0120d88c33e644c014987b1c4e414c7113",
               "status": "ai-draft"
             },
             "es_MX": {
-              "text": "Se conectan las piezas en cualquiera de sus seis caras.",
-              "based_on": "0f8f199a0f36c86386c83a69a8c391a846dddc5cbf6b29f9776864974f546209",
+              "text": "Los cables, las lámparas y otros componentes se conectan en cualquiera de sus seis caras.",
+              "based_on": "dbd1fa1210d9b891a6b2cf94fcc50b0120d88c33e644c014987b1c4e414c7113",
               "status": "ai-draft"
             },
             "pt_PT": {
-              "text": "Ligam-se as peças em qualquer uma das seis faces.",
-              "based_on": "0f8f199a0f36c86386c83a69a8c391a846dddc5cbf6b29f9776864974f546209",
+              "text": "Cabos, Candeeiros e outros componentes ligam-se em qualquer uma das seis faces.",
+              "based_on": "dbd1fa1210d9b891a6b2cf94fcc50b0120d88c33e644c014987b1c4e414c7113",
               "status": "ai-draft"
             },
             "pt_BR": {
-              "text": "Peças em qualquer uma das seis faces se conectam.",
-              "based_on": "0f8f199a0f36c86386c83a69a8c391a846dddc5cbf6b29f9776864974f546209",
+              "text": "Cabos, Lâmpadas e outros componentes se conectam em qualquer uma das seis faces.",
+              "based_on": "dbd1fa1210d9b891a6b2cf94fcc50b0120d88c33e644c014987b1c4e414c7113",
               "status": "ai-draft"
             },
             "de_DE": {
-              "text": "Bauteile an einer seiner sechs Seiten werden verbunden.",
-              "based_on": "0f8f199a0f36c86386c83a69a8c391a846dddc5cbf6b29f9776864974f546209",
+              "text": "Kabel, Lampen und andere Bauteile schließen an jeder seiner sechs Seiten an.",
+              "based_on": "dbd1fa1210d9b891a6b2cf94fcc50b0120d88c33e644c014987b1c4e414c7113",
               "status": "ai-draft"
             },
             "fr_FR": {
-              "text": "Les éléments sur l'une de ses six faces se connectent.",
-              "based_on": "0f8f199a0f36c86386c83a69a8c391a846dddc5cbf6b29f9776864974f546209",
+              "text": "Câbles, Lampes et autres composants se connectent à chacune de ses six faces.",
+              "based_on": "dbd1fa1210d9b891a6b2cf94fcc50b0120d88c33e644c014987b1c4e414c7113",
               "status": "ai-draft"
             }
           }
@@ -12698,7 +12756,7 @@
           }
         },
         "tel_starstone.manual.generator.p3": {
-          "source": "So do parts around its edges, like a cable on the side of the block below.",
+          "source": "They also connect around its edges, like a cable on the side of the block below.",
           "context": {
             "meaning": "Note on manual sheet 3.1 (Generator); its heading is \"Outside edges\".",
             "location": "starstone_rp: Field Manual sheet 3.1 notes",
@@ -12714,43 +12772,43 @@
           "placeholders": [],
           "translations": {
             "cs_CZ": {
-              "text": "Stejně tak součásti kolem jeho hran, třeba kabel na boku bloku pod ním.",
-              "based_on": "9813959a319ce769be12e37b207b16024eecb1faee95040819ce5ae73499ab40",
+              "text": "Připojí se i kolem jeho hran, třeba kabel na boku bloku pod ním.",
+              "based_on": "26fe3478f7f8eeb73273479934ed4f75a6c999a9e8a8ae73400b3b0081ee681f",
               "status": "ai-draft"
             },
             "pl_PL": {
-              "text": "Tak samo elementy wokół jego krawędzi, np. kabel na boku bloku pod nim.",
-              "based_on": "9813959a319ce769be12e37b207b16024eecb1faee95040819ce5ae73499ab40",
+              "text": "Łączą się też wokół jego krawędzi, np. kabel na boku bloku pod nim.",
+              "based_on": "26fe3478f7f8eeb73273479934ed4f75a6c999a9e8a8ae73400b3b0081ee681f",
               "status": "ai-draft"
             },
             "es_ES": {
-              "text": "También las que están alrededor de sus bordes, como un cable en el lateral del bloque de abajo.",
-              "based_on": "9813959a319ce769be12e37b207b16024eecb1faee95040819ce5ae73499ab40",
+              "text": "También se conectan alrededor de sus bordes, como un cable en el lateral del bloque de abajo.",
+              "based_on": "26fe3478f7f8eeb73273479934ed4f75a6c999a9e8a8ae73400b3b0081ee681f",
               "status": "ai-draft"
             },
             "es_MX": {
-              "text": "También las que están alrededor de sus bordes, como un cable en el lateral del bloque de abajo.",
-              "based_on": "9813959a319ce769be12e37b207b16024eecb1faee95040819ce5ae73499ab40",
+              "text": "También se conectan alrededor de sus bordes, como un cable en el lateral del bloque de abajo.",
+              "based_on": "26fe3478f7f8eeb73273479934ed4f75a6c999a9e8a8ae73400b3b0081ee681f",
               "status": "ai-draft"
             },
             "pt_PT": {
-              "text": "Também as peças à volta das arestas, como um cabo na lateral do bloco de baixo.",
-              "based_on": "9813959a319ce769be12e37b207b16024eecb1faee95040819ce5ae73499ab40",
+              "text": "Também se ligam à volta das arestas, como um cabo na lateral do bloco de baixo.",
+              "based_on": "26fe3478f7f8eeb73273479934ed4f75a6c999a9e8a8ae73400b3b0081ee681f",
               "status": "ai-draft"
             },
             "pt_BR": {
-              "text": "As peças ao redor das bordas também, como um cabo na lateral do bloco de baixo.",
-              "based_on": "9813959a319ce769be12e37b207b16024eecb1faee95040819ce5ae73499ab40",
+              "text": "Também se conectam ao redor das bordas, como um cabo na lateral do bloco de baixo.",
+              "based_on": "26fe3478f7f8eeb73273479934ed4f75a6c999a9e8a8ae73400b3b0081ee681f",
               "status": "ai-draft"
             },
             "de_DE": {
-              "text": "Ebenso Bauteile an seinen Kanten, etwa ein Kabel an der Seite des Blocks darunter.",
-              "based_on": "9813959a319ce769be12e37b207b16024eecb1faee95040819ce5ae73499ab40",
+              "text": "Das geht auch um seine Kanten herum, etwa mit einem Kabel an der Seite des Blocks darunter.",
+              "based_on": "26fe3478f7f8eeb73273479934ed4f75a6c999a9e8a8ae73400b3b0081ee681f",
               "status": "ai-draft"
             },
             "fr_FR": {
-              "text": "Idem pour ceux qui longent ses arêtes, comme un câble sur le côté du bloc en dessous.",
-              "based_on": "9813959a319ce769be12e37b207b16024eecb1faee95040819ce5ae73499ab40",
+              "text": "Ils se connectent aussi autour de ses arêtes, comme un câble sur le côté du bloc en dessous.",
+              "based_on": "26fe3478f7f8eeb73273479934ed4f75a6c999a9e8a8ae73400b3b0081ee681f",
               "status": "ai-draft"
             }
           }
@@ -12872,9 +12930,9 @@
           }
         },
         "tel_starstone.manual.credit.title": {
-          "source": "Switched on by hand",
+          "source": "Who gets the kill",
           "context": {
-            "meaning": "Title of manual sheet 3.2 (credit).",
+            "meaning": "Title of manual sheet 3.2 (credit): which player, if any, a trap's kill counts for (experience, player-only loot).",
             "location": "starstone_rp: Field Manual sheet 3.2 header, one line of about 30 characters",
             "trigger": "Player opens the Starstone Field Manual item and turns to this sheet.",
             "tone": "Technical manual: plain, short, instructive.",
@@ -12888,51 +12946,51 @@
           "placeholders": [],
           "translations": {
             "cs_CZ": {
-              "text": "Zapnuto ručně",
-              "based_on": "6c8febb06d6e8aa679cf59f57307836be603d6175388e1d35eae7ebb988c675f",
+              "text": "Komu se počítá zabití",
+              "based_on": "9098dd2441340405c499261bfe706681dd4047d9b94eb7f7f7b4caa15e347ea6",
               "status": "ai-draft"
             },
             "pl_PL": {
-              "text": "Włączony ręcznie",
-              "based_on": "6c8febb06d6e8aa679cf59f57307836be603d6175388e1d35eae7ebb988c675f",
+              "text": "Komu liczy się zabójstwo",
+              "based_on": "9098dd2441340405c499261bfe706681dd4047d9b94eb7f7f7b4caa15e347ea6",
               "status": "ai-draft"
             },
             "es_ES": {
-              "text": "Encendido a mano",
-              "based_on": "6c8febb06d6e8aa679cf59f57307836be603d6175388e1d35eae7ebb988c675f",
+              "text": "Para quién cuenta la muerte",
+              "based_on": "9098dd2441340405c499261bfe706681dd4047d9b94eb7f7f7b4caa15e347ea6",
               "status": "ai-draft"
             },
             "es_MX": {
-              "text": "Encendido a mano",
-              "based_on": "6c8febb06d6e8aa679cf59f57307836be603d6175388e1d35eae7ebb988c675f",
+              "text": "Para quién cuenta la muerte",
+              "based_on": "9098dd2441340405c499261bfe706681dd4047d9b94eb7f7f7b4caa15e347ea6",
               "status": "ai-draft"
             },
             "pt_PT": {
-              "text": "Ligado à mão",
-              "based_on": "6c8febb06d6e8aa679cf59f57307836be603d6175388e1d35eae7ebb988c675f",
+              "text": "Para quem conta a morte",
+              "based_on": "9098dd2441340405c499261bfe706681dd4047d9b94eb7f7f7b4caa15e347ea6",
               "status": "ai-draft"
             },
             "pt_BR": {
-              "text": "Ligado à mão",
-              "based_on": "6c8febb06d6e8aa679cf59f57307836be603d6175388e1d35eae7ebb988c675f",
+              "text": "Para quem conta a morte",
+              "based_on": "9098dd2441340405c499261bfe706681dd4047d9b94eb7f7f7b4caa15e347ea6",
               "status": "ai-draft"
             },
             "de_DE": {
-              "text": "Von Hand eingeschaltet",
-              "based_on": "6c8febb06d6e8aa679cf59f57307836be603d6175388e1d35eae7ebb988c675f",
+              "text": "Für wen der Kill zählt",
+              "based_on": "9098dd2441340405c499261bfe706681dd4047d9b94eb7f7f7b4caa15e347ea6",
               "status": "ai-draft"
             },
             "fr_FR": {
-              "text": "Allumé à la main",
-              "based_on": "6c8febb06d6e8aa679cf59f57307836be603d6175388e1d35eae7ebb988c675f",
+              "text": "Pour qui compte la victime",
+              "based_on": "9098dd2441340405c499261bfe706681dd4047d9b94eb7f7f7b4caa15e347ea6",
               "status": "ai-draft"
             }
           }
         },
         "tel_starstone.manual.credit.h1": {
-          "source": "By hand",
+          "source": "Powered by hand",
           "context": {
-            "meaning": "Heading of a note on manual sheet 3.2, next to callout number 1; the body follows on the next line: \"Trap kills count as yours if you were the last to switch on or place a generator that is still on: experience, player-only loot, and Looting on your weapon. You must be online. Struck mobs turn on you.\"",
+            "meaning": "Heading on manual sheet 3.2 (Who gets the kill), number 1: a player switched on or placed the generator that powers the trap.",
             "location": "starstone_rp: Field Manual sheet 3.2 notes heading",
             "trigger": "Player opens the Starstone Field Manual item and turns to this sheet.",
             "tone": "Technical manual: plain, short, instructive.",
@@ -12946,51 +13004,51 @@
           "placeholders": [],
           "translations": {
             "cs_CZ": {
-              "text": "Ručně",
-              "based_on": "56166e2617f24ffdd592262fbc421933fe6364ba9141f8898f091c94f13e3f1d",
+              "text": "Zapnuto hráčem",
+              "based_on": "5c7f59d9cc1d21c298094275be61220b5e8574e2ae50a1384d95750e23553678",
               "status": "ai-draft"
             },
             "pl_PL": {
-              "text": "Ręcznie",
-              "based_on": "56166e2617f24ffdd592262fbc421933fe6364ba9141f8898f091c94f13e3f1d",
+              "text": "Włączone ręcznie",
+              "based_on": "5c7f59d9cc1d21c298094275be61220b5e8574e2ae50a1384d95750e23553678",
               "status": "ai-draft"
             },
             "es_ES": {
-              "text": "A mano",
-              "based_on": "56166e2617f24ffdd592262fbc421933fe6364ba9141f8898f091c94f13e3f1d",
+              "text": "Encendido a mano",
+              "based_on": "5c7f59d9cc1d21c298094275be61220b5e8574e2ae50a1384d95750e23553678",
               "status": "ai-draft"
             },
             "es_MX": {
-              "text": "A mano",
-              "based_on": "56166e2617f24ffdd592262fbc421933fe6364ba9141f8898f091c94f13e3f1d",
+              "text": "Encendido a mano",
+              "based_on": "5c7f59d9cc1d21c298094275be61220b5e8574e2ae50a1384d95750e23553678",
               "status": "ai-draft"
             },
             "pt_PT": {
-              "text": "À mão",
-              "based_on": "56166e2617f24ffdd592262fbc421933fe6364ba9141f8898f091c94f13e3f1d",
+              "text": "Ligado à mão",
+              "based_on": "5c7f59d9cc1d21c298094275be61220b5e8574e2ae50a1384d95750e23553678",
               "status": "ai-draft"
             },
             "pt_BR": {
-              "text": "À mão",
-              "based_on": "56166e2617f24ffdd592262fbc421933fe6364ba9141f8898f091c94f13e3f1d",
+              "text": "Ligado à mão",
+              "based_on": "5c7f59d9cc1d21c298094275be61220b5e8574e2ae50a1384d95750e23553678",
               "status": "ai-draft"
             },
             "de_DE": {
-              "text": "Von Hand",
-              "based_on": "56166e2617f24ffdd592262fbc421933fe6364ba9141f8898f091c94f13e3f1d",
+              "text": "Von Hand aktiviert",
+              "based_on": "5c7f59d9cc1d21c298094275be61220b5e8574e2ae50a1384d95750e23553678",
               "status": "ai-draft"
             },
             "fr_FR": {
-              "text": "À la main",
-              "based_on": "56166e2617f24ffdd592262fbc421933fe6364ba9141f8898f091c94f13e3f1d",
+              "text": "Allumé à la main",
+              "based_on": "5c7f59d9cc1d21c298094275be61220b5e8574e2ae50a1384d95750e23553678",
               "status": "ai-draft"
             }
           }
         },
         "tel_starstone.manual.credit.p1": {
-          "source": "Trap kills are yours if you were the last to switch on or place a Generator that is still on: experience, player-only loot and Looting on your weapon. You must be online. Struck mobs turn on you.",
+          "source": "Trap kills are yours if you were the last to switch on or place the Generator that powers the trap: experience, player-only loot and Looting on your weapon. You must be online. Struck mobs turn on you.",
           "context": {
-            "meaning": "Note on manual sheet 3.2 (Switched on by hand); its heading is \"By hand\".",
+            "meaning": "Note on manual sheet 3.2 (Who gets the kill); its heading is \"Powered by hand\".",
             "location": "starstone_rp: Field Manual sheet 3.2 notes",
             "trigger": "Player opens the Starstone Field Manual item and turns to this sheet.",
             "tone": "Technical manual: plain, short, instructive.",
@@ -13004,51 +13062,51 @@
           "placeholders": [],
           "translations": {
             "cs_CZ": {
-              "text": "Zabití pastí jsou vaše, pokud jste jako poslední zapnuli nebo položili generátor, který stále běží: zkušenosti, kořist jen pro hráče a Rabování na vaší zbrani. Musíte být ve hře. Zasažená stvoření se obrátí proti vám.",
-              "based_on": "99f26e1616aeea63904f5d51b3ee05238c9915dff04c440b96fc23a7c76d2bfb",
+              "text": "Zabití pastí jsou vaše, pokud jste jako poslední zapnuli nebo položili generátor, který past napájí: zkušenosti, kořist jen pro hráče a Rabování na vaší zbrani. Musíte být ve hře. Zasažená stvoření se obrátí proti vám.",
+              "based_on": "910039f0787ef3d4712326a8769aa705de0920e3a42177d199f3f1eca5f4898f",
               "status": "ai-draft"
             },
             "pl_PL": {
-              "text": "Zabójstwa pułapek są twoje, jeśli ostatnie włączenie lub postawienie wciąż działającego generatora należy do ciebie: doświadczenie, łup tylko dla graczy i Grabież na twojej broni. Musisz być w grze. Trafione moby zwracają się przeciwko tobie.",
-              "based_on": "99f26e1616aeea63904f5d51b3ee05238c9915dff04c440b96fc23a7c76d2bfb",
+              "text": "Zabójstwa pułapek są twoje, jeśli ostatnie włączenie lub postawienie generatora, który zasila pułapkę, należy do ciebie: doświadczenie, łup tylko dla graczy i Grabież na twojej broni. Musisz być w grze. Trafione moby zwracają się przeciwko tobie.",
+              "based_on": "910039f0787ef3d4712326a8769aa705de0920e3a42177d199f3f1eca5f4898f",
               "status": "ai-draft"
             },
             "es_ES": {
-              "text": "Las muertes en trampas cuentan como tuyas si eres quien encendió o colocó por última vez un generador que sigue encendido: experiencia, botín exclusivo de jugadores y Saqueo de tu arma. Tienes que estar en línea. Las criaturas heridas se vuelven contra ti.",
-              "based_on": "99f26e1616aeea63904f5d51b3ee05238c9915dff04c440b96fc23a7c76d2bfb",
+              "text": "Las muertes en trampas cuentan como tuyas si eres quien encendió o colocó por última vez el generador que alimenta la trampa: experiencia, botín exclusivo de jugadores y Saqueo de tu arma. Tienes que estar en línea. Las criaturas heridas se vuelven contra ti.",
+              "based_on": "910039f0787ef3d4712326a8769aa705de0920e3a42177d199f3f1eca5f4898f",
               "status": "ai-draft"
             },
             "es_MX": {
-              "text": "Las muertes en trampas cuentan como tuyas si eres quien encendió o colocó por última vez un generador que sigue encendido: experiencia, botín exclusivo de jugadores y Saqueo de tu arma. Tienes que estar en línea. Las criaturas heridas se vuelven contra ti.",
-              "based_on": "99f26e1616aeea63904f5d51b3ee05238c9915dff04c440b96fc23a7c76d2bfb",
+              "text": "Las muertes en trampas cuentan como tuyas si eres quien encendió o colocó por última vez el generador que alimenta la trampa: experiencia, botín exclusivo de jugadores y Saqueo de tu arma. Tienes que estar en línea. Las criaturas heridas se vuelven contra ti.",
+              "based_on": "910039f0787ef3d4712326a8769aa705de0920e3a42177d199f3f1eca5f4898f",
               "status": "ai-draft"
             },
             "pt_PT": {
-              "text": "As mortes por armadilhas são tuas se foste tu quem ligou ou colocou por último um Gerador que continua ligado: experiência, itens que só caem para jogadores e o Saque da tua arma. Tens de estar online. As criaturas atingidas viram-se contra ti.",
-              "based_on": "99f26e1616aeea63904f5d51b3ee05238c9915dff04c440b96fc23a7c76d2bfb",
+              "text": "As mortes por armadilhas são tuas se foste tu quem ligou ou colocou por último o Gerador que alimenta a armadilha: experiência, itens que só caem para jogadores e o Saque da tua arma. Tens de estar online. As criaturas atingidas viram-se contra ti.",
+              "based_on": "910039f0787ef3d4712326a8769aa705de0920e3a42177d199f3f1eca5f4898f",
               "status": "ai-draft"
             },
             "pt_BR": {
-              "text": "Mortes por armadilhas são suas se foi você quem ligou ou colocou por último um Gerador que continua ligado: experiência, itens que só caem para jogadores e a Pilhagem da sua arma. Você precisa estar online. As criaturas atingidas se voltam contra você.",
-              "based_on": "99f26e1616aeea63904f5d51b3ee05238c9915dff04c440b96fc23a7c76d2bfb",
+              "text": "Mortes por armadilhas são suas se foi você quem ligou ou colocou por último o Gerador que alimenta a armadilha: experiência, itens que só caem para jogadores e a Pilhagem da sua arma. Você precisa estar online. As criaturas atingidas se voltam contra você.",
+              "based_on": "910039f0787ef3d4712326a8769aa705de0920e3a42177d199f3f1eca5f4898f",
               "status": "ai-draft"
             },
             "de_DE": {
-              "text": "Fallen-Kills zählen für dich, wenn du zuletzt einen noch laufenden Generator eingeschaltet oder gesetzt hast: Erfahrung, Beute nur für Spieler und Plünderung deiner Waffe. Du musst online sein. Getroffene Kreaturen greifen dich an.",
-              "based_on": "99f26e1616aeea63904f5d51b3ee05238c9915dff04c440b96fc23a7c76d2bfb",
+              "text": "Fallen-Kills zählen für dich, wenn du den Generator, der die Falle versorgt, zuletzt eingeschaltet oder gesetzt hast: Erfahrung, Beute nur für Spieler und Plünderung deiner Waffe. Du musst online sein. Getroffene Kreaturen greifen dich an.",
+              "based_on": "910039f0787ef3d4712326a8769aa705de0920e3a42177d199f3f1eca5f4898f",
               "status": "ai-draft"
             },
             "fr_FR": {
-              "text": "Les victimes des pièges sont les vôtres si vous avez allumé ou posé en dernier un Générateur encore allumé : expérience, butin réservé aux joueurs et Butin de votre arme. Vous devez être en ligne. Les créatures touchées se retournent contre vous.",
-              "based_on": "99f26e1616aeea63904f5d51b3ee05238c9915dff04c440b96fc23a7c76d2bfb",
+              "text": "Les victimes des pièges sont les vôtres si vous avez allumé ou posé en dernier le Générateur qui alimente le piège : expérience, butin réservé aux joueurs et Butin de votre arme. Vous devez être en ligne. Les créatures touchées se retournent contre vous.",
+              "based_on": "910039f0787ef3d4712326a8769aa705de0920e3a42177d199f3f1eca5f4898f",
               "status": "ai-draft"
             }
           }
         },
         "tel_starstone.manual.credit.h2": {
-          "source": "By redstone",
+          "source": "Powered by redstone",
           "context": {
-            "meaning": "Heading of a note on manual sheet 3.2, next to callout number 2; the body follows on the next line: \"Kills count for nobody: ordinary loot only.\"",
+            "meaning": "Heading on manual sheet 3.2 (Who gets the kill), number 2: redstone, not a player, switched on the power of the trap.",
             "location": "starstone_rp: Field Manual sheet 3.2 notes heading",
             "trigger": "Player opens the Starstone Field Manual item and turns to this sheet.",
             "tone": "Technical manual: plain, short, instructive.",
@@ -13062,43 +13120,43 @@
           "placeholders": [],
           "translations": {
             "cs_CZ": {
-              "text": "Ruditem",
-              "based_on": "719ddd30e19f21bf3dcd427017e4b3569360351d0154dca2e501053d03b99cf0",
+              "text": "Zapnuto ruditem",
+              "based_on": "cd3cbbeae0a236a7d456364d3d782e6c60edc9d89de2190991c989990c644360",
               "status": "ai-draft"
             },
             "pl_PL": {
-              "text": "Czerwienitem",
-              "based_on": "719ddd30e19f21bf3dcd427017e4b3569360351d0154dca2e501053d03b99cf0",
+              "text": "Włączone czerwienitem",
+              "based_on": "cd3cbbeae0a236a7d456364d3d782e6c60edc9d89de2190991c989990c644360",
               "status": "ai-draft"
             },
             "es_ES": {
-              "text": "Con redstone",
-              "based_on": "719ddd30e19f21bf3dcd427017e4b3569360351d0154dca2e501053d03b99cf0",
+              "text": "Encendido con redstone",
+              "based_on": "cd3cbbeae0a236a7d456364d3d782e6c60edc9d89de2190991c989990c644360",
               "status": "ai-draft"
             },
             "es_MX": {
-              "text": "Con redstone",
-              "based_on": "719ddd30e19f21bf3dcd427017e4b3569360351d0154dca2e501053d03b99cf0",
+              "text": "Encendido con redstone",
+              "based_on": "cd3cbbeae0a236a7d456364d3d782e6c60edc9d89de2190991c989990c644360",
               "status": "ai-draft"
             },
             "pt_PT": {
-              "text": "Por redstone",
-              "based_on": "719ddd30e19f21bf3dcd427017e4b3569360351d0154dca2e501053d03b99cf0",
+              "text": "Ligado por redstone",
+              "based_on": "cd3cbbeae0a236a7d456364d3d782e6c60edc9d89de2190991c989990c644360",
               "status": "ai-draft"
             },
             "pt_BR": {
-              "text": "Por redstone",
-              "based_on": "719ddd30e19f21bf3dcd427017e4b3569360351d0154dca2e501053d03b99cf0",
+              "text": "Ligado por redstone",
+              "based_on": "cd3cbbeae0a236a7d456364d3d782e6c60edc9d89de2190991c989990c644360",
               "status": "ai-draft"
             },
             "de_DE": {
-              "text": "Per Redstone",
-              "based_on": "719ddd30e19f21bf3dcd427017e4b3569360351d0154dca2e501053d03b99cf0",
+              "text": "Per Redstone aktiviert",
+              "based_on": "cd3cbbeae0a236a7d456364d3d782e6c60edc9d89de2190991c989990c644360",
               "status": "ai-draft"
             },
             "fr_FR": {
-              "text": "Par redstone",
-              "based_on": "719ddd30e19f21bf3dcd427017e4b3569360351d0154dca2e501053d03b99cf0",
+              "text": "Allumé par redstone",
+              "based_on": "cd3cbbeae0a236a7d456364d3d782e6c60edc9d89de2190991c989990c644360",
               "status": "ai-draft"
             }
           }
@@ -13106,7 +13164,7 @@
         "tel_starstone.manual.credit.p2": {
           "source": "Kills count for nobody: ordinary loot only.",
           "context": {
-            "meaning": "Note on manual sheet 3.2 (Switched on by hand); its heading is \"By redstone\".",
+            "meaning": "Note on manual sheet 3.2 (Who gets the kill); its heading is \"Powered by redstone\".",
             "location": "starstone_rp: Field Manual sheet 3.2 notes",
             "trigger": "Player opens the Starstone Field Manual item and turns to this sheet.",
             "tone": "Technical manual: plain, short, instructive.",
@@ -13121,42 +13179,42 @@
           "translations": {
             "cs_CZ": {
               "text": "Zabití se nepočítají nikomu: padá jen běžná kořist.",
-              "based_on": "c80bbe18ce012dbc1b9225d4a9f2b5c36f4e25a47c549d001c3eb163b7c55486",
+              "based_on": "1987ed4be8a8d211a6a54b8a3339fa91fba67a07d31c3c3357325e8f66b77874",
               "status": "ai-draft"
             },
             "pl_PL": {
               "text": "Zabójstwa nie liczą się nikomu: wypada tylko zwykły łup.",
-              "based_on": "c80bbe18ce012dbc1b9225d4a9f2b5c36f4e25a47c549d001c3eb163b7c55486",
+              "based_on": "1987ed4be8a8d211a6a54b8a3339fa91fba67a07d31c3c3357325e8f66b77874",
               "status": "ai-draft"
             },
             "es_ES": {
               "text": "Las muertes no cuentan para nadie: solo botín normal.",
-              "based_on": "c80bbe18ce012dbc1b9225d4a9f2b5c36f4e25a47c549d001c3eb163b7c55486",
+              "based_on": "1987ed4be8a8d211a6a54b8a3339fa91fba67a07d31c3c3357325e8f66b77874",
               "status": "ai-draft"
             },
             "es_MX": {
               "text": "Las muertes no cuentan para nadie: solo botín normal.",
-              "based_on": "c80bbe18ce012dbc1b9225d4a9f2b5c36f4e25a47c549d001c3eb163b7c55486",
+              "based_on": "1987ed4be8a8d211a6a54b8a3339fa91fba67a07d31c3c3357325e8f66b77874",
               "status": "ai-draft"
             },
             "pt_PT": {
               "text": "As mortes não contam para ninguém: só caem os itens normais.",
-              "based_on": "c80bbe18ce012dbc1b9225d4a9f2b5c36f4e25a47c549d001c3eb163b7c55486",
+              "based_on": "1987ed4be8a8d211a6a54b8a3339fa91fba67a07d31c3c3357325e8f66b77874",
               "status": "ai-draft"
             },
             "pt_BR": {
               "text": "As mortes não contam para ninguém: só caem os itens normais.",
-              "based_on": "c80bbe18ce012dbc1b9225d4a9f2b5c36f4e25a47c549d001c3eb163b7c55486",
+              "based_on": "1987ed4be8a8d211a6a54b8a3339fa91fba67a07d31c3c3357325e8f66b77874",
               "status": "ai-draft"
             },
             "de_DE": {
               "text": "Was dabei stirbt, zählt für niemanden: nur normale Beute.",
-              "based_on": "c80bbe18ce012dbc1b9225d4a9f2b5c36f4e25a47c549d001c3eb163b7c55486",
+              "based_on": "1987ed4be8a8d211a6a54b8a3339fa91fba67a07d31c3c3357325e8f66b77874",
               "status": "ai-draft"
             },
             "fr_FR": {
               "text": "Les victimes ne comptent pour personne : butin ordinaire seulement.",
-              "based_on": "c80bbe18ce012dbc1b9225d4a9f2b5c36f4e25a47c549d001c3eb163b7c55486",
+              "based_on": "1987ed4be8a8d211a6a54b8a3339fa91fba67a07d31c3c3357325e8f66b77874",
               "status": "ai-draft"
             }
           }
@@ -14090,7 +14148,7 @@
           }
         },
         "tel_starstone.manual.redstone_out.p2": {
-          "source": "Its block is strongly powered, so it can drive pistons, doors and redstone lamps.",
+          "source": "The block it is on is strongly powered and drives pistons, doors and redstone lamps next to that block.",
           "context": {
             "meaning": "Note on manual sheet 3.5 (Redstone out); its heading is \"Its block\".",
             "location": "starstone_rp: Field Manual sheet 3.5 notes",
@@ -14106,43 +14164,43 @@
           "placeholders": [],
           "translations": {
             "cs_CZ": {
-              "text": "Jeho blok je silně napájený, takže ovládne písty, dveře i ruditové lampy.",
-              "based_on": "a943f8ca52a93a9f333ba45d8d77317043db4f777a899b1e2ead6c25a38c7aff",
+              "text": "Blok, na kterém drží, je silně napájený a ovládá písty, dveře a ruditové lampy, které se ho dotýkají.",
+              "based_on": "61822959b63a810cee62bf20ba6dfe463cbe652ed3b233e09b4d6228e0428d79",
               "status": "ai-draft"
             },
             "pl_PL": {
-              "text": "Jego blok jest silnie zasilany, więc może uruchamiać tłoki, drzwi i lampy z czerwienitu.",
-              "based_on": "a943f8ca52a93a9f333ba45d8d77317043db4f777a899b1e2ead6c25a38c7aff",
+              "text": "Blok, na którym się znajduje, jest silnie zasilany i uruchamia sąsiednie tłoki, drzwi i lampy z czerwienitu.",
+              "based_on": "61822959b63a810cee62bf20ba6dfe463cbe652ed3b233e09b4d6228e0428d79",
               "status": "ai-draft"
             },
             "es_ES": {
-              "text": "Su bloque queda activado con fuerza, así que puede mover pistones, puertas y lámparas de redstone.",
-              "based_on": "a943f8ca52a93a9f333ba45d8d77317043db4f777a899b1e2ead6c25a38c7aff",
+              "text": "El bloque en el que está queda activado con fuerza y acciona los pistones, las puertas y las lámparas de redstone que lo tocan.",
+              "based_on": "61822959b63a810cee62bf20ba6dfe463cbe652ed3b233e09b4d6228e0428d79",
               "status": "ai-draft"
             },
             "es_MX": {
-              "text": "Su bloque queda activado con fuerza, así que puede mover pistones, puertas y lámparas de redstone.",
-              "based_on": "a943f8ca52a93a9f333ba45d8d77317043db4f777a899b1e2ead6c25a38c7aff",
+              "text": "El bloque en el que está queda activado con fuerza y acciona los pistones, las puertas y las lámparas de redstone que lo tocan.",
+              "based_on": "61822959b63a810cee62bf20ba6dfe463cbe652ed3b233e09b4d6228e0428d79",
               "status": "ai-draft"
             },
             "pt_PT": {
-              "text": "O seu bloco fica fortemente ativado, por isso pode acionar pistões, portas e candeeiros de redstone.",
-              "based_on": "a943f8ca52a93a9f333ba45d8d77317043db4f777a899b1e2ead6c25a38c7aff",
+              "text": "O bloco onde está fica fortemente ativado e aciona os pistões, portas e candeeiros de redstone que lhe tocam.",
+              "based_on": "61822959b63a810cee62bf20ba6dfe463cbe652ed3b233e09b4d6228e0428d79",
               "status": "ai-draft"
             },
             "pt_BR": {
-              "text": "O bloco dela fica fortemente energizado, então pode acionar pistões, portas e lâmpadas de redstone.",
-              "based_on": "a943f8ca52a93a9f333ba45d8d77317043db4f777a899b1e2ead6c25a38c7aff",
+              "text": "O bloco onde ela está fica fortemente energizado e aciona os pistões, portas e lâmpadas de redstone ao lado dele.",
+              "based_on": "61822959b63a810cee62bf20ba6dfe463cbe652ed3b233e09b4d6228e0428d79",
               "status": "ai-draft"
             },
             "de_DE": {
-              "text": "Sein Block wird stark versorgt und kann so Kolben, Türen und Redstone-Lampen antreiben.",
-              "based_on": "a943f8ca52a93a9f333ba45d8d77317043db4f777a899b1e2ead6c25a38c7aff",
+              "text": "Der Trägerblock wird stark versorgt und treibt Kolben, Türen und Redstone-Lampen neben sich an.",
+              "based_on": "61822959b63a810cee62bf20ba6dfe463cbe652ed3b233e09b4d6228e0428d79",
               "status": "ai-draft"
             },
             "fr_FR": {
-              "text": "Son bloc est fortement alimenté : il peut actionner pistons, portes et lampes à redstone.",
-              "based_on": "a943f8ca52a93a9f333ba45d8d77317043db4f777a899b1e2ead6c25a38c7aff",
+              "text": "Le bloc support est fortement alimenté et actionne les pistons, portes et lampes à redstone qui le touchent.",
+              "based_on": "61822959b63a810cee62bf20ba6dfe463cbe652ed3b233e09b4d6228e0428d79",
               "status": "ai-draft"
             }
           }
@@ -16538,7 +16596,7 @@
           }
         },
         "tel_starstone.manual.trap_timing.p2_3": {
-          "source": "3 quick, every %s s.",
+          "source": "3 quick, every %s s (default).",
           "context": {
             "meaning": "Note on manual sheet 4.5 (Traps: timing); its heading is \"White lights\". Line 3 of 3: the trap setting with 3 white light(s); %s = seconds between strikes.",
             "location": "starstone_rp: Field Manual sheet 4.5 notes",
@@ -16560,43 +16618,43 @@
           ],
           "translations": {
             "cs_CZ": {
-              "text": "3 rychle, jednou za %s s.",
-              "based_on": "b4dc5d93f88f8d0baff431b0d520d9fb2980af8324baec881181fae2767d25ed",
+              "text": "3 rychle, jednou za %s s (výchozí).",
+              "based_on": "d8673d9c87d151284711f010b03dd40b530a15bae159dffdbc5f17c019d99be1",
               "status": "ai-draft"
             },
             "pl_PL": {
-              "text": "3 szybko, co %s s.",
-              "based_on": "b4dc5d93f88f8d0baff431b0d520d9fb2980af8324baec881181fae2767d25ed",
+              "text": "3 szybko, co %s s (domyślnie).",
+              "based_on": "d8673d9c87d151284711f010b03dd40b530a15bae159dffdbc5f17c019d99be1",
               "status": "ai-draft"
             },
             "es_ES": {
-              "text": "3 rápido, cada %s s.",
-              "based_on": "b4dc5d93f88f8d0baff431b0d520d9fb2980af8324baec881181fae2767d25ed",
+              "text": "3 rápido, cada %s s (predeterminado).",
+              "based_on": "d8673d9c87d151284711f010b03dd40b530a15bae159dffdbc5f17c019d99be1",
               "status": "ai-draft"
             },
             "es_MX": {
-              "text": "3 rápido, cada %s s.",
-              "based_on": "b4dc5d93f88f8d0baff431b0d520d9fb2980af8324baec881181fae2767d25ed",
+              "text": "3 rápido, cada %s s (predeterminado).",
+              "based_on": "d8673d9c87d151284711f010b03dd40b530a15bae159dffdbc5f17c019d99be1",
               "status": "ai-draft"
             },
             "pt_PT": {
-              "text": "3 rápido, a cada %s s.",
-              "based_on": "b4dc5d93f88f8d0baff431b0d520d9fb2980af8324baec881181fae2767d25ed",
+              "text": "3 rápido, a cada %s s (predefinido).",
+              "based_on": "d8673d9c87d151284711f010b03dd40b530a15bae159dffdbc5f17c019d99be1",
               "status": "ai-draft"
             },
             "pt_BR": {
-              "text": "3 rápido, a cada %s s.",
-              "based_on": "b4dc5d93f88f8d0baff431b0d520d9fb2980af8324baec881181fae2767d25ed",
+              "text": "3 rápido, a cada %s s (padrão).",
+              "based_on": "d8673d9c87d151284711f010b03dd40b530a15bae159dffdbc5f17c019d99be1",
               "status": "ai-draft"
             },
             "de_DE": {
-              "text": "3 schnell, alle %s s.",
-              "based_on": "b4dc5d93f88f8d0baff431b0d520d9fb2980af8324baec881181fae2767d25ed",
+              "text": "3 schnell, alle %s s (Standard).",
+              "based_on": "d8673d9c87d151284711f010b03dd40b530a15bae159dffdbc5f17c019d99be1",
               "status": "ai-draft"
             },
             "fr_FR": {
-              "text": "3 rapide, toutes les %s s.",
-              "based_on": "b4dc5d93f88f8d0baff431b0d520d9fb2980af8324baec881181fae2767d25ed",
+              "text": "3 rapide, toutes les %s s (par défaut).",
+              "based_on": "d8673d9c87d151284711f010b03dd40b530a15bae159dffdbc5f17c019d99be1",
               "status": "ai-draft"
             }
           }
@@ -17066,7 +17124,7 @@
           }
         },
         "tel_starstone.manual.trap_power.p3": {
-          "source": "Traps aimed at one space hit as one stronger blow. They hit you too.",
+          "source": "Multiple traps aimed at one space hit as one stronger blow. They can hit you too.",
           "context": {
             "meaning": "Note on manual sheet 4.6 (Traps: power); its heading is \"Together\".",
             "location": "starstone_rp: Field Manual sheet 4.6 notes",
@@ -17082,43 +17140,43 @@
           "placeholders": [],
           "translations": {
             "cs_CZ": {
-              "text": "Pasti mířící na jedno místo udeří jako jedna silnější rána. Zasáhnou i vás.",
-              "based_on": "f4a1913921738d9a704bf49b177d3e13e4bee3b7f5e89b93a654e449c6249e46",
+              "text": "Více pastí mířících na jedno místo udeří jako jedna silnější rána. Mohou zasáhnout i vás.",
+              "based_on": "a1554c3853b558b9f1b1b74518ee6da5f483edeabf79f938ce6025ebec66b4e9",
               "status": "ai-draft"
             },
             "pl_PL": {
-              "text": "Pułapki wycelowane w jedno miejsce zadają jeden silniejszy cios. Trafiają też ciebie.",
-              "based_on": "f4a1913921738d9a704bf49b177d3e13e4bee3b7f5e89b93a654e449c6249e46",
+              "text": "Kilka pułapek wycelowanych w jedno miejsce zadaje jeden silniejszy cios. Mogą trafić też ciebie.",
+              "based_on": "a1554c3853b558b9f1b1b74518ee6da5f483edeabf79f938ce6025ebec66b4e9",
               "status": "ai-draft"
             },
             "es_ES": {
-              "text": "Las trampas que apuntan al mismo espacio golpean como un solo golpe más fuerte. A ti también te golpean.",
-              "based_on": "f4a1913921738d9a704bf49b177d3e13e4bee3b7f5e89b93a654e449c6249e46",
+              "text": "Varias trampas que apuntan al mismo espacio dan un solo golpe más fuerte. También pueden darte a ti.",
+              "based_on": "a1554c3853b558b9f1b1b74518ee6da5f483edeabf79f938ce6025ebec66b4e9",
               "status": "ai-draft"
             },
             "es_MX": {
-              "text": "Las trampas que apuntan al mismo espacio golpean como un solo golpe más fuerte. A ti también te golpean.",
-              "based_on": "f4a1913921738d9a704bf49b177d3e13e4bee3b7f5e89b93a654e449c6249e46",
+              "text": "Varias trampas que apuntan al mismo espacio dan un solo golpe más fuerte. También pueden darte a ti.",
+              "based_on": "a1554c3853b558b9f1b1b74518ee6da5f483edeabf79f938ce6025ebec66b4e9",
               "status": "ai-draft"
             },
             "pt_PT": {
-              "text": "Armadilhas apontadas ao mesmo espaço dão um só golpe mais forte. Também te atingem.",
-              "based_on": "f4a1913921738d9a704bf49b177d3e13e4bee3b7f5e89b93a654e449c6249e46",
+              "text": "Várias armadilhas apontadas ao mesmo espaço dão um só golpe mais forte. Também te podem atingir.",
+              "based_on": "a1554c3853b558b9f1b1b74518ee6da5f483edeabf79f938ce6025ebec66b4e9",
               "status": "ai-draft"
             },
             "pt_BR": {
-              "text": "Armadilhas apontadas para o mesmo espaço dão um só golpe mais forte. Elas também atingem você.",
-              "based_on": "f4a1913921738d9a704bf49b177d3e13e4bee3b7f5e89b93a654e449c6249e46",
+              "text": "Várias armadilhas apontadas para o mesmo espaço dão um só golpe mais forte. Elas também podem atingir você.",
+              "based_on": "a1554c3853b558b9f1b1b74518ee6da5f483edeabf79f938ce6025ebec66b4e9",
               "status": "ai-draft"
             },
             "de_DE": {
-              "text": "Fallen, die auf denselben Raum zielen, treffen als ein stärkerer Schlag. Sie treffen auch dich.",
-              "based_on": "f4a1913921738d9a704bf49b177d3e13e4bee3b7f5e89b93a654e449c6249e46",
+              "text": "Mehrere Fallen, die auf denselben Raum zielen, treffen als ein stärkerer Schlag. Sie können auch dich treffen.",
+              "based_on": "a1554c3853b558b9f1b1b74518ee6da5f483edeabf79f938ce6025ebec66b4e9",
               "status": "ai-draft"
             },
             "fr_FR": {
-              "text": "Des pièges visant le même espace frappent d'un seul coup plus fort. Ils vous touchent aussi.",
-              "based_on": "f4a1913921738d9a704bf49b177d3e13e4bee3b7f5e89b93a654e449c6249e46",
+              "text": "Plusieurs pièges visant le même espace frappent d'un seul coup plus fort. Ils peuvent vous toucher aussi.",
+              "based_on": "a1554c3853b558b9f1b1b74518ee6da5f483edeabf79f938ce6025ebec66b4e9",
               "status": "ai-draft"
             }
           }
@@ -18132,7 +18190,7 @@
           }
         },
         "tel_starstone.manual.neon_letters.p3": {
-          "source": "Use a dye on a letter; Starstone Dust turns it blue again.",
+          "source": "Use a dye on a placed letter; Starstone Dust turns it blue again.",
           "context": {
             "meaning": "Note on manual sheet 4.9 (Neon Letters); its heading is \"Colour\".",
             "location": "starstone_rp: Field Manual sheet 4.9 notes",
@@ -18148,43 +18206,43 @@
           "placeholders": [],
           "translations": {
             "cs_CZ": {
-              "text": "Písmeno obarvíte barvivem; starstonový prášek ho zase zbarví modře.",
-              "based_on": "9d2d7509303229c5db713790f36dac97f1f3f332cd86c703b7be93332d44defb",
+              "text": "Položené písmeno obarvíte barvivem; starstonový prášek ho zase zbarví modře.",
+              "based_on": "b0f404b149faaad161675e558fa1b4de257cc585e530b099e3cf4e61acf8ce7d",
               "status": "ai-draft"
             },
             "pl_PL": {
-              "text": "Użyj barwnika na literze; pył Starstone znów zabarwia ją na niebiesko.",
-              "based_on": "9d2d7509303229c5db713790f36dac97f1f3f332cd86c703b7be93332d44defb",
+              "text": "Użyj barwnika na postawionej literze; pył Starstone znów zabarwia ją na niebiesko.",
+              "based_on": "b0f404b149faaad161675e558fa1b4de257cc585e530b099e3cf4e61acf8ce7d",
               "status": "ai-draft"
             },
             "es_ES": {
-              "text": "Usa un tinte en una letra; el polvo de Starstone la vuelve azul otra vez.",
-              "based_on": "9d2d7509303229c5db713790f36dac97f1f3f332cd86c703b7be93332d44defb",
+              "text": "Usa un tinte en una letra colocada; el polvo de Starstone la vuelve azul otra vez.",
+              "based_on": "b0f404b149faaad161675e558fa1b4de257cc585e530b099e3cf4e61acf8ce7d",
               "status": "ai-draft"
             },
             "es_MX": {
-              "text": "Usa un tinte en una letra; el polvo de Starstone la vuelve azul otra vez.",
-              "based_on": "9d2d7509303229c5db713790f36dac97f1f3f332cd86c703b7be93332d44defb",
+              "text": "Usa un tinte en una letra colocada; el polvo de Starstone la vuelve azul otra vez.",
+              "based_on": "b0f404b149faaad161675e558fa1b4de257cc585e530b099e3cf4e61acf8ce7d",
               "status": "ai-draft"
             },
             "pt_PT": {
-              "text": "Usa uma tinta numa letra; o Pó de Starstone volta a pô-la azul.",
-              "based_on": "9d2d7509303229c5db713790f36dac97f1f3f332cd86c703b7be93332d44defb",
+              "text": "Usa uma tinta numa letra colocada; o Pó de Starstone volta a pô-la azul.",
+              "based_on": "b0f404b149faaad161675e558fa1b4de257cc585e530b099e3cf4e61acf8ce7d",
               "status": "ai-draft"
             },
             "pt_BR": {
-              "text": "Use um corante em uma letra; o Pó de Starstone a deixa azul de novo.",
-              "based_on": "9d2d7509303229c5db713790f36dac97f1f3f332cd86c703b7be93332d44defb",
+              "text": "Use um corante em uma letra colocada; o Pó de Starstone a deixa azul de novo.",
+              "based_on": "b0f404b149faaad161675e558fa1b4de257cc585e530b099e3cf4e61acf8ce7d",
               "status": "ai-draft"
             },
             "de_DE": {
-              "text": "Benutze einen Farbstoff an einem Buchstaben; Starstone-Staub macht ihn wieder blau.",
-              "based_on": "9d2d7509303229c5db713790f36dac97f1f3f332cd86c703b7be93332d44defb",
+              "text": "Benutze einen Farbstoff an einem gesetzten Buchstaben; Starstone-Staub macht ihn wieder blau.",
+              "based_on": "b0f404b149faaad161675e558fa1b4de257cc585e530b099e3cf4e61acf8ce7d",
               "status": "ai-draft"
             },
             "fr_FR": {
-              "text": "Utilisez une teinture sur une lettre ; la Poudre de Starstone la rend de nouveau bleue.",
-              "based_on": "9d2d7509303229c5db713790f36dac97f1f3f332cd86c703b7be93332d44defb",
+              "text": "Utilisez une teinture sur une lettre posée ; la Poudre de Starstone la rend de nouveau bleue.",
+              "based_on": "b0f404b149faaad161675e558fa1b4de257cc585e530b099e3cf4e61acf8ce7d",
               "status": "ai-draft"
             }
           }

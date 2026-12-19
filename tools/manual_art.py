@@ -39,7 +39,7 @@ FACE_S = (20, 46, 72, 255)
 FACE_E = (15, 36, 58, 255)
 OFF = (70, 96, 116, 255)
 CABLE = (150, 236, 255, 255)      # every cable line, one colour; hubs WHITE
-LEAD = (120, 160, 190, 255)       # callout leaders: dotted, never mistaken for wiring
+LEAD = (178, 188, 200, 255)       # callout leaders: thin and grey, never mistaken for wiring
 HILITE = (60, 150, 190, 110)      # soft marker behind a part the sheet is about
 CLEAR = (0, 0, 0, 0)
 
@@ -136,10 +136,9 @@ def pline(d, a, b, col, w=1):
 
 
 def leader(d, a, b, col=LEAD):
-    """Dotted callout leader."""
-    for i, q in enumerate(pixels(a, b)):
-        if i % 2 == 0:
-            d.point(q, fill=col)
+    """Solid 1-px callout leader. Run it to the callout's centre and draw the callout after it, so they touch."""
+    for q in pixels(a, b):
+        d.point(q, fill=col)
 
 
 def cross(d, x, y, r=3, col=RED):
@@ -382,10 +381,8 @@ def pic_ore(kit, v):
         d.line((gx0 - 3, Y(wy), gx0, Y(wy)), fill=DIM)
         kit.text(img, gx0 - 5 - kit.text_w(t), Y(wy) - 3, t, DIM)
     kit.text(img, gx0 - 5 - kit.text_w("Y"), y0px - 2, "Y", DIM)
-    callout(kit, img, d, gx1 + 12, (main[1] + Y(v["ore_deep_y"])) // 2, "1")
-    leader(d, (gx1 + 6, (main[1] + Y(v["ore_deep_y"])) // 2), (gx1 - 1, (main[1] + Y(v["ore_deep_y"])) // 2))
-    callout(kit, img, d, gx1 + 12, (deep[1] + deep[3]) // 2, "2")
-    leader(d, (gx1 + 6, (deep[1] + deep[3]) // 2), (gx1 - 1, (deep[1] + deep[3]) // 2))
+    note(kit, ImageDrawProxy(img, d), (gx1, (main[1] + Y(v["ore_deep_y"])) // 2), (12, 0), "1")
+    note(kit, ImageDrawProxy(img, d), (gx1, (deep[1] + deep[3]) // 2), (12, 0), "2")
     return img
 
 
@@ -478,15 +475,13 @@ def floor_cables(s, cells, y=0):
 
 
 def note(kit, s, point, offset, label, col=CYAN):
-    """A numbered callout at point + offset with a dotted leader to the point (drawn last, over everything).
+    """A numbered callout at point + offset with a leader to the point (drawn last, over everything).
     point may be a list: the callout sits at the first point + offset and sends one leader to each point (a part
     that covers several faces)."""
     points = point if isinstance(point, list) else [point]
     cx, cy = points[0][0] + offset[0], points[0][1] + offset[1]
     for px, py in points:
-        dx, dy = cx - px, cy - py
-        n = max(abs(dx), abs(dy))
-        leader(s.d, (px, py), (cx - dx * 7 / n, cy - dy * 7 / n))
+        leader(s.d, (px, py), (cx, cy))
     callout(kit, s.img, s.d, cx, cy, label, col)
 
 
@@ -499,8 +494,8 @@ def pic_cables(kit, v):
     s.draw_cubes()
     # a crossing, a straight run and a corner; neighbours always join
     floor_cables(s, {(1, 0), (0, 1), (1, 1), (2, 1), (1, 2), (3, 1), (3, 2)})
-    note(kit, s, s.p(1.5, 1, 1.5), (-22, -18), "1")
-    note(kit, s, s.p(3.5, 0.5, 3), (16, 14), "2")
+    note(kit, s, s.p(1.5, 1, 1.5), (-20, -20), "1")
+    note(kit, s, s.p(3.5, 0.5, 3), (16, 16), "2")
     return scene_png(s)
 
 
@@ -525,7 +520,7 @@ def pic_corners(kit, v):
     s.cable((3, 0, 0), "up", ["west"])
     s.cable((2, 0, 0), "south", ["up"])
     note(kit, s, [s.p(1.5, 1, .5), s.p(1, 1.5, .5)], (30, -34), "1")   # both faces it covers
-    note(kit, s, s.p(1, 3, .5), (18, -10), "2")
+    note(kit, s, s.p(1, 3, .5), (18, -9), "2")
     note(kit, s, s.p(2.5, 1, 1), (-22, 22), "2")
     return scene_png(s)
 
@@ -549,7 +544,7 @@ def pic_crossings(kit, v):
     g.d.rectangle((bx - 1, by + 7, bx + 16, by + 8), fill=CABLE)
     g.d.rectangle((bx + 7, by - 1, bx + 8, by + 4), fill=OFF)
     g.d.rectangle((bx + 7, by + 11, bx + 8, by + 16), fill=OFF)
-    note(kit, ImageDrawProxy(img, g.d), (bx + 15, by), (14, -16), "1")
+    note(kit, ImageDrawProxy(img, g.d), (bx + 15, by), (15, -15), "1")
     return img
 
 
@@ -604,7 +599,7 @@ def pic_conduit(kit, v):
     dark = s.p(*s.face_centre((2, 1, 0), "south"))
     cross(s.d, dark[0], dark[1], 4, YEL)
     note(kit, s, s.p(3, 1.85, .5), (22, -22), "1")
-    note(kit, s, dark, (-8, 30), "2")
+    note(kit, s, dark, (0, 30), "2")
     return scene_png(s)
 
 
@@ -624,8 +619,8 @@ def pic_elbow(kit, v):
             s.d.point(q, fill=CYAN)
     s.ring((3, 0, 0), "up", CYAN, r=0.26)
     lamp = s.plate((3, 0, 0), "up", LIT, inset=0.22, line=WHITE)
-    note(kit, s, s.p(.5, .5, 1), (-12, 20), "1")
-    note(kit, s, s.p(3.5, .5, 1), (-4, 22), "1")
+    note(kit, s, s.p(.5, .5, 1), (-10, 20), "1")
+    note(kit, s, s.p(3.5, .5, 1), (0, 22), "1")
     img = Image.new("RGBA", (PIC_W, PIC_H), CLEAR)
     centred(img, s.img, (0, 2, PIC_W, 98))
     d = ImageDraw.Draw(img)
@@ -651,6 +646,21 @@ class ImageDrawProxy:
         self.img, self.d = img, d
 
 
+def flow_symbol(d, x, y, kind):
+    """Where power goes in (from the left) and out of a component (the box)."""
+    if kind == "none":
+        cross(d, x, y, 3)
+        return
+    d.rectangle((x - 2, y - 2, x + 2, y + 2), fill=CYAN_D, outline=CYAN)
+    arrow(d, x - 7, y, x - 3, y, col=WHITE, head=2)                         # in
+    out = {"both": [(1, 0), (0, 1), (0, -1)], "ends": [(1, 0)], "in": []}[kind]
+    for dx, dy in out:
+        arrow(d, x + 3 * dx, y + 3 * dy, x + 7 * dx, y + 7 * dy, col=WHITE, head=2)
+    if kind == "ends":                                                      # closed sides
+        d.line((x - 3, y - 4, x + 3, y - 4), fill=CYAN)
+        d.line((x - 3, y + 4, x + 3, y + 4), fill=CYAN)
+
+
 def pic_carries(kit, v):
     img = Image.new("RGBA", (PIC_W, PIC_H), CLEAR)
     d = ImageDraw.Draw(img)
@@ -661,22 +671,10 @@ def pic_carries(kit, v):
             ("4", ["block"], "none")]
     y = 8
     for label, keys, kind in rows:
-        callout(kit, img, d, 8, y + 4, label)
+        callout(kit, img, d, 9, y + 4, label)
         for i, k in enumerate(keys):
             slot(kit, img, d, 20 + i * 18, y, ic[k])
-        sx, cy = 2, y + 15            # the symbol under the number
-        if kind == "both":
-            arrow(d, sx + 6, cy, sx, cy, head=2)
-            arrow(d, sx + 6, cy, sx + 12, cy, head=2)
-        elif kind == "ends":
-            d.line((sx + 2, cy, sx + 10, cy), fill=CYAN)
-            d.ellipse((sx, cy - 2, sx + 4, cy + 2), fill=NOTE, outline=CYAN)
-            d.ellipse((sx + 9, cy - 2, sx + 13, cy + 2), fill=NOTE, outline=CYAN)
-        elif kind == "in":
-            arrow(d, sx, cy, sx + 11, cy, head=2)
-            d.line((sx + 12, cy - 3, sx + 12, cy + 3), fill=CYAN)
-        else:
-            cross(d, sx + 6, cy, 3)
+        flow_symbol(d, 9, y + 18, kind)
         y += 34
     return img
 
@@ -751,10 +749,8 @@ def pic_generator(kit, v):
     s.cable((2, 0, 0), "south", ["west", "east"])
     s.plate((3, 0, 0), "south", (200, 250, 255, 255), inset=0.2, line=WHITE)
     edge = s.p(1.5, 1, 1)
-    leader(s.d, lamp, (lamp[0] + 18, lamp[1] - 16))
-    callout(kit, s.img, s.d, lamp[0] + 22, lamp[1] - 20, "1")
-    leader(s.d, edge, (edge[0] - 18, edge[1] + 14))
-    callout(kit, s.img, s.d, edge[0] - 22, edge[1] + 18, "2")
+    note(kit, s, lamp, (20, -20), "1")
+    note(kit, s, edge, (-20, 20), "2")
     return scene_png(s)
 
 
@@ -815,8 +811,7 @@ def pic_redstone_in(kit, v):
     s.cable((1, 0, 0), "south", ["up", "east"])
     s.cable((2, 0, 0), "south", ["west", "east"])
     s.plate((3, 0, 0), "south", (200, 250, 255, 255), inset=0.2, line=WHITE)
-    leader(s.d, inp, (inp[0] - 20, inp[1] + 4))
-    callout(kit, s.img, s.d, inp[0] - 25, inp[1] + 4, "1")
+    note(kit, s, inp, (-25, 0), "1")
     return scene_png(s)
 
 
@@ -873,8 +868,8 @@ def pic_redstone_out(kit, v):
     out = s.plate((2, 1, 0), "up", (60, 30, 40, 255), inset=0.18, line=RED)
     s.dot(out, RED, r=2)
     pline(s.d, out, s.p(2.5, 2, 1), CABLE, 2)
-    note(kit, s, out, (-8, -24), "1")
-    note(kit, s, s.p(2.2, 1.3, 1), (-10, 30), "2")
+    note(kit, s, out, (-12, -24), "1")
+    note(kit, s, s.p(2.2, 1.3, 1), (-15, 30), "2")
     return scene_png(s)
 
 
@@ -914,8 +909,7 @@ def pic_lamp(kit, v):
     l1 = s.plate((1, 0, 0), "south", lit, inset=0.2, line=WHITE)
     l2 = s.plate((1, 0, 0), "up", lit, inset=0.2, line=WHITE)
     edge = s.p(1.5, 1, 1)
-    leader(s.d, edge, (edge[0] + 26, edge[1] + 8))
-    callout(kit, s.img, s.d, edge[0] + 30, edge[1] + 8, "1")
+    note(kit, s, edge, (32, 16), "1")
     return scene_png(s)
 
 
@@ -953,7 +947,7 @@ def pic_force_field(kit, v):
     note(kit, ImageDrawProxy(img, d), (14, y0 + c + c // 2), (0, -20), "1")
     figure(d, x0 + 3 * c + 14, y0 + 2 * c)
     cross(d, x0 + 3 * c + 5, y0 + c, 3, YEL)
-    note(kit, ImageDrawProxy(img, d), (x0 + 3 * c + 5, y0 + c - 4), (16, -12), "2")
+    note(kit, ImageDrawProxy(img, d), (x0 + 3 * c + 5, y0 + c - 4), (14, -14), "2")
     # off: an open frame, the player walks through
     y1 = 88
     field_wall(d, x0, y1, 3, 2, c, False)
@@ -999,8 +993,6 @@ def pic_pedestal_settings(kit, v):
               "w": (bx + 3, by + bs // 2)}
     for k, (lx, ly) in lights.items():
         d.rectangle((lx - 2, ly - 1, lx + 1, ly), fill=MAG if k == "n" else (40, 44, 52, 255))
-    callout(kit, img, d, bx - 14, by + 6, "1")
-    leader(d, (bx - 9, by + 6), (lights["n"][0] - 3, lights["n"][1]))
     # 2: the same light in magenta (flickers) or yellow (steady)
     d.rectangle((bx + bs + 10, by + 14, bx + bs + 15, by + 17), fill=MAG)
     d.rectangle((bx + bs + 10, by + 26, bx + bs + 15, by + 29), fill=YEL)
@@ -1012,6 +1004,11 @@ def pic_pedestal_settings(kit, v):
         pts = [(cx0 + t, cy0 - round(14 * math.sin(t / 16 + phase))) for t in range(0, PIC_W - 18)]
         d.line(pts, fill=col, width=1)
     arrow(d, cx0, 128, PIC_W - 8, 128, col=DIM)
+    # 1: the side light and what it sets, the place in the bob: one leader to the light, one down to both curves
+    nx, ny = bx - 14, lights["n"][1]
+    leader(d, (lights["n"][0] - 3, ny), (nx, ny))
+    leader(d, (nx, cy0 - round(14 * math.sin((nx - cx0) / 16))), (nx, ny))
+    callout(kit, img, d, nx, ny, "1")
     return img
 
 
@@ -1059,7 +1056,7 @@ def pic_trap_power(kit, v):
     # working face west (hidden); round socket on the back (east face), a cable on the floor runs up to it
     sock = s.ring((1, 1, 0), "east", CYAN, r=0.3, width=2)
     s.cable((2, 0, 0), "up", ["west"])
-    note(kit, s, sock, (22, -20), "1")
+    note(kit, s, sock, (20, -20), "1")
     img = Image.new("RGBA", (PIC_W, PIC_H), CLEAR)
     centred(img, s.img, (0, 0, PIC_W, 84))
     d = ImageDraw.Draw(img)
