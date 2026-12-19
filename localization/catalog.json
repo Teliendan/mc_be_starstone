@@ -8621,7 +8621,7 @@
           }
         },
         "tel_starstone.manual.ore.p1": {
-          "source": "Underground in the Overworld, from Y %s down to Y %s.",
+          "source": "Underground in the Overworld, from Y %s down to Y %s, only in newly generated terrain.",
           "context": {
             "meaning": "Note on manual sheet 1.1 (Starstone Ore); its heading is \"Main layer\".",
             "location": "starstone_rp: Field Manual sheet 1.1 notes",
@@ -8648,43 +8648,43 @@
           ],
           "translations": {
             "cs_CZ": {
-              "text": "Pod zemí v běžném světě, od Y %s dolů po Y %s.",
-              "based_on": "360de6342cd4f08e07f50be1ca1e7644af5e3463f7781d02299b52a04eb1f53a",
+              "text": "Pod zemí v běžném světě, od Y %s dolů po Y %s, jen v nově vygenerovaném terénu.",
+              "based_on": "a5636f82f01c2e4eb71a36cb6963092c9ed84efd66a97fb6d20ca88c910501e6",
               "status": "ai-draft"
             },
             "pl_PL": {
-              "text": "Pod ziemią w Nadziemiu, od Y %s w dół do Y %s.",
-              "based_on": "360de6342cd4f08e07f50be1ca1e7644af5e3463f7781d02299b52a04eb1f53a",
+              "text": "Pod ziemią w Nadziemiu, od Y %s w dół do Y %s, tylko w nowo wygenerowanym terenie.",
+              "based_on": "a5636f82f01c2e4eb71a36cb6963092c9ed84efd66a97fb6d20ca88c910501e6",
               "status": "ai-draft"
             },
             "es_ES": {
-              "text": "Bajo tierra en el Mundo superior, de Y %s a Y %s.",
-              "based_on": "360de6342cd4f08e07f50be1ca1e7644af5e3463f7781d02299b52a04eb1f53a",
+              "text": "Bajo tierra en el Mundo superior, de Y %s a Y %s, solo en terreno recién generado.",
+              "based_on": "a5636f82f01c2e4eb71a36cb6963092c9ed84efd66a97fb6d20ca88c910501e6",
               "status": "ai-draft"
             },
             "es_MX": {
-              "text": "Bajo tierra en el Mundo principal, de Y %s a Y %s.",
-              "based_on": "360de6342cd4f08e07f50be1ca1e7644af5e3463f7781d02299b52a04eb1f53a",
+              "text": "Bajo tierra en el Mundo principal, de Y %s a Y %s, solo en terreno recién generado.",
+              "based_on": "a5636f82f01c2e4eb71a36cb6963092c9ed84efd66a97fb6d20ca88c910501e6",
               "status": "ai-draft"
             },
             "pt_PT": {
-              "text": "No subsolo da Superfície, do Y %s ao Y %s.",
-              "based_on": "360de6342cd4f08e07f50be1ca1e7644af5e3463f7781d02299b52a04eb1f53a",
+              "text": "No subsolo da Superfície, do Y %s ao Y %s, só em terreno recém-gerado.",
+              "based_on": "a5636f82f01c2e4eb71a36cb6963092c9ed84efd66a97fb6d20ca88c910501e6",
               "status": "ai-draft"
             },
             "pt_BR": {
-              "text": "No subsolo do Mundo Superior, do Y %s ao Y %s.",
-              "based_on": "360de6342cd4f08e07f50be1ca1e7644af5e3463f7781d02299b52a04eb1f53a",
+              "text": "No subsolo do Mundo Superior, do Y %s ao Y %s, só em terreno recém-gerado.",
+              "based_on": "a5636f82f01c2e4eb71a36cb6963092c9ed84efd66a97fb6d20ca88c910501e6",
               "status": "ai-draft"
             },
             "de_DE": {
-              "text": "Unter der Erde in der Oberwelt, von Y %s bis hinunter auf Y %s.",
-              "based_on": "360de6342cd4f08e07f50be1ca1e7644af5e3463f7781d02299b52a04eb1f53a",
+              "text": "Unter der Erde in der Oberwelt, von Y %s bis hinunter auf Y %s, nur in neu erzeugtem Gelände.",
+              "based_on": "a5636f82f01c2e4eb71a36cb6963092c9ed84efd66a97fb6d20ca88c910501e6",
               "status": "ai-draft"
             },
             "fr_FR": {
-              "text": "Sous terre, à la Surface, de Y %s jusqu'à Y %s.",
-              "based_on": "360de6342cd4f08e07f50be1ca1e7644af5e3463f7781d02299b52a04eb1f53a",
+              "text": "Sous terre, à la Surface, de Y %s jusqu'à Y %s, uniquement dans le terrain nouvellement généré.",
+              "based_on": "a5636f82f01c2e4eb71a36cb6963092c9ed84efd66a97fb6d20ca88c910501e6",
               "status": "ai-draft"
             }
           }
@@ -8748,7 +8748,7 @@
           }
         },
         "tel_starstone.manual.ore.p2": {
-          "source": "More ore below Y %s. Only newly generated terrain has ore.",
+          "source": "More ore below Y %s.",
           "context": {
             "meaning": "Note on manual sheet 1.1 (Starstone Ore); its heading is \"Deep layer\".",
             "location": "starstone_rp: Field Manual sheet 1.1 notes",
@@ -8770,43 +8770,43 @@
           ],
           "translations": {
             "cs_CZ": {
-              "text": "Pod Y %s je rudy víc. Ruda je jen v nově vygenerovaném terénu.",
-              "based_on": "b268b1cedb3bdb19a375cd06d729c197dc278f9ac74a5c01c5acdcb41ce959a1",
+              "text": "Pod Y %s je rudy víc.",
+              "based_on": "b5221f1e43ef7fca08aae3d745b45e40b4fd919245818f9c25603cf90e878d65",
               "status": "ai-draft"
             },
             "pl_PL": {
-              "text": "Poniżej Y %s rudy jest więcej. Ruda występuje tylko w nowo wygenerowanym terenie.",
-              "based_on": "b268b1cedb3bdb19a375cd06d729c197dc278f9ac74a5c01c5acdcb41ce959a1",
+              "text": "Poniżej Y %s rudy jest więcej.",
+              "based_on": "b5221f1e43ef7fca08aae3d745b45e40b4fd919245818f9c25603cf90e878d65",
               "status": "ai-draft"
             },
             "es_ES": {
-              "text": "Más mineral por debajo de Y %s. Solo aparece en terreno recién generado.",
-              "based_on": "b268b1cedb3bdb19a375cd06d729c197dc278f9ac74a5c01c5acdcb41ce959a1",
+              "text": "Más mineral por debajo de Y %s.",
+              "based_on": "b5221f1e43ef7fca08aae3d745b45e40b4fd919245818f9c25603cf90e878d65",
               "status": "ai-draft"
             },
             "es_MX": {
-              "text": "Más mineral por debajo de Y %s. Solo aparece en terreno recién generado.",
-              "based_on": "b268b1cedb3bdb19a375cd06d729c197dc278f9ac74a5c01c5acdcb41ce959a1",
+              "text": "Más mineral por debajo de Y %s.",
+              "based_on": "b5221f1e43ef7fca08aae3d745b45e40b4fd919245818f9c25603cf90e878d65",
               "status": "ai-draft"
             },
             "pt_PT": {
-              "text": "Há mais minério abaixo do Y %s. Só aparece em terreno recém-gerado.",
-              "based_on": "b268b1cedb3bdb19a375cd06d729c197dc278f9ac74a5c01c5acdcb41ce959a1",
+              "text": "Há mais minério abaixo do Y %s.",
+              "based_on": "b5221f1e43ef7fca08aae3d745b45e40b4fd919245818f9c25603cf90e878d65",
               "status": "ai-draft"
             },
             "pt_BR": {
-              "text": "Há mais minério abaixo do Y %s. Só aparece em terreno recém-gerado.",
-              "based_on": "b268b1cedb3bdb19a375cd06d729c197dc278f9ac74a5c01c5acdcb41ce959a1",
+              "text": "Há mais minério abaixo do Y %s.",
+              "based_on": "b5221f1e43ef7fca08aae3d745b45e40b4fd919245818f9c25603cf90e878d65",
               "status": "ai-draft"
             },
             "de_DE": {
-              "text": "Unter Y %s gibt es mehr Erz. Erz entsteht nur in neu erzeugtem Gelände.",
-              "based_on": "b268b1cedb3bdb19a375cd06d729c197dc278f9ac74a5c01c5acdcb41ce959a1",
+              "text": "Unter Y %s gibt es mehr Erz.",
+              "based_on": "b5221f1e43ef7fca08aae3d745b45e40b4fd919245818f9c25603cf90e878d65",
               "status": "ai-draft"
             },
             "fr_FR": {
-              "text": "Plus de minerai sous Y %s. Seul le terrain nouvellement généré contient du minerai.",
-              "based_on": "b268b1cedb3bdb19a375cd06d729c197dc278f9ac74a5c01c5acdcb41ce959a1",
+              "text": "Plus de minerai sous Y %s.",
+              "based_on": "b5221f1e43ef7fca08aae3d745b45e40b4fd919245818f9c25603cf90e878d65",
               "status": "ai-draft"
             }
           }
@@ -10378,7 +10378,7 @@
           }
         },
         "tel_starstone.manual.corners.p1": {
-          "source": "Place a Starstone Inner Corner in the space where a floor meets a wall, or two walls meet.",
+          "source": "Place a Starstone Inner Corner on either face of an inside corner: it covers both faces and turns the line through the edge.",
           "context": {
             "meaning": "Note on manual sheet 2.2 (Corners and edges); its heading is \"Inner corner\".",
             "location": "starstone_rp: Field Manual sheet 2.2 notes",
@@ -10394,43 +10394,43 @@
           "placeholders": [],
           "translations": {
             "cs_CZ": {
-              "text": "Starstonový vnitřní roh položte do prostoru, kde se stýká podlaha se stěnou nebo dvě stěny.",
-              "based_on": "f4fe8944a3e8c365d9b125ac6699ccfa2523b52468f40e4921871236b6eb61a9",
+              "text": "Starstonový vnitřní roh položte na kteroukoli ze dvou ploch vnitřního rohu: pokryje obě a převede vedení přes hranu.",
+              "based_on": "7e7edda157118ac63fd4c1fcf379ee715fd0f0b770cea281f1a5dcdf9dedf4c3",
               "status": "ai-draft"
             },
             "pl_PL": {
-              "text": "Narożnik wewnętrzny Starstone postaw w miejscu, gdzie podłoga styka się ze ścianą albo dwie ściany ze sobą.",
-              "based_on": "f4fe8944a3e8c365d9b125ac6699ccfa2523b52468f40e4921871236b6eb61a9",
+              "text": "Narożnik wewnętrzny Starstone postaw na dowolnej z dwóch ścian wewnętrznego narożnika: pokryje obie i przeprowadzi linię przez krawędź.",
+              "based_on": "7e7edda157118ac63fd4c1fcf379ee715fd0f0b770cea281f1a5dcdf9dedf4c3",
               "status": "ai-draft"
             },
             "es_ES": {
-              "text": "Coloca una esquina interior de Starstone en el hueco donde el suelo se junta con una pared o donde se juntan dos paredes.",
-              "based_on": "f4fe8944a3e8c365d9b125ac6699ccfa2523b52468f40e4921871236b6eb61a9",
+              "text": "Coloca una esquina interior de Starstone en cualquiera de las dos caras de un rincón: cubre ambas y lleva la línea por la arista.",
+              "based_on": "7e7edda157118ac63fd4c1fcf379ee715fd0f0b770cea281f1a5dcdf9dedf4c3",
               "status": "ai-draft"
             },
             "es_MX": {
-              "text": "Coloca una esquina interior de Starstone en el hueco donde el suelo se junta con una pared o donde se juntan dos paredes.",
-              "based_on": "f4fe8944a3e8c365d9b125ac6699ccfa2523b52468f40e4921871236b6eb61a9",
+              "text": "Coloca una esquina interior de Starstone en cualquiera de las dos caras de un rincón: cubre ambas y lleva la línea por la arista.",
+              "based_on": "7e7edda157118ac63fd4c1fcf379ee715fd0f0b770cea281f1a5dcdf9dedf4c3",
               "status": "ai-draft"
             },
             "pt_PT": {
-              "text": "Põe um Canto Interior de Starstone no espaço onde o chão encontra uma parede, ou onde duas paredes se encontram.",
-              "based_on": "f4fe8944a3e8c365d9b125ac6699ccfa2523b52468f40e4921871236b6eb61a9",
+              "text": "Põe um Canto Interior de Starstone em qualquer das duas faces de um canto interior: cobre as duas e leva a linha pela aresta.",
+              "based_on": "7e7edda157118ac63fd4c1fcf379ee715fd0f0b770cea281f1a5dcdf9dedf4c3",
               "status": "ai-draft"
             },
             "pt_BR": {
-              "text": "Coloque um Canto Interno de Starstone no espaço onde o chão encontra uma parede ou onde duas paredes se encontram.",
-              "based_on": "f4fe8944a3e8c365d9b125ac6699ccfa2523b52468f40e4921871236b6eb61a9",
+              "text": "Coloque um Canto Interno de Starstone em qualquer uma das duas faces de um canto interno: ele cobre as duas e leva a linha pela borda.",
+              "based_on": "7e7edda157118ac63fd4c1fcf379ee715fd0f0b770cea281f1a5dcdf9dedf4c3",
               "status": "ai-draft"
             },
             "de_DE": {
-              "text": "Setze eine Starstone-Innenecke in den Raum, wo Boden und Wand oder zwei Wände aufeinandertreffen.",
-              "based_on": "f4fe8944a3e8c365d9b125ac6699ccfa2523b52468f40e4921871236b6eb61a9",
+              "text": "Setze eine Starstone-Innenecke auf eine der beiden Flächen einer Innenecke: Sie bedeckt beide und führt den Strang um die Kante.",
+              "based_on": "7e7edda157118ac63fd4c1fcf379ee715fd0f0b770cea281f1a5dcdf9dedf4c3",
               "status": "ai-draft"
             },
             "fr_FR": {
-              "text": "Posez un Angle intérieur de Starstone dans l'espace où un sol rencontre un mur, ou deux murs se rencontrent.",
-              "based_on": "f4fe8944a3e8c365d9b125ac6699ccfa2523b52468f40e4921871236b6eb61a9",
+              "text": "Posez un Angle intérieur de Starstone sur l'une des deux faces d'un angle rentrant : il couvre les deux et fait passer la ligne par l'arête.",
+              "based_on": "7e7edda157118ac63fd4c1fcf379ee715fd0f0b770cea281f1a5dcdf9dedf4c3",
               "status": "ai-draft"
             }
           }
@@ -14902,7 +14902,7 @@
           }
         },
         "tel_starstone.manual.lamp.p1": {
-          "source": "A thin light panel for any face of a block: light level %s while powered.",
+          "source": "A thin panel for any face of a block that gives bright light while powered.",
           "context": {
             "meaning": "Note on manual sheet 4.1 (Lamp).",
             "location": "starstone_rp: Field Manual sheet 4.1 notes",
@@ -14915,52 +14915,46 @@
               "tools/manual_spec.py"
             ]
           },
-          "placeholders": [
-            {
-              "name": "lamp_light",
-              "type": "string",
-              "meaning": "light level number (0-15)"
-            }
-          ],
+          "placeholders": [],
           "translations": {
             "cs_CZ": {
-              "text": "Tenký světelný panel na kteroukoli plochu bloku. Napájená svítí na úrovni světla %s.",
-              "based_on": "fc83cde7c62bd46aedb8825714cae9ae54b7ae9c95b25ba346d87de734ea9477",
+              "text": "Tenký panel na kteroukoli plochu bloku. Napájená jasně svítí.",
+              "based_on": "900eb172921d8ced7c51d2cdb115ef46a06018ed8ab5e99b174eb25373bb9efa",
               "status": "ai-draft"
             },
             "pl_PL": {
-              "text": "Cienki panel świetlny na dowolną stronę bloku. Zasilona daje poziom światła %s.",
-              "based_on": "fc83cde7c62bd46aedb8825714cae9ae54b7ae9c95b25ba346d87de734ea9477",
+              "text": "Cienki panel na dowolną stronę bloku. Zasilona jasno świeci.",
+              "based_on": "900eb172921d8ced7c51d2cdb115ef46a06018ed8ab5e99b174eb25373bb9efa",
               "status": "ai-draft"
             },
             "es_ES": {
-              "text": "Un panel de luz fino para cualquier cara de un bloque: nivel de luz %s mientras tiene energía.",
-              "based_on": "fc83cde7c62bd46aedb8825714cae9ae54b7ae9c95b25ba346d87de734ea9477",
+              "text": "Un panel fino para cualquier cara de un bloque que da una luz intensa mientras tiene energía.",
+              "based_on": "900eb172921d8ced7c51d2cdb115ef46a06018ed8ab5e99b174eb25373bb9efa",
               "status": "ai-draft"
             },
             "es_MX": {
-              "text": "Un panel de luz fino para cualquier cara de un bloque: nivel de luz %s mientras tiene energía.",
-              "based_on": "fc83cde7c62bd46aedb8825714cae9ae54b7ae9c95b25ba346d87de734ea9477",
+              "text": "Un panel fino para cualquier cara de un bloque que da una luz intensa mientras tiene energía.",
+              "based_on": "900eb172921d8ced7c51d2cdb115ef46a06018ed8ab5e99b174eb25373bb9efa",
               "status": "ai-draft"
             },
             "pt_PT": {
-              "text": "Um painel de luz fino para qualquer face de um bloco: nível de luz %s enquanto tem energia.",
-              "based_on": "fc83cde7c62bd46aedb8825714cae9ae54b7ae9c95b25ba346d87de734ea9477",
+              "text": "Um painel fino para qualquer face de um bloco que dá uma luz forte enquanto tem energia.",
+              "based_on": "900eb172921d8ced7c51d2cdb115ef46a06018ed8ab5e99b174eb25373bb9efa",
               "status": "ai-draft"
             },
             "pt_BR": {
-              "text": "Um painel de luz fino para qualquer face de um bloco: nível de luz %s enquanto energizado.",
-              "based_on": "fc83cde7c62bd46aedb8825714cae9ae54b7ae9c95b25ba346d87de734ea9477",
+              "text": "Um painel fino para qualquer face de um bloco que dá uma luz forte enquanto energizado.",
+              "based_on": "900eb172921d8ced7c51d2cdb115ef46a06018ed8ab5e99b174eb25373bb9efa",
               "status": "ai-draft"
             },
             "de_DE": {
-              "text": "Ein dünnes Leuchtpaneel für jede Blockseite: Lichtstufe %s, solange es Strom hat.",
-              "based_on": "fc83cde7c62bd46aedb8825714cae9ae54b7ae9c95b25ba346d87de734ea9477",
+              "text": "Ein dünnes Paneel für jede Blockseite, das hell leuchtet, solange es Strom hat.",
+              "based_on": "900eb172921d8ced7c51d2cdb115ef46a06018ed8ab5e99b174eb25373bb9efa",
               "status": "ai-draft"
             },
             "fr_FR": {
-              "text": "Un fin panneau lumineux pour n'importe quelle face d'un bloc : niveau de lumière %s quand il est alimenté.",
-              "based_on": "fc83cde7c62bd46aedb8825714cae9ae54b7ae9c95b25ba346d87de734ea9477",
+              "text": "Un fin panneau pour n'importe quelle face d'un bloc, qui éclaire fortement quand il est alimenté.",
+              "based_on": "900eb172921d8ced7c51d2cdb115ef46a06018ed8ab5e99b174eb25373bb9efa",
               "status": "ai-draft"
             }
           }
@@ -15314,7 +15308,7 @@
           }
         },
         "tel_starstone.manual.force_field.p2": {
-          "source": "Solid, light level %s: stops players, mobs, arrows, items and water. Anyone inside is pushed out unharmed.",
+          "source": "Solid and faintly glowing: stops players, mobs, arrows, items and water. Anyone inside is pushed out unharmed.",
           "context": {
             "meaning": "Note on manual sheet 4.2 (Force Field); its heading is \"Powered\".",
             "location": "starstone_rp: Field Manual sheet 4.2 notes",
@@ -15327,52 +15321,46 @@
               "tools/manual_spec.py"
             ]
           },
-          "placeholders": [
-            {
-              "name": "force_field_light",
-              "type": "string",
-              "meaning": "light level number (0-15)"
-            }
-          ],
+          "placeholders": [],
           "translations": {
             "cs_CZ": {
-              "text": "Pevné, úroveň světla %s: zastaví hráče, stvoření, šípy, předměty i vodu. Kdo je uvnitř, toho bez úhony vytlačí ven.",
-              "based_on": "199913ba646d58601acf076a8939864fdd3f29893923fa79f74812c47ec170b5",
+              "text": "Pevné a slabě svítí: zastaví hráče, stvoření, šípy, předměty i vodu. Kdo je uvnitř, toho bez úhony vytlačí ven.",
+              "based_on": "c906e28b872846e7b24128e78230a719390061dbd42efd871c5d4b0c1edc3cb5",
               "status": "ai-draft"
             },
             "pl_PL": {
-              "text": "Twarde, poziom światła %s: zatrzymuje graczy, moby, strzały, przedmioty i wodę. Wszystko, co jest w środku, zostaje bez szkody wypchnięte.",
-              "based_on": "199913ba646d58601acf076a8939864fdd3f29893923fa79f74812c47ec170b5",
+              "text": "Twarde i słabo świeci: zatrzymuje graczy, moby, strzały, przedmioty i wodę. Wszystko, co jest w środku, zostaje bez szkody wypchnięte.",
+              "based_on": "c906e28b872846e7b24128e78230a719390061dbd42efd871c5d4b0c1edc3cb5",
               "status": "ai-draft"
             },
             "es_ES": {
-              "text": "Sólido, nivel de luz %s: detiene a jugadores, criaturas, flechas, objetos y agua. Quien quede dentro sale empujado sin daño.",
-              "based_on": "199913ba646d58601acf076a8939864fdd3f29893923fa79f74812c47ec170b5",
+              "text": "Sólido y con un brillo tenue: detiene a jugadores, criaturas, flechas, objetos y agua. Quien quede dentro sale empujado sin daño.",
+              "based_on": "c906e28b872846e7b24128e78230a719390061dbd42efd871c5d4b0c1edc3cb5",
               "status": "ai-draft"
             },
             "es_MX": {
-              "text": "Sólido, nivel de luz %s: detiene a jugadores, criaturas, flechas, objetos y agua. Quien quede dentro sale empujado sin daño.",
-              "based_on": "199913ba646d58601acf076a8939864fdd3f29893923fa79f74812c47ec170b5",
+              "text": "Sólido y con un brillo tenue: detiene a jugadores, criaturas, flechas, objetos y agua. Quien quede dentro sale empujado sin daño.",
+              "based_on": "c906e28b872846e7b24128e78230a719390061dbd42efd871c5d4b0c1edc3cb5",
               "status": "ai-draft"
             },
             "pt_PT": {
-              "text": "Sólido, nível de luz %s: trava jogadores, criaturas, flechas, itens e água. Empurra para fora, sem dano, quem estiver lá dentro.",
-              "based_on": "199913ba646d58601acf076a8939864fdd3f29893923fa79f74812c47ec170b5",
+              "text": "Sólido e com um brilho fraco: trava jogadores, criaturas, flechas, itens e água. Empurra para fora, sem dano, quem estiver lá dentro.",
+              "based_on": "c906e28b872846e7b24128e78230a719390061dbd42efd871c5d4b0c1edc3cb5",
               "status": "ai-draft"
             },
             "pt_BR": {
-              "text": "Sólido, nível de luz %s: bloqueia jogadores, criaturas, flechas, itens e água. Empurra para fora, sem dano, quem estiver dentro.",
-              "based_on": "199913ba646d58601acf076a8939864fdd3f29893923fa79f74812c47ec170b5",
+              "text": "Sólido e com um brilho fraco: bloqueia jogadores, criaturas, flechas, itens e água. Empurra para fora, sem dano, quem estiver dentro.",
+              "based_on": "c906e28b872846e7b24128e78230a719390061dbd42efd871c5d4b0c1edc3cb5",
               "status": "ai-draft"
             },
             "de_DE": {
-              "text": "Fest, Lichtstufe %s: hält Spieler, Kreaturen, Pfeile, Gegenstände und Wasser auf. Wer drinsteckt, wird unverletzt hinausgeschoben.",
-              "based_on": "199913ba646d58601acf076a8939864fdd3f29893923fa79f74812c47ec170b5",
+              "text": "Fest und schwach leuchtend: hält Spieler, Kreaturen, Pfeile, Gegenstände und Wasser auf. Wer drinsteckt, wird unverletzt hinausgeschoben.",
+              "based_on": "c906e28b872846e7b24128e78230a719390061dbd42efd871c5d4b0c1edc3cb5",
               "status": "ai-draft"
             },
             "fr_FR": {
-              "text": "Solide, niveau de lumière %s : arrête joueurs, créatures, flèches, objets et eau. Ce qui se trouve dedans est repoussé sans dégâts.",
-              "based_on": "199913ba646d58601acf076a8939864fdd3f29893923fa79f74812c47ec170b5",
+              "text": "Solide et faiblement lumineux : arrête joueurs, créatures, flèches, objets et eau. Ce qui se trouve dedans est repoussé sans dégâts.",
+              "based_on": "c906e28b872846e7b24128e78230a719390061dbd42efd871c5d4b0c1edc3cb5",
               "status": "ai-draft"
             }
           }
@@ -15668,7 +15656,7 @@
           }
         },
         "tel_starstone.manual.pedestal.p1": {
-          "source": "Shows a floating picture of an item while powered, with light level %s. It stands on top of a block; power it like a lamp.",
+          "source": "Shows a floating picture of an item while powered and glows faintly. It stands on top of a block; power it like a lamp.",
           "context": {
             "meaning": "Note on manual sheet 4.3 (Hologram Pedestal).",
             "location": "starstone_rp: Field Manual sheet 4.3 notes",
@@ -15681,52 +15669,46 @@
               "tools/manual_spec.py"
             ]
           },
-          "placeholders": [
-            {
-              "name": "pedestal_light",
-              "type": "string",
-              "meaning": "light level number (0-15)"
-            }
-          ],
+          "placeholders": [],
           "translations": {
             "cs_CZ": {
-              "text": "Napájený ukazuje vznášející se obraz předmětu a svítí na úrovni světla %s. Stojí na horní ploše bloku; napájí se jako lampa.",
-              "based_on": "1283be548d1e3eb587858eb988dddc3e4adb7b59832a82841fddfeafaf43c435",
+              "text": "Napájený ukazuje vznášející se obraz předmětu a slabě svítí. Stojí na horní ploše bloku; napájí se jako lampa.",
+              "based_on": "699ec2352783018449d0d6b905c811a739bea42c7663478a9b8f925704b77c58",
               "status": "ai-draft"
             },
             "pl_PL": {
-              "text": "Zasilony pokazuje unoszący się obraz przedmiotu i daje poziom światła %s. Stoi na wierzchu bloku; zasilasz go jak lampę.",
-              "based_on": "1283be548d1e3eb587858eb988dddc3e4adb7b59832a82841fddfeafaf43c435",
+              "text": "Zasilony pokazuje unoszący się obraz przedmiotu i słabo świeci. Stoi na wierzchu bloku; zasilasz go jak lampę.",
+              "based_on": "699ec2352783018449d0d6b905c811a739bea42c7663478a9b8f925704b77c58",
               "status": "ai-draft"
             },
             "es_ES": {
-              "text": "Con energía, muestra la imagen flotante de un objeto, con nivel de luz %s. Va encima de un bloque; dale energía como a una lámpara.",
-              "based_on": "1283be548d1e3eb587858eb988dddc3e4adb7b59832a82841fddfeafaf43c435",
+              "text": "Con energía, muestra la imagen flotante de un objeto y brilla tenuemente. Va encima de un bloque; dale energía como a una lámpara.",
+              "based_on": "699ec2352783018449d0d6b905c811a739bea42c7663478a9b8f925704b77c58",
               "status": "ai-draft"
             },
             "es_MX": {
-              "text": "Con energía, muestra la imagen flotante de un objeto, con nivel de luz %s. Va encima de un bloque; dale energía como a una lámpara.",
-              "based_on": "1283be548d1e3eb587858eb988dddc3e4adb7b59832a82841fddfeafaf43c435",
+              "text": "Con energía, muestra la imagen flotante de un objeto y brilla tenuemente. Va encima de un bloque; dale energía como a una lámpara.",
+              "based_on": "699ec2352783018449d0d6b905c811a739bea42c7663478a9b8f925704b77c58",
               "status": "ai-draft"
             },
             "pt_PT": {
-              "text": "Mostra a imagem flutuante de um item enquanto tem energia, com nível de luz %s. Fica em cima de um bloco; alimenta-o como a um candeeiro.",
-              "based_on": "1283be548d1e3eb587858eb988dddc3e4adb7b59832a82841fddfeafaf43c435",
+              "text": "Mostra a imagem flutuante de um item enquanto tem energia e brilha fracamente. Fica em cima de um bloco; alimenta-o como a um candeeiro.",
+              "based_on": "699ec2352783018449d0d6b905c811a739bea42c7663478a9b8f925704b77c58",
               "status": "ai-draft"
             },
             "pt_BR": {
-              "text": "Mostra a imagem flutuante de um item enquanto energizado, com nível de luz %s. Fica em cima de um bloco; energize-o como uma lâmpada.",
-              "based_on": "1283be548d1e3eb587858eb988dddc3e4adb7b59832a82841fddfeafaf43c435",
+              "text": "Mostra a imagem flutuante de um item enquanto energizado e brilha fracamente. Fica em cima de um bloco; energize-o como uma lâmpada.",
+              "based_on": "699ec2352783018449d0d6b905c811a739bea42c7663478a9b8f925704b77c58",
               "status": "ai-draft"
             },
             "de_DE": {
-              "text": "Zeigt mit Strom ein schwebendes Bild eines Gegenstands, mit Lichtstufe %s. Er steht auf einem Block; versorge ihn wie eine Lampe.",
-              "based_on": "1283be548d1e3eb587858eb988dddc3e4adb7b59832a82841fddfeafaf43c435",
+              "text": "Zeigt mit Strom ein schwebendes Bild eines Gegenstands und leuchtet schwach. Er steht auf einem Block; versorge ihn wie eine Lampe.",
+              "based_on": "699ec2352783018449d0d6b905c811a739bea42c7663478a9b8f925704b77c58",
               "status": "ai-draft"
             },
             "fr_FR": {
-              "text": "Affiche l'image flottante d'un objet quand il est alimenté, avec un niveau de lumière %s. Il se pose sur un bloc ; alimentez-le comme une lampe.",
-              "based_on": "1283be548d1e3eb587858eb988dddc3e4adb7b59832a82841fddfeafaf43c435",
+              "text": "Affiche l'image flottante d'un objet quand il est alimenté et luit faiblement. Il se pose sur un bloc ; alimentez-le comme une lampe.",
+              "based_on": "699ec2352783018449d0d6b905c811a739bea42c7663478a9b8f925704b77c58",
               "status": "ai-draft"
             }
           }
@@ -18377,64 +18359,6 @@
             "fr_FR": {
               "text": "Utilisez une teinture sur une lettre ; la Poudre de Starstone la rend de nouveau bleue.",
               "based_on": "b8267c3eeccf50a5160cfc2fca0ad742f3bb09b01ad5d4ca4166774d7fb35a4f",
-              "status": "ai-draft"
-            }
-          }
-        },
-        "tel_starstone.manual.neon_letters.missing": {
-          "source": "Neon Letters come in the optional Starstone Neon Letters pack: turn it on for the world.",
-          "context": {
-            "meaning": "First note on the Neon Letters sheet, shown only when the optional letters pack is off.",
-            "location": "starstone_rp: Field Manual sheet 4.9 notes",
-            "trigger": "Player opens the Starstone Field Manual item and turns to this sheet.",
-            "tone": "Technical manual: plain, short, instructive.",
-            "grammar": "Heading: a short noun phrase, no final punctuation. Notes: full short sentences.",
-            "constraints": "Preserve namespace IDs, commands, numbers and placeholder order. Use the official Minecraft names for vanilla items, blocks and mechanics and the catalog's Starstone names. Short sentences; the notes panel is narrow (about 22 characters per line) and scrolls. No assumed player gender; address the player informally as vanilla does.",
-            "source_paths": [
-              "starstone_bp/scripts/manual.js",
-              "tools/manual_spec.py"
-            ]
-          },
-          "placeholders": [],
-          "translations": {
-            "cs_CZ": {
-              "text": "Neonová písmena jsou ve volitelném balíčku Starstone — Neonová písmena: zapněte ho pro tento svět.",
-              "based_on": "f8b76a0b12b369aabd20fae188c144310921a190a9ae6174e63b7017cdc86f63",
-              "status": "ai-draft"
-            },
-            "pl_PL": {
-              "text": "Neonowe litery są w opcjonalnej paczce Starstone — Neonowe litery: włącz ją dla tego świata.",
-              "based_on": "f8b76a0b12b369aabd20fae188c144310921a190a9ae6174e63b7017cdc86f63",
-              "status": "ai-draft"
-            },
-            "es_ES": {
-              "text": "Las letras de neón vienen en el pack opcional Starstone — Letras de neón: actívalo en el mundo.",
-              "based_on": "f8b76a0b12b369aabd20fae188c144310921a190a9ae6174e63b7017cdc86f63",
-              "status": "ai-draft"
-            },
-            "es_MX": {
-              "text": "Las letras de neón vienen en el pack opcional Starstone — Letras de neón: actívalo en el mundo.",
-              "based_on": "f8b76a0b12b369aabd20fae188c144310921a190a9ae6174e63b7017cdc86f63",
-              "status": "ai-draft"
-            },
-            "pt_PT": {
-              "text": "As Letras de néon vêm no pack opcional Starstone — Letras de néon: ativa-o no mundo.",
-              "based_on": "f8b76a0b12b369aabd20fae188c144310921a190a9ae6174e63b7017cdc86f63",
-              "status": "ai-draft"
-            },
-            "pt_BR": {
-              "text": "As Letras de neon vêm no pacote opcional Starstone — Letras de neon: ative-o no mundo.",
-              "based_on": "f8b76a0b12b369aabd20fae188c144310921a190a9ae6174e63b7017cdc86f63",
-              "status": "ai-draft"
-            },
-            "de_DE": {
-              "text": "Neonbuchstaben gibt es im optionalen Paket „Starstone — Neonbuchstaben“: Aktiviere es für die Welt.",
-              "based_on": "f8b76a0b12b369aabd20fae188c144310921a190a9ae6174e63b7017cdc86f63",
-              "status": "ai-draft"
-            },
-            "fr_FR": {
-              "text": "Les Lettres néon viennent du pack optionnel « Starstone — Lettres néon » : activez-le pour le monde.",
-              "based_on": "f8b76a0b12b369aabd20fae188c144310921a190a9ae6174e63b7017cdc86f63",
               "status": "ai-draft"
             }
           }

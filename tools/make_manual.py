@@ -26,8 +26,9 @@ import manual_spec as spec  # noqa: E402
 
 TEX = "textures/tel/starstone/manual/"
 FAMILY = "§t§n§d"   # shared by all our mods' styled forms: one identical "hide the vanilla form" binding
-MARKER = "§s§s§m"   # this layout
-SLOT_ENTRIES = 6    # per page: header, notes, counter, picture, rail mark, close (order shared with manual.js)
+MARKER = "§s§s§m"   # this layout; then one code per variant (optional packs present), then a reset
+VARIANT_CODE = ["§0", "§1", "§2", "§3"]
+SLOT_ENTRIES = 6    # per page: header, notes, counter, picture, rail mark (+ home mark), close (shared with manual.js)
 TABS = len(spec.CHAPTERS)
 SCREEN = (36, 12)   # sheet origin inside the 312 x 212 casing
 NOTES_X = 118       # notes panel left edge in the sheet (picture area 3..116)
@@ -71,6 +72,18 @@ def read_values(mod=MOD):
     }
 
 
+# The notes name light in words, not levels (exact numbers are on the wiki). The word each text uses, checked against
+# the pack so a changed level cannot leave a wrong word behind.
+LIGHT_BANDS = {"bright": range(12, 16), "moderate": range(8, 12), "faint": range(1, 8)}
+LIGHT_WORDS = {"lamp_light": "bright", "force_field_light": "faint", "pedestal_light": "faint"}
+
+
+def check_light_words(values):
+    for key, word in LIGHT_WORDS.items():
+        assert values[key] in LIGHT_BANDS[word], \
+            "{} is now {}: the notes call it {}; reword them (docs/MANUAL.md)".format(key, values[key], word)
+
+
 # ------------------------------------------------------------------ chrome art
 
 def _bevel(d, box, light, dark):
@@ -103,7 +116,7 @@ def chrome(kit):
     kit.text(c, 300 - kit.text_w("STARSTONE"), 4, "STARSTONE", art.DIM)
     out["casing"] = c
 
-    # sheet: dark grid, border with zone ticks, header strip, notes panel
+    # sheet: dark grid, border, header strip, notes panel
     s = Image.new("RGBA", (264, 166), art.SHEET)
     d = ImageDraw.Draw(s)
     for gx in range(0, 264, 8):
@@ -111,8 +124,6 @@ def chrome(kit):
     for gy in range(0, 166, 8):
         d.line((0, gy, 264, gy), fill=art.GRID_MAJ if gy % 32 == 0 else art.GRID_MIN)
     d.rectangle((0, 0, 263, 165), outline=art.BORDER)
-    for zx in range(33, NOTES_X, 33):   # zone ticks along the drawing area only
-        d.line((zx, 163, zx, 165), fill=art.BORDER)
     d.rectangle((0, 0, 263, 16), fill=art.NOTE, outline=art.BORDER)
     d.rectangle((NOTES_X, 19, 261, 162), fill=art.NOTE, outline=art.CYAN_D)
     out["sheet"] = s
@@ -228,43 +239,60 @@ NAV_VISUALS = {"unchecked": "sst_manual_nav_off", "checked": "sst_manual_nav_off
                "unchecked_hover": "sst_manual_nav_hover", "checked_hover": "sst_manual_nav_hover",
                "unchecked_locked": "sst_manual_nav_off", "checked_locked": "sst_manual_nav_off",
                "unchecked_locked_hover": "sst_manual_nav_off", "checked_locked_hover": "sst_manual_nav_off"}
+TAB_VISUALS = {k: v.replace("nav", "tab") for k, v in NAV_VISUALS.items()}
 HOME_VISUALS = {k: "sst_manual_empty" for k in NAV_VISUALS}
 
 
-def toggle(view_name, index, visuals, size, offset, extra=None, default=False):
-    """UI-only radio toggle of the page group: selecting it shows page `index`."""
+def toggle(group, view_name, index, visuals, size, offset, extra=None, default=None):
+    """UI-only radio toggle of a variant's page group: selecting it shows page `index`. The home toggle has its own
+    index (one past the last page), so selecting it never checks a page toggle."""
     states = {"$" + k + "_control": "server_form." + v for k, v in visuals.items()}
     return {"type": "panel", "size": size, "anchor_from": "top_left", "anchor_to": "top_left", "offset": offset,
             "layer": 5, "controls": [{view_name + "@common.toggle": {
-                "size": ["100%", "100%"], "$toggle_name": "sst_manual_page", "$radio_toggle_group": True,
-                "$toggle_group_forced_index": index, "$toggle_group_default_selected": 0,
-                "$toggle_default_state": default, **states, **(extra or {})}}]}
+                "size": ["100%", "100%"], "$toggle_name": group, "$radio_toggle_group": True,
+                "$toggle_group_forced_index": index, "$toggle_group_default_selected": default[0],
+                "$toggle_default_state": index == default[0], **states, **(extra or {})}}]}
 
 
-def page_sources(i, n):
-    """Every toggle that shows page i: the previous page's Next, the next page's Back, and for page 0 the home toggle
-    that is selected when the form opens (the game tracks the selection per toggle, not per index)."""
-    names = ["sst_manual_next_{}".format((i - 1) % n), "sst_manual_back_{}".format((i + 1) % n)]
-    if i == 0:
-        names.append("sst_manual_home")
-    return names
+def variants():
+    """One layout per combination of optional packs (spec.OPTIONAL_PACKS): (mask, its sheets in reading order).
+    The script picks the variant from the packs it finds, so a missing pack's sheets are not in the book at all."""
+    packs = list(spec.OPTIONAL_PACKS)
+    out = []
+    for mask in range(1 << len(packs)):
+        have = {p for b, p in enumerate(packs) if mask >> b & 1}
+        out.append((mask, [s for s in spec.SHEETS if s.get("requires") in (None, *have)]))
+    return out
 
 
-def visible_when_selected(i, n):
-    names = page_sources(i, n)
-    binds = [{"binding_type": "view", "source_control_name": name, "source_property_name": "#toggle_state",
-              "target_property_name": "#sst_s{}".format(j)} for j, name in enumerate(names)]
-    binds.append({"binding_type": "view",
-                  "source_property_name": "({})".format(" or ".join("#sst_s{}".format(j) for j in range(len(names)))),
-                  "target_property_name": "#visible"})
-    return binds
+def chapter_first(sheets):
+    first = {}
+    for n, sheet in enumerate(sheets):
+        first.setdefault(sheet["chapter"], n)
+    return [first[c] for c in range(1, TABS + 1)]
 
 
-def page(i, n):
-    base = TABS + i * SLOT_ENTRIES
+def page(v, i, sheets):
+    """Page i of variant v. It is a direct child of the variant's collection stack (height 0, so all pages overlap)
+    and reads its rail entry's text: the script writes HOME_MARK there on the sheet the reader left open."""
+    n = len(sheets)
+    base = i * SLOT_ENTRIES
     sx, sy = SCREEN
+    name = "sst_manual_{}_".format(v)
+    sources = [name + "next_{}".format((i - 1) % n), name + "back_{}".format((i + 1) % n)]
+    sources += [name + "tab_{}".format(k) for k, f in enumerate(chapter_first(sheets)) if f == i]
+    binds = [{"binding_name": "#form_button_text", "binding_name_override": "#sst_mark", **COLL}]
+    binds += [{"binding_type": "view", "source_control_name": src, "source_property_name": "#toggle_state",
+               "target_property_name": "#sst_s{}".format(j)} for j, src in enumerate(sources)]
+    binds.append({"binding_type": "view", "source_control_name": name + "home", "source_property_name": "#toggle_state",
+                  "target_property_name": "#sst_home"})
+    cond = " or ".join("#sst_s{}".format(j) for j in range(len(sources)))
+    binds.append({"binding_type": "view", "target_property_name": "#visible",
+                  "source_property_name": "({} or (#sst_home and (not (#sst_mark = ''))))".format(cond)})
+    group = "sst_manual_page_{}".format(v)
+    home = (n,)
     return {"page_{}".format(i): {
-        "type": "panel", "size": ["100%", "100%"], "layer": 3, "bindings": visible_when_selected(i, n),
+        "type": "panel", "size": [312, 0], "collection_index": base + 4, "bindings": binds,
         "controls": [
             holder("header", [240, 10], [sx + 5, sy + 4], [{"label": {
                 "type": "label", "collection_index": base, "size": ["100%", 10], "color": TEXT, "shadow": True,
@@ -281,18 +309,38 @@ def page(i, n):
                 "type": "image", "collection_index": base + 4, "size": [26, 4 * 26], "bindings": image_bindings()}}],
                 layer=6),
             holder("close_holder", [12, 12], [sx + 250, sy + 2], [close_button(base + 5)]),
-            {"back": toggle("sst_manual_back_{}".format(i), (i - 1) % n, NAV_VISUALS, [84, 20], [36, 185],
-                            {"$nav_text": "tel_starstone.manual.nav.back"})},
-            {"next": toggle("sst_manual_next_{}".format(i), (i + 1) % n, NAV_VISUALS, [84, 20], [216, 185],
-                            {"$nav_text": "tel_starstone.manual.nav.next", "$default_focus_precedence": 1})},
+            {"back": toggle(group, name + "back_{}".format(i), (i - 1) % n, NAV_VISUALS, [84, 20], [36, 185],
+                            {"$nav_text": "tel_starstone.manual.nav.back"}, home)},
+            {"next": toggle(group, name + "next_{}".format(i), (i + 1) % n, NAV_VISUALS, [84, 20], [216, 185],
+                            {"$nav_text": "tel_starstone.manual.nav.next", "$default_focus_precedence": 1}, home)},
         ]}}
 
 
-def build_ui(n):
+def variant_panel(v, sheets):
+    n = len(sheets)
+    group, name, home = "sst_manual_page_{}".format(v), "sst_manual_{}_".format(v), (n,)
     tabs = []
-    for k, chapter in enumerate(spec.CHAPTERS):
-        tabs.append(form_button("tab_{}".format(k), k, [22, 22], ("tab", "tab_hover"), icon=chapter["icon"]))
+    for k, (chapter, first) in enumerate(zip(spec.CHAPTERS, chapter_first(sheets))):
+        tabs.append({"tab_{}".format(k): toggle(group, name + "tab_{}".format(k), first, TAB_VISUALS, [22, 22],
+                                                [0, 0], {"$tab_icon": chapter["icon"]}, home)})
         tabs.append({"gap_{}".format(k): {"type": "panel", "size": [22, 4]}})
+    marker = MARKER + VARIANT_CODE[v]
+    return {"variant_{}".format(v): {
+        "type": "panel", "size": [312, 212], "layer": 3,
+        "bindings": [{"binding_name": "#title_text"},
+                     {"binding_type": "view", "source_property_name": "(not ((#title_text - '{}') = #title_text))"
+                      .format(marker), "target_property_name": "#visible"}],
+        "controls": [
+            {"tabs": {"type": "stack_panel", "orientation": "vertical", "size": [22, 4 * 26], "anchor_from": "top_left",
+                      "anchor_to": "top_left", "offset": [9, 14], "layer": 5, "controls": tabs}},
+            {"home": toggle(group, name + "home", n, HOME_VISUALS, [1, 1], [0, 0], default=home)},
+            {"pages": {"type": "stack_panel", "orientation": "vertical", "size": [312, 212],
+                       "anchor_from": "top_left", "anchor_to": "top_left", "collection_name": "form_buttons",
+                       "controls": [page(v, i, sheets) for i in range(n)]}},
+        ]}}
+
+
+def build_ui():
     return {
         "namespace": "server_form",
         "long_form": {"modifications": [{"array_name": "bindings", "operation": "insert_back", "value": [
@@ -312,14 +360,15 @@ def build_ui(n):
                 {"casing": {"type": "image", "texture": TEX + "casing", "size": [312, 212], "layer": 1}},
                 {"sheet": {"type": "image", "texture": TEX + "sheet", "size": [264, 166], "layer": 2,
                            "anchor_from": "top_left", "anchor_to": "top_left", "offset": list(SCREEN)}},
-                holder("tabs", [22, 4 * 26], [9, 14], tabs, layer=5),
-                {"home": toggle("sst_manual_home", 0, HOME_VISUALS, [1, 1], [0, 0], default=True)},
-                *[page(i, n) for i in range(n)],
+                *[variant_panel(v, sheets) for v, sheets in variants()],
             ]},
         "sst_manual_empty": {"type": "panel", "size": [0, 0]},
         **{name: {"type": "image", "texture": TEX + tex, "controls": [
             {"label": {"type": "label", "text": "$nav_text", "color": TEXT, "shadow": True, "layer": 1}}]}
            for name, tex in (("sst_manual_nav_off", "nav"), ("sst_manual_nav_hover", "nav_hover"))},
+        **{name: {"type": "image", "texture": TEX + tex, "controls": [
+            {"icon": {"type": "image", "texture": "$tab_icon", "size": [16, 16], "layer": 1}}]}
+           for name, tex in (("sst_manual_tab_off", "tab"), ("sst_manual_tab_hover", "tab_hover"))},
         "sst_manual_notes": {"type": "panel", "controls": [
             {"scroll@server_form.sst_manual_scroll": {"size": ["100% - 4px", "100% - 4px"]}},
             {"fade": {"type": "image", "texture": TEX + "notes_fade", "size": [134, 7], "layer": 20,
@@ -350,15 +399,8 @@ def build_ui(n):
 # ------------------------------------------------------------------ the script's sheet table
 
 def sheets_js(values):
-    codes = spec.codes()
-    counts, index = {}, {}
-    for sheet in spec.SHEETS:
-        counts[sheet["chapter"]] = counts.get(sheet["chapter"], 0) + 1
-        index[sheet["id"]] = counts[sheet["chapter"]]
     rows = []
-    first = {}
-    for n, sheet in enumerate(spec.SHEETS):
-        first.setdefault(sheet["chapter"], n)
+    for sheet in spec.SHEETS:
         paras = []
         for i, p in enumerate(sheet["paras"], 1):
             if p["lines"]:
@@ -368,18 +410,16 @@ def sheets_js(values):
                 lines = [{"body": spec.key(sheet["id"], "p{}".format(i)), "args": [str(values[a]) for a in p["args"]]}]
             paras.append({"label": p["label"], "head": spec.key(sheet["id"], "h{}".format(i)) if p["head"] else None,
                           "lines": lines})
-        rows.append({"id": sheet["id"], "chapter": sheet["chapter"], "code": codes[sheet["id"]],
+        rows.append({"id": sheet["id"], "chapter": sheet["chapter"], "requires": sheet.get("requires"),
                      "chapterTitle": spec.CHAPTERS[sheet["chapter"] - 1]["title"],
                      "title": spec.key(sheet["id"], "title"), "picture": TEX + "pic_" + sheet["id"],
-                     "rail": TEX + "rail_{}".format(sheet["chapter"]), "index": index[sheet["id"]],
-                     "count": counts[sheet["chapter"]], "paras": paras})
+                     "rail": TEX + "rail_{}".format(sheet["chapter"]), "paras": paras})
     head = ("// Generated by tools/make_manual.py from tools/manual_spec.py and the pack files: do not edit.\n"
             "// The Field Manual's sheets in reading order; numbers in args come from the pack (docs/MANUAL.md).\n")
     body = "export const SHEETS = {};\n".format(json.dumps(rows, indent=2, ensure_ascii=False))
-    body += "export const CHAPTER_FIRST = {};\n".format(json.dumps([first[c] for c in range(1, TABS + 1)]))
-    body += "export const SLOT_ENTRIES = {};\nexport const TABS = {};\n".format(SLOT_ENTRIES, TABS)
-    body += 'export const NEON_MISSING_KEY = "{}";\nexport const NEON_PROBE_BLOCK = "{}";\n'.format(
-        spec.NEON_MISSING_KEY, spec.NEON_PROBE_BLOCK)
+    body += "// Optional pack -> a block type that exists only with it; bit b of the layout variant = pack b present.\n"
+    body += "export const OPTIONAL_PACKS = {};\n".format(json.dumps(spec.OPTIONAL_PACKS))
+    body += "export const SLOT_ENTRIES = {};\n".format(SLOT_ENTRIES)
     return head + body
 
 
@@ -398,6 +438,7 @@ def write_text(text, path):
 def main():
     kit = art.Kit(MOD, WS)
     values = read_values()
+    check_light_words(values)
     tex_dir = MOD / "starstone_rp" / TEX
     for name, img in chrome(kit).items():
         write_png(img, tex_dir / (name + ".png"))
@@ -408,10 +449,10 @@ def main():
     assert not missing, missing
     for sheet in spec.SHEETS:
         pic = art.PICTURES[sheet["id"]](kit, values)
-        assert pic.size == (art.PIC_W, art.PIC_H), sheet["id"]
+        art.check_picture(pic, sheet["id"])
         write_png(pic, tex_dir / ("pic_" + sheet["id"] + ".png"))
     write_png(item_icon(), MOD / "starstone_rp/textures/tel/starstone/items/field_manual.png")
-    ui = build_ui(len(spec.SHEETS))
+    ui = build_ui()
     write_text(json.dumps(ui, indent=2, ensure_ascii=False) + "\n", MOD / "starstone_rp/ui/server_form.json")
     write_text(sheets_js(values), MOD / "starstone_bp/scripts/manualSheets.js")
     print("manual: {} sheets".format(len(spec.SHEETS)))

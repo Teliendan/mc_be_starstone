@@ -1,5 +1,5 @@
-// Field Manual: the form's entry order matches the generated UI layout, the rotation puts the saved sheet on UI page 0,
-// Close saves the shown sheet, a chapter tab reopens at its first sheet, the gift comes once per player.
+// Field Manual: the form's entry order matches each generated layout variant, the home mark sits on the saved sheet,
+// Close saves the shown sheet, optional-pack sheets leave the book with their pack, the gift comes once per player.
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { mc } from './runtimeFixture.mjs';
@@ -11,44 +11,57 @@ const runs = [];
 globalThis.__mcRun = (cb) => runs.push(cb);
 const manual = await import('../starstone_bp/scripts/manual.js');
 manual.registerManual();
-const { SHEETS, CHAPTER_FIRST, TABS, SLOT_ENTRIES } = await import('../starstone_bp/scripts/manualSheets.js');
+const { SHEETS, SLOT_ENTRIES, OPTIONAL_PACKS } = await import('../starstone_bp/scripts/manualSheets.js');
+const ALL = new Set(Object.keys(OPTIONAL_PACKS));
+const NONE = new Set();
 const N = SHEETS.length;
 
-// 1. The UI's collection indices: tabs first, then per page header, notes, counter, picture, rail, close.
+// 1. Per variant: collection indices per page are header, notes, counter, picture, rail, close; the page panel itself
+// reads its rail entry (the home mark); tabs point at each chapter's first sheet of that variant.
 const ui = JSON.parse(fs.readFileSync('starstone_rp/ui/server_form.json', 'utf8'));
-const indices = [];
-(function walk(node, path) {
-  if (Array.isArray(node)) node.forEach((n) => walk(n, path));
-  else if (node && typeof node === 'object') for (const [k, v] of Object.entries(node)) {
-    if (k === 'collection_index' && typeof v === 'number') indices.push({ index: v, path });
-    walk(v, `${path}/${k}`);
-  }
-})(ui.sst_manual_form, '');
-const byIndex = new Map(indices.map((e) => [e.index, e.path]));
-assert.equal(byIndex.size, indices.length, 'one control per collection index');
-const form = manual.buildManual(0, true);
-assert.equal(form.entries.length, TABS + N * SLOT_ENTRIES);
-const notesIndices = [];
-(function walk(node) {
-  if (Array.isArray(node)) node.forEach(walk);
-  else if (node && typeof node === 'object') for (const [k, v] of Object.entries(node)) {
-    if (k === '$body_index') notesIndices.push(v);
-    walk(v);
-  }
-})(ui.sst_manual_form);
+const variantPanels = ui.sst_manual_form.controls.map((c) => Object.entries(c)[0]).filter(([k]) => k.startsWith('variant_'));
+assert.equal(variantPanels.length, 1 << Object.keys(OPTIONAL_PACKS).length);
 const expected = ['header', 'label', 'label', 'button', 'button', 'button'];
 const role = ['/header', '/notes_holder', '/counter', '/picture', '/rail', '/close_holder'];
-form.entries.forEach((entry, i) => {
-  if (i < TABS) {
-    assert.equal(entry.kind, 'button', `entry ${i} is a tab`);
-    assert.match(byIndex.get(i), new RegExp(`/tab_${i}@common.button$`));
-    return;
-  }
-  const slot = (i - TABS) % SLOT_ENTRIES;
-  assert.equal(entry.kind, expected[slot], `entry ${i}`);
-  assert.ok(byIndex.get(i)?.includes(role[slot]), `index ${i} in ${role[slot]}: ${byIndex.get(i)}`);
-});
-assert.equal(notesIndices.length, N);
+for (const present of [ALL, NONE]) {
+  const v = manual.variantOf(present);
+  const panel = variantPanels.find(([k]) => k === `variant_${v}`)[1];
+  const book = manual.bookSheets(present);
+  const pages = panel.controls.find((c) => c.pages).pages.controls;
+  assert.equal(pages.length, book.length, `variant ${v} pages`);
+  const byIndex = new Map();
+  pages.forEach((p, i) => {
+    const pageBody = Object.values(p)[0];
+    assert.equal(pageBody.collection_index, i * SLOT_ENTRIES + 4, 'the page reads its rail entry');
+    (function walk(node, path) {
+      if (Array.isArray(node)) node.forEach((n) => walk(n, path));
+      else if (node && typeof node === 'object') for (const [k, val] of Object.entries(node)) {
+        if (k === 'collection_index' && typeof val === 'number' && path !== '') {
+          assert.ok(!byIndex.has(val), `one control per index ${val}`);
+          byIndex.set(val, path);
+        }
+        walk(val, `${path}/${k}`);
+      }
+    })(pageBody, '');
+    const notes = JSON.stringify(pageBody).match(/"\$body_index":(\d+)/);
+    assert.equal(Number(notes[1]), i * SLOT_ENTRIES + 1);
+  });
+  const form = manual.buildManual(0, present);
+  assert.equal(form.entries.length, book.length * SLOT_ENTRIES);
+  form.entries.forEach((entry, i) => {
+    const slot = i % SLOT_ENTRIES;
+    assert.equal(entry.kind, expected[slot], `entry ${i}`);
+    assert.ok(byIndex.get(i)?.includes(role[slot]), `index ${i} in ${role[slot]}: ${byIndex.get(i)}`);
+  });
+  const tabs = panel.controls.find((c) => c.tabs).tabs.controls.filter((c) => Object.keys(c)[0].startsWith('tab_'));
+  tabs.forEach((t, k) => {
+    const toggle = Object.values(Object.values(t)[0].controls[0])[0];
+    assert.equal(toggle.$toggle_group_forced_index, book.findIndex((s) => s.chapter === k + 1), `tab ${k}`);
+  });
+  assert.match(form.titleText?.rawtext?.[0]?.text ?? JSON.stringify(form.titleText), new RegExp(`\u00a7${v}`));
+}
+assert.equal(manual.bookSheets(NONE).some((s) => s.requires), false, 'no optional sheet without its pack');
+assert.equal(manual.bookSheets(ALL).length, N);
 
 // 2. Every %s in the English text has a value, and the values are numbers.
 const catalog = JSON.parse(fs.readFileSync('localization/catalog.json', 'utf8'));
@@ -65,24 +78,24 @@ for (const sheet of SHEETS) {
   }
 }
 
-// 3. Rotation and selection.
-for (const start of [0, 7, N - 1]) {
-  const f = manual.buildManual(start, true);
-  assert.deepEqual(f.entries[TABS + 3].iconPath, SHEETS[start].picture, 'UI page 0 shows the saved sheet');
-  for (const page of [0, 1, N - 1]) {
-    const close = TABS + page * 3 + 2;
-    assert.deepEqual(manual.readSelection(close, start), { close: (start + page) % N });
-    assert.deepEqual(manual.readSelection(close - 2, start), {}, 'the picture is not an action');
-  }
+// 3. Selection: only Close is an action, and it names the page's sheet.
+for (const page of [0, 1, N - 1]) {
+  assert.equal(manual.closedSheet(page * 3 + 2), page);
+  assert.equal(manual.closedSheet(page * 3), undefined, 'the picture is not an action');
+  assert.equal(manual.closedSheet(page * 3 + 1), undefined, 'the rail is not an action');
 }
-for (let k = 0; k < TABS; k++) assert.deepEqual(manual.readSelection(k, 5), { tab: k });
+const homeOf = (form) => {
+  const marks = form.entries.filter((e, i) => i % SLOT_ENTRIES === 4).map((e) => e.text);
+  assert.equal(marks.filter((t) => t === manual.HOME_MARK).length, 1, 'exactly one home mark');
+  return marks.indexOf(manual.HOME_MARK);
+};
+for (const home of [0, 7, N - 1]) assert.equal(homeOf(manual.buildManual(home, ALL)), home);
 
-// 4. Without the letters pack the Neon sheet opens with the note that the pack is optional.
-const neon = SHEETS.find((s) => s.id === 'neon_letters');
-assert.equal(manual.notesText(neon, false).rawtext[0].translate, 'tel_starstone.manual.neon_letters.missing');
-assert.notEqual(manual.notesText(neon, true).rawtext[0].translate, 'tel_starstone.manual.neon_letters.missing');
+// 4. Chapter counters count the sheets of the book that is shown.
+const devices = (present) => manual.bookSheets(present).filter((s) => s.chapter === 4);
+assert.equal(devices(NONE).at(-1).count, devices(ALL).at(-1).count - 1);
 
-// 5. Using the item: opens at the saved sheet, Close saves the page shown; a tab reopens at the chapter start.
+// 5. Using the item: opens at the saved sheet, Close saves the page shown.
 const props = new Map();
 const added = [];
 const player = {
@@ -98,15 +111,16 @@ const use = async (...responses) => {
   await runs.shift()();
   return globalThis.__mcFormsShown;
 };
-let shown = await use({ canceled: false, selection: TABS + 2 * 3 + 2 });
-assert.equal(shown[0].form.entries[TABS + 3].iconPath, SHEETS[0].picture, 'first use: sheet 1.1');
-assert.equal(props.get(manual.SHEET_PROPERTY), SHEETS[2].id, 'Close on UI page 2 saves the third sheet');
+let shown = await use({ canceled: false, selection: 2 * 3 + 2 });
+assert.equal(homeOf(shown[0].form), 0, 'first use: the first sheet');
+const book = manual.bookSheets(new Set());
+assert.equal(props.get(manual.SHEET_PROPERTY), book[2].id, 'Close on page 2 saves the third sheet');
 shown = await use({ canceled: true, cancelationReason: 'UserClosed' });
-assert.equal(shown[0].form.entries[TABS + 3].iconPath, SHEETS[2].picture, 'reopens on the saved sheet');
-shown = await use({ canceled: false, selection: 2 }, { canceled: false, selection: TABS + 1 * 3 + 2 });
-assert.equal(shown.length, 2);
-assert.equal(shown[1].form.entries[TABS + 3].iconPath, SHEETS[CHAPTER_FIRST[2]].picture, 'tab 3 opens chapter 3');
-assert.equal(props.get(manual.SHEET_PROPERTY), SHEETS[CHAPTER_FIRST[2] + 1].id);
+assert.equal(shown.length, 1);
+assert.equal(homeOf(shown[0].form), 2, 'reopens on the saved sheet');
+props.set(manual.SHEET_PROPERTY, 'neon_letters');
+shown = await use({ canceled: true, cancelationReason: 'UserClosed' });
+assert.equal(homeOf(shown[0].form), 0, 'a saved sheet whose pack is off opens the first sheet');
 
 // 6. The gift: once per player, on the first spawn of a session only.
 const spawn = globalThis.__mcWorldSubscribers.playerSpawn.at(-1);
@@ -120,4 +134,4 @@ const timing = manual.notesText(SHEETS.find((s) => s.id === 'trap_timing')).rawt
 const items = timing.filter((r) => /trap_timing\.p2_\d$/.test(r.translate ?? ''));
 assert.equal(items.length, 3);
 for (const item of items.slice(1)) assert.equal(timing[timing.indexOf(item) - 1].text, '\n', 'line break before each item');
-console.log('manual: layout, rotation, selection, gift');
+console.log('manual: layout variants, home mark, selection, gift');

@@ -300,11 +300,11 @@ tel_starstone.manual.ore.title=Starstone Ore
 ## Context: Heading of a note on manual sheet 1.1, next to callout number 1; the body follows on the next line: "Underground in the Overworld, from Y %s down to Y %s."
 tel_starstone.manual.ore.h1=Main layer
 ## Context: Note on manual sheet 1.1 (Starstone Ore); its heading is "Main layer".
-tel_starstone.manual.ore.p1=Underground in the Overworld, from Y %s down to Y %s.
+tel_starstone.manual.ore.p1=Underground in the Overworld, from Y %s down to Y %s, only in newly generated terrain.
 ## Context: Heading of a note on manual sheet 1.1, next to callout number 2; the body follows on the next line: "More ore below Y %s. Only newly generated terrain has ore."
 tel_starstone.manual.ore.h2=Deep layer
 ## Context: Note on manual sheet 1.1 (Starstone Ore); its heading is "Deep layer".
-tel_starstone.manual.ore.p2=More ore below Y %s. Only newly generated terrain has ore.
+tel_starstone.manual.ore.p2=More ore below Y %s.
 ## Context: Heading of a note on manual sheet 1.1; the body follows on the next line: "Iron pickaxe or better: 2-4 Dust and some experience. Fortune gives more Dust; Silk Touch keeps the ore. It glows faintly in the dark."
 tel_starstone.manual.ore.h3=Mining
 ## Context: Note on manual sheet 1.1 (Starstone Ore); its heading is "Mining".
@@ -360,7 +360,7 @@ tel_starstone.manual.corners.title=Corners and edges
 ## Context: Heading of a note on manual sheet 2.2, next to callout number 1; the body follows on the next line: "Place a Starstone Inner Corner (crafted from 2 Cables) in the space where a floor meets a wall, or two walls meet."
 tel_starstone.manual.corners.h1=Inner corner
 ## Context: Note on manual sheet 2.2 (Corners and edges); its heading is "Inner corner".
-tel_starstone.manual.corners.p1=Place a Starstone Inner Corner in the space where a floor meets a wall, or two walls meet.
+tel_starstone.manual.corners.p1=Place a Starstone Inner Corner on either face of an inside corner: it covers both faces and turns the line through the edge.
 ## Context: Heading of a note on manual sheet 2.2, next to callout number 2; the body follows on the next line: "A line carries on over the edge of a block by itself."
 tel_starstone.manual.corners.h2=Outer edge
 ## Context: Note on manual sheet 2.2 (Corners and edges); its heading is "Outer edge".
@@ -516,7 +516,7 @@ tel_starstone.manual.dark.p4=Stand near the wiring and run /scriptevent tel_star
 ## Context: Title of manual sheet 4.1 (lamp).
 tel_starstone.manual.lamp.title=Lamp
 ## Context: Note on manual sheet 4.1 (Lamp).
-tel_starstone.manual.lamp.p1=A thin light panel for any face of a block: light level %s while powered.
+tel_starstone.manual.lamp.p1=A thin panel for any face of a block that gives bright light while powered.
 ## Context: Heading of a note on manual sheet 4.1, next to callout number 1; the body follows on the next line: "Cables and lamps beside it on the same surface, or around the outside edge of its block, carry the power further."
 tel_starstone.manual.lamp.h2=Passes power
 ## Context: Note on manual sheet 4.1 (Lamp); its heading is "Passes power".
@@ -530,7 +530,7 @@ tel_starstone.manual.force_field.p1=One touching cable, conduit end, Generator o
 ## Context: Heading of a note on manual sheet 4.2, next to callout number 2; the body follows on the next line: "Solid, light level %s: stops players, mobs, arrows, items and water. Anyone inside is pushed out unharmed."
 tel_starstone.manual.force_field.h2=Powered
 ## Context: Note on manual sheet 4.2 (Force Field); its heading is "Powered".
-tel_starstone.manual.force_field.p2=Solid, light level %s: stops players, mobs, arrows, items and water. Anyone inside is pushed out unharmed.
+tel_starstone.manual.force_field.p2=Solid and faintly glowing: stops players, mobs, arrows, items and water. Anyone inside is pushed out unharmed.
 ## Context: Heading of a note on manual sheet 4.2, next to callout number 3; the body follows on the next line: "Open: everything passes through."
 tel_starstone.manual.force_field.h3=Off
 ## Context: Note on manual sheet 4.2 (Force Field); its heading is "Off".
@@ -542,7 +542,7 @@ tel_starstone.manual.force_field.p4=It sits against the side of its space neares
 ## Context: Title of manual sheet 4.3 (pedestal).
 tel_starstone.manual.pedestal.title=Hologram Pedestal
 ## Context: Note on manual sheet 4.3 (Hologram Pedestal).
-tel_starstone.manual.pedestal.p1=Shows a floating picture of an item while powered, with light level %s. It stands on top of a block; power it like a lamp.
+tel_starstone.manual.pedestal.p1=Shows a floating picture of an item while powered and glows faintly. It stands on top of a block; power it like a lamp.
 ## Context: Heading of a note on manual sheet 4.3, next to callout number 1; the body follows on the next line: "Use it holding an item. The item stays in your hand."
 tel_starstone.manual.pedestal.h2=Show
 ## Context: Note on manual sheet 4.3 (Hologram Pedestal); its heading is "Show".
@@ -633,5 +633,3 @@ tel_starstone.manual.neon_letters.p2=The character in braille: Dust for raised d
 tel_starstone.manual.neon_letters.h3=Colour
 ## Context: Note on manual sheet 4.9 (Neon Letters); its heading is "Colour".
 tel_starstone.manual.neon_letters.p3=Use a dye on a letter; Starstone Dust turns it back to blue.
-## Context: First note on the Neon Letters sheet, shown only when the optional letters pack is off.
-tel_starstone.manual.neon_letters.missing=Neon Letters come in the optional Starstone Neon Letters pack: turn it on for the world.

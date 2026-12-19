@@ -1,11 +1,11 @@
 // Starstone Field Manual (docs/MANUAL.md): one styled ActionFormData carries every sheet; the RP's ui/server_form.json
-// (tools/make_manual.py) draws it as a data slate. Back and Next are UI-only toggles, so turning a page never closes
-// the form. The UI always opens on its page 0, so the sheet list is rotated to put the reader's sheet there.
-// Entry order (shared with make_manual.py): the chapter tab buttons, then per page header (code + title), label
-// (notes), label (counter), button (picture), button (rail mark), button (close).
+// (tools/make_manual.py) draws it as a data slate. Back, Next and the chapter tabs are UI-only toggles, so reading
+// never closes the form. The sheet the reader left open carries HOME_MARK in its rail entry; that page shows at open.
+// Entry order (shared with make_manual.py): per sheet header (chapter + title), label (notes), label (counter),
+// button (picture), button (rail mark; HOME_MARK on the open sheet), button (close).
 import { BlockTypes, ItemStack, system, world } from "@minecraft/server";
 import { ActionFormData } from "@minecraft/server-ui";
-import { CHAPTER_FIRST, NEON_MISSING_KEY, NEON_PROBE_BLOCK, SHEETS, SLOT_ENTRIES, TABS } from "./manualSheets.js";
+import { OPTIONAL_PACKS, SHEETS } from "./manualSheets.js";
 
 export const MANUAL_ITEM = "tel_starstone:field_manual";
 export const SHEET_PROPERTY = "tel_starstone:manual_sheet";
@@ -17,16 +17,30 @@ const BUSY_WAIT_TICKS = 5;
 // Formatting codes are built from their letters: the pack check refuses a literal that starts with the section sign.
 const code = (letters) => [...letters].map((c) => `\u00a7${c}`).join("");
 const TITLE_MARKER = code("tnd") + code("ssm"); // family marker, then this layout (make_manual.py FAMILY, MARKER)
+export const HOME_MARK = code("r"); // invisible text; the layout shows the page whose rail entry is not empty
 const CYAN = code("b");
 const RESET = code("r");
 
 const tr = (key, args = []) =>
   args.length ? { translate: key, with: { rawtext: args.map((text) => ({ text })) } } : { translate: key };
 
+/** The layout variant for the optional packs present: bit b = pack b of OPTIONAL_PACKS. */
+export function variantOf(present) {
+  return Object.keys(OPTIONAL_PACKS).reduce((mask, pack, b) => (present.has(pack) ? mask | (1 << b) : mask), 0);
+}
+
+/** The sheets in the book for these packs, each with its number and the count within its chapter. */
+export function bookSheets(present) {
+  const sheets = SHEETS.filter((s) => !s.requires || present.has(s.requires));
+  const count = {};
+  for (const s of sheets) count[s.chapter] = (count[s.chapter] ?? 0) + 1;
+  const seen = {};
+  return sheets.map((s) => ({ ...s, index: (seen[s.chapter] = (seen[s.chapter] ?? 0) + 1), count: count[s.chapter] }));
+}
+
 /** The notes of one sheet as one rawtext: numbered paragraphs, cyan headings, a list paragraph one item per line. */
-export function notesText(sheet, neonPresent = true) {
+export function notesText(sheet) {
   const parts = [];
-  if (sheet.id === "neon_letters" && !neonPresent) parts.push([tr(NEON_MISSING_KEY)]);
   for (const para of sheet.paras) {
     const p = [];
     if (para.label || para.head) {
@@ -43,59 +57,48 @@ export function notesText(sheet, neonPresent = true) {
   return { rawtext: parts.flatMap((p, i) => (i ? [{ text: "\n\n" }, ...p] : p)) };
 }
 
-export function sheetIndex(id) {
-  const i = SHEETS.findIndex((s) => s.id === id);
-  return i < 0 ? 0 : i;
-}
-
-/** The form for a reader whose UI page 0 is sheet `start`. */
-export function buildManual(start, neonPresent = true) {
-  const form = new ActionFormData().title({ rawtext: [{ text: TITLE_MARKER }, tr("tel_starstone.manual.title")] });
-  for (let k = 0; k < TABS; k++) form.button("");
-  for (let page = 0; page < SHEETS.length; page++) {
-    const sheet = SHEETS[(start + page) % SHEETS.length];
+/** The form for these packs, opening on sheet `home` (an index into bookSheets(present)). */
+export function buildManual(home, present = new Set()) {
+  const marker = TITLE_MARKER + code(String(variantOf(present))) + RESET;
+  const form = new ActionFormData().title({ rawtext: [{ text: marker }, tr("tel_starstone.manual.title")] });
+  bookSheets(present).forEach((sheet, i) => {
     form.header({ rawtext: [{ text: CYAN }, tr(sheet.chapterTitle), { text: `${RESET}  ` }, tr(sheet.title)] });
-    form.label(notesText(sheet, neonPresent));
+    form.label(notesText(sheet));
     form.label(tr("tel_starstone.manual.counter", [String(sheet.index), String(sheet.count)]));
     form.button("", sheet.picture);
-    form.button("", sheet.rail);
+    form.button(i === home ? HOME_MARK : "", sheet.rail);
     form.button("");
-  }
+  });
   return form;
 }
 
-/** What a button press means: { tab: chapter index } or { close: sheet index } (button selections count buttons only). */
-export function readSelection(selection, start) {
-  if (selection < TABS) return { tab: selection };
-  const page = Math.floor((selection - TABS) / BUTTONS_PER_PAGE);
-  if ((selection - TABS) % BUTTONS_PER_PAGE === BUTTONS_PER_PAGE - 1) return { close: (start + page) % SHEETS.length };
-  return {};
+/** The sheet whose Close was pressed (button selections count buttons only), or undefined. */
+export function closedSheet(selection) {
+  return selection >= 0 && selection % BUTTONS_PER_PAGE === BUTTONS_PER_PAGE - 1
+    ? Math.floor(selection / BUTTONS_PER_PAGE)
+    : undefined;
 }
 
-function savedSheet(player) {
-  const id = player.getDynamicProperty(SHEET_PROPERTY);
-  return typeof id === "string" ? sheetIndex(id) : 0;
+function presentPacks() {
+  return new Set(Object.keys(OPTIONAL_PACKS).filter((pack) => BlockTypes.get(OPTIONAL_PACKS[pack]) !== undefined));
 }
 
-async function showManual(player, start) {
-  const neonPresent = BlockTypes.get(NEON_PROBE_BLOCK) !== undefined;
+async function showManual(player) {
+  const present = presentPacks();
+  const sheets = bookSheets(present);
+  const saved = player.getDynamicProperty(SHEET_PROPERTY);
+  const home = Math.max(0, sheets.findIndex((s) => s.id === saved));
   for (let attempt = 0; attempt < BUSY_RETRIES; attempt++) {
     if (!player.isValid) return;
-    const res = await buildManual(start, neonPresent).show(player);
+    const res = await buildManual(home, present).show(player);
     if (!player.isValid) return;
     if (res.canceled) {
       if (res.cancelationReason !== "UserBusy") return;
       await new Promise((resolve) => system.runTimeout(resolve, BUSY_WAIT_TICKS));
       continue;
     }
-    const pick = readSelection(res.selection ?? -1, start);
-    if (pick.tab !== undefined) {
-      start = CHAPTER_FIRST[pick.tab];
-      player.setDynamicProperty(SHEET_PROPERTY, SHEETS[start].id);
-      attempt = -1; // reopen at the chapter's first sheet
-      continue;
-    }
-    if (pick.close !== undefined) player.setDynamicProperty(SHEET_PROPERTY, SHEETS[pick.close].id);
+    const closed = closedSheet(res.selection ?? -1);
+    if (closed !== undefined && sheets[closed]) player.setDynamicProperty(SHEET_PROPERTY, sheets[closed].id);
     return;
   }
 }
@@ -113,7 +116,7 @@ export function registerManual() {
   system.beforeEvents.startup.subscribe(({ itemComponentRegistry }) => {
     itemComponentRegistry.registerCustomComponent(MANUAL_ITEM, {
       onUse({ source }) {
-        system.run(() => showManual(source, savedSheet(source)));
+        system.run(() => showManual(source));
       },
     });
   });

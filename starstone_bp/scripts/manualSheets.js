@@ -4,13 +4,11 @@ export const SHEETS = [
   {
     "id": "ore",
     "chapter": 1,
-    "code": "1.1",
+    "requires": null,
     "chapterTitle": "tel_starstone.manual.chapter.materials",
     "title": "tel_starstone.manual.ore.title",
     "picture": "textures/tel/starstone/manual/pic_ore",
     "rail": "textures/tel/starstone/manual/rail_1",
-    "index": 1,
-    "count": 3,
     "paras": [
       {
         "label": "1",
@@ -52,13 +50,11 @@ export const SHEETS = [
   {
     "id": "refining",
     "chapter": 1,
-    "code": "1.2",
+    "requires": null,
     "chapterTitle": "tel_starstone.manual.chapter.materials",
     "title": "tel_starstone.manual.refining.title",
     "picture": "textures/tel/starstone/manual/pic_refining",
     "rail": "textures/tel/starstone/manual/rail_1",
-    "index": 2,
-    "count": 3,
     "paras": [
       {
         "label": "1",
@@ -95,13 +91,11 @@ export const SHEETS = [
   {
     "id": "unlocks",
     "chapter": 1,
-    "code": "1.3",
+    "requires": null,
     "chapterTitle": "tel_starstone.manual.chapter.materials",
     "title": "tel_starstone.manual.unlocks.title",
     "picture": "textures/tel/starstone/manual/pic_unlocks",
     "rail": "textures/tel/starstone/manual/rail_1",
-    "index": 3,
-    "count": 3,
     "paras": [
       {
         "label": null,
@@ -158,13 +152,11 @@ export const SHEETS = [
   {
     "id": "cables",
     "chapter": 2,
-    "code": "2.1",
+    "requires": null,
     "chapterTitle": "tel_starstone.manual.chapter.wiring",
     "title": "tel_starstone.manual.cables.title",
     "picture": "textures/tel/starstone/manual/pic_cables",
     "rail": "textures/tel/starstone/manual/rail_2",
-    "index": 1,
-    "count": 7,
     "paras": [
       {
         "label": null,
@@ -201,13 +193,11 @@ export const SHEETS = [
   {
     "id": "corners",
     "chapter": 2,
-    "code": "2.2",
+    "requires": null,
     "chapterTitle": "tel_starstone.manual.chapter.wiring",
     "title": "tel_starstone.manual.corners.title",
     "picture": "textures/tel/starstone/manual/pic_corners",
     "rail": "textures/tel/starstone/manual/rail_2",
-    "index": 2,
-    "count": 7,
     "paras": [
       {
         "label": "1",
@@ -244,13 +234,11 @@ export const SHEETS = [
   {
     "id": "crossings",
     "chapter": 2,
-    "code": "2.3",
+    "requires": null,
     "chapterTitle": "tel_starstone.manual.chapter.wiring",
     "title": "tel_starstone.manual.crossings.title",
     "picture": "textures/tel/starstone/manual/pic_crossings",
     "rail": "textures/tel/starstone/manual/rail_2",
-    "index": 3,
-    "count": 7,
     "paras": [
       {
         "label": "1",
@@ -267,13 +255,11 @@ export const SHEETS = [
   {
     "id": "conduit",
     "chapter": 2,
-    "code": "2.4",
+    "requires": null,
     "chapterTitle": "tel_starstone.manual.chapter.wiring",
     "title": "tel_starstone.manual.conduit.title",
     "picture": "textures/tel/starstone/manual/pic_conduit",
     "rail": "textures/tel/starstone/manual/rail_2",
-    "index": 4,
-    "count": 7,
     "paras": [
       {
         "label": "1",
@@ -310,13 +296,11 @@ export const SHEETS = [
   {
     "id": "elbow",
     "chapter": 2,
-    "code": "2.5",
+    "requires": null,
     "chapterTitle": "tel_starstone.manual.chapter.wiring",
     "title": "tel_starstone.manual.elbow.title",
     "picture": "textures/tel/starstone/manual/pic_elbow",
     "rail": "textures/tel/starstone/manual/rail_2",
-    "index": 5,
-    "count": 7,
     "paras": [
       {
         "label": "1",
@@ -343,13 +327,11 @@ export const SHEETS = [
   {
     "id": "carries",
     "chapter": 2,
-    "code": "2.6",
+    "requires": null,
     "chapterTitle": "tel_starstone.manual.chapter.wiring",
     "title": "tel_starstone.manual.carries.title",
     "picture": "textures/tel/starstone/manual/pic_carries",
     "rail": "textures/tel/starstone/manual/rail_2",
-    "index": 6,
-    "count": 7,
     "paras": [
       {
         "label": "1",
@@ -396,13 +378,11 @@ export const SHEETS = [
   {
     "id": "signal",
     "chapter": 2,
-    "code": "2.7",
+    "requires": null,
     "chapterTitle": "tel_starstone.manual.chapter.wiring",
     "title": "tel_starstone.manual.signal.title",
     "picture": "textures/tel/starstone/manual/pic_signal",
     "rail": "textures/tel/starstone/manual/rail_2",
-    "index": 7,
-    "count": 7,
     "paras": [
       {
         "label": "1",
@@ -449,13 +429,11 @@ export const SHEETS = [
   {
     "id": "generator",
     "chapter": 3,
-    "code": "3.1",
+    "requires": null,
     "chapterTitle": "tel_starstone.manual.chapter.power",
     "title": "tel_starstone.manual.generator.title",
     "picture": "textures/tel/starstone/manual/pic_generator",
     "rail": "textures/tel/starstone/manual/rail_3",
-    "index": 1,
-    "count": 6,
     "paras": [
       {
         "label": null,
@@ -502,13 +480,11 @@ export const SHEETS = [
   {
     "id": "credit",
     "chapter": 3,
-    "code": "3.2",
+    "requires": null,
     "chapterTitle": "tel_starstone.manual.chapter.power",
     "title": "tel_starstone.manual.credit.title",
     "picture": "textures/tel/starstone/manual/pic_credit",
     "rail": "textures/tel/starstone/manual/rail_3",
-    "index": 2,
-    "count": 6,
     "paras": [
       {
         "label": "1",
@@ -535,13 +511,11 @@ export const SHEETS = [
   {
     "id": "redstone_in",
     "chapter": 3,
-    "code": "3.3",
+    "requires": null,
     "chapterTitle": "tel_starstone.manual.chapter.power",
     "title": "tel_starstone.manual.redstone_in.title",
     "picture": "textures/tel/starstone/manual/pic_redstone_in",
     "rail": "textures/tel/starstone/manual/rail_3",
-    "index": 3,
-    "count": 6,
     "paras": [
       {
         "label": "1",
@@ -568,13 +542,11 @@ export const SHEETS = [
   {
     "id": "generator_redstone",
     "chapter": 3,
-    "code": "3.4",
+    "requires": null,
     "chapterTitle": "tel_starstone.manual.chapter.power",
     "title": "tel_starstone.manual.generator_redstone.title",
     "picture": "textures/tel/starstone/manual/pic_generator_redstone",
     "rail": "textures/tel/starstone/manual/rail_3",
-    "index": 4,
-    "count": 6,
     "paras": [
       {
         "label": null,
@@ -621,13 +593,11 @@ export const SHEETS = [
   {
     "id": "redstone_out",
     "chapter": 3,
-    "code": "3.5",
+    "requires": null,
     "chapterTitle": "tel_starstone.manual.chapter.power",
     "title": "tel_starstone.manual.redstone_out.title",
     "picture": "textures/tel/starstone/manual/pic_redstone_out",
     "rail": "textures/tel/starstone/manual/rail_3",
-    "index": 5,
-    "count": 6,
     "paras": [
       {
         "label": "1",
@@ -654,13 +624,11 @@ export const SHEETS = [
   {
     "id": "dark",
     "chapter": 3,
-    "code": "3.6",
+    "requires": null,
     "chapterTitle": "tel_starstone.manual.chapter.power",
     "title": "tel_starstone.manual.dark.title",
     "picture": "textures/tel/starstone/manual/pic_dark",
     "rail": "textures/tel/starstone/manual/rail_3",
-    "index": 6,
-    "count": 6,
     "paras": [
       {
         "label": "1",
@@ -707,13 +675,11 @@ export const SHEETS = [
   {
     "id": "lamp",
     "chapter": 4,
-    "code": "4.1",
+    "requires": null,
     "chapterTitle": "tel_starstone.manual.chapter.devices",
     "title": "tel_starstone.manual.lamp.title",
     "picture": "textures/tel/starstone/manual/pic_lamp",
     "rail": "textures/tel/starstone/manual/rail_4",
-    "index": 1,
-    "count": 9,
     "paras": [
       {
         "label": null,
@@ -721,9 +687,7 @@ export const SHEETS = [
         "lines": [
           {
             "body": "tel_starstone.manual.lamp.p1",
-            "args": [
-              "15"
-            ]
+            "args": []
           }
         ]
       },
@@ -742,13 +706,11 @@ export const SHEETS = [
   {
     "id": "force_field",
     "chapter": 4,
-    "code": "4.2",
+    "requires": null,
     "chapterTitle": "tel_starstone.manual.chapter.devices",
     "title": "tel_starstone.manual.force_field.title",
     "picture": "textures/tel/starstone/manual/pic_force_field",
     "rail": "textures/tel/starstone/manual/rail_4",
-    "index": 2,
-    "count": 9,
     "paras": [
       {
         "label": "1",
@@ -766,9 +728,7 @@ export const SHEETS = [
         "lines": [
           {
             "body": "tel_starstone.manual.force_field.p2",
-            "args": [
-              "6"
-            ]
+            "args": []
           }
         ]
       },
@@ -797,13 +757,11 @@ export const SHEETS = [
   {
     "id": "pedestal",
     "chapter": 4,
-    "code": "4.3",
+    "requires": null,
     "chapterTitle": "tel_starstone.manual.chapter.devices",
     "title": "tel_starstone.manual.pedestal.title",
     "picture": "textures/tel/starstone/manual/pic_pedestal",
     "rail": "textures/tel/starstone/manual/rail_4",
-    "index": 3,
-    "count": 9,
     "paras": [
       {
         "label": null,
@@ -811,9 +769,7 @@ export const SHEETS = [
         "lines": [
           {
             "body": "tel_starstone.manual.pedestal.p1",
-            "args": [
-              "7"
-            ]
+            "args": []
           }
         ]
       },
@@ -852,13 +808,11 @@ export const SHEETS = [
   {
     "id": "pedestal_settings",
     "chapter": 4,
-    "code": "4.4",
+    "requires": null,
     "chapterTitle": "tel_starstone.manual.chapter.devices",
     "title": "tel_starstone.manual.pedestal_settings.title",
     "picture": "textures/tel/starstone/manual/pic_pedestal_settings",
     "rail": "textures/tel/starstone/manual/rail_4",
-    "index": 4,
-    "count": 9,
     "paras": [
       {
         "label": null,
@@ -895,13 +849,11 @@ export const SHEETS = [
   {
     "id": "trap_timing",
     "chapter": 4,
-    "code": "4.5",
+    "requires": null,
     "chapterTitle": "tel_starstone.manual.chapter.devices",
     "title": "tel_starstone.manual.trap_timing.title",
     "picture": "textures/tel/starstone/manual/pic_trap_timing",
     "rail": "textures/tel/starstone/manual/rail_4",
-    "index": 5,
-    "count": 9,
     "paras": [
       {
         "label": null,
@@ -952,13 +904,11 @@ export const SHEETS = [
   {
     "id": "trap_power",
     "chapter": 4,
-    "code": "4.6",
+    "requires": null,
     "chapterTitle": "tel_starstone.manual.chapter.devices",
     "title": "tel_starstone.manual.trap_power.title",
     "picture": "textures/tel/starstone/manual/pic_trap_power",
     "rail": "textures/tel/starstone/manual/rail_4",
-    "index": 6,
-    "count": 9,
     "paras": [
       {
         "label": "1",
@@ -995,13 +945,11 @@ export const SHEETS = [
   {
     "id": "spike_trap",
     "chapter": 4,
-    "code": "4.7",
+    "requires": null,
     "chapterTitle": "tel_starstone.manual.chapter.devices",
     "title": "tel_starstone.manual.spike_trap.title",
     "picture": "textures/tel/starstone/manual/pic_spike_trap",
     "rail": "textures/tel/starstone/manual/rail_4",
-    "index": 7,
-    "count": 9,
     "paras": [
       {
         "label": "1",
@@ -1030,13 +978,11 @@ export const SHEETS = [
   {
     "id": "flame_jet",
     "chapter": 4,
-    "code": "4.8",
+    "requires": null,
     "chapterTitle": "tel_starstone.manual.chapter.devices",
     "title": "tel_starstone.manual.flame_jet.title",
     "picture": "textures/tel/starstone/manual/pic_flame_jet",
     "rail": "textures/tel/starstone/manual/rail_4",
-    "index": 8,
-    "count": 9,
     "paras": [
       {
         "label": "1",
@@ -1077,13 +1023,11 @@ export const SHEETS = [
   {
     "id": "neon_letters",
     "chapter": 4,
-    "code": "4.9",
+    "requires": "letters",
     "chapterTitle": "tel_starstone.manual.chapter.devices",
     "title": "tel_starstone.manual.neon_letters.title",
     "picture": "textures/tel/starstone/manual/pic_neon_letters",
     "rail": "textures/tel/starstone/manual/rail_4",
-    "index": 9,
-    "count": 9,
     "paras": [
       {
         "label": null,
@@ -1118,8 +1062,6 @@ export const SHEETS = [
     ]
   }
 ];
-export const CHAPTER_FIRST = [0, 3, 10, 16];
+// Optional pack -> a block type that exists only with it; bit b of the layout variant = pack b present.
+export const OPTIONAL_PACKS = {"letters": "tel_starstone:neon_a"};
 export const SLOT_ENTRIES = 6;
-export const TABS = 4;
-export const NEON_MISSING_KEY = "tel_starstone.manual.neon_letters.missing";
-export const NEON_PROBE_BLOCK = "tel_starstone:neon_a";
