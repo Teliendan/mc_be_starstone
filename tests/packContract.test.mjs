@@ -158,11 +158,14 @@ assert.deepEqual(read(`${bp}/blocks/ore.json`)['minecraft:block'].description.me
     assert.deepEqual(catalog[0].groups.map(g => g.items.map(id => id.split(':')[1])), [
         ['generator', 'cable_item', 'inner_corner_item', 'bridge', 'conduit', 'conduit_elbow', 'redstone_input', 'redstone_output'],
         ['lamp', 'hologram_pedestal', 'sorter', 'launch_pad', 'landing_pad', 'hardlight_panel', 'spike_trap', 'flame_jet'],
-        ['dust', 'compressed_dust', 'crystal', 'starstone_block', 'field_manual']]);
+        ['dust', 'compressed_dust', 'crystal', 'starstone_block']]);
+    // The Field Manual is meta: loose in the Items tab, like vanilla's Book and Quill (owner 2026-12-20).
+    const LOOSE = 'tel_starstone:field_manual';
+    assert.deepEqual(read(`${bp}/items/field_manual.json`)['minecraft:item'].description.menu_category, { category: 'items' });
     const defs = [];
     for (const kind of ['items', 'blocks']) for (const file of fs.readdirSync(`${bp}/${kind}`)) {
         const def = read(`${bp}/${kind}/${file}`)[kind === 'items' ? 'minecraft:item' : 'minecraft:block'].description;
-        if (def.menu_category.category !== 'none' && def.identifier !== 'tel_starstone:ore') defs.push(def);
+        if (def.menu_category.category !== 'none' && def.identifier !== 'tel_starstone:ore' && def.identifier !== LOOSE) defs.push(def);
     }
     for (const def of defs) assert.deepEqual(def.menu_category, { category: 'items', group: groupOf.get(def.identifier) },
         `${def.identifier}: listed in the catalog and in its group`);

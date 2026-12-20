@@ -9,7 +9,7 @@ Release blockers: none known. Open work: the in-game manual ([IDEAS.md](IDEAS.md
 | Unloaded middle chunk | Generator in A, line through B, lamp in C; confirm B unloaded with `diagnose chunk <x> <z> <y>`; toggle A: C shows the latest state, B returns without duplicates | Offline only ([CHUNK-SEGMENTS.md](CHUNK-SEGMENTS.md)) |
 | Real-tick cost | 1,000-cable line toggled on PC and tablet: time to the far lamp, stutter, watchdog; then 5k and 10k. Lever if the tablet stutters: drop light emission on powered cables | Offline only ([PERFORMANCE.md](PERFORMANCE.md)) |
 | Field Manual | Layout on the tablet; long locales (de_DE, pt_BR) fit the notes panel | Works on PC in English [in game] ([MANUAL.md](MANUAL.md)) |
-| Sorter: contents | A bundle passes with its contents, from a chest and as a drop in a stream; nothing lost or doubled. Full shulker boxes: owner decision pending | Enchanted tools work [in game] |
+| Sorter: contents | A bundle passes with its contents, from a chest and as a drop in a stream; nothing lost or doubled | Enchanted tools work [in game] |
 | Sorter cost | 30 powered Sorters over a hopper line, PC and tablet | Unmeasured |
 | Launch Pad: other devices | 128 blocks on a tablet and for a second player; a world reload or returning chunk does not fire a powered pad | One player on PC confirmed all heights, a lever and mobs; rubber-banding would show only there |
 | Landing: multiplayer | A second player lands: no damage, ring and sound | Edge, carpet and horse work [in game] |

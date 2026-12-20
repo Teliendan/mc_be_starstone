@@ -10,7 +10,8 @@ suite `sorter`. Filter, catching, machines, extras, boats and carts and vanilla 
   a slot; more than one is goods. Empty moves nothing; the contents drop when the block breaks. Changes count within a second (`armSorter`).
 - **Match**: items that stack match when they would stack with a sample (`isStackableWith`, so names and data count). Items
   that never stack match by type, whatever their wear, enchantments, name or
-  variant (bed colours and goat horns share one id); potions also by effect and kind.
+  variant (bed colours and goat horns share one id); potions also by effect and kind. Shulker boxes match by colour, full or empty,
+  and move with their contents (owner: sorting by colour is a feature vanilla sorters lack). A full box as a sample stays and drops with its contents.
 - **Takes from**: the container block above (a hopper there too, wherever it points and even when locked); without one,
   chest boats, chest and hopper minecarts and dropped items in the cell above (streams); and hoppers beside it that point into it and are not locked.
   Everything else stays where it is.

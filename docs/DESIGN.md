@@ -122,7 +122,7 @@ Each group is ordered by use (owner); a new item joins its kind, and `tests/pack
 - **Starstone Devices** (icon Lamp): light and display (Lamp, Hologram Pedestal), utility (Sorter, Launch Pad, Landing Pad), barrier and defence (Force
   Field, Spike Trap, Flame Jet).
 - **Starstone Materials** (icon Crystal): the crafting route (Dust, Compressed Dust, Crystal), Block of Starstone (loose storage
-  blocks in Construction are missed by players), Field Manual.
+  blocks in Construction are missed by players). The Field Manual is loose in the tab ([MANUAL.md](MANUAL.md)).
 - Ore stays in Nature > Ores (vanilla parity). Neon Letters keep their own group in the letters pack; it shows after the
   three. `tests/packContract.test.mjs` keeps definitions and catalog equal.
 

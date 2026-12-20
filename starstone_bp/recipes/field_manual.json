@@ -3,7 +3,7 @@
   "minecraft:recipe_shaped": {
     "description": { "identifier": "tel_starstone:field_manual_recipe" },
     "tags": ["crafting_table"],
-    "unlock": [{ "item": "tel_starstone:dust" }],
+    "unlock": { "context": "AlwaysUnlocked" },
     "pattern": ["P", "S"],
     "key": {
       "P": { "item": "minecraft:glass_pane" },

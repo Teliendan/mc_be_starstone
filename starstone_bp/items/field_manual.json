@@ -4,8 +4,7 @@
     "description": {
       "identifier": "tel_starstone:field_manual",
       "menu_category": {
-        "category": "items",
-        "group": "tel_starstone:itemGroup.name.materials"
+        "category": "items"
       }
     },
     "components": {

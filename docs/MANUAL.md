@@ -9,8 +9,8 @@ picture match the notes.
 - Every player is given one the first time they join a world with the mod on (also in existing worlds). The flag is
   the player's dynamic property `tel_starstone:manual_given`. If the inventory is full, the manual drops at the
   player's feet.
-- Recipe: Glass Pane above Starstone Dust, shaped, unlocked by picking up Dust. Stacks to 1. Creative: Starstone
-  Materials group, last.
+- Recipe: Glass Pane above Starstone Dust, shaped, always unlocked (everyone is given one). Stacks to 1. Creative: loose
+  in the Items tab, like vanilla's Book and Quill (owner: the manual is meta, not a Starstone part).
 
 ## Files
 
@@ -80,7 +80,7 @@ A block is not done until the manual covers it. `tests/manual.test.mjs` fails un
 3. Fixed contacts: "If it stays dark" (`dark.p3`) and the wiki record `network/check-ends` name it.
 4. A sheet of its own, or a place on an existing one (`sheet`), and a wiki feature.
 
-The `unlocks` picture reads the recipes itself and stops on a result without an icon (`RESULT_ICONS` or `icon` above).
+The `unlocks` picture reads the recipes of both BPs (letters too, owner) and stops on a result without an icon (`RESULT_ICONS` or `icon` above).
 Not checked, so look at the picture, and whether `trap_power` or `credit` need the block too.
 
 ## Pictures
