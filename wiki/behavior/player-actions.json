@@ -1184,12 +1184,12 @@
    },
    {
     "path": "starstone_bp/scripts/sorter.js",
-    "sha256": "2081ec97c518dcc9e3a9bcb0764c12933b851f5fee49f7da08673854ed16f362"
+    "sha256": "da84b1ba5db72b308918eaf097cbc41e4fe68390d940b07e4e7941ac5ed1cda4"
    }
   ],
   "featureId": "tel_starstone:sorter",
   "id": "tel_starstone:sorter/use",
-  "text": "An item filter in one block. While its network has power it moves the items you chose from above it into the container at its spout, up to {{tel_starstone:sorter/speed}} a second from containers, four times as fast as a hopper. Everything else stays where it was, and if the container is full or missing, the Sorter takes nothing."
+  "text": "An item filter in one block. While its network has power it moves the items you chose from above it into the container at its spout, up to {{tel_starstone:sorter/speed}} a second from containers, four times as fast as a hopper. Everything else stays where it was. If the container is full or missing, stackable items fill up the filter slots that hold them, and then the Sorter takes nothing more."
  },
  {
   "evidence": [
@@ -1199,12 +1199,12 @@
    },
    {
     "path": "starstone_bp/scripts/sorter.js",
-    "sha256": "2081ec97c518dcc9e3a9bcb0764c12933b851f5fee49f7da08673854ed16f362"
+    "sha256": "da84b1ba5db72b308918eaf097cbc41e4fe68390d940b07e4e7941ac5ed1cda4"
    }
   ],
   "featureId": "tel_starstone:sorter",
   "id": "tel_starstone:sorter/filter",
-  "text": "Use it to open its {{tel_starstone:sorter/slots}} slots and put in one of each item you want. The samples are the filter, not storage, and drop when you break the Sorter. An empty filter moves nothing."
+  "text": "Use it to open its {{tel_starstone:sorter/slots}} slots and put in one of each item you want. One item always stays in each slot as the sample. Extra pieces are sorted too: while the Sorter has power they leave by the spout, or wait in the slot until there is room. Everything in the filter drops when you break the Sorter. An empty filter moves nothing."
  },
  {
   "evidence": [
@@ -1214,7 +1214,7 @@
    },
    {
     "path": "starstone_bp/scripts/sorter.js",
-    "sha256": "2081ec97c518dcc9e3a9bcb0764c12933b851f5fee49f7da08673854ed16f362"
+    "sha256": "da84b1ba5db72b308918eaf097cbc41e4fe68390d940b07e4e7941ac5ed1cda4"
    }
   ],
   "featureId": "tel_starstone:sorter",
@@ -1229,12 +1229,35 @@
    },
    {
     "path": "starstone_bp/scripts/sorter.js",
-    "sha256": "2081ec97c518dcc9e3a9bcb0764c12933b851f5fee49f7da08673854ed16f362"
+    "sha256": "da84b1ba5db72b308918eaf097cbc41e4fe68390d940b07e4e7941ac5ed1cda4"
+   },
+   {
+    "path": "starstone_bp/scripts/sorterMachines.js",
+    "sha256": "08cabdcff3f9cb99bb1508fac0f7c6ddb31516e0d49650cfa6b004774170f7b7"
    }
   ],
   "featureId": "tel_starstone:sorter",
   "id": "tel_starstone:sorter/intake",
-  "text": "It takes from a container right above it, including a hopper that points elsewhere, so you can put Sorters under a running hopper line. With no container above, it picks up dropped items lying or floating past on top, such as in a water stream. It also empties hoppers beside it that point into it, unless redstone has locked them."
+  "text": "It takes from a container right above it, including a hopper that points elsewhere, so you can put Sorters under a running hopper line. A Minecart with Chest, Minecart with Hopper or boat with a chest above it counts too. From a furnace above it takes the finished items and empty buckets, from a Brewing Stand the bottles. With no container block above, it picks up dropped items lying or floating past on top, such as in a water stream. It also empties hoppers beside it that point into it, unless redstone has locked them."
+ },
+ {
+  "evidence": [
+   {
+    "path": "starstone_bp/blocks/sorter.json",
+    "sha256": "a609fd5252a4836aab150e8f597dacec36eaf40eb69f15acb1b96b659c6d2bb0"
+   },
+   {
+    "path": "starstone_bp/scripts/sorter.js",
+    "sha256": "da84b1ba5db72b308918eaf097cbc41e4fe68390d940b07e4e7941ac5ed1cda4"
+   },
+   {
+    "path": "starstone_bp/scripts/sorterMachines.js",
+    "sha256": "08cabdcff3f9cb99bb1508fac0f7c6ddb31516e0d49650cfa6b004774170f7b7"
+   }
+  ],
+  "featureId": "tel_starstone:sorter",
+  "id": "tel_starstone:sorter/targets",
+  "text": "The spout fills chests, barrels, shulker boxes, hoppers, droppers and dispensers, and a Minecart with Chest, Minecart with Hopper or boat with a chest standing there. Furnaces and Brewing Stands work as with a hopper: pointing down, it fills the ingredient slot; from the side, it adds only fuel to a furnace, and only bottles and Blaze Powder to a Brewing Stand. A Crafter fills as from a hopper: empty slots first, then the smallest stacks, never a slot you switched off."
  },
  {
   "evidence": [
@@ -1248,7 +1271,7 @@
    },
    {
     "path": "starstone_bp/scripts/sorter.js",
-    "sha256": "2081ec97c518dcc9e3a9bcb0764c12933b851f5fee49f7da08673854ed16f362"
+    "sha256": "da84b1ba5db72b308918eaf097cbc41e4fe68390d940b07e4e7941ac5ed1cda4"
    }
   ],
   "featureId": "tel_starstone:sorter",
@@ -1267,7 +1290,7 @@
    },
    {
     "path": "starstone_bp/scripts/sorter.js",
-    "sha256": "2081ec97c518dcc9e3a9bcb0764c12933b851f5fee49f7da08673854ed16f362"
+    "sha256": "da84b1ba5db72b308918eaf097cbc41e4fe68390d940b07e4e7941ac5ed1cda4"
    }
   ],
   "featureId": "tel_starstone:sorter",

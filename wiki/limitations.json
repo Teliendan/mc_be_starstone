@@ -3,7 +3,7 @@
     "evidence": [
       {
         "path": "docs/VANILLA_PARITY.md",
-        "sha256": "6ce78cb5d8b7f14c510e913b83e7864f567be3260f5d3abf0cec773a98044646"
+        "sha256": "cb2db9c9ad4d832f7cd4f9ada2a1b04fdd1b7c576fef4fa9cee9f9f9b014a948"
       },
       {
         "path": "starstone_bp/scripts/blockKeys.js",
@@ -211,12 +211,12 @@
     "evidence": [
       {
         "path": "starstone_bp/scripts/sorter.js",
-        "sha256": "2081ec97c518dcc9e3a9bcb0764c12933b851f5fee49f7da08673854ed16f362"
+        "sha256": "da84b1ba5db72b308918eaf097cbc41e4fe68390d940b07e4e7941ac5ed1cda4"
       }
     ],
     "featureId": "tel_starstone:sorter",
     "id": "tel_starstone:sorter/machines",
-    "text": "It does not fill furnaces, brewing stands, crafters and similar blocks directly: put a hopper between. It can take finished items from a furnace or brewing stand above it. Minecarts and boats with chests do not count as containers."
+    "text": "It fills a Crafter but does not take ingredients out of one. Other blocks with special slots, such as a Chiseled Bookshelf, do not work with it. From other add-ons, only wood and coal go into a furnace as fuel; for their other fuels put a hopper between."
   },
   {
     "evidence": [

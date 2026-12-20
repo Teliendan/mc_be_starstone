@@ -186,6 +186,10 @@
       "pattern": "starstone_bp/scripts/sorter.js"
     },
     {
+      "featureId": "tel_starstone:sorter",
+      "pattern": "starstone_bp/scripts/sorterMachines.js"
+    },
+    {
       "featureId": "tel_starstone:launch_pad",
       "pattern": "starstone_bp/scripts/launchPad.js"
     },

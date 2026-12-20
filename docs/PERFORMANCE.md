@@ -28,8 +28,9 @@ no safe in-game network size is claimed, and the real-tick measurement is an ope
 - **Hologram Pedestal**: per powered pedestal with a stored type one native tick every 40 ticks (one Map lookup plus
   `world.getEntity`); nothing per tick. Client cost of the transient display entity is unmeasured; a tablet run with a pedestal
   grid is open.
-- **Sorter**: one beat every 4 ticks, staggered by position: at most 9 slot reads per source, 2 items, 4 dropped stacks; without
-  a container above one `getEntities` on one cell. Nothing while unpowered or with an empty filter beyond two block reads a beat.
+- **Sorter**: one beat every 4 ticks, staggered by position: at most 9 slot reads per source, 2 items, 4 dropped stacks;
+  3 of its own slots only while one holds extras. One
+  `getEntities` around a cell when no container block is above, one more when none is at the spout (boats, minecarts). Nothing while unpowered or with an empty filter beyond two block reads a beat.
   Many Sorters on a tablet: unmeasured.
 - **Launch Pad, Landing Pad**: no work between a jump, a power switch and a fall; each reads the 1-4 blocks under one box. The sparks
   are 48 small faces per powered Landing Pad with one shared flipbook. A large lit floor on a tablet: unmeasured.

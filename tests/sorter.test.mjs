@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { fixture, drain, mc } from './runtimeFixture.mjs';
 const S = await import('../starstone_bp/scripts/sorter.js');
+const M = await import('../starstone_bp/scripts/sorterMachines.js');
 const { sorterFaces, inletFaceOf, mountFaceOf, OPPOSITE_FACE, MACHINE_IDS } = await import('../starstone_bp/scripts/constants.js');
 const { descriptorForBlock } = await import('../starstone_bp/scripts/electricalBlocks.js');
 const { discoverNetwork } = await import('../starstone_bp/scripts/networkGraph.js');
@@ -12,7 +13,8 @@ const json = path => JSON.parse(readFileSync(path, 'utf8'));
 
 // --- Item and container model (amounts, maximum stack, data that blocks stacking, potions) ------------------------
 class Stack {
-    constructor(typeId, amount = 1, { max = 64, data = '', potion } = {}) { Object.assign(this, { typeId, amount, max, data, potion }); }
+    constructor(typeId, amount = 1, { max = 64, data = '', potion, tags = [] } = {}) { Object.assign(this, { typeId, amount, max, data, potion, tags }); }
+    hasTag(tag) { return this.tags.includes(tag); }
     get maxAmount() { return this.max; }
     clone() { return new Stack(this.typeId, this.amount, this); }
     isStackableWith(o) { return this.max > 1 && this.typeId === o.typeId && this.data === o.data; }
@@ -36,6 +38,7 @@ class Box {
         return rest;
     }
     transferItem(i, to) { const rest = to.addItem(this.slots[i]); this.slots[i] = rest; return rest; }
+    moveItem(i, to, box) { assert.equal(box.slots[to], undefined, 'never over another item'); box.slots[to] = this.slots[i]; this.slots[i] = undefined; }
     count(typeId) { return this.slots.reduce((n, s) => n + (s?.typeId === typeId ? s.amount : 0), 0); }
 }
 const gem = n => new Stack('minecraft:diamond', n);
@@ -86,24 +89,43 @@ for (const id of ['chest', 'trapped_chest', 'barrel', 'hopper', 'dropper', 'disp
     assert.equal(S.sourceSlots(`minecraft:${id}`), 'all', id);
 }
 for (const id of ['furnace', 'lit_furnace', 'brewing_stand', 'crafter', 'chiseled_bookshelf', 'air'])
-    assert.ok(!S.acceptsItems(`minecraft:${id}`), `${id} needs a hopper between`);
-assert.deepEqual(S.sourceSlots('minecraft:lit_furnace'), [2], 'only the result');
+    assert.ok(!S.acceptsItems(`minecraft:${id}`), `${id} is no plain storage`);
+assert.equal(S.sourceSlots('minecraft:crafter'), undefined, 'a crafter needs a hopper between');
+assert.deepEqual(S.sourceSlots('minecraft:lit_furnace'), [2, 1], 'the result, and the bucket in the fuel slot');
 assert.deepEqual(S.sourceSlots('minecraft:brewing_stand'), [1, 2, 3], 'only the bottles');
 assert.equal(S.sourceSlots('minecraft:air'), undefined);
+for (const id of ['coal', 'lava_bucket', 'oak_log', 'stripped_bamboo_block', 'bamboo_mosaic_stairs', 'pale_oak_chest_boat', 'bamboo_raft',
+    'wooden_pickaxe', 'red_wool', 'cherry_shelf', 'poplar_planks', 'stick']) assert.ok(M.isFuel(new Stack(`minecraft:${id}`)), `${id} burns`);
+for (const id of ['crimson_planks', 'warped_stem', 'stripped_warped_hyphae', 'red_carpet', 'stone_slab', 'iron_door', 'copper_chest',
+    'diamond', 'oak_leaves', 'bucket']) assert.ok(!M.isFuel(new Stack(`minecraft:${id}`, 1, { tags: ['wood', 'minecraft:planks'] })), `${id} does not burn`);
+for (const tag of ['wood', 'minecraft:logs_that_burn', 'minecraft:planks', 'minecraft:wooden_slabs', 'minecraft:coals'])
+    assert.ok(M.isFuel(new Stack('other:thing', 1, { tags: ['other:x', tag] })), `add-on items tagged ${tag} burn`);
+assert.ok(!M.isFuel(new Stack('other:coal')) && !M.isFuel(new Stack('other:fence', 1, { tags: ['stone', 'minecraft:logs'] })), 'other add-on items stay out');
+const fill = (block, above, item) => M.fillSlots(`minecraft:${block}`, above, new Stack(`minecraft:${item}`));
+assert.deepEqual([fill('furnace', true, 'raw_iron'), fill('lit_smoker', true, 'coal'), fill('blast_furnace', false, 'coal'), fill('furnace', false, 'raw_iron')],
+    [[0], [0], [1], []], 'furnaces: ingredient from above, only fuel from the side');
+assert.deepEqual([fill('brewing_stand', true, 'nether_wart'), fill('brewing_stand', true, 'potion'), fill('brewing_stand', true, 'dirt'),
+    fill('brewing_stand', false, 'blaze_powder'), fill('brewing_stand', false, 'splash_potion'), fill('brewing_stand', false, 'nether_wart')],
+[[0], [], [], [4], [1, 2, 3], []], 'brewing stand: ingredients from above, powder and bottles from the side');
 assert.ok(S.acceptsItems('other:crate'), "other add-ons' containers");
 assert.ok(!S.acceptsItems(ID) && !S.sourceSlots(ID), "a Sorter's filter is never storage");
 
 // --- Runtime ----------------------------------------------------------------------------------------------------------
-let now = 0, cleared = 0, drops = [];
+let now = 0, cleared = 0, drops = [], carts = [];
 mc.system.clearRun = () => { cleared++; };
 const f = fixture(); f.dim.id = 'test:sorter-run';
+const others = [{ typeId: 'minecraft:cow', id: 'cow', location: { x: 0.5, y: 2, z: 0.5 }, getComponent: () => assert.fail('only drops and carts are read') }];
 f.dim.getEntities = ({ type, location: l, volume: v }) => {
-    assert.equal(type, 'minecraft:item');
-    assert.deepEqual(v, { x: 1, y: 1, z: 1 });
-    return drops.filter(d => ['x', 'y', 'z'].every(a => d.location[a] >= l[a] && d.location[a] <= l[a] + 1));
+    assert.equal(type, undefined);
+    return [...others, ...drops, ...carts].filter(d => ['x', 'y', 'z'].every(a => d.location[a] >= l[a] && d.location[a] <= l[a] + v[a]));
 };
+let ids = 0;
+function cart(kind, location, box) {
+    carts.push({ typeId: `minecraft:${kind}`, id: `cart${ids++}`, location, getComponent: id => (id === 'minecraft:inventory' ? { container: box } : undefined) });
+    return box;
+}
 function drop(item, location, velocity = { x: 0.1, y: 0, z: 0 }) {
-    const entity = { item, location, velocity, getVelocity: () => entity.velocity, clearVelocity() { entity.velocity = { x: 0, y: 0, z: 0 }; },
+    const entity = { typeId: 'minecraft:item', id: `drop${ids++}`, item, location, velocity, getVelocity: () => entity.velocity, clearVelocity() { entity.velocity = { x: 0, y: 0, z: 0 }; },
         applyImpulse(v) { entity.velocity = v; }, remove() { drops = drops.filter(d => d !== entity); },
         getComponent: id => (id === 'minecraft:item' ? { itemStack: entity.item.clone() } : undefined) };
     drops.push(entity);
@@ -140,10 +162,15 @@ run(1 * S.BEAT); assert.ok(large.reads <= S.SLOTS_PER_BEAT);
 run(20 * S.BEAT); assert.equal(large.count('minecraft:diamond'), 0);
 assert.equal(chest.count('minecraft:diamond'), 67);
 
-// Full target: nothing is taken; nearly full: only what fits.
+// Filter slot 0 already full (not re-armed, so not seen as extras): a blocked target then blocks the source too.
+const brim = () => { samples.slots[0] = gem(64); }, single = () => { samples.slots[0] = gem(1); };
+
+// Full target and full filter slot: nothing is taken; nearly full: only what fits.
+brim();
 const full = store('minecraft:barrel', 0, 0, 0, new Box(1, [gem(63)]));
 large.slots[0] = gem(5); run(200);
 assert.deepEqual([full.count('minecraft:diamond'), large.count('minecraft:diamond')], [64, 4]);
+single();
 
 // Tools move as the real stack, only into a free slot.
 samples.slots[1] = sword('sample'); S.armSorter(sorter);
@@ -167,13 +194,13 @@ drop(bread(5), { x: 0.5, y: 2.1, z: 0.5 }); drop(gem(40), { x: 0.2, y: 2.1, z: 0
 run(S.BEAT);
 assert.equal(pit.count('minecraft:diamond'), 40, 'taken whole in one beat');
 assert.deepEqual(drops.map(d => [d.item.typeId, d.item.amount]), [['minecraft:bread', 5], ['minecraft:diamond', 7]]);
-pit.slots[1] = bread(64); drops = []; drop(gem(64), { x: 0.5, y: 2.1, z: 0.5 });
+pit.slots[1] = bread(64); drops = []; brim(); drop(gem(64), { x: 0.5, y: 2.1, z: 0.5 });
 run(S.BEAT);
 assert.equal(pit.count('minecraft:diamond'), 64);
 assert.deepEqual(drops.map(d => [d.item.amount, d.velocity]), [[40, { x: 0.1, y: 0, z: 0 }]]);
 const kept = drops[0]; run(40);
 assert.equal(drops[0], kept, 'a full target leaves the drop alone');
-drops = [];
+drops = []; single();
 
 // Hoppers beside it feed it only when they point into it and are not locked; the spout side is never a source.
 const out = store('minecraft:chest', 0, 0, 0, new Box(27));
@@ -191,7 +218,120 @@ store('minecraft:chest', 0, 2, 0, new Box(27, [gem(2)]));
 run(60);
 assert.deepEqual([west, out].map(b => b.count('minecraft:diamond')), [2, 4]);
 
-// No target, or another Sorter as target: nothing leaves the source.
+// --- Furnace: from above into the ingredient slot, stacking up to the maximum; from the side only fuel --------------------
+store(ID, 0, 1, 0, samples, { 'minecraft:block_face': 'up', [POWERED]: true });
+const only = (...items) => { samples.slots = Array.from({ length: 9 }, (_, i) => items[i]); S.armSorter(f.dim.getBlock({ x: 0, y: 1, z: 0 })); };
+const supply = (...items) => store('minecraft:chest', 0, 2, 0, new Box(27, items));
+const iron = n => new Stack('minecraft:raw_iron', n), coal = n => new Stack('minecraft:coal', n);
+only(iron(1), coal(1));
+let from = supply(iron(64), iron(6));
+const furnace = store('minecraft:lit_furnace', 0, 0, 0, new Box(3, [iron(60), coal(2)]));
+run(200);
+assert.deepEqual(furnace.slots.map(i => i && [i.typeId, i.amount]), [['minecraft:raw_iron', 64], ['minecraft:coal', 2], undefined], 'never the fuel or result slot');
+assert.deepEqual([samples.slots[0].amount, from.count('minecraft:raw_iron')], [64, 3], 'then the filter slot fills, and the rest stays');
+f.store.delete('0,2,0'); furnace.slots[0] = iron(50);
+drop(iron(20), { x: 0.5, y: 2.1, z: 0.5 }); run(S.BEAT);
+assert.deepEqual([furnace.slots[0].amount, drops.map(d => d.item.amount)], [64, [6]], 'drops too, without loss');
+drops = [];
+store(ID, 0, 1, 0, samples, { 'minecraft:block_face': 'east', [POWERED]: true });          // spout west
+const side = store('minecraft:furnace', -1, 1, 0, new Box(3));
+from = supply(iron(5), coal(5)); run(200);
+assert.deepEqual([side.slots[0], side.slots[1].amount, from.count('minecraft:raw_iron'), from.count('minecraft:coal')], [undefined, 5, 5, 0]);
+const door = n => new Stack('tel_lothlorien:mallorn_door', n, { tags: ['wood', 'minecraft:is_axe_item_destructible'] });
+only(door(1)); side.slots[1] = undefined; from = supply(door(3)); run(100);
+assert.deepEqual([side.slots[1].typeId, side.slots[1].amount], ['tel_lothlorien:mallorn_door', 3], "another add-on's wood as fuel");
+const bucket = () => new Stack('minecraft:lava_bucket', 1, { max: 1 });
+only(bucket()); side.slots[1] = undefined; from = supply(bucket(), bucket()); run(200);
+assert.deepEqual([side.count('minecraft:lava_bucket'), from.count('minecraft:lava_bucket')], [1, 1], 'one bucket in the slot, the next waits');
+
+// A furnace above gives its result and an emptied bucket, never the fuel.
+const bin = store('minecraft:chest', -1, 1, 0, new Box(27));
+only(coal(1), gem(1), new Stack('minecraft:bucket', 1, { max: 16 }));
+const spent = store('minecraft:furnace', 0, 2, 0, new Box(3, [gem(1), coal(8), gem(3)])); run(100);
+assert.deepEqual([spent.count('minecraft:coal'), spent.slots[0].amount, bin.count('minecraft:diamond')], [8, 1, 3]);
+spent.slots[1] = new Stack('minecraft:bucket', 1, { max: 16 }); run(100);
+assert.equal(bin.count('minecraft:bucket'), 1);
+
+// --- Brewing stand: one bottle a slot and powder from the side, reagents from above ------------------------------------------
+const stand = store('minecraft:brewing_stand', -1, 1, 0, new Box(5));
+const wart = new Stack('minecraft:nether_wart', 8), powder = new Stack('minecraft:blaze_powder', 3);
+only(potion('Water'), wart, powder);
+from = supply(wart, powder, ...Array.from({ length: 4 }, () => potion('Water'))); run(400);
+assert.deepEqual(stand.slots.map(i => i?.typeId.slice(10)), [undefined, 'potion', 'potion', 'potion', 'blaze_powder']);
+assert.deepEqual([from.count('minecraft:potion'), from.count('minecraft:nether_wart')], [1, 0]);
+assert.deepEqual([samples.count('minecraft:nether_wart'), samples.count('minecraft:potion')], [16, 1], 'refused at this side: waits in the filter; a bottle never does');
+
+// --- Crafter: as a hopper, one item a slot in reading order, then the smallest stack; switched-off slots stay empty ----------------
+const crafter = f.put('minecraft:crafter', -1, 1, 0, {}), off = new Set([1, 4]);
+const grid = { inputSlotCount: 9, items: Array(9), getInputSlotEnabled: i => !off.has(i), getInputItem: i => grid.items[i]?.clone(),
+    setInputItem(i, item) { assert.ok(!off.has(i), 'a switched-off slot is never written'); grid.items[i] = item?.clone(); } };
+crafter.getComponent = id => (id === 'minecraft:recipe_processing' ? grid : undefined);
+const amounts = () => Array.from(grid.items, i => i?.amount ?? 0);
+only(gem(1), sword('sample')); from = supply(gem(5)); run(200);
+assert.deepEqual([amounts(), from.count('minecraft:diamond')], [[1, 0, 1, 1, 0, 1, 1, 0, 0], 0]);
+grid.items[3] = gem(4); grid.items[7] = bread(1); from = supply(gem(8)); run(200);
+assert.deepEqual(amounts(), [3, 0, 3, 4, 0, 2, 2, 1, 2], 'the empty slot first, then the smallest stacks');
+from = supply(gem(59)); run(2000);
+assert.deepEqual([amounts().reduce((a, b) => a + b) - 1, from.count('minecraft:diamond')], [8 + 67, 0], 'nothing lost or doubled');
+grid.items = Array(9); for (let i = 0; i < 9; i++) if (!off.has(i)) grid.items[i] = gem(64);
+brim(); from = supply(gem(2), sword('worn')); run(200);
+assert.equal(from.count('minecraft:diamond'), 2, 'a full crafter takes nothing');
+grid.items[8] = undefined; from = supply(sword('worn'), sword('other')); run(200);
+assert.deepEqual([grid.items[8].data, from.slots[0], from.slots[1].data], ['worn', undefined, 'other'], 'a tool takes one slot');
+grid.items[8] = gem(10); f.store.delete('0,2,0'); drop(gem(60), { x: 0.5, y: 2.1, z: 0.5 }); run(S.BEAT);
+assert.deepEqual([grid.items[8].amount, drops.map(d => d.item.amount)], [64, [6]], 'drops fill it too');
+drops = [];
+crafter.getComponent = () => undefined; brim(); from = supply(gem(2)); run(40);
+assert.equal(from.count('minecraft:diamond'), 2, 'without the component nothing moves');
+
+// --- More than one in a filter slot: goods. Out by the spout first; what the spout cannot take waits there ------------------------
+const heap = store('minecraft:barrel', -1, 1, 0, new Box(1));
+only(gem(20), sword('sample'), gem(3)); from = supply(); run(400);
+assert.deepEqual([heap.count('minecraft:diamond'), samples.slots.slice(0, 3).map(i => i.amount)], [21, [1, 1, 1]], 'every slot keeps one');
+heap.slots[0] = gem(62); from = supply(gem(10)); run(400);
+assert.deepEqual([heap.slots[0].amount, samples.slots[0].amount, samples.slots[2].amount, from.count('minecraft:diamond')], [64, 9, 1, 0], 'output first, then the filter');
+only(...samples.slots); heap.slots[0] = undefined; from = supply(gem(5)); run(400);
+assert.deepEqual([heap.slots[0].amount, samples.count('minecraft:diamond'), from.count('minecraft:diamond')], [8 + 5, 2, 0], 'all sorted once there is room, nothing lost or doubled');
+assert.equal(samples.slots.filter(Boolean).length, 3, 'no new samples');
+only(gem(54)); f.store.delete('0,2,0');
+heap.slots[0] = gem(64); drop(gem(20), { x: 0.5, y: 2.1, z: 0.5 }); run(S.BEAT);
+assert.deepEqual([samples.slots[0].amount, drops.map(d => d.item.amount)], [64, [10]], 'a drop: the filter takes what fits, the rest stays');
+drops = []; only(gem(1)); samples.slots[0] = gem(60); heap.slots[0] = gem(58); drop(gem(20), { x: 0.5, y: 2.1, z: 0.5 }); run(S.BEAT);
+assert.deepEqual([heap.slots[0].amount, samples.slots[0].amount, drops.map(d => d.item.amount)], [64, 64, [10]], 'split over spout, filter and ground without loss');
+drops = []; samples.slots[0] = gem(1); heap.slots[0] = gem(58); drop(gem(20), { x: 0.5, y: 2.1, z: 0.5 }); run(S.BEAT);
+assert.deepEqual([heap.slots[0].amount, samples.slots[0].amount, drops.length], [64, 15, 0], 'only the rest goes to the filter');
+f.store.delete('-1,1,0'); only(gem(1)); from = supply(gem(70), sword('a')); run(800);
+assert.deepEqual([samples.slots[0].amount, from.count('minecraft:diamond')], [64, 7], 'nothing at the spout: the filter fills, then it stops');
+only(gem(64)); from = supply(); run(400);
+assert.equal(samples.slots[0].amount, 64, 'nowhere to go: they stay');
+
+// --- Boats and minecarts: both ends, by any overlap of the hitbox -----------------------------------------------------------
+only(gem(1)); f.store.delete('-1,1,0'); f.store.delete('0,2,0');
+const boat = cart('chest_boat', { x: -1.1, y: 1.3, z: 0.5 }, new Box(27));                 // reaches 0.6 into the spout's cell
+const wagon = cart('hopper_minecart', { x: 0.5, y: 2.06, z: 0.9 }, new Box(5, [gem(7), bread(2)]));
+cart('chest_minecart', { x: 1.6, y: 2.06, z: 0.5 }, new Box(27, [gem(5)]));                // just outside the cell above
+drop(gem(30), { x: 0.2, y: 2.1, z: 0.5 }); drop(gem(9), { x: -0.2, y: 2.1, z: 0.5 });
+run(100);
+assert.deepEqual([boat.count('minecraft:diamond'), wagon.count('minecraft:diamond'), wagon.count('minecraft:bread'), carts[2].getComponent('minecraft:inventory').container.count('minecraft:diamond')],
+    [37, 0, 2, 5], 'a cart above and the drops around it');
+assert.deepEqual(drops.map(d => d.item.amount), [9], 'a drop outside the cell stays');
+// One boat across both cells is never sorted into itself.
+carts = []; drops = [];
+const both = cart('chest_boat', { x: -0.1, y: 1.8, z: 0.5 }, new Box(27, [bread(1), gem(10)])); run(200);
+assert.deepEqual([both.count('minecraft:diamond'), both.slots[1].amount], [10, 10]);
+// A full boat gives way to the next one; a container block comes before both.
+carts = [];
+const fullBoat = cart('chest_boat', { x: -0.5, y: 1, z: 0.5 }, new Box(1, [bread(64)])), next = cart('chest_minecart', { x: -0.5, y: 1, z: 0.5 }, new Box(27));
+supply(gem(2)); run(40);
+assert.deepEqual([fullBoat.count('minecraft:diamond'), next.count('minecraft:diamond')], [0, 2]);
+const first = store('minecraft:barrel', -1, 1, 0, new Box(27)); supply(gem(2)); run(40);
+assert.deepEqual([first.count('minecraft:diamond'), next.count('minecraft:diamond')], [2, 2]);
+carts = [];
+assert.ok(S.overlapsCell({ x: 0.5, y: 0.6, z: 0.5 }, [1.4, 0.455], { x: 0, y: 1, z: 0 }), 'a boat from below reaches in');
+assert.ok(!S.overlapsCell({ x: 0.5, y: 0.5, z: 0.5 }, [1.4, 0.455], { x: 0, y: 1, z: 0 }));
+
+// No target, or another Sorter as target: with the filter slot full, nothing leaves the source.
+brim();
 const src = store('minecraft:chest', 0, 2, 0, new Box(27, [gem(2)]));
 f.store.delete('-1,1,0'); run(60);
 store(ID, -1, 1, 0, new Box(9)); run(60);

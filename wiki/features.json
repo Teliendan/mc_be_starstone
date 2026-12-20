@@ -812,7 +812,7 @@
         },
         {
           "path": "starstone_bp/scripts/sorter.js",
-          "sha256": "2081ec97c518dcc9e3a9bcb0764c12933b851f5fee49f7da08673854ed16f362"
+          "sha256": "da84b1ba5db72b308918eaf097cbc41e4fe68390d940b07e4e7941ac5ed1cda4"
         }
       ],
       "id": "tel_starstone:sorter",

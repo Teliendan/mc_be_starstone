@@ -1,22 +1,26 @@
 // sorter.js
 //
 // Starstone Sorter (docs/SORTER.md): while powered it moves the items that match its filter from above (a container, or
-// items lying or floating there) and from hoppers pointing into it, straight into the container at its spout.
+// items lying or floating there) and from hoppers pointing into it, straight into the container at its spout. A chest
+// boat, chest minecart or hopper minecart counts as a container on both ends.
 //
-// - The block's own container holds the filter samples, never the goods: vanilla hoppers ignore custom containers, so
-//   nothing can take the samples, and the move itself is scripted.
+// - The block's own container holds the filter samples. Vanilla hoppers ignore custom containers, so nothing else can take
+//   them, and the move itself is scripted. One item always stays in a slot; more than one is goods: it leaves by the spout
+//   first, and what the spout cannot take waits there (pad).
 // - No script while unpowered: the native looping tick exists only in the powered permutation. It registers the Sorter
 //   and re-reads its filter and side hoppers; one shared interval does the moves, each Sorter on every BEAT-th tick.
-// - Nothing is held in between: an item leaves its source only in the same step in which the target accepts it.
+// - An item leaves its source only in the same step in which the target or a filter slot accepts it.
 
 import { world, system } from "@minecraft/server";
 import { SORTER_ID, STATE_POWERED, sorterFaces } from "./constants.js";
 import { schedulePlaced } from "./cableComponent.js";
+import { isMachine, fillSlots, emptySlots, staysInside, fillCrafter, CRAFTER } from "./sorterMachines.js";
 
 const TAG = "[Starstone]";
 export const BEAT = 4;               // ticks between a Sorter's moves; a hopper passes an item on after 8
 export const ITEMS_PER_BEAT = 2;     // from containers: 2 per 4 ticks = 10 items a second, four times a hopper
 export const SLOTS_PER_BEAT = 9;     // slot reads per beat and source; a large chest is read in turns
+export const OWN_SLOTS_PER_BEAT = 3; // filter slots checked for extras per beat, only while there are any
 export const STACKS_PER_BEAT = 4;    // dropped stacks per beat, taken whole as a hopper does
 const ARMED_COMPONENT = "tel_starstone:sorter_armed";
 const INVENTORY = "minecraft:inventory";
@@ -30,14 +34,16 @@ const HOPPER_FACING_BACK = { north: 3, south: 2, west: 5, east: 4 };
 
 // --- Pure rules (unit-tested) --------------------------------------------------------------
 
-// Plain vanilla storage. Every other vanilla block with an inventory has slots with rules of their own (fuel,
-// ingredients, one item a slot), which a scripted move would break: a hopper in between keeps them.
+// Plain vanilla storage. Furnaces and brewing stands follow sorterMachines.js. Other vanilla blocks with an inventory
+// need a hopper in between. The crafter is a target only, through its own component (fillCrafter).
 const PLAIN = new Set(["chest", "trapped_chest", "barrel", "hopper", "dropper", "dispenser"]);
-// Where a hopper takes finished goods from machines above it: furnace result, brewing stand bottles.
-const RESULT_SLOTS = {
-    furnace: [2], lit_furnace: [2], blast_furnace: [2], lit_blast_furnace: [2], smoker: [2], lit_smoker: [2],
-    brewing_stand: [1, 2, 3]
-};
+// Entities with a container, and their hitboxes (width, height) as in the vanilla entity files.
+const CARTS = new Map([
+    ["minecraft:chest_boat", [1.4, 0.455]], ["minecraft:chest_minecart", [0.98, 0.7]], ["minecraft:hopper_minecart", [0.98, 0.7]]
+]);
+const DROP = "minecraft:item";
+const DROP_SIZE = [0.25, 0.25];
+const REACH = 0.7;                   // half of the widest hitbox: how far outside a cell an overlapping entity can stand
 const isShulkerBox = typeId => typeId.endsWith("shulker_box");
 
 export function acceptsItems(typeId) {
@@ -49,7 +55,14 @@ export function acceptsItems(typeId) {
 
 // The slots to take from: "all", a list, or undefined when the block is no source.
 export function sourceSlots(typeId) {
-    return acceptsItems(typeId) ? "all" : RESULT_SLOTS[typeId.replace("minecraft:", "")];
+    return acceptsItems(typeId) ? "all" : isMachine(typeId) ? emptySlots(typeId) : undefined;
+}
+
+// As a hopper: any part of the hitbox inside the cell counts. Entity locations are the middle of the hitbox's floor.
+export function overlapsCell(location, [width, height], cell) {
+    const reach = (1 + width) / 2;
+    return Math.abs(location.x - cell.x - 0.5) < reach && Math.abs(location.z - cell.z - 0.5) < reach &&
+        location.y < cell.y + 1 && location.y + height > cell.y;
 }
 
 export const phaseOf = l => (((l.x + 2 * l.z + 3 * l.y) % BEAT) + BEAT) % BEAT;
@@ -84,22 +97,79 @@ export function matches(filter, item) {
 
 // --- Moving ------------------------------------------------------------------------------------
 
-// Target: { container, shulker }. Shulker boxes never go into shulker boxes.
+// Target: { container, shulker, machine, fromAbove, entityId }, { grid } for a crafter, or {} when nothing is at the spout;
+// `pad` is the Sorter's own container, for what the target cannot take. Shulker boxes never go into shulker boxes.
 const refuses = (target, item) => target.shulker && isShulkerBox(item.typeId);
+
+// The machine slot that still has room for the item, or undefined.
+function machineSlot(target, item) {
+    return fillSlots(target.machine, target.fromAbove, item).find(slot => {
+        const there = target.container.getItem(slot);
+        return !there || (there.amount < there.maxAmount && there.isStackableWith(item));
+    });
+}
+
+// Put a stack in, as much as fits. Returns the number accepted.
+function store(target, item) {
+    if (target.grid) return fillCrafter(target.grid, item);
+    if (!target.container) return 0;
+    const count = item.amount;
+    if (!target.machine) return count - (target.container.addItem(item)?.amount ?? 0);
+    const slot = machineSlot(target, item);
+    if (slot === undefined) return 0;
+    const held = target.container.getItem(slot)?.amount ?? 0;
+    const accepted = Math.min(count, item.maxAmount - held);
+    const stack = item.clone();
+    stack.amount = held + accepted;
+    target.container.setItem(slot, stack);
+    return accepted;
+}
+
+// Top up the filter slots that hold this item; never an empty slot, which would add a sample.
+function padFilter(own, item) {
+    let left = item.amount;
+    for (let slot = 0; slot < own.size && left > 0; slot++) {
+        const there = own.getItem(slot);
+        const room = there?.isStackableWith(item) ? Math.min(left, there.maxAmount - there.amount) : 0;
+        if (room <= 0) continue;
+        there.amount += room;
+        own.setItem(slot, there);
+        left -= room;
+    }
+    return item.amount - left;
+}
+
+// The target first, then the filter slots. Returns the number accepted.
+function deliver(target, item) {
+    const count = item.amount;          // store may change the stack it is given
+    const moved = store(target, item);
+    if (moved >= count || !target.pad) return moved;
+    item.amount = count - moved;
+    return moved + padFilter(target.pad, item);
+}
 
 // Move up to `limit` of one slot's stack. Returns the number moved.
 function moveFromSlot(source, slot, item, target, limit) {
     if (refuses(target, item)) return 0;
     if (item.maxAmount === 1) {
         // The engine moves the real stack: wear, enchantments, names and box contents go with it.
-        if (!target.container.emptySlotsCount) return 0;
-        source.transferItem(slot, target.container);
+        if (target.grid) {
+            // Not a container: a copy goes in first, then the source slot is cleared.
+            if (!store(target, item)) return 0;
+            source.setItem(slot, undefined);
+        } else if (target.machine) {
+            const to = machineSlot(target, item);
+            if (to === undefined) return 0;
+            source.moveItem(slot, to, target.container);
+        } else {
+            if (!target.container?.emptySlotsCount) return 0;
+            source.transferItem(slot, target.container);
+        }
         return 1;
     }
-    const count = Math.min(limit, item.amount);
     const part = item.clone();
-    part.amount = count;
-    const moved = count - (target.container.addItem(part)?.amount ?? 0);
+    part.amount = Math.min(limit, item.amount);
+    const moved = deliver(target, part);
     if (!moved) return 0;
     if (moved === item.amount) {
         source.setItem(slot, undefined);
@@ -111,15 +181,17 @@ function moveFromSlot(source, slot, item, target, limit) {
 }
 
 // Take matching items from one container, starting at the slot where the last beat stopped. cursors: source key -> slot.
-export function pullFromContainer(source, slots, filter, target, limit, cursors, key) {
+// `keep` items stay in every slot.
+export function pullFromContainer(source, slots, filter, target, limit, cursors, key, keep = 0, slotsPerBeat = SLOTS_PER_BEAT) {
     const count = slots === "all" ? source.size : slots.length;
     let at = (cursors.get(key) ?? 0) % count;
     let moved = 0;
     if (slots !== "all" || source.emptySlotsCount < source.size) {
-        for (let reads = Math.min(count, SLOTS_PER_BEAT); reads > 0 && moved < limit; reads--) {
+        for (let reads = Math.min(count, slotsPerBeat); reads > 0 && moved < limit; reads--) {
             const slot = slots === "all" ? at : slots[at];
             const item = source.getItem(slot);
-            if (item && matches(filter, item)) moved += moveFromSlot(source, slot, item, target, limit - moved);
+            if (item && item.amount > keep && matches(filter, item) && !staysInside(slots, slot, item.typeId))
+                moved += moveFromSlot(source, slot, item, target, Math.min(limit - moved, item.amount - keep));
             if (moved < limit) at = (at + 1) % count;
         }
     }
@@ -127,21 +199,32 @@ export function pullFromContainer(source, slots, filter, target, limit, cursors,
     return moved;
 }
 
-// Take matching dropped stacks in the cell above, whole. What does not fit stays behind as the same drop.
-export function collectDrops(dimension, cell, filter, target) {
+// Dropped items and container entities that reach into a cell. The query is wider than the cell, and the test is ours,
+// so a boat standing half outside counts.
+function entitiesIn(dimension, cell) {
+    const location = { x: cell.x - REACH, y: cell.y - REACH, z: cell.z - REACH };
+    return dimension.getEntities({ location, volume: { x: 1 + 2 * REACH, y: 1 + REACH, z: 1 + 2 * REACH } }).filter(entity => {
+        const size = entity.typeId === DROP ? DROP_SIZE : CARTS.get(entity.typeId);
+        return size && overlapsCell(entity.location, size, cell);
+    });
+}
+
+// Take matching dropped stacks, whole. What does not fit stays behind as the same drop.
+export function collectDrops(dimension, drops, filter, target) {
     let taken = 0;
-    for (const entity of dimension.getEntities({ type: "minecraft:item", location: cell, volume: { x: 1, y: 1, z: 1 } })) {
+    for (const entity of drops) {
         if (taken >= STACKS_PER_BEAT) break;
         const item = entity.getComponent("minecraft:item")?.itemStack;
         if (!item || !matches(filter, item) || refuses(target, item)) continue;
         const before = item.amount;     // addItem is not documented to leave its argument alone
-        const left = target.container.addItem(item);
-        if (left && left.amount >= before) continue;
+        const moved = deliver(target, item);
+        if (!moved) continue;
         taken++;
         const { location } = entity, velocity = entity.getVelocity();
         entity.remove();
-        if (left) {
-            const rest = dimension.spawnItem(left, location);
+        if (moved < before) {
+            item.amount = before - moved;
+            const rest = dimension.spawnItem(item, location);
             rest.clearVelocity();
             rest.applyImpulse(velocity);
         }
@@ -151,7 +234,7 @@ export function collectDrops(dimension, cell, filter, target) {
 
 // --- Registry and beat -----------------------------------------------------------------------
 
-const armed = new Map(); // key -> { dimension, location, phase, filter, hoppers, cursors }
+const armed = new Map(); // key -> { dimension, location, phase, filter, extras, hoppers, cursors }
 let beatHandle;
 
 const keyOf = (dimension, l) => `${dimension.id}|${l.x}|${l.y}|${l.z}`;
@@ -165,7 +248,24 @@ function loadedBlock(dimension, location) {
     return dimension.getBlock(location);
 }
 
-const inventoryOf = block => block?.getComponent(INVENTORY)?.container;
+const inventoryOf = holder => holder?.getComponent(INVENTORY)?.container;
+
+// What the spout feeds: the container block or machine there, else a boat or minecart with a container, one with a free
+// slot first, else {}. undefined: not loaded.
+function targetAt(dimension, cell, spout) {
+    const block = loadedBlock(dimension, cell);
+    if (!block) return undefined;
+    if (block.typeId === CRAFTER) {
+        const grid = block.getComponent("minecraft:recipe_processing");
+        return grid ? { grid } : {};
+    }
+    const { typeId } = block, machine = isMachine(typeId) ? typeId : undefined;
+    const container = machine || acceptsItems(typeId) ? inventoryOf(block) : undefined;
+    if (container) return { container, shulker: isShulkerBox(typeId), machine, fromAbove: spout === "down" };
+    const carts = entitiesIn(dimension, cell).filter(entity => entity.typeId !== DROP)
+        .map(entity => ({ container: inventoryOf(entity), entityId: entity.id })).filter(cart => cart.container);
+    return carts.find(cart => cart.container.emptySlotsCount) ?? carts[0] ?? {};
+}
 
 // A hopper beside the Sorter that points into it and is not locked by redstone (toggle_bit).
 function feeds(block, side) {
@@ -183,6 +283,7 @@ export function armSorter(block) {
         armed.set(key, entry);
     }
     entry.filter = readFilter(inventoryOf(block));
+    entry.extras = !!entry.filter && [...entry.filter.values()].some(samples => samples.some(sample => sample.amount > 1));
     entry.hoppers = SIDES.filter(side => loadedBlock(dimension, beside(location, side))?.typeId === HOPPER);
     beatHandle ??= system.runInterval(() => beatAt(system.currentTick), 1);
 }
@@ -200,12 +301,13 @@ function sort(key, entry) {
     if (block?.typeId !== SORTER_ID || !block.permutation.getState(STATE_POWERED)) { unregister(key); return; }
     if (!filter) return;
     const { spout } = sorterFaces(block.permutation);
-    const targetBlock = loadedBlock(dimension, beside(location, spout));
-    const container = targetBlock && acceptsItems(targetBlock.typeId) ? inventoryOf(targetBlock) : undefined;
-    if (!container) return;
-    const target = { container, shulker: isShulkerBox(targetBlock.typeId) };
+    const target = targetAt(dimension, beside(location, spout), spout);
+    if (!target) return;
 
+    const own = inventoryOf(block);
     let left = ITEMS_PER_BEAT;
+    if (entry.extras) left -= pullFromContainer(own, "all", filter, target, left, cursors, "own", 1, OWN_SLOTS_PER_BEAT);
+    target.pad = own;
     for (const side of entry.hoppers) {
         if (side === spout || left <= 0) continue;
         const hopper = loadedBlock(dimension, beside(location, side));
@@ -216,8 +318,18 @@ function sort(key, entry) {
     if (!aboveBlock) return;
     const slots = sourceSlots(aboveBlock.typeId);
     const source = slots && inventoryOf(aboveBlock);
-    if (!source) collectDrops(dimension, above, filter, target);
-    else if (left > 0) pullFromContainer(source, slots, filter, target, left, cursors, "up");
+    if (source) {
+        if (left > 0) pullFromContainer(source, slots, filter, target, left, cursors, "up");
+        return;
+    }
+    const drops = [];
+    for (const entity of entitiesIn(dimension, above)) {
+        if (entity.typeId === DROP) { drops.push(entity); continue; }
+        // A boat can reach both the cell above and a spout at the side: never move a container into itself.
+        const container = target.entityId !== undefined && entity.id === target.entityId ? undefined : inventoryOf(entity);
+        if (container && left > 0) left -= pullFromContainer(container, "all", filter, target, left, cursors, "up");
+    }
+    collectDrops(dimension, drops, filter, target);
 }
 
 export function beatAt(tick) {

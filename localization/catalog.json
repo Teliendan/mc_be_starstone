@@ -18530,7 +18530,7 @@
           }
         },
         "tel_starstone.manual.sorter.p2": {
-          "source": "Use it and put one of each item in, up to %s. Empty, it moves nothing.",
+          "source": "Use it and put in up to %s kinds of items. One of each stays, extras are sorted. Empty, it moves nothing.",
           "context": {
             "meaning": "Note on manual sheet 4.10 (Sorter); its heading is \"Filter\".",
             "location": "starstone_rp: Field Manual sheet 4.10 notes",
@@ -18552,43 +18552,43 @@
           ],
           "translations": {
             "cs_CZ": {
-              "text": "Otevřete ho a vložte od každého předmětu jeden kus, nejvýš %s. Prázdný nepřesouvá nic.",
-              "based_on": "8d7f53216ccd2cdd7196917896a85e942e492eef3ae007b3951c6a9969c207a4",
+              "text": "Otevřete ho a vložte nejvýš %s druhů předmětů. Od každého jeden zůstane, ostatní roztřídí. Prázdný nepřesouvá nic.",
+              "based_on": "0ad00b2fead160acf783a8662f24ec3d77c046e07eb6538c3d97add584968be6",
               "status": "ai-draft"
             },
             "pl_PL": {
-              "text": "Otwórz go i włóż po jednej sztuce każdego przedmiotu, najwyżej %s. Pusty nic nie przenosi.",
-              "based_on": "8d7f53216ccd2cdd7196917896a85e942e492eef3ae007b3951c6a9969c207a4",
+              "text": "Otwórz go i włóż najwyżej %s rodzajów przedmiotów. Po jednym zostaje, resztę sortuje. Pusty nic nie przenosi.",
+              "based_on": "0ad00b2fead160acf783a8662f24ec3d77c046e07eb6538c3d97add584968be6",
               "status": "ai-draft"
             },
             "es_ES": {
-              "text": "Ábrelo y pon uno de cada objeto, hasta %s. Vacío, no mueve nada.",
-              "based_on": "8d7f53216ccd2cdd7196917896a85e942e492eef3ae007b3951c6a9969c207a4",
+              "text": "Ábrelo y pon hasta %s tipos de objetos. Se queda uno de cada y clasifica el resto. Vacío, no mueve nada.",
+              "based_on": "0ad00b2fead160acf783a8662f24ec3d77c046e07eb6538c3d97add584968be6",
               "status": "ai-draft"
             },
             "es_MX": {
-              "text": "Ábrelo y pon uno de cada objeto, hasta %s. Vacío, no mueve nada.",
-              "based_on": "8d7f53216ccd2cdd7196917896a85e942e492eef3ae007b3951c6a9969c207a4",
+              "text": "Ábrelo y pon hasta %s tipos de objetos. Se queda uno de cada y clasifica el resto. Vacío, no mueve nada.",
+              "based_on": "0ad00b2fead160acf783a8662f24ec3d77c046e07eb6538c3d97add584968be6",
               "status": "ai-draft"
             },
             "pt_PT": {
-              "text": "Abre-o e põe um de cada item, até %s. Vazio, não move nada.",
-              "based_on": "8d7f53216ccd2cdd7196917896a85e942e492eef3ae007b3951c6a9969c207a4",
+              "text": "Abre-o e põe até %s tipos de itens. Fica um de cada e os restantes são separados. Vazio, não move nada.",
+              "based_on": "0ad00b2fead160acf783a8662f24ec3d77c046e07eb6538c3d97add584968be6",
               "status": "ai-draft"
             },
             "pt_BR": {
-              "text": "Abra-o e coloque um de cada item, até %s. Vazio, não move nada.",
-              "based_on": "8d7f53216ccd2cdd7196917896a85e942e492eef3ae007b3951c6a9969c207a4",
+              "text": "Abra-o e coloque até %s tipos de itens. Fica um de cada e o resto é separado. Vazio, não move nada.",
+              "based_on": "0ad00b2fead160acf783a8662f24ec3d77c046e07eb6538c3d97add584968be6",
               "status": "ai-draft"
             },
             "de_DE": {
-              "text": "Öffne ihn und lege je einen Gegenstand hinein, bis zu %s. Leer bewegt er nichts.",
-              "based_on": "8d7f53216ccd2cdd7196917896a85e942e492eef3ae007b3951c6a9969c207a4",
+              "text": "Öffne ihn und lege bis zu %s Arten von Gegenständen hinein. Je einer bleibt, der Rest wird sortiert. Leer bewegt er nichts.",
+              "based_on": "0ad00b2fead160acf783a8662f24ec3d77c046e07eb6538c3d97add584968be6",
               "status": "ai-draft"
             },
             "fr_FR": {
-              "text": "Ouvrez-le et mettez un exemplaire de chaque objet, jusqu'à %s. Vide, il ne déplace rien.",
-              "based_on": "8d7f53216ccd2cdd7196917896a85e942e492eef3ae007b3951c6a9969c207a4",
+              "text": "Ouvrez-le et mettez jusqu'à %s sortes d'objets. Un de chaque reste, le surplus est trié. Vide, il ne déplace rien.",
+              "based_on": "0ad00b2fead160acf783a8662f24ec3d77c046e07eb6538c3d97add584968be6",
               "status": "ai-draft"
             }
           }
@@ -18768,7 +18768,7 @@
           }
         },
         "tel_starstone.manual.sorter.p4": {
-          "source": "Place it against a chest, like a hopper. Furnaces and other machines need a hopper between.",
+          "source": "Place it like a hopper, against a chest, furnace, brewing stand or crafter.",
           "context": {
             "meaning": "Note on manual sheet 4.10 (Sorter); its heading is \"Spout\".",
             "location": "starstone_rp: Field Manual sheet 4.10 notes",
@@ -18784,43 +18784,43 @@
           "placeholders": [],
           "translations": {
             "cs_CZ": {
-              "text": "Přiložte ho k truhle jako násypku. Před pec a další stroje dejte ještě násypku.",
-              "based_on": "e2e3d9c021468af019fe336d7b157507909727115f607542d5be94197be1113c",
+              "text": "Přiložte ho jako násypku k truhle, peci, varnému stojanu nebo výrobnímu bloku.",
+              "based_on": "9fc9fd1be816f6d020abfca0f43319f97a01232a369e299c76026e62a0ebb383",
               "status": "ai-draft"
             },
             "pl_PL": {
-              "text": "Przystaw go do skrzyni jak lejek. Przed piecem i innymi maszynami postaw jeszcze lejek.",
-              "based_on": "e2e3d9c021468af019fe336d7b157507909727115f607542d5be94197be1113c",
+              "text": "Przystaw go jak lejek do skrzyni, pieca, statywu alchemicznego lub automatycznego stołu rzemieślniczego.",
+              "based_on": "9fc9fd1be816f6d020abfca0f43319f97a01232a369e299c76026e62a0ebb383",
               "status": "ai-draft"
             },
             "es_ES": {
-              "text": "Colócalo contra un cofre, como un embudo. Los hornos y otras máquinas necesitan un embudo en medio.",
-              "based_on": "e2e3d9c021468af019fe336d7b157507909727115f607542d5be94197be1113c",
+              "text": "Colócalo como un embudo, contra un cofre, horno, soporte para pociones o fabricante.",
+              "based_on": "9fc9fd1be816f6d020abfca0f43319f97a01232a369e299c76026e62a0ebb383",
               "status": "ai-draft"
             },
             "es_MX": {
-              "text": "Colócalo contra un cofre, como una tolva. Los hornos y otras máquinas necesitan una tolva en medio.",
-              "based_on": "e2e3d9c021468af019fe336d7b157507909727115f607542d5be94197be1113c",
+              "text": "Colócalo como una tolva, contra un cofre, horno, puesto de destilado o fabricador.",
+              "based_on": "9fc9fd1be816f6d020abfca0f43319f97a01232a369e299c76026e62a0ebb383",
               "status": "ai-draft"
             },
             "pt_PT": {
-              "text": "Encosta-o a um baú, como um funil. Fornalhas e outras máquinas precisam de um funil pelo meio.",
-              "based_on": "e2e3d9c021468af019fe336d7b157507909727115f607542d5be94197be1113c",
+              "text": "Encosta-o, como um funil, a um baú, fornalha, posto de poções ou criador.",
+              "based_on": "9fc9fd1be816f6d020abfca0f43319f97a01232a369e299c76026e62a0ebb383",
               "status": "ai-draft"
             },
             "pt_BR": {
-              "text": "Encoste-o em um baú, como um funil. Fornalhas e outras máquinas precisam de um funil no meio.",
-              "based_on": "e2e3d9c021468af019fe336d7b157507909727115f607542d5be94197be1113c",
+              "text": "Encoste-o, como um funil, em um baú, fornalha, suporte de poções ou bancada automática.",
+              "based_on": "9fc9fd1be816f6d020abfca0f43319f97a01232a369e299c76026e62a0ebb383",
               "status": "ai-draft"
             },
             "de_DE": {
-              "text": "Setze ihn wie einen Trichter an eine Truhe. Öfen und andere Maschinen brauchen einen Trichter dazwischen.",
-              "based_on": "e2e3d9c021468af019fe336d7b157507909727115f607542d5be94197be1113c",
+              "text": "Setze ihn wie einen Trichter an eine Truhe, einen Ofen, einen Braustand oder einen Werker.",
+              "based_on": "9fc9fd1be816f6d020abfca0f43319f97a01232a369e299c76026e62a0ebb383",
               "status": "ai-draft"
             },
             "fr_FR": {
-              "text": "Posez-le contre un coffre, comme un entonnoir. Les fours et autres machines demandent un entonnoir entre les deux.",
-              "based_on": "e2e3d9c021468af019fe336d7b157507909727115f607542d5be94197be1113c",
+              "text": "Posez-le comme un entonnoir contre un coffre, un fourneau, un alambic ou un fabricateur.",
+              "based_on": "9fc9fd1be816f6d020abfca0f43319f97a01232a369e299c76026e62a0ebb383",
               "status": "ai-draft"
             }
           }

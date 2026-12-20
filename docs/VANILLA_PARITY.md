@@ -104,7 +104,8 @@ redstone adapters: [ADAPTER-API.md](ADAPTER-API.md); generator toggling: [DESIGN
   (a side click places it on the floor in front, like a carpet). Command removals of a pedestal leave its hologram until chunk
   unload ([HOLOGRAM.md](HOLOGRAM.md)).
 - Sorter: material of the Generator, behaviour of the hopper (placement, sources, not a conductor, chest below opens). Unlike a
-  hopper it is immovable, holds nothing, ignores minecarts and needs a hopper before machines ([SORTER.md](SORTER.md)).
+  hopper it is immovable, holds goods only on top of its samples and takes no ingredients out of a crafter; boats, minecarts, furnaces, brewing stands and filling
+  a crafter as a hopper ([SORTER.md](SORTER.md)).
 - Launch Pad, Landing Pad: material of the Generator. Landing costs nothing, unlike hay (a fifth) and without a slime block's bounce;
   sneaking changes nothing. A launch moves no dropped items ([LAUNCH-PAD.md](LAUNCH-PAD.md)).
 - Silk-Touched ore smelting gives no furnace XP [in game].

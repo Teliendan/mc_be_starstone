@@ -640,7 +640,7 @@ tel_starstone.manual.sorter.p1=While powered, moves the items you choose into a 
 ## Context: Heading of a note on manual sheet 4.10, next to callout number 1; the body follows on the next line: "Use it and put one of each item in, up to %s. Empty, it moves nothing."
 tel_starstone.manual.sorter.h2=Filter
 ## Context: Note on manual sheet 4.10 (Sorter); its heading is "Filter".
-tel_starstone.manual.sorter.p2=Use it and put one of each item in, up to %s. Empty, it moves nothing.
+tel_starstone.manual.sorter.p2=Use it and put in up to %s kinds of items. One of each stays, extras are sorted. Empty, it moves nothing.
 ## Context: Heading of a note on manual sheet 4.10, next to callout number 2; the body follows on the next line: "Takes from a container or drops above, also in water, and from hoppers pointing into it."
 tel_starstone.manual.sorter.h3=Intake
 ## Context: Note on manual sheet 4.10 (Sorter); its heading is "Intake".
@@ -648,7 +648,7 @@ tel_starstone.manual.sorter.p3=Takes from a container or drops above, also in wa
 ## Context: Heading of a note on manual sheet 4.10, next to callout number 3; the body follows on the next line: "Place it against a chest, like a hopper. Furnaces and other machines need a hopper between."
 tel_starstone.manual.sorter.h4=Spout
 ## Context: Note on manual sheet 4.10 (Sorter); its heading is "Spout".
-tel_starstone.manual.sorter.p4=Place it against a chest, like a hopper. Furnaces and other machines need a hopper between.
+tel_starstone.manual.sorter.p4=Place it like a hopper, against a chest, furnace, brewing stand or crafter.
 ## Context: Heading of a note on manual sheet 4.10, next to callout number 4; the body follows on the next line: "The only way in for power: opposite the spout, or away from you when the spout points down."
 tel_starstone.manual.sorter.h5=Socket
 ## Context: Note on manual sheet 4.10 (Sorter); its heading is "Socket".
