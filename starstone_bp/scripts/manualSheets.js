@@ -1050,6 +1050,69 @@ export const SHEETS = [
         ]
       }
     ]
+  },
+  {
+    "id": "sorter",
+    "chapter": 4,
+    "requires": null,
+    "chapterTitle": "tel_starstone.manual.chapter.devices",
+    "title": "tel_starstone.manual.sorter.title",
+    "picture": "textures/tel/starstone/manual/pic_sorter",
+    "rail": "textures/tel/starstone/manual/rail_4",
+    "paras": [
+      {
+        "label": null,
+        "head": null,
+        "lines": [
+          {
+            "body": "tel_starstone.manual.sorter.p1",
+            "args": []
+          }
+        ]
+      },
+      {
+        "label": "1",
+        "head": "tel_starstone.manual.sorter.h2",
+        "lines": [
+          {
+            "body": "tel_starstone.manual.sorter.p2",
+            "args": [
+              "9"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "2",
+        "head": "tel_starstone.manual.sorter.h3",
+        "lines": [
+          {
+            "body": "tel_starstone.manual.sorter.p3",
+            "args": []
+          }
+        ]
+      },
+      {
+        "label": "3",
+        "head": "tel_starstone.manual.sorter.h4",
+        "lines": [
+          {
+            "body": "tel_starstone.manual.sorter.p4",
+            "args": []
+          }
+        ]
+      },
+      {
+        "label": "4",
+        "head": "tel_starstone.manual.sorter.h5",
+        "lines": [
+          {
+            "body": "tel_starstone.manual.sorter.p5",
+            "args": []
+          }
+        ]
+      }
+    ]
   }
 ];
 // Optional pack -> a block type that exists only with it; bit b of the layout variant = pack b present.

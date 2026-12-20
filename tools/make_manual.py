@@ -69,6 +69,8 @@ def read_values(mod=MOD):
         "flame_damage": _js_const("starstone_bp/scripts/timedDevices.js", "FLAME_DAMAGE"),
         "flame_fire": _js_const("starstone_bp/scripts/timedDevices.js", "FLAME_FIRE_SECONDS"),
         "flame_reach": _js_const("starstone_bp/scripts/timedDevices.js", "FLAME_REACH"),
+        "sorter_slots": _json("starstone_bp/blocks/sorter.json")["minecraft:block"]["components"][
+            "minecraft:block_entity"]["container"]["slot_count"],
     }
 
 

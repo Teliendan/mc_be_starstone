@@ -85,7 +85,6 @@ assert.deepEqual(recipe.unlock, [{ item: 'tel_starstone:crystal' }]);
 const catalog = read(`${bp}/item_catalog/crafting_item_catalog.json`);
 const devices = catalog['minecraft:crafting_items_catalog'].categories.flatMap(cat => cat.groups ?? [])
     .find(g => g.group_identifier.name === 'tel_starstone:itemGroup.name.devices');
-assert.equal(devices.items.at(-1), ID, 'last in Starstone Devices (owner decision D5)');
 assert.equal(devices.items.filter(id => id === ID).length, 1);
 assert.ok(read(`${bp}/block_materials.json`).blocks[ID], 'material policy row');
 

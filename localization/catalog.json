@@ -18246,6 +18246,700 @@
               "status": "ai-draft"
             }
           }
+        },
+        "tile.tel_starstone:sorter.name": {
+          "source": "Starstone Sorter",
+          "context": {
+            "meaning": "Starstone Sorter. A full block that sorts items: while its Starstone network is powered it moves the items chosen in its filter from above into the container at its spout. It replaces a redstone item sorter built from hoppers.",
+            "location": "starstone_rp: inventory/block tooltip, entity name or spawn egg",
+            "trigger": "Viewed in inventory, Creative inventory, block targeting or entity UI, as appropriate to this key.",
+            "tone": "Clear Minecraft UI",
+            "grammar": "Standalone noun phrase, no sentence punctuation.",
+            "constraints": "Preserve namespace IDs, commands, coordinates, color codes, placeholder order and lore proper names. Action-bar labels must stay short; no assumed player gender."
+          },
+          "placeholders": [],
+          "translations": {
+            "cs_CZ": {
+              "text": "Starstonový třídič",
+              "based_on": "2dbaae38d262c547b034c0476741d9a72ea2076c1435fe978125ab6e3b3f1a34",
+              "status": "ai-draft"
+            },
+            "pl_PL": {
+              "text": "Sortownik Starstone",
+              "based_on": "2dbaae38d262c547b034c0476741d9a72ea2076c1435fe978125ab6e3b3f1a34",
+              "status": "ai-draft"
+            },
+            "es_ES": {
+              "text": "Clasificador de Starstone",
+              "based_on": "2dbaae38d262c547b034c0476741d9a72ea2076c1435fe978125ab6e3b3f1a34",
+              "status": "ai-draft"
+            },
+            "es_MX": {
+              "text": "Clasificador de Starstone",
+              "based_on": "2dbaae38d262c547b034c0476741d9a72ea2076c1435fe978125ab6e3b3f1a34",
+              "status": "ai-draft"
+            },
+            "pt_PT": {
+              "text": "Classificador de Starstone",
+              "based_on": "2dbaae38d262c547b034c0476741d9a72ea2076c1435fe978125ab6e3b3f1a34",
+              "status": "ai-draft"
+            },
+            "pt_BR": {
+              "text": "Classificador de Starstone",
+              "based_on": "2dbaae38d262c547b034c0476741d9a72ea2076c1435fe978125ab6e3b3f1a34",
+              "status": "ai-draft"
+            },
+            "de_DE": {
+              "text": "Starstone-Sortierer",
+              "based_on": "2dbaae38d262c547b034c0476741d9a72ea2076c1435fe978125ab6e3b3f1a34",
+              "status": "ai-draft"
+            },
+            "fr_FR": {
+              "text": "Trieur à Starstone",
+              "based_on": "2dbaae38d262c547b034c0476741d9a72ea2076c1435fe978125ab6e3b3f1a34",
+              "status": "ai-draft"
+            }
+          }
+        },
+        "tel_starstone.sorter.filter": {
+          "source": "Sorter Filter",
+          "context": {
+            "meaning": "Heading of the Sorter's 9-slot container screen: the slots hold sample items that choose what the Sorter moves; they are not storage.",
+            "location": "starstone_rp: container screen heading, one line above nine slots",
+            "trigger": "Player uses (opens) a placed Starstone Sorter.",
+            "tone": "Clear Minecraft UI",
+            "grammar": "Standalone noun phrase, no sentence punctuation.",
+            "constraints": "Preserve namespace IDs, commands, coordinates, color codes, placeholder order and lore proper names. Action-bar labels must stay short; no assumed player gender."
+          },
+          "placeholders": [],
+          "translations": {
+            "cs_CZ": {
+              "text": "Filtr třídiče",
+              "based_on": "166a4cfb00987d39121dc6d476f0e13741c8af3e152a9bec18591a4fbed039e0",
+              "status": "ai-draft"
+            },
+            "pl_PL": {
+              "text": "Filtr sortownika",
+              "based_on": "166a4cfb00987d39121dc6d476f0e13741c8af3e152a9bec18591a4fbed039e0",
+              "status": "ai-draft"
+            },
+            "es_ES": {
+              "text": "Filtro del clasificador",
+              "based_on": "166a4cfb00987d39121dc6d476f0e13741c8af3e152a9bec18591a4fbed039e0",
+              "status": "ai-draft"
+            },
+            "es_MX": {
+              "text": "Filtro del clasificador",
+              "based_on": "166a4cfb00987d39121dc6d476f0e13741c8af3e152a9bec18591a4fbed039e0",
+              "status": "ai-draft"
+            },
+            "pt_PT": {
+              "text": "Filtro do Classificador",
+              "based_on": "166a4cfb00987d39121dc6d476f0e13741c8af3e152a9bec18591a4fbed039e0",
+              "status": "ai-draft"
+            },
+            "pt_BR": {
+              "text": "Filtro do Classificador",
+              "based_on": "166a4cfb00987d39121dc6d476f0e13741c8af3e152a9bec18591a4fbed039e0",
+              "status": "ai-draft"
+            },
+            "de_DE": {
+              "text": "Sortierfilter",
+              "based_on": "166a4cfb00987d39121dc6d476f0e13741c8af3e152a9bec18591a4fbed039e0",
+              "status": "ai-draft"
+            },
+            "fr_FR": {
+              "text": "Filtre du trieur",
+              "based_on": "166a4cfb00987d39121dc6d476f0e13741c8af3e152a9bec18591a4fbed039e0",
+              "status": "ai-draft"
+            }
+          }
+        },
+        "tel_starstone.manual.sorter.title": {
+          "source": "Sorter",
+          "context": {
+            "meaning": "Title of manual sheet 4.10 (sorter).",
+            "location": "starstone_rp: Field Manual sheet 4.10 header, one line of about 30 characters",
+            "trigger": "Player opens the Starstone Field Manual item and turns to this sheet.",
+            "tone": "Technical manual: plain, short, instructive.",
+            "grammar": "Heading: a short noun phrase, no final punctuation. Notes: full short sentences.",
+            "constraints": "Preserve namespace IDs, commands, numbers and placeholder order. Use the official Minecraft names for vanilla items, blocks and mechanics and the catalog's Starstone names. Short sentences; the notes panel is narrow (about 22 characters per line) and scrolls. No assumed player gender; address the player informally as vanilla does.",
+            "source_paths": [
+              "starstone_bp/scripts/manual.js",
+              "tools/manual_spec.py"
+            ]
+          },
+          "placeholders": [],
+          "translations": {
+            "cs_CZ": {
+              "text": "Třídič",
+              "based_on": "72e5d933e08b9cabace222be3180721259039db0a3e100199ca02671098521ed",
+              "status": "ai-draft"
+            },
+            "pl_PL": {
+              "text": "Sortownik",
+              "based_on": "72e5d933e08b9cabace222be3180721259039db0a3e100199ca02671098521ed",
+              "status": "ai-draft"
+            },
+            "es_ES": {
+              "text": "Clasificador",
+              "based_on": "72e5d933e08b9cabace222be3180721259039db0a3e100199ca02671098521ed",
+              "status": "ai-draft"
+            },
+            "es_MX": {
+              "text": "Clasificador",
+              "based_on": "72e5d933e08b9cabace222be3180721259039db0a3e100199ca02671098521ed",
+              "status": "ai-draft"
+            },
+            "pt_PT": {
+              "text": "Classificador",
+              "based_on": "72e5d933e08b9cabace222be3180721259039db0a3e100199ca02671098521ed",
+              "status": "ai-draft"
+            },
+            "pt_BR": {
+              "text": "Classificador",
+              "based_on": "72e5d933e08b9cabace222be3180721259039db0a3e100199ca02671098521ed",
+              "status": "ai-draft"
+            },
+            "de_DE": {
+              "text": "Sortierer",
+              "based_on": "72e5d933e08b9cabace222be3180721259039db0a3e100199ca02671098521ed",
+              "status": "ai-draft"
+            },
+            "fr_FR": {
+              "text": "Trieur",
+              "based_on": "72e5d933e08b9cabace222be3180721259039db0a3e100199ca02671098521ed",
+              "status": "ai-draft"
+            }
+          }
+        },
+        "tel_starstone.manual.sorter.p1": {
+          "source": "While powered, moves the items you choose into a container.",
+          "context": {
+            "meaning": "Note on manual sheet 4.10 (Sorter), above the numbered notes.",
+            "location": "starstone_rp: Field Manual sheet 4.10 notes",
+            "trigger": "Player opens the Starstone Field Manual item and turns to this sheet.",
+            "tone": "Technical manual: plain, short, instructive.",
+            "grammar": "Heading: a short noun phrase, no final punctuation. Notes: full short sentences.",
+            "constraints": "Preserve namespace IDs, commands, numbers and placeholder order. Use the official Minecraft names for vanilla items, blocks and mechanics and the catalog's Starstone names. Short sentences; the notes panel is narrow (about 22 characters per line) and scrolls. No assumed player gender; address the player informally as vanilla does.",
+            "source_paths": [
+              "starstone_bp/scripts/manual.js",
+              "tools/manual_spec.py"
+            ]
+          },
+          "placeholders": [],
+          "translations": {
+            "cs_CZ": {
+              "text": "Napájený přesouvá vybrané předměty do úložiště.",
+              "based_on": "5f0d80068955bcb6d4d6c190cdbdbf78c966fa372adb9b82fe1f52157dacda80",
+              "status": "ai-draft"
+            },
+            "pl_PL": {
+              "text": "Zasilony przenosi wybrane przedmioty do pojemnika.",
+              "based_on": "5f0d80068955bcb6d4d6c190cdbdbf78c966fa372adb9b82fe1f52157dacda80",
+              "status": "ai-draft"
+            },
+            "es_ES": {
+              "text": "Con energía, pasa los objetos que elijas a un contenedor.",
+              "based_on": "5f0d80068955bcb6d4d6c190cdbdbf78c966fa372adb9b82fe1f52157dacda80",
+              "status": "ai-draft"
+            },
+            "es_MX": {
+              "text": "Con energía, pasa los objetos que elijas a un contenedor.",
+              "based_on": "5f0d80068955bcb6d4d6c190cdbdbf78c966fa372adb9b82fe1f52157dacda80",
+              "status": "ai-draft"
+            },
+            "pt_PT": {
+              "text": "Com energia, passa os itens que escolheres para um contentor.",
+              "based_on": "5f0d80068955bcb6d4d6c190cdbdbf78c966fa372adb9b82fe1f52157dacda80",
+              "status": "ai-draft"
+            },
+            "pt_BR": {
+              "text": "Energizado, passa os itens que você escolher para um recipiente.",
+              "based_on": "5f0d80068955bcb6d4d6c190cdbdbf78c966fa372adb9b82fe1f52157dacda80",
+              "status": "ai-draft"
+            },
+            "de_DE": {
+              "text": "Bringt mit Strom die gewählten Gegenstände in einen Behälter.",
+              "based_on": "5f0d80068955bcb6d4d6c190cdbdbf78c966fa372adb9b82fe1f52157dacda80",
+              "status": "ai-draft"
+            },
+            "fr_FR": {
+              "text": "Alimenté, il envoie les objets choisis dans un conteneur.",
+              "based_on": "5f0d80068955bcb6d4d6c190cdbdbf78c966fa372adb9b82fe1f52157dacda80",
+              "status": "ai-draft"
+            }
+          }
+        },
+        "tel_starstone.manual.sorter.h2": {
+          "source": "Filter",
+          "context": {
+            "meaning": "Heading of a note on manual sheet 4.10, next to callout number 1; the body follows on the next line: \"Use it and put one of each item in, up to %s. Empty, it moves nothing.\"",
+            "location": "starstone_rp: Field Manual sheet 4.10 notes heading",
+            "trigger": "Player opens the Starstone Field Manual item and turns to this sheet.",
+            "tone": "Technical manual: plain, short, instructive.",
+            "grammar": "Heading: a short noun phrase, no final punctuation. Notes: full short sentences.",
+            "constraints": "Preserve namespace IDs, commands, numbers and placeholder order. Use the official Minecraft names for vanilla items, blocks and mechanics and the catalog's Starstone names. Short sentences; the notes panel is narrow (about 22 characters per line) and scrolls. No assumed player gender; address the player informally as vanilla does.",
+            "source_paths": [
+              "starstone_bp/scripts/manual.js",
+              "tools/manual_spec.py"
+            ]
+          },
+          "placeholders": [],
+          "translations": {
+            "cs_CZ": {
+              "text": "Filtr",
+              "based_on": "32c2fac5179e75316a67d4b287afe34f622fe9d85eacb029b40c26621131716e",
+              "status": "ai-draft"
+            },
+            "pl_PL": {
+              "text": "Filtr",
+              "based_on": "32c2fac5179e75316a67d4b287afe34f622fe9d85eacb029b40c26621131716e",
+              "status": "ai-draft"
+            },
+            "es_ES": {
+              "text": "Filtro",
+              "based_on": "32c2fac5179e75316a67d4b287afe34f622fe9d85eacb029b40c26621131716e",
+              "status": "ai-draft"
+            },
+            "es_MX": {
+              "text": "Filtro",
+              "based_on": "32c2fac5179e75316a67d4b287afe34f622fe9d85eacb029b40c26621131716e",
+              "status": "ai-draft"
+            },
+            "pt_PT": {
+              "text": "Filtro",
+              "based_on": "32c2fac5179e75316a67d4b287afe34f622fe9d85eacb029b40c26621131716e",
+              "status": "ai-draft"
+            },
+            "pt_BR": {
+              "text": "Filtro",
+              "based_on": "32c2fac5179e75316a67d4b287afe34f622fe9d85eacb029b40c26621131716e",
+              "status": "ai-draft"
+            },
+            "de_DE": {
+              "text": "Filter",
+              "based_on": "32c2fac5179e75316a67d4b287afe34f622fe9d85eacb029b40c26621131716e",
+              "status": "ai-draft"
+            },
+            "fr_FR": {
+              "text": "Filtre",
+              "based_on": "32c2fac5179e75316a67d4b287afe34f622fe9d85eacb029b40c26621131716e",
+              "status": "ai-draft"
+            }
+          }
+        },
+        "tel_starstone.manual.sorter.p2": {
+          "source": "Use it and put one of each item in, up to %s. Empty, it moves nothing.",
+          "context": {
+            "meaning": "Note on manual sheet 4.10 (Sorter); its heading is \"Filter\".",
+            "location": "starstone_rp: Field Manual sheet 4.10 notes",
+            "trigger": "Player opens the Starstone Field Manual item and turns to this sheet.",
+            "tone": "Technical manual: plain, short, instructive.",
+            "grammar": "Heading: a short noun phrase, no final punctuation. Notes: full short sentences.",
+            "constraints": "Preserve namespace IDs, commands, numbers and placeholder order. Use the official Minecraft names for vanilla items, blocks and mechanics and the catalog's Starstone names. Short sentences; the notes panel is narrow (about 22 characters per line) and scrolls. No assumed player gender; address the player informally as vanilla does.",
+            "source_paths": [
+              "starstone_bp/scripts/manual.js",
+              "tools/manual_spec.py"
+            ]
+          },
+          "placeholders": [
+            {
+              "name": "spike_damage",
+              "type": "string",
+              "meaning": "Number of filter slots (9)."
+            }
+          ],
+          "translations": {
+            "cs_CZ": {
+              "text": "Otevřete ho a vložte od každého předmětu jeden kus, nejvýš %s. Prázdný nepřesouvá nic.",
+              "based_on": "8d7f53216ccd2cdd7196917896a85e942e492eef3ae007b3951c6a9969c207a4",
+              "status": "ai-draft"
+            },
+            "pl_PL": {
+              "text": "Otwórz go i włóż po jednej sztuce każdego przedmiotu, najwyżej %s. Pusty nic nie przenosi.",
+              "based_on": "8d7f53216ccd2cdd7196917896a85e942e492eef3ae007b3951c6a9969c207a4",
+              "status": "ai-draft"
+            },
+            "es_ES": {
+              "text": "Ábrelo y pon uno de cada objeto, hasta %s. Vacío, no mueve nada.",
+              "based_on": "8d7f53216ccd2cdd7196917896a85e942e492eef3ae007b3951c6a9969c207a4",
+              "status": "ai-draft"
+            },
+            "es_MX": {
+              "text": "Ábrelo y pon uno de cada objeto, hasta %s. Vacío, no mueve nada.",
+              "based_on": "8d7f53216ccd2cdd7196917896a85e942e492eef3ae007b3951c6a9969c207a4",
+              "status": "ai-draft"
+            },
+            "pt_PT": {
+              "text": "Abre-o e põe um de cada item, até %s. Vazio, não move nada.",
+              "based_on": "8d7f53216ccd2cdd7196917896a85e942e492eef3ae007b3951c6a9969c207a4",
+              "status": "ai-draft"
+            },
+            "pt_BR": {
+              "text": "Abra-o e coloque um de cada item, até %s. Vazio, não move nada.",
+              "based_on": "8d7f53216ccd2cdd7196917896a85e942e492eef3ae007b3951c6a9969c207a4",
+              "status": "ai-draft"
+            },
+            "de_DE": {
+              "text": "Öffne ihn und lege je einen Gegenstand hinein, bis zu %s. Leer bewegt er nichts.",
+              "based_on": "8d7f53216ccd2cdd7196917896a85e942e492eef3ae007b3951c6a9969c207a4",
+              "status": "ai-draft"
+            },
+            "fr_FR": {
+              "text": "Ouvrez-le et mettez un exemplaire de chaque objet, jusqu'à %s. Vide, il ne déplace rien.",
+              "based_on": "8d7f53216ccd2cdd7196917896a85e942e492eef3ae007b3951c6a9969c207a4",
+              "status": "ai-draft"
+            }
+          }
+        },
+        "tel_starstone.manual.sorter.h3": {
+          "source": "Intake",
+          "context": {
+            "meaning": "Heading of a note on manual sheet 4.10, next to callout number 2; the body follows on the next line: \"Takes from a container or drops above, also in water, and from hoppers pointing into it.\"",
+            "location": "starstone_rp: Field Manual sheet 4.10 notes heading",
+            "trigger": "Player opens the Starstone Field Manual item and turns to this sheet.",
+            "tone": "Technical manual: plain, short, instructive.",
+            "grammar": "Heading: a short noun phrase, no final punctuation. Notes: full short sentences.",
+            "constraints": "Preserve namespace IDs, commands, numbers and placeholder order. Use the official Minecraft names for vanilla items, blocks and mechanics and the catalog's Starstone names. Short sentences; the notes panel is narrow (about 22 characters per line) and scrolls. No assumed player gender; address the player informally as vanilla does.",
+            "source_paths": [
+              "starstone_bp/scripts/manual.js",
+              "tools/manual_spec.py"
+            ]
+          },
+          "placeholders": [],
+          "translations": {
+            "cs_CZ": {
+              "text": "Vstup",
+              "based_on": "fd720bc998728e28b5b48bcfd11fcc1f50b61e71c624afe86b07b3b53e707600",
+              "status": "ai-draft"
+            },
+            "pl_PL": {
+              "text": "Wlot",
+              "based_on": "fd720bc998728e28b5b48bcfd11fcc1f50b61e71c624afe86b07b3b53e707600",
+              "status": "ai-draft"
+            },
+            "es_ES": {
+              "text": "Entrada",
+              "based_on": "fd720bc998728e28b5b48bcfd11fcc1f50b61e71c624afe86b07b3b53e707600",
+              "status": "ai-draft"
+            },
+            "es_MX": {
+              "text": "Entrada",
+              "based_on": "fd720bc998728e28b5b48bcfd11fcc1f50b61e71c624afe86b07b3b53e707600",
+              "status": "ai-draft"
+            },
+            "pt_PT": {
+              "text": "Entrada",
+              "based_on": "fd720bc998728e28b5b48bcfd11fcc1f50b61e71c624afe86b07b3b53e707600",
+              "status": "ai-draft"
+            },
+            "pt_BR": {
+              "text": "Entrada",
+              "based_on": "fd720bc998728e28b5b48bcfd11fcc1f50b61e71c624afe86b07b3b53e707600",
+              "status": "ai-draft"
+            },
+            "de_DE": {
+              "text": "Einlass",
+              "based_on": "fd720bc998728e28b5b48bcfd11fcc1f50b61e71c624afe86b07b3b53e707600",
+              "status": "ai-draft"
+            },
+            "fr_FR": {
+              "text": "Entrée",
+              "based_on": "fd720bc998728e28b5b48bcfd11fcc1f50b61e71c624afe86b07b3b53e707600",
+              "status": "ai-draft"
+            }
+          }
+        },
+        "tel_starstone.manual.sorter.p3": {
+          "source": "Takes from a container or drops above, also in water, and from hoppers pointing into it.",
+          "context": {
+            "meaning": "Note on manual sheet 4.10 (Sorter); its heading is \"Intake\".",
+            "location": "starstone_rp: Field Manual sheet 4.10 notes",
+            "trigger": "Player opens the Starstone Field Manual item and turns to this sheet.",
+            "tone": "Technical manual: plain, short, instructive.",
+            "grammar": "Heading: a short noun phrase, no final punctuation. Notes: full short sentences.",
+            "constraints": "Preserve namespace IDs, commands, numbers and placeholder order. Use the official Minecraft names for vanilla items, blocks and mechanics and the catalog's Starstone names. Short sentences; the notes panel is narrow (about 22 characters per line) and scrolls. No assumed player gender; address the player informally as vanilla does.",
+            "source_paths": [
+              "starstone_bp/scripts/manual.js",
+              "tools/manual_spec.py"
+            ]
+          },
+          "placeholders": [],
+          "translations": {
+            "cs_CZ": {
+              "text": "Bere z úložiště nebo volně ležící předměty nad sebou, i z vody, a z násypek, které do něj míří.",
+              "based_on": "c99713cb2fd70c71e7c99fa16500f0ab00119e1b0001bc3be89b0f819c0039dc",
+              "status": "ai-draft"
+            },
+            "pl_PL": {
+              "text": "Pobiera z pojemnika lub leżące przedmioty nad sobą, także z wody, oraz z lejków skierowanych w niego.",
+              "based_on": "c99713cb2fd70c71e7c99fa16500f0ab00119e1b0001bc3be89b0f819c0039dc",
+              "status": "ai-draft"
+            },
+            "es_ES": {
+              "text": "Toma de un contenedor o los objetos sueltos que tenga encima, también en agua, y de los embudos que apunten a él.",
+              "based_on": "c99713cb2fd70c71e7c99fa16500f0ab00119e1b0001bc3be89b0f819c0039dc",
+              "status": "ai-draft"
+            },
+            "es_MX": {
+              "text": "Toma de un contenedor o los objetos sueltos que tenga encima, también en agua, y de las tolvas que apunten a él.",
+              "based_on": "c99713cb2fd70c71e7c99fa16500f0ab00119e1b0001bc3be89b0f819c0039dc",
+              "status": "ai-draft"
+            },
+            "pt_PT": {
+              "text": "Tira de um contentor ou os itens soltos por cima, também na água, e dos funis apontados para ele.",
+              "based_on": "c99713cb2fd70c71e7c99fa16500f0ab00119e1b0001bc3be89b0f819c0039dc",
+              "status": "ai-draft"
+            },
+            "pt_BR": {
+              "text": "Pega de um recipiente ou os itens soltos acima dele, também na água, e dos funis apontados para ele.",
+              "based_on": "c99713cb2fd70c71e7c99fa16500f0ab00119e1b0001bc3be89b0f819c0039dc",
+              "status": "ai-draft"
+            },
+            "de_DE": {
+              "text": "Nimmt aus einem Behälter oder lose Gegenstände über sich, auch im Wasser, und aus Trichtern, die auf ihn zeigen.",
+              "based_on": "c99713cb2fd70c71e7c99fa16500f0ab00119e1b0001bc3be89b0f819c0039dc",
+              "status": "ai-draft"
+            },
+            "fr_FR": {
+              "text": "Prend dans un conteneur ou les objets au sol au-dessus, même dans l'eau, et dans les entonnoirs dirigés vers lui.",
+              "based_on": "c99713cb2fd70c71e7c99fa16500f0ab00119e1b0001bc3be89b0f819c0039dc",
+              "status": "ai-draft"
+            }
+          }
+        },
+        "tel_starstone.manual.sorter.h4": {
+          "source": "Spout",
+          "context": {
+            "meaning": "Heading of a note on manual sheet 4.10, next to callout number 3; the body follows on the next line: \"Place it against a chest, like a hopper. Furnaces and other machines need a hopper between.\"",
+            "location": "starstone_rp: Field Manual sheet 4.10 notes heading",
+            "trigger": "Player opens the Starstone Field Manual item and turns to this sheet.",
+            "tone": "Technical manual: plain, short, instructive.",
+            "grammar": "Heading: a short noun phrase, no final punctuation. Notes: full short sentences.",
+            "constraints": "Preserve namespace IDs, commands, numbers and placeholder order. Use the official Minecraft names for vanilla items, blocks and mechanics and the catalog's Starstone names. Short sentences; the notes panel is narrow (about 22 characters per line) and scrolls. No assumed player gender; address the player informally as vanilla does.",
+            "source_paths": [
+              "starstone_bp/scripts/manual.js",
+              "tools/manual_spec.py"
+            ]
+          },
+          "placeholders": [],
+          "translations": {
+            "cs_CZ": {
+              "text": "Výpust",
+              "based_on": "e997e4ac627482c0c4375e3e4d4bb878561aae92037b2e0502ab593ad2e14738",
+              "status": "ai-draft"
+            },
+            "pl_PL": {
+              "text": "Wylot",
+              "based_on": "e997e4ac627482c0c4375e3e4d4bb878561aae92037b2e0502ab593ad2e14738",
+              "status": "ai-draft"
+            },
+            "es_ES": {
+              "text": "Salida",
+              "based_on": "e997e4ac627482c0c4375e3e4d4bb878561aae92037b2e0502ab593ad2e14738",
+              "status": "ai-draft"
+            },
+            "es_MX": {
+              "text": "Salida",
+              "based_on": "e997e4ac627482c0c4375e3e4d4bb878561aae92037b2e0502ab593ad2e14738",
+              "status": "ai-draft"
+            },
+            "pt_PT": {
+              "text": "Saída",
+              "based_on": "e997e4ac627482c0c4375e3e4d4bb878561aae92037b2e0502ab593ad2e14738",
+              "status": "ai-draft"
+            },
+            "pt_BR": {
+              "text": "Saída",
+              "based_on": "e997e4ac627482c0c4375e3e4d4bb878561aae92037b2e0502ab593ad2e14738",
+              "status": "ai-draft"
+            },
+            "de_DE": {
+              "text": "Auslass",
+              "based_on": "e997e4ac627482c0c4375e3e4d4bb878561aae92037b2e0502ab593ad2e14738",
+              "status": "ai-draft"
+            },
+            "fr_FR": {
+              "text": "Sortie",
+              "based_on": "e997e4ac627482c0c4375e3e4d4bb878561aae92037b2e0502ab593ad2e14738",
+              "status": "ai-draft"
+            }
+          }
+        },
+        "tel_starstone.manual.sorter.p4": {
+          "source": "Place it against a chest, like a hopper. Furnaces and other machines need a hopper between.",
+          "context": {
+            "meaning": "Note on manual sheet 4.10 (Sorter); its heading is \"Spout\".",
+            "location": "starstone_rp: Field Manual sheet 4.10 notes",
+            "trigger": "Player opens the Starstone Field Manual item and turns to this sheet.",
+            "tone": "Technical manual: plain, short, instructive.",
+            "grammar": "Heading: a short noun phrase, no final punctuation. Notes: full short sentences.",
+            "constraints": "Preserve namespace IDs, commands, numbers and placeholder order. Use the official Minecraft names for vanilla items, blocks and mechanics and the catalog's Starstone names. Short sentences; the notes panel is narrow (about 22 characters per line) and scrolls. No assumed player gender; address the player informally as vanilla does.",
+            "source_paths": [
+              "starstone_bp/scripts/manual.js",
+              "tools/manual_spec.py"
+            ]
+          },
+          "placeholders": [],
+          "translations": {
+            "cs_CZ": {
+              "text": "Přiložte ho k truhle jako násypku. Před pec a další stroje dejte ještě násypku.",
+              "based_on": "e2e3d9c021468af019fe336d7b157507909727115f607542d5be94197be1113c",
+              "status": "ai-draft"
+            },
+            "pl_PL": {
+              "text": "Przystaw go do skrzyni jak lejek. Przed piecem i innymi maszynami postaw jeszcze lejek.",
+              "based_on": "e2e3d9c021468af019fe336d7b157507909727115f607542d5be94197be1113c",
+              "status": "ai-draft"
+            },
+            "es_ES": {
+              "text": "Colócalo contra un cofre, como un embudo. Los hornos y otras máquinas necesitan un embudo en medio.",
+              "based_on": "e2e3d9c021468af019fe336d7b157507909727115f607542d5be94197be1113c",
+              "status": "ai-draft"
+            },
+            "es_MX": {
+              "text": "Colócalo contra un cofre, como una tolva. Los hornos y otras máquinas necesitan una tolva en medio.",
+              "based_on": "e2e3d9c021468af019fe336d7b157507909727115f607542d5be94197be1113c",
+              "status": "ai-draft"
+            },
+            "pt_PT": {
+              "text": "Encosta-o a um baú, como um funil. Fornalhas e outras máquinas precisam de um funil pelo meio.",
+              "based_on": "e2e3d9c021468af019fe336d7b157507909727115f607542d5be94197be1113c",
+              "status": "ai-draft"
+            },
+            "pt_BR": {
+              "text": "Encoste-o em um baú, como um funil. Fornalhas e outras máquinas precisam de um funil no meio.",
+              "based_on": "e2e3d9c021468af019fe336d7b157507909727115f607542d5be94197be1113c",
+              "status": "ai-draft"
+            },
+            "de_DE": {
+              "text": "Setze ihn wie einen Trichter an eine Truhe. Öfen und andere Maschinen brauchen einen Trichter dazwischen.",
+              "based_on": "e2e3d9c021468af019fe336d7b157507909727115f607542d5be94197be1113c",
+              "status": "ai-draft"
+            },
+            "fr_FR": {
+              "text": "Posez-le contre un coffre, comme un entonnoir. Les fours et autres machines demandent un entonnoir entre les deux.",
+              "based_on": "e2e3d9c021468af019fe336d7b157507909727115f607542d5be94197be1113c",
+              "status": "ai-draft"
+            }
+          }
+        },
+        "tel_starstone.manual.sorter.h5": {
+          "source": "Socket",
+          "context": {
+            "meaning": "Heading of a note on manual sheet 4.10, next to callout number 4; the body follows on the next line: \"The only way in for power: opposite the spout, or away from you when the spout points down.\"",
+            "location": "starstone_rp: Field Manual sheet 4.10 notes heading",
+            "trigger": "Player opens the Starstone Field Manual item and turns to this sheet.",
+            "tone": "Technical manual: plain, short, instructive.",
+            "grammar": "Heading: a short noun phrase, no final punctuation. Notes: full short sentences.",
+            "constraints": "Preserve namespace IDs, commands, numbers and placeholder order. Use the official Minecraft names for vanilla items, blocks and mechanics and the catalog's Starstone names. Short sentences; the notes panel is narrow (about 22 characters per line) and scrolls. No assumed player gender; address the player informally as vanilla does.",
+            "source_paths": [
+              "starstone_bp/scripts/manual.js",
+              "tools/manual_spec.py"
+            ]
+          },
+          "placeholders": [],
+          "translations": {
+            "cs_CZ": {
+              "text": "Zásuvka",
+              "based_on": "24a3bb132a4d3840e0e2ee201b80df1ac6eee86b79556f70db976593035b0fb0",
+              "status": "ai-draft"
+            },
+            "pl_PL": {
+              "text": "Gniazdo",
+              "based_on": "24a3bb132a4d3840e0e2ee201b80df1ac6eee86b79556f70db976593035b0fb0",
+              "status": "ai-draft"
+            },
+            "es_ES": {
+              "text": "Conector",
+              "based_on": "24a3bb132a4d3840e0e2ee201b80df1ac6eee86b79556f70db976593035b0fb0",
+              "status": "ai-draft"
+            },
+            "es_MX": {
+              "text": "Conector",
+              "based_on": "24a3bb132a4d3840e0e2ee201b80df1ac6eee86b79556f70db976593035b0fb0",
+              "status": "ai-draft"
+            },
+            "pt_PT": {
+              "text": "Encaixe",
+              "based_on": "24a3bb132a4d3840e0e2ee201b80df1ac6eee86b79556f70db976593035b0fb0",
+              "status": "ai-draft"
+            },
+            "pt_BR": {
+              "text": "Soquete",
+              "based_on": "24a3bb132a4d3840e0e2ee201b80df1ac6eee86b79556f70db976593035b0fb0",
+              "status": "ai-draft"
+            },
+            "de_DE": {
+              "text": "Anschluss",
+              "based_on": "24a3bb132a4d3840e0e2ee201b80df1ac6eee86b79556f70db976593035b0fb0",
+              "status": "ai-draft"
+            },
+            "fr_FR": {
+              "text": "Prise",
+              "based_on": "24a3bb132a4d3840e0e2ee201b80df1ac6eee86b79556f70db976593035b0fb0",
+              "status": "ai-draft"
+            }
+          }
+        },
+        "tel_starstone.manual.sorter.p5": {
+          "source": "The only way in for power: opposite the spout, or away from you when the spout points down.",
+          "context": {
+            "meaning": "Note on manual sheet 4.10 (Sorter); its heading is \"Socket\".",
+            "location": "starstone_rp: Field Manual sheet 4.10 notes",
+            "trigger": "Player opens the Starstone Field Manual item and turns to this sheet.",
+            "tone": "Technical manual: plain, short, instructive.",
+            "grammar": "Heading: a short noun phrase, no final punctuation. Notes: full short sentences.",
+            "constraints": "Preserve namespace IDs, commands, numbers and placeholder order. Use the official Minecraft names for vanilla items, blocks and mechanics and the catalog's Starstone names. Short sentences; the notes panel is narrow (about 22 characters per line) and scrolls. No assumed player gender; address the player informally as vanilla does.",
+            "source_paths": [
+              "starstone_bp/scripts/manual.js",
+              "tools/manual_spec.py"
+            ]
+          },
+          "placeholders": [],
+          "translations": {
+            "cs_CZ": {
+              "text": "Jediný vstup energie: naproti výpusti, u výpusti dolů na straně odvrácené od vás.",
+              "based_on": "f98b2825483e0ce31c0b56668e90cbed83ff0c282bf8e85ccec6363b59eeb03b",
+              "status": "ai-draft"
+            },
+            "pl_PL": {
+              "text": "Jedyne wejście zasilania: naprzeciw wylotu, a gdy wylot jest na dole, po stronie odwróconej od ciebie.",
+              "based_on": "f98b2825483e0ce31c0b56668e90cbed83ff0c282bf8e85ccec6363b59eeb03b",
+              "status": "ai-draft"
+            },
+            "es_ES": {
+              "text": "La única entrada de energía: frente a la salida, o en el lado opuesto a ti si la salida apunta abajo.",
+              "based_on": "f98b2825483e0ce31c0b56668e90cbed83ff0c282bf8e85ccec6363b59eeb03b",
+              "status": "ai-draft"
+            },
+            "es_MX": {
+              "text": "La única entrada de energía: frente a la salida, o en el lado opuesto a ti si la salida apunta abajo.",
+              "based_on": "f98b2825483e0ce31c0b56668e90cbed83ff0c282bf8e85ccec6363b59eeb03b",
+              "status": "ai-draft"
+            },
+            "pt_PT": {
+              "text": "A única entrada de energia: oposta à saída ou, com a saída para baixo, no lado oposto a ti.",
+              "based_on": "f98b2825483e0ce31c0b56668e90cbed83ff0c282bf8e85ccec6363b59eeb03b",
+              "status": "ai-draft"
+            },
+            "pt_BR": {
+              "text": "A única entrada de energia: oposta à saída ou, com a saída para baixo, no lado oposto a você.",
+              "based_on": "f98b2825483e0ce31c0b56668e90cbed83ff0c282bf8e85ccec6363b59eeb03b",
+              "status": "ai-draft"
+            },
+            "de_DE": {
+              "text": "Der einzige Stromeingang: gegenüber dem Auslass, bei Auslass nach unten auf der dir abgewandten Seite.",
+              "based_on": "f98b2825483e0ce31c0b56668e90cbed83ff0c282bf8e85ccec6363b59eeb03b",
+              "status": "ai-draft"
+            },
+            "fr_FR": {
+              "text": "La seule entrée d'énergie : à l'opposé de la sortie ou, si elle vise le bas, du côté opposé à vous.",
+              "based_on": "f98b2825483e0ce31c0b56668e90cbed83ff0c282bf8e85ccec6363b59eeb03b",
+              "status": "ai-draft"
+            }
+          }
         }
       }
     },

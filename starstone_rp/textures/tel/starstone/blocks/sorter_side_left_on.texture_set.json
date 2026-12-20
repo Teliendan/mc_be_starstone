@@ -1,0 +1,7 @@
+{
+  "format_version": "1.21.30",
+  "minecraft:texture_set": {
+    "color": "sorter_side_left_on",
+    "metalness_emissive_roughness_subsurface": "sorter_side_left_on_mers"
+  }
+}

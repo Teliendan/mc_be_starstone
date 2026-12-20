@@ -154,6 +154,11 @@ assert.deepEqual(read(`${bp}/blocks/ore.json`)['minecraft:block'].description.me
     for (const g of catalog[0].groups) for (const id of g.items) groupOf.set(id, g.group_identifier.name);
     assert.deepEqual(catalog[0].groups.map(g => g.group_identifier.name),
         ['network', 'devices', 'materials'].map(n => `tel_starstone:itemGroup.name.${n}`));
+    // Display order, by use (owner 2026-12-20, docs/DESIGN.md "Creative inventory").
+    assert.deepEqual(catalog[0].groups.map(g => g.items.map(id => id.split(':')[1])), [
+        ['generator', 'cable_item', 'inner_corner_item', 'bridge', 'conduit', 'conduit_elbow', 'redstone_input', 'redstone_output'],
+        ['lamp', 'hologram_pedestal', 'sorter', 'hardlight_panel', 'spike_trap', 'flame_jet'],
+        ['dust', 'compressed_dust', 'crystal', 'starstone_block', 'field_manual']]);
     const defs = [];
     for (const kind of ['items', 'blocks']) for (const file of fs.readdirSync(`${bp}/${kind}`)) {
         const def = read(`${bp}/${kind}/${file}`)[kind === 'items' ? 'minecraft:item' : 'minecraft:block'].description;
@@ -174,7 +179,7 @@ assert.deepEqual(read(`${bp}/blocks/ore.json`)['minecraft:block'].description.me
         assert.deepEqual(node.components['minecraft:support'],{shape:'stair'},`${file} gives no support`);
         assert.equal(node.description.traits?.['minecraft:placement_direction'],undefined,`${file}: placement_direction facing_direction leaks support`);
     }
-    for (const id of ['ore','starstone_block','generator','conduit','conduit_elbow','spike_trap','flame_jet']) {
+    for (const id of ['ore','starstone_block','generator','conduit','conduit_elbow','spike_trap','flame_jet','sorter']) {
         const file = `${bp}/blocks/${id}.json`;
         if (fs.existsSync(file)) assert.equal(read(file)['minecraft:block'].components['minecraft:support'],undefined,`${file} stays a full cube`);
     }

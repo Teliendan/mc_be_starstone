@@ -1170,6 +1170,42 @@ def pic_neon_letters(kit, v):
     return img
 
 
+def hopper_side(d, x, y, b, out="down"):
+    """A hopper seen from the side in a b x b cell: bowl, funnel and its spout, down or to the right."""
+    fill, line = (60, 64, 74, 255), (170, 180, 195, 255)
+    q = b // 4
+    d.rectangle((x + q, y + 2 * q, x + 3 * q, y + 3 * q), fill=fill, outline=line)
+    d.rectangle((x, y, x + b - 1, y + 2 * q), fill=fill, outline=line)
+    if out == "down":
+        d.rectangle((x + 6 * b // 16, y + 3 * q, x + 10 * b // 16, y + b - 1), fill=fill, outline=line)
+    else:
+        d.rectangle((x + 3 * q, y + 2 * q + 2, x + b - 1, y + 3 * q - 1), fill=fill, outline=line)
+
+
+def pic_sorter(kit, v):
+    """Side view of one Sorter in a hopper line: chest below, cable at the socket, a hopper feeding its free side."""
+    img = Image.new("RGBA", (PIC_W, PIC_H), CLEAR)
+    d = ImageDraw.Draw(img)
+    b, x, y = 32, 41, 54
+    for i in range(3):                                      # the line above runs on to the right
+        hopper_side(d, 9 + i * b, y - b, b, out="right")
+    for i, icon in enumerate(("items/diamond", "items/bread", "items/diamond")):
+        img.alpha_composite(kit.icon(kit.van(icon)), (17 + i * b, 4))
+    hopper_side(d, x - b, y, b, out="right")
+    img.alpha_composite(kit.icon(kit.own("blocks/sorter_side_down_on"), b), (x, y))
+    img.alpha_composite(kit.icon(kit.van("blocks/chest_front"), b), (x, y + b))
+    img.alpha_composite(kit.icon(kit.van("items/diamond")), (x + 8, y + b + 13))
+    # the socket on the right side with its cable
+    d.rectangle((x + b, y + 11, x + b + 2, y + 20), fill=CYAN)
+    d.rectangle((x + b + 3, y + 15, PIC_W - 8, y + 16), fill=CABLE)
+    draw = ImageDrawProxy(img, d)
+    note(kit, draw, (x + 6, y + 26), (-24, 20), "1")
+    note(kit, draw, (x + 28, y - 3), (30, 4), "2")
+    note(kit, draw, (x + 28, y + b + 3), (24, 10), "3")
+    note(kit, draw, (x + b + 14, y + 16), (12, 14), "4")
+    return img
+
+
 PICTURES = {
     "ore": pic_ore, "refining": pic_refining, "unlocks": pic_unlocks, "cables": pic_cables, "corners": pic_corners,
     "crossings": pic_crossings, "conduit": pic_conduit, "elbow": pic_elbow, "carries": pic_carries,
@@ -1178,4 +1214,5 @@ PICTURES = {
     "lamp": pic_lamp, "force_field": pic_force_field, "pedestal": pic_pedestal,
     "pedestal_settings": pic_pedestal_settings, "trap_timing": pic_trap_timing, "trap_power": pic_trap_power,
     "spike_trap": pic_spike_trap, "flame_jet": pic_flame_jet, "neon_letters": pic_neon_letters,
+    "sorter": pic_sorter,
 }

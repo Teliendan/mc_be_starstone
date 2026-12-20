@@ -3,7 +3,7 @@
   "evidence": [
    {
     "path": "starstone_bp/block_materials.json",
-    "sha256": "f8124685e54f970de3ae076ca41489b3a033ce77a7950525e9dcbe223441715a"
+    "sha256": "f7e0713122055b73cda9e85f5f4d31daa4685741388497825b1ae6ab84bafc8c"
    },
    {
     "path": "starstone_bp/blocks/cable.json",
@@ -158,7 +158,7 @@
   "evidence": [
    {
     "path": "starstone_bp/block_materials.json",
-    "sha256": "f8124685e54f970de3ae076ca41489b3a033ce77a7950525e9dcbe223441715a"
+    "sha256": "f7e0713122055b73cda9e85f5f4d31daa4685741388497825b1ae6ab84bafc8c"
    },
    {
     "path": "starstone_bp/blocks/inner_corner.json",
@@ -200,7 +200,7 @@
   "evidence": [
    {
     "path": "starstone_bp/block_materials.json",
-    "sha256": "f8124685e54f970de3ae076ca41489b3a033ce77a7950525e9dcbe223441715a"
+    "sha256": "f7e0713122055b73cda9e85f5f4d31daa4685741388497825b1ae6ab84bafc8c"
    },
    {
     "path": "starstone_bp/blocks/bridge.json",
@@ -212,7 +212,7 @@
    },
    {
     "path": "starstone_bp/scripts/electricalBlocks.js",
-    "sha256": "36dc4459a0bad112c29375c0be4cf82771985024eb30286aee4d7182a5f4ca4f"
+    "sha256": "dc9b647184f6cc9f483b019e966f6137122d37defcf9a1f816922e1361e4d29f"
    }
   ],
   "featureId": "tel_starstone:bridge",
@@ -223,7 +223,7 @@
   "evidence": [
    {
     "path": "starstone_bp/block_materials.json",
-    "sha256": "f8124685e54f970de3ae076ca41489b3a033ce77a7950525e9dcbe223441715a"
+    "sha256": "f7e0713122055b73cda9e85f5f4d31daa4685741388497825b1ae6ab84bafc8c"
    },
    {
     "path": "starstone_bp/blocks/conduit.json",
@@ -239,7 +239,7 @@
    },
    {
     "path": "starstone_bp/scripts/electricalBlocks.js",
-    "sha256": "36dc4459a0bad112c29375c0be4cf82771985024eb30286aee4d7182a5f4ca4f"
+    "sha256": "dc9b647184f6cc9f483b019e966f6137122d37defcf9a1f816922e1361e4d29f"
    },
    {
     "path": "starstone_bp/scripts/innerCorner.js",
@@ -262,7 +262,7 @@
    },
    {
     "path": "starstone_bp/scripts/electricalBlocks.js",
-    "sha256": "36dc4459a0bad112c29375c0be4cf82771985024eb30286aee4d7182a5f4ca4f"
+    "sha256": "dc9b647184f6cc9f483b019e966f6137122d37defcf9a1f816922e1361e4d29f"
    },
    {
     "path": "starstone_bp/scripts/innerCorner.js",
@@ -285,7 +285,7 @@
    },
    {
     "path": "starstone_bp/scripts/electricalBlocks.js",
-    "sha256": "36dc4459a0bad112c29375c0be4cf82771985024eb30286aee4d7182a5f4ca4f"
+    "sha256": "dc9b647184f6cc9f483b019e966f6137122d37defcf9a1f816922e1361e4d29f"
    }
   ],
   "featureId": "tel_starstone:conduit_elbow",
@@ -304,7 +304,7 @@
    },
    {
     "path": "starstone_bp/scripts/electricalBlocks.js",
-    "sha256": "36dc4459a0bad112c29375c0be4cf82771985024eb30286aee4d7182a5f4ca4f"
+    "sha256": "dc9b647184f6cc9f483b019e966f6137122d37defcf9a1f816922e1361e4d29f"
    }
   ],
   "featureId": "tel_starstone:conduit_elbow",
@@ -315,7 +315,7 @@
   "evidence": [
    {
     "path": "starstone_bp/block_materials.json",
-    "sha256": "f8124685e54f970de3ae076ca41489b3a033ce77a7950525e9dcbe223441715a"
+    "sha256": "f7e0713122055b73cda9e85f5f4d31daa4685741388497825b1ae6ab84bafc8c"
    },
    {
     "path": "starstone_bp/blocks/generator.json",
@@ -415,7 +415,7 @@
   "evidence": [
    {
     "path": "starstone_bp/block_materials.json",
-    "sha256": "f8124685e54f970de3ae076ca41489b3a033ce77a7950525e9dcbe223441715a"
+    "sha256": "f7e0713122055b73cda9e85f5f4d31daa4685741388497825b1ae6ab84bafc8c"
    },
    {
     "path": "starstone_bp/blocks/lamp.json",
@@ -488,7 +488,7 @@
   "evidence": [
    {
     "path": "starstone_bp/block_materials.json",
-    "sha256": "f8124685e54f970de3ae076ca41489b3a033ce77a7950525e9dcbe223441715a"
+    "sha256": "f7e0713122055b73cda9e85f5f4d31daa4685741388497825b1ae6ab84bafc8c"
    },
    {
     "path": "starstone_bp/blocks/redstone_input.json",
@@ -515,7 +515,7 @@
   "evidence": [
    {
     "path": "starstone_bp/block_materials.json",
-    "sha256": "f8124685e54f970de3ae076ca41489b3a033ce77a7950525e9dcbe223441715a"
+    "sha256": "f7e0713122055b73cda9e85f5f4d31daa4685741388497825b1ae6ab84bafc8c"
    },
    {
     "path": "starstone_bp/blocks/redstone_output.json",
@@ -542,7 +542,7 @@
   "evidence": [
    {
     "path": "starstone_bp/scripts/electricalBlocks.js",
-    "sha256": "36dc4459a0bad112c29375c0be4cf82771985024eb30286aee4d7182a5f4ca4f"
+    "sha256": "dc9b647184f6cc9f483b019e966f6137122d37defcf9a1f816922e1361e4d29f"
    },
    {
     "path": "starstone_bp/scripts/generatorComponent.js",
@@ -557,7 +557,7 @@
   "evidence": [
    {
     "path": "starstone_bp/scripts/electricalBlocks.js",
-    "sha256": "36dc4459a0bad112c29375c0be4cf82771985024eb30286aee4d7182a5f4ca4f"
+    "sha256": "dc9b647184f6cc9f483b019e966f6137122d37defcf9a1f816922e1361e4d29f"
    },
    {
     "path": "starstone_bp/scripts/cableTopology.js",
@@ -576,7 +576,7 @@
   "evidence": [
    {
     "path": "starstone_bp/scripts/electricalBlocks.js",
-    "sha256": "36dc4459a0bad112c29375c0be4cf82771985024eb30286aee4d7182a5f4ca4f"
+    "sha256": "dc9b647184f6cc9f483b019e966f6137122d37defcf9a1f816922e1361e4d29f"
    },
    {
     "path": "starstone_bp/scripts/cableTopology.js",
@@ -595,7 +595,7 @@
   "evidence": [
    {
     "path": "starstone_bp/scripts/electricalBlocks.js",
-    "sha256": "36dc4459a0bad112c29375c0be4cf82771985024eb30286aee4d7182a5f4ca4f"
+    "sha256": "dc9b647184f6cc9f483b019e966f6137122d37defcf9a1f816922e1361e4d29f"
    },
    {
     "path": "starstone_bp/scripts/cableTopology.js",
@@ -608,7 +608,7 @@
   ],
   "featureId": "tel_starstone:network",
   "id": "tel_starstone:network/check-ends",
-  "text": "Some parts connect only at certain faces. A Starstone Conduit connects only at its two ends: run the cable into an end, or break the conduit and place it again from where its end should point. A Starstone Conduit Elbow connects only at its two round ends, and a Spike Trap or Flame Jet only through the round socket on its back. A Starstone Bridge keeps its two lines apart, so follow the powered line straight across."
+  "text": "Some parts connect only at certain faces. A Starstone Conduit connects only at its two ends: run the cable into an end, or break the conduit and place it again from where its end should point. A Starstone Conduit Elbow connects only at its two round ends, and a Spike Trap, Flame Jet or Starstone Sorter only through its round socket. A Starstone Bridge keeps its two lines apart, so follow the powered line straight across."
  },
  {
   "evidence": [
@@ -634,7 +634,7 @@
    },
    {
     "path": "starstone_bp/scripts/constants.js",
-    "sha256": "0b7186e518d429a9052f77e776e45022082a0388764c4c26f94a8d7bf203fd45"
+    "sha256": "f54934972fd76d74d18273c259551238b4c01b7131f4260c17dae74707b9a3c4"
    },
    {
     "path": "starstone_bp/scripts/cornerTopology.js",
@@ -646,7 +646,7 @@
    },
    {
     "path": "starstone_bp/scripts/electricalBlocks.js",
-    "sha256": "36dc4459a0bad112c29375c0be4cf82771985024eb30286aee4d7182a5f4ca4f"
+    "sha256": "dc9b647184f6cc9f483b019e966f6137122d37defcf9a1f816922e1361e4d29f"
    },
    {
     "path": "starstone_bp/scripts/generatorComponent.js",
@@ -666,7 +666,7 @@
    },
    {
     "path": "starstone_bp/scripts/main.js",
-    "sha256": "4e26d1148f28a3c3310e72e8030ae4ece059b233b52bbe4ac8f0cae352723bb8"
+    "sha256": "8aa7cf150e76bab1ca2f67b303eb2b2294fd69dc5e5c13e7f944cd49bc4cd507"
    },
    {
     "path": "starstone_bp/scripts/messages.js",
@@ -674,7 +674,7 @@
    },
    {
     "path": "starstone_bp/scripts/mutationController.js",
-    "sha256": "d33a5d79b89a46df8678ebc6979c698b0d6c2b8e625a0b66252533e36ce84bc8"
+    "sha256": "0f665a0f4d23347ab18843baca05910a17a2b6fcc63f7c01292798a8aea45ebc"
    },
    {
     "path": "starstone_bp/scripts/networkController.js",
@@ -1179,6 +1179,104 @@
  {
   "evidence": [
    {
+    "path": "starstone_bp/blocks/sorter.json",
+    "sha256": "a609fd5252a4836aab150e8f597dacec36eaf40eb69f15acb1b96b659c6d2bb0"
+   },
+   {
+    "path": "starstone_bp/scripts/sorter.js",
+    "sha256": "2081ec97c518dcc9e3a9bcb0764c12933b851f5fee49f7da08673854ed16f362"
+   }
+  ],
+  "featureId": "tel_starstone:sorter",
+  "id": "tel_starstone:sorter/use",
+  "text": "An item filter in one block. While its network has power it moves the items you chose from above it into the container at its spout, up to {{tel_starstone:sorter/speed}} a second from containers, four times as fast as a hopper. Everything else stays where it was, and if the container is full or missing, the Sorter takes nothing."
+ },
+ {
+  "evidence": [
+   {
+    "path": "starstone_bp/blocks/sorter.json",
+    "sha256": "a609fd5252a4836aab150e8f597dacec36eaf40eb69f15acb1b96b659c6d2bb0"
+   },
+   {
+    "path": "starstone_bp/scripts/sorter.js",
+    "sha256": "2081ec97c518dcc9e3a9bcb0764c12933b851f5fee49f7da08673854ed16f362"
+   }
+  ],
+  "featureId": "tel_starstone:sorter",
+  "id": "tel_starstone:sorter/filter",
+  "text": "Use it to open its {{tel_starstone:sorter/slots}} slots and put in one of each item you want. The samples are the filter, not storage, and drop when you break the Sorter. An empty filter moves nothing."
+ },
+ {
+  "evidence": [
+   {
+    "path": "starstone_bp/blocks/sorter.json",
+    "sha256": "a609fd5252a4836aab150e8f597dacec36eaf40eb69f15acb1b96b659c6d2bb0"
+   },
+   {
+    "path": "starstone_bp/scripts/sorter.js",
+    "sha256": "2081ec97c518dcc9e3a9bcb0764c12933b851f5fee49f7da08673854ed16f362"
+   }
+  ],
+  "featureId": "tel_starstone:sorter",
+  "id": "tel_starstone:sorter/matching",
+  "text": "Tools, armour and other items that do not stack match by kind, whatever their wear or enchantments, and beds whatever their colour; potions also need the same effect. Other items match if they would stack with the sample, so a renamed sample matches only items with that name."
+ },
+ {
+  "evidence": [
+   {
+    "path": "starstone_bp/blocks/sorter.json",
+    "sha256": "a609fd5252a4836aab150e8f597dacec36eaf40eb69f15acb1b96b659c6d2bb0"
+   },
+   {
+    "path": "starstone_bp/scripts/sorter.js",
+    "sha256": "2081ec97c518dcc9e3a9bcb0764c12933b851f5fee49f7da08673854ed16f362"
+   }
+  ],
+  "featureId": "tel_starstone:sorter",
+  "id": "tel_starstone:sorter/intake",
+  "text": "It takes from a container right above it, including a hopper that points elsewhere, so you can put Sorters under a running hopper line. With no container above, it picks up dropped items lying or floating past on top, such as in a water stream. It also empties hoppers beside it that point into it, unless redstone has locked them."
+ },
+ {
+  "evidence": [
+   {
+    "path": "starstone_bp/blocks/sorter.json",
+    "sha256": "a609fd5252a4836aab150e8f597dacec36eaf40eb69f15acb1b96b659c6d2bb0"
+   },
+   {
+    "path": "starstone_bp/scripts/constants.js",
+    "sha256": "f54934972fd76d74d18273c259551238b4c01b7131f4260c17dae74707b9a3c4"
+   },
+   {
+    "path": "starstone_bp/scripts/sorter.js",
+    "sha256": "2081ec97c518dcc9e3a9bcb0764c12933b851f5fee49f7da08673854ed16f362"
+   }
+  ],
+  "featureId": "tel_starstone:sorter",
+  "id": "tel_starstone:sorter/placing",
+  "text": "Place it like a hopper: sneak and use it on the side of a chest and the spout points into that chest; use it on the top or underside of a block and the spout points down. The arrows on its sides show the way. A chest under it still opens. Pistons cannot move it."
+ },
+ {
+  "evidence": [
+   {
+    "path": "starstone_bp/blocks/sorter.json",
+    "sha256": "a609fd5252a4836aab150e8f597dacec36eaf40eb69f15acb1b96b659c6d2bb0"
+   },
+   {
+    "path": "starstone_bp/scripts/constants.js",
+    "sha256": "f54934972fd76d74d18273c259551238b4c01b7131f4260c17dae74707b9a3c4"
+   },
+   {
+    "path": "starstone_bp/scripts/sorter.js",
+    "sha256": "2081ec97c518dcc9e3a9bcb0764c12933b851f5fee49f7da08673854ed16f362"
+   }
+  ],
+  "featureId": "tel_starstone:sorter",
+  "id": "tel_starstone:sorter/power",
+  "text": "Power goes in only through the round socket, as on the Spike Trap. It is opposite the spout, or on the side away from you when the spout points down. The Sorter never passes power on. The ring on top glows while it has power."
+ },
+ {
+  "evidence": [
+   {
     "path": "starstone_bp/scripts/neonLetters.js",
     "sha256": "e4eecb29240f189f8de95d9a81951bcb3b6910b60b68172505b02b5c8fe70ea0"
    },
@@ -1276,7 +1374,7 @@
   "evidence": [
    {
     "path": "starstone_bp/block_materials.json",
-    "sha256": "f8124685e54f970de3ae076ca41489b3a033ce77a7950525e9dcbe223441715a"
+    "sha256": "f7e0713122055b73cda9e85f5f4d31daa4685741388497825b1ae6ab84bafc8c"
    },
    {
     "path": "starstone_bp/blocks/hardlight_panel.json",
@@ -1398,7 +1496,7 @@
   "evidence": [
    {
     "path": "starstone_bp/block_materials.json",
-    "sha256": "f8124685e54f970de3ae076ca41489b3a033ce77a7950525e9dcbe223441715a"
+    "sha256": "f7e0713122055b73cda9e85f5f4d31daa4685741388497825b1ae6ab84bafc8c"
    },
    {
     "path": "starstone_bp/blocks/hologram_pedestal.json",

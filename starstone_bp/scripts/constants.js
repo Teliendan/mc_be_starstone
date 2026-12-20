@@ -34,8 +34,10 @@ export const PANEL_SOUND_ON = "tel_starstone.hardlight_panel.on";
 export const PANEL_SOUND_OFF = "tel_starstone.hardlight_panel.off";
 export const GENERATOR_SOUND_ON = "tel_starstone.generator.on";
 export const GENERATOR_SOUND_OFF = "tel_starstone.generator.off";
-// Full-cube timed devices (docs/TRAPS.md): kind "machine", contacts on all but the working face.
-export const MACHINE_IDS = new Set([SPIKE_TRAP_ID, FLAME_JET_ID]);
+// Starstone Sorter (docs/SORTER.md): a free-standing item filter, powered through one inlet face.
+export const SORTER_ID = "tel_starstone:sorter";
+// Full-cube consumers with one inlet face (docs/TRAPS.md, docs/SORTER.md): kind "machine", free-standing, immovable.
+export const MACHINE_IDS = new Set([SPIKE_TRAP_ID, FLAME_JET_ID, SORTER_ID]);
 // Neon letters (optional pack starstone_letters_bp, docs/NEON-LETTERS.md): a plain Starstone-blue block and a
 // hidden dyed block per glyph, both flat consumers like the Lamp. Their ids exist only when that pack is on, so
 // engine filters (event blockTypes, getBlocks includeTypes) must use presentIds(), never these lists directly.
@@ -54,7 +56,7 @@ export const KIND_SOURCE = "source";
 export const KIND_CONSUMER = "consumer";
 export const KIND_ADAPTER_IN = "adapter-in";
 export const KIND_ADAPTER_OUT = "adapter-out";
-// A full-cube consumer (Spike Trap, Flame Jet): no mount face, contacts on every face but its working face.
+// A full-cube consumer (Spike Trap, Flame Jet, Sorter): no mount face, one contact on its inlet face.
 export const KIND_MACHINE = "machine";
 // A Hardlight Panel: six contacts, joins panel groups only (never an ordinary network).
 export const KIND_PANEL = "panel";
@@ -74,6 +76,7 @@ export const KIND_BY_ID = {
     [REDSTONE_OUTPUT_ID]: KIND_ADAPTER_OUT,
     [SPIKE_TRAP_ID]: KIND_MACHINE,
     [FLAME_JET_ID]: KIND_MACHINE,
+    [SORTER_ID]: KIND_MACHINE,
     [HARDLIGHT_PANEL_ID]: KIND_PANEL
 };
 // Block ids of the core pack only: always registered, safe in engine filters.
@@ -145,6 +148,24 @@ export function frontFaceOf(permutation) {
     return OPPOSITE_FACE[facing];
 }
 
+// Sorter, placed like a hopper: minecraft:block_face is the clicked face. On a side face the spout points back at the
+// clicked block and the inlet is opposite; on a top or bottom face the spout points down and the inlet is the side away
+// from the placing player (minecraft:cardinal_direction, the way they looked).
+export const STATE_CARDINAL_DIRECTION = "minecraft:cardinal_direction";
+export function sorterFaces(permutation) {
+    const clicked = permutation.getState(STATE_BLOCK_FACE);
+    if (clicked === FACE_UP || clicked === FACE_DOWN) {
+        return { spout: FACE_DOWN, inlet: permutation.getState(STATE_CARDINAL_DIRECTION) };
+    }
+    return { spout: OPPOSITE_FACE[clicked], inlet: clicked };
+}
+
+// The one face a machine takes power through: a trap's back, the Sorter's inlet.
+export function inletFaceOf(permutation, typeId) {
+    if (typeId !== SORTER_ID) return OPPOSITE_FACE[frontFaceOf(permutation)];
+    try { return sorterFaces(permutation).inlet; } catch { return undefined; }
+}
+
 // A conduit's axis ("x" | "y" | "z") from its facing; undefined without one. Only call it for a conduit: the timed
 // devices carry the same state.
 export function conduitAxisOf(permutation) {
@@ -163,6 +184,8 @@ export function mountFaceOf(permutation) {
     let fixed;
     try { fixed = FIXED_MOUNT_FACE[permutation?.type?.id]; } catch { fixed = undefined; }
     if (fixed !== undefined) return fixed;
+    // The Sorter's block_face is the clicked face it was placed from, not a mount: it stands on its own.
+    if (permutation?.type?.id === SORTER_ID) return undefined;
     let face;
     try { face = permutation.getState(STATE_BLOCK_FACE); } catch { face = undefined; }
     if (face !== undefined) return face;

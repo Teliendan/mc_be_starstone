@@ -47,5 +47,8 @@
     },
     "tel_starstone:hologram_pedestal": {
         "sound": "glass"
+    },
+    "tel_starstone:sorter": {
+        "sound": "stone"
     }
 }

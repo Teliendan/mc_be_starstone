@@ -54,7 +54,7 @@ amount, so a spin made many items circle.
 | D2 | Selection box | 14 x 16 x 14 (the floating item is clickable) | `DECISIONS["selection_size"]` in the generator |
 | D3 | Support for sneak-placed torches and buttons | none (`stair` trick) | `DECISIONS["support_shape"]` |
 | D4 | Inventory icon | top view of the lit block | `make_icon()` in the generator |
-| D5 | Creative position | last in Starstone Devices | `DECISIONS["catalog_position"]` |
+| D5 | Creative position | after the Lamp (groups by use, [DESIGN.md](DESIGN.md)) | `DECISIONS["catalog_position"]` |
 | D6 | Action bar | only "needs power" | `onPlayerInteract` |
 | D7 | Sounds | `random.pop` on set, pitch 0.8 on clear, `random.click` on cycle | `SOUNDS` |
 | D8 | Outer-edge wraps | kept (Lamp parity): a cable on the side of the block below also connects | `cornerTopology.wrapFaces` |

@@ -47,7 +47,7 @@ DECISIONS = {
     # None = vanilla's default full-face support.
     "support_shape": "stair",
     # D5 Creative group position: "last" or "after_lamp".
-    "catalog_position": "last",
+    "catalog_position": "after_lamp",
     # D9 lens look: True = dark lens while unpowered, lit while powered; False = always lit.
     "lens_dark_unpowered": True,
 }

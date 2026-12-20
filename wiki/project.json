@@ -182,6 +182,10 @@
       "pattern": "starstone_bp/scripts/support_neighbor.js"
     },
     {
+      "featureId": "tel_starstone:sorter",
+      "pattern": "starstone_bp/scripts/sorter.js"
+    },
+    {
       "featureId": "tel_starstone:network",
       "pattern": "starstone_bp/scripts/surfaceFrame.js"
     },
@@ -425,6 +429,23 @@
       "label": "Slow: time between bursts",
       "unit": "seconds",
       "featureId": "tel_starstone:flame_jet"
+    },
+    {
+      "file": "starstone_bp/scripts/sorter.js",
+      "id": "tel_starstone:sorter/speed",
+      "constant": "ITEMS_PER_BEAT",
+      "scale": 5,
+      "label": "Speed",
+      "unit": "items per second",
+      "featureId": "tel_starstone:sorter"
+    },
+    {
+      "file": "starstone_bp/blocks/sorter.json",
+      "id": "tel_starstone:sorter/slots",
+      "label": "Filter slots",
+      "pointer": "/minecraft:block/components/minecraft:block_entity/container/slot_count",
+      "unit": "slots",
+      "featureId": "tel_starstone:sorter"
     },
     {
       "file": "starstone_bp/blocks/hardlight_panel.json",

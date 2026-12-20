@@ -50,7 +50,7 @@ A separate electrical network that takes over the wiring role of redstone, with 
 ## Blocks and basic operation
 
 Electrical blocks: cable, bridge (two isolated lanes), conduit, conduit elbow, generator, lamp, redstone input and output,
-Force Field, Hologram Pedestal, Spike Trap, Flame Jet, plus the Inner Corner item. Survival materials: Ore, Dust,
+Force Field, Hologram Pedestal, Spike Trap, Flame Jet, Sorter ([SORTER.md](SORTER.md)), plus the Inner Corner item. Survival materials: Ore, Dust,
 Compressed Dust, Crystal ([SURVIVAL.md](SURVIVAL.md)). `/give @s tel_starstone:cable_item` gives a cable.
 
 - **Lighting**: ore always 3. Active cables, conduits, generators and adapters 1, inactive 0. A bridge emits 1 when either
@@ -115,11 +115,14 @@ Storage block, counterpart of the Block of Redstone: 9 Dust craft one block, one
 
 Items tab, three own groups (`starstone_bp/item_catalog/crafting_item_catalog.json`, catalog order = display order):
 
-- **Starstone Network** (icon Generator): Generator, Cable, Inner Corner, Conduit, Conduit Elbow, Bridge, Redstone Input,
-  Redstone Output. Adapters count as wiring, not devices.
-- **Starstone Devices** (icon Lamp): Lamp, Force Field, Spike Trap, Flame Jet, Hologram Pedestal.
-- **Starstone Materials** (icon Crystal): Dust, Compressed Dust, Crystal, Block of Starstone (loose storage blocks in
-  Construction are missed by players).
+Each group is ordered by use (owner); a new item joins its kind, and `tests/packContract.test.mjs` pins the order.
+
+- **Starstone Network** (icon Generator): source (Generator), surface lines (Cable, Inner Corner, Bridge), through blocks
+  (Conduit, Conduit Elbow), redstone (Input, Output). Adapters count as wiring, not devices.
+- **Starstone Devices** (icon Lamp): light and display (Lamp, Hologram Pedestal), utility (Sorter), barrier and defence (Force
+  Field, Spike Trap, Flame Jet).
+- **Starstone Materials** (icon Crystal): the crafting route (Dust, Compressed Dust, Crystal), Block of Starstone (loose storage
+  blocks in Construction are missed by players), Field Manual.
 - Ore stays in Nature > Ores (vanilla parity). Neon Letters keep their own group in the letters pack; it shows after the
   three. `tests/packContract.test.mjs` keeps definitions and catalog equal.
 
@@ -130,9 +133,8 @@ Items tab, three own groups (`starstone_bp/item_catalog/crafting_item_catalog.js
   of four. Hoppers keep vanilla furnace behaviour; a Crafter can automate the precursor. No amethyst or slime. Recipes:
   [SURVIVAL.md](SURVIVAL.md).
 - **Later option, Crystal Kiln** (no work scheduled): four Dust + fuel into one Crystal in one machine (input above, fuel
-  side, output below, saved progress, hopper transfer). Blocker: the custom `minecraft:block_entity` container component
-  (block format 1.26.20) does not document furnace UI or hopper sided-slot behaviour. Build only after confirming the
-  installed version, experiment policy, persistent slots and real hopper transfers in game.
+  side, output below, saved progress, hopper transfer). Blocker: the custom `minecraft:block_entity` container (stable since
+  26.70, used by the [Sorter](SORTER.md)) has no furnace UI, and vanilla hoppers do not reach it.
 
 ## Ore parity
 

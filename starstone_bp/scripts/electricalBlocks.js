@@ -19,7 +19,7 @@ import {
     STATE_POWERED_NS, STATE_POWERED_EW, STATE_ENABLED,
     KIND_CABLE, KIND_INNER_CORNER, KIND_BRIDGE, KIND_CONDUIT, KIND_SOURCE, KIND_CONSUMER, KIND_ADAPTER_IN, KIND_ADAPTER_OUT,
     KIND_MACHINE, KIND_PANEL, GENERATOR_ID, CONDUIT_ID, CONDUIT_ELBOW_ID, CONDUIT_IDS, BRIDGE_ID, MACHINE_IDS, OPPOSITE_FACE, mountFaceOf,
-    frontFaceOf, conduitAxisOf, conduitPortFaces
+    inletFaceOf, conduitAxisOf, conduitPortFaces
 } from "./constants.js";
 
 import { worldOffset, supportOffset, vecEquals } from "./surfaceFrame.js";
@@ -106,13 +106,13 @@ export function generatorDescriptor({ sourceOn = true } = {}) {
     };
 }
 
-// A full-cube consumer (Spike Trap, Flame Jet) takes power only through its back, the face opposite the
-// working face, which behaves exactly like a conduit end: a device mounted on it, a
+// A full-cube consumer (Spike Trap, Flame Jet, Sorter) takes power only through its inlet face (a trap's back), which behaves exactly like a conduit end: a device mounted on it, a
 // cable arm beside it pointing into it, or a conduit or generator behind it. One port, so a machine is a
 // terminal and never carries power between two neighbours; it does not wrap edges.
 const WORLD_PORT_OF_FACE = {
     up: WORLD_UP, down: WORLD_DOWN, north: WORLD_NORTH, south: WORLD_SOUTH, east: WORLD_EAST, west: WORLD_WEST
 };
+// workFace is the face opposite the inlet.
 export function machineDescriptor({ workFace, powered = false }) {
     const back = WORLD_PORT_OF_FACE[OPPOSITE_FACE[workFace]];
     return { kind: KIND_MACHINE, mountFace: undefined, workFace,
@@ -258,12 +258,11 @@ function supportIsGenerator(support) {
     }
 }
 
-// True when a timed device (Spike Trap, Flame Jet) backs the element through its back face, the one opposite
-// its working face. mountFace is the support face the element sits on (support -> element direction).
+// True when a machine (Spike Trap, Flame Jet, Sorter) backs the element through its inlet face. mountFace is the support face the element sits on (support -> element direction).
 function supportIsMachineContact(support, mountFace) {
     try {
         return Boolean(support) && support.isValid && support.type && MACHINE_IDS.has(support.type.id) &&
-            OPPOSITE_FACE[frontFaceOf(support.permutation)] === mountFace;
+            inletFaceOf(support.permutation, support.type.id) === mountFace;
     } catch {
         return false;
     }
@@ -345,7 +344,7 @@ export function descriptorForBlock(block) {
             return panelDescriptor({ powered });
 
         case KIND_MACHINE:
-            return machineDescriptor({ workFace: frontFaceOf(state), powered });
+            return machineDescriptor({ workFace: OPPOSITE_FACE[inletFaceOf(state, block.type.id)], powered });
 
         case KIND_BRIDGE:
             return bridgeDescriptor({

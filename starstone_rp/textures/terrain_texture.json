@@ -269,6 +269,36 @@
         "tel_starstone:hologram_light_yellow": {
             "textures": "textures/tel/starstone/blocks/hologram/light_yellow"
         },
+        "tel_starstone:sorter_side_down_off": {
+            "textures": "textures/tel/starstone/blocks/sorter_side_down_off"
+        },
+        "tel_starstone:sorter_side_down_on": {
+            "textures": "textures/tel/starstone/blocks/sorter_side_down_on"
+        },
+        "tel_starstone:sorter_side_left_off": {
+            "textures": "textures/tel/starstone/blocks/sorter_side_left_off"
+        },
+        "tel_starstone:sorter_side_left_on": {
+            "textures": "textures/tel/starstone/blocks/sorter_side_left_on"
+        },
+        "tel_starstone:sorter_side_right_off": {
+            "textures": "textures/tel/starstone/blocks/sorter_side_right_off"
+        },
+        "tel_starstone:sorter_side_right_on": {
+            "textures": "textures/tel/starstone/blocks/sorter_side_right_on"
+        },
+        "tel_starstone:sorter_top_off": {
+            "textures": "textures/tel/starstone/blocks/sorter_top_off"
+        },
+        "tel_starstone:sorter_top_on": {
+            "textures": "textures/tel/starstone/blocks/sorter_top_on"
+        },
+        "tel_starstone:sorter_spout": {
+            "textures": "textures/tel/starstone/blocks/sorter_spout"
+        },
+        "tel_starstone:sorter_base": {
+            "textures": "textures/tel/starstone/blocks/sorter_base"
+        },
         "tel_starstone:neon_starstone_off": {
             "textures": "textures/tel/starstone/blocks/neon/neon_starstone_off"
         },

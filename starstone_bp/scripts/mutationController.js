@@ -7,7 +7,7 @@ import { descriptorForBlock } from "./electricalBlocks.js";
 import { discoverAndRegisterNetwork, awaitResult } from "./networkController.js";
 import { computeCableMask, refreshCable, computeInnerCornerState } from "./cableComponent.js";
 import { isSupportValid, supportBlock } from "./support.js";
-import { KIND_BY_ID, CABLE_ID, INNER_CORNER_IDS, REDSTONE_INPUT_ID, SURFACE_IDS, mountFaceOf } from "./constants.js";
+import { KIND_BY_ID, CABLE_ID, INNER_CORNER_IDS, REDSTONE_INPUT_ID, SURFACE_IDS, SORTER_ID, mountFaceOf, inletFaceOf } from "./constants.js";
 import { innerSupports, pairFromPermutation, armsFromPermutation } from "./innerCorner.js";
 import { isPending } from "./pistonRepair.js";
 import { topologyChanged } from "./networkEvents.js";
@@ -40,6 +40,7 @@ function fingerprint(block) {
     const state = block.permutation;
     return JSON.stringify([block.type.id, mountFaceOf(state),
         state.getState("minecraft:facing_direction"), state.getState("tel_starstone:facing"), pairFromPermutation(state), state.getState("tel_starstone:enabled"),
+        block.type.id === SORTER_ID ? inletFaceOf(state, SORTER_ID) : undefined,
         block.type.id === REDSTONE_INPUT_ID ? state.getState("tel_starstone:powered") : undefined]);
 }
 export function mutationStats() {

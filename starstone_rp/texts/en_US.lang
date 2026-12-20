@@ -629,3 +629,27 @@ tel_starstone.manual.neon_letters.p2=The character in braille: Dust for raised d
 tel_starstone.manual.neon_letters.h3=Colour
 ## Context: Note on manual sheet 4.9 (Neon Letters); its heading is "Colour".
 tel_starstone.manual.neon_letters.p3=Use a dye on a placed letter; Starstone Dust turns it blue again.
+## Context: Starstone Sorter. A full block that sorts items: while its Starstone network is powered it moves the items chosen in its filter from above into the container at its spout. It replaces a redstone item sorter built from hoppers.
+tile.tel_starstone:sorter.name=Starstone Sorter
+## Context: Heading of the Sorter's 9-slot container screen: the slots hold sample items that choose what the Sorter moves; they are not storage.
+tel_starstone.sorter.filter=Sorter Filter
+## Context: Title of manual sheet 4.10 (sorter).
+tel_starstone.manual.sorter.title=Sorter
+## Context: Note on manual sheet 4.10 (Sorter), above the numbered notes.
+tel_starstone.manual.sorter.p1=While powered, moves the items you choose into a container.
+## Context: Heading of a note on manual sheet 4.10, next to callout number 1; the body follows on the next line: "Use it and put one of each item in, up to %s. Empty, it moves nothing."
+tel_starstone.manual.sorter.h2=Filter
+## Context: Note on manual sheet 4.10 (Sorter); its heading is "Filter".
+tel_starstone.manual.sorter.p2=Use it and put one of each item in, up to %s. Empty, it moves nothing.
+## Context: Heading of a note on manual sheet 4.10, next to callout number 2; the body follows on the next line: "Takes from a container or drops above, also in water, and from hoppers pointing into it."
+tel_starstone.manual.sorter.h3=Intake
+## Context: Note on manual sheet 4.10 (Sorter); its heading is "Intake".
+tel_starstone.manual.sorter.p3=Takes from a container or drops above, also in water, and from hoppers pointing into it.
+## Context: Heading of a note on manual sheet 4.10, next to callout number 3; the body follows on the next line: "Place it against a chest, like a hopper. Furnaces and other machines need a hopper between."
+tel_starstone.manual.sorter.h4=Spout
+## Context: Note on manual sheet 4.10 (Sorter); its heading is "Spout".
+tel_starstone.manual.sorter.p4=Place it against a chest, like a hopper. Furnaces and other machines need a hopper between.
+## Context: Heading of a note on manual sheet 4.10, next to callout number 4; the body follows on the next line: "The only way in for power: opposite the spout, or away from you when the spout points down."
+tel_starstone.manual.sorter.h5=Socket
+## Context: Note on manual sheet 4.10 (Sorter); its heading is "Socket".
+tel_starstone.manual.sorter.p5=The only way in for power: opposite the spout, or away from you when the spout points down.

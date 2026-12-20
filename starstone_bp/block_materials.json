@@ -462,6 +462,35 @@
           "source": "Default harp: not among the note block instrument blocks (CloudburstMC/Nukkit BlockNoteblock.java, PowerNukkitX BlockNoteblock.java, AllayMC/Allay Instrument.fromBlockBelow, read 2026-12-16)."
         }
       }
+    },
+    "tel_starstone:sorter": {
+      "profile": "redstone_block",
+      "harvest": "Same as the Generator (owner decision 2026-10-10 for full Starstone machines): any tool or hand collects the native self-drop; pickaxe effectiveness changes breaking speed only.",
+      "property_checks": {
+        "RP:sound": {
+          "counterpart": "minecraft:redstone_block",
+          "expected": "stone",
+          "source": "reference/vanilla/current/resource_packs/vanilla/blocks.json"
+        },
+        "minecraft:instrument_sound": {
+          "counterpart": "minecraft:redstone_block",
+          "absent": true,
+          "source": "Default harp: not among the note block instrument blocks (CloudburstMC/Nukkit BlockNoteblock.java, PowerNukkitX BlockNoteblock.java, AllayMC/Allay Instrument.fromBlockBelow, read 2026-12-16)."
+        },
+        "RP:local_light": {
+          "counterpart": "minecraft:redstone_block",
+          "absent": true,
+          "source": "Light level 1 only (a powered indicator): Vibrant Visuals shows it as static light in the standard colour, too faint for a colour to show (owner 2026-12-16, 1.26.70)."
+        }
+      },
+      "loot_checks": {
+        "loot_tables/tel/starstone/blocks/sorter.json": {
+          "counterpart": "minecraft:redstone_block",
+          "source": "https://learn.microsoft.com/en-us/minecraft/creator/documents/lootandtradetablefunctions?view=minecraft-bedrock-stable; mods/starstone/docs/VANILLA_PARITY.md",
+          "reason": "Native loot is sole item owner for any-tool/hand mining and environmental destruction, with per-item blast decay.",
+          "explosion_decay": true
+        }
+      }
     }
   }
 }

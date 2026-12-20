@@ -29,43 +29,6 @@ Open decisions:
 - One colour first; dye colours and a pane variant later (each costs block permutations: see the budget in
   [NEON-LETTERS.md](NEON-LETTERS.md)).
 
-### Starstone Sorter (one-block item filter)
-
-Replaces the vanilla comparator sorter module (filter hopper, comparator, repeater, torch, 41 filler
-items) with one block.
-
-**Can it simulate a hopper?** Partly, and that is enough. A custom block cannot be a real container that
-hoppers push into: the `minecraft:block_entity` container extension is still experimental
-(`bedrock-blocks` reference `remaining-block-properties.md`). But the Script API reads and moves items in
-vanilla containers (`BlockInventoryComponent`, `Container.transferItem`, which moves the real stack with
-its enchantments and name, so no duplication). So the Sorter does not hold items; it **pulls** them, exactly
-the role the filter hopper has in the vanilla design:
-
-```
- hopper -> hopper -> hopper -> (vanilla hopper line, unchanged)
- Sorter    Sorter    Sorter     takes its filter item out of the hopper above
- chest     chest     chest      ...and puts it into the container below
-```
-
-- Filter: interact holding an item to set it (item type), interact again to change it. Wins over vanilla:
-  sorts unstackable items (tools, books, potions), no filler items, never breaks when the chest is full
-  (the item just stays in the line).
-- Speed equal to a vanilla hopper (2.5 items/s), so it is not a better hopper, only a smaller filter.
-- Armed by power like the timed devices (native tick only in the powered permutation, one shared interval,
-  per-tick budget); unpowered sorters cost nothing. Gives Starstone its role.
-- Recipe should contain a hopper and a comparator, so it is never cheaper than the vanilla module.
-
-Open decisions:
-
-- Filter by exact item type only, or also groups (any log, any wool)?
-- Show the filter: action-bar text on interaction (cheap) or a small hologram (see below)?
-- Alternative filter rule with no setup: "send items the container below already contains". Simpler to
-  use, but an empty chest takes nothing until primed.
-- Pull from any container above (chest, barrel), not only hoppers: then it is also a filtered unloader.
-
-Probe first: does a sorter checking every few ticks catch every item passing through the hopper above
-(hopper transfer timing in Bedrock), and the cost of 30 armed sorters on the tablet.
-
 ### Elytra Launch Pad (owner)
 
 A powered pad that throws whatever stands on it upward: an elytra takeoff without a firework or a tower,

@@ -132,6 +132,8 @@ export function fixture() {
             // Timed devices have no block_face: the native facing_direction carries the way the player looked.
             id === 'tel_starstone:spike_trap' || id === 'tel_starstone:flame_jet' ?
                 { 'minecraft:facing_direction': 'down', 'tel_starstone:setting': 0, 'tel_starstone:powered': false } :
+            // The Sorter keeps the clicked face and the way the player looked (constants.js sorterFaces).
+            id === 'tel_starstone:sorter' ? { 'minecraft:block_face': 'up', 'minecraft:cardinal_direction': 'north', 'tel_starstone:powered': false } :
             // The Hologram Pedestal has neither block_face nor mount: its mount face is fixed (constants.js FIXED_MOUNT_FACE).
             id === 'tel_starstone:hologram_pedestal' ? { 'tel_starstone:setting': 0, 'tel_starstone:powered': false } :
             // Neon letters have no block_face: their 12-value mount carries the face (constants.js mountFaceOf).

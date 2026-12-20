@@ -3,7 +3,7 @@
     "evidence": [
       {
         "path": "docs/VANILLA_PARITY.md",
-        "sha256": "445018e1aab42d218f911f38e429debe1825fb2da8b0f770662c48ae92efa7e8"
+        "sha256": "6a904a2981be7747c7d2aec364a3aa429a8df12f497683018249943dff368054"
       },
       {
         "path": "starstone_bp/scripts/blockKeys.js",
@@ -27,7 +27,7 @@
       },
       {
         "path": "starstone_bp/scripts/constants.js",
-        "sha256": "0b7186e518d429a9052f77e776e45022082a0388764c4c26f94a8d7bf203fd45"
+        "sha256": "f54934972fd76d74d18273c259551238b4c01b7131f4260c17dae74707b9a3c4"
       },
       {
         "path": "starstone_bp/scripts/cornerTopology.js",
@@ -39,7 +39,7 @@
       },
       {
         "path": "starstone_bp/scripts/electricalBlocks.js",
-        "sha256": "36dc4459a0bad112c29375c0be4cf82771985024eb30286aee4d7182a5f4ca4f"
+        "sha256": "dc9b647184f6cc9f483b019e966f6137122d37defcf9a1f816922e1361e4d29f"
       },
       {
         "path": "starstone_bp/scripts/generatorComponent.js",
@@ -59,7 +59,7 @@
       },
       {
         "path": "starstone_bp/scripts/main.js",
-        "sha256": "4e26d1148f28a3c3310e72e8030ae4ece059b233b52bbe4ac8f0cae352723bb8"
+        "sha256": "8aa7cf150e76bab1ca2f67b303eb2b2294fd69dc5e5c13e7f944cd49bc4cd507"
       },
       {
         "path": "starstone_bp/scripts/messages.js",
@@ -67,7 +67,7 @@
       },
       {
         "path": "starstone_bp/scripts/mutationController.js",
-        "sha256": "d33a5d79b89a46df8678ebc6979c698b0d6c2b8e625a0b66252533e36ce84bc8"
+        "sha256": "0f665a0f4d23347ab18843baca05910a17a2b6fcc63f7c01292798a8aea45ebc"
       },
       {
         "path": "starstone_bp/scripts/networkController.js",
@@ -173,7 +173,7 @@
     "evidence": [
       {
         "path": "docs/HOLOGRAM.md",
-        "sha256": "7ed872f557e38e293ef09935c0f1e9a5f91aed9286006ddd249d4094078418f7"
+        "sha256": "dcedfd9d0519da76b38bd2279878b2ee3f009c11f50f10883c5636580271487d"
       },
       {
         "path": "starstone_bp/scripts/hologramPedestal.js",
@@ -192,7 +192,7 @@
     "evidence": [
       {
         "path": "docs/HOLOGRAM.md",
-        "sha256": "7ed872f557e38e293ef09935c0f1e9a5f91aed9286006ddd249d4094078418f7"
+        "sha256": "dcedfd9d0519da76b38bd2279878b2ee3f009c11f50f10883c5636580271487d"
       },
       {
         "path": "starstone_bp/scripts/hologramPedestal.js",
@@ -206,6 +206,17 @@
     "featureId": "tel_starstone:hologram_pedestal",
     "id": "tel_starstone:hologram_pedestal/hand-held",
     "text": "Long items such as the spear can reach past the pedestal's space above and below. The crossbow is shown lying flat."
+  },
+  {
+    "evidence": [
+      {
+        "path": "starstone_bp/scripts/sorter.js",
+        "sha256": "2081ec97c518dcc9e3a9bcb0764c12933b851f5fee49f7da08673854ed16f362"
+      }
+    ],
+    "featureId": "tel_starstone:sorter",
+    "id": "tel_starstone:sorter/machines",
+    "text": "It does not fill furnaces, brewing stands, crafters and similar blocks directly: put a hopper between. It can take finished items from a furnace or brewing stand above it. Minecarts and boats with chests do not count as containers."
   },
   {
     "evidence": [

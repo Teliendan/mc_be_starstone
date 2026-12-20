@@ -28,6 +28,9 @@ no safe in-game network size is claimed, and the real-tick measurement is an ope
 - **Hologram Pedestal**: per powered pedestal with a stored type one native tick every 40 ticks (one Map lookup plus
   `world.getEntity`); nothing per tick. Client cost of the transient display entity is unmeasured; a tablet run with a pedestal
   grid is open.
+- **Sorter**: one beat every 4 ticks, staggered by position: at most 9 slot reads per source, 2 items, 4 dropped stacks; without
+  a container above one `getEntities` on one cell. Nothing while unpowered or with an empty filter beyond two block reads a beat.
+  Many Sorters on a tablet: unmeasured.
 - **Support**: native `minecraft:neighbor_change`, no support records or timers; an event beside a cable that is not at its
   support costs no block read (test: 1,000 cables). Details: [SUPPORT-MOTION.md](SUPPORT-MOTION.md).
 - A placement walks only new nodes and merges cached networks; the logical graph updates incrementally; a toggle writes a

@@ -35,6 +35,7 @@ it) and runs the project runner `tests/run.mjs` through `--regression-tests`. It
 | Hologram Pedestal: use, cycle, clear, power off and on, adoption without doubles, removal paths, stale key, unknown item, hold-style rule | `hologram-pedestal` |
 | Hologram Pedestal pack: 16 permutations, boxes, powered components, light, recipe, catalog position, display properties, client constants equal `tools/hologram_calibration.json`, geometry chain, names | `hologram-pedestal-pack` |
 | Hologram Pedestal world clock (rings, bob, flicker): float32 mirror above 2^24 ticks, two entities in step (inferred; above 2^24 ticks not checked in game) | `hologram-clock` |
+| Sorter: orientation, single inlet, filter rule, sources and targets, moves without loss or doubles, speed, lifecycle, 48 state combinations, recipe | `sorter` |
 | Conduit Elbow: 12 bends and their textures, recipe and name; a Z route, side refusal, back contacts, cable arms, saved segments, piston identity; four-zone placement, centre fallback, click matching; the held-item hint | `conduit-elbow` |
 | Broken tests or a silently failed child process | the verifier runs the runner and fails on nonzero or timeout |
 

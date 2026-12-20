@@ -16,6 +16,7 @@ import { registerPanelController } from "./panelComponent.js";
 import { registerNeonRecolor, registerPickFix } from "./neonLetters.js";
 import { registerConduitElbow } from "./conduitElbow.js";
 import { registerHologramPedestal } from "./hologramPedestal.js";
+import { registerSorter } from "./sorter.js";
 import { registerManual } from "./manual.js";
 
 // Placement discovery runs from each block component's onPlace hook (cableComponent.js,
@@ -59,6 +60,9 @@ registerConduitElbow();
 
 // Hologram Pedestal: item display, settings and the power-driven hologram (docs/HOLOGRAM.md).
 registerHologramPedestal();
+
+// Sorter: moves matching items while powered (docs/SORTER.md).
+registerSorter();
 
 // Field Manual: the guide item, given once per player on first join (docs/MANUAL.md).
 registerManual();

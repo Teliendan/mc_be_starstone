@@ -6,6 +6,7 @@
 | [TODO.md](TODO.md) | status: open in-game checks, known issues, later work |
 | [DESIGN.md](DESIGN.md) | goal, naming rule, architecture, basic blocks, Block of Starstone, Creative groups, crystal route |
 | [TRAPS.md](TRAPS.md) | timed-device rules, Spike Trap, Flame Jet |
+| [SORTER.md](SORTER.md) | Starstone Sorter: filter, sources and targets, placement, item moves |
 | [FORCE-FIELD.md](FORCE-FIELD.md) | Force Field (`hardlight_panel`) decisions and network model |
 | [HOLOGRAM.md](HOLOGRAM.md) | Hologram Pedestal: behaviour, motion, display lifecycle, hold styles, limits |
 | [MANUAL.md](MANUAL.md) | Field Manual: getting it, files, page model (rotation), picture rules |

@@ -577,6 +577,54 @@ def flame_jet_face():
     return c
 
 
+# ---------------------------------------------------------------- sorter
+
+# Starstone Sorter (docs/SORTER.md): the machine frame on every face. Top: the intake grate in a starstone ring. Sides: a
+# double chevron pointing the way the items leave. Spout face: a square chute. The inlet face is the Conduit's port.
+CHEVRON = [(x, 4 + dy) for dy, xs in enumerate(((4, 5, 10, 11), (5, 6, 9, 10), (6, 7, 8, 9), (7, 8))) for x in xs]
+TURN = {'down': lambda x, y: (x, y), 'left': lambda x, y: (15 - y, x), 'right': lambda x, y: (y, 15 - x)}
+
+
+def sorter_side(direction, powered):
+    """direction: where the chevrons point on the texture. The frame stays lit from the top, only the chevrons turn."""
+    c = machine_frame()
+    ramp = ENERGY_ON if powered else ENERGY_OFF
+    for step, tone in enumerate((ramp[1], ramp[2 if powered else 3])):      # the leading chevron is the brighter one
+        for x, y in CHEVRON:
+            c[TURN[direction](x, y + 4 * step)] = tone
+    return c
+
+
+def sorter_top(powered):
+    """Intake: a two-texel starstone ring around a dark shaft under three grate bars. Symmetric in every turn."""
+    c = machine_frame()
+    ramp = ENERGY_ON if powered else ENERGY_OFF
+    for i in range(3, 13):
+        for x, y in ((i, 3), (i, 12), (3, i), (12, i)):
+            c[x, y] = ramp[2 if 6 <= i <= 9 else 1]
+    c.rect(4, 4, 11, 11, METAL[0])
+    for i in range(4, 12):
+        for k in (5, 10):
+            c[i, k] = c[k, i] = METAL[4]
+    for x in (5, 10):
+        for y in (5, 10):
+            c[x, y] = METAL[5]
+    return c
+
+
+def sorter_spout():
+    """Square chute: a raised collar (lit top, shaded bottom) around a black shaft with one lit inner lip."""
+    c = machine_frame()
+    c.rect(4, 4, 11, 11, METAL[4])
+    for i in range(4, 12):
+        c[i, 4], c[i, 11] = METAL[6], METAL[2]
+        c[11, i] = METAL[3] if i > 4 else METAL[6]
+    c.rect(6, 6, 9, 9, METAL[0])
+    for i in range(6, 10):
+        c[i, 9] = METAL[1]
+    return c
+
+
 TEXTURES = {
     'ore': ore,
     'starstone_block': starstone_block,
@@ -607,6 +655,10 @@ TEXTURES = {
     **{f'flame_jet_casing_{n}{"_v" if v else ""}_{"on" if p else "off"}':
        (lambda n=n, p=p, v=v: flame_jet_casing(n, p, v)) for n in range(6) for p in (False, True) for v in (False, True)},
     'flame_jet_face': flame_jet_face,
+    **{f'sorter_side_{d}_{"on" if p else "off"}': (lambda d=d, p=p: sorter_side(d, p)) for d in TURN for p in (False, True)},
+    **{f'sorter_top_{"on" if p else "off"}': (lambda p=p: sorter_top(p)) for p in (False, True)},
+    'sorter_spout': sorter_spout,
+    'sorter_base': machine_frame,
     **{f'flame_jet_back_{"on" if p else "off"}': (lambda p=p: port(EMBER_PORT[p], p)) for p in (False, True)},
 }
 

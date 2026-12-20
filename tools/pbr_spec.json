@@ -2385,6 +2385,202 @@
   "tel/starstone/items/field_manual": {
    "like": "items/book_normal",
    "glow": 0.6
+  },
+  "tel/starstone/blocks/sorter_top_off": {
+   "regions": [
+    {
+     "select": {
+      "palette": "METAL"
+     },
+     "like": "blocks/redstone_lamp_off",
+     "like_select": "mers:M>0",
+     "glow": 0.6
+    },
+    {
+     "select": "rest",
+     "like": "blocks/redstone_lamp_off",
+     "like_select": "mers:M==0",
+     "glow": 0.6
+    }
+   ]
+  },
+  "tel/starstone/blocks/sorter_top_on": {
+   "light": 1,
+   "regions": [
+    {
+     "select": {
+      "palette": "METAL"
+     },
+     "like": "blocks/redstone_lamp_off",
+     "like_select": "mers:M>0",
+     "glow": 0.6
+    },
+    {
+     "select": {
+      "palette": "ENERGY_ON,CRYSTAL"
+     },
+     "like": "blocks/redstone_lamp_on",
+     "like_select": "mers:E>0",
+     "emissive": {
+      "like": "blocks/redstone_torch_on",
+      "like_select": "mers:E>0"
+     },
+     "glow": 0.6
+    }
+   ]
+  },
+  "tel/starstone/blocks/sorter_side_down_off": {
+   "regions": [
+    {
+     "select": {
+      "palette": "METAL"
+     },
+     "like": "blocks/redstone_lamp_off",
+     "like_select": "mers:M>0",
+     "glow": 0.6
+    },
+    {
+     "select": "rest",
+     "like": "blocks/redstone_lamp_off",
+     "like_select": "mers:M==0",
+     "glow": 0.6
+    }
+   ]
+  },
+  "tel/starstone/blocks/sorter_side_down_on": {
+   "light": 1,
+   "regions": [
+    {
+     "select": {
+      "palette": "METAL"
+     },
+     "like": "blocks/redstone_lamp_off",
+     "like_select": "mers:M>0",
+     "glow": 0.6
+    },
+    {
+     "select": {
+      "palette": "ENERGY_ON,CRYSTAL"
+     },
+     "like": "blocks/redstone_lamp_on",
+     "like_select": "mers:E>0",
+     "emissive": {
+      "like": "blocks/redstone_torch_on",
+      "like_select": "mers:E>0"
+     },
+     "glow": 0.6
+    }
+   ]
+  },
+  "tel/starstone/blocks/sorter_side_left_off": {
+   "regions": [
+    {
+     "select": {
+      "palette": "METAL"
+     },
+     "like": "blocks/redstone_lamp_off",
+     "like_select": "mers:M>0",
+     "glow": 0.6
+    },
+    {
+     "select": "rest",
+     "like": "blocks/redstone_lamp_off",
+     "like_select": "mers:M==0",
+     "glow": 0.6
+    }
+   ]
+  },
+  "tel/starstone/blocks/sorter_side_left_on": {
+   "light": 1,
+   "regions": [
+    {
+     "select": {
+      "palette": "METAL"
+     },
+     "like": "blocks/redstone_lamp_off",
+     "like_select": "mers:M>0",
+     "glow": 0.6
+    },
+    {
+     "select": {
+      "palette": "ENERGY_ON,CRYSTAL"
+     },
+     "like": "blocks/redstone_lamp_on",
+     "like_select": "mers:E>0",
+     "emissive": {
+      "like": "blocks/redstone_torch_on",
+      "like_select": "mers:E>0"
+     },
+     "glow": 0.6
+    }
+   ]
+  },
+  "tel/starstone/blocks/sorter_side_right_off": {
+   "regions": [
+    {
+     "select": {
+      "palette": "METAL"
+     },
+     "like": "blocks/redstone_lamp_off",
+     "like_select": "mers:M>0",
+     "glow": 0.6
+    },
+    {
+     "select": "rest",
+     "like": "blocks/redstone_lamp_off",
+     "like_select": "mers:M==0",
+     "glow": 0.6
+    }
+   ]
+  },
+  "tel/starstone/blocks/sorter_side_right_on": {
+   "light": 1,
+   "regions": [
+    {
+     "select": {
+      "palette": "METAL"
+     },
+     "like": "blocks/redstone_lamp_off",
+     "like_select": "mers:M>0",
+     "glow": 0.6
+    },
+    {
+     "select": {
+      "palette": "ENERGY_ON,CRYSTAL"
+     },
+     "like": "blocks/redstone_lamp_on",
+     "like_select": "mers:E>0",
+     "emissive": {
+      "like": "blocks/redstone_torch_on",
+      "like_select": "mers:E>0"
+     },
+     "glow": 0.6
+    }
+   ]
+  },
+  "tel/starstone/blocks/sorter_spout": {
+   "regions": [
+    {
+     "select": {
+      "palette": "METAL"
+     },
+     "like": "blocks/redstone_lamp_off",
+     "like_select": "mers:M>0",
+     "glow": 0.6
+    }
+   ]
+  },
+  "tel/starstone/blocks/sorter_base": {
+   "regions": [
+    {
+     "select": {
+      "palette": "METAL"
+     },
+     "like": "blocks/redstone_lamp_off",
+     "like_select": "mers:M>0",
+     "glow": 0.6
+    }
+   ]
   }
  }
 }

@@ -8,7 +8,7 @@
       "evidence": [
         {
           "path": "starstone_bp/block_materials.json",
-          "sha256": "f8124685e54f970de3ae076ca41489b3a033ce77a7950525e9dcbe223441715a"
+          "sha256": "f7e0713122055b73cda9e85f5f4d31daa4685741388497825b1ae6ab84bafc8c"
         },
         {
           "path": "starstone_bp/blocks/cable.json",
@@ -193,7 +193,7 @@
       "evidence": [
         {
           "path": "starstone_bp/block_materials.json",
-          "sha256": "f8124685e54f970de3ae076ca41489b3a033ce77a7950525e9dcbe223441715a"
+          "sha256": "f7e0713122055b73cda9e85f5f4d31daa4685741388497825b1ae6ab84bafc8c"
         },
         {
           "path": "starstone_bp/blocks/inner_corner.json",
@@ -239,7 +239,7 @@
       "evidence": [
         {
           "path": "starstone_bp/block_materials.json",
-          "sha256": "f8124685e54f970de3ae076ca41489b3a033ce77a7950525e9dcbe223441715a"
+          "sha256": "f7e0713122055b73cda9e85f5f4d31daa4685741388497825b1ae6ab84bafc8c"
         },
         {
           "path": "starstone_bp/blocks/bridge.json",
@@ -255,7 +255,7 @@
         },
         {
           "path": "starstone_bp/scripts/electricalBlocks.js",
-          "sha256": "36dc4459a0bad112c29375c0be4cf82771985024eb30286aee4d7182a5f4ca4f"
+          "sha256": "dc9b647184f6cc9f483b019e966f6137122d37defcf9a1f816922e1361e4d29f"
         }
       ],
       "id": "tel_starstone:bridge",
@@ -285,7 +285,7 @@
       "evidence": [
         {
           "path": "starstone_bp/block_materials.json",
-          "sha256": "f8124685e54f970de3ae076ca41489b3a033ce77a7950525e9dcbe223441715a"
+          "sha256": "f7e0713122055b73cda9e85f5f4d31daa4685741388497825b1ae6ab84bafc8c"
         },
         {
           "path": "starstone_bp/blocks/conduit.json",
@@ -297,7 +297,7 @@
         },
         {
           "path": "starstone_bp/scripts/electricalBlocks.js",
-          "sha256": "36dc4459a0bad112c29375c0be4cf82771985024eb30286aee4d7182a5f4ca4f"
+          "sha256": "dc9b647184f6cc9f483b019e966f6137122d37defcf9a1f816922e1361e4d29f"
         }
       ],
       "id": "tel_starstone:conduit",
@@ -361,7 +361,7 @@
       "evidence": [
         {
           "path": "starstone_bp/block_materials.json",
-          "sha256": "f8124685e54f970de3ae076ca41489b3a033ce77a7950525e9dcbe223441715a"
+          "sha256": "f7e0713122055b73cda9e85f5f4d31daa4685741388497825b1ae6ab84bafc8c"
         },
         {
           "path": "starstone_bp/blocks/generator.json",
@@ -403,7 +403,7 @@
       "evidence": [
         {
           "path": "starstone_bp/block_materials.json",
-          "sha256": "f8124685e54f970de3ae076ca41489b3a033ce77a7950525e9dcbe223441715a"
+          "sha256": "f7e0713122055b73cda9e85f5f4d31daa4685741388497825b1ae6ab84bafc8c"
         },
         {
           "path": "starstone_bp/blocks/lamp.json",
@@ -449,7 +449,7 @@
       "evidence": [
         {
           "path": "starstone_bp/block_materials.json",
-          "sha256": "f8124685e54f970de3ae076ca41489b3a033ce77a7950525e9dcbe223441715a"
+          "sha256": "f7e0713122055b73cda9e85f5f4d31daa4685741388497825b1ae6ab84bafc8c"
         },
         {
           "path": "starstone_bp/blocks/hardlight_panel.json",
@@ -499,7 +499,7 @@
       "evidence": [
         {
           "path": "starstone_bp/block_materials.json",
-          "sha256": "f8124685e54f970de3ae076ca41489b3a033ce77a7950525e9dcbe223441715a"
+          "sha256": "f7e0713122055b73cda9e85f5f4d31daa4685741388497825b1ae6ab84bafc8c"
         },
         {
           "path": "starstone_bp/blocks/hologram_pedestal.json",
@@ -629,7 +629,7 @@
       "evidence": [
         {
           "path": "starstone_bp/block_materials.json",
-          "sha256": "f8124685e54f970de3ae076ca41489b3a033ce77a7950525e9dcbe223441715a"
+          "sha256": "f7e0713122055b73cda9e85f5f4d31daa4685741388497825b1ae6ab84bafc8c"
         },
         {
           "path": "starstone_bp/blocks/redstone_input.json",
@@ -670,7 +670,7 @@
       "evidence": [
         {
           "path": "starstone_bp/block_materials.json",
-          "sha256": "f8124685e54f970de3ae076ca41489b3a033ce77a7950525e9dcbe223441715a"
+          "sha256": "f7e0713122055b73cda9e85f5f4d31daa4685741388497825b1ae6ab84bafc8c"
         },
         {
           "path": "starstone_bp/blocks/redstone_output.json",
@@ -803,6 +803,44 @@
       "aliases": [],
       "evidence": [
         {
+          "path": "starstone_bp/blocks/sorter.json",
+          "sha256": "a609fd5252a4836aab150e8f597dacec36eaf40eb69f15acb1b96b659c6d2bb0"
+        },
+        {
+          "path": "starstone_bp/recipes/sorter.json",
+          "sha256": "f3b75786fcd978a651c786d40c50eafbde3de484c1253b0c9c48bb48283ab8a3"
+        },
+        {
+          "path": "starstone_bp/scripts/sorter.js",
+          "sha256": "2081ec97c518dcc9e3a9bcb0764c12933b851f5fee49f7da08673854ed16f362"
+        }
+      ],
+      "id": "tel_starstone:sorter",
+      "kind": "block",
+      "name": "Starstone Sorter",
+      "nativeIds": [
+        "tel_starstone:sorter"
+      ],
+      "obtaining": [
+        {
+          "id": "tel_starstone:sorter/obtain",
+          "kind": "crafting",
+          "related": [],
+          "text": "Craft it at a crafting table from a Hopper, Nether Quartz, 2 Starstone Crystals, 2 Copper Ingots, 2 Chiseled Stone Bricks and Starstone Dust. Smelt Compressed Starstone Dust in a furnace for the crystals."
+        }
+      ],
+      "relations": [
+        {
+          "kind": "used-in",
+          "target": "tel_starstone:network"
+        }
+      ],
+      "slug": "sorter"
+    },
+    {
+      "aliases": [],
+      "evidence": [
+        {
           "path": "starstone_bp/scripts/blockKeys.js",
           "sha256": "dad73d035e6ea2f4773a3a144383f71e8d494bc69c1f56b35f25a2d36b9d34f2"
         },
@@ -824,7 +862,7 @@
         },
         {
           "path": "starstone_bp/scripts/constants.js",
-          "sha256": "0b7186e518d429a9052f77e776e45022082a0388764c4c26f94a8d7bf203fd45"
+          "sha256": "f54934972fd76d74d18273c259551238b4c01b7131f4260c17dae74707b9a3c4"
         },
         {
           "path": "starstone_bp/scripts/cornerTopology.js",
@@ -836,7 +874,7 @@
         },
         {
           "path": "starstone_bp/scripts/electricalBlocks.js",
-          "sha256": "36dc4459a0bad112c29375c0be4cf82771985024eb30286aee4d7182a5f4ca4f"
+          "sha256": "dc9b647184f6cc9f483b019e966f6137122d37defcf9a1f816922e1361e4d29f"
         },
         {
           "path": "starstone_bp/scripts/generatorComponent.js",
@@ -856,7 +894,7 @@
         },
         {
           "path": "starstone_bp/scripts/main.js",
-          "sha256": "4e26d1148f28a3c3310e72e8030ae4ece059b233b52bbe4ac8f0cae352723bb8"
+          "sha256": "8aa7cf150e76bab1ca2f67b303eb2b2294fd69dc5e5c13e7f944cd49bc4cd507"
         },
         {
           "path": "starstone_bp/scripts/messages.js",
@@ -864,7 +902,7 @@
         },
         {
           "path": "starstone_bp/scripts/mutationController.js",
-          "sha256": "d33a5d79b89a46df8678ebc6979c698b0d6c2b8e625a0b66252533e36ce84bc8"
+          "sha256": "0f665a0f4d23347ab18843baca05910a17a2b6fcc63f7c01292798a8aea45ebc"
         },
         {
           "path": "starstone_bp/scripts/networkController.js",
