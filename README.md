@@ -1,6 +1,6 @@
 # Starstone for Minecraft Bedrock
 
-A glowing power network that works beside redstone, with cables for floors, walls and ceilings, and traps, force fields, holograms and neon letters to power. A network is simply on or off, and power never fades with distance, so a long line needs no repeaters.
+A glowing power network that works beside redstone, with cables for floors, walls and ceilings, and an item sorter, Elytra launch pads, traps, force fields and holograms to power. A network is simply on or off, and power never fades with distance, so a long line needs no repeaters.
 
 > **Status: Stable, in development.** Safe to play in your worlds, and new features are still on the way. Download: [Releases page](https://github.com/Teliendan/mc_be_starstone/releases).
 
