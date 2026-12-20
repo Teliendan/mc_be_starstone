@@ -130,6 +130,10 @@
     "sha256": "d9d54d93aed24c410641d8c9d7d60e1ce272e0ba10e8ee37c47944c9f3e9cb87"
    },
    {
+    "path": "starstone_bp/recipes/field_manual.json",
+    "sha256": "a7c4641ecea23f308c24f0fb25b46671400a4fd6ed8e1906e3b5db3a402c9943"
+   },
+   {
     "path": "starstone_bp/recipes/ore_smelting.json",
     "sha256": "b1867682688f9995726aefea9b56cc1758668524bb23a6c9b0bf391ad2b7e945"
    },
@@ -148,7 +152,7 @@
   ],
   "featureId": "tel_starstone:dust",
   "id": "tel_starstone:dust/use",
-  "text": "Craft it into Starstone Cable, Starstone Conduit, Starstone Conduit Elbow, Compressed Starstone Dust, both redstone adapters, Block of Starstone and Neon Letters. Use it on a dyed neon letter to turn it back to Starstone blue."
+  "text": "Craft it into Starstone Cable, Starstone Conduit, Starstone Conduit Elbow, Compressed Starstone Dust, both redstone adapters, Block of Starstone, Neon Letters and the Starstone Field Manual. Use it on a dyed neon letter to turn it back to Starstone blue."
  },
  {
   "evidence": [
