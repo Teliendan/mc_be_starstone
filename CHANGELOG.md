@@ -2,6 +2,18 @@
 
 Player-facing changes of each published release, newest first.
 
+## 0.10.0 (2026-12-20)
+
+### New
+
+- **Starstone Sorter**: Sorts items with one powered block instead of a redstone item sorter. Put up to 9 sample items in it, and it moves matching items from the container, hopper line or water stream above into the chest, furnace, brewing stand, crafter, chest boat or minecart at its spout, four times as fast as a hopper. Tools and potions too.
+- **Launch Pad**: Jump on a powered Launch Pad and it throws you 8, 32, 64 or 128 blocks up, high enough to start a long Elytra flight without fireworks. Mobs fly too, and it also fires when its power comes on. Use it to change the height.
+- **Landing Pad**: A ring of light rises from a powered Landing Pad, and players and mobs that fall onto it take no damage. Lay several side by side, next to Launch Pads too: pads that touch share power.
+
+### Changed
+
+- The Starstone Network and Starstone Devices groups in the Creative inventory are now ordered by use: wiring parts that belong together sit side by side, then lights, helpers and traps.
+
 ## 0.9.0 (2026-12-20)
 
 ### New

@@ -37,7 +37,7 @@ tel_starstone.message.cable.invalid=[Starstone] Nelze přečíst plochu nebo mas
 tel_starstone.message.cable.state=[Starstone] kabel=(%s,%s,%s) plocha=%s maska=%s ramena=%s
 tel_starstone.message.corner.support=[Starstone] Vnitřní roh musí přiléhat ke dvěma pevným plochám, které jsou na sebe kolmé.
 pack.name=Starstone — Balíček zdrojů
-pack.description=v0.9.0 · Aktualizace a wiki: teliendan.com · Balíček zdrojů Starstone: textury, modely a texty.
+pack.description=v0.10.0 · Aktualizace a wiki: teliendan.com · Balíček zdrojů Starstone: textury, modely a texty.
 tile.tel_starstone:spike_trap.name=Bodcová past
 tile.tel_starstone:flame_jet.name=Plamenomet
 entity.tel_starstone:spike_trap_display.name=Bodce
