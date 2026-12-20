@@ -218,8 +218,9 @@ def build():
     """path (relative to the mod) -> bytes of every file this generator writes."""
     burst = {"minecraft:emitter_rate_steady": {"spawn_rate": 20, "max_particles": 8},
              "minecraft:emitter_lifetime_once": {"active_time": 0.2}}
-    ripple = {"minecraft:emitter_rate_steady": {"spawn_rate": 10, "max_particles": 3},
-              "minecraft:emitter_lifetime_once": {"active_time": 0.25}}
+    # Instant: a steady emitter's first particle comes only after 1 / spawn_rate s, which read as a late ring.
+    ripple = {"minecraft:emitter_rate_instant": {"num_particles": 1},
+              "minecraft:emitter_lifetime_once": {"active_time": 0.6}}
     files = {
         "starstone_bp/blocks/launch_pad.json": text(launch_pad()),
         "starstone_bp/blocks/landing_pad.json": text(landing_pad()),
@@ -227,7 +228,7 @@ def build():
         "starstone_rp/block_culling/landing_pad.json": text(culling()),
         "starstone_rp/textures/flipbook_textures.json": text(flipbooks()),
         "starstone_rp/particles/launch_ring.json": text(ring("launch_ring", burst, 0.35, (0.45, 0.25), 6)),
-        "starstone_rp/particles/landing_ring.json": text(ring("landing_ring", ripple, 0.5, (0.4, 1.3), 0)),
+        "starstone_rp/particles/landing_ring.json": text(ring("landing_ring", ripple, 0.6, (0.6, 1.3), 0)),
         "starstone_rp/textures/tel/starstone/particle/pad_ring.png": ring_texture(),
         # The faint glow of the Elbow's hint: full emissive was far too bright under Vibrant Visuals.
         "starstone_rp/textures/tel/starstone/particle/pad_ring.texture_set.json": text({

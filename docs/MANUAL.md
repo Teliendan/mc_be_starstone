@@ -80,7 +80,8 @@ A block is not done until the manual covers it. `tests/manual.test.mjs` fails un
 3. Fixed contacts: "If it stays dark" (`dark.p3`) and the wiki record `network/check-ends` name it.
 4. A sheet of its own, or a place on an existing one (`sheet`), and a wiki feature.
 
-Not checked, so look at the picture, and whether `trap_power`, `credit` or `unlocks` need the block too.
+The `unlocks` picture reads the recipes itself and stops on a result without an icon (`RESULT_ICONS` or `icon` above).
+Not checked, so look at the picture, and whether `trap_power` or `credit` need the block too.
 
 ## Pictures
 

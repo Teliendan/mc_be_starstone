@@ -1,7 +1,7 @@
 # Pistons and support
 
 Bedrock 1.26.70, `@minecraft/server` 2.12.0: the released `minecraft:neighbor_change` replaced the older script support
-service. Documented and unit tested; **not yet checked in game** (open checks in [TODO.md](TODO.md)).
+service. Cable drop, network split and a pushed generator work [in game].
 
 ## Policy
 

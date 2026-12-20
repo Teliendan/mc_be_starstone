@@ -52,6 +52,7 @@ class Kit:
 
     def __init__(self, mod, ws):
         self.sst = Path(mod) / "starstone_rp/textures/tel/starstone"
+        self.bp = Path(mod) / "starstone_bp"
         packs = Path(ws) / "reference/vanilla/current/resource_packs"
         versioned = sorted((p for p in packs.glob("vanilla_1.*") if p.is_dir()),
                            key=lambda p: [int(n) for n in p.name.split("_")[1].split(".")], reverse=True)
@@ -424,6 +425,7 @@ def icons(kit):
         "compressed": o("items/compressed_dust"), "inner": o("items/inner_corner"), "bridge": o("items/bridge"),
         "lamp": o("items/lamp"), "input": o("items/redstone_input"), "output": o("items/redstone_output"),
         "field": o("items/hardlight_panel"), "pedestal": o("items/hologram_pedestal"), "neon": o("items/neon/s"),
+        "manual": o("items/field_manual"),
         # blocks appear as one flat face, 1:1 (small 3D renders read as noise at this size)
         "generator": o("blocks/generator"), "conduit": o("blocks/conduit_side"), "elbow": o("blocks/conduit_end"),
         "block": o("blocks/starstone_block"), "spike": o("blocks/spike_trap_face_side"),
@@ -433,15 +435,38 @@ def icons(kit):
     }
 
 
+# Sheet 'unlocks' shows every recipe of the main pack, read from its files, so a new recipe cannot be missed.
+# Notes p2-p4 name the groups in words. The optional letters pack is left out: its sheet says it.
+UNLOCKERS = [("1", "tel_starstone:dust", "dust"), ("2", "tel_starstone:cable_item", "cable"),
+             ("3", "tel_starstone:crystal", "crystal")]
+RESULT_ICONS = {"tel_starstone:cable_item": "cable", "tel_starstone:compressed_dust": "compressed",
+                "tel_starstone:inner_corner_item": "inner", "tel_starstone:bridge": "bridge",
+                "tel_starstone:field_manual": "manual"}
+UNLOCK_ORDER = ["cable", "conduit", "elbow", "compressed", "block", "manual", "inner", "bridge", "generator", "lamp",
+                "input", "output", "field", "pedestal", "spike", "flame", "sorter", "launch_pad", "landing_pad"]
+
+
+def unlock_groups(kit):
+    """[(label, unlocking icon, [result icons])] from the recipes' `unlock` items."""
+    found = {item: [] for _, item, _ in UNLOCKERS}
+    for path in sorted((kit.bp / "recipes").glob("*.json")):
+        recipe = next(v for k, v in json.loads(path.read_text(encoding="utf-8")).items() if k.startswith("minecraft:recipe"))
+        for unlock in recipe.get("unlock", []):
+            if unlock.get("item") in found:
+                result = recipe["result"]["item"]
+                key = RESULT_ICONS.get(result) or DEVICES["devices"].get(result, {}).get("icon")
+                assert key, "{}: no icon for {} on sheet 'unlocks' (RESULT_ICONS or manual_devices.json)".format(path.name, result)
+                found[unlock["item"]].append(key)
+    rank = lambda k: UNLOCK_ORDER.index(k) if k in UNLOCK_ORDER else len(UNLOCK_ORDER)
+    return [(label, key, sorted(found[item], key=rank)) for label, item, key in UNLOCKERS]
+
+
 def pic_unlocks(kit, v):
     img = Image.new("RGBA", (PIC_W, PIC_H), CLEAR)
     d = ImageDraw.Draw(img)
     ic = icons(kit)
-    groups = [("1", "dust", ["cable", "conduit", "elbow", "compressed", "block"]),
-              ("2", "cable", ["inner", "bridge"]),
-              ("3", "crystal", ["generator", "lamp", "input", "output", "field", "pedestal", "spike", "flame"])]
     y = 4
-    for label, key, results in groups:
+    for label, key, results in unlock_groups(kit):
         rows = (len(results) + 3) // 4
         mid = y + rows * 9
         callout(kit, img, d, 7, mid, label)
@@ -449,7 +474,7 @@ def pic_unlocks(kit, v):
         arrow(d, 32, mid, 37, mid)
         for i, r in enumerate(results):
             slot(kit, img, d, 39 + (i % 4) * 18, y + (i // 4) * 18, ic[r])
-        y += rows * 18 + 14
+        y += rows * 18 + 12
     return img
 
 

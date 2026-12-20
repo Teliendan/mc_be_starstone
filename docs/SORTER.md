@@ -2,7 +2,7 @@
 
 One-block item filter (`tel_starstone:sorter`): replaces the hopper, comparator, repeater and torch module of a vanilla
 sorter. Scripts `scripts/sorter.js` and `scripts/sorterMachines.js` (slots, fuels), generator `tools/make_sorter.py`, textures `sorter_*` in `tools/make_block_art.py`,
-suite `sorter`. Tested offline only; open checks in [TODO.md](TODO.md).
+suite `sorter`. Filter, catching, machines, extras, boats and carts and vanilla neighbours work [in game]; open checks in [TODO.md](TODO.md).
 
 ## Rules (owner decisions)
 
