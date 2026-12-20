@@ -38,7 +38,7 @@ tel_starstone.message.cable.invalid=[Starstone] La face ou le masque de connexio
 tel_starstone.message.cable.state=[Starstone] câble=(%s,%s,%s) face=%s masque=%s branches=%s
 tel_starstone.message.corner.support=[Starstone] L’angle intérieur doit s’appuyer sur deux faces solides perpendiculaires.
 pack.name=Starstone — Pack de ressources
-pack.description=v0.8.0 · Mises à jour et wiki : teliendan.com · Pack de ressources de Starstone : textures, modèles et textes.
+pack.description=v0.9.0 · Mises à jour et wiki : teliendan.com · Pack de ressources de Starstone : textures, modèles et textes.
 tile.tel_starstone:spike_trap.name=Piège à pointes
 tile.tel_starstone:flame_jet.name=Lance-flammes
 entity.tel_starstone:spike_trap_display.name=Pointes

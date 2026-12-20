@@ -2,6 +2,12 @@
 
 Player-facing changes of each published release, newest first.
 
+## 0.9.0 (2026-12-20)
+
+### New
+
+- **Starstone Field Manual**: A handheld guide with drawings and short notes on finding Starstone, wiring, power and every device. Every player gets one on joining a world with Starstone on; more are crafted from a Glass Pane and Starstone Dust.
+
 ## 0.8.0 (2026-12-17)
 
 > ⚠ Changes marked ⚠ change or remove content in existing worlds. Back up your worlds first.

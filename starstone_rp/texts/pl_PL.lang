@@ -37,7 +37,7 @@ tel_starstone.message.cable.invalid=[Starstone] Nie można odczytać strony moco
 tel_starstone.message.cable.state=[Starstone] kabel=(%s,%s,%s) strona=%s maska=%s ramiona=%s
 tel_starstone.message.corner.support=[Starstone] Narożnik wewnętrzny musi opierać się o dwie prostopadłe, pełne ściany bloków.
 pack.name=Starstone — Paczka zasobów
-pack.description=v0.8.0 · Aktualizacje i wiki: teliendan.com · Paczka zasobów Starstone: tekstury, modele i teksty.
+pack.description=v0.9.0 · Aktualizacje i wiki: teliendan.com · Paczka zasobów Starstone: tekstury, modele i teksty.
 tile.tel_starstone:spike_trap.name=Pułapka z kolcami
 tile.tel_starstone:flame_jet.name=Miotacz ognia
 entity.tel_starstone:spike_trap_display.name=Kolce
