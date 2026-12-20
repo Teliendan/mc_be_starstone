@@ -23,6 +23,7 @@ A glowing power network that works beside redstone, with cables for floors, wall
 - **Hologram Pedestal:** a low floor device that, while it has power, floats a picture of an item above itself that faces you and bobs gently. Hold an item and use the pedestal to show that kind of item (the item stays in your hand); use it with the same item to pick one of eight settings: where it is in its bob (four starting sides) and whether it flickers now and then (magenta light on its base) or not (yellow); use it with an empty hand to clear it. Power it like a lamp, from a cable, conduit end or generator. Switching the power off hides the hologram and the pedestal remembers its item. It works with items from other add-ons too, and it is not a surface to mount things on.
 - **Starstone Ore:** lies underground in the Overworld at Y 15 and below and glows faintly. Mine it with an iron, diamond or netherite pickaxe for 2-4 Starstone Dust and some experience; Fortune gives more dust and Silk Touch keeps the ore block.
 - **Block of Starstone:** nine Starstone Dust packed into one block, and back into nine dust, like the Block of Redstone. Pure Starstone glows softly (light level 6), brighter than the ore and far dimmer than a lamp. It does not power a network.
+- **Field Manual:** every player gets a Starstone Field Manual on first joining; craft another from a Glass Pane above Starstone Dust. Use it to open drawing sheets with short notes on finding Starstone, wiring, power and every device. The neon letters' sheets appear only when the Neon Letters pack is on.
 - **Vibrant Visuals:** with the Vibrant Visuals graphics mode on, powered cables, conduits, generators and lamps glow, the ore glints faintly and the metal casings shine. Without it, nothing looks different.
 - **Crafting:** cables need only copper and Starstone Dust. Four dust and a copper ingot make Compressed Starstone Dust, which a furnace smelts into a Starstone Crystal for the generator, lamp, redstone adapters, Spike Trap (which also takes a trident), Flame Jet (a blaze rod), Force Field (glass panes) and Hologram Pedestal (a glass pane and smooth stone slabs). Recipes unlock when you first pick up the material they use.
 - **Languages:** English, Czech, German, French, Polish, Spanish (Spain and Mexico) and Portuguese (Portugal and Brazil). It follows your game's language.
@@ -46,7 +47,6 @@ Requirements: needs Minecraft Bedrock 1.26.70 or newer (tested on 1.26.70). No e
 
 - Carpets and signs can still be placed against a Force Field. Blocks from other add-ons (such as wall decorations) can still attach to Force Fields, cables, lamps and neon letters; the game gives add-ons no way to stop that yet.
 - Very large networks may take a moment to update and can swallow very short redstone pulses.
-- There is no in-game manual. Look blocks and recipes up in the [wiki](https://teliendan.com/wiki/starstone/?utm_source=github&utm_medium=referral&utm_campaign=profile&utm_content=readme).
 
 ## Feedback
 

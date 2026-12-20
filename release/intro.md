@@ -2,6 +2,8 @@
 
 Starstone adds a glowing power network that works beside redstone: cables for floors, walls and ceilings, generators, lamps, adapters to and from redstone, and devices to power with it: the Spike Trap, Flame Jet, Force Field and Hologram Pedestal.
 
+Every player gets the Starstone Field Manual on joining, which explains it all with drawings.
+
 Neon letters come in an optional pack: also turn on Starstone — Neon Letters in a world to use them.
 
 It works on its own and needs none of the author's other add-ons.
