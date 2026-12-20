@@ -2,7 +2,7 @@
 
 One-block item filter (`tel_starstone:sorter`): replaces the hopper, comparator, repeater and torch module of a vanilla
 sorter. Scripts `scripts/sorter.js` and `scripts/sorterMachines.js` (slots, fuels), generator `tools/make_sorter.py`, textures `sorter_*` in `tools/make_block_art.py`,
-suite `sorter`. Filter, catching, machines, extras, boats and carts and vanilla neighbours work [in game]; open checks in [TODO.md](TODO.md).
+suite `sorter`. Filter, catching, machines, extras, boats and carts, contents (bundles, shulker boxes) and vanilla neighbours work [in game]; open checks in [TODO.md](TODO.md).
 
 ## Rules (owner decisions)
 
@@ -51,7 +51,7 @@ each Sorter on one tick in four by position.
 ## Targets and sources
 
 Plain vanilla blocks are an allowlist (`PLAIN`): chests, copper chests, barrels, shulker boxes, hoppers, droppers, dispensers.
-Other add-ons: any block with an inventory. Never a Sorter; never a shulker box into a shulker box.
+Other add-ons: any block with an inventory. Never a Sorter; never a shulker box, full or empty, into a shulker box [in game].
 
 - **Furnaces and brewing stands** by the vanilla hopper's rules, slot by slot (`sorterMachines.js`; fuel from the side works [in game]): from above any item into
   the furnace's ingredient slot, only reagents into the stand's; from the side only fuel, or blaze powder and filled bottles.
