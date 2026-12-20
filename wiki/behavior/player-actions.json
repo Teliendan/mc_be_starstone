@@ -131,7 +131,7 @@
    },
    {
     "path": "starstone_bp/recipes/field_manual.json",
-    "sha256": "a7c4641ecea23f308c24f0fb25b46671400a4fd6ed8e1906e3b5db3a402c9943"
+    "sha256": "5919078c779f16d479f23225f7f783ce170ce967aa4f770578dbc1b021599232"
    },
    {
     "path": "starstone_bp/recipes/ore_smelting.json",
@@ -1858,11 +1858,11 @@
   "evidence": [
    {
     "path": "starstone_bp/items/field_manual.json",
-    "sha256": "d11e7c526b75ee440230ca88cc86383c4e141060ad024cc6c9da0d5193a0925a"
+    "sha256": "70b6a2ab91571f6c5fcf9c601166b5520f121dc7f879c00cc36ec829a42d3395"
    },
    {
     "path": "starstone_bp/recipes/field_manual.json",
-    "sha256": "a7c4641ecea23f308c24f0fb25b46671400a4fd6ed8e1906e3b5db3a402c9943"
+    "sha256": "5919078c779f16d479f23225f7f783ce170ce967aa4f770578dbc1b021599232"
    },
    {
     "path": "starstone_bp/scripts/manual.js",
