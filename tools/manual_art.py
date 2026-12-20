@@ -1206,6 +1206,44 @@ def pic_sorter(kit, v):
     return img
 
 
+def pic_launch_pad(kit, v):
+    """A jump on the pad, and the four heights to scale over the pad faces that set them."""
+    img = Image.new("RGBA", (PIC_W, PIC_H), CLEAR)
+    d = ImageDraw.Draw(img)
+    img.alpha_composite(kit.icon(kit.own("blocks/launch_pad_side_0_on"), 32), (41, 26))
+    figure(d, 57, 22)
+    arrow(d, 72, 22, 72, 4, col=WHITE)
+    note(kit, ImageDrawProxy(img, d), (42, 30), (-20, -10), "1")
+    base, px = 117, 48 / v["launch_4"]
+    for n in range(4):
+        x = 8 + n * 28
+        d.rectangle((x + 6, base - round(v["launch_{}".format(n + 1)] * px), x + 9, base - 1), fill=CYAN)
+        img.alpha_composite(kit.icon(kit.own("blocks/launch_pad_top_{}_on".format(n))), (x, base + 2))
+    callout(kit, img, d, 14, 90, "2")
+    return img
+
+
+def pic_landing_pad(kit, v):
+    """Side view: a fall onto the field, the socket in the bottom, no contact at the side. From above: pads in a pool."""
+    img = Image.new("RGBA", (PIC_W, PIC_H), CLEAR)
+    d = ImageDraw.Draw(img)
+    x, y, b = 41, 36, 32
+    figure(d, x + 16, y - 10)
+    arrow(d, x + 30, y - 26, x + 30, y - 10, col=WHITE)
+    d.rectangle((x, y - 7, x + b - 1, y - 6), fill=CYAN)                              # the field, 3 px above the top
+    img.alpha_composite(kit.icon(kit.own("blocks/landing_pad_side_on"), b), (x, y))
+    d.rectangle((x + 11, y + b, x + 20, y + b + 2), fill=CYAN)                        # the socket and its cable
+    d.rectangle((x + 15, y + b + 3, x + 16, y + b + 9), fill=CABLE)
+    d.rectangle((x + 15, y + b + 9, PIC_W - 8, y + b + 10), fill=CABLE)
+    note(kit, ImageDrawProxy(img, d), (x + 12, y + b + 2), (-20, 8), "2")
+    d.rectangle((6, y + 15, x - 8, y + 16), fill=OFF)                                 # a cable at the side stays dark
+    cross(d, x - 5, y + 16, 3, YEL)
+    for i, pad in enumerate(("landing_pad_top_on", "launch_pad_top_1_on", "landing_pad_top_on")):
+        img.alpha_composite(kit.icon(kit.own("blocks/" + pad), b), (9 + i * b, 104))
+    note(kit, ImageDrawProxy(img, d), (9 + b, 113), (0, -18), "1")
+    return img
+
+
 PICTURES = {
     "ore": pic_ore, "refining": pic_refining, "unlocks": pic_unlocks, "cables": pic_cables, "corners": pic_corners,
     "crossings": pic_crossings, "conduit": pic_conduit, "elbow": pic_elbow, "carries": pic_carries,
@@ -1214,5 +1252,5 @@ PICTURES = {
     "lamp": pic_lamp, "force_field": pic_force_field, "pedestal": pic_pedestal,
     "pedestal_settings": pic_pedestal_settings, "trap_timing": pic_trap_timing, "trap_power": pic_trap_power,
     "spike_trap": pic_spike_trap, "flame_jet": pic_flame_jet, "neon_letters": pic_neon_letters,
-    "sorter": pic_sorter,
+    "sorter": pic_sorter, "launch_pad": pic_launch_pad, "landing_pad": pic_landing_pad,
 }

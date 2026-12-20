@@ -43,6 +43,8 @@ enforced by the verifier). Dust comes from ore only; there is no craftable Dust 
 | 2 `tel_starstone:spike_trap` | `III` / `BTB` / `BSB` | `I` iron ingot, `T` trident, `B` chiseled stone bricks, `S` Crystal | Crafting table |
 | 2 `tel_starstone:flame_jet` | `III` / `BRB` / `BSB` | `I` iron ingot, `R` blaze rod, `B` chiseled stone bricks, `S` Crystal | Crafting table |
 | 1 `tel_starstone:sorter` | `SQS` / `CHC` / `BDB` | `S` Crystal, `Q` nether quartz, `C` copper ingot, `H` hopper, `B` chiseled stone bricks, `D` Dust | Crafting table |
+| 2 `tel_starstone:launch_pad` | `III` / `BRB` / `BSB` | `I` iron ingot, `R` breeze rod, `B` chiseled stone bricks, `S` Crystal | Crafting table |
+| 4 `tel_starstone:landing_pad` | `III` / `BRB` / `BSB` | as above, `R` phantom membrane | Crafting table |
 | 8 `tel_starstone:hardlight_panel` | `GGG` / `GSG` / `GGG` | `G` glass pane, `S` Crystal | Crafting table (unlocks on carrying a Crystal) |
 | 4 neon letters (optional pack) | the glyph's braille cell in columns 2-3, Crystal bottom left; column 1 the prefix: `D` top = `@`, middle = `+`, both = digits ([NEON-LETTERS.md](NEON-LETTERS.md)) | `D` Dust (raised dot), `g` glass pane (flat dot), `C` Crystal | Crafting table |
 

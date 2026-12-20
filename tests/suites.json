@@ -168,6 +168,9 @@
     ],
     "hardlight-panel-budget": [
       "hardlightPanelBudget.test.mjs"
+    ],
+    "launch-pad": [
+      "launchPad.test.mjs"
     ]
   },
   "support_files": {

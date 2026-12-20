@@ -1,0 +1,46 @@
+{
+  "format_version": "1.21.80",
+  "minecraft:block_culling_rules": {
+    "description": {
+      "identifier": "tel_starstone:culling.landing_pad"
+    },
+    "rules": [
+      {
+        "direction": "north",
+        "condition": "same_culling_layer",
+        "geometry_part": {
+          "bone": "body",
+          "cube": 0,
+          "face": "north"
+        }
+      },
+      {
+        "direction": "south",
+        "condition": "same_culling_layer",
+        "geometry_part": {
+          "bone": "body",
+          "cube": 0,
+          "face": "south"
+        }
+      },
+      {
+        "direction": "west",
+        "condition": "same_culling_layer",
+        "geometry_part": {
+          "bone": "body",
+          "cube": 0,
+          "face": "west"
+        }
+      },
+      {
+        "direction": "east",
+        "condition": "same_culling_layer",
+        "geometry_part": {
+          "bone": "body",
+          "cube": 0,
+          "face": "east"
+        }
+      }
+    ]
+  }
+}

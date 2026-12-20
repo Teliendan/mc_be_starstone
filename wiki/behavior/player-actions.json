@@ -3,7 +3,7 @@
   "evidence": [
    {
     "path": "starstone_bp/block_materials.json",
-    "sha256": "f7e0713122055b73cda9e85f5f4d31daa4685741388497825b1ae6ab84bafc8c"
+    "sha256": "3adec0ce7f96da324feec650eb88277e8e1bf85e294e4c465d49f0fce74a57fa"
    },
    {
     "path": "starstone_bp/blocks/cable.json",
@@ -19,7 +19,7 @@
    },
    {
     "path": "starstone_bp/scripts/cableTopology.js",
-    "sha256": "08ad952b2ce7a8e36730a5d27fbdffdadbf722751a7e8c55f814dc4a6bc32c3c"
+    "sha256": "3b5e0537e472e1689941f6ad0b532302467afb5d6f6c42397ec33278027c4234"
    },
    {
     "path": "starstone_bp/scripts/cornerTopology.js",
@@ -158,7 +158,7 @@
   "evidence": [
    {
     "path": "starstone_bp/block_materials.json",
-    "sha256": "f7e0713122055b73cda9e85f5f4d31daa4685741388497825b1ae6ab84bafc8c"
+    "sha256": "3adec0ce7f96da324feec650eb88277e8e1bf85e294e4c465d49f0fce74a57fa"
    },
    {
     "path": "starstone_bp/blocks/inner_corner.json",
@@ -174,7 +174,7 @@
    },
    {
     "path": "starstone_bp/scripts/innerCorner.js",
-    "sha256": "e86734c54bb377ec76ca5196f583ae12568736e1acc4ce1236c9267b2bc397e5"
+    "sha256": "2a22cbc537869785744a2506d885fe871e1a54951953aae45ce42d6e787fe06a"
    }
   ],
   "featureId": "tel_starstone:inner_corner_item",
@@ -200,7 +200,7 @@
   "evidence": [
    {
     "path": "starstone_bp/block_materials.json",
-    "sha256": "f7e0713122055b73cda9e85f5f4d31daa4685741388497825b1ae6ab84bafc8c"
+    "sha256": "3adec0ce7f96da324feec650eb88277e8e1bf85e294e4c465d49f0fce74a57fa"
    },
    {
     "path": "starstone_bp/blocks/bridge.json",
@@ -212,7 +212,7 @@
    },
    {
     "path": "starstone_bp/scripts/electricalBlocks.js",
-    "sha256": "dc9b647184f6cc9f483b019e966f6137122d37defcf9a1f816922e1361e4d29f"
+    "sha256": "7ef40cdae874eff71f599532ff5c7f850ff926b4409626da7a142ae3d49b33a5"
    }
   ],
   "featureId": "tel_starstone:bridge",
@@ -223,7 +223,7 @@
   "evidence": [
    {
     "path": "starstone_bp/block_materials.json",
-    "sha256": "f7e0713122055b73cda9e85f5f4d31daa4685741388497825b1ae6ab84bafc8c"
+    "sha256": "3adec0ce7f96da324feec650eb88277e8e1bf85e294e4c465d49f0fce74a57fa"
    },
    {
     "path": "starstone_bp/blocks/conduit.json",
@@ -235,15 +235,15 @@
    },
    {
     "path": "starstone_bp/scripts/cableTopology.js",
-    "sha256": "08ad952b2ce7a8e36730a5d27fbdffdadbf722751a7e8c55f814dc4a6bc32c3c"
+    "sha256": "3b5e0537e472e1689941f6ad0b532302467afb5d6f6c42397ec33278027c4234"
    },
    {
     "path": "starstone_bp/scripts/electricalBlocks.js",
-    "sha256": "dc9b647184f6cc9f483b019e966f6137122d37defcf9a1f816922e1361e4d29f"
+    "sha256": "7ef40cdae874eff71f599532ff5c7f850ff926b4409626da7a142ae3d49b33a5"
    },
    {
     "path": "starstone_bp/scripts/innerCorner.js",
-    "sha256": "e86734c54bb377ec76ca5196f583ae12568736e1acc4ce1236c9267b2bc397e5"
+    "sha256": "2a22cbc537869785744a2506d885fe871e1a54951953aae45ce42d6e787fe06a"
    }
   ],
   "featureId": "tel_starstone:conduit",
@@ -258,15 +258,15 @@
    },
    {
     "path": "starstone_bp/scripts/cableTopology.js",
-    "sha256": "08ad952b2ce7a8e36730a5d27fbdffdadbf722751a7e8c55f814dc4a6bc32c3c"
+    "sha256": "3b5e0537e472e1689941f6ad0b532302467afb5d6f6c42397ec33278027c4234"
    },
    {
     "path": "starstone_bp/scripts/electricalBlocks.js",
-    "sha256": "dc9b647184f6cc9f483b019e966f6137122d37defcf9a1f816922e1361e4d29f"
+    "sha256": "7ef40cdae874eff71f599532ff5c7f850ff926b4409626da7a142ae3d49b33a5"
    },
    {
     "path": "starstone_bp/scripts/innerCorner.js",
-    "sha256": "e86734c54bb377ec76ca5196f583ae12568736e1acc4ce1236c9267b2bc397e5"
+    "sha256": "2a22cbc537869785744a2506d885fe871e1a54951953aae45ce42d6e787fe06a"
    }
   ],
   "featureId": "tel_starstone:conduit",
@@ -285,7 +285,7 @@
    },
    {
     "path": "starstone_bp/scripts/electricalBlocks.js",
-    "sha256": "dc9b647184f6cc9f483b019e966f6137122d37defcf9a1f816922e1361e4d29f"
+    "sha256": "7ef40cdae874eff71f599532ff5c7f850ff926b4409626da7a142ae3d49b33a5"
    }
   ],
   "featureId": "tel_starstone:conduit_elbow",
@@ -304,7 +304,7 @@
    },
    {
     "path": "starstone_bp/scripts/electricalBlocks.js",
-    "sha256": "dc9b647184f6cc9f483b019e966f6137122d37defcf9a1f816922e1361e4d29f"
+    "sha256": "7ef40cdae874eff71f599532ff5c7f850ff926b4409626da7a142ae3d49b33a5"
    }
   ],
   "featureId": "tel_starstone:conduit_elbow",
@@ -315,7 +315,7 @@
   "evidence": [
    {
     "path": "starstone_bp/block_materials.json",
-    "sha256": "f7e0713122055b73cda9e85f5f4d31daa4685741388497825b1ae6ab84bafc8c"
+    "sha256": "3adec0ce7f96da324feec650eb88277e8e1bf85e294e4c465d49f0fce74a57fa"
    },
    {
     "path": "starstone_bp/blocks/generator.json",
@@ -415,7 +415,7 @@
   "evidence": [
    {
     "path": "starstone_bp/block_materials.json",
-    "sha256": "f7e0713122055b73cda9e85f5f4d31daa4685741388497825b1ae6ab84bafc8c"
+    "sha256": "3adec0ce7f96da324feec650eb88277e8e1bf85e294e4c465d49f0fce74a57fa"
    },
    {
     "path": "starstone_bp/blocks/lamp.json",
@@ -431,7 +431,7 @@
    },
    {
     "path": "starstone_rp/local_lighting/local_lighting.json",
-    "sha256": "09ec60202893593a17b99d41c49ee972d77b18301f7509a898e3a680eb3d4fc2"
+    "sha256": "026676a01cc40a0eaae05b64f824f60c16de5d6e994a08b793a685665cc086fd"
    }
   ],
   "featureId": "tel_starstone:lamp",
@@ -462,7 +462,7 @@
    },
    {
     "path": "starstone_rp/local_lighting/local_lighting.json",
-    "sha256": "09ec60202893593a17b99d41c49ee972d77b18301f7509a898e3a680eb3d4fc2"
+    "sha256": "026676a01cc40a0eaae05b64f824f60c16de5d6e994a08b793a685665cc086fd"
    }
   ],
   "featureId": "tel_starstone:ore",
@@ -477,7 +477,7 @@
    },
    {
     "path": "starstone_rp/local_lighting/local_lighting.json",
-    "sha256": "09ec60202893593a17b99d41c49ee972d77b18301f7509a898e3a680eb3d4fc2"
+    "sha256": "026676a01cc40a0eaae05b64f824f60c16de5d6e994a08b793a685665cc086fd"
    }
   ],
   "featureId": "tel_starstone:starstone_block",
@@ -488,7 +488,7 @@
   "evidence": [
    {
     "path": "starstone_bp/block_materials.json",
-    "sha256": "f7e0713122055b73cda9e85f5f4d31daa4685741388497825b1ae6ab84bafc8c"
+    "sha256": "3adec0ce7f96da324feec650eb88277e8e1bf85e294e4c465d49f0fce74a57fa"
    },
    {
     "path": "starstone_bp/blocks/redstone_input.json",
@@ -515,7 +515,7 @@
   "evidence": [
    {
     "path": "starstone_bp/block_materials.json",
-    "sha256": "f7e0713122055b73cda9e85f5f4d31daa4685741388497825b1ae6ab84bafc8c"
+    "sha256": "3adec0ce7f96da324feec650eb88277e8e1bf85e294e4c465d49f0fce74a57fa"
    },
    {
     "path": "starstone_bp/blocks/redstone_output.json",
@@ -542,7 +542,7 @@
   "evidence": [
    {
     "path": "starstone_bp/scripts/electricalBlocks.js",
-    "sha256": "dc9b647184f6cc9f483b019e966f6137122d37defcf9a1f816922e1361e4d29f"
+    "sha256": "7ef40cdae874eff71f599532ff5c7f850ff926b4409626da7a142ae3d49b33a5"
    },
    {
     "path": "starstone_bp/scripts/generatorComponent.js",
@@ -557,11 +557,11 @@
   "evidence": [
    {
     "path": "starstone_bp/scripts/electricalBlocks.js",
-    "sha256": "dc9b647184f6cc9f483b019e966f6137122d37defcf9a1f816922e1361e4d29f"
+    "sha256": "7ef40cdae874eff71f599532ff5c7f850ff926b4409626da7a142ae3d49b33a5"
    },
    {
     "path": "starstone_bp/scripts/cableTopology.js",
-    "sha256": "08ad952b2ce7a8e36730a5d27fbdffdadbf722751a7e8c55f814dc4a6bc32c3c"
+    "sha256": "3b5e0537e472e1689941f6ad0b532302467afb5d6f6c42397ec33278027c4234"
    },
    {
     "path": "starstone_bp/scripts/cornerTopology.js",
@@ -576,11 +576,11 @@
   "evidence": [
    {
     "path": "starstone_bp/scripts/electricalBlocks.js",
-    "sha256": "dc9b647184f6cc9f483b019e966f6137122d37defcf9a1f816922e1361e4d29f"
+    "sha256": "7ef40cdae874eff71f599532ff5c7f850ff926b4409626da7a142ae3d49b33a5"
    },
    {
     "path": "starstone_bp/scripts/cableTopology.js",
-    "sha256": "08ad952b2ce7a8e36730a5d27fbdffdadbf722751a7e8c55f814dc4a6bc32c3c"
+    "sha256": "3b5e0537e472e1689941f6ad0b532302467afb5d6f6c42397ec33278027c4234"
    },
    {
     "path": "starstone_bp/scripts/support.js",
@@ -595,11 +595,11 @@
   "evidence": [
    {
     "path": "starstone_bp/scripts/electricalBlocks.js",
-    "sha256": "dc9b647184f6cc9f483b019e966f6137122d37defcf9a1f816922e1361e4d29f"
+    "sha256": "7ef40cdae874eff71f599532ff5c7f850ff926b4409626da7a142ae3d49b33a5"
    },
    {
     "path": "starstone_bp/scripts/cableTopology.js",
-    "sha256": "08ad952b2ce7a8e36730a5d27fbdffdadbf722751a7e8c55f814dc4a6bc32c3c"
+    "sha256": "3b5e0537e472e1689941f6ad0b532302467afb5d6f6c42397ec33278027c4234"
    },
    {
     "path": "starstone_bp/scripts/support.js",
@@ -608,7 +608,7 @@
   ],
   "featureId": "tel_starstone:network",
   "id": "tel_starstone:network/check-ends",
-  "text": "Some parts connect only at certain faces. A Starstone Conduit connects only at its two ends: run the cable into an end, or break the conduit and place it again from where its end should point. A Starstone Conduit Elbow connects only at its two round ends, and a Spike Trap, Flame Jet or Starstone Sorter only through its round socket. A Starstone Bridge keeps its two lines apart, so follow the powered line straight across."
+  "text": "Some parts connect only at certain faces. A Starstone Conduit and a Starstone Conduit Elbow connect only at their two round ends: run the cable into an end, or break the part and place it again the right way. A Spike Trap, Flame Jet or Starstone Sorter connects only through its round socket, a Launch Pad or Landing Pad through the socket in its bottom. A Starstone Bridge keeps its two lines apart, so follow the powered line straight across."
  },
  {
   "evidence": [
@@ -622,7 +622,7 @@
    },
    {
     "path": "starstone_bp/scripts/cableTopology.js",
-    "sha256": "08ad952b2ce7a8e36730a5d27fbdffdadbf722751a7e8c55f814dc4a6bc32c3c"
+    "sha256": "3b5e0537e472e1689941f6ad0b532302467afb5d6f6c42397ec33278027c4234"
    },
    {
     "path": "starstone_bp/scripts/chunkController.js",
@@ -630,11 +630,11 @@
    },
    {
     "path": "starstone_bp/scripts/chunkIndex.js",
-    "sha256": "66f874163febcf7740affc9867f0fb8c8d44584ec946f42ad8f1ae98bbca83d7"
+    "sha256": "6b708471f44b48f4e798fcc02cd573c001ab312f34ca276a3fe552d7b717b257"
    },
    {
     "path": "starstone_bp/scripts/constants.js",
-    "sha256": "f54934972fd76d74d18273c259551238b4c01b7131f4260c17dae74707b9a3c4"
+    "sha256": "1ba6bc2e7b3153e29942342ab04779951fad1b9d05dd7749cec8e0007987fc91"
    },
    {
     "path": "starstone_bp/scripts/cornerTopology.js",
@@ -646,7 +646,7 @@
    },
    {
     "path": "starstone_bp/scripts/electricalBlocks.js",
-    "sha256": "dc9b647184f6cc9f483b019e966f6137122d37defcf9a1f816922e1361e4d29f"
+    "sha256": "7ef40cdae874eff71f599532ff5c7f850ff926b4409626da7a142ae3d49b33a5"
    },
    {
     "path": "starstone_bp/scripts/generatorComponent.js",
@@ -662,11 +662,11 @@
    },
    {
     "path": "starstone_bp/scripts/innerCorner.js",
-    "sha256": "e86734c54bb377ec76ca5196f583ae12568736e1acc4ce1236c9267b2bc397e5"
+    "sha256": "2a22cbc537869785744a2506d885fe871e1a54951953aae45ce42d6e787fe06a"
    },
    {
     "path": "starstone_bp/scripts/main.js",
-    "sha256": "8aa7cf150e76bab1ca2f67b303eb2b2294fd69dc5e5c13e7f944cd49bc4cd507"
+    "sha256": "bec9199d07947809bad5f1057c1029082be07f138836cde8239420dcd43d345f"
    },
    {
     "path": "starstone_bp/scripts/messages.js",
@@ -682,11 +682,11 @@
    },
    {
     "path": "starstone_bp/scripts/networkEvents.js",
-    "sha256": "56cd3288180e02cafb0c1dae8bf628294f959c5b673952f4f7f6a2da478f7478"
+    "sha256": "b243f225119bfbf523165175ddaaba0684267f0967b7d0edc57cbfcbc905e3b6"
    },
    {
     "path": "starstone_bp/scripts/networkGraph.js",
-    "sha256": "ccb56378c64ce4889959d9ce09ba34cc2f8658f64edbb0730cca94e2637c6af0"
+    "sha256": "3607424fdeb060b661dffd9079128057076869156466091087b73d84a0881b0e"
    },
    {
     "path": "starstone_bp/scripts/networkRuntime.js",
@@ -714,7 +714,7 @@
    },
    {
     "path": "starstone_bp/scripts/powerPropagation.js",
-    "sha256": "63c01be06f9cc10da9bcafb78d177019edfdfd36d7e377dba1c9557cac623962"
+    "sha256": "bb780aebda0b98095398819f4ddd58d0a3cb6ae70c422637fa64a8f32a02def2"
    },
    {
     "path": "starstone_bp/scripts/redstoneAdapters.js",
@@ -1244,7 +1244,7 @@
    },
    {
     "path": "starstone_bp/scripts/constants.js",
-    "sha256": "f54934972fd76d74d18273c259551238b4c01b7131f4260c17dae74707b9a3c4"
+    "sha256": "1ba6bc2e7b3153e29942342ab04779951fad1b9d05dd7749cec8e0007987fc91"
    },
    {
     "path": "starstone_bp/scripts/sorter.js",
@@ -1263,7 +1263,7 @@
    },
    {
     "path": "starstone_bp/scripts/constants.js",
-    "sha256": "f54934972fd76d74d18273c259551238b4c01b7131f4260c17dae74707b9a3c4"
+    "sha256": "1ba6bc2e7b3153e29942342ab04779951fad1b9d05dd7749cec8e0007987fc91"
    },
    {
     "path": "starstone_bp/scripts/sorter.js",
@@ -1273,6 +1273,175 @@
   "featureId": "tel_starstone:sorter",
   "id": "tel_starstone:sorter/power",
   "text": "Power goes in only through the round socket, as on the Spike Trap. It is opposite the spout, or on the side away from you when the spout points down. The Sorter never passes power on. The ring on top glows while it has power."
+ },
+ {
+  "evidence": [
+   {
+    "path": "starstone_bp/blocks/launch_pad.json",
+    "sha256": "42869c81af447eb454965c2563c55af84d824b1c78da2e78cbf098828013030c"
+   },
+   {
+    "path": "starstone_bp/scripts/launchPad.js",
+    "sha256": "92fb57ce68ed7d3be8309a9c61aefa2c6a6864021166489e6180b8f4f7ebee90"
+   }
+  ],
+  "featureId": "tel_starstone:launch_pad",
+  "id": "tel_starstone:launch_pad/use",
+  "text": "Throws every player and mob standing on it straight up while its network has power. Jump on it to launch; it also launches once at the moment its power comes on, so a lever or button can fire it. It does not throw dropped items. The way back down hurts as usual, unless you glide or land on a powered Landing Pad or Launch Pad."
+ },
+ {
+  "evidence": [
+   {
+    "path": "starstone_bp/blocks/launch_pad.json",
+    "sha256": "42869c81af447eb454965c2563c55af84d824b1c78da2e78cbf098828013030c"
+   },
+   {
+    "path": "starstone_bp/scripts/launchPad.js",
+    "sha256": "92fb57ce68ed7d3be8309a9c61aefa2c6a6864021166489e6180b8f4f7ebee90"
+   }
+  ],
+  "featureId": "tel_starstone:launch_pad",
+  "id": "tel_starstone:launch_pad/height",
+  "text": "Use the pad to change how high it throws: {{tel_starstone:launch_pad/height-1}}, {{tel_starstone:launch_pad/height-2}}, {{tel_starstone:launch_pad/height-3}} or {{tel_starstone:launch_pad/height-4}} blocks. One to four white corner lights show the setting; a new pad starts at the lowest."
+ },
+ {
+  "evidence": [
+   {
+    "path": "starstone_bp/scripts/launchPad.js",
+    "sha256": "92fb57ce68ed7d3be8309a9c61aefa2c6a6864021166489e6180b8f4f7ebee90"
+   }
+  ],
+  "featureId": "tel_starstone:launch_pad",
+  "id": "tel_starstone:launch_pad/elytra",
+  "text": "To fly, wear Elytra, jump on the pad and press jump again in the air. The two highest settings are meant for a long flight without fireworks. Keep the space above the pad clear."
+ },
+ {
+  "evidence": [
+   {
+    "path": "starstone_bp/blocks/launch_pad.json",
+    "sha256": "42869c81af447eb454965c2563c55af84d824b1c78da2e78cbf098828013030c"
+   },
+   {
+    "path": "starstone_bp/scripts/constants.js",
+    "sha256": "1ba6bc2e7b3153e29942342ab04779951fad1b9d05dd7749cec8e0007987fc91"
+   },
+   {
+    "path": "starstone_bp/scripts/electricalBlocks.js",
+    "sha256": "7ef40cdae874eff71f599532ff5c7f850ff926b4409626da7a142ae3d49b33a5"
+   }
+  ],
+  "featureId": "tel_starstone:launch_pad",
+  "id": "tel_starstone:launch_pad/power",
+  "text": "Power goes in only through the round socket in its bottom: a Starstone Cable on its underside or running up to the space below it, a conduit end or a Starstone Generator. Cables and conduits at its sides do not connect."
+ },
+ {
+  "evidence": [
+   {
+    "path": "starstone_bp/scripts/constants.js",
+    "sha256": "1ba6bc2e7b3153e29942342ab04779951fad1b9d05dd7749cec8e0007987fc91"
+   },
+   {
+    "path": "starstone_bp/scripts/electricalBlocks.js",
+    "sha256": "7ef40cdae874eff71f599532ff5c7f850ff926b4409626da7a142ae3d49b33a5"
+   }
+  ],
+  "featureId": "tel_starstone:launch_pad",
+  "id": "tel_starstone:launch_pad/sharing",
+  "text": "Launch Pads and Landing Pads that touch side by side share power, so connecting one is enough. The small contacts on their edges meet and glow while they have power. Two networks that feed the same group become one."
+ },
+ {
+  "evidence": [
+   {
+    "path": "starstone_bp/blocks/launch_pad.json",
+    "sha256": "42869c81af447eb454965c2563c55af84d824b1c78da2e78cbf098828013030c"
+   }
+  ],
+  "featureId": "tel_starstone:launch_pad",
+  "id": "tel_starstone:launch_pad/block",
+  "text": "Mine it with anything, a pickaxe is faster; it drops itself. Pistons cannot move it."
+ },
+ {
+  "evidence": [
+   {
+    "path": "starstone_bp/blocks/landing_pad.json",
+    "sha256": "3f48d97b73be2bd79839a5278c37b971f446b33a7beaab71ef157f3096a8f9e9"
+   },
+   {
+    "path": "starstone_bp/scripts/launchPad.js",
+    "sha256": "92fb57ce68ed7d3be8309a9c61aefa2c6a6864021166489e6180b8f4f7ebee90"
+   }
+  ],
+  "featureId": "tel_starstone:landing_pad",
+  "id": "tel_starstone:landing_pad/use",
+  "text": "While its network has power it projects a thin glowing field, and players and mobs that fall onto it from any height take no damage. Touching any part of the pad is enough. Without power the field is off and a fall hurts as usual. A powered Launch Pad catches you the same way."
+ },
+ {
+  "evidence": [
+   {
+    "path": "starstone_bp/blocks/landing_pad.json",
+    "sha256": "3f48d97b73be2bd79839a5278c37b971f446b33a7beaab71ef157f3096a8f9e9"
+   },
+   {
+    "path": "starstone_bp/scripts/constants.js",
+    "sha256": "1ba6bc2e7b3153e29942342ab04779951fad1b9d05dd7749cec8e0007987fc91"
+   },
+   {
+    "path": "starstone_bp/scripts/electricalBlocks.js",
+    "sha256": "7ef40cdae874eff71f599532ff5c7f850ff926b4409626da7a142ae3d49b33a5"
+   },
+   {
+    "path": "starstone_bp/scripts/launchPad.js",
+    "sha256": "92fb57ce68ed7d3be8309a9c61aefa2c6a6864021166489e6180b8f4f7ebee90"
+   }
+  ],
+  "featureId": "tel_starstone:landing_pad",
+  "id": "tel_starstone:landing_pad/area",
+  "text": "Lay several side by side for a larger landing area. Touching Landing Pads and Launch Pads share power, so connecting one of them is enough. Two networks that feed the same group become one. Carpets on the pads do not matter, but a full block on top stops them from catching you."
+ },
+ {
+  "evidence": [
+   {
+    "path": "starstone_bp/blocks/landing_pad.json",
+    "sha256": "3f48d97b73be2bd79839a5278c37b971f446b33a7beaab71ef157f3096a8f9e9"
+   },
+   {
+    "path": "starstone_bp/scripts/constants.js",
+    "sha256": "1ba6bc2e7b3153e29942342ab04779951fad1b9d05dd7749cec8e0007987fc91"
+   },
+   {
+    "path": "starstone_bp/scripts/electricalBlocks.js",
+    "sha256": "7ef40cdae874eff71f599532ff5c7f850ff926b4409626da7a142ae3d49b33a5"
+   }
+  ],
+  "featureId": "tel_starstone:landing_pad",
+  "id": "tel_starstone:landing_pad/power",
+  "text": "Power goes in only through the round socket in its bottom: a Starstone Cable on its underside or running up to the space below it, a conduit end or a Starstone Generator. Cables and conduits at its sides do not connect."
+ },
+ {
+  "evidence": [
+   {
+    "path": "starstone_bp/blocks/landing_pad.json",
+    "sha256": "3f48d97b73be2bd79839a5278c37b971f446b33a7beaab71ef157f3096a8f9e9"
+   },
+   {
+    "path": "starstone_rp/local_lighting/local_lighting.json",
+    "sha256": "026676a01cc40a0eaae05b64f824f60c16de5d6e994a08b793a685665cc086fd"
+   }
+  ],
+  "featureId": "tel_starstone:landing_pad",
+  "id": "tel_starstone:landing_pad/light",
+  "text": "It gives light level {{tel_starstone:landing_pad/powered-light}} while powered. With Vibrant Visuals on, its light is Starstone blue."
+ },
+ {
+  "evidence": [
+   {
+    "path": "starstone_bp/blocks/landing_pad.json",
+    "sha256": "3f48d97b73be2bd79839a5278c37b971f446b33a7beaab71ef157f3096a8f9e9"
+   }
+  ],
+  "featureId": "tel_starstone:landing_pad",
+  "id": "tel_starstone:landing_pad/block",
+  "text": "Mine it with anything, a pickaxe is faster; it drops itself. Pistons cannot move it."
  },
  {
   "evidence": [
@@ -1374,7 +1543,7 @@
   "evidence": [
    {
     "path": "starstone_bp/block_materials.json",
-    "sha256": "f7e0713122055b73cda9e85f5f4d31daa4685741388497825b1ae6ab84bafc8c"
+    "sha256": "3adec0ce7f96da324feec650eb88277e8e1bf85e294e4c465d49f0fce74a57fa"
    },
    {
     "path": "starstone_bp/blocks/hardlight_panel.json",
@@ -1394,7 +1563,7 @@
    },
    {
     "path": "starstone_rp/local_lighting/local_lighting.json",
-    "sha256": "09ec60202893593a17b99d41c49ee972d77b18301f7509a898e3a680eb3d4fc2"
+    "sha256": "026676a01cc40a0eaae05b64f824f60c16de5d6e994a08b793a685665cc086fd"
    }
   ],
   "featureId": "tel_starstone:hardlight_panel",
@@ -1466,7 +1635,7 @@
    },
    {
     "path": "starstone_bp/scripts/powerPropagation.js",
-    "sha256": "63c01be06f9cc10da9bcafb78d177019edfdfd36d7e377dba1c9557cac623962"
+    "sha256": "bb780aebda0b98095398819f4ddd58d0a3cb6ae70c422637fa64a8f32a02def2"
    }
   ],
   "featureId": "tel_starstone:hardlight_panel",
@@ -1496,7 +1665,7 @@
   "evidence": [
    {
     "path": "starstone_bp/block_materials.json",
-    "sha256": "f7e0713122055b73cda9e85f5f4d31daa4685741388497825b1ae6ab84bafc8c"
+    "sha256": "3adec0ce7f96da324feec650eb88277e8e1bf85e294e4c465d49f0fce74a57fa"
    },
    {
     "path": "starstone_bp/blocks/hologram_pedestal.json",
@@ -1508,11 +1677,11 @@
    },
    {
     "path": "starstone_bp/scripts/hologramPedestal.js",
-    "sha256": "2988725849983a08c8294a0e4fd911b19c0f4ce6fee671c4a295eb4a2f50b566"
+    "sha256": "14f8f4762601ddf3183e1dff6933cd177bff8021b001839aead917bb5432e9df"
    },
    {
     "path": "starstone_rp/local_lighting/local_lighting.json",
-    "sha256": "09ec60202893593a17b99d41c49ee972d77b18301f7509a898e3a680eb3d4fc2"
+    "sha256": "026676a01cc40a0eaae05b64f824f60c16de5d6e994a08b793a685665cc086fd"
    }
   ],
   "featureId": "tel_starstone:hologram_pedestal",
@@ -1527,7 +1696,7 @@
    },
    {
     "path": "starstone_bp/scripts/hologramPedestal.js",
-    "sha256": "2988725849983a08c8294a0e4fd911b19c0f4ce6fee671c4a295eb4a2f50b566"
+    "sha256": "14f8f4762601ddf3183e1dff6933cd177bff8021b001839aead917bb5432e9df"
    }
   ],
   "featureId": "tel_starstone:hologram_pedestal",
@@ -1542,7 +1711,7 @@
    },
    {
     "path": "starstone_bp/scripts/hologramPedestal.js",
-    "sha256": "2988725849983a08c8294a0e4fd911b19c0f4ce6fee671c4a295eb4a2f50b566"
+    "sha256": "14f8f4762601ddf3183e1dff6933cd177bff8021b001839aead917bb5432e9df"
    }
   ],
   "featureId": "tel_starstone:hologram_pedestal",
@@ -1557,7 +1726,7 @@
    },
    {
     "path": "starstone_bp/scripts/hologramPedestal.js",
-    "sha256": "2988725849983a08c8294a0e4fd911b19c0f4ce6fee671c4a295eb4a2f50b566"
+    "sha256": "14f8f4762601ddf3183e1dff6933cd177bff8021b001839aead917bb5432e9df"
    }
   ],
   "featureId": "tel_starstone:hologram_pedestal",
@@ -1572,7 +1741,7 @@
    },
    {
     "path": "starstone_bp/scripts/hologramPedestal.js",
-    "sha256": "2988725849983a08c8294a0e4fd911b19c0f4ce6fee671c4a295eb4a2f50b566"
+    "sha256": "14f8f4762601ddf3183e1dff6933cd177bff8021b001839aead917bb5432e9df"
    }
   ],
   "featureId": "tel_starstone:hologram_pedestal",
@@ -1587,7 +1756,7 @@
    },
    {
     "path": "starstone_bp/scripts/hologramPedestal.js",
-    "sha256": "2988725849983a08c8294a0e4fd911b19c0f4ce6fee671c4a295eb4a2f50b566"
+    "sha256": "14f8f4762601ddf3183e1dff6933cd177bff8021b001839aead917bb5432e9df"
    }
   ],
   "featureId": "tel_starstone:hologram_pedestal",
@@ -1602,7 +1771,7 @@
    },
    {
     "path": "starstone_bp/scripts/hologramPedestal.js",
-    "sha256": "2988725849983a08c8294a0e4fd911b19c0f4ce6fee671c4a295eb4a2f50b566"
+    "sha256": "14f8f4762601ddf3183e1dff6933cd177bff8021b001839aead917bb5432e9df"
    }
   ],
   "featureId": "tel_starstone:hologram_pedestal",
@@ -1617,7 +1786,7 @@
    },
    {
     "path": "starstone_bp/scripts/hologramPedestal.js",
-    "sha256": "2988725849983a08c8294a0e4fd911b19c0f4ce6fee671c4a295eb4a2f50b566"
+    "sha256": "14f8f4762601ddf3183e1dff6933cd177bff8021b001839aead917bb5432e9df"
    }
   ],
   "featureId": "tel_starstone:hologram_pedestal",

@@ -3,7 +3,7 @@
     "evidence": [
       {
         "path": "docs/VANILLA_PARITY.md",
-        "sha256": "6a904a2981be7747c7d2aec364a3aa429a8df12f497683018249943dff368054"
+        "sha256": "6ce78cb5d8b7f14c510e913b83e7864f567be3260f5d3abf0cec773a98044646"
       },
       {
         "path": "starstone_bp/scripts/blockKeys.js",
@@ -15,7 +15,7 @@
       },
       {
         "path": "starstone_bp/scripts/cableTopology.js",
-        "sha256": "08ad952b2ce7a8e36730a5d27fbdffdadbf722751a7e8c55f814dc4a6bc32c3c"
+        "sha256": "3b5e0537e472e1689941f6ad0b532302467afb5d6f6c42397ec33278027c4234"
       },
       {
         "path": "starstone_bp/scripts/chunkController.js",
@@ -23,11 +23,11 @@
       },
       {
         "path": "starstone_bp/scripts/chunkIndex.js",
-        "sha256": "66f874163febcf7740affc9867f0fb8c8d44584ec946f42ad8f1ae98bbca83d7"
+        "sha256": "6b708471f44b48f4e798fcc02cd573c001ab312f34ca276a3fe552d7b717b257"
       },
       {
         "path": "starstone_bp/scripts/constants.js",
-        "sha256": "f54934972fd76d74d18273c259551238b4c01b7131f4260c17dae74707b9a3c4"
+        "sha256": "1ba6bc2e7b3153e29942342ab04779951fad1b9d05dd7749cec8e0007987fc91"
       },
       {
         "path": "starstone_bp/scripts/cornerTopology.js",
@@ -39,7 +39,7 @@
       },
       {
         "path": "starstone_bp/scripts/electricalBlocks.js",
-        "sha256": "dc9b647184f6cc9f483b019e966f6137122d37defcf9a1f816922e1361e4d29f"
+        "sha256": "7ef40cdae874eff71f599532ff5c7f850ff926b4409626da7a142ae3d49b33a5"
       },
       {
         "path": "starstone_bp/scripts/generatorComponent.js",
@@ -55,11 +55,11 @@
       },
       {
         "path": "starstone_bp/scripts/innerCorner.js",
-        "sha256": "e86734c54bb377ec76ca5196f583ae12568736e1acc4ce1236c9267b2bc397e5"
+        "sha256": "2a22cbc537869785744a2506d885fe871e1a54951953aae45ce42d6e787fe06a"
       },
       {
         "path": "starstone_bp/scripts/main.js",
-        "sha256": "8aa7cf150e76bab1ca2f67b303eb2b2294fd69dc5e5c13e7f944cd49bc4cd507"
+        "sha256": "bec9199d07947809bad5f1057c1029082be07f138836cde8239420dcd43d345f"
       },
       {
         "path": "starstone_bp/scripts/messages.js",
@@ -75,11 +75,11 @@
       },
       {
         "path": "starstone_bp/scripts/networkEvents.js",
-        "sha256": "56cd3288180e02cafb0c1dae8bf628294f959c5b673952f4f7f6a2da478f7478"
+        "sha256": "b243f225119bfbf523165175ddaaba0684267f0967b7d0edc57cbfcbc905e3b6"
       },
       {
         "path": "starstone_bp/scripts/networkGraph.js",
-        "sha256": "ccb56378c64ce4889959d9ce09ba34cc2f8658f64edbb0730cca94e2637c6af0"
+        "sha256": "3607424fdeb060b661dffd9079128057076869156466091087b73d84a0881b0e"
       },
       {
         "path": "starstone_bp/scripts/networkRuntime.js",
@@ -107,7 +107,7 @@
       },
       {
         "path": "starstone_bp/scripts/powerPropagation.js",
-        "sha256": "63c01be06f9cc10da9bcafb78d177019edfdfd36d7e377dba1c9557cac623962"
+        "sha256": "bb780aebda0b98095398819f4ddd58d0a3cb6ae70c422637fa64a8f32a02def2"
       },
       {
         "path": "starstone_bp/scripts/redstoneAdapters.js",
@@ -177,7 +177,7 @@
       },
       {
         "path": "starstone_bp/scripts/hologramPedestal.js",
-        "sha256": "2988725849983a08c8294a0e4fd911b19c0f4ce6fee671c4a295eb4a2f50b566"
+        "sha256": "14f8f4762601ddf3183e1dff6933cd177bff8021b001839aead917bb5432e9df"
       },
       {
         "path": "tools/hologram_calibration.json",
@@ -196,7 +196,7 @@
       },
       {
         "path": "starstone_bp/scripts/hologramPedestal.js",
-        "sha256": "2988725849983a08c8294a0e4fd911b19c0f4ce6fee671c4a295eb4a2f50b566"
+        "sha256": "14f8f4762601ddf3183e1dff6933cd177bff8021b001839aead917bb5432e9df"
       },
       {
         "path": "tools/hologram_calibration.json",

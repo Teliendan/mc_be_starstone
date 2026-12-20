@@ -3,7 +3,7 @@
 import { world } from "@minecraft/server";
 import { descriptorForBlock } from "./electricalBlocks.js";
 import { worldDirOfPort } from "./portDirections.js";
-import { ARM_NAMES, FACE_LIST } from "./constants.js";
+import { ARM_NAMES, FACE_LIST, padContactAllowed } from "./constants.js";
 import { nodeRef, chunkOf } from "./blockKeys.js";
 import { faceNormal, negate, vecEquals } from "./surfaceFrame.js";
 import { outerCornerOffset, outerOffsets, outerWrap, wrapFaces } from "./cornerTopology.js";
@@ -18,7 +18,7 @@ export const CHUNK_PAGE_BYTES = 24000;
 export const CHUNK_MAX_PAGES = 4096;
 const DIMENSION = /^[a-z0-9_.-]+:[a-z0-9_./-]+$/;
 const INTEGER = /^(?:0|[1-9]\d*|-[1-9]\d*)$/;
-const KINDS = new Set(["cable", "inner-corner", "bridge", "conduit", "source", "consumer", "adapter-in", "adapter-out", "machine", "panel"]);
+const KINDS = new Set(["cable", "inner-corner", "bridge", "conduit", "source", "consumer", "adapter-in", "adapter-out", "machine", "pad", "panel"]);
 const FACES = new Set(["up", "down", "north", "south", "east", "west"]);
 
 export function parseSegmentNodeRef(ref) {
@@ -44,6 +44,7 @@ export function compatibleSegmentContacts(a, b, direction) {
     }
     if (a.kind === "inner-corner" && !innerNeighborAllowed(a,b,direction)) return false;
     if (b.kind === "inner-corner" && !innerNeighborAllowed(b,a,negate(direction))) return false;
+    if (!padContactAllowed(a.kind, b.kind, direction)) return false;
     if (a.mountFace && b.mountFace && a.mountFace !== b.mountFace) return false;
     return true;
 }
@@ -80,7 +81,7 @@ function allowedContact(a, b, dir) {
     // full block. Tangent surface contacts still use the ordinary rules.
     for (const [surface, other, towardOther] of [[a, b, dir], [b, a, negate(dir)]]) {
         if (surface.mountFace && vecEquals(worldDirOfPort(surface.mountFace, "back"), towardOther) &&
-            (other.mountFace || (other.kind !== "conduit" && other.kind !== "source" && other.kind !== "machine"))) return false;
+            (other.mountFace || (other.kind !== "conduit" && other.kind !== "source" && other.kind !== "machine" && other.kind !== "pad"))) return false;
     }
     return true;
 }
@@ -94,7 +95,7 @@ export function feedSegmentContact(lane, dir) {
     if (!lane || lane.kind === "panel" || dir.reduce((sum, value) => sum + Math.abs(value), 0) !== 1) return false;
     if (lane.mountFace && vecEquals(worldDirOfPort(lane.mountFace, "back"), dir)) return false;
     if (lane.kind === "inner-corner" && !innerNeighborAllowed(lane, { kind: "panel" }, dir)) return false;
-    return true;
+    return padContactAllowed(lane.kind, "panel", dir);
 }
 
 // Pure construction from validated, complete indexed observations in one chunk.
@@ -159,7 +160,7 @@ export function* buildChunkSegmentsSteps(dimensionId, cx, cz, entries) {
                 if (!sources.includes(item.ref)) sources.push(item.ref);
                 activeSources.push(item.ref);
             }
-            if (item.descriptor.kind === "consumer" || item.descriptor.kind === "adapter-out" || item.descriptor.kind === "machine" || item.descriptor.kind === "panel") consumers.push(item.ref);
+            if (item.descriptor.kind === "consumer" || item.descriptor.kind === "adapter-out" || item.descriptor.kind === "machine" || item.descriptor.kind === "pad" || item.descriptor.kind === "panel") consumers.push(item.ref);
             if (item.descriptor.kind === "panel") { panel = true; for (const ref of item.feedRefs) feeds.add(ref); }
             for (const boundary of item.boundaries) boundaries.push(boundary);
             for (const neighbor of item.neighbors) if (!visited.has(neighbor)) {

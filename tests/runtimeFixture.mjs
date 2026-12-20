@@ -134,6 +134,9 @@ export function fixture() {
                 { 'minecraft:facing_direction': 'down', 'tel_starstone:setting': 0, 'tel_starstone:powered': false } :
             // The Sorter keeps the clicked face and the way the player looked (constants.js sorterFaces).
             id === 'tel_starstone:sorter' ? { 'minecraft:block_face': 'up', 'minecraft:cardinal_direction': 'north', 'tel_starstone:powered': false } :
+            // The pads are never turned; only the Launch Pad has a height.
+            id === 'tel_starstone:launch_pad' ? { 'tel_starstone:setting': 0, 'tel_starstone:powered': false } :
+            id === 'tel_starstone:landing_pad' ? { 'tel_starstone:powered': false } :
             // The Hologram Pedestal has neither block_face nor mount: its mount face is fixed (constants.js FIXED_MOUNT_FACE).
             id === 'tel_starstone:hologram_pedestal' ? { 'tel_starstone:setting': 0, 'tel_starstone:powered': false } :
             // Neon letters have no block_face: their 12-value mount carries the face (constants.js mountFaceOf).

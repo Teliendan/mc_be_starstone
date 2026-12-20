@@ -19,7 +19,7 @@
 // a cable reaches a conduit's end from beside it, not only from its face.
 
 import { worldOffset, negate, vecEquals } from "./surfaceFrame.js";
-import { ARM_NAMES, ARM_BITS } from "./constants.js";
+import { ARM_NAMES, ARM_BITS, KIND_CABLE, padContactAllowed } from "./constants.js";
 import { worldDirOfPort } from "./portDirections.js";
 import { innerNeighborAllowed } from "./innerCorner.js";
 
@@ -31,6 +31,7 @@ export function hasReciprocalPort(face, neighbor, recipWorldDir) {
     }
     if (neighbor.kind === "inner-corner" &&
         !innerNeighborAllowed(neighbor,{mountFace:face},recipWorldDir)) return false;
+    if (!padContactAllowed(KIND_CABLE, neighbor.kind, recipWorldDir)) return false;
     if (neighbor.mountFace && neighbor.mountFace !== face) return false;
     for (const lane of neighbor.lanes) {
         if (!lane || !lane.ports) {

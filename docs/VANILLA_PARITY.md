@@ -23,7 +23,7 @@ redstone adapters: [ADAPTER-API.md](ADAPTER-API.md); generator toggling: [DESIGN
 
 | Blocks | Vanilla counterpart | Mining | Blast | Collection |
 | --- | --- | ---: | ---: | --- |
-| Conduit, Conduit Elbow, Generator, Spike Trap, Flame Jet, Sorter, Block of Starstone | Redstone block | 5 | 6 | pickaxe is faster; any tool or hand collects |
+| Conduit, Conduit Elbow, Generator, Spike Trap, Flame Jet, Sorter, Launch Pad, Landing Pad, Block of Starstone | Redstone block | 5 | 6 | pickaxe is faster; any tool or hand collects |
 | Force Field | Generator (owner) | 5 | 6 | as above; stone sounds |
 | Ore | Redstone ore | 3 | 3 | iron+ pickaxe (harvest gate) |
 | Lamp, Hologram Pedestal | Redstone lamp | 0.3 | 0.3 | any |
@@ -105,6 +105,8 @@ redstone adapters: [ADAPTER-API.md](ADAPTER-API.md); generator toggling: [DESIGN
   unload ([HOLOGRAM.md](HOLOGRAM.md)).
 - Sorter: material of the Generator, behaviour of the hopper (placement, sources, not a conductor, chest below opens). Unlike a
   hopper it is immovable, holds nothing, ignores minecarts and needs a hopper before machines ([SORTER.md](SORTER.md)).
+- Launch Pad, Landing Pad: material of the Generator. Landing costs nothing, unlike hay (a fifth) and without a slime block's bounce;
+  sneaking changes nothing. A launch moves no dropped items ([LAUNCH-PAD.md](LAUNCH-PAD.md)).
 - Silk-Touched ore smelting gives no furnace XP [in game].
 
 ## Maps
@@ -112,7 +114,7 @@ redstone adapters: [ADAPTER-API.md](ADAPTER-API.md); generator toggling: [DESIGN
 Colours come from the vanilla map palette. Surface devices are not drawn, like their counterparts (recorded in
 `block_materials.json`): cables, inner corners, bridge (redstone wire), adapters (repeater), lamp, neon letters, pedestal
 (redstone lamp), Force Field (glass pane). Drawn: ore `#646464` (deepslate ores, owner), Block of Starstone `#4a80ff` (lapis
-block), conduits, generator, Flame Jet, Spike Trap, Sorter `#4c3e5c` (nearest to the dark casing).
+block), conduits, generator, Flame Jet, Spike Trap, Sorter, Launch Pad, Landing Pad `#4c3e5c` (nearest to the dark casing).
 
 ## Decisions from the vanilla audit (offline tests only; [in game] where marked)
 

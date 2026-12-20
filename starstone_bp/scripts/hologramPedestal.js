@@ -266,7 +266,7 @@ export function registerHologramPedestal() {
         registryApi.registerCustomComponent("tel_starstone:hologram_pedestal", pedestalComponent);
         registryApi.registerCustomComponent("tel_starstone:hologram_pedestal_on", onComponent);
     });
-    configureDeviceSwitch({ switched: deviceSwitched });
+    configureDeviceSwitch({ typeId: HOLOGRAM_PEDESTAL_ID, switched: deviceSwitched });
     // Every path that removes a Starstone block tells the placement index: break, support pop, piston, mutation, validation.
     placementIndex.subscribeChanges(({ type, dimensionId, location }) => {
         if (type !== "remove") return;

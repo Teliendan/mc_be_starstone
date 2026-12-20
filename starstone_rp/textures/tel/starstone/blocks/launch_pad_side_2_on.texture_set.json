@@ -1,0 +1,7 @@
+{
+  "format_version": "1.21.30",
+  "minecraft:texture_set": {
+    "color": "launch_pad_side_2_on",
+    "metalness_emissive_roughness_subsurface": "launch_pad_side_2_on_mers"
+  }
+}

@@ -127,7 +127,7 @@ function currentOf(block, lane) {
 // One job step: read the block, write at most one state. Unreachable or failing
 // nodes go to pendingReconciliation; the block is never touched while unloaded.
 function applyTarget(target) {
-    const { ref, dimension, x, y, z, lane, powered, progress } = target;
+    const { ref, dimension, x, y, z, lane, powered, progress, late } = target;
     try {
         if (!dimension.isChunkLoaded({ x, y, z })) {
             addPending(target);
@@ -144,8 +144,8 @@ function applyTarget(target) {
         if (powered && block.typeId === HARDLIGHT_PANEL_ID) {
             try { if (block.isWaterlogged) block.setWaterlogged(false); } catch { /* the cell is gone or unreadable */ }
         }
-        // A pedestal shows or hides its hologram with its power.
-        if (block.typeId === HOLOGRAM_PEDESTAL_ID) deviceSwitched(block, powered);
+        // A pedestal shows or hides its hologram with its power; a Launch Pad fires when it switches on.
+        deviceSwitched(block, powered, late);
         appliedWrites++;
         progress.written++;
     } catch (err) {
@@ -251,7 +251,7 @@ export function catchUpPending() {
             const queue = entry.priority ? priorityTargets : targets;
             if (targets.has(key) || priorityTargets.has(key)) continue;
             const progress = { written: 0, unresolved: 0, pending: 1 };
-            queue.set(key, { ...entry, progress });
+            queue.set(key, { ...entry, progress, late: true });
             queued++;
         }
     }

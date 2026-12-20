@@ -37,9 +37,11 @@ export const world = {
     },
     beforeEvents: {
         playerBreakBlock: { subscribe(cb) { ((globalThis.__mcWorldBeforeSubscribers ??= {}).playerBreakBlock ??= []).push(cb); } },
-        playerInteractWithBlock: { subscribe(cb) { ((globalThis.__mcWorldBeforeSubscribers ??= {}).playerInteractWithBlock ??= []).push(cb); } }
+        playerInteractWithBlock: { subscribe(cb) { ((globalThis.__mcWorldBeforeSubscribers ??= {}).playerInteractWithBlock ??= []).push(cb); } },
+        entityHurt: { subscribe(cb, options) { ((globalThis.__mcWorldBeforeSubscribers ??= {}).entityHurt ??= []).push(Object.assign(cb, { options })); } }
     },
     afterEvents: {
+        playerButtonInput: { subscribe(cb, options) { (globalThis.__mcWorldSubscribers.playerButtonInput ??= []).push(Object.assign(cb, { options })); } },
         blockExplode: { subscribe(cb) { (globalThis.__mcWorldSubscribers.blockExplode ??= []).push(cb); } },
         playerInventoryItemChange: { subscribe(cb) { (globalThis.__mcWorldSubscribers.playerInventoryItemChange ??= []).push(cb); } },
         pistonActivate: { subscribe(cb) { (globalThis.__mcWorldSubscribers.pistonActivate ??= []).push(cb); } },
@@ -88,7 +90,10 @@ export const BlockTypes = { get: id => (globalThis.__mcBlockTypes?.has(id) ? { i
 export const EquipmentSlot = { Mainhand: "Mainhand" };
 // Registered item types: a test sets globalThis.__mcItemTypes (Set of ids); default = every id is known.
 export const ItemTypes = { get: id => (!globalThis.__mcItemTypes || globalThis.__mcItemTypes.has(id) ? { id } : undefined) };
-export const GameMode = { Creative: "Creative", Survival: "Survival" };
+export const GameMode = { Creative: "Creative", Survival: "Survival", Spectator: "Spectator" };
+export const InputButton = { Jump: "Jump", Sneak: "Sneak" };
+export const ButtonState = { Pressed: "Pressed", Released: "Released" };
+export const EntityDamageCause = { fall: "fall" };
 export class BlockSourceType {}
 export class ItemStack {
     constructor(typeId, amount = 1) {

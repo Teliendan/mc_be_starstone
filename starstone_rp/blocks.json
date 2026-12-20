@@ -50,5 +50,11 @@
     },
     "tel_starstone:sorter": {
         "sound": "stone"
+    },
+    "tel_starstone:launch_pad": {
+        "sound": "stone"
+    },
+    "tel_starstone:landing_pad": {
+        "sound": "stone"
     }
 }

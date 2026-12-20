@@ -18940,6 +18940,1066 @@
               "status": "ai-draft"
             }
           }
+        },
+        "tile.tel_starstone:launch_pad.name": {
+          "source": "Launch Pad",
+          "context": {
+            "meaning": "Launch Pad. A full block that throws players and mobs standing on it straight up (8, 32, 64 or 128 blocks) when they jump on it or when its power comes on. Not a landing area and not a rocket part.",
+            "location": "starstone_rp: inventory/block tooltip, entity name or spawn egg",
+            "trigger": "Viewed in inventory, Creative inventory, block targeting or entity UI, as appropriate to this key.",
+            "tone": "Clear Minecraft UI",
+            "grammar": "Standalone noun phrase, no sentence punctuation.",
+            "constraints": "Preserve namespace IDs, commands, coordinates, color codes, placeholder order and lore proper names. Action-bar labels must stay short; no assumed player gender."
+          },
+          "placeholders": [],
+          "translations": {
+            "cs_CZ": {
+              "text": "Odpalovací plošina",
+              "based_on": "66e8f0ff107f26c069847dae8b1af632e2c7c5f8af0e46bafad628ada93a6838",
+              "status": "ai-draft"
+            },
+            "pl_PL": {
+              "text": "Platforma startowa",
+              "based_on": "66e8f0ff107f26c069847dae8b1af632e2c7c5f8af0e46bafad628ada93a6838",
+              "status": "ai-draft"
+            },
+            "es_ES": {
+              "text": "Plataforma de lanzamiento",
+              "based_on": "66e8f0ff107f26c069847dae8b1af632e2c7c5f8af0e46bafad628ada93a6838",
+              "status": "ai-draft"
+            },
+            "es_MX": {
+              "text": "Plataforma de lanzamiento",
+              "based_on": "66e8f0ff107f26c069847dae8b1af632e2c7c5f8af0e46bafad628ada93a6838",
+              "status": "ai-draft"
+            },
+            "pt_PT": {
+              "text": "Plataforma de Lançamento",
+              "based_on": "66e8f0ff107f26c069847dae8b1af632e2c7c5f8af0e46bafad628ada93a6838",
+              "status": "ai-draft"
+            },
+            "pt_BR": {
+              "text": "Plataforma de Lançamento",
+              "based_on": "66e8f0ff107f26c069847dae8b1af632e2c7c5f8af0e46bafad628ada93a6838",
+              "status": "ai-draft"
+            },
+            "de_DE": {
+              "text": "Startplattform",
+              "based_on": "66e8f0ff107f26c069847dae8b1af632e2c7c5f8af0e46bafad628ada93a6838",
+              "status": "ai-draft"
+            },
+            "fr_FR": {
+              "text": "Plateforme de lancement",
+              "based_on": "66e8f0ff107f26c069847dae8b1af632e2c7c5f8af0e46bafad628ada93a6838",
+              "status": "ai-draft"
+            }
+          }
+        },
+        "tile.tel_starstone:landing_pad.name": {
+          "source": "Landing Pad",
+          "context": {
+            "meaning": "Landing Pad. A full block that projects a soft antigravity field just above its top; players and mobs that fall on it take no damage while it has power. The sibling of the Launch Pad: the two names must match and stay apart.",
+            "location": "starstone_rp: inventory/block tooltip, entity name or spawn egg",
+            "trigger": "Viewed in inventory, Creative inventory, block targeting or entity UI, as appropriate to this key.",
+            "tone": "Clear Minecraft UI",
+            "grammar": "Standalone noun phrase, no sentence punctuation.",
+            "constraints": "Preserve namespace IDs, commands, coordinates, color codes, placeholder order and lore proper names. Action-bar labels must stay short; no assumed player gender."
+          },
+          "placeholders": [],
+          "translations": {
+            "cs_CZ": {
+              "text": "Přistávací plošina",
+              "based_on": "02ca817b58bbcc2b1c2d501206088131036da761dfeb341c893bf8cd86679bc8",
+              "status": "ai-draft"
+            },
+            "pl_PL": {
+              "text": "Platforma lądowania",
+              "based_on": "02ca817b58bbcc2b1c2d501206088131036da761dfeb341c893bf8cd86679bc8",
+              "status": "ai-draft"
+            },
+            "es_ES": {
+              "text": "Plataforma de aterrizaje",
+              "based_on": "02ca817b58bbcc2b1c2d501206088131036da761dfeb341c893bf8cd86679bc8",
+              "status": "ai-draft"
+            },
+            "es_MX": {
+              "text": "Plataforma de aterrizaje",
+              "based_on": "02ca817b58bbcc2b1c2d501206088131036da761dfeb341c893bf8cd86679bc8",
+              "status": "ai-draft"
+            },
+            "pt_PT": {
+              "text": "Plataforma de Aterragem",
+              "based_on": "02ca817b58bbcc2b1c2d501206088131036da761dfeb341c893bf8cd86679bc8",
+              "status": "ai-draft"
+            },
+            "pt_BR": {
+              "text": "Plataforma de Pouso",
+              "based_on": "02ca817b58bbcc2b1c2d501206088131036da761dfeb341c893bf8cd86679bc8",
+              "status": "ai-draft"
+            },
+            "de_DE": {
+              "text": "Landeplattform",
+              "based_on": "02ca817b58bbcc2b1c2d501206088131036da761dfeb341c893bf8cd86679bc8",
+              "status": "ai-draft"
+            },
+            "fr_FR": {
+              "text": "Plateforme d'atterrissage",
+              "based_on": "02ca817b58bbcc2b1c2d501206088131036da761dfeb341c893bf8cd86679bc8",
+              "status": "ai-draft"
+            }
+          }
+        },
+        "tel_starstone.manual.launch_pad.title": {
+          "source": "Launch Pad",
+          "context": {
+            "meaning": "Title of manual sheet 4.11 (launch_pad).",
+            "location": "starstone_rp: Field Manual sheet 4.11 header, one line of about 30 characters",
+            "trigger": "Player opens the Starstone Field Manual item and turns to this sheet.",
+            "tone": "Technical manual: plain, short, instructive.",
+            "grammar": "Heading: a short noun phrase, no final punctuation. Notes: full short sentences.",
+            "constraints": "Preserve namespace IDs, commands, numbers and placeholder order. Use the official Minecraft names for vanilla items, blocks and mechanics and the catalog's Starstone names. Short sentences; the notes panel is narrow (about 22 characters per line) and scrolls. No assumed player gender; address the player informally as vanilla does.",
+            "source_paths": [
+              "starstone_bp/scripts/manual.js",
+              "tools/manual_spec.py"
+            ]
+          },
+          "placeholders": [],
+          "translations": {
+            "cs_CZ": {
+              "text": "Odpalovací plošina",
+              "based_on": "b8dd7e0ae4875735400e1b9ee4c9db0caf8bd03a0da35dcddd73052b7c2a1a79",
+              "status": "ai-draft"
+            },
+            "pl_PL": {
+              "text": "Platforma startowa",
+              "based_on": "b8dd7e0ae4875735400e1b9ee4c9db0caf8bd03a0da35dcddd73052b7c2a1a79",
+              "status": "ai-draft"
+            },
+            "es_ES": {
+              "text": "Plataforma de lanzamiento",
+              "based_on": "b8dd7e0ae4875735400e1b9ee4c9db0caf8bd03a0da35dcddd73052b7c2a1a79",
+              "status": "ai-draft"
+            },
+            "es_MX": {
+              "text": "Plataforma de lanzamiento",
+              "based_on": "b8dd7e0ae4875735400e1b9ee4c9db0caf8bd03a0da35dcddd73052b7c2a1a79",
+              "status": "ai-draft"
+            },
+            "pt_PT": {
+              "text": "Plataforma de Lançamento",
+              "based_on": "b8dd7e0ae4875735400e1b9ee4c9db0caf8bd03a0da35dcddd73052b7c2a1a79",
+              "status": "ai-draft"
+            },
+            "pt_BR": {
+              "text": "Plataforma de Lançamento",
+              "based_on": "b8dd7e0ae4875735400e1b9ee4c9db0caf8bd03a0da35dcddd73052b7c2a1a79",
+              "status": "ai-draft"
+            },
+            "de_DE": {
+              "text": "Startplattform",
+              "based_on": "b8dd7e0ae4875735400e1b9ee4c9db0caf8bd03a0da35dcddd73052b7c2a1a79",
+              "status": "ai-draft"
+            },
+            "fr_FR": {
+              "text": "Plateforme de lancement",
+              "based_on": "b8dd7e0ae4875735400e1b9ee4c9db0caf8bd03a0da35dcddd73052b7c2a1a79",
+              "status": "ai-draft"
+            }
+          }
+        },
+        "tel_starstone.manual.launch_pad.p1": {
+          "source": "Throws players and mobs straight up while powered.",
+          "context": {
+            "meaning": "Note on manual sheet 4.11 (Launch Pad).",
+            "location": "starstone_rp: Field Manual sheet 4.11 notes",
+            "trigger": "Player opens the Starstone Field Manual item and turns to this sheet.",
+            "tone": "Technical manual: plain, short, instructive.",
+            "grammar": "Heading: a short noun phrase, no final punctuation. Notes: full short sentences.",
+            "constraints": "Preserve namespace IDs, commands, numbers and placeholder order. Use the official Minecraft names for vanilla items, blocks and mechanics and the catalog's Starstone names. Short sentences; the notes panel is narrow (about 22 characters per line) and scrolls. No assumed player gender; address the player informally as vanilla does.",
+            "source_paths": [
+              "starstone_bp/scripts/manual.js",
+              "tools/manual_spec.py"
+            ]
+          },
+          "placeholders": [],
+          "translations": {
+            "cs_CZ": {
+              "text": "Napájená vymrští hráče i stvoření přímo vzhůru.",
+              "based_on": "4045739f49046e66db989c4ff88c542d6c4854624bf36657c60925c3891b473a",
+              "status": "ai-draft"
+            },
+            "pl_PL": {
+              "text": "Zasilana wyrzuca graczy i moby prosto w górę.",
+              "based_on": "4045739f49046e66db989c4ff88c542d6c4854624bf36657c60925c3891b473a",
+              "status": "ai-draft"
+            },
+            "es_ES": {
+              "text": "Con energía, lanza a jugadores y criaturas hacia arriba.",
+              "based_on": "4045739f49046e66db989c4ff88c542d6c4854624bf36657c60925c3891b473a",
+              "status": "ai-draft"
+            },
+            "es_MX": {
+              "text": "Con energía, lanza a jugadores y criaturas hacia arriba.",
+              "based_on": "4045739f49046e66db989c4ff88c542d6c4854624bf36657c60925c3891b473a",
+              "status": "ai-draft"
+            },
+            "pt_PT": {
+              "text": "Com energia, lança jogadores e criaturas a direito para cima.",
+              "based_on": "4045739f49046e66db989c4ff88c542d6c4854624bf36657c60925c3891b473a",
+              "status": "ai-draft"
+            },
+            "pt_BR": {
+              "text": "Energizada, lança jogadores e criaturas direto para cima.",
+              "based_on": "4045739f49046e66db989c4ff88c542d6c4854624bf36657c60925c3891b473a",
+              "status": "ai-draft"
+            },
+            "de_DE": {
+              "text": "Wirft Spieler und Kreaturen mit Strom senkrecht nach oben.",
+              "based_on": "4045739f49046e66db989c4ff88c542d6c4854624bf36657c60925c3891b473a",
+              "status": "ai-draft"
+            },
+            "fr_FR": {
+              "text": "Alimentée, elle projette joueurs et créatures à la verticale.",
+              "based_on": "4045739f49046e66db989c4ff88c542d6c4854624bf36657c60925c3891b473a",
+              "status": "ai-draft"
+            }
+          }
+        },
+        "tel_starstone.manual.launch_pad.h2": {
+          "source": "Launch",
+          "context": {
+            "meaning": "Heading of a note on manual sheet 4.11; the notes under it: \"Jump on it. It also fires once when its power comes on.\"",
+            "location": "starstone_rp: Field Manual sheet 4.11 notes heading",
+            "trigger": "Player opens the Starstone Field Manual item and turns to this sheet.",
+            "tone": "Technical manual: plain, short, instructive.",
+            "grammar": "Heading: a short noun phrase, no final punctuation. Notes: full short sentences.",
+            "constraints": "Preserve namespace IDs, commands, numbers and placeholder order. Use the official Minecraft names for vanilla items, blocks and mechanics and the catalog's Starstone names. Short sentences; the notes panel is narrow (about 22 characters per line) and scrolls. No assumed player gender; address the player informally as vanilla does.",
+            "source_paths": [
+              "starstone_bp/scripts/manual.js",
+              "tools/manual_spec.py"
+            ]
+          },
+          "placeholders": [],
+          "translations": {
+            "cs_CZ": {
+              "text": "Start",
+              "based_on": "7e4d1453eaa08d9e2c70f910cbae9dd203ff1b6426f2e5fef3f6c336ddd75a70",
+              "status": "ai-draft"
+            },
+            "pl_PL": {
+              "text": "Start",
+              "based_on": "7e4d1453eaa08d9e2c70f910cbae9dd203ff1b6426f2e5fef3f6c336ddd75a70",
+              "status": "ai-draft"
+            },
+            "es_ES": {
+              "text": "Lanzamiento",
+              "based_on": "7e4d1453eaa08d9e2c70f910cbae9dd203ff1b6426f2e5fef3f6c336ddd75a70",
+              "status": "ai-draft"
+            },
+            "es_MX": {
+              "text": "Lanzamiento",
+              "based_on": "7e4d1453eaa08d9e2c70f910cbae9dd203ff1b6426f2e5fef3f6c336ddd75a70",
+              "status": "ai-draft"
+            },
+            "pt_PT": {
+              "text": "Lançamento",
+              "based_on": "7e4d1453eaa08d9e2c70f910cbae9dd203ff1b6426f2e5fef3f6c336ddd75a70",
+              "status": "ai-draft"
+            },
+            "pt_BR": {
+              "text": "Lançamento",
+              "based_on": "7e4d1453eaa08d9e2c70f910cbae9dd203ff1b6426f2e5fef3f6c336ddd75a70",
+              "status": "ai-draft"
+            },
+            "de_DE": {
+              "text": "Start",
+              "based_on": "7e4d1453eaa08d9e2c70f910cbae9dd203ff1b6426f2e5fef3f6c336ddd75a70",
+              "status": "ai-draft"
+            },
+            "fr_FR": {
+              "text": "Lancement",
+              "based_on": "7e4d1453eaa08d9e2c70f910cbae9dd203ff1b6426f2e5fef3f6c336ddd75a70",
+              "status": "ai-draft"
+            }
+          }
+        },
+        "tel_starstone.manual.launch_pad.p2": {
+          "source": "Jump on it. It also fires once when its power comes on.",
+          "context": {
+            "meaning": "Note on manual sheet 4.11 (Launch Pad); its heading is \"Launch\".",
+            "location": "starstone_rp: Field Manual sheet 4.11 notes",
+            "trigger": "Player opens the Starstone Field Manual item and turns to this sheet.",
+            "tone": "Technical manual: plain, short, instructive.",
+            "grammar": "Heading: a short noun phrase, no final punctuation. Notes: full short sentences.",
+            "constraints": "Preserve namespace IDs, commands, numbers and placeholder order. Use the official Minecraft names for vanilla items, blocks and mechanics and the catalog's Starstone names. Short sentences; the notes panel is narrow (about 22 characters per line) and scrolls. No assumed player gender; address the player informally as vanilla does.",
+            "source_paths": [
+              "starstone_bp/scripts/manual.js",
+              "tools/manual_spec.py"
+            ]
+          },
+          "placeholders": [],
+          "translations": {
+            "cs_CZ": {
+              "text": "Vyskočte na ní. Jednou vymrští i ve chvíli, kdy dostane energii.",
+              "based_on": "e0b485ffb85626e9f2ea93d2ab38b19423bc1f1c3bd6d94d5a104c13a2ce0aa6",
+              "status": "ai-draft"
+            },
+            "pl_PL": {
+              "text": "Podskocz na niej. Wyrzuca też raz, gdy dostanie zasilanie.",
+              "based_on": "e0b485ffb85626e9f2ea93d2ab38b19423bc1f1c3bd6d94d5a104c13a2ce0aa6",
+              "status": "ai-draft"
+            },
+            "es_ES": {
+              "text": "Salta encima. También se dispara una vez al recibir energía.",
+              "based_on": "e0b485ffb85626e9f2ea93d2ab38b19423bc1f1c3bd6d94d5a104c13a2ce0aa6",
+              "status": "ai-draft"
+            },
+            "es_MX": {
+              "text": "Salta encima. También se dispara una vez al recibir energía.",
+              "based_on": "e0b485ffb85626e9f2ea93d2ab38b19423bc1f1c3bd6d94d5a104c13a2ce0aa6",
+              "status": "ai-draft"
+            },
+            "pt_PT": {
+              "text": "Salta em cima dela. Também dispara uma vez quando recebe energia.",
+              "based_on": "e0b485ffb85626e9f2ea93d2ab38b19423bc1f1c3bd6d94d5a104c13a2ce0aa6",
+              "status": "ai-draft"
+            },
+            "pt_BR": {
+              "text": "Pule em cima dela. Ela também dispara uma vez ao receber energia.",
+              "based_on": "e0b485ffb85626e9f2ea93d2ab38b19423bc1f1c3bd6d94d5a104c13a2ce0aa6",
+              "status": "ai-draft"
+            },
+            "de_DE": {
+              "text": "Springe darauf. Sie löst auch einmal aus, wenn der Strom angeht.",
+              "based_on": "e0b485ffb85626e9f2ea93d2ab38b19423bc1f1c3bd6d94d5a104c13a2ce0aa6",
+              "status": "ai-draft"
+            },
+            "fr_FR": {
+              "text": "Sautez dessus. Elle se déclenche aussi une fois quand l'énergie arrive.",
+              "based_on": "e0b485ffb85626e9f2ea93d2ab38b19423bc1f1c3bd6d94d5a104c13a2ce0aa6",
+              "status": "ai-draft"
+            }
+          }
+        },
+        "tel_starstone.manual.launch_pad.h3": {
+          "source": "Corner lights",
+          "context": {
+            "meaning": "Heading of a note on manual sheet 4.11; the notes under it: \"1: %s blocks (default). / 2: %s blocks. / 3: %s blocks. / 4: %s blocks.\"",
+            "location": "starstone_rp: Field Manual sheet 4.11 notes heading",
+            "trigger": "Player opens the Starstone Field Manual item and turns to this sheet.",
+            "tone": "Technical manual: plain, short, instructive.",
+            "grammar": "Heading: a short noun phrase, no final punctuation. Notes: full short sentences.",
+            "constraints": "Preserve namespace IDs, commands, numbers and placeholder order. Use the official Minecraft names for vanilla items, blocks and mechanics and the catalog's Starstone names. Short sentences; the notes panel is narrow (about 22 characters per line) and scrolls. No assumed player gender; address the player informally as vanilla does.",
+            "source_paths": [
+              "starstone_bp/scripts/manual.js",
+              "tools/manual_spec.py"
+            ]
+          },
+          "placeholders": [],
+          "translations": {
+            "cs_CZ": {
+              "text": "Rohová světla",
+              "based_on": "91a9f834f711e1fb49164304f4f5036fb1963fc84b425439a66b5b60642f3c00",
+              "status": "ai-draft"
+            },
+            "pl_PL": {
+              "text": "Światła w rogach",
+              "based_on": "91a9f834f711e1fb49164304f4f5036fb1963fc84b425439a66b5b60642f3c00",
+              "status": "ai-draft"
+            },
+            "es_ES": {
+              "text": "Luces de las esquinas",
+              "based_on": "91a9f834f711e1fb49164304f4f5036fb1963fc84b425439a66b5b60642f3c00",
+              "status": "ai-draft"
+            },
+            "es_MX": {
+              "text": "Luces de las esquinas",
+              "based_on": "91a9f834f711e1fb49164304f4f5036fb1963fc84b425439a66b5b60642f3c00",
+              "status": "ai-draft"
+            },
+            "pt_PT": {
+              "text": "Luzes dos cantos",
+              "based_on": "91a9f834f711e1fb49164304f4f5036fb1963fc84b425439a66b5b60642f3c00",
+              "status": "ai-draft"
+            },
+            "pt_BR": {
+              "text": "Luzes dos cantos",
+              "based_on": "91a9f834f711e1fb49164304f4f5036fb1963fc84b425439a66b5b60642f3c00",
+              "status": "ai-draft"
+            },
+            "de_DE": {
+              "text": "Ecklichter",
+              "based_on": "91a9f834f711e1fb49164304f4f5036fb1963fc84b425439a66b5b60642f3c00",
+              "status": "ai-draft"
+            },
+            "fr_FR": {
+              "text": "Voyants d'angle",
+              "based_on": "91a9f834f711e1fb49164304f4f5036fb1963fc84b425439a66b5b60642f3c00",
+              "status": "ai-draft"
+            }
+          }
+        },
+        "tel_starstone.manual.launch_pad.p3_1": {
+          "source": "1: %s blocks (default).",
+          "context": {
+            "meaning": "Note on manual sheet 4.11 (Launch Pad); its heading is \"Corner lights\". The leading number counts the lit corner lights; %s is the launch height in blocks.",
+            "location": "starstone_rp: Field Manual sheet 4.11 notes",
+            "trigger": "Player opens the Starstone Field Manual item and turns to this sheet.",
+            "tone": "Technical manual: plain, short, instructive.",
+            "grammar": "Heading: a short noun phrase, no final punctuation. Notes: full short sentences.",
+            "constraints": "Preserve namespace IDs, commands, numbers and placeholder order. Use the official Minecraft names for vanilla items, blocks and mechanics and the catalog's Starstone names. Short sentences; the notes panel is narrow (about 22 characters per line) and scrolls. No assumed player gender; address the player informally as vanilla does.",
+            "source_paths": [
+              "starstone_bp/scripts/manual.js",
+              "tools/manual_spec.py"
+            ]
+          },
+          "placeholders": [
+            {
+              "name": "launch_1",
+              "type": "string",
+              "meaning": "launch height in blocks, a number"
+            }
+          ],
+          "translations": {
+            "cs_CZ": {
+              "text": "1: %s bloků (výchozí).",
+              "based_on": "062e7795b0c33d2f039f53f0958119dc02d97052a42cc3275dc5e6ea489ae1cc",
+              "status": "ai-draft"
+            },
+            "pl_PL": {
+              "text": "1: %s bloków (domyślnie).",
+              "based_on": "062e7795b0c33d2f039f53f0958119dc02d97052a42cc3275dc5e6ea489ae1cc",
+              "status": "ai-draft"
+            },
+            "es_ES": {
+              "text": "1: %s bloques (predeterminado).",
+              "based_on": "062e7795b0c33d2f039f53f0958119dc02d97052a42cc3275dc5e6ea489ae1cc",
+              "status": "ai-draft"
+            },
+            "es_MX": {
+              "text": "1: %s bloques (predeterminado).",
+              "based_on": "062e7795b0c33d2f039f53f0958119dc02d97052a42cc3275dc5e6ea489ae1cc",
+              "status": "ai-draft"
+            },
+            "pt_PT": {
+              "text": "1: %s blocos (predefinido).",
+              "based_on": "062e7795b0c33d2f039f53f0958119dc02d97052a42cc3275dc5e6ea489ae1cc",
+              "status": "ai-draft"
+            },
+            "pt_BR": {
+              "text": "1: %s blocos (padrão).",
+              "based_on": "062e7795b0c33d2f039f53f0958119dc02d97052a42cc3275dc5e6ea489ae1cc",
+              "status": "ai-draft"
+            },
+            "de_DE": {
+              "text": "1: %s Blöcke (Standard).",
+              "based_on": "062e7795b0c33d2f039f53f0958119dc02d97052a42cc3275dc5e6ea489ae1cc",
+              "status": "ai-draft"
+            },
+            "fr_FR": {
+              "text": "1 : %s blocs (par défaut).",
+              "based_on": "062e7795b0c33d2f039f53f0958119dc02d97052a42cc3275dc5e6ea489ae1cc",
+              "status": "ai-draft"
+            }
+          }
+        },
+        "tel_starstone.manual.launch_pad.p3_2": {
+          "source": "2: %s blocks.",
+          "context": {
+            "meaning": "Note on manual sheet 4.11 (Launch Pad); its heading is \"Corner lights\". The leading number counts the lit corner lights; %s is the launch height in blocks.",
+            "location": "starstone_rp: Field Manual sheet 4.11 notes",
+            "trigger": "Player opens the Starstone Field Manual item and turns to this sheet.",
+            "tone": "Technical manual: plain, short, instructive.",
+            "grammar": "Heading: a short noun phrase, no final punctuation. Notes: full short sentences.",
+            "constraints": "Preserve namespace IDs, commands, numbers and placeholder order. Use the official Minecraft names for vanilla items, blocks and mechanics and the catalog's Starstone names. Short sentences; the notes panel is narrow (about 22 characters per line) and scrolls. No assumed player gender; address the player informally as vanilla does.",
+            "source_paths": [
+              "starstone_bp/scripts/manual.js",
+              "tools/manual_spec.py"
+            ]
+          },
+          "placeholders": [
+            {
+              "name": "launch_2",
+              "type": "string",
+              "meaning": "launch height in blocks, a number"
+            }
+          ],
+          "translations": {
+            "cs_CZ": {
+              "text": "2: %s bloků.",
+              "based_on": "d6ec7aff3a7e8c85c41af670117201bd0f862d63527c3e5ef97fe5b2bd673a27",
+              "status": "ai-draft"
+            },
+            "pl_PL": {
+              "text": "2: %s bloki.",
+              "based_on": "d6ec7aff3a7e8c85c41af670117201bd0f862d63527c3e5ef97fe5b2bd673a27",
+              "status": "ai-draft"
+            },
+            "es_ES": {
+              "text": "2: %s bloques.",
+              "based_on": "d6ec7aff3a7e8c85c41af670117201bd0f862d63527c3e5ef97fe5b2bd673a27",
+              "status": "ai-draft"
+            },
+            "es_MX": {
+              "text": "2: %s bloques.",
+              "based_on": "d6ec7aff3a7e8c85c41af670117201bd0f862d63527c3e5ef97fe5b2bd673a27",
+              "status": "ai-draft"
+            },
+            "pt_PT": {
+              "text": "2: %s blocos.",
+              "based_on": "d6ec7aff3a7e8c85c41af670117201bd0f862d63527c3e5ef97fe5b2bd673a27",
+              "status": "ai-draft"
+            },
+            "pt_BR": {
+              "text": "2: %s blocos.",
+              "based_on": "d6ec7aff3a7e8c85c41af670117201bd0f862d63527c3e5ef97fe5b2bd673a27",
+              "status": "ai-draft"
+            },
+            "de_DE": {
+              "text": "2: %s Blöcke.",
+              "based_on": "d6ec7aff3a7e8c85c41af670117201bd0f862d63527c3e5ef97fe5b2bd673a27",
+              "status": "ai-draft"
+            },
+            "fr_FR": {
+              "text": "2 : %s blocs.",
+              "based_on": "d6ec7aff3a7e8c85c41af670117201bd0f862d63527c3e5ef97fe5b2bd673a27",
+              "status": "ai-draft"
+            }
+          }
+        },
+        "tel_starstone.manual.launch_pad.p3_3": {
+          "source": "3: %s blocks.",
+          "context": {
+            "meaning": "Note on manual sheet 4.11 (Launch Pad); its heading is \"Corner lights\". The leading number counts the lit corner lights; %s is the launch height in blocks.",
+            "location": "starstone_rp: Field Manual sheet 4.11 notes",
+            "trigger": "Player opens the Starstone Field Manual item and turns to this sheet.",
+            "tone": "Technical manual: plain, short, instructive.",
+            "grammar": "Heading: a short noun phrase, no final punctuation. Notes: full short sentences.",
+            "constraints": "Preserve namespace IDs, commands, numbers and placeholder order. Use the official Minecraft names for vanilla items, blocks and mechanics and the catalog's Starstone names. Short sentences; the notes panel is narrow (about 22 characters per line) and scrolls. No assumed player gender; address the player informally as vanilla does.",
+            "source_paths": [
+              "starstone_bp/scripts/manual.js",
+              "tools/manual_spec.py"
+            ]
+          },
+          "placeholders": [
+            {
+              "name": "launch_3",
+              "type": "string",
+              "meaning": "launch height in blocks, a number"
+            }
+          ],
+          "translations": {
+            "cs_CZ": {
+              "text": "3: %s bloků.",
+              "based_on": "5f152ed9dd4f6b69c75b09d3e2b78fcd86df87e66bebb38e1a91f17d4cb9d385",
+              "status": "ai-draft"
+            },
+            "pl_PL": {
+              "text": "3: %s bloki.",
+              "based_on": "5f152ed9dd4f6b69c75b09d3e2b78fcd86df87e66bebb38e1a91f17d4cb9d385",
+              "status": "ai-draft"
+            },
+            "es_ES": {
+              "text": "3: %s bloques.",
+              "based_on": "5f152ed9dd4f6b69c75b09d3e2b78fcd86df87e66bebb38e1a91f17d4cb9d385",
+              "status": "ai-draft"
+            },
+            "es_MX": {
+              "text": "3: %s bloques.",
+              "based_on": "5f152ed9dd4f6b69c75b09d3e2b78fcd86df87e66bebb38e1a91f17d4cb9d385",
+              "status": "ai-draft"
+            },
+            "pt_PT": {
+              "text": "3: %s blocos.",
+              "based_on": "5f152ed9dd4f6b69c75b09d3e2b78fcd86df87e66bebb38e1a91f17d4cb9d385",
+              "status": "ai-draft"
+            },
+            "pt_BR": {
+              "text": "3: %s blocos.",
+              "based_on": "5f152ed9dd4f6b69c75b09d3e2b78fcd86df87e66bebb38e1a91f17d4cb9d385",
+              "status": "ai-draft"
+            },
+            "de_DE": {
+              "text": "3: %s Blöcke.",
+              "based_on": "5f152ed9dd4f6b69c75b09d3e2b78fcd86df87e66bebb38e1a91f17d4cb9d385",
+              "status": "ai-draft"
+            },
+            "fr_FR": {
+              "text": "3 : %s blocs.",
+              "based_on": "5f152ed9dd4f6b69c75b09d3e2b78fcd86df87e66bebb38e1a91f17d4cb9d385",
+              "status": "ai-draft"
+            }
+          }
+        },
+        "tel_starstone.manual.launch_pad.p3_4": {
+          "source": "4: %s blocks.",
+          "context": {
+            "meaning": "Note on manual sheet 4.11 (Launch Pad); its heading is \"Corner lights\". The leading number counts the lit corner lights; %s is the launch height in blocks.",
+            "location": "starstone_rp: Field Manual sheet 4.11 notes",
+            "trigger": "Player opens the Starstone Field Manual item and turns to this sheet.",
+            "tone": "Technical manual: plain, short, instructive.",
+            "grammar": "Heading: a short noun phrase, no final punctuation. Notes: full short sentences.",
+            "constraints": "Preserve namespace IDs, commands, numbers and placeholder order. Use the official Minecraft names for vanilla items, blocks and mechanics and the catalog's Starstone names. Short sentences; the notes panel is narrow (about 22 characters per line) and scrolls. No assumed player gender; address the player informally as vanilla does.",
+            "source_paths": [
+              "starstone_bp/scripts/manual.js",
+              "tools/manual_spec.py"
+            ]
+          },
+          "placeholders": [
+            {
+              "name": "launch_4",
+              "type": "string",
+              "meaning": "launch height in blocks, a number"
+            }
+          ],
+          "translations": {
+            "cs_CZ": {
+              "text": "4: %s bloků.",
+              "based_on": "06c61a07b68da5025ab209bded5c6ab686aeb2c6898855161be06e48e3e3a020",
+              "status": "ai-draft"
+            },
+            "pl_PL": {
+              "text": "4: %s bloków.",
+              "based_on": "06c61a07b68da5025ab209bded5c6ab686aeb2c6898855161be06e48e3e3a020",
+              "status": "ai-draft"
+            },
+            "es_ES": {
+              "text": "4: %s bloques.",
+              "based_on": "06c61a07b68da5025ab209bded5c6ab686aeb2c6898855161be06e48e3e3a020",
+              "status": "ai-draft"
+            },
+            "es_MX": {
+              "text": "4: %s bloques.",
+              "based_on": "06c61a07b68da5025ab209bded5c6ab686aeb2c6898855161be06e48e3e3a020",
+              "status": "ai-draft"
+            },
+            "pt_PT": {
+              "text": "4: %s blocos.",
+              "based_on": "06c61a07b68da5025ab209bded5c6ab686aeb2c6898855161be06e48e3e3a020",
+              "status": "ai-draft"
+            },
+            "pt_BR": {
+              "text": "4: %s blocos.",
+              "based_on": "06c61a07b68da5025ab209bded5c6ab686aeb2c6898855161be06e48e3e3a020",
+              "status": "ai-draft"
+            },
+            "de_DE": {
+              "text": "4: %s Blöcke.",
+              "based_on": "06c61a07b68da5025ab209bded5c6ab686aeb2c6898855161be06e48e3e3a020",
+              "status": "ai-draft"
+            },
+            "fr_FR": {
+              "text": "4 : %s blocs.",
+              "based_on": "06c61a07b68da5025ab209bded5c6ab686aeb2c6898855161be06e48e3e3a020",
+              "status": "ai-draft"
+            }
+          }
+        },
+        "tel_starstone.manual.launch_pad.p4": {
+          "source": "Use the pad to change the height.",
+          "context": {
+            "meaning": "Note on manual sheet 4.11 (Launch Pad).",
+            "location": "starstone_rp: Field Manual sheet 4.11 notes",
+            "trigger": "Player opens the Starstone Field Manual item and turns to this sheet.",
+            "tone": "Technical manual: plain, short, instructive.",
+            "grammar": "Heading: a short noun phrase, no final punctuation. Notes: full short sentences.",
+            "constraints": "Preserve namespace IDs, commands, numbers and placeholder order. Use the official Minecraft names for vanilla items, blocks and mechanics and the catalog's Starstone names. Short sentences; the notes panel is narrow (about 22 characters per line) and scrolls. No assumed player gender; address the player informally as vanilla does.",
+            "source_paths": [
+              "starstone_bp/scripts/manual.js",
+              "tools/manual_spec.py"
+            ]
+          },
+          "placeholders": [],
+          "translations": {
+            "cs_CZ": {
+              "text": "Výšku změníte použitím plošiny.",
+              "based_on": "c6ded9bc32d9bbb7ba972986dc5b309785ebaf6e5d2906682728152448129c08",
+              "status": "ai-draft"
+            },
+            "pl_PL": {
+              "text": "Użyj platformy, aby zmienić wysokość.",
+              "based_on": "c6ded9bc32d9bbb7ba972986dc5b309785ebaf6e5d2906682728152448129c08",
+              "status": "ai-draft"
+            },
+            "es_ES": {
+              "text": "Usa la plataforma para cambiar la altura.",
+              "based_on": "c6ded9bc32d9bbb7ba972986dc5b309785ebaf6e5d2906682728152448129c08",
+              "status": "ai-draft"
+            },
+            "es_MX": {
+              "text": "Usa la plataforma para cambiar la altura.",
+              "based_on": "c6ded9bc32d9bbb7ba972986dc5b309785ebaf6e5d2906682728152448129c08",
+              "status": "ai-draft"
+            },
+            "pt_PT": {
+              "text": "Usa a plataforma para mudar a altura.",
+              "based_on": "c6ded9bc32d9bbb7ba972986dc5b309785ebaf6e5d2906682728152448129c08",
+              "status": "ai-draft"
+            },
+            "pt_BR": {
+              "text": "Use a plataforma para mudar a altura.",
+              "based_on": "c6ded9bc32d9bbb7ba972986dc5b309785ebaf6e5d2906682728152448129c08",
+              "status": "ai-draft"
+            },
+            "de_DE": {
+              "text": "Benutze die Plattform, um die Höhe zu ändern.",
+              "based_on": "c6ded9bc32d9bbb7ba972986dc5b309785ebaf6e5d2906682728152448129c08",
+              "status": "ai-draft"
+            },
+            "fr_FR": {
+              "text": "Utilisez la plateforme pour changer la hauteur.",
+              "based_on": "c6ded9bc32d9bbb7ba972986dc5b309785ebaf6e5d2906682728152448129c08",
+              "status": "ai-draft"
+            }
+          }
+        },
+        "tel_starstone.manual.landing_pad.title": {
+          "source": "Landing Pad",
+          "context": {
+            "meaning": "Title of manual sheet 4.12 (landing_pad).",
+            "location": "starstone_rp: Field Manual sheet 4.12 header, one line of about 30 characters",
+            "trigger": "Player opens the Starstone Field Manual item and turns to this sheet.",
+            "tone": "Technical manual: plain, short, instructive.",
+            "grammar": "Heading: a short noun phrase, no final punctuation. Notes: full short sentences.",
+            "constraints": "Preserve namespace IDs, commands, numbers and placeholder order. Use the official Minecraft names for vanilla items, blocks and mechanics and the catalog's Starstone names. Short sentences; the notes panel is narrow (about 22 characters per line) and scrolls. No assumed player gender; address the player informally as vanilla does.",
+            "source_paths": [
+              "starstone_bp/scripts/manual.js",
+              "tools/manual_spec.py"
+            ]
+          },
+          "placeholders": [],
+          "translations": {
+            "cs_CZ": {
+              "text": "Přistávací plošina",
+              "based_on": "e7c9d1d235059940bcfa6432b876b36a62a07b9e3f8febe332ea4981352510c1",
+              "status": "ai-draft"
+            },
+            "pl_PL": {
+              "text": "Platforma lądowania",
+              "based_on": "e7c9d1d235059940bcfa6432b876b36a62a07b9e3f8febe332ea4981352510c1",
+              "status": "ai-draft"
+            },
+            "es_ES": {
+              "text": "Plataforma de aterrizaje",
+              "based_on": "e7c9d1d235059940bcfa6432b876b36a62a07b9e3f8febe332ea4981352510c1",
+              "status": "ai-draft"
+            },
+            "es_MX": {
+              "text": "Plataforma de aterrizaje",
+              "based_on": "e7c9d1d235059940bcfa6432b876b36a62a07b9e3f8febe332ea4981352510c1",
+              "status": "ai-draft"
+            },
+            "pt_PT": {
+              "text": "Plataforma de Aterragem",
+              "based_on": "e7c9d1d235059940bcfa6432b876b36a62a07b9e3f8febe332ea4981352510c1",
+              "status": "ai-draft"
+            },
+            "pt_BR": {
+              "text": "Plataforma de Pouso",
+              "based_on": "e7c9d1d235059940bcfa6432b876b36a62a07b9e3f8febe332ea4981352510c1",
+              "status": "ai-draft"
+            },
+            "de_DE": {
+              "text": "Landeplattform",
+              "based_on": "e7c9d1d235059940bcfa6432b876b36a62a07b9e3f8febe332ea4981352510c1",
+              "status": "ai-draft"
+            },
+            "fr_FR": {
+              "text": "Plateforme d'atterrissage",
+              "based_on": "e7c9d1d235059940bcfa6432b876b36a62a07b9e3f8febe332ea4981352510c1",
+              "status": "ai-draft"
+            }
+          }
+        },
+        "tel_starstone.manual.landing_pad.p1": {
+          "source": "While powered, falling onto its field does no harm to players or mobs. Powered Launch Pads catch you too.",
+          "context": {
+            "meaning": "Note on manual sheet 4.12 (Landing Pad).",
+            "location": "starstone_rp: Field Manual sheet 4.12 notes",
+            "trigger": "Player opens the Starstone Field Manual item and turns to this sheet.",
+            "tone": "Technical manual: plain, short, instructive.",
+            "grammar": "Heading: a short noun phrase, no final punctuation. Notes: full short sentences.",
+            "constraints": "Preserve namespace IDs, commands, numbers and placeholder order. Use the official Minecraft names for vanilla items, blocks and mechanics and the catalog's Starstone names. Short sentences; the notes panel is narrow (about 22 characters per line) and scrolls. No assumed player gender; address the player informally as vanilla does.",
+            "source_paths": [
+              "starstone_bp/scripts/manual.js",
+              "tools/manual_spec.py"
+            ]
+          },
+          "placeholders": [],
+          "translations": {
+            "cs_CZ": {
+              "text": "Je-li napájená, pád na její pole neublíží hráčům ani stvořením. Napájené odpalovací plošiny chrání také.",
+              "based_on": "0a17e673e26c739c5cda740ebccfc7e6dba7d79e354498124fe4710ba2202f49",
+              "status": "ai-draft"
+            },
+            "pl_PL": {
+              "text": "Gdy jest zasilana, upadek na jej pole nie rani graczy ani mobów. Zasilane platformy startowe też chronią.",
+              "based_on": "0a17e673e26c739c5cda740ebccfc7e6dba7d79e354498124fe4710ba2202f49",
+              "status": "ai-draft"
+            },
+            "es_ES": {
+              "text": "Con energía, caer sobre su campo no daña a jugadores ni criaturas. Las plataformas de lanzamiento con energía también protegen.",
+              "based_on": "0a17e673e26c739c5cda740ebccfc7e6dba7d79e354498124fe4710ba2202f49",
+              "status": "ai-draft"
+            },
+            "es_MX": {
+              "text": "Con energía, caer sobre su campo no daña a jugadores ni criaturas. Las plataformas de lanzamiento con energía también protegen.",
+              "based_on": "0a17e673e26c739c5cda740ebccfc7e6dba7d79e354498124fe4710ba2202f49",
+              "status": "ai-draft"
+            },
+            "pt_PT": {
+              "text": "Com energia, cair no seu campo não fere jogadores nem criaturas. As Plataformas de Lançamento com energia também protegem.",
+              "based_on": "0a17e673e26c739c5cda740ebccfc7e6dba7d79e354498124fe4710ba2202f49",
+              "status": "ai-draft"
+            },
+            "pt_BR": {
+              "text": "Energizada, cair no campo dela não fere jogadores nem criaturas. Plataformas de Lançamento energizadas também protegem.",
+              "based_on": "0a17e673e26c739c5cda740ebccfc7e6dba7d79e354498124fe4710ba2202f49",
+              "status": "ai-draft"
+            },
+            "de_DE": {
+              "text": "Mit Strom schadet ein Sturz auf ihr Feld weder Spielern noch Kreaturen. Startplattformen mit Strom fangen dich auch auf.",
+              "based_on": "0a17e673e26c739c5cda740ebccfc7e6dba7d79e354498124fe4710ba2202f49",
+              "status": "ai-draft"
+            },
+            "fr_FR": {
+              "text": "Alimentée, une chute sur son champ ne blesse ni joueurs ni créatures. Les plateformes de lancement alimentées protègent aussi.",
+              "based_on": "0a17e673e26c739c5cda740ebccfc7e6dba7d79e354498124fe4710ba2202f49",
+              "status": "ai-draft"
+            }
+          }
+        },
+        "tel_starstone.manual.landing_pad.h2": {
+          "source": "Shared power",
+          "context": {
+            "meaning": "Heading of a note on manual sheet 4.12; the notes under it: \"Landing Pads and Launch Pads that touch side by side share power. Connect one of them.\"",
+            "location": "starstone_rp: Field Manual sheet 4.12 notes heading",
+            "trigger": "Player opens the Starstone Field Manual item and turns to this sheet.",
+            "tone": "Technical manual: plain, short, instructive.",
+            "grammar": "Heading: a short noun phrase, no final punctuation. Notes: full short sentences.",
+            "constraints": "Preserve namespace IDs, commands, numbers and placeholder order. Use the official Minecraft names for vanilla items, blocks and mechanics and the catalog's Starstone names. Short sentences; the notes panel is narrow (about 22 characters per line) and scrolls. No assumed player gender; address the player informally as vanilla does.",
+            "source_paths": [
+              "starstone_bp/scripts/manual.js",
+              "tools/manual_spec.py"
+            ]
+          },
+          "placeholders": [],
+          "translations": {
+            "cs_CZ": {
+              "text": "Společná energie",
+              "based_on": "9f8c848a57440570b03a9266e7f66d96576a34c2a69372fcaac063a7a9d7f9d7",
+              "status": "ai-draft"
+            },
+            "pl_PL": {
+              "text": "Wspólne zasilanie",
+              "based_on": "9f8c848a57440570b03a9266e7f66d96576a34c2a69372fcaac063a7a9d7f9d7",
+              "status": "ai-draft"
+            },
+            "es_ES": {
+              "text": "Energía compartida",
+              "based_on": "9f8c848a57440570b03a9266e7f66d96576a34c2a69372fcaac063a7a9d7f9d7",
+              "status": "ai-draft"
+            },
+            "es_MX": {
+              "text": "Energía compartida",
+              "based_on": "9f8c848a57440570b03a9266e7f66d96576a34c2a69372fcaac063a7a9d7f9d7",
+              "status": "ai-draft"
+            },
+            "pt_PT": {
+              "text": "Energia partilhada",
+              "based_on": "9f8c848a57440570b03a9266e7f66d96576a34c2a69372fcaac063a7a9d7f9d7",
+              "status": "ai-draft"
+            },
+            "pt_BR": {
+              "text": "Energia compartilhada",
+              "based_on": "9f8c848a57440570b03a9266e7f66d96576a34c2a69372fcaac063a7a9d7f9d7",
+              "status": "ai-draft"
+            },
+            "de_DE": {
+              "text": "Gemeinsamer Strom",
+              "based_on": "9f8c848a57440570b03a9266e7f66d96576a34c2a69372fcaac063a7a9d7f9d7",
+              "status": "ai-draft"
+            },
+            "fr_FR": {
+              "text": "Énergie partagée",
+              "based_on": "9f8c848a57440570b03a9266e7f66d96576a34c2a69372fcaac063a7a9d7f9d7",
+              "status": "ai-draft"
+            }
+          }
+        },
+        "tel_starstone.manual.landing_pad.p2": {
+          "source": "Landing Pads and Launch Pads that touch side by side share power. Connect one of them.",
+          "context": {
+            "meaning": "Note on manual sheet 4.12 (Landing Pad); its heading is \"Shared power\".",
+            "location": "starstone_rp: Field Manual sheet 4.12 notes",
+            "trigger": "Player opens the Starstone Field Manual item and turns to this sheet.",
+            "tone": "Technical manual: plain, short, instructive.",
+            "grammar": "Heading: a short noun phrase, no final punctuation. Notes: full short sentences.",
+            "constraints": "Preserve namespace IDs, commands, numbers and placeholder order. Use the official Minecraft names for vanilla items, blocks and mechanics and the catalog's Starstone names. Short sentences; the notes panel is narrow (about 22 characters per line) and scrolls. No assumed player gender; address the player informally as vanilla does.",
+            "source_paths": [
+              "starstone_bp/scripts/manual.js",
+              "tools/manual_spec.py"
+            ]
+          },
+          "placeholders": [],
+          "translations": {
+            "cs_CZ": {
+              "text": "Přistávací a odpalovací plošiny, které se dotýkají boky, sdílejí energii. Stačí připojit jednu.",
+              "based_on": "33f7fb491b95b21d96ffa87c5b51506f347f15006a3207a00a29724b5a335aa3",
+              "status": "ai-draft"
+            },
+            "pl_PL": {
+              "text": "Platformy lądowania i startowe stykające się bokami dzielą zasilanie. Wystarczy podłączyć jedną.",
+              "based_on": "33f7fb491b95b21d96ffa87c5b51506f347f15006a3207a00a29724b5a335aa3",
+              "status": "ai-draft"
+            },
+            "es_ES": {
+              "text": "Las plataformas de aterrizaje y de lanzamiento que se tocan por los lados comparten energía. Basta con conectar una.",
+              "based_on": "33f7fb491b95b21d96ffa87c5b51506f347f15006a3207a00a29724b5a335aa3",
+              "status": "ai-draft"
+            },
+            "es_MX": {
+              "text": "Las plataformas de aterrizaje y de lanzamiento que se tocan por los lados comparten energía. Basta con conectar una.",
+              "based_on": "33f7fb491b95b21d96ffa87c5b51506f347f15006a3207a00a29724b5a335aa3",
+              "status": "ai-draft"
+            },
+            "pt_PT": {
+              "text": "As Plataformas de Aterragem e de Lançamento encostadas lado a lado partilham energia. Basta ligar uma.",
+              "based_on": "33f7fb491b95b21d96ffa87c5b51506f347f15006a3207a00a29724b5a335aa3",
+              "status": "ai-draft"
+            },
+            "pt_BR": {
+              "text": "Plataformas de Pouso e de Lançamento encostadas lado a lado compartilham energia. Basta conectar uma.",
+              "based_on": "33f7fb491b95b21d96ffa87c5b51506f347f15006a3207a00a29724b5a335aa3",
+              "status": "ai-draft"
+            },
+            "de_DE": {
+              "text": "Lande- und Startplattformen, die sich seitlich berühren, teilen den Strom. Es reicht, eine anzuschließen.",
+              "based_on": "33f7fb491b95b21d96ffa87c5b51506f347f15006a3207a00a29724b5a335aa3",
+              "status": "ai-draft"
+            },
+            "fr_FR": {
+              "text": "Les plateformes d'atterrissage et de lancement qui se touchent par les côtés partagent l'énergie. Il suffit d'en brancher une.",
+              "based_on": "33f7fb491b95b21d96ffa87c5b51506f347f15006a3207a00a29724b5a335aa3",
+              "status": "ai-draft"
+            }
+          }
+        },
+        "tel_starstone.manual.landing_pad.h3": {
+          "source": "Socket",
+          "context": {
+            "meaning": "Heading of a note on manual sheet 4.12; the notes under it: \"In the bottom, for both pads. Cables and conduits at the sides do not connect.\"",
+            "location": "starstone_rp: Field Manual sheet 4.12 notes heading",
+            "trigger": "Player opens the Starstone Field Manual item and turns to this sheet.",
+            "tone": "Technical manual: plain, short, instructive.",
+            "grammar": "Heading: a short noun phrase, no final punctuation. Notes: full short sentences.",
+            "constraints": "Preserve namespace IDs, commands, numbers and placeholder order. Use the official Minecraft names for vanilla items, blocks and mechanics and the catalog's Starstone names. Short sentences; the notes panel is narrow (about 22 characters per line) and scrolls. No assumed player gender; address the player informally as vanilla does.",
+            "source_paths": [
+              "starstone_bp/scripts/manual.js",
+              "tools/manual_spec.py"
+            ]
+          },
+          "placeholders": [],
+          "translations": {
+            "cs_CZ": {
+              "text": "Zásuvka",
+              "based_on": "beab44bd9d573f79ed63ced9f101167a0d4144a933f82613660bbe3798ce2ac9",
+              "status": "ai-draft"
+            },
+            "pl_PL": {
+              "text": "Gniazdo",
+              "based_on": "beab44bd9d573f79ed63ced9f101167a0d4144a933f82613660bbe3798ce2ac9",
+              "status": "ai-draft"
+            },
+            "es_ES": {
+              "text": "Conector",
+              "based_on": "beab44bd9d573f79ed63ced9f101167a0d4144a933f82613660bbe3798ce2ac9",
+              "status": "ai-draft"
+            },
+            "es_MX": {
+              "text": "Conector",
+              "based_on": "beab44bd9d573f79ed63ced9f101167a0d4144a933f82613660bbe3798ce2ac9",
+              "status": "ai-draft"
+            },
+            "pt_PT": {
+              "text": "Encaixe",
+              "based_on": "beab44bd9d573f79ed63ced9f101167a0d4144a933f82613660bbe3798ce2ac9",
+              "status": "ai-draft"
+            },
+            "pt_BR": {
+              "text": "Soquete",
+              "based_on": "beab44bd9d573f79ed63ced9f101167a0d4144a933f82613660bbe3798ce2ac9",
+              "status": "ai-draft"
+            },
+            "de_DE": {
+              "text": "Anschluss",
+              "based_on": "beab44bd9d573f79ed63ced9f101167a0d4144a933f82613660bbe3798ce2ac9",
+              "status": "ai-draft"
+            },
+            "fr_FR": {
+              "text": "Prise",
+              "based_on": "beab44bd9d573f79ed63ced9f101167a0d4144a933f82613660bbe3798ce2ac9",
+              "status": "ai-draft"
+            }
+          }
+        },
+        "tel_starstone.manual.landing_pad.p3": {
+          "source": "In the bottom, for both pads. Cables and conduits at the sides do not connect.",
+          "context": {
+            "meaning": "Note on manual sheet 4.12 (Landing Pad); its heading is \"Socket\".",
+            "location": "starstone_rp: Field Manual sheet 4.12 notes",
+            "trigger": "Player opens the Starstone Field Manual item and turns to this sheet.",
+            "tone": "Technical manual: plain, short, instructive.",
+            "grammar": "Heading: a short noun phrase, no final punctuation. Notes: full short sentences.",
+            "constraints": "Preserve namespace IDs, commands, numbers and placeholder order. Use the official Minecraft names for vanilla items, blocks and mechanics and the catalog's Starstone names. Short sentences; the notes panel is narrow (about 22 characters per line) and scrolls. No assumed player gender; address the player informally as vanilla does.",
+            "source_paths": [
+              "starstone_bp/scripts/manual.js",
+              "tools/manual_spec.py"
+            ]
+          },
+          "placeholders": [],
+          "translations": {
+            "cs_CZ": {
+              "text": "U obou plošin zespodu. Kabely a vodiče po stranách se nepřipojí.",
+              "based_on": "303436139b667c746032469099fca94c7ffedf30726635a5efa519f5095b4e71",
+              "status": "ai-draft"
+            },
+            "pl_PL": {
+              "text": "W obu platformach od spodu. Kable i przewody z boku się nie łączą.",
+              "based_on": "303436139b667c746032469099fca94c7ffedf30726635a5efa519f5095b4e71",
+              "status": "ai-draft"
+            },
+            "es_ES": {
+              "text": "Debajo, en ambas plataformas. Los cables y conductos de los lados no se conectan.",
+              "based_on": "303436139b667c746032469099fca94c7ffedf30726635a5efa519f5095b4e71",
+              "status": "ai-draft"
+            },
+            "es_MX": {
+              "text": "Debajo, en ambas plataformas. Los cables y conductos de los lados no se conectan.",
+              "based_on": "303436139b667c746032469099fca94c7ffedf30726635a5efa519f5095b4e71",
+              "status": "ai-draft"
+            },
+            "pt_PT": {
+              "text": "Por baixo, em ambas as plataformas. Os cabos e condutas dos lados não se ligam.",
+              "based_on": "303436139b667c746032469099fca94c7ffedf30726635a5efa519f5095b4e71",
+              "status": "ai-draft"
+            },
+            "pt_BR": {
+              "text": "Embaixo, nas duas plataformas. Cabos e condutos nas laterais não se conectam.",
+              "based_on": "303436139b667c746032469099fca94c7ffedf30726635a5efa519f5095b4e71",
+              "status": "ai-draft"
+            },
+            "de_DE": {
+              "text": "Bei beiden Plattformen unten. Kabel und Leitungen an den Seiten verbinden sich nicht.",
+              "based_on": "303436139b667c746032469099fca94c7ffedf30726635a5efa519f5095b4e71",
+              "status": "ai-draft"
+            },
+            "fr_FR": {
+              "text": "Dessous, pour les deux plateformes. Les câbles et conduits sur les côtés ne se connectent pas.",
+              "based_on": "303436139b667c746032469099fca94c7ffedf30726635a5efa519f5095b4e71",
+              "status": "ai-draft"
+            }
+          }
         }
       }
     },

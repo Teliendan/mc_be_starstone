@@ -653,3 +653,39 @@ tel_starstone.manual.sorter.p4=Place it against a chest, like a hopper. Furnaces
 tel_starstone.manual.sorter.h5=Socket
 ## Context: Note on manual sheet 4.10 (Sorter); its heading is "Socket".
 tel_starstone.manual.sorter.p5=The only way in for power: opposite the spout, or away from you when the spout points down.
+## Context: Launch Pad. A full block that throws players and mobs standing on it straight up (8, 32, 64 or 128 blocks) when they jump on it or when its power comes on. Not a landing area and not a rocket part.
+tile.tel_starstone:launch_pad.name=Launch Pad
+## Context: Landing Pad. A full block that projects a soft antigravity field just above its top; players and mobs that fall on it take no damage while it has power. The sibling of the Launch Pad: the two names must match and stay apart.
+tile.tel_starstone:landing_pad.name=Landing Pad
+## Context: Title of manual sheet 4.11 (launch_pad).
+tel_starstone.manual.launch_pad.title=Launch Pad
+## Context: Note on manual sheet 4.11 (Launch Pad).
+tel_starstone.manual.launch_pad.p1=Throws players and mobs straight up while powered.
+## Context: Heading of a note on manual sheet 4.11; the notes under it: "Jump on it. It also fires once when its power comes on."
+tel_starstone.manual.launch_pad.h2=Launch
+## Context: Note on manual sheet 4.11 (Launch Pad); its heading is "Launch".
+tel_starstone.manual.launch_pad.p2=Jump on it. It also fires once when its power comes on.
+## Context: Heading of a note on manual sheet 4.11; the notes under it: "1: %s blocks (default). / 2: %s blocks. / 3: %s blocks. / 4: %s blocks."
+tel_starstone.manual.launch_pad.h3=Corner lights
+## Context: Note on manual sheet 4.11 (Launch Pad); its heading is "Corner lights". The leading number counts the lit corner lights; %s is the launch height in blocks.
+tel_starstone.manual.launch_pad.p3_1=1: %s blocks (default).
+## Context: Note on manual sheet 4.11 (Launch Pad); its heading is "Corner lights". The leading number counts the lit corner lights; %s is the launch height in blocks.
+tel_starstone.manual.launch_pad.p3_2=2: %s blocks.
+## Context: Note on manual sheet 4.11 (Launch Pad); its heading is "Corner lights". The leading number counts the lit corner lights; %s is the launch height in blocks.
+tel_starstone.manual.launch_pad.p3_3=3: %s blocks.
+## Context: Note on manual sheet 4.11 (Launch Pad); its heading is "Corner lights". The leading number counts the lit corner lights; %s is the launch height in blocks.
+tel_starstone.manual.launch_pad.p3_4=4: %s blocks.
+## Context: Note on manual sheet 4.11 (Launch Pad).
+tel_starstone.manual.launch_pad.p4=Use the pad to change the height.
+## Context: Title of manual sheet 4.12 (landing_pad).
+tel_starstone.manual.landing_pad.title=Landing Pad
+## Context: Note on manual sheet 4.12 (Landing Pad).
+tel_starstone.manual.landing_pad.p1=While powered, falling onto its field does no harm to players or mobs. Powered Launch Pads catch you too.
+## Context: Heading of a note on manual sheet 4.12; the notes under it: "Landing Pads and Launch Pads that touch side by side share power. Connect one of them."
+tel_starstone.manual.landing_pad.h2=Shared power
+## Context: Note on manual sheet 4.12 (Landing Pad); its heading is "Shared power".
+tel_starstone.manual.landing_pad.p2=Landing Pads and Launch Pads that touch side by side share power. Connect one of them.
+## Context: Heading of a note on manual sheet 4.12; the notes under it: "In the bottom, for both pads. Cables and conduits at the sides do not connect."
+tel_starstone.manual.landing_pad.h3=Socket
+## Context: Note on manual sheet 4.12 (Landing Pad); its heading is "Socket".
+tel_starstone.manual.landing_pad.p3=In the bottom, for both pads. Cables and conduits at the sides do not connect.

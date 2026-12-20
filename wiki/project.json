@@ -186,6 +186,10 @@
       "pattern": "starstone_bp/scripts/sorter.js"
     },
     {
+      "featureId": "tel_starstone:launch_pad",
+      "pattern": "starstone_bp/scripts/launchPad.js"
+    },
+    {
       "featureId": "tel_starstone:network",
       "pattern": "starstone_bp/scripts/surfaceFrame.js"
     },
@@ -446,6 +450,50 @@
       "pointer": "/minecraft:block/components/minecraft:block_entity/container/slot_count",
       "unit": "slots",
       "featureId": "tel_starstone:sorter"
+    },
+    {
+      "file": "starstone_bp/scripts/launchPad.js",
+      "id": "tel_starstone:launch_pad/height-1",
+      "constant": "HEIGHTS",
+      "member": "/0",
+      "label": "Launch height, 1 light",
+      "unit": "blocks",
+      "featureId": "tel_starstone:launch_pad"
+    },
+    {
+      "file": "starstone_bp/scripts/launchPad.js",
+      "id": "tel_starstone:launch_pad/height-2",
+      "constant": "HEIGHTS",
+      "member": "/1",
+      "label": "Launch height, 2 lights",
+      "unit": "blocks",
+      "featureId": "tel_starstone:launch_pad"
+    },
+    {
+      "file": "starstone_bp/scripts/launchPad.js",
+      "id": "tel_starstone:launch_pad/height-3",
+      "constant": "HEIGHTS",
+      "member": "/2",
+      "label": "Launch height, 3 lights",
+      "unit": "blocks",
+      "featureId": "tel_starstone:launch_pad"
+    },
+    {
+      "file": "starstone_bp/scripts/launchPad.js",
+      "id": "tel_starstone:launch_pad/height-4",
+      "constant": "HEIGHTS",
+      "member": "/3",
+      "label": "Launch height, 4 lights",
+      "unit": "blocks",
+      "featureId": "tel_starstone:launch_pad"
+    },
+    {
+      "file": "starstone_bp/blocks/landing_pad.json",
+      "id": "tel_starstone:landing_pad/powered-light",
+      "label": "Light while powered",
+      "pointer": "/minecraft:block/permutations/0/components/minecraft:light_emission",
+      "unit": "light level",
+      "featureId": "tel_starstone:landing_pad"
     },
     {
       "file": "starstone_bp/blocks/hardlight_panel.json",

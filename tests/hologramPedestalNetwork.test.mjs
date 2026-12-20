@@ -61,7 +61,7 @@ assert.equal(mountFaceOf({ getState: () => undefined }), undefined);
     const wire = await placed(f.put('tel_starstone:cable', 1, 0, 0, { 'minecraft:block_face': 'up' }));
     // The power writer tells the pedestal when its state flips (the hologram follows the power).
     const switches = [];
-    configureDeviceSwitch({ switched: (block, on) => switches.push(`${block.location.x}:${on}`) });
+    configureDeviceSwitch({ typeId: ID, switched: (block, on) => switches.push(`${block.location.x}:${on}`) });
     const first = await placed(f.put(ID, 2, 0, 0));
     const second = await placed(f.put(ID, 3, 0, 0, { 'tel_starstone:setting': 5 }));
     assert.deepEqual(switches.sort(), ['2:true', '3:true'], 'both pedestals were switched on by the writer');

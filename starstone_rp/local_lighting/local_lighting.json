@@ -20,6 +20,10 @@
     "tel_starstone:hardlight_panel": {
       "light_color": "#58CDEE",
       "light_type": "static_light"
+    },
+    "tel_starstone:landing_pad": {
+      "light_color": "#58CDEE",
+      "light_type": "static_light"
     }
   }
 }

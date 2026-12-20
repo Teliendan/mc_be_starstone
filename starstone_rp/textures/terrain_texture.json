@@ -299,6 +299,69 @@
         "tel_starstone:sorter_base": {
             "textures": "textures/tel/starstone/blocks/sorter_base"
         },
+        "tel_starstone:launch_pad_side_0_off": {
+            "textures": "textures/tel/starstone/blocks/launch_pad_side_0_off"
+        },
+        "tel_starstone:launch_pad_side_0_on": {
+            "textures": "textures/tel/starstone/blocks/launch_pad_side_0_on"
+        },
+        "tel_starstone:launch_pad_side_1_off": {
+            "textures": "textures/tel/starstone/blocks/launch_pad_side_1_off"
+        },
+        "tel_starstone:launch_pad_side_1_on": {
+            "textures": "textures/tel/starstone/blocks/launch_pad_side_1_on"
+        },
+        "tel_starstone:launch_pad_side_2_off": {
+            "textures": "textures/tel/starstone/blocks/launch_pad_side_2_off"
+        },
+        "tel_starstone:launch_pad_side_2_on": {
+            "textures": "textures/tel/starstone/blocks/launch_pad_side_2_on"
+        },
+        "tel_starstone:launch_pad_side_3_off": {
+            "textures": "textures/tel/starstone/blocks/launch_pad_side_3_off"
+        },
+        "tel_starstone:launch_pad_side_3_on": {
+            "textures": "textures/tel/starstone/blocks/launch_pad_side_3_on"
+        },
+        "tel_starstone:launch_pad_top_0_off": {
+            "textures": "textures/tel/starstone/blocks/launch_pad_top_0_off"
+        },
+        "tel_starstone:launch_pad_top_0_on": {
+            "textures": "textures/tel/starstone/blocks/launch_pad_top_0_on"
+        },
+        "tel_starstone:launch_pad_top_1_off": {
+            "textures": "textures/tel/starstone/blocks/launch_pad_top_1_off"
+        },
+        "tel_starstone:launch_pad_top_1_on": {
+            "textures": "textures/tel/starstone/blocks/launch_pad_top_1_on"
+        },
+        "tel_starstone:launch_pad_top_2_off": {
+            "textures": "textures/tel/starstone/blocks/launch_pad_top_2_off"
+        },
+        "tel_starstone:launch_pad_top_2_on": {
+            "textures": "textures/tel/starstone/blocks/launch_pad_top_2_on"
+        },
+        "tel_starstone:launch_pad_top_3_off": {
+            "textures": "textures/tel/starstone/blocks/launch_pad_top_3_off"
+        },
+        "tel_starstone:launch_pad_top_3_on": {
+            "textures": "textures/tel/starstone/blocks/launch_pad_top_3_on"
+        },
+        "tel_starstone:landing_pad_side_off": {
+            "textures": "textures/tel/starstone/blocks/landing_pad_side_off"
+        },
+        "tel_starstone:landing_pad_side_on": {
+            "textures": "textures/tel/starstone/blocks/landing_pad_side_on"
+        },
+        "tel_starstone:landing_pad_top_off": {
+            "textures": "textures/tel/starstone/blocks/landing_pad_top_off"
+        },
+        "tel_starstone:landing_pad_top_on": {
+            "textures": "textures/tel/starstone/blocks/landing_pad_top_on"
+        },
+        "tel_starstone:landing_pad_field": {
+            "textures": "textures/tel/starstone/blocks/landing_pad_field"
+        },
         "tel_starstone:neon_starstone_off": {
             "textures": "textures/tel/starstone/blocks/neon/neon_starstone_off"
         },

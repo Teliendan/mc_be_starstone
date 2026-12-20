@@ -1,6 +1,6 @@
 # Starstone Field Manual
 
-A handheld data slate (`tel_starstone:field_manual`) with 26 drawing sheets in four chapters: Materials, Wiring,
+A handheld data slate (`tel_starstone:field_manual`) with 28 drawing sheets in four chapters: Materials, Wiring,
 Power, Devices. Each sheet shows a schematic picture on the left and numbered notes on the right; the numbers in the
 picture match the notes.
 
@@ -26,7 +26,7 @@ picture match the notes.
 Texts: catalog keys `tel_starstone.manual.<sheet>.title|h<i>|p<i>` (a list paragraph: `p<i>_<n>`, one item per line,
 because a translated sentence list runs together), plus `.chapter.<id>`, `.counter`, `.nav.back`, `.nav.next`, `.title`.
 Numbers are never typed into texts: `make_manual.read_values` reads them from the ore feature rules and the
-`PERIODS`/damage/fire/reach constants in `timedDevices.js`, the Sorter's slots from its block file. Light is named in words (bright, faint), not levels: exact
+`PERIODS`/damage/fire/reach constants in `timedDevices.js`, the Sorter's slots from its block file, the launch heights from `launchPad.js`. Light is named in words (bright, faint), not levels: exact
 numbers are on the wiki. `LIGHT_WORDS` in `make_manual.py` fails the build if a block's `light_emission` leaves the band
 its word stands for.
 

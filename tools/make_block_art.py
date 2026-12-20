@@ -625,6 +625,117 @@ def sorter_spout():
     return c
 
 
+# ---------------------------------------------------------------- launch pad and landing pad
+
+# docs/LAUNCH-PAD.md. Both pads: the machine frame, the Conduit's port in the bottom, and pool connectors that cross the rim
+# where two pads touch. They sit between the corners (height lights) and the middle (where a cable would arrive), mirrored, so
+# they line up with every neighbour in every turn.
+CONNECTOR = (4, 5, 10, 11)
+
+
+def connectors(c, powered, sides):
+    """Contact pairs through the rim: at the top edge of a side face (sides=True), on all four edges of a top face."""
+    ramp = ENERGY_ON if powered else ENERGY_OFF
+    for i in CONNECTOR:
+        outer = i in (4, 11)
+        for depth in range(3):
+            tone = ramp[(1 if outer else 2) if powered else (2 if outer else 3)]
+            spots = [(i, depth)] if sides else [(i, depth), (i, 15 - depth), (depth, i), (15 - depth, i)]
+            for x, y in spots:
+                c[x, y] = METAL[0] if depth == 2 else tone
+    return c
+
+
+def height_lights(c, setting, powered):
+    """1-4 white corner lights for the launch height, filling clockwise from the top left; the others stay empty."""
+    order = ('top_left', 'top_right', 'bottom_right', 'bottom_left')
+    for k, corner in enumerate(order):
+        if k <= setting:
+            indicator_lamp(c, corner, 'white', powered)
+        else:
+            empty_indicator(c, corner)
+    return c
+
+
+def launch_pad_side(setting, powered):
+    """Two chevrons pointing up over the casing: which way it throws."""
+    c = machine_frame()
+    ramp = ENERGY_ON if powered else ENERGY_OFF
+    for step, tone in enumerate((ramp[1], ramp[2 if powered else 3])):
+        for x, y in CHEVRON:
+            c[x, 15 - (y + 4 * step)] = tone
+    return height_lights(connectors(c, powered, True), setting, powered)
+
+
+def launch_pad_top(setting, powered):
+    """A round steel thrust plate in a starstone ring, with a bright core."""
+    c = machine_frame()
+    ramp = ENERGY_ON if powered else ENERGY_OFF
+    for y in range(3, 13):
+        for x in range(3, 13):
+            r = math.hypot(x - 7.5, y - 7.5)
+            if r < 5.2:
+                c[x, y] = (METAL[6] if r < 1 else METAL[5] if y < 7 else METAL[4])
+            if 3.6 <= r < 5.2:
+                c[x, y] = ramp[(2 if r < 4.4 else 1) if powered else (3 if r < 4.4 else 2)]
+            elif r < 1.2:
+                c[x, y] = ramp[3]
+    return height_lights(connectors(c, powered, False), setting, powered)
+
+
+def landing_pad_side(powered):
+    """Three level bars, brightest on top: the field stacked under the surface."""
+    c = machine_frame()
+    ramp = ENERGY_ON if powered else ENERGY_OFF
+    for k, y in enumerate((5, 8, 11)):
+        for x in range(4 + k, 12 - k):
+            c[x, y] = ramp[3 - k] if k else ramp[3]
+    return connectors(c, powered, True)
+
+
+def landing_pad_top(powered):
+    """The emitter: a dark well with a grid of nine coils that carry the field."""
+    c = machine_frame()
+    ramp = ENERGY_ON if powered else ENERGY_OFF
+    c.rect(3, 3, 12, 12, METAL[1])
+    for x in (4, 7, 10):
+        for y in (4, 7, 10):
+            c.rect(x, y, x + 1, y + 1, ramp[2])
+            c[x, y] = ramp[3]
+    return connectors(c, powered, False)
+
+
+# One cell of the projected field, from above: a honeycomb line that meets itself on every edge. The holes are cut out; their
+# colour still shows far away, where the engine draws the block without holes.
+FIELD_ROWS = [
+    '...#.......#....',
+    '...#.......#....',
+    '..#.#.....#.#...',
+    '.#...#...#...#..',
+    '#.....#.#.....#.',
+    '.......#.......#',
+    '.......#.......#',
+    '.......#.......#',
+    '.......#.......#',
+    '.......#.......#',
+    '#.....#.#.....#.',
+    '.#...#...#...#..',
+    '..#.#.....#.#...',
+    '...#.......#....',
+    '...#.......#....',
+    '...#.......#....',
+]
+
+
+def landing_field():
+    c = Canvas(fill=(*ENERGY_OFF[2][:3], 0))
+    for y, row in enumerate(FIELD_ROWS):
+        for x, mark in enumerate(row):
+            if mark == '#':
+                c[x, y] = ENERGY_ON[2]
+    return c
+
+
 TEXTURES = {
     'ore': ore,
     'starstone_block': starstone_block,
@@ -659,6 +770,11 @@ TEXTURES = {
     **{f'sorter_top_{"on" if p else "off"}': (lambda p=p: sorter_top(p)) for p in (False, True)},
     'sorter_spout': sorter_spout,
     'sorter_base': machine_frame,
+    **{f'launch_pad_{part}_{n}_{"on" if p else "off"}': (lambda f=f, n=n, p=p: f(n, p))
+       for part, f in (('side', launch_pad_side), ('top', launch_pad_top)) for n in range(4) for p in (False, True)},
+    **{f'landing_pad_{part}_{"on" if p else "off"}': (lambda f=f, p=p: f(p))
+       for part, f in (('side', landing_pad_side), ('top', landing_pad_top)) for p in (False, True)},
+    'landing_pad_field': landing_field,
     **{f'flame_jet_back_{"on" if p else "off"}': (lambda p=p: port(EMBER_PORT[p], p)) for p in (False, True)},
 }
 

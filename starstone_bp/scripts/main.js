@@ -17,6 +17,7 @@ import { registerNeonRecolor, registerPickFix } from "./neonLetters.js";
 import { registerConduitElbow } from "./conduitElbow.js";
 import { registerHologramPedestal } from "./hologramPedestal.js";
 import { registerSorter } from "./sorter.js";
+import { registerLaunchPad } from "./launchPad.js";
 import { registerManual } from "./manual.js";
 
 // Placement discovery runs from each block component's onPlace hook (cableComponent.js,
@@ -63,6 +64,9 @@ registerHologramPedestal();
 
 // Sorter: moves matching items while powered (docs/SORTER.md).
 registerSorter();
+
+// Launch Pad and Landing Pad: launches on a jump or on power-on, and safe landings (docs/LAUNCH-PAD.md).
+registerLaunchPad();
 
 // Field Manual: the guide item, given once per player on first join (docs/MANUAL.md).
 registerManual();

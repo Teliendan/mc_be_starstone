@@ -2581,6 +2581,541 @@
      "glow": 0.6
     }
    ]
+  },
+  "tel/starstone/blocks/launch_pad_side_0_off": {
+   "regions": [
+    {
+     "select": {
+      "palette": "METAL"
+     },
+     "like": "blocks/redstone_lamp_off",
+     "like_select": "mers:M>0",
+     "glow": 0.6
+    },
+    {
+     "select": "rest",
+     "like": "blocks/redstone_lamp_off",
+     "like_select": "mers:M==0",
+     "glow": 0.6
+    }
+   ]
+  },
+  "tel/starstone/blocks/launch_pad_side_0_on": {
+   "light": 1,
+   "regions": [
+    {
+     "select": {
+      "palette": "METAL"
+     },
+     "like": "blocks/redstone_lamp_off",
+     "like_select": "mers:M>0",
+     "glow": 0.6
+    },
+    {
+     "select": {
+      "palette": "SPIKE_LAMP_ON"
+     },
+     "like": "blocks/redstone_block",
+     "emissive": {
+      "like": "blocks/redstone_torch_on",
+      "like_select": "mers:E>0"
+     },
+     "glow": 0.6
+    },
+    {
+     "select": {
+      "palette": "ENERGY_ON,CRYSTAL"
+     },
+     "like": "blocks/redstone_lamp_on",
+     "like_select": "mers:E>0",
+     "emissive": {
+      "like": "blocks/redstone_torch_on",
+      "like_select": "mers:E>0"
+     },
+     "glow": 0.6
+    }
+   ]
+  },
+  "tel/starstone/blocks/launch_pad_side_1_off": {
+   "regions": [
+    {
+     "select": {
+      "palette": "METAL"
+     },
+     "like": "blocks/redstone_lamp_off",
+     "like_select": "mers:M>0",
+     "glow": 0.6
+    },
+    {
+     "select": "rest",
+     "like": "blocks/redstone_lamp_off",
+     "like_select": "mers:M==0",
+     "glow": 0.6
+    }
+   ]
+  },
+  "tel/starstone/blocks/launch_pad_side_1_on": {
+   "light": 1,
+   "regions": [
+    {
+     "select": {
+      "palette": "METAL"
+     },
+     "like": "blocks/redstone_lamp_off",
+     "like_select": "mers:M>0",
+     "glow": 0.6
+    },
+    {
+     "select": {
+      "palette": "SPIKE_LAMP_ON"
+     },
+     "like": "blocks/redstone_block",
+     "emissive": {
+      "like": "blocks/redstone_torch_on",
+      "like_select": "mers:E>0"
+     },
+     "glow": 0.6
+    },
+    {
+     "select": {
+      "palette": "ENERGY_ON,CRYSTAL"
+     },
+     "like": "blocks/redstone_lamp_on",
+     "like_select": "mers:E>0",
+     "emissive": {
+      "like": "blocks/redstone_torch_on",
+      "like_select": "mers:E>0"
+     },
+     "glow": 0.6
+    }
+   ]
+  },
+  "tel/starstone/blocks/launch_pad_side_2_off": {
+   "regions": [
+    {
+     "select": {
+      "palette": "METAL"
+     },
+     "like": "blocks/redstone_lamp_off",
+     "like_select": "mers:M>0",
+     "glow": 0.6
+    },
+    {
+     "select": "rest",
+     "like": "blocks/redstone_lamp_off",
+     "like_select": "mers:M==0",
+     "glow": 0.6
+    }
+   ]
+  },
+  "tel/starstone/blocks/launch_pad_side_2_on": {
+   "light": 1,
+   "regions": [
+    {
+     "select": {
+      "palette": "METAL"
+     },
+     "like": "blocks/redstone_lamp_off",
+     "like_select": "mers:M>0",
+     "glow": 0.6
+    },
+    {
+     "select": {
+      "palette": "SPIKE_LAMP_ON"
+     },
+     "like": "blocks/redstone_block",
+     "emissive": {
+      "like": "blocks/redstone_torch_on",
+      "like_select": "mers:E>0"
+     },
+     "glow": 0.6
+    },
+    {
+     "select": {
+      "palette": "ENERGY_ON,CRYSTAL"
+     },
+     "like": "blocks/redstone_lamp_on",
+     "like_select": "mers:E>0",
+     "emissive": {
+      "like": "blocks/redstone_torch_on",
+      "like_select": "mers:E>0"
+     },
+     "glow": 0.6
+    }
+   ]
+  },
+  "tel/starstone/blocks/launch_pad_side_3_off": {
+   "regions": [
+    {
+     "select": {
+      "palette": "METAL"
+     },
+     "like": "blocks/redstone_lamp_off",
+     "like_select": "mers:M>0",
+     "glow": 0.6
+    },
+    {
+     "select": "rest",
+     "like": "blocks/redstone_lamp_off",
+     "like_select": "mers:M==0",
+     "glow": 0.6
+    }
+   ]
+  },
+  "tel/starstone/blocks/launch_pad_side_3_on": {
+   "light": 1,
+   "regions": [
+    {
+     "select": {
+      "palette": "METAL"
+     },
+     "like": "blocks/redstone_lamp_off",
+     "like_select": "mers:M>0",
+     "glow": 0.6
+    },
+    {
+     "select": {
+      "palette": "SPIKE_LAMP_ON"
+     },
+     "like": "blocks/redstone_block",
+     "emissive": {
+      "like": "blocks/redstone_torch_on",
+      "like_select": "mers:E>0"
+     },
+     "glow": 0.6
+    },
+    {
+     "select": {
+      "palette": "ENERGY_ON,CRYSTAL"
+     },
+     "like": "blocks/redstone_lamp_on",
+     "like_select": "mers:E>0",
+     "emissive": {
+      "like": "blocks/redstone_torch_on",
+      "like_select": "mers:E>0"
+     },
+     "glow": 0.6
+    }
+   ]
+  },
+  "tel/starstone/blocks/landing_pad_side_off": {
+   "regions": [
+    {
+     "select": {
+      "palette": "METAL"
+     },
+     "like": "blocks/redstone_lamp_off",
+     "like_select": "mers:M>0",
+     "glow": 0.6
+    },
+    {
+     "select": "rest",
+     "like": "blocks/redstone_lamp_off",
+     "like_select": "mers:M==0",
+     "glow": 0.6
+    }
+   ]
+  },
+  "tel/starstone/blocks/landing_pad_side_on": {
+   "light": 6,
+   "regions": [
+    {
+     "select": {
+      "palette": "METAL"
+     },
+     "like": "blocks/redstone_lamp_off",
+     "like_select": "mers:M>0",
+     "glow": 0.6
+    },
+    {
+     "select": {
+      "palette": "ENERGY_ON,CRYSTAL"
+     },
+     "like": "blocks/redstone_lamp_on",
+     "like_select": "mers:E>0",
+     "emissive": {
+      "like": "blocks/redstone_torch_on",
+      "like_select": "mers:E>0"
+     },
+     "glow": 0.6
+    }
+   ]
+  },
+  "tel/starstone/blocks/launch_pad_top_0_off": {
+   "regions": [
+    {
+     "select": {
+      "palette": "METAL"
+     },
+     "like": "blocks/redstone_lamp_off",
+     "like_select": "mers:M>0",
+     "glow": 0.6
+    },
+    {
+     "select": "rest",
+     "like": "blocks/redstone_lamp_off",
+     "like_select": "mers:M==0",
+     "glow": 0.6
+    }
+   ]
+  },
+  "tel/starstone/blocks/launch_pad_top_0_on": {
+   "light": 1,
+   "regions": [
+    {
+     "select": {
+      "palette": "METAL"
+     },
+     "like": "blocks/redstone_lamp_off",
+     "like_select": "mers:M>0",
+     "glow": 0.6
+    },
+    {
+     "select": {
+      "palette": "SPIKE_LAMP_ON"
+     },
+     "like": "blocks/redstone_block",
+     "emissive": {
+      "like": "blocks/redstone_torch_on",
+      "like_select": "mers:E>0"
+     },
+     "glow": 0.6
+    },
+    {
+     "select": {
+      "palette": "ENERGY_ON,CRYSTAL"
+     },
+     "like": "blocks/redstone_lamp_on",
+     "like_select": "mers:E>0",
+     "emissive": {
+      "like": "blocks/redstone_torch_on",
+      "like_select": "mers:E>0"
+     },
+     "glow": 0.6
+    }
+   ]
+  },
+  "tel/starstone/blocks/launch_pad_top_1_off": {
+   "regions": [
+    {
+     "select": {
+      "palette": "METAL"
+     },
+     "like": "blocks/redstone_lamp_off",
+     "like_select": "mers:M>0",
+     "glow": 0.6
+    },
+    {
+     "select": "rest",
+     "like": "blocks/redstone_lamp_off",
+     "like_select": "mers:M==0",
+     "glow": 0.6
+    }
+   ]
+  },
+  "tel/starstone/blocks/launch_pad_top_1_on": {
+   "light": 1,
+   "regions": [
+    {
+     "select": {
+      "palette": "METAL"
+     },
+     "like": "blocks/redstone_lamp_off",
+     "like_select": "mers:M>0",
+     "glow": 0.6
+    },
+    {
+     "select": {
+      "palette": "SPIKE_LAMP_ON"
+     },
+     "like": "blocks/redstone_block",
+     "emissive": {
+      "like": "blocks/redstone_torch_on",
+      "like_select": "mers:E>0"
+     },
+     "glow": 0.6
+    },
+    {
+     "select": {
+      "palette": "ENERGY_ON,CRYSTAL"
+     },
+     "like": "blocks/redstone_lamp_on",
+     "like_select": "mers:E>0",
+     "emissive": {
+      "like": "blocks/redstone_torch_on",
+      "like_select": "mers:E>0"
+     },
+     "glow": 0.6
+    }
+   ]
+  },
+  "tel/starstone/blocks/launch_pad_top_2_off": {
+   "regions": [
+    {
+     "select": {
+      "palette": "METAL"
+     },
+     "like": "blocks/redstone_lamp_off",
+     "like_select": "mers:M>0",
+     "glow": 0.6
+    },
+    {
+     "select": "rest",
+     "like": "blocks/redstone_lamp_off",
+     "like_select": "mers:M==0",
+     "glow": 0.6
+    }
+   ]
+  },
+  "tel/starstone/blocks/launch_pad_top_2_on": {
+   "light": 1,
+   "regions": [
+    {
+     "select": {
+      "palette": "METAL"
+     },
+     "like": "blocks/redstone_lamp_off",
+     "like_select": "mers:M>0",
+     "glow": 0.6
+    },
+    {
+     "select": {
+      "palette": "SPIKE_LAMP_ON"
+     },
+     "like": "blocks/redstone_block",
+     "emissive": {
+      "like": "blocks/redstone_torch_on",
+      "like_select": "mers:E>0"
+     },
+     "glow": 0.6
+    },
+    {
+     "select": {
+      "palette": "ENERGY_ON,CRYSTAL"
+     },
+     "like": "blocks/redstone_lamp_on",
+     "like_select": "mers:E>0",
+     "emissive": {
+      "like": "blocks/redstone_torch_on",
+      "like_select": "mers:E>0"
+     },
+     "glow": 0.6
+    }
+   ]
+  },
+  "tel/starstone/blocks/launch_pad_top_3_off": {
+   "regions": [
+    {
+     "select": {
+      "palette": "METAL"
+     },
+     "like": "blocks/redstone_lamp_off",
+     "like_select": "mers:M>0",
+     "glow": 0.6
+    },
+    {
+     "select": "rest",
+     "like": "blocks/redstone_lamp_off",
+     "like_select": "mers:M==0",
+     "glow": 0.6
+    }
+   ]
+  },
+  "tel/starstone/blocks/launch_pad_top_3_on": {
+   "light": 1,
+   "regions": [
+    {
+     "select": {
+      "palette": "METAL"
+     },
+     "like": "blocks/redstone_lamp_off",
+     "like_select": "mers:M>0",
+     "glow": 0.6
+    },
+    {
+     "select": {
+      "palette": "SPIKE_LAMP_ON"
+     },
+     "like": "blocks/redstone_block",
+     "emissive": {
+      "like": "blocks/redstone_torch_on",
+      "like_select": "mers:E>0"
+     },
+     "glow": 0.6
+    },
+    {
+     "select": {
+      "palette": "ENERGY_ON,CRYSTAL"
+     },
+     "like": "blocks/redstone_lamp_on",
+     "like_select": "mers:E>0",
+     "emissive": {
+      "like": "blocks/redstone_torch_on",
+      "like_select": "mers:E>0"
+     },
+     "glow": 0.6
+    }
+   ]
+  },
+  "tel/starstone/blocks/landing_pad_top_off": {
+   "regions": [
+    {
+     "select": {
+      "palette": "METAL"
+     },
+     "like": "blocks/redstone_lamp_off",
+     "like_select": "mers:M>0",
+     "glow": 0.6
+    },
+    {
+     "select": "rest",
+     "like": "blocks/redstone_lamp_off",
+     "like_select": "mers:M==0",
+     "glow": 0.6
+    }
+   ]
+  },
+  "tel/starstone/blocks/landing_pad_top_on": {
+   "light": 6,
+   "regions": [
+    {
+     "select": {
+      "palette": "METAL"
+     },
+     "like": "blocks/redstone_lamp_off",
+     "like_select": "mers:M>0",
+     "glow": 0.6
+    },
+    {
+     "select": {
+      "palette": "ENERGY_ON,CRYSTAL"
+     },
+     "like": "blocks/redstone_lamp_on",
+     "like_select": "mers:E>0",
+     "emissive": {
+      "like": "blocks/redstone_torch_on",
+      "like_select": "mers:E>0"
+     },
+     "glow": 0.6
+    }
+   ]
+  },
+  "tel/starstone/blocks/landing_pad_field": {
+   "light": 6,
+   "regions": [
+    {
+     "select": {
+      "palette": "ENERGY_ON,CRYSTAL"
+     },
+     "like": "blocks/redstone_lamp_on",
+     "like_select": "mers:E>0",
+     "emissive": {
+      "like": "blocks/redstone_torch_on",
+      "like_select": "mers:E>0"
+     },
+     "glow": 0.6
+    }
+   ]
   }
  }
 }

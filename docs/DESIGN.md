@@ -50,7 +50,7 @@ A separate electrical network that takes over the wiring role of redstone, with 
 ## Blocks and basic operation
 
 Electrical blocks: cable, bridge (two isolated lanes), conduit, conduit elbow, generator, lamp, redstone input and output,
-Force Field, Hologram Pedestal, Spike Trap, Flame Jet, Sorter ([SORTER.md](SORTER.md)), plus the Inner Corner item. Survival materials: Ore, Dust,
+Force Field, Hologram Pedestal, Spike Trap, Flame Jet, Sorter ([SORTER.md](SORTER.md)), Launch Pad and Landing Pad ([LAUNCH-PAD.md](LAUNCH-PAD.md)), plus the Inner Corner item. Survival materials: Ore, Dust,
 Compressed Dust, Crystal ([SURVIVAL.md](SURVIVAL.md)). `/give @s tel_starstone:cable_item` gives a cable.
 
 - **Lighting**: ore always 3. Active cables, conduits, generators and adapters 1, inactive 0. A bridge emits 1 when either
@@ -119,7 +119,7 @@ Each group is ordered by use (owner); a new item joins its kind, and `tests/pack
 
 - **Starstone Network** (icon Generator): source (Generator), surface lines (Cable, Inner Corner, Bridge), through blocks
   (Conduit, Conduit Elbow), redstone (Input, Output). Adapters count as wiring, not devices.
-- **Starstone Devices** (icon Lamp): light and display (Lamp, Hologram Pedestal), utility (Sorter), barrier and defence (Force
+- **Starstone Devices** (icon Lamp): light and display (Lamp, Hologram Pedestal), utility (Sorter, Launch Pad, Landing Pad), barrier and defence (Force
   Field, Spike Trap, Flame Jet).
 - **Starstone Materials** (icon Crystal): the crafting route (Dust, Compressed Dust, Crystal), Block of Starstone (loose storage
   blocks in Construction are missed by players), Field Manual.

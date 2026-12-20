@@ -18,8 +18,8 @@ import {
     STATE_CONNECTIONS, STATE_POWERED,
     STATE_POWERED_NS, STATE_POWERED_EW, STATE_ENABLED,
     KIND_CABLE, KIND_INNER_CORNER, KIND_BRIDGE, KIND_CONDUIT, KIND_SOURCE, KIND_CONSUMER, KIND_ADAPTER_IN, KIND_ADAPTER_OUT,
-    KIND_MACHINE, KIND_PANEL, GENERATOR_ID, CONDUIT_ID, CONDUIT_ELBOW_ID, CONDUIT_IDS, BRIDGE_ID, MACHINE_IDS, OPPOSITE_FACE, mountFaceOf,
-    inletFaceOf, conduitAxisOf, conduitPortFaces
+    KIND_MACHINE, KIND_PAD, KIND_PANEL, GENERATOR_ID, CONDUIT_ID, CONDUIT_ELBOW_ID, CONDUIT_IDS, BRIDGE_ID, MACHINE_IDS, OPPOSITE_FACE, mountFaceOf,
+    inletFaceOf, conduitAxisOf, conduitPortFaces, padContactAllowed
 } from "./constants.js";
 
 import { worldOffset, supportOffset, vecEquals } from "./surfaceFrame.js";
@@ -119,6 +119,13 @@ export function machineDescriptor({ workFace, powered = false }) {
         lanes: [makeLane(LANE_MAIN, back ? [back] : [], false, powered)] };
 }
 
+// A Launch Pad or Landing Pad: the bottom inlet like a machine's, joined with four side contacts that reach other pads only
+// (padContactAllowed), so touching pads share power in any mix.
+export function padDescriptor({ powered = false } = {}) {
+    return { kind: KIND_PAD, mountFace: undefined,
+        lanes: [makeLane(LANE_MAIN, [WORLD_DOWN, WORLD_NORTH, WORLD_SOUTH, WORLD_EAST, WORLD_WEST], false, powered)] };
+}
+
 // A Hardlight Panel: a thin full-cell sheet with six contacts and no mount face. Panels conduct only to other
 // panels (the graph never joins a panel to an ordinary node); a Starstone lane feeds one through feedLaneToward.
 // `powered` is the group's switch state, not a source flag: a panel never feeds anything.
@@ -138,6 +145,7 @@ export function panelDescriptor({ powered = false } = {}) {
 export function feedLaneToward(descriptor, dir) {
     if (!descriptor?.lanes || descriptor.kind === KIND_PANEL) return undefined;
     if (descriptor.kind === KIND_INNER_CORNER && !innerNeighborAllowed(descriptor, { kind: KIND_PANEL }, dir)) return undefined;
+    if (!padContactAllowed(descriptor.kind, KIND_PANEL, dir)) return undefined;
     for (const lane of descriptor.lanes) {
         if (!lane?.ports) continue;
         for (const port of lane.ports) {
@@ -258,7 +266,7 @@ function supportIsGenerator(support) {
     }
 }
 
-// True when a machine (Spike Trap, Flame Jet, Sorter) backs the element through its inlet face. mountFace is the support face the element sits on (support -> element direction).
+// True when a machine (Spike Trap, Flame Jet, Sorter, the pads) backs the element through its inlet face. mountFace is the support face the element sits on (support -> element direction).
 function supportIsMachineContact(support, mountFace) {
     try {
         return Boolean(support) && support.isValid && support.type && MACHINE_IDS.has(support.type.id) &&
@@ -343,6 +351,9 @@ export function descriptorForBlock(block) {
         case KIND_PANEL:
             return panelDescriptor({ powered });
 
+        case KIND_PAD:
+            return padDescriptor({ powered });
+
         case KIND_MACHINE:
             return machineDescriptor({ workFace: OPPOSITE_FACE[inletFaceOf(state, block.type.id)], powered });
 
@@ -423,6 +434,7 @@ export default {
     innerCornerDescriptor,
     generatorDescriptor,
     panelDescriptor,
+    padDescriptor,
     feedLaneToward,
     flatDescriptor,
     bridgeDescriptor,

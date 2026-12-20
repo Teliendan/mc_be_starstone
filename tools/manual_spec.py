@@ -51,6 +51,9 @@ SHEETS = [
      "paras": [P("1", args=["flame_reach", "flame_damage", "flame_fire"]), P(), P("2")]},
     {"id": "neon_letters", "chapter": 4, "requires": "letters", "paras": [P(head=False), P("1"), P("2")]},
     {"id": "sorter", "chapter": 4, "paras": [P(head=False), P("1", args=["sorter_slots"]), P("2"), P("3"), P("4")]},
+    {"id": "launch_pad", "chapter": 4,
+     "paras": [P(head=False), P("1"), P("2", lines=[["launch_1"], ["launch_2"], ["launch_3"], ["launch_4"]]), P(head=False)]},
+    {"id": "landing_pad", "chapter": 4, "paras": [P(head=False), P("1"), P("2")]},
 ]
 
 # Optional packs: name -> a block type that exists only with that pack on. A sheet with "requires": name is left out

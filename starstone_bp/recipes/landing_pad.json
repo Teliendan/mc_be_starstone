@@ -1,0 +1,39 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "tel_starstone:landing_pad_recipe"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "tel_starstone:crystal"
+      }
+    ],
+    "pattern": [
+      "III",
+      "BRB",
+      "BSB"
+    ],
+    "key": {
+      "I": {
+        "item": "minecraft:iron_ingot"
+      },
+      "B": {
+        "item": "minecraft:chiseled_stone_bricks"
+      },
+      "R": {
+        "item": "minecraft:phantom_membrane"
+      },
+      "S": {
+        "item": "tel_starstone:crystal"
+      }
+    },
+    "result": {
+      "item": "tel_starstone:landing_pad",
+      "count": 4
+    }
+  }
+}

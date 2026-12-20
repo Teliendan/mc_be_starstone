@@ -30,6 +30,8 @@
               "tel_starstone:lamp",
               "tel_starstone:hologram_pedestal",
               "tel_starstone:sorter",
+              "tel_starstone:launch_pad",
+              "tel_starstone:landing_pad",
               "tel_starstone:hardlight_panel",
               "tel_starstone:spike_trap",
               "tel_starstone:flame_jet"

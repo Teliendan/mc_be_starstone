@@ -1113,6 +1113,118 @@ export const SHEETS = [
         ]
       }
     ]
+  },
+  {
+    "id": "launch_pad",
+    "chapter": 4,
+    "requires": null,
+    "chapterTitle": "tel_starstone.manual.chapter.devices",
+    "title": "tel_starstone.manual.launch_pad.title",
+    "picture": "textures/tel/starstone/manual/pic_launch_pad",
+    "rail": "textures/tel/starstone/manual/rail_4",
+    "paras": [
+      {
+        "label": null,
+        "head": null,
+        "lines": [
+          {
+            "body": "tel_starstone.manual.launch_pad.p1",
+            "args": []
+          }
+        ]
+      },
+      {
+        "label": "1",
+        "head": "tel_starstone.manual.launch_pad.h2",
+        "lines": [
+          {
+            "body": "tel_starstone.manual.launch_pad.p2",
+            "args": []
+          }
+        ]
+      },
+      {
+        "label": "2",
+        "head": "tel_starstone.manual.launch_pad.h3",
+        "lines": [
+          {
+            "body": "tel_starstone.manual.launch_pad.p3_1",
+            "args": [
+              "8"
+            ]
+          },
+          {
+            "body": "tel_starstone.manual.launch_pad.p3_2",
+            "args": [
+              "32"
+            ]
+          },
+          {
+            "body": "tel_starstone.manual.launch_pad.p3_3",
+            "args": [
+              "64"
+            ]
+          },
+          {
+            "body": "tel_starstone.manual.launch_pad.p3_4",
+            "args": [
+              "128"
+            ]
+          }
+        ]
+      },
+      {
+        "label": null,
+        "head": null,
+        "lines": [
+          {
+            "body": "tel_starstone.manual.launch_pad.p4",
+            "args": []
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "landing_pad",
+    "chapter": 4,
+    "requires": null,
+    "chapterTitle": "tel_starstone.manual.chapter.devices",
+    "title": "tel_starstone.manual.landing_pad.title",
+    "picture": "textures/tel/starstone/manual/pic_landing_pad",
+    "rail": "textures/tel/starstone/manual/rail_4",
+    "paras": [
+      {
+        "label": null,
+        "head": null,
+        "lines": [
+          {
+            "body": "tel_starstone.manual.landing_pad.p1",
+            "args": []
+          }
+        ]
+      },
+      {
+        "label": "1",
+        "head": "tel_starstone.manual.landing_pad.h2",
+        "lines": [
+          {
+            "body": "tel_starstone.manual.landing_pad.p2",
+            "args": []
+          }
+        ]
+      },
+      {
+        "label": "2",
+        "head": "tel_starstone.manual.landing_pad.h3",
+        "lines": [
+          {
+            "body": "tel_starstone.manual.landing_pad.p3",
+            "args": []
+          }
+        ]
+      }
+    ]
   }
 ];
 // Optional pack -> a block type that exists only with it; bit b of the layout variant = pack b present.

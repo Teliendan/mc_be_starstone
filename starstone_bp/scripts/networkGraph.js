@@ -23,9 +23,11 @@ import {
     KIND_SOURCE,
     KIND_CONSUMER,
     KIND_MACHINE,
+    KIND_PAD,
     KIND_PANEL,
     KIND_ADAPTER_IN,
-    KIND_ADAPTER_OUT
+    KIND_ADAPTER_OUT,
+    padContactAllowed
 } from "./constants.js";
 
 const TAG = "[Starstone]";
@@ -112,7 +114,8 @@ function classifyNode(descriptor) {
         descriptor.kind === KIND_PANEL ||
         descriptor.kind === KIND_ADAPTER_IN ||
         descriptor.kind === KIND_ADAPTER_OUT ||
-        descriptor.kind === KIND_MACHINE
+        descriptor.kind === KIND_MACHINE ||
+        descriptor.kind === KIND_PAD
     ) {
         return "consumer";
     }
@@ -315,6 +318,7 @@ export function discoverNetwork(seed, restrictTo, seedLaneOverride, excluded = n
                                 !innerNeighborAllowed(descriptor,nDesc,neighbor.dir)) continue;
                             if (!neighbor.corner && nDesc.kind === "inner-corner" &&
                                 !innerNeighborAllowed(nDesc,descriptor,negate(neighbor.dir))) continue;
+                            if (!neighbor.corner && !padContactAllowed(descriptor.kind, nDesc.kind, neighbor.dir)) continue;
                             // Reciprocal directions alone do not imply coplanarity.
                             if (!neighbor.corner && descriptor.mountFace && nDesc.mountFace &&
                                 descriptor.mountFace !== nDesc.mountFace) continue;

@@ -71,6 +71,8 @@ def read_values(mod=MOD):
         "flame_reach": _js_const("starstone_bp/scripts/timedDevices.js", "FLAME_REACH"),
         "sorter_slots": _json("starstone_bp/blocks/sorter.json")["minecraft:block"]["components"][
             "minecraft:block_entity"]["container"]["slot_count"],
+        **{"launch_{}".format(i + 1): blocks for i, blocks in enumerate(
+            _js_const("starstone_bp/scripts/launchPad.js", "HEIGHTS"))},
     }
 
 

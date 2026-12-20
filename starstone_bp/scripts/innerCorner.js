@@ -1,5 +1,5 @@
 import { faceNormal, supportOffset, negate, vecEquals } from "./surfaceFrame.js";
-import { FACE_LIST, INNER_CORNER_ID, INNER_TRENCH_ID } from "./constants.js";
+import { FACE_LIST, INNER_CORNER_ID, INNER_TRENCH_ID, KIND_INNER_CORNER, padContactAllowed } from "./constants.js";
 import { worldDirOfPort } from "./portDirections.js";
 
 const dot=(a,b)=>a.reduce((sum,value,i)=>sum+value*b[i],0);
@@ -29,9 +29,10 @@ export function innerRoutes(pair) {
         .map(other=>({direction:faceNormal(other),neighborFace:face})));
 }
 // Full blocks without a mount face meet any face's arm that points at them.
-const FULL_KINDS=new Set(["source","conduit","machine","panel"]);
+const FULL_KINDS=new Set(["source","conduit","machine","pad","panel"]);
 export function innerNeighborAllowed(corner,other,dir) {
     if (corner?.kind!=="inner-corner" || !other) return false;
+    if (!padContactAllowed(corner.kind,other.kind,dir)) return false;
     const neighborFaces=other.kind==="inner-corner" ? facesOfPair(other.facePair) :
         other.mountFace ? [other.mountFace] : undefined;
     return innerRoutes(corner.facePair).some(route=>vecEquals(route.direction,dir) &&
@@ -150,6 +151,7 @@ export function neighborContactsFace(neighbor,face,toward) {
         return innerNeighborAllowed(neighbor,{mountFace:face},back);
     if (neighbor.mountFace && neighbor.mountFace!==face) return false;
     if (!neighbor.mountFace && !FULL_KINDS.has(neighbor.kind)) return false;
+    if (!padContactAllowed(KIND_INNER_CORNER,neighbor.kind,back)) return false;
     return neighbor.lanes.some(lane=>[...(lane?.ports||[])].some(port=>{
         const direction=worldDirOfPort(neighbor.mountFace,port);
         return direction && vecEquals(direction,back);

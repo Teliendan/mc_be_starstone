@@ -36,8 +36,12 @@ export const GENERATOR_SOUND_ON = "tel_starstone.generator.on";
 export const GENERATOR_SOUND_OFF = "tel_starstone.generator.off";
 // Starstone Sorter (docs/SORTER.md): a free-standing item filter, powered through one inlet face.
 export const SORTER_ID = "tel_starstone:sorter";
-// Full-cube consumers with one inlet face (docs/TRAPS.md, docs/SORTER.md): kind "machine", free-standing, immovable.
-export const MACHINE_IDS = new Set([SPIKE_TRAP_ID, FLAME_JET_ID, SORTER_ID]);
+// Launch Pad and Landing Pad (docs/LAUNCH-PAD.md): a socket in the bottom, and one shared pool through touching sides.
+export const LAUNCH_PAD_ID = "tel_starstone:launch_pad";
+export const LANDING_PAD_ID = "tel_starstone:landing_pad";
+export const PAD_IDS = new Set([LAUNCH_PAD_ID, LANDING_PAD_ID]);
+// Full-cube consumers with one inlet face (docs/TRAPS.md, docs/SORTER.md): kind "machine" (the pads: "pad"), free-standing, immovable.
+export const MACHINE_IDS = new Set([SPIKE_TRAP_ID, FLAME_JET_ID, SORTER_ID, ...PAD_IDS]);
 // Neon letters (optional pack starstone_letters_bp, docs/NEON-LETTERS.md): a plain Starstone-blue block and a
 // hidden dyed block per glyph, both flat consumers like the Lamp. Their ids exist only when that pack is on, so
 // engine filters (event blockTypes, getBlocks includeTypes) must use presentIds(), never these lists directly.
@@ -58,6 +62,8 @@ export const KIND_ADAPTER_IN = "adapter-in";
 export const KIND_ADAPTER_OUT = "adapter-out";
 // A full-cube consumer (Spike Trap, Flame Jet, Sorter): no mount face, one contact on its inlet face.
 export const KIND_MACHINE = "machine";
+// A Launch Pad or Landing Pad: the machine's inlet in the bottom, plus side contacts that join pads only (padContactAllowed).
+export const KIND_PAD = "pad";
 // A Hardlight Panel: six contacts, joins panel groups only (never an ordinary network).
 export const KIND_PANEL = "panel";
 
@@ -77,6 +83,8 @@ export const KIND_BY_ID = {
     [SPIKE_TRAP_ID]: KIND_MACHINE,
     [FLAME_JET_ID]: KIND_MACHINE,
     [SORTER_ID]: KIND_MACHINE,
+    [LAUNCH_PAD_ID]: KIND_PAD,
+    [LANDING_PAD_ID]: KIND_PAD,
     [HARDLIGHT_PANEL_ID]: KIND_PANEL
 };
 // Block ids of the core pack only: always registered, safe in engine filters.
@@ -160,10 +168,19 @@ export function sorterFaces(permutation) {
     return { spout: OPPOSITE_FACE[clicked], inlet: clicked };
 }
 
-// The one face a machine takes power through: a trap's back, the Sorter's inlet.
+// The one face a machine takes power through: a trap's back, the Sorter's inlet, a pad's bottom.
 export function inletFaceOf(permutation, typeId) {
+    if (PAD_IDS.has(typeId)) return FACE_DOWN;
     if (typeId !== SORTER_ID) return OPPOSITE_FACE[frontFaceOf(permutation)];
     try { return sorterFaces(permutation).inlet; } catch { return undefined; }
+}
+
+// May two neighbours at straight direction `dir` join, given their kinds? A pad's side contacts join pads only: a cable,
+// conduit or generator beside a pad stays separate. Its bottom port follows the ordinary rules. The one rule for the live
+// walk, the drawn cable and corner arms, the saved segments and the Force Field feeds.
+export function padContactAllowed(kindA, kindB, dir) {
+    if (dir[1] !== 0) return true;
+    return (kindA === KIND_PAD) === (kindB === KIND_PAD);
 }
 
 // A conduit's axis ("x" | "y" | "z") from its facing; undefined without one. Only call it for a conduit: the timed

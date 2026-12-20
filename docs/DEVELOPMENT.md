@@ -19,7 +19,7 @@ docs: [README.md](README.md). Open checks and known issues: [TODO.md](TODO.md).
   - Generators that write the same shared files (`blocks.json`, atlases, catalog) declare `after` in `generators.json`; `regen` runs
     them in that order.
   - The generators each own a block family: `make_timed_devices.py` ([TRAPS.md](TRAPS.md)), `make_hardlight_panel.py`
-    ([FORCE-FIELD.md](FORCE-FIELD.md)), `make_sorter.py` ([SORTER.md](SORTER.md)), `make_hologram_pedestal.py` (`DECISIONS` dict at the top, constants in
+    ([FORCE-FIELD.md](FORCE-FIELD.md)), `make_sorter.py` ([SORTER.md](SORTER.md)), `make_launch_pads.py` ([LAUNCH-PAD.md](LAUNCH-PAD.md)), `make_hologram_pedestal.py` (`DECISIONS` dict at the top, constants in
     `hologram_calibration.json`; [HOLOGRAM.md](HOLOGRAM.md)), `make_conduit_elbow.py`, `build_inner_corner.py`
     ([INNER-CORNER.md](INNER-CORNER.md)), `make_neon_letters.py` ([NEON-LETTERS.md](NEON-LETTERS.md)). Most have `--check`
     (rebuild in memory, exit 1 on a difference).

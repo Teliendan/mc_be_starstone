@@ -1,6 +1,6 @@
 > **Stable, in active development.** Safe to play in your worlds, and new features are still on the way. Feedback is welcome.
 
-Starstone adds a glowing power network that works beside redstone: cables for floors, walls and ceilings, generators, lamps, adapters to and from redstone, and devices to power with it: the Spike Trap, Flame Jet, Force Field, Hologram Pedestal and the item-filtering Starstone Sorter.
+Starstone adds a glowing power network that works beside redstone: cables for floors, walls and ceilings, generators, lamps, adapters to and from redstone, and devices to power with it: the Spike Trap, Flame Jet, Force Field, Hologram Pedestal, the item-filtering Starstone Sorter, and the Launch Pad and Landing Pad for Elytra flights.
 
 Every player gets the Starstone Field Manual on joining, which explains it all with drawings.
 

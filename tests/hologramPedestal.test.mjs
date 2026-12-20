@@ -76,7 +76,7 @@ assert.equal(defs.get('tel_starstone:hologram_pedestal'), pedestalComponent);
 assert.equal(defs.get('tel_starstone:hologram_pedestal_on'), onComponent);
 assert.equal(typeof pedestalComponent.beforeOnPlayerPlace, 'function', 'the shared surface hooks come along');
 assert.equal(typeof pedestalComponent.onPlayerBreak, 'function');
-assert.ok(deviceSwitchConfigured(), 'the power writer can reach the pedestal');
+assert.ok(deviceSwitchConfigured('tel_starstone:hologram_pedestal'), 'the power writer can reach the pedestal');
 
 // --- Players ----------------------------------------------------------------------------------------------
 function user(held) {

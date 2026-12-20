@@ -29,39 +29,6 @@ Open decisions:
 - One colour first; dye colours and a pane variant later (each costs block permutations: see the budget in
   [NEON-LETTERS.md](NEON-LETTERS.md)).
 
-### Elytra Launch Pad (owner)
-
-A powered pad that throws whatever stands on it upward: an elytra takeoff without a firework or a tower,
-a jump pad, a mob or item launcher. Takeoff only, no boost in flight; fireworks still pay for distance.
-
-Owner decisions (simplified; **no complicated scripts**: no tracking of launched players, no
-per-tick checks):
-
-- **Launches everybody** on the pad: players, mobs, maybe items (players by `applyKnockback`, other
-  entities by impulse).
-- **Trigger, one of two (pick at design time):**
-  - A. **On activation**: interact with the pad's top face to launch. Nothing runs between clicks.
-    Setting: **three heights** (jump pad, high, very high for an elytra), cycled by interacting with a
-    side face (the top face launches; the Spike Trap uses the same split between working face and
-    setting faces).
-  - B. **On the beat**, like the traps: the shared timed-device rules with the same speed and phase
-    settings (quick/normal/slow, magenta/yellow) and fixed height. Reuses the existing timed-device code;
-    suits automatic mob and item launchers.
-  - Settable height goes with A; with B the settings are the frequency.
-- **Safe landing by a landing property, not by tracking.** Preferred: a block (the pad and/or a Landing
-  Mat to lay around it) that removes fall damage like water or slime, without the bounce. Bedrock has no
-  block component that reduces fall damage, so the smallest route is two event handlers and no polling:
-  the block's `onEntityFallOn` (`minecraft:entity_fall_on`) marks the entity, and the `entityHurt`
-  before-event cancels that entity's fall damage on the same tick. Worst case: the pad is waterloggable
-  and players land in water around it.
-
-Open decisions: A or B; block shape (full block or slab-height pad); whether items are launched.
-
-Probe: height reached per strength (vertical knockback may be capped) and the three heights; knockback on
-the tablet in multiplayer (server-driven movement can rubber-band); the elytra opens after the launch;
-`onEntityFallOn` fires before the fall damage on the same tick (else the landing route needs another
-approach); whether landing on a waterlogged pad counts as landing in water.
-
 ### Fill Gauge (owner idea and go-ahead)
 
 A strip mounted on a container's face that shows how full it is while powered. Chests, barrels, shulker
@@ -113,7 +80,7 @@ Known issue: the destination may be in an unloaded chunk, so pads need a saved p
 ## Not discussed yet (check against the no-redstone-copies rule)
 
 - Lift Pads: jump up, sneak down to the next pad in the column; only players on pads are checked.
-- Speed pads (the launch pad is under Build).
+- Speed pads.
 - Item Link: sender on a container, receivers on the same network, a few items per beat, filtered;
   long-distance item transport over the network.
 - Fan: pushes mobs and items in front, every few ticks.

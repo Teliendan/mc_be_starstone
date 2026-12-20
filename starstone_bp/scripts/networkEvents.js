@@ -18,14 +18,15 @@ export const panelFeedsConfigured = () => panelFeederHandler !== undefined;
 export function feederPowerChanged(ref, dimension) {
     panelFeederHandler?.(ref, dimension);
 }
-// A device that reacts to its own power switch (the Hologram Pedestal's display): called after its powered state was written.
-let deviceSwitchHandler;
-export function configureDeviceSwitch({ switched }) {
-    deviceSwitchHandler = switched;
+// Devices that react to their own power switch (Hologram Pedestal, Launch Pad), by block id: called after the powered state
+// was written. `late`: the switch happened while the chunk was unloaded and is only caught up now.
+const deviceSwitchHandlers = new Map();
+export function configureDeviceSwitch({ typeId, switched }) {
+    deviceSwitchHandlers.set(typeId, switched);
 }
-export const deviceSwitchConfigured = () => deviceSwitchHandler !== undefined;
-export function deviceSwitched(block, powered) {
-    deviceSwitchHandler?.(block, powered);
+export const deviceSwitchConfigured = typeId => deviceSwitchHandlers.has(typeId);
+export function deviceSwitched(block, powered, late = false) {
+    deviceSwitchHandlers.get(block.typeId)?.(block, powered, late);
 }
 export function configureNetworkPersistence({ sourceChanged, resolvePower, resolvePowerSteps, topologyChanged, panelGroupsFedBy }) {
     panelGroupsHandler = panelGroupsFedBy;
