@@ -1238,7 +1238,26 @@
   ],
   "featureId": "tel_starstone:sorter",
   "id": "tel_starstone:sorter/intake",
-  "text": "It takes from a container right above it, including a hopper that points elsewhere, so you can put Sorters under a running hopper line. A Minecart with Chest, Minecart with Hopper or boat with a chest above it counts too. From a furnace above it takes the finished items and empty buckets, from a Brewing Stand the bottles. With no container block above, it picks up dropped items lying or floating past on top, such as in a water stream. It also empties hoppers beside it that point into it, unless redstone has locked them."
+  "text": "It takes from a container right above it, including a hopper that points elsewhere, so you can put Sorters under a running hopper line. With no container block above, it picks up dropped items lying or floating past on top, such as in a water stream. It also empties hoppers beside it that point into it, unless redstone has locked them."
+ },
+ {
+  "evidence": [
+   {
+    "path": "starstone_bp/blocks/sorter.json",
+    "sha256": "a609fd5252a4836aab150e8f597dacec36eaf40eb69f15acb1b96b659c6d2bb0"
+   },
+   {
+    "path": "starstone_bp/scripts/sorter.js",
+    "sha256": "da84b1ba5db72b308918eaf097cbc41e4fe68390d940b07e4e7941ac5ed1cda4"
+   },
+   {
+    "path": "starstone_bp/scripts/sorterMachines.js",
+    "sha256": "08cabdcff3f9cb99bb1508fac0f7c6ddb31516e0d49650cfa6b004774170f7b7"
+   }
+  ],
+  "featureId": "tel_starstone:sorter",
+  "id": "tel_starstone:sorter/intake-others",
+  "text": "A Minecart with Chest, Minecart with Hopper or boat with a chest above the Sorter counts as a container too. From a furnace above, it takes the finished items and empty buckets; from a Brewing Stand, the bottles."
  },
  {
   "evidence": [
@@ -1257,7 +1276,26 @@
   ],
   "featureId": "tel_starstone:sorter",
   "id": "tel_starstone:sorter/targets",
-  "text": "The spout fills chests, barrels, shulker boxes, hoppers, droppers and dispensers, and a Minecart with Chest, Minecart with Hopper or boat with a chest standing there. Furnaces and Brewing Stands work as with a hopper: pointing down, it fills the ingredient slot; from the side, it adds only fuel to a furnace, and only bottles and Blaze Powder to a Brewing Stand. A Crafter fills as from a hopper: empty slots first, then the smallest stacks, never a slot you switched off."
+  "text": "The spout fills chests, barrels, shulker boxes, hoppers, droppers and dispensers, and a Minecart with Chest, Minecart with Hopper or boat with a chest standing there."
+ },
+ {
+  "evidence": [
+   {
+    "path": "starstone_bp/blocks/sorter.json",
+    "sha256": "a609fd5252a4836aab150e8f597dacec36eaf40eb69f15acb1b96b659c6d2bb0"
+   },
+   {
+    "path": "starstone_bp/scripts/sorter.js",
+    "sha256": "da84b1ba5db72b308918eaf097cbc41e4fe68390d940b07e4e7941ac5ed1cda4"
+   },
+   {
+    "path": "starstone_bp/scripts/sorterMachines.js",
+    "sha256": "08cabdcff3f9cb99bb1508fac0f7c6ddb31516e0d49650cfa6b004774170f7b7"
+   }
+  ],
+  "featureId": "tel_starstone:sorter",
+  "id": "tel_starstone:sorter/targets-machines",
+  "text": "The spout fills machines as a hopper does. Pointing down, it fills the ingredient slot of a furnace or Brewing Stand; from the side, it adds only fuel to a furnace, and only bottles and Blaze Powder to a Brewing Stand. In a Crafter it fills empty slots first, then the smallest stacks, and never a slot you switched off."
  },
  {
   "evidence": [
