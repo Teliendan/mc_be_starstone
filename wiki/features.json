@@ -842,7 +842,7 @@
       "evidence": [
         {
           "path": "starstone_bp/blocks/launch_pad.json",
-          "sha256": "42869c81af447eb454965c2563c55af84d824b1c78da2e78cbf098828013030c"
+          "sha256": "6fcea9089a430efb2cdc9ff4b61c07f2ea9ea6ced89cd59660f5b0a08fb1d6b0"
         },
         {
           "path": "starstone_bp/recipes/launch_pad.json",
@@ -880,7 +880,7 @@
       "evidence": [
         {
           "path": "starstone_bp/blocks/landing_pad.json",
-          "sha256": "3f48d97b73be2bd79839a5278c37b971f446b33a7beaab71ef157f3096a8f9e9"
+          "sha256": "39e18ca628a01a6f4eeb23b58d6746b7da199ae16ebbaecc19ff3f1c2e034055"
         },
         {
           "path": "starstone_bp/recipes/landing_pad.json",

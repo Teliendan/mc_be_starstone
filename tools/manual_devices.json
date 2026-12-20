@@ -1,0 +1,31 @@
+{
+ "about": "Every block of the packs and where the Field Manual covers it (docs/MANUAL.md, 'A new block'). Read by manual_art.py (icons of sheet 'carries') and tests/manual.test.mjs (fails on a block that is missing here or in the texts). row: how power moves, one row of 'carries'. word: its English word in that row. dark: its word on sheet 'dark', for parts with fixed contacts. sheet: the sheet that explains it. with: covered by that block's words. A key ending in * covers a family.",
+ "rows": {"both": "p2", "ends": "p3", "in": "p4", "none": "p5"},
+ "row_of_kind": {
+  "cable": "both", "inner-corner": "both", "bridge": "both", "consumer": "both", "source": "both", "adapter-in": "both", "adapter-out": "both",
+  "conduit": "ends", "machine": "in", "pad": "in", "panel": "in"
+ },
+ "fixed_contacts": ["conduit", "machine", "pad"],
+ "devices": {
+  "tel_starstone:cable": {"row": "both", "icon": "cable", "word": "Cables", "sheet": "cables"},
+  "tel_starstone:inner_corner": {"row": "both", "with": "tel_starstone:cable", "sheet": "corners"},
+  "tel_starstone:inner_corner_trench": {"row": "both", "with": "tel_starstone:cable", "sheet": "corners"},
+  "tel_starstone:bridge": {"row": "both", "with": "tel_starstone:cable", "sheet": "crossings"},
+  "tel_starstone:redstone_input": {"row": "both", "icon": "input", "word": "redstone adapters", "sheet": "redstone_in"},
+  "tel_starstone:redstone_output": {"row": "both", "icon": "output", "word": "redstone adapters", "sheet": "redstone_out"},
+  "tel_starstone:lamp": {"row": "both", "icon": "lamp", "word": "Lamps", "sheet": "lamp"},
+  "tel_starstone:hologram_pedestal": {"row": "both", "icon": "pedestal", "word": "Hologram Pedestals", "sheet": "pedestal"},
+  "tel_starstone:neon_*": {"row": "both", "icon": "neon", "word": "Neon Letters", "sheet": "neon_letters"},
+  "tel_starstone:generator": {"row": "both", "icon": "generator", "word": "Generators", "sheet": "generator"},
+  "tel_starstone:conduit": {"row": "ends", "icon": "conduit", "word": "Conduits", "dark": "Conduits", "sheet": "conduit"},
+  "tel_starstone:conduit_elbow": {"row": "ends", "icon": "elbow", "word": "Conduit Elbows", "dark": "Elbows", "sheet": "elbow"},
+  "tel_starstone:spike_trap": {"row": "in", "icon": "spike", "word": "Traps", "dark": "traps", "sheet": "spike_trap"},
+  "tel_starstone:flame_jet": {"row": "in", "icon": "flame", "word": "Traps", "dark": "traps", "sheet": "flame_jet"},
+  "tel_starstone:sorter": {"row": "in", "icon": "sorter", "word": "Sorters", "dark": "Sorters", "sheet": "sorter"},
+  "tel_starstone:hardlight_panel": {"row": "in", "icon": "field", "word": "Force Fields", "sheet": "force_field"},
+  "tel_starstone:launch_pad": {"row": "in", "icon": "launch_pad", "word": "Launch Pads", "dark": "pads", "sheet": "launch_pad"},
+  "tel_starstone:landing_pad": {"row": "in", "icon": "landing_pad", "word": "Landing Pads", "dark": "pads", "sheet": "landing_pad"},
+  "tel_starstone:starstone_block": {"row": "none", "icon": "block", "word": "Block of Starstone", "sheet": "unlocks"},
+  "tel_starstone:ore": {"row": null, "sheet": "ore"}
+ }
+}

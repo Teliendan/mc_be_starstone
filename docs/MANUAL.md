@@ -19,6 +19,7 @@ picture match the notes.
 | `tools/manual_spec.py` | chapters, sheet order, paragraphs, which pack values fill which `%s`, optional packs |
 | `tools/manual_art.py` | palette, drawing kit (`Iso`, `Grid`, `slot`, `note`), one drawing function per sheet, checks |
 | `tools/make_manual.py` | generator (regen): art, `starstone_rp/ui/server_form.json`, `starstone_bp/scripts/manualSheets.js` |
+| `tools/manual_devices.json` | every block of the packs: its row on the sheet `carries`, its words, its own sheet |
 | `tools/manual_review.py` | review images: `pictures`, `pages [--loc=xx_XX]`, `lines` (note lines per locale) |
 | `starstone_bp/scripts/manual.js` | item component, form, home mark, gift |
 | `tests/manual.test.mjs` | suite `manual`: form entries vs each variant's collection indices, tabs, home mark, gift |
@@ -67,6 +68,19 @@ reference `guide-books.md`.
 3. `manual_art.py`: `pic_<id>`, registered in `PICTURES`, built from the kit (rules below).
 4. `python -B tools/make_manual.py`; `git add -N` new files; `node tests/manual.test.mjs`.
 5. Review (below), then the full verify.
+
+## A new block
+
+A block is not done until the manual covers it. `tests/manual.test.mjs` fails until all of this is true:
+
+1. A row in `tools/manual_devices.json`: `row` (how power moves: `both`, `ends`, `in`, `none`; `null` for a block with no say in
+   power, like the ore), `icon` (a key of `icons()` in `manual_art.py`; the picture of `carries` takes it from here), `word`, `sheet`.
+   A new network kind also needs its line in `row_of_kind`, and in `fixed_contacts` if it connects only at certain faces.
+2. "What carries power" (`carries`) names it in that row. Parts that share only with their own kind say so there.
+3. Fixed contacts: "If it stays dark" (`dark.p3`) and the wiki record `network/check-ends` name it.
+4. A sheet of its own, or a place on an existing one (`sheet`), and a wiki feature.
+
+Not checked, so look at the picture, and whether `trap_power`, `credit` or `unlocks` need the block too.
 
 ## Pictures
 

@@ -1,0 +1,8 @@
+[
+  {
+    "flipbook_texture": "textures/tel/starstone/blocks/landing_pad_sparks",
+    "atlas_tile": "tel_starstone:landing_pad_sparks",
+    "ticks_per_frame": 2,
+    "blend_frames": false
+  }
+]

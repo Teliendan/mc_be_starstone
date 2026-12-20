@@ -289,17 +289,24 @@ for (const [id, middle, count] of [[LAUNCH, 'minecraft:breeze_rod', 2], [LANDING
         assert.equal(m.north.texture, `tel_starstone:launch_pad_side_${n}_${w}`);
         assert.equal(m.down.texture, w === 'on' ? 'tel_starstone:conduit_end' : 'tel_starstone:conduit_end_off');
         assert.equal(p.components['minecraft:light_emission'], on === 'true' ? 1 : undefined);
+        assert.equal(p.components['minecraft:destruction_particles']?.texture, on === 'true' ? 'tel_starstone:pad_no_dust' : undefined, 'no crumbs on landing');
     }
 }
 {
     const block = json('starstone_bp/blocks/landing_pad.json')['minecraft:block'], on = block.permutations[0].components;
     assert.equal(block.components['minecraft:geometry'], 'minecraft:geometry.full_block', 'off: a plain cube without a field');
+    assert.equal(on['minecraft:destruction_particles'].texture, 'tel_starstone:pad_no_dust');
     assert.deepEqual([...new Set(Object.values(on['minecraft:material_instances']).map(m => m.render_method))], ['alpha_test_to_opaque'], 'one render method');
     const geo = json('starstone_rp/models/blocks/landing_pad.geo.json')['minecraft:geometry'][0];
-    const [body, field] = geo.bones.map(b => b.cubes[0]);
+    const [[body], sparks] = geo.bones.map(b => b.cubes);
     assert.deepEqual([body.origin, body.size], [[-8, 0, -8], [16, 16, 16]]);
-    assert.deepEqual([field.origin, field.size], [[-8, 19, -8], [16, 0, 16]], '3 px above the top, no reach to the sides');
-    for (const cube of [body, field]) for (const { material_instance: name } of Object.values(cube.uv))
+    for (const { origin: [x, y, z], size } of sparks) {
+        assert.deepEqual([y, size], [16, [1, 12, 1]], 'a thin post on the top');
+        assert.ok(x > -8 && x < 7 && z > -8 && z < 7, 'off the edges: no post touches a neighbour');
+    }
+    const [flip] = json('starstone_rp/textures/flipbook_textures.json');
+    assert.equal(flip.atlas_tile, on['minecraft:material_instances'].sparks.texture, 'the sparks move');
+    for (const cube of [body, ...sparks]) for (const { material_instance: name } of Object.values(cube.uv))
         assert.ok(on['minecraft:material_instances'][name], name);
     const { rules } = json('starstone_rp/block_culling/landing_pad.json')['minecraft:block_culling_rules'];
     assert.deepEqual(rules.map(r => [r.condition, r.geometry_part.bone, r.direction === r.geometry_part.face]), Array(4).fill(['same_culling_layer', 'body', true]));

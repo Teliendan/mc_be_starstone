@@ -634,15 +634,14 @@ CONNECTOR = (4, 5, 10, 11)
 
 
 def connectors(c, powered, sides):
-    """Contact pairs through the rim: at the top edge of a side face (sides=True), on all four edges of a top face."""
+    """Contact pairs through the rim: at the top edge of a side face (sides=True), on all four edges of a top face. Kept in
+    the darker blues: only the Launch Pad's corner lights are white."""
     ramp = ENERGY_ON if powered else ENERGY_OFF
     for i in CONNECTOR:
-        outer = i in (4, 11)
-        for depth in range(3):
-            tone = ramp[(1 if outer else 2) if powered else (2 if outer else 3)]
-            spots = [(i, depth)] if sides else [(i, depth), (i, 15 - depth), (depth, i), (15 - depth, i)]
-            for x, y in spots:
-                c[x, y] = METAL[0] if depth == 2 else tone
+        for depth in range(2):
+            tone = ramp[1 - depth if powered else 2 - depth]
+            for x, y in [(i, depth)] if sides else [(i, depth), (i, 15 - depth), (depth, i), (15 - depth, i)]:
+                c[x, y] = tone
     return c
 
 
@@ -694,45 +693,39 @@ def landing_pad_side(powered):
 
 
 def landing_pad_top(powered):
-    """The emitter: a dark well with a grid of nine coils that carry the field."""
-    c = machine_frame()
-    ramp = ENERGY_ON if powered else ENERGY_OFF
-    c.rect(3, 3, 12, 12, METAL[1])
-    for x in (4, 7, 10):
-        for y in (4, 7, 10):
-            c.rect(x, y, x + 1, y + 1, ramp[2])
-            c[x, y] = ramp[3]
+    """A plain plate: the rim, one calm inset and nothing else, so the sparks above it and the Launch Pads' corner lights
+    between such plates stay readable. No rivets: they would pass for corner lights."""
+    c = Canvas(fill=METAL[3])
+    for i in range(16):
+        c[i, 0], c[i, 15] = METAL[4], METAL[2]
+    c.rect(3, 3, 12, 12, METAL[2])
+    for i in range(3, 13):
+        c[i, 3] = METAL[1]
+    if powered:
+        c.rect(4, 5, 11, 11, ENERGY_OFF[0])
     return connectors(c, powered, False)
 
 
-# One cell of the projected field, from above: a honeycomb line that meets itself on every edge. The holes are cut out; their
-# colour still shows far away, where the engine draws the block without holes.
-FIELD_ROWS = [
-    '...#.......#....',
-    '...#.......#....',
-    '..#.#.....#.#...',
-    '.#...#...#...#..',
-    '#.....#.#.....#.',
-    '.......#.......#',
-    '.......#.......#',
-    '.......#.......#',
-    '.......#.......#',
-    '.......#.......#',
-    '#.....#.#.....#.',
-    '.#...#...#...#..',
-    '..#.#.....#.#...',
-    '...#.......#....',
-    '...#.......#....',
-    '...#.......#....',
-]
+# The sparks over a powered Landing Pad: one column of this strip per spark post (tools/make_launch_pads.py). Each column
+# holds a short dash that rises one texel a frame, gets shorter and darker with height and starts at its own moment.
+SPARK_FRAMES = 16
+SPARK_TOP = 12                      # texels a dash can rise: the posts' height
+SPARK_START = (0, 9, 4, 13, 6, 2, 11, 7, 15, 3, 8, 12, 5, 14, 1, 10)
+SPARK_REACH = (12, 9, 11, 8, 12, 10, 9, 12, 10, 11, 8, 12, 9, 11, 10, 12)
 
 
-def landing_field():
-    c = Canvas(fill=(*ENERGY_OFF[2][:3], 0))
-    for y, row in enumerate(FIELD_ROWS):
-        for x, mark in enumerate(row):
-            if mark == '#':
-                c[x, y] = ENERGY_ON[2]
+def landing_sparks():
+    c = Canvas(16, 16 * SPARK_FRAMES, fill=(*ENERGY_OFF[2][:3], 0))
+    for frame in range(SPARK_FRAMES):
+        for x in range(16):
+            head = (frame + SPARK_START[x]) % SPARK_FRAMES
+            if head >= SPARK_REACH[x]:
+                continue
+            share = head / SPARK_REACH[x]
+            tone = ENERGY_ON[3 if share < 0.3 else 2 if share < 0.6 else 1 if share < 0.85 else 0]
+            for k in range(3 if share < 0.45 else 2 if share < 0.8 else 1):
+                if head - k >= 0:
+                    c[x, frame * 16 + 15 - (head - k)] = tone
     return c
 
 
@@ -774,7 +767,8 @@ TEXTURES = {
        for part, f in (('side', launch_pad_side), ('top', launch_pad_top)) for n in range(4) for p in (False, True)},
     **{f'landing_pad_{part}_{"on" if p else "off"}': (lambda f=f, p=p: f(p))
        for part, f in (('side', landing_pad_side), ('top', landing_pad_top)) for p in (False, True)},
-    'landing_pad_field': landing_field,
+    'landing_pad_sparks': landing_sparks,
+    'pad_no_dust': Canvas,
     **{f'flame_jet_back_{"on" if p else "off"}': (lambda p=p: port(EMBER_PORT[p], p)) for p in (False, True)},
 }
 

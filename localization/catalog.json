@@ -11538,7 +11538,7 @@
           }
         },
         "tel_starstone.manual.carries.p2": {
-          "source": "Cables, Lamps, Hologram Pedestals, Neon Letters and Generators.",
+          "source": "Cables, redstone adapters, Lamps, Hologram Pedestals, Neon Letters and Generators.",
           "context": {
             "meaning": "Note on manual sheet 2.6 (What carries power); its heading is \"In and out\".",
             "location": "starstone_rp: Field Manual sheet 2.6 notes",
@@ -11554,43 +11554,43 @@
           "placeholders": [],
           "translations": {
             "cs_CZ": {
-              "text": "Kabely, lampy, holografické podstavce, neonová písmena a generátory.",
-              "based_on": "e0021c931ea9b7a18d32d9a07ae3c13f22b7bf5ababb3ee05c20db341bf94b05",
+              "text": "Kabely, ruditové vstupy a výstupy, lampy, holografické podstavce, neonová písmena a generátory.",
+              "based_on": "3eef4ba967de46bb351affa80a7d723bafab0b32b64db03e153f5eaa9f464724",
               "status": "ai-draft"
             },
             "pl_PL": {
-              "text": "Kable, lampy, holograficzne cokoły, neonowe litery i generatory.",
-              "based_on": "e0021c931ea9b7a18d32d9a07ae3c13f22b7bf5ababb3ee05c20db341bf94b05",
+              "text": "Kable, wejścia i wyjścia czerwienitu, lampy, holograficzne cokoły, neonowe litery i generatory.",
+              "based_on": "3eef4ba967de46bb351affa80a7d723bafab0b32b64db03e153f5eaa9f464724",
               "status": "ai-draft"
             },
             "es_ES": {
-              "text": "Los cables, las lámparas, los pedestales holográficos, las letras de neón y los generadores.",
-              "based_on": "e0021c931ea9b7a18d32d9a07ae3c13f22b7bf5ababb3ee05c20db341bf94b05",
+              "text": "Los cables, los adaptadores de redstone, las lámparas, los pedestales holográficos, las letras de neón y los generadores.",
+              "based_on": "3eef4ba967de46bb351affa80a7d723bafab0b32b64db03e153f5eaa9f464724",
               "status": "ai-draft"
             },
             "es_MX": {
-              "text": "Los cables, las lámparas, los pedestales holográficos, las letras de neón y los generadores.",
-              "based_on": "e0021c931ea9b7a18d32d9a07ae3c13f22b7bf5ababb3ee05c20db341bf94b05",
+              "text": "Los cables, los adaptadores de redstone, las lámparas, los pedestales holográficos, las letras de neón y los generadores.",
+              "based_on": "3eef4ba967de46bb351affa80a7d723bafab0b32b64db03e153f5eaa9f464724",
               "status": "ai-draft"
             },
             "pt_PT": {
-              "text": "Cabos, Candeeiros, Pedestais holográficos, Letras de néon e Geradores.",
-              "based_on": "e0021c931ea9b7a18d32d9a07ae3c13f22b7bf5ababb3ee05c20db341bf94b05",
+              "text": "Cabos, adaptadores de redstone, Candeeiros, Pedestais holográficos, Letras de néon e Geradores.",
+              "based_on": "3eef4ba967de46bb351affa80a7d723bafab0b32b64db03e153f5eaa9f464724",
               "status": "ai-draft"
             },
             "pt_BR": {
-              "text": "Cabos, Lâmpadas, Pedestais holográficos, Letras de neon e Geradores.",
-              "based_on": "e0021c931ea9b7a18d32d9a07ae3c13f22b7bf5ababb3ee05c20db341bf94b05",
+              "text": "Cabos, adaptadores de redstone, Lâmpadas, Pedestais holográficos, Letras de neon e Geradores.",
+              "based_on": "3eef4ba967de46bb351affa80a7d723bafab0b32b64db03e153f5eaa9f464724",
               "status": "ai-draft"
             },
             "de_DE": {
-              "text": "Kabel, Lampen, Hologrammsockel, Neonbuchstaben und Generatoren.",
-              "based_on": "e0021c931ea9b7a18d32d9a07ae3c13f22b7bf5ababb3ee05c20db341bf94b05",
+              "text": "Kabel, Redstone-Adapter, Lampen, Hologrammsockel, Neonbuchstaben und Generatoren.",
+              "based_on": "3eef4ba967de46bb351affa80a7d723bafab0b32b64db03e153f5eaa9f464724",
               "status": "ai-draft"
             },
             "fr_FR": {
-              "text": "Câbles, Lampes, Piédestaux holographiques, Lettres néon et Générateurs.",
-              "based_on": "e0021c931ea9b7a18d32d9a07ae3c13f22b7bf5ababb3ee05c20db341bf94b05",
+              "text": "Câbles, adaptateurs redstone, Lampes, Piédestaux holographiques, Lettres néon et Générateurs.",
+              "based_on": "3eef4ba967de46bb351affa80a7d723bafab0b32b64db03e153f5eaa9f464724",
               "status": "ai-draft"
             }
           }
@@ -11770,7 +11770,7 @@
           }
         },
         "tel_starstone.manual.carries.p4": {
-          "source": "Force Fields and traps. Force Fields share only with each other.",
+          "source": "Traps, Sorters, Force Fields, Launch Pads and Landing Pads. Force Fields share only with each other, and so do pads.",
           "context": {
             "meaning": "Note on manual sheet 2.6 (What carries power); its heading is \"In only\".",
             "location": "starstone_rp: Field Manual sheet 2.6 notes",
@@ -11786,43 +11786,43 @@
           "placeholders": [],
           "translations": {
             "cs_CZ": {
-              "text": "Silová pole a pasti. Silová pole sdílejí energii jen mezi sebou.",
-              "based_on": "a30298554eb945369c6d108badd1dd35a7c62cb83fa7ee317f1c158a8334d64b",
+              "text": "Pasti, třídiče, silová pole, odpalovací a přistávací plošiny. Silová pole sdílejí energii jen mezi sebou, plošiny také.",
+              "based_on": "2e68551a82746c3abcfd7331c72eb2ee6ddf24314ddf4ff241884637a0533180",
               "status": "ai-draft"
             },
             "pl_PL": {
-              "text": "Pola siłowe i pułapki. Pola siłowe dzielą się zasilaniem tylko między sobą.",
-              "based_on": "a30298554eb945369c6d108badd1dd35a7c62cb83fa7ee317f1c158a8334d64b",
+              "text": "Pułapki, sortowniki, pola siłowe, platformy startowe i lądowania. Pola siłowe dzielą się zasilaniem tylko między sobą, platformy także.",
+              "based_on": "2e68551a82746c3abcfd7331c72eb2ee6ddf24314ddf4ff241884637a0533180",
               "status": "ai-draft"
             },
             "es_ES": {
-              "text": "Los campos de fuerza y las trampas. Los campos de fuerza solo comparten entre sí.",
-              "based_on": "a30298554eb945369c6d108badd1dd35a7c62cb83fa7ee317f1c158a8334d64b",
+              "text": "Las trampas, los clasificadores, los campos de fuerza y las plataformas de lanzamiento y aterrizaje. Los campos de fuerza solo comparten entre sí, y las plataformas también.",
+              "based_on": "2e68551a82746c3abcfd7331c72eb2ee6ddf24314ddf4ff241884637a0533180",
               "status": "ai-draft"
             },
             "es_MX": {
-              "text": "Los campos de fuerza y las trampas. Los campos de fuerza solo comparten entre sí.",
-              "based_on": "a30298554eb945369c6d108badd1dd35a7c62cb83fa7ee317f1c158a8334d64b",
+              "text": "Las trampas, los clasificadores, los campos de fuerza y las plataformas de lanzamiento y aterrizaje. Los campos de fuerza solo comparten entre sí, y las plataformas también.",
+              "based_on": "2e68551a82746c3abcfd7331c72eb2ee6ddf24314ddf4ff241884637a0533180",
               "status": "ai-draft"
             },
             "pt_PT": {
-              "text": "Campos de força e armadilhas. Os Campos de força só partilham entre si.",
-              "based_on": "a30298554eb945369c6d108badd1dd35a7c62cb83fa7ee317f1c158a8334d64b",
+              "text": "Armadilhas, Classificadores, Campos de força e Plataformas de Lançamento e de Aterragem. Os Campos de força só partilham entre si, e as plataformas também.",
+              "based_on": "2e68551a82746c3abcfd7331c72eb2ee6ddf24314ddf4ff241884637a0533180",
               "status": "ai-draft"
             },
             "pt_BR": {
-              "text": "Campos de força e armadilhas. Campos de força só compartilham entre si.",
-              "based_on": "a30298554eb945369c6d108badd1dd35a7c62cb83fa7ee317f1c158a8334d64b",
+              "text": "Armadilhas, Classificadores, Campos de força e Plataformas de Lançamento e de Pouso. Campos de força só compartilham entre si, e as plataformas também.",
+              "based_on": "2e68551a82746c3abcfd7331c72eb2ee6ddf24314ddf4ff241884637a0533180",
               "status": "ai-draft"
             },
             "de_DE": {
-              "text": "Kraftfelder und Fallen. Kraftfelder teilen nur untereinander.",
-              "based_on": "a30298554eb945369c6d108badd1dd35a7c62cb83fa7ee317f1c158a8334d64b",
+              "text": "Fallen, Sortierer, Kraftfelder, Start- und Landeplattformen. Kraftfelder teilen nur untereinander, Plattformen ebenso.",
+              "based_on": "2e68551a82746c3abcfd7331c72eb2ee6ddf24314ddf4ff241884637a0533180",
               "status": "ai-draft"
             },
             "fr_FR": {
-              "text": "Champs de force et pièges. Les Champs de force partagent seulement entre eux.",
-              "based_on": "a30298554eb945369c6d108badd1dd35a7c62cb83fa7ee317f1c158a8334d64b",
+              "text": "Pièges, Trieurs, Champs de force, plateformes de lancement et d'atterrissage. Les Champs de force partagent seulement entre eux, les plateformes aussi.",
+              "based_on": "2e68551a82746c3abcfd7331c72eb2ee6ddf24314ddf4ff241884637a0533180",
               "status": "ai-draft"
             }
           }
@@ -14554,7 +14554,7 @@
           }
         },
         "tel_starstone.manual.dark.p3": {
-          "source": "Conduits and Elbows connect only at their ends; traps only at the socket.",
+          "source": "Conduits and Elbows connect only at their ends; traps, Sorters and pads only at the socket.",
           "context": {
             "meaning": "Note on manual sheet 3.6 (If it stays dark); its heading is \"Ends\".",
             "location": "starstone_rp: Field Manual sheet 3.6 notes",
@@ -14570,43 +14570,43 @@
           "placeholders": [],
           "translations": {
             "cs_CZ": {
-              "text": "Vodiče a kolena se připojují jen svými konci, pasti jen zásuvkou.",
-              "based_on": "343237a745aba5d53e1414e48a386b7e13ceab0f46228e287ba918950b8d37c1",
+              "text": "Vodiče a kolena se připojují jen svými konci, pasti, třídiče a plošiny jen zásuvkou.",
+              "based_on": "15da025719c248c3bf392fc03fe7af4697d2ccf35d0f27371032ad3795586fb3",
               "status": "ai-draft"
             },
             "pl_PL": {
-              "text": "Przewody i kolana łączą się tylko końcami; pułapki tylko gniazdem.",
-              "based_on": "343237a745aba5d53e1414e48a386b7e13ceab0f46228e287ba918950b8d37c1",
+              "text": "Przewody i kolana łączą się tylko końcami; pułapki, sortowniki i platformy tylko gniazdem.",
+              "based_on": "15da025719c248c3bf392fc03fe7af4697d2ccf35d0f27371032ad3795586fb3",
               "status": "ai-draft"
             },
             "es_ES": {
-              "text": "Los conductos y los codos solo se conectan por sus extremos; las trampas, solo por el conector.",
-              "based_on": "343237a745aba5d53e1414e48a386b7e13ceab0f46228e287ba918950b8d37c1",
+              "text": "Los conductos y los codos solo se conectan por sus extremos; las trampas, los clasificadores y las plataformas, solo por el conector.",
+              "based_on": "15da025719c248c3bf392fc03fe7af4697d2ccf35d0f27371032ad3795586fb3",
               "status": "ai-draft"
             },
             "es_MX": {
-              "text": "Los conductos y los codos solo se conectan por sus extremos; las trampas, solo por el conector.",
-              "based_on": "343237a745aba5d53e1414e48a386b7e13ceab0f46228e287ba918950b8d37c1",
+              "text": "Los conductos y los codos solo se conectan por sus extremos; las trampas, los clasificadores y las plataformas, solo por el conector.",
+              "based_on": "15da025719c248c3bf392fc03fe7af4697d2ccf35d0f27371032ad3795586fb3",
               "status": "ai-draft"
             },
             "pt_PT": {
-              "text": "Condutas e cotovelos só ligam nas pontas; as armadilhas só no encaixe.",
-              "based_on": "343237a745aba5d53e1414e48a386b7e13ceab0f46228e287ba918950b8d37c1",
+              "text": "Condutas e cotovelos só ligam nas pontas; armadilhas, classificadores e plataformas só no encaixe.",
+              "based_on": "15da025719c248c3bf392fc03fe7af4697d2ccf35d0f27371032ad3795586fb3",
               "status": "ai-draft"
             },
             "pt_BR": {
-              "text": "Condutos e cotovelos só se conectam nas pontas; armadilhas só no soquete.",
-              "based_on": "343237a745aba5d53e1414e48a386b7e13ceab0f46228e287ba918950b8d37c1",
+              "text": "Condutos e cotovelos só se conectam nas pontas; armadilhas, classificadores e plataformas só no soquete.",
+              "based_on": "15da025719c248c3bf392fc03fe7af4697d2ccf35d0f27371032ad3795586fb3",
               "status": "ai-draft"
             },
             "de_DE": {
-              "text": "Leitungen und Bögen verbinden sich nur an ihren Enden, Fallen nur am Anschluss.",
-              "based_on": "343237a745aba5d53e1414e48a386b7e13ceab0f46228e287ba918950b8d37c1",
+              "text": "Leitungen und Bögen verbinden sich nur an ihren Enden; Fallen, Sortierer und Plattformen nur am Anschluss.",
+              "based_on": "15da025719c248c3bf392fc03fe7af4697d2ccf35d0f27371032ad3795586fb3",
               "status": "ai-draft"
             },
             "fr_FR": {
-              "text": "Conduits et coudes ne se connectent que par leurs extrémités ; les pièges, que par la prise.",
-              "based_on": "343237a745aba5d53e1414e48a386b7e13ceab0f46228e287ba918950b8d37c1",
+              "text": "Conduits et coudes ne se connectent que par leurs extrémités ; les pièges, trieurs et plateformes, que par la prise.",
+              "based_on": "15da025719c248c3bf392fc03fe7af4697d2ccf35d0f27371032ad3795586fb3",
               "status": "ai-draft"
             }
           }
@@ -19712,7 +19712,7 @@
           }
         },
         "tel_starstone.manual.landing_pad.p1": {
-          "source": "While powered, falling onto its field does no harm to players or mobs. Powered Launch Pads catch you too.",
+          "source": "While powered, falling onto it does no harm to players or mobs. Powered Launch Pads catch you too.",
           "context": {
             "meaning": "Note on manual sheet 4.12 (Landing Pad).",
             "location": "starstone_rp: Field Manual sheet 4.12 notes",
@@ -19728,43 +19728,43 @@
           "placeholders": [],
           "translations": {
             "cs_CZ": {
-              "text": "Je-li napájená, pád na její pole neublíží hráčům ani stvořením. Napájené odpalovací plošiny chrání také.",
-              "based_on": "0a17e673e26c739c5cda740ebccfc7e6dba7d79e354498124fe4710ba2202f49",
+              "text": "Je-li napájená, pád na ni neublíží hráčům ani stvořením. Napájené odpalovací plošiny chrání také.",
+              "based_on": "d0984627f37e6910eb90706b7ce02a892df5de798a3b3a17bdf91093df38ccd1",
               "status": "ai-draft"
             },
             "pl_PL": {
-              "text": "Gdy jest zasilana, upadek na jej pole nie rani graczy ani mobów. Zasilane platformy startowe też chronią.",
-              "based_on": "0a17e673e26c739c5cda740ebccfc7e6dba7d79e354498124fe4710ba2202f49",
+              "text": "Gdy jest zasilana, upadek na nią nie rani graczy ani mobów. Zasilane platformy startowe też chronią.",
+              "based_on": "d0984627f37e6910eb90706b7ce02a892df5de798a3b3a17bdf91093df38ccd1",
               "status": "ai-draft"
             },
             "es_ES": {
-              "text": "Con energía, caer sobre su campo no daña a jugadores ni criaturas. Las plataformas de lanzamiento con energía también protegen.",
-              "based_on": "0a17e673e26c739c5cda740ebccfc7e6dba7d79e354498124fe4710ba2202f49",
+              "text": "Con energía, caer sobre ella no daña a jugadores ni criaturas. Las plataformas de lanzamiento con energía también protegen.",
+              "based_on": "d0984627f37e6910eb90706b7ce02a892df5de798a3b3a17bdf91093df38ccd1",
               "status": "ai-draft"
             },
             "es_MX": {
-              "text": "Con energía, caer sobre su campo no daña a jugadores ni criaturas. Las plataformas de lanzamiento con energía también protegen.",
-              "based_on": "0a17e673e26c739c5cda740ebccfc7e6dba7d79e354498124fe4710ba2202f49",
+              "text": "Con energía, caer sobre ella no daña a jugadores ni criaturas. Las plataformas de lanzamiento con energía también protegen.",
+              "based_on": "d0984627f37e6910eb90706b7ce02a892df5de798a3b3a17bdf91093df38ccd1",
               "status": "ai-draft"
             },
             "pt_PT": {
-              "text": "Com energia, cair no seu campo não fere jogadores nem criaturas. As Plataformas de Lançamento com energia também protegem.",
-              "based_on": "0a17e673e26c739c5cda740ebccfc7e6dba7d79e354498124fe4710ba2202f49",
+              "text": "Com energia, cair nela não fere jogadores nem criaturas. As Plataformas de Lançamento com energia também protegem.",
+              "based_on": "d0984627f37e6910eb90706b7ce02a892df5de798a3b3a17bdf91093df38ccd1",
               "status": "ai-draft"
             },
             "pt_BR": {
-              "text": "Energizada, cair no campo dela não fere jogadores nem criaturas. Plataformas de Lançamento energizadas também protegem.",
-              "based_on": "0a17e673e26c739c5cda740ebccfc7e6dba7d79e354498124fe4710ba2202f49",
+              "text": "Energizada, cair nela não fere jogadores nem criaturas. Plataformas de Lançamento energizadas também protegem.",
+              "based_on": "d0984627f37e6910eb90706b7ce02a892df5de798a3b3a17bdf91093df38ccd1",
               "status": "ai-draft"
             },
             "de_DE": {
-              "text": "Mit Strom schadet ein Sturz auf ihr Feld weder Spielern noch Kreaturen. Startplattformen mit Strom fangen dich auch auf.",
-              "based_on": "0a17e673e26c739c5cda740ebccfc7e6dba7d79e354498124fe4710ba2202f49",
+              "text": "Mit Strom schadet ein Sturz auf sie weder Spielern noch Kreaturen. Startplattformen mit Strom fangen dich auch auf.",
+              "based_on": "d0984627f37e6910eb90706b7ce02a892df5de798a3b3a17bdf91093df38ccd1",
               "status": "ai-draft"
             },
             "fr_FR": {
-              "text": "Alimentée, une chute sur son champ ne blesse ni joueurs ni créatures. Les plateformes de lancement alimentées protègent aussi.",
-              "based_on": "0a17e673e26c739c5cda740ebccfc7e6dba7d79e354498124fe4710ba2202f49",
+              "text": "Alimentée, une chute dessus ne blesse ni joueurs ni créatures. Les plateformes de lancement alimentées protègent aussi.",
+              "based_on": "d0984627f37e6910eb90706b7ce02a892df5de798a3b3a17bdf91093df38ccd1",
               "status": "ai-draft"
             }
           }

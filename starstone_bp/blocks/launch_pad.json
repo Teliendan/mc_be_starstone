@@ -173,7 +173,10 @@
               "ambient_occlusion": 0
             }
           },
-          "minecraft:light_emission": 1
+          "minecraft:light_emission": 1,
+          "minecraft:destruction_particles": {
+            "texture": "tel_starstone:pad_no_dust"
+          }
         }
       },
       {
@@ -258,7 +261,10 @@
               "ambient_occlusion": 0
             }
           },
-          "minecraft:light_emission": 1
+          "minecraft:light_emission": 1,
+          "minecraft:destruction_particles": {
+            "texture": "tel_starstone:pad_no_dust"
+          }
         }
       },
       {
@@ -343,7 +349,10 @@
               "ambient_occlusion": 0
             }
           },
-          "minecraft:light_emission": 1
+          "minecraft:light_emission": 1,
+          "minecraft:destruction_particles": {
+            "texture": "tel_starstone:pad_no_dust"
+          }
         }
       },
       {
@@ -428,7 +437,10 @@
               "ambient_occlusion": 0
             }
           },
-          "minecraft:light_emission": 1
+          "minecraft:light_emission": 1,
+          "minecraft:destruction_particles": {
+            "texture": "tel_starstone:pad_no_dust"
+          }
         }
       }
     ]

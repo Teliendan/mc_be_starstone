@@ -44,6 +44,7 @@ mining drops nothing: switch to Survival for drop checks. Worldgen needs a new w
   default states in `put()` (and the shim's `cornerDefaults`) before a test can place it.
 - A sliced job's promise (for example `discoverNetwork`) settles only while `drain()` runs: a test that awaits it first
   deadlocks; start the job, `await drain()`, then read the promise (`settle()` in `hardlightPanel.test.mjs`).
+- A new block fails the `manual` suite until the Field Manual covers it: [MANUAL.md](MANUAL.md), "A new block".
 - A new custom component id needs its `registerCustomComponent` in the same step: the verifier fails `verify --quick` on a block
   that names a component nothing registers.
 - A random full-build equivalence test (build a world piece by piece, compare with one full build) finds links kept beside the

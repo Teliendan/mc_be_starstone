@@ -400,7 +400,7 @@ tel_starstone.manual.carries.p1=Where power goes in and out of each component:
 ## Context: Heading on manual sheet 2.6, number 1: power can enter and leave these components on every side that connects.
 tel_starstone.manual.carries.h2=In and out
 ## Context: Note on manual sheet 2.6 (What carries power); its heading is "In and out".
-tel_starstone.manual.carries.p2=Cables, Lamps, Hologram Pedestals, Neon Letters and Generators.
+tel_starstone.manual.carries.p2=Cables, redstone adapters, Lamps, Hologram Pedestals, Neon Letters and Generators.
 ## Context: Heading on manual sheet 2.6, number 2: power enters and leaves these components only at their two ends.
 tel_starstone.manual.carries.h3=Only at the ends
 ## Context: Note on manual sheet 2.6 (What carries power); its heading is "Only at the ends".
@@ -408,7 +408,7 @@ tel_starstone.manual.carries.p3=Conduits and Conduit Elbows.
 ## Context: Heading on manual sheet 2.6, number 3: power goes into these components but not out again.
 tel_starstone.manual.carries.h4=In only
 ## Context: Note on manual sheet 2.6 (What carries power); its heading is "In only".
-tel_starstone.manual.carries.p4=Force Fields and traps. Force Fields share only with each other.
+tel_starstone.manual.carries.p4=Traps, Sorters, Force Fields, Launch Pads and Landing Pads. Force Fields share only with each other, and so do pads.
 ## Context: Heading on manual sheet 2.6, number 4: power neither enters nor leaves this block.
 tel_starstone.manual.carries.h5=Neither
 ## Context: Note on manual sheet 2.6 (What carries power); its heading is "Neither".
@@ -504,7 +504,7 @@ tel_starstone.manual.dark.p2=Each part needs its block and must touch the next: 
 ## Context: Heading of a note on manual sheet 3.6, next to callout number 3; the body follows on the next line: "Conduits, elbows and trap sockets connect only at their ends."
 tel_starstone.manual.dark.h3=Ends
 ## Context: Note on manual sheet 3.6 (If it stays dark); its heading is "Ends".
-tel_starstone.manual.dark.p3=Conduits and Elbows connect only at their ends; traps only at the socket.
+tel_starstone.manual.dark.p3=Conduits and Elbows connect only at their ends; traps, Sorters and pads only at the socket.
 ## Context: Heading of a note on manual sheet 3.6; the body follows on the next line: "Stand near the wiring and run /scriptevent tel_starstone:rebuild_nearby."
 tel_starstone.manual.dark.h4=Built by commands
 ## Context: Note on manual sheet 3.6 (If it stays dark); its heading is "Built by commands".
@@ -680,7 +680,7 @@ tel_starstone.manual.launch_pad.p4=Use the pad to change the height.
 ## Context: Title of manual sheet 4.12 (landing_pad).
 tel_starstone.manual.landing_pad.title=Landing Pad
 ## Context: Note on manual sheet 4.12 (Landing Pad).
-tel_starstone.manual.landing_pad.p1=While powered, falling onto its field does no harm to players or mobs. Powered Launch Pads catch you too.
+tel_starstone.manual.landing_pad.p1=While powered, falling onto it does no harm to players or mobs. Powered Launch Pads catch you too.
 ## Context: Heading of a note on manual sheet 4.12; the notes under it: "Landing Pads and Launch Pads that touch side by side share power. Connect one of them."
 tel_starstone.manual.landing_pad.h2=Shared power
 ## Context: Note on manual sheet 4.12 (Landing Pad); its heading is "Shared power".

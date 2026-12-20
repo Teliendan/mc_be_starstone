@@ -6,10 +6,15 @@ no words in a picture (numbers and symbols only; the notes beside it are transla
 carries cable, the Inner Corner drawn in the inside edge (its real model: a centre on each of its two faces, the bend
 in the edge), no arm where nothing connects. Every picture is 1:1 (one pixel per UI unit), PIC_W x PIC_H.
 """
+import json
 import math
 from pathlib import Path
 
 from PIL import Image, ImageDraw
+
+from make_launch_pads import SPARK_HEIGHT, SPARK_POSTS
+
+DEVICES = json.loads(Path(__file__).with_name("manual_devices.json").read_text(encoding="utf-8"))
 
 PIC_W, PIC_H = 114, 140
 
@@ -424,7 +429,9 @@ def icons(kit):
         # blocks appear as one flat face, 1:1 (small 3D renders read as noise at this size)
         "generator": o("blocks/generator"), "conduit": o("blocks/conduit_side"), "elbow": o("blocks/conduit_end"),
         "block": o("blocks/starstone_block"), "spike": o("blocks/spike_trap_face_side"),
-        "flame": o("blocks/flame_jet_face"), "lamp_on": o("blocks/lamp_on"), "lamp_off": o("blocks/lamp_off"),
+        "flame": o("blocks/flame_jet_face"), "sorter": o("blocks/sorter_side_down_on"),
+        "launch_pad": o("blocks/launch_pad_top_0_on"), "landing_pad": o("blocks/landing_pad_top_on"),
+        "lamp_on": o("blocks/lamp_on"), "lamp_off": o("blocks/lamp_off"),
     }
 
 
@@ -665,17 +672,17 @@ def pic_carries(kit, v):
     img = Image.new("RGBA", (PIC_W, PIC_H), CLEAR)
     d = ImageDraw.Draw(img)
     ic = icons(kit)
-    rows = [("1", ["cable", "lamp", "pedestal", "neon", "generator"], "both"),
-            ("2", ["conduit", "elbow"], "ends"),
-            ("3", ["field", "spike", "flame"], "in"),
-            ("4", ["block"], "none")]
-    y = 8
-    for label, keys, kind in rows:
-        callout(kit, img, d, 9, y + 4, label)
+    y = 3
+    for n, kind in enumerate(DEVICES["rows"], 1):
+        keys = [e["icon"] for e in DEVICES["devices"].values() if e["row"] == kind and "icon" in e]
+        lines = -(-len(keys) // 5)                                              # 5 slots fit the width
+        wide = -(-len(keys) // lines)
+        callout(kit, img, d, 9, y + 4, str(n))
         for i, k in enumerate(keys):
-            slot(kit, img, d, 20 + i * 18, y, ic[k])
+            slot(kit, img, d, 20 + i % wide * 18, y + i // wide * 18, ic[k])
         flow_symbol(d, 9, y + 18, kind)
-        y += 34
+        y += lines * 18 + 7
+    assert y - 7 <= PIC_H, "sheet 'carries': too many devices for the picture"
     return img
 
 
@@ -1224,13 +1231,16 @@ def pic_launch_pad(kit, v):
 
 
 def pic_landing_pad(kit, v):
-    """Side view: a fall onto the field, the socket in the bottom, no contact at the side. From above: pads in a pool."""
+    """Side view: a fall onto the rising sparks, the socket in the bottom, no contact at the side. From above: pads in a pool."""
     img = Image.new("RGBA", (PIC_W, PIC_H), CLEAR)
     d = ImageDraw.Draw(img)
     x, y, b = 41, 36, 32
     figure(d, x + 16, y - 10)
     arrow(d, x + 30, y - 26, x + 30, y - 10, col=WHITE)
-    d.rectangle((x, y - 7, x + b - 1, y - 6), fill=CYAN)                              # the field, 3 px above the top
+    strip = Image.open(kit.own("blocks/landing_pad_sparks")).convert("RGBA")
+    for n, (post, _) in enumerate(SPARK_POSTS):                                       # the sparks of its first frame
+        img.alpha_composite(strip.crop((n, 16 - SPARK_HEIGHT, n + 1, 16)).resize((2, 2 * SPARK_HEIGHT), Image.NEAREST),
+                            (x + 2 * post, y - 2 * SPARK_HEIGHT))
     img.alpha_composite(kit.icon(kit.own("blocks/landing_pad_side_on"), b), (x, y))
     d.rectangle((x + 11, y + b, x + 20, y + b + 2), fill=CYAN)                        # the socket and its cable
     d.rectangle((x + 15, y + b + 3, x + 16, y + b + 9), fill=CABLE)

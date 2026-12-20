@@ -136,14 +136,17 @@
               "face_dimming": false,
               "ambient_occlusion": 0
             },
-            "field": {
-              "texture": "tel_starstone:landing_pad_field",
+            "sparks": {
+              "texture": "tel_starstone:landing_pad_sparks",
               "render_method": "alpha_test_to_opaque",
               "face_dimming": false,
               "ambient_occlusion": 0
             }
           },
-          "minecraft:light_emission": 6
+          "minecraft:light_emission": 6,
+          "minecraft:destruction_particles": {
+            "texture": "tel_starstone:pad_no_dust"
+          }
         }
       }
     ]

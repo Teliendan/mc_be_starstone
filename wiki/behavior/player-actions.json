@@ -1278,7 +1278,7 @@
   "evidence": [
    {
     "path": "starstone_bp/blocks/launch_pad.json",
-    "sha256": "42869c81af447eb454965c2563c55af84d824b1c78da2e78cbf098828013030c"
+    "sha256": "6fcea9089a430efb2cdc9ff4b61c07f2ea9ea6ced89cd59660f5b0a08fb1d6b0"
    },
    {
     "path": "starstone_bp/scripts/launchPad.js",
@@ -1293,7 +1293,7 @@
   "evidence": [
    {
     "path": "starstone_bp/blocks/launch_pad.json",
-    "sha256": "42869c81af447eb454965c2563c55af84d824b1c78da2e78cbf098828013030c"
+    "sha256": "6fcea9089a430efb2cdc9ff4b61c07f2ea9ea6ced89cd59660f5b0a08fb1d6b0"
    },
    {
     "path": "starstone_bp/scripts/launchPad.js",
@@ -1319,7 +1319,7 @@
   "evidence": [
    {
     "path": "starstone_bp/blocks/launch_pad.json",
-    "sha256": "42869c81af447eb454965c2563c55af84d824b1c78da2e78cbf098828013030c"
+    "sha256": "6fcea9089a430efb2cdc9ff4b61c07f2ea9ea6ced89cd59660f5b0a08fb1d6b0"
    },
    {
     "path": "starstone_bp/scripts/constants.js",
@@ -1353,7 +1353,7 @@
   "evidence": [
    {
     "path": "starstone_bp/blocks/launch_pad.json",
-    "sha256": "42869c81af447eb454965c2563c55af84d824b1c78da2e78cbf098828013030c"
+    "sha256": "6fcea9089a430efb2cdc9ff4b61c07f2ea9ea6ced89cd59660f5b0a08fb1d6b0"
    }
   ],
   "featureId": "tel_starstone:launch_pad",
@@ -1364,7 +1364,7 @@
   "evidence": [
    {
     "path": "starstone_bp/blocks/landing_pad.json",
-    "sha256": "3f48d97b73be2bd79839a5278c37b971f446b33a7beaab71ef157f3096a8f9e9"
+    "sha256": "39e18ca628a01a6f4eeb23b58d6746b7da199ae16ebbaecc19ff3f1c2e034055"
    },
    {
     "path": "starstone_bp/scripts/launchPad.js",
@@ -1373,13 +1373,13 @@
   ],
   "featureId": "tel_starstone:landing_pad",
   "id": "tel_starstone:landing_pad/use",
-  "text": "While its network has power it projects a thin glowing field, and players and mobs that fall onto it from any height take no damage. Touching any part of the pad is enough. Without power the field is off and a fall hurts as usual. A powered Launch Pad catches you the same way."
+  "text": "While its network has power sparks rise from it, and players and mobs that fall onto it from any height take no damage. Touching any part of the pad is enough. Without power there are no sparks and a fall hurts as usual. A powered Launch Pad catches you the same way."
  },
  {
   "evidence": [
    {
     "path": "starstone_bp/blocks/landing_pad.json",
-    "sha256": "3f48d97b73be2bd79839a5278c37b971f446b33a7beaab71ef157f3096a8f9e9"
+    "sha256": "39e18ca628a01a6f4eeb23b58d6746b7da199ae16ebbaecc19ff3f1c2e034055"
    },
    {
     "path": "starstone_bp/scripts/constants.js",
@@ -1402,7 +1402,7 @@
   "evidence": [
    {
     "path": "starstone_bp/blocks/landing_pad.json",
-    "sha256": "3f48d97b73be2bd79839a5278c37b971f446b33a7beaab71ef157f3096a8f9e9"
+    "sha256": "39e18ca628a01a6f4eeb23b58d6746b7da199ae16ebbaecc19ff3f1c2e034055"
    },
    {
     "path": "starstone_bp/scripts/constants.js",
@@ -1421,7 +1421,7 @@
   "evidence": [
    {
     "path": "starstone_bp/blocks/landing_pad.json",
-    "sha256": "3f48d97b73be2bd79839a5278c37b971f446b33a7beaab71ef157f3096a8f9e9"
+    "sha256": "39e18ca628a01a6f4eeb23b58d6746b7da199ae16ebbaecc19ff3f1c2e034055"
    },
    {
     "path": "starstone_rp/local_lighting/local_lighting.json",
@@ -1436,7 +1436,7 @@
   "evidence": [
    {
     "path": "starstone_bp/blocks/landing_pad.json",
-    "sha256": "3f48d97b73be2bd79839a5278c37b971f446b33a7beaab71ef157f3096a8f9e9"
+    "sha256": "39e18ca628a01a6f4eeb23b58d6746b7da199ae16ebbaecc19ff3f1c2e034055"
    }
   ],
   "featureId": "tel_starstone:landing_pad",

@@ -15,10 +15,9 @@ Release blockers: none known. Open work: the in-game manual ([IDEAS.md](IDEAS.md
 | Sorter: contents | A full shulker box and a bundle pass with their contents, both from a chest and as drops in a stream (different API calls); worn, enchanted and named tools unchanged; nothing lost or doubled | Offline mock only |
 | Sorter: vanilla neighbours | A hopper under or into the Sorter neither takes nor adds samples; a hopper line beside it is not locked | Documented before 26.70 |
 | Sorter cost | 30 powered Sorters over a hopper line, PC and tablet | Unmeasured |
-| Launch Pad: heights | 8, 32, 64 and 128 in one push on PC and tablet, also for a second player; the elytra opens on the way up; no second launch. Lever: `SPEEDS` in `launchPad.js` | New, offline only ([LAUNCH-PAD.md](LAUNCH-PAD.md)); a velocity cap or rubber-banding shows only in game |
-| Launch Pad: power-on and mobs | A lever launches a player and mobs (cow, horse with rider) once; a world reload or returning chunk does not fire it | Engine calls mocked |
-| Landing | From 128 blocks on both pads, on the edge, on a carpet, on a horse, in multiplayer: no damage, ring and sound | Position at the moment of `entityHurt` only the game shows |
-| Landing Pad: field | Look near, far, at night, in Vibrant Visuals; contacts meet between pads; 8 x 8 powered pads on the tablet | New model, cost unmeasured |
+| Launch Pad: other devices | 128 blocks on a tablet and for a second player; a world reload or returning chunk does not fire a powered pad | One player on PC confirmed all heights, a lever and mobs; rubber-banding would show only there |
+| Landing: edge cases | On the edge, on a carpet, on a horse, in multiplayer: no damage, ring and sound | Plain landings confirmed |
+| Landing Pad: sparks | Near, far, at night, in Vibrant Visuals; no crumbs when landing on either powered pad; 8 x 8 powered pads on the tablet | New model and flipbook, cost unmeasured; `destruction_particles` for landing is from the wiki, untested |
 | Hologram grid on the tablet | Many powered Hologram Pedestals | Client cost of the display entity unmeasured |
 | Fixes never re-run | Cable at the loaded-area edge keeps its arm; no stale source state after a toggle; a returning chunk shows the latest state within about 1 s | Fixed after a failed test, not repeated |
 | Not run | A redstone clock into a Redstone Input; an old (0.5.0 / 0.6.0) world loads; letters give a clean Content Log with the pack on and off | |

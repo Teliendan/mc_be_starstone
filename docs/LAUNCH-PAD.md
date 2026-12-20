@@ -2,7 +2,7 @@
 
 `tel_starstone:launch_pad` throws players and mobs up (elytra start, jump pad, mob launcher); `tel_starstone:landing_pad` takes
 away fall damage. Script `scripts/launchPad.js`, generator `tools/make_launch_pads.py`, textures `launch_pad_*`, `landing_pad_*` in
-`tools/make_block_art.py`, suite `launch-pad`. Tested offline only; open checks in [TODO.md](TODO.md).
+`tools/make_block_art.py`, suite `launch-pad`. Heights, jump and power-on launches, mobs and landings work [in game]; open checks in [TODO.md](TODO.md).
 
 ## Rules (owner decisions)
 
@@ -11,13 +11,16 @@ away fall damage. Script `scripts/launchPad.js`, generator `tools/make_launch_pa
 - **Who**: every player and mob whose box touches the pad. Not dropped items, armor stands, flying or spectating players; a rider goes
   with the mount. Across two pads one push: the pad nearer the player's centre decides.
 - **Heights** 8 / 32 / 64 / 128 blocks (next floor, tower, long flight, above the clouds); using the pad cycles them. 1-4 white corner
-  lights, filling clockwise. New pads: 8. If 128 does not work in one push in game: options to the owner, never lowered quietly.
+  lights, filling clockwise. New pads: 8. All four work in one push [in game].
 - **Landing**: a powered pad of **either** kind cancels fall damage for players and mobs, with a ring and a soft sound. Any overlap
   counts; a carpet or slab on top does not matter, a full block does.
 - **Power**: one socket, in the bottom (the traps' back rule, [TRAPS.md](TRAPS.md)). Touching pads of both kinds are **one pool**
   through their sides; two networks feeding one pool join. Cables, conduits and generators at a side never connect.
 - **Look**: the pool contacts on the edges light up when on and sit **off the centre**, where a cable would arrive, so nobody expects
-  one to connect. Landing Pad: field sheet 3 px above the top, no reach to the sides, static.
+  one to connect. Landing Pad: a plain plate, so the Launch Pad's white corner lights stand out in a mixed floor; sparks rise out of it
+  while powered, no reach to the sides. A flat sheet above the top was rejected (read as a Force Field, did not move).
+- **No crumbs on landing**: powered pads of both kinds use an empty texture for `destruction_particles`, so only the ring shows. The same
+  component covers walking on and mining a powered pad.
 - **Recipes** `III` / `BRB` / `BSB`: Breeze Rod makes 2 Launch Pads, Phantom Membrane makes 4 Landing Pads ([SURVIVAL.md](SURVIVAL.md)).
 
 ## How it works
@@ -34,6 +37,8 @@ away fall damage. Script `scripts/launchPad.js`, generator `tools/make_launch_pa
 ## Blocks
 
 - Components as the Generator's, immovable. Light when on: Launch Pad 1, Landing Pad 6 in Starstone blue.
-- Powered Landing Pad: own geometry (body + sheet), all materials `alpha_test_to_opaque`, because a block takes one render method and
-  plain `alpha_test` disappears far away. The sheet's holes keep a dark blue colour for that distance. Touching pads cull their sides by
+- Powered Landing Pad: own geometry (body + 12 posts of 1 x 12 x 1 px), all materials `alpha_test_to_opaque`, because a block takes one render method and
+  plain `alpha_test` disappears far away. That is also why the sparks sit on thin posts: wide
+  planes would turn into dark walls in the distance. The posts share one 16-frame flipbook (`landing_pad_sparks`, one column per post,
+  2 ticks a frame), so all pads move in step and no script runs. Touching pads cull their sides by
   `same_culling_layer`.

@@ -210,4 +210,33 @@ for (const item of items.slice(1)) assert.equal(timing[timing.indexOf(item) - 1]
 const gapsOf = (id) => manual.notesText(SHEETS.find((s) => s.id === id)).rawtext.filter((r) => /^\n+$/.test(r.text ?? '')).map((r) => r.text);
 assert.ok(gapsOf('cables').every((g) => g === '\n'), 'cables: headed paragraphs, single breaks');
 assert.ok(gapsOf('generator_redstone').includes('\n\n'), 'generator_redstone: blank line before its plain last paragraph');
-console.log('manual: layout variants, home mark, selection, gift');
+
+// 7. Every block of the packs is covered: tools/manual_devices.json gives its row on 'What carries power', its words and its sheet.
+const { KIND_BY_ID } = await import('../starstone_bp/scripts/constants.js');
+const table = JSON.parse(fs.readFileSync('tools/manual_devices.json', 'utf8'));
+const records = (name) => JSON.parse(fs.readFileSync(`wiki/${name}.json`, 'utf8'));
+const blockIds = ['starstone_bp/blocks', 'starstone_letters_bp/blocks'].flatMap((dir) => fs.readdirSync(dir, { recursive: true })
+  .filter((f) => f.endsWith('.json')).map((f) => JSON.parse(fs.readFileSync(`${dir}/${f}`, 'utf8'))['minecraft:block'].description.identifier));
+const sheetText = (id, row) => english(`tel_starstone.manual.${id}.${row}`) ?? assert.fail(`no text ${id}.${row}`);
+const checkEnds = JSON.stringify(records('behavior/player-actions')).match(/Some parts connect only at certain faces\.[^"]*/)[0];
+const wikiNames = JSON.stringify(records('features'));
+const entryOf = (id) => table.devices[id] ?? table.devices[Object.keys(table.devices).find((k) => k.endsWith('*') && id.startsWith(k.slice(0, -1)))];
+const HINT = 'see docs/MANUAL.md, "A new block"';
+for (const id of new Set([...blockIds, ...Object.keys(KIND_BY_ID)])) {
+  const entry = entryOf(id);
+  assert.ok(entry, `${id} is missing in tools/manual_devices.json: ${HINT}`);
+  assert.ok(SHEETS.some((s) => s.id === entry.sheet), `${id}: no sheet '${entry.sheet}' explains it: ${HINT}`);
+  const kind = KIND_BY_ID[id];
+  if (kind) assert.equal(entry.row, table.row_of_kind[kind], `${id}: the row of network kind '${kind}': ${HINT}`);
+  else assert.ok(entry.row === null || entry.row === 'none', `${id} carries no power`);
+  if (entry.row === null) continue;
+  const said = entry.with ? table.devices[entry.with] : entry;
+  assert.ok(said.word && said.icon, `${id}: word and icon for 'What carries power': ${HINT}`);
+  assert.ok(sheetText('carries', table.rows[entry.row]).includes(said.word), `'What carries power' does not name ${id} as '${said.word}': ${HINT}`);
+  const name = table.devices[id] ? english(`tile.${id}.name`) : entry.word;   // a family (Neon Letters) is one wiki feature
+  if (!entry.with) assert.ok(wikiNames.includes(`"${name}"`), `${id}: no wiki feature '${name}'`);
+  if (!table.fixed_contacts.includes(kind)) continue;
+  assert.ok(entry.dark && sheetText('dark', 'p3').includes(entry.dark), `'If it stays dark' does not name ${id}: ${HINT}`);
+  assert.ok(checkEnds.includes(name), `wiki network/check-ends does not name '${name}': ${HINT}`);
+}
+console.log('manual: layout variants, home mark, selection, gift, every block covered');

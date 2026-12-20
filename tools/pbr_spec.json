@@ -3097,10 +3097,16 @@
       "like_select": "mers:E>0"
      },
      "glow": 0.6
+    },
+    {
+     "select": "rest",
+     "like": "blocks/redstone_lamp_off",
+     "like_select": "mers:M==0",
+     "glow": 0.6
     }
    ]
   },
-  "tel/starstone/blocks/landing_pad_field": {
+  "tel/starstone/blocks/landing_pad_sparks": {
    "light": 6,
    "regions": [
     {

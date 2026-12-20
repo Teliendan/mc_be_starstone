@@ -359,8 +359,11 @@
         "tel_starstone:landing_pad_top_on": {
             "textures": "textures/tel/starstone/blocks/landing_pad_top_on"
         },
-        "tel_starstone:landing_pad_field": {
-            "textures": "textures/tel/starstone/blocks/landing_pad_field"
+        "tel_starstone:landing_pad_sparks": {
+            "textures": "textures/tel/starstone/blocks/landing_pad_sparks"
+        },
+        "tel_starstone:pad_no_dust": {
+            "textures": "textures/tel/starstone/blocks/pad_no_dust"
         },
         "tel_starstone:neon_starstone_off": {
             "textures": "textures/tel/starstone/blocks/neon/neon_starstone_off"
