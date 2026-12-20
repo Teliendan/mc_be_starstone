@@ -32,8 +32,8 @@ no safe in-game network size is claimed, and the real-tick measurement is an ope
   3 of its own slots only while one holds extras. One
   `getEntities` around a cell when no container block is above, one more when none is at the spout (boats, minecarts). Nothing while unpowered or with an empty filter beyond two block reads a beat.
   Many Sorters on a tablet: unmeasured.
-- **Launch Pad, Landing Pad**: no work between a jump, a power switch and a fall; each reads the 1-4 blocks under one box. The sparks
-  are 48 small faces per powered Landing Pad with one shared flipbook. A large lit floor on a tablet: unmeasured.
+- **Launch Pad, Landing Pad**: no work between a jump, a power switch and a fall; each reads the 1-4 blocks under one box. The ring
+  is 8 flat faces per powered Landing Pad with one shared flipbook. A large lit floor on a tablet: unmeasured.
 - **Support**: native `minecraft:neighbor_change`, no support records or timers; an event beside a cable that is not at its
   support costs no block read (test: 1,000 cables). Details: [SUPPORT-MOTION.md](SUPPORT-MOTION.md).
 - A placement walks only new nodes and merges cached networks; the logical graph updates incrementally; a toggle writes a

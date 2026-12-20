@@ -143,7 +143,7 @@ const tick = () => { mc.system.currentTick = ++now; };
 // --- People and mobs -----------------------------------------------------------------------------------------------------------
 let nextId = 0;
 function being(dim, typeId, x, y, z, { width = 0.6, height = 1.8, components = ['minecraft:health'], ...more } = {}) {
-    const entity = { id: String(nextId++), typeId, dimension: dim, location: { x, y, z }, pushes: [], isFlying: false, isGliding: false,
+    const entity = { id: String(nextId++), isValid: true, typeId, dimension: dim, location: { x, y, z }, pushes: [], isFlying: false, isGliding: false,
         getAABB: () => ({ center: { x: entity.location.x, y: entity.location.y + height / 2, z: entity.location.z }, extent: { x: width / 2, y: height / 2, z: width / 2 } }),
         getComponent: id => (components.includes(id) ? {} : undefined), getGameMode: () => 'Survival',
         applyKnockback(v, up) { entity.pushes.push(['knockback', v.x, up, v.z]); },
@@ -260,6 +260,22 @@ for (let setting = 0; setting < 4; setting++) {
     P.onFall(event); await drain();
     assert.ok(event.cancel, 'the rider is as safe as the mount');
 }
+// The block's own fall event shows the ring too (Creative: no damage). One landing, one ring; only for players and mobs, only with power.
+{
+    tick(); const w = world();
+    const pad = w.put(LANDING, 0, 0, 0, { [POWERED]: true }), off = w.put(LANDING, 3, 0, 0), launcher = w.put(LAUNCH, 5, 0, 0, { [POWERED]: true });
+    const me = w.add(player, 0.5, 1, 0.5), item = w.add('minecraft:item', 0.5, 1, 0.5, { components: [] });
+    P.onFallOn({ block: pad, entity: item }); P.onFallOn({ block: off, entity: me }); P.onFallOn({ block: pad, entity: undefined });
+    assert.deepEqual(w.dim.particles, []);
+    P.onFallOn({ block: pad, entity: me }); tick();
+    P.onFall({ hurtEntity: me, cancel: false }); await drain();
+    assert.deepEqual(w.dim.particles, ['tel_starstone:landing_ring']);
+    for (let i = 0; i < 6; i++) tick();
+    P.onFallOn({ block: launcher, entity: me });
+    assert.equal(w.dim.particles.length, 2, 'the next landing, on a Launch Pad');
+    for (const id of ['launch_pad', 'landing_pad'])
+        assert.equal(json(`starstone_bp/blocks/${id}.json`)['minecraft:block'].components['minecraft:entity_fall_on'].min_fall_distance, 2, 'a jump in place shows nothing');
+}
 // Only jumps and falls wake the script.
 assert.deepEqual(globalThis.__mcWorldSubscribers.playerButtonInput[0].options, { buttons: ['Jump'], state: 'Pressed' });
 assert.deepEqual(globalThis.__mcWorldBeforeSubscribers.entityHurt[0].options, { allowedDamageCauses: ['fall'] });
@@ -298,15 +314,13 @@ for (const [id, middle, count] of [[LAUNCH, 'minecraft:breeze_rod', 2], [LANDING
     assert.equal(on['minecraft:destruction_particles'].texture, 'tel_starstone:pad_no_dust');
     assert.deepEqual([...new Set(Object.values(on['minecraft:material_instances']).map(m => m.render_method))], ['alpha_test_to_opaque'], 'one render method');
     const geo = json('starstone_rp/models/blocks/landing_pad.geo.json')['minecraft:geometry'][0];
-    const [[body], sparks] = geo.bones.map(b => b.cubes);
+    const [[body], sheets] = geo.bones.map(b => b.cubes);
     assert.deepEqual([body.origin, body.size], [[-8, 0, -8], [16, 16, 16]]);
-    for (const { origin: [x, y, z], size } of sparks) {
-        assert.deepEqual([y, size], [16, [1, 12, 1]], 'a thin post on the top');
-        assert.ok(x > -8 && x < 7 && z > -8 && z < 7, 'off the edges: no post touches a neighbour');
-    }
+    assert.ok(sheets.every(({ origin: [x, y], size: [w, h] }, i) => y > 16 && y <= 19 && h === 0 && x === -w / 2 && w <= 16 &&
+        (!i || (y > sheets[i - 1].origin[1] && w > sheets[i - 1].size[0]))), 'centred sheets, higher and wider, at most 3 px up');
     const [flip] = json('starstone_rp/textures/flipbook_textures.json');
-    assert.equal(flip.atlas_tile, on['minecraft:material_instances'].sparks.texture, 'the sparks move');
-    for (const cube of [body, ...sparks]) for (const { material_instance: name } of Object.values(cube.uv))
+    assert.equal(flip.atlas_tile, on['minecraft:material_instances'].ring.texture, 'the ring moves');
+    for (const cube of [body, ...sheets]) for (const { material_instance: name } of Object.values(cube.uv))
         assert.ok(on['minecraft:material_instances'][name], name);
     const { rules } = json('starstone_rp/block_culling/landing_pad.json')['minecraft:block_culling_rules'];
     assert.deepEqual(rules.map(r => [r.condition, r.geometry_part.bone, r.direction === r.geometry_part.face]), Array(4).fill(['same_culling_layer', 'body', true]));

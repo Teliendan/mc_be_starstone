@@ -1339,11 +1339,11 @@
   "evidence": [
    {
     "path": "starstone_bp/blocks/launch_pad.json",
-    "sha256": "6fcea9089a430efb2cdc9ff4b61c07f2ea9ea6ced89cd59660f5b0a08fb1d6b0"
+    "sha256": "b5d02b431898bd60982797d65008c3589227f603a0a20ed4d4b2c80b15a5a28f"
    },
    {
     "path": "starstone_bp/scripts/launchPad.js",
-    "sha256": "92fb57ce68ed7d3be8309a9c61aefa2c6a6864021166489e6180b8f4f7ebee90"
+    "sha256": "f0c946a405c40ce64f705fc77e37e725a50a790dc0ab07c00c8d42c73a89644e"
    }
   ],
   "featureId": "tel_starstone:launch_pad",
@@ -1354,11 +1354,11 @@
   "evidence": [
    {
     "path": "starstone_bp/blocks/launch_pad.json",
-    "sha256": "6fcea9089a430efb2cdc9ff4b61c07f2ea9ea6ced89cd59660f5b0a08fb1d6b0"
+    "sha256": "b5d02b431898bd60982797d65008c3589227f603a0a20ed4d4b2c80b15a5a28f"
    },
    {
     "path": "starstone_bp/scripts/launchPad.js",
-    "sha256": "92fb57ce68ed7d3be8309a9c61aefa2c6a6864021166489e6180b8f4f7ebee90"
+    "sha256": "f0c946a405c40ce64f705fc77e37e725a50a790dc0ab07c00c8d42c73a89644e"
    }
   ],
   "featureId": "tel_starstone:launch_pad",
@@ -1369,7 +1369,7 @@
   "evidence": [
    {
     "path": "starstone_bp/scripts/launchPad.js",
-    "sha256": "92fb57ce68ed7d3be8309a9c61aefa2c6a6864021166489e6180b8f4f7ebee90"
+    "sha256": "f0c946a405c40ce64f705fc77e37e725a50a790dc0ab07c00c8d42c73a89644e"
    }
   ],
   "featureId": "tel_starstone:launch_pad",
@@ -1380,7 +1380,7 @@
   "evidence": [
    {
     "path": "starstone_bp/blocks/launch_pad.json",
-    "sha256": "6fcea9089a430efb2cdc9ff4b61c07f2ea9ea6ced89cd59660f5b0a08fb1d6b0"
+    "sha256": "b5d02b431898bd60982797d65008c3589227f603a0a20ed4d4b2c80b15a5a28f"
    },
    {
     "path": "starstone_bp/scripts/constants.js",
@@ -1414,7 +1414,7 @@
   "evidence": [
    {
     "path": "starstone_bp/blocks/launch_pad.json",
-    "sha256": "6fcea9089a430efb2cdc9ff4b61c07f2ea9ea6ced89cd59660f5b0a08fb1d6b0"
+    "sha256": "b5d02b431898bd60982797d65008c3589227f603a0a20ed4d4b2c80b15a5a28f"
    }
   ],
   "featureId": "tel_starstone:launch_pad",
@@ -1425,22 +1425,22 @@
   "evidence": [
    {
     "path": "starstone_bp/blocks/landing_pad.json",
-    "sha256": "39e18ca628a01a6f4eeb23b58d6746b7da199ae16ebbaecc19ff3f1c2e034055"
+    "sha256": "90d32361eea77b3992887a0424b38c7ef6f25ec119eaa6a1b4b6f4cc9f43c454"
    },
    {
     "path": "starstone_bp/scripts/launchPad.js",
-    "sha256": "92fb57ce68ed7d3be8309a9c61aefa2c6a6864021166489e6180b8f4f7ebee90"
+    "sha256": "f0c946a405c40ce64f705fc77e37e725a50a790dc0ab07c00c8d42c73a89644e"
    }
   ],
   "featureId": "tel_starstone:landing_pad",
   "id": "tel_starstone:landing_pad/use",
-  "text": "While its network has power sparks rise from it, and players and mobs that fall onto it from any height take no damage. Touching any part of the pad is enough. Without power there are no sparks and a fall hurts as usual. A powered Launch Pad catches you the same way."
+  "text": "While its network has power a ring of light rises from it again and again, and players and mobs that fall onto it from any height take no damage. Touching any part of the pad is enough. Without power there is no ring and a fall hurts as usual. A powered Launch Pad catches you the same way."
  },
  {
   "evidence": [
    {
     "path": "starstone_bp/blocks/landing_pad.json",
-    "sha256": "39e18ca628a01a6f4eeb23b58d6746b7da199ae16ebbaecc19ff3f1c2e034055"
+    "sha256": "90d32361eea77b3992887a0424b38c7ef6f25ec119eaa6a1b4b6f4cc9f43c454"
    },
    {
     "path": "starstone_bp/scripts/constants.js",
@@ -1452,7 +1452,7 @@
    },
    {
     "path": "starstone_bp/scripts/launchPad.js",
-    "sha256": "92fb57ce68ed7d3be8309a9c61aefa2c6a6864021166489e6180b8f4f7ebee90"
+    "sha256": "f0c946a405c40ce64f705fc77e37e725a50a790dc0ab07c00c8d42c73a89644e"
    }
   ],
   "featureId": "tel_starstone:landing_pad",
@@ -1463,7 +1463,7 @@
   "evidence": [
    {
     "path": "starstone_bp/blocks/landing_pad.json",
-    "sha256": "39e18ca628a01a6f4eeb23b58d6746b7da199ae16ebbaecc19ff3f1c2e034055"
+    "sha256": "90d32361eea77b3992887a0424b38c7ef6f25ec119eaa6a1b4b6f4cc9f43c454"
    },
    {
     "path": "starstone_bp/scripts/constants.js",
@@ -1482,7 +1482,7 @@
   "evidence": [
    {
     "path": "starstone_bp/blocks/landing_pad.json",
-    "sha256": "39e18ca628a01a6f4eeb23b58d6746b7da199ae16ebbaecc19ff3f1c2e034055"
+    "sha256": "90d32361eea77b3992887a0424b38c7ef6f25ec119eaa6a1b4b6f4cc9f43c454"
    },
    {
     "path": "starstone_rp/local_lighting/local_lighting.json",
@@ -1497,7 +1497,7 @@
   "evidence": [
    {
     "path": "starstone_bp/blocks/landing_pad.json",
-    "sha256": "39e18ca628a01a6f4eeb23b58d6746b7da199ae16ebbaecc19ff3f1c2e034055"
+    "sha256": "90d32361eea77b3992887a0424b38c7ef6f25ec119eaa6a1b4b6f4cc9f43c454"
    }
   ],
   "featureId": "tel_starstone:landing_pad",

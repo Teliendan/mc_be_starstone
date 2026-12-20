@@ -82,6 +82,9 @@
       },
       "minecraft:light_dampening": 15,
       "minecraft:light_emission": 0,
+      "minecraft:entity_fall_on": {
+        "min_fall_distance": 2
+      },
       "tel_starstone:landing_pad": {}
     },
     "permutations": [
@@ -136,8 +139,8 @@
               "face_dimming": false,
               "ambient_occlusion": 0
             },
-            "sparks": {
-              "texture": "tel_starstone:landing_pad_sparks",
+            "ring": {
+              "texture": "tel_starstone:landing_pad_ring",
               "render_method": "alpha_test_to_opaque",
               "face_dimming": false,
               "ambient_occlusion": 0

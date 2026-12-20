@@ -88,6 +88,9 @@
       },
       "minecraft:light_dampening": 15,
       "minecraft:light_emission": 0,
+      "minecraft:entity_fall_on": {
+        "min_fall_distance": 2
+      },
       "tel_starstone:launch_pad": {}
     },
     "permutations": [

@@ -76,6 +76,8 @@ player at the edge does not flicker the whole network.
 
 Step on a pad, arrive at the other pad on the same network; the cable to the destination is the price.
 Known issue: the destination may be in an unloaded chunk, so pads need a saved position index.
+Look to try: the tall rising sparks built for the Landing Pad (owner: beautiful, wrong role): commit 89fd888, `landing_sparks()` in
+`make_block_art.py` and `SPARK_POSTS` in `make_launch_pads.py`.
 
 ## Not discussed yet (check against the no-redstone-copies rule)
 

@@ -693,7 +693,7 @@ def landing_pad_side(powered):
 
 
 def landing_pad_top(powered):
-    """A plain plate: the rim, one calm inset and nothing else, so the sparks above it and the Launch Pads' corner lights
+    """A plain plate: the rim, one calm inset and nothing else, so the ring above it and the Launch Pads' corner lights
     between such plates stay readable. No rivets: they would pass for corner lights."""
     c = Canvas(fill=METAL[3])
     for i in range(16):
@@ -706,26 +706,20 @@ def landing_pad_top(powered):
     return connectors(c, powered, False)
 
 
-# The sparks over a powered Landing Pad: one column of this strip per spark post (tools/make_launch_pads.py). Each column
-# holds a short dash that rises one texel a frame, gets shorter and darker with height and starts at its own moment.
-SPARK_FRAMES = 16
-SPARK_TOP = 12                      # texels a dash can rise: the posts' height
-SPARK_START = (0, 9, 4, 13, 6, 2, 11, 7, 15, 3, 8, 12, 5, 14, 1, 10)
-SPARK_REACH = (12, 9, 11, 8, 12, 10, 9, 12, 10, 11, 8, 12, 9, 11, 10, 12)
+# The ring over a powered Landing Pad: it starts small at the block's centre, rises and widens, dims and is gone; then a pause.
+# Four flat sheets (tools/make_launch_pads.py) show it at four heights, so each frame holds four 16 x 16 tiles, one per sheet,
+# and the ring is on one of them. One step: (sheet, radius in texels, ENERGY_ON tone).
+RING_STEPS = ((0, 1, 3), (0, 2, 3), (1, 3, 2), (1, 4, 2), (2, 5, 2), (2, 6, 1), (3, 7, 0))
+RING_FRAMES = 12
 
 
-def landing_sparks():
-    c = Canvas(16, 16 * SPARK_FRAMES, fill=(*ENERGY_OFF[2][:3], 0))
-    for frame in range(SPARK_FRAMES):
-        for x in range(16):
-            head = (frame + SPARK_START[x]) % SPARK_FRAMES
-            if head >= SPARK_REACH[x]:
-                continue
-            share = head / SPARK_REACH[x]
-            tone = ENERGY_ON[3 if share < 0.3 else 2 if share < 0.6 else 1 if share < 0.85 else 0]
-            for k in range(3 if share < 0.45 else 2 if share < 0.8 else 1):
-                if head - k >= 0:
-                    c[x, frame * 16 + 15 - (head - k)] = tone
+def landing_ring():
+    c = Canvas(32, 32 * RING_FRAMES, fill=(*ENERGY_OFF[0][:3], 0))
+    for frame, (sheet, radius, tone) in enumerate(RING_STEPS):
+        for y in range(16):
+            for x in range(16):
+                if round(math.hypot(x - 7.5, y - 7.5)) == radius:
+                    c[sheet % 2 * 16 + x, frame * 32 + sheet // 2 * 16 + y] = ENERGY_ON[tone]
     return c
 
 
@@ -767,7 +761,7 @@ TEXTURES = {
        for part, f in (('side', launch_pad_side), ('top', launch_pad_top)) for n in range(4) for p in (False, True)},
     **{f'landing_pad_{part}_{"on" if p else "off"}': (lambda f=f, p=p: f(p))
        for part, f in (('side', landing_pad_side), ('top', landing_pad_top)) for p in (False, True)},
-    'landing_pad_sparks': landing_sparks,
+    'landing_pad_ring': landing_ring,
     'pad_no_dust': Canvas,
     **{f'flame_jet_back_{"on" if p else "off"}': (lambda p=p: port(EMBER_PORT[p], p)) for p in (False, True)},
 }

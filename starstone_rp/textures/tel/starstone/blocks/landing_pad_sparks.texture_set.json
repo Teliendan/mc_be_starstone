@@ -1,7 +1,0 @@
-{
-  "format_version": "1.21.30",
-  "minecraft:texture_set": {
-    "color": "landing_pad_sparks",
-    "metalness_emissive_roughness_subsurface": "landing_pad_sparks_mers"
-  }
-}

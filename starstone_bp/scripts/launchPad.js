@@ -5,7 +5,7 @@
 // - A powered Launch Pad throws every player and mob on it straight up: when a player standing on it jumps, and once
 //   when its network switches on. One push, nobody is tracked afterwards.
 // - Landing on a powered pad of either kind costs no health: the engine asks before it deals fall damage, and only then
-//   is the block below read.
+//   is the block below read. The ring also comes from the block's own fall event: no damage is dealt in Creative.
 // - Event-driven only: no tick, no interval, no work between a jump, a power switch and a fall.
 
 import { world, system, InputButton, ButtonState, EntityDamageCause, GameMode } from "@minecraft/server";
@@ -22,6 +22,7 @@ export const SPEEDS = [1.18, 2.63, 4.02, 6.27];
 export const JUMP_REACH = 0.8;
 // How far below the feet a pad still catches a fall: through a carpet or slab on top of it.
 export const LANDING_REACH = 0.6;
+const RING_ABOVE = 0.3;                           // the landing ring, above the ring that rises from a Landing Pad
 const STAND_REACH = 1;                            // feet this far above the pad's top still count as "on it"
 const EDGE = 0.001;                               // boxes that only touch do not overlap
 const LAUNCH_SOUND = "mob.breeze.jump";
@@ -131,6 +132,19 @@ export function padSwitched(block, powered, late) {
     try { fire(block); } catch (err) { console.warn(`${TAG} Launch failed: ${err.message}`); }
 }
 
+// Who showed a landing ring a moment ago: the fall damage and the block's fall event report the same landing.
+const LANDED_TICKS = 5;
+const landed = new Map();                         // entity id -> tick
+
+function landingRing(entity) {
+    const now = system.currentTick;
+    for (const [id, tick] of landed) if (now - tick > LANDED_TICKS) landed.delete(id);
+    if (landed.has(entity.id)) return;
+    landed.set(entity.id, now);
+    const { x, y, z } = entity.location;
+    effect(entity.dimension, { x, y: y + RING_ABOVE, z }, LANDING_PARTICLE, LANDING_SOUND);
+}
+
 // Before-event: reads only; the effect follows in the next run.
 export function onFall(event) {
     const entity = event.hurtEntity;
@@ -139,14 +153,24 @@ export function onFall(event) {
         const body = entity.getComponent("minecraft:riding")?.entityRidingOn ?? entity;
         if (!padsBelow(body, LANDING_REACH, PAD_IDS).length) return;
         event.cancel = true;
-        const { dimension } = body, { x, y, z } = body.location;
-        system.run(() => effect(dimension, { x, y: y + 0.1, z }, LANDING_PARTICLE, LANDING_SOUND));
+        system.run(() => { if (body.isValid) landingRing(body); });
     } catch (err) {
         console.warn(`${TAG} Landing check failed: ${err.message}`);
     }
 }
 
+// Something fell on the pad itself (minecraft:entity_fall_on), hurt or not.
+export function onFallOn({ block, entity }) {
+    try {
+        if (!entity?.isValid || NOT_TARGETS.has(entity.typeId) || !entity.getComponent("minecraft:health")) return;
+        if (isPoweredPad(block, PAD_IDS)) landingRing(entity);
+    } catch (err) {
+        console.warn(`${TAG} Landing ring failed: ${err.message}`);
+    }
+}
+
 export const launchPadComponent = {
+    onEntityFallOn: onFallOn,
     onPlace({ block }) { schedulePlaced(block); },
     onPlayerInteract({ block, dimension }) {
         try {
@@ -163,7 +187,7 @@ export function registerLaunchPad() {
     // Literal ids, one call each: the pack verifier resolves registrations statically.
     system.beforeEvents.startup.subscribe(({ blockComponentRegistry: registry }) => {
         registry.registerCustomComponent("tel_starstone:launch_pad", launchPadComponent);
-        registry.registerCustomComponent("tel_starstone:landing_pad", { onPlace({ block }) { schedulePlaced(block); } });
+        registry.registerCustomComponent("tel_starstone:landing_pad", { onEntityFallOn: onFallOn, onPlace({ block }) { schedulePlaced(block); } });
     });
     configureDeviceSwitch({ typeId: LAUNCH_PAD_ID, switched: padSwitched });
     world.afterEvents.playerButtonInput.subscribe(({ player }) => onJump(player),

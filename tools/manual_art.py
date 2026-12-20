@@ -12,8 +12,6 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw
 
-from make_launch_pads import SPARK_HEIGHT, SPARK_POSTS
-
 DEVICES = json.loads(Path(__file__).with_name("manual_devices.json").read_text(encoding="utf-8"))
 
 PIC_W, PIC_H = 114, 140
@@ -1231,16 +1229,14 @@ def pic_launch_pad(kit, v):
 
 
 def pic_landing_pad(kit, v):
-    """Side view: a fall onto the rising sparks, the socket in the bottom, no contact at the side. From above: pads in a pool."""
+    """Side view: a fall onto the rising ring, the socket in the bottom, no contact at the side. From above: pads in a pool."""
     img = Image.new("RGBA", (PIC_W, PIC_H), CLEAR)
     d = ImageDraw.Draw(img)
     x, y, b = 41, 36, 32
     figure(d, x + 16, y - 10)
     arrow(d, x + 30, y - 26, x + 30, y - 10, col=WHITE)
-    strip = Image.open(kit.own("blocks/landing_pad_sparks")).convert("RGBA")
-    for n, (post, _) in enumerate(SPARK_POSTS):                                       # the sparks of its first frame
-        img.alpha_composite(strip.crop((n, 16 - SPARK_HEIGHT, n + 1, 16)).resize((2, 2 * SPARK_HEIGHT), Image.NEAREST),
-                            (x + 2 * post, y - 2 * SPARK_HEIGHT))
+    for half, up in ((4, 3), (9, 6), (14, 9)):                                        # the ring on its way: up and wider
+        d.rectangle((x + b // 2 - half, y - up, x + b // 2 + half - 1, y - up), fill=CYAN)
     img.alpha_composite(kit.icon(kit.own("blocks/landing_pad_side_on"), b), (x, y))
     d.rectangle((x + 11, y + b, x + 20, y + b + 2), fill=CYAN)                        # the socket and its cable
     d.rectangle((x + 15, y + b + 3, x + 16, y + b + 9), fill=CABLE)

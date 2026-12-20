@@ -1,5 +1,5 @@
 """Generate the Launch Pad's and Landing Pad's pack files (docs/LAUNCH-PAD.md): blocks, loot, recipes, the model with
-the rising sparks and their animation, the two ring particles and the entries in the shared files.
+the rising ring and its animation, the two ring particles and the entries in the shared files.
 
 Run from the workspace root:  python -I mods/starstone/tools/make_launch_pads.py [--check]
 Writes every file listed in build() (path -> bytes). --check builds all of them in memory, compares with disk and exits 1
@@ -23,14 +23,14 @@ LAUNCH, LANDING = f"{NS}:launch_pad", f"{NS}:landing_pad"
 POWERED, SETTING = f"{NS}:powered", f"{NS}:setting"
 SETTINGS = 4
 LAUNCH_LIGHT, LANDING_LIGHT = 1, 6
-# Where the sparks rise over a Landing Pad, (x, z) in px: post n shows column n of landing_pad_sparks. Scattered, so a floor of
-# pads shows no grid; kept off the edges, where a neighbour's post would touch.
-SPARK_POSTS = [(1, 3), (5, 1), (10, 2), (14, 5), (4, 7), (8, 5), (12, 9), (1, 11), (7, 10), (4, 14), (10, 13), (14, 14)]
-SPARK_HEIGHT = 12                   # px; SPARK_TOP in make_block_art.py
-SPARK_TICKS = 2                     # per frame: one frame moves a spark one px
+# The ring over a powered Landing Pad: four flat sheets, (px above the top, half width in px). Sheet n shows tile n of
+# landing_pad_ring (make_block_art.py, RING_STEPS) and is only as wide as its ring.
+RING_SHEETS = [(0.75, 3), (1.5, 5), (2.25, 7), (3, 8)]
+RING_TICKS = 3                      # per frame
+RING_FALL = 2                       # blocks: a fall from here up shows the landing ring, a jump in place (1.25) does not
 SIDES = ["north", "south", "west", "east"]
 TEXTURES = [f"launch_pad_{part}_{n}_{p}" for part in ("side", "top") for n in range(SETTINGS) for p in ("off", "on")] + \
-    [f"landing_pad_{part}_{p}" for part in ("side", "top") for p in ("off", "on")] + ["landing_pad_sparks", "pad_no_dust"]
+    [f"landing_pad_{part}_{p}" for part in ("side", "top") for p in ("off", "on")] + ["landing_pad_ring", "pad_no_dust"]
 LOOT = {block: f"loot_tables/tel/starstone/blocks/{block.split(':')[1]}.json" for block in (LAUNCH, LANDING)}
 # A powered pad sheds no crumbs: the engine throws them when somebody lands, which looked like damage to the pad (owner: the
 # ring is enough). The same component covers walking and mining, so those are clean too while it is on.
@@ -79,6 +79,7 @@ def block_file(block, states, base_materials, permutations):
                 "minecraft:movable": {"movement_type": "immovable"},
                 "minecraft:light_dampening": 15,
                 "minecraft:light_emission": 0,
+                "minecraft:entity_fall_on": {"min_fall_distance": RING_FALL},
                 block: {},
             },
             "permutations": permutations,
@@ -101,9 +102,9 @@ def landing_pad():
         "components": {
             "minecraft:geometry": {"identifier": f"geometry.{NS}.landing_pad", "culling": f"{NS}:culling.landing_pad",
                                    "culling_layer": f"{NS}:culling_layer.landing_pad"},
-            # One render method per block: the solid body takes the sparks'. Plain alpha_test disappears far away.
+            # One render method per block: the solid body takes the ring's. Plain alpha_test disappears far away.
             "minecraft:material_instances": materials("landing_pad_side_on", "landing_pad_top_on", True,
-                                                      "alpha_test_to_opaque", sparks="landing_pad_sparks"),
+                                                      "alpha_test_to_opaque", ring="landing_pad_ring"),
             "minecraft:light_emission": LANDING_LIGHT,
             **NO_DUST,
         },
@@ -118,10 +119,11 @@ def geometry():
         "bones": [
             {"name": "body", "pivot": [0, 0, 0], "cubes": [{
                 "origin": [-8, 0, -8], "size": [16, 16, 16], "uv": {f: face(f) for f in [*SIDES, "up", "down"]}}]},
-            {"name": "sparks", "pivot": [0, 0, 0], "cubes": [{
-                "origin": [x - 8, 16, z - 8], "size": [1, SPARK_HEIGHT, 1],
-                "uv": {f: {"uv": [n, 16 - SPARK_HEIGHT], "uv_size": [1, SPARK_HEIGHT], "material_instance": "sparks"}
-                       for f in SIDES}} for n, (x, z) in enumerate(SPARK_POSTS)]},
+            # Sheet n's tile in the 2 x 2 of one frame; UVs count 16 across the whole frame.
+            {"name": "ring", "pivot": [0, 0, 0], "cubes": [{
+                "origin": [-half, 16 + up, -half], "size": [2 * half, 0, 2 * half],
+                "uv": {f: {"uv": [(n % 2 * 16 + 8 - half) / 2, (n // 2 * 16 + 8 - half) / 2], "uv_size": [half, half],
+                           "material_instance": "ring"} for f in ("up", "down")}} for n, (up, half) in enumerate(RING_SHEETS)]},
         ]}]}
 
 
@@ -208,15 +210,16 @@ def terrain(data):
 
 
 def flipbooks():
-    return [{"flipbook_texture": "textures/tel/starstone/blocks/landing_pad_sparks", "atlas_tile": f"{NS}:landing_pad_sparks",
-             "ticks_per_frame": SPARK_TICKS, "blend_frames": False}]
+    return [{"flipbook_texture": "textures/tel/starstone/blocks/landing_pad_ring", "atlas_tile": f"{NS}:landing_pad_ring",
+             "ticks_per_frame": RING_TICKS, "blend_frames": False}]
 
 
 def build():
     """path (relative to the mod) -> bytes of every file this generator writes."""
-    once = {"minecraft:emitter_rate_instant": {"num_particles": 1}, "minecraft:emitter_lifetime_once": {"active_time": 0}}
     burst = {"minecraft:emitter_rate_steady": {"spawn_rate": 20, "max_particles": 8},
              "minecraft:emitter_lifetime_once": {"active_time": 0.2}}
+    ripple = {"minecraft:emitter_rate_steady": {"spawn_rate": 10, "max_particles": 3},
+              "minecraft:emitter_lifetime_once": {"active_time": 0.25}}
     files = {
         "starstone_bp/blocks/launch_pad.json": text(launch_pad()),
         "starstone_bp/blocks/landing_pad.json": text(landing_pad()),
@@ -224,7 +227,7 @@ def build():
         "starstone_rp/block_culling/landing_pad.json": text(culling()),
         "starstone_rp/textures/flipbook_textures.json": text(flipbooks()),
         "starstone_rp/particles/launch_ring.json": text(ring("launch_ring", burst, 0.35, (0.45, 0.25), 6)),
-        "starstone_rp/particles/landing_ring.json": text(ring("landing_ring", once, 0.4, (0.3, 1.0), 0)),
+        "starstone_rp/particles/landing_ring.json": text(ring("landing_ring", ripple, 0.5, (0.4, 1.3), 0)),
         "starstone_rp/textures/tel/starstone/particle/pad_ring.png": ring_texture(),
         # The faint glow of the Elbow's hint: full emissive was far too bright under Vibrant Visuals.
         "starstone_rp/textures/tel/starstone/particle/pad_ring.texture_set.json": text({

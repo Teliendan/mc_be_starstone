@@ -99,7 +99,7 @@
           ]
         },
         {
-          "name": "sparks",
+          "name": "ring",
           "pivot": [
             0,
             0,
@@ -108,697 +108,145 @@
           "cubes": [
             {
               "origin": [
-                -7,
-                16,
+                -3,
+                16.75,
+                -3
+              ],
+              "size": [
+                6,
+                0,
+                6
+              ],
+              "uv": {
+                "up": {
+                  "uv": [
+                    2.5,
+                    2.5
+                  ],
+                  "uv_size": [
+                    3,
+                    3
+                  ],
+                  "material_instance": "ring"
+                },
+                "down": {
+                  "uv": [
+                    2.5,
+                    2.5
+                  ],
+                  "uv_size": [
+                    3,
+                    3
+                  ],
+                  "material_instance": "ring"
+                }
+              }
+            },
+            {
+              "origin": [
+                -5,
+                17.5,
                 -5
               ],
               "size": [
-                1,
-                12,
-                1
-              ],
-              "uv": {
-                "north": {
-                  "uv": [
-                    0,
-                    4
-                  ],
-                  "uv_size": [
-                    1,
-                    12
-                  ],
-                  "material_instance": "sparks"
-                },
-                "south": {
-                  "uv": [
-                    0,
-                    4
-                  ],
-                  "uv_size": [
-                    1,
-                    12
-                  ],
-                  "material_instance": "sparks"
-                },
-                "west": {
-                  "uv": [
-                    0,
-                    4
-                  ],
-                  "uv_size": [
-                    1,
-                    12
-                  ],
-                  "material_instance": "sparks"
-                },
-                "east": {
-                  "uv": [
-                    0,
-                    4
-                  ],
-                  "uv_size": [
-                    1,
-                    12
-                  ],
-                  "material_instance": "sparks"
-                }
-              }
-            },
-            {
-              "origin": [
-                -3,
-                16,
-                -7
-              ],
-              "size": [
-                1,
-                12,
-                1
-              ],
-              "uv": {
-                "north": {
-                  "uv": [
-                    1,
-                    4
-                  ],
-                  "uv_size": [
-                    1,
-                    12
-                  ],
-                  "material_instance": "sparks"
-                },
-                "south": {
-                  "uv": [
-                    1,
-                    4
-                  ],
-                  "uv_size": [
-                    1,
-                    12
-                  ],
-                  "material_instance": "sparks"
-                },
-                "west": {
-                  "uv": [
-                    1,
-                    4
-                  ],
-                  "uv_size": [
-                    1,
-                    12
-                  ],
-                  "material_instance": "sparks"
-                },
-                "east": {
-                  "uv": [
-                    1,
-                    4
-                  ],
-                  "uv_size": [
-                    1,
-                    12
-                  ],
-                  "material_instance": "sparks"
-                }
-              }
-            },
-            {
-              "origin": [
-                2,
-                16,
-                -6
-              ],
-              "size": [
-                1,
-                12,
-                1
-              ],
-              "uv": {
-                "north": {
-                  "uv": [
-                    2,
-                    4
-                  ],
-                  "uv_size": [
-                    1,
-                    12
-                  ],
-                  "material_instance": "sparks"
-                },
-                "south": {
-                  "uv": [
-                    2,
-                    4
-                  ],
-                  "uv_size": [
-                    1,
-                    12
-                  ],
-                  "material_instance": "sparks"
-                },
-                "west": {
-                  "uv": [
-                    2,
-                    4
-                  ],
-                  "uv_size": [
-                    1,
-                    12
-                  ],
-                  "material_instance": "sparks"
-                },
-                "east": {
-                  "uv": [
-                    2,
-                    4
-                  ],
-                  "uv_size": [
-                    1,
-                    12
-                  ],
-                  "material_instance": "sparks"
-                }
-              }
-            },
-            {
-              "origin": [
-                6,
-                16,
-                -3
-              ],
-              "size": [
-                1,
-                12,
-                1
-              ],
-              "uv": {
-                "north": {
-                  "uv": [
-                    3,
-                    4
-                  ],
-                  "uv_size": [
-                    1,
-                    12
-                  ],
-                  "material_instance": "sparks"
-                },
-                "south": {
-                  "uv": [
-                    3,
-                    4
-                  ],
-                  "uv_size": [
-                    1,
-                    12
-                  ],
-                  "material_instance": "sparks"
-                },
-                "west": {
-                  "uv": [
-                    3,
-                    4
-                  ],
-                  "uv_size": [
-                    1,
-                    12
-                  ],
-                  "material_instance": "sparks"
-                },
-                "east": {
-                  "uv": [
-                    3,
-                    4
-                  ],
-                  "uv_size": [
-                    1,
-                    12
-                  ],
-                  "material_instance": "sparks"
-                }
-              }
-            },
-            {
-              "origin": [
-                -4,
-                16,
-                -1
-              ],
-              "size": [
-                1,
-                12,
-                1
-              ],
-              "uv": {
-                "north": {
-                  "uv": [
-                    4,
-                    4
-                  ],
-                  "uv_size": [
-                    1,
-                    12
-                  ],
-                  "material_instance": "sparks"
-                },
-                "south": {
-                  "uv": [
-                    4,
-                    4
-                  ],
-                  "uv_size": [
-                    1,
-                    12
-                  ],
-                  "material_instance": "sparks"
-                },
-                "west": {
-                  "uv": [
-                    4,
-                    4
-                  ],
-                  "uv_size": [
-                    1,
-                    12
-                  ],
-                  "material_instance": "sparks"
-                },
-                "east": {
-                  "uv": [
-                    4,
-                    4
-                  ],
-                  "uv_size": [
-                    1,
-                    12
-                  ],
-                  "material_instance": "sparks"
-                }
-              }
-            },
-            {
-              "origin": [
+                10,
                 0,
-                16,
-                -3
-              ],
-              "size": [
-                1,
-                12,
-                1
+                10
               ],
               "uv": {
-                "north": {
+                "up": {
                   "uv": [
+                    9.5,
+                    1.5
+                  ],
+                  "uv_size": [
                     5,
-                    4
+                    5
+                  ],
+                  "material_instance": "ring"
+                },
+                "down": {
+                  "uv": [
+                    9.5,
+                    1.5
                   ],
                   "uv_size": [
-                    1,
-                    12
-                  ],
-                  "material_instance": "sparks"
-                },
-                "south": {
-                  "uv": [
                     5,
-                    4
+                    5
                   ],
-                  "uv_size": [
-                    1,
-                    12
-                  ],
-                  "material_instance": "sparks"
-                },
-                "west": {
-                  "uv": [
-                    5,
-                    4
-                  ],
-                  "uv_size": [
-                    1,
-                    12
-                  ],
-                  "material_instance": "sparks"
-                },
-                "east": {
-                  "uv": [
-                    5,
-                    4
-                  ],
-                  "uv_size": [
-                    1,
-                    12
-                  ],
-                  "material_instance": "sparks"
-                }
-              }
-            },
-            {
-              "origin": [
-                4,
-                16,
-                1
-              ],
-              "size": [
-                1,
-                12,
-                1
-              ],
-              "uv": {
-                "north": {
-                  "uv": [
-                    6,
-                    4
-                  ],
-                  "uv_size": [
-                    1,
-                    12
-                  ],
-                  "material_instance": "sparks"
-                },
-                "south": {
-                  "uv": [
-                    6,
-                    4
-                  ],
-                  "uv_size": [
-                    1,
-                    12
-                  ],
-                  "material_instance": "sparks"
-                },
-                "west": {
-                  "uv": [
-                    6,
-                    4
-                  ],
-                  "uv_size": [
-                    1,
-                    12
-                  ],
-                  "material_instance": "sparks"
-                },
-                "east": {
-                  "uv": [
-                    6,
-                    4
-                  ],
-                  "uv_size": [
-                    1,
-                    12
-                  ],
-                  "material_instance": "sparks"
+                  "material_instance": "ring"
                 }
               }
             },
             {
               "origin": [
                 -7,
-                16,
-                3
+                18.25,
+                -7
               ],
               "size": [
-                1,
-                12,
-                1
+                14,
+                0,
+                14
               ],
               "uv": {
-                "north": {
+                "up": {
                   "uv": [
-                    7,
-                    4
+                    0.5,
+                    8.5
                   ],
                   "uv_size": [
-                    1,
-                    12
+                    7,
+                    7
                   ],
-                  "material_instance": "sparks"
+                  "material_instance": "ring"
                 },
-                "south": {
+                "down": {
                   "uv": [
-                    7,
-                    4
+                    0.5,
+                    8.5
                   ],
                   "uv_size": [
-                    1,
-                    12
-                  ],
-                  "material_instance": "sparks"
-                },
-                "west": {
-                  "uv": [
                     7,
-                    4
+                    7
                   ],
-                  "uv_size": [
-                    1,
-                    12
-                  ],
-                  "material_instance": "sparks"
-                },
-                "east": {
-                  "uv": [
-                    7,
-                    4
-                  ],
-                  "uv_size": [
-                    1,
-                    12
-                  ],
-                  "material_instance": "sparks"
+                  "material_instance": "ring"
                 }
               }
             },
             {
               "origin": [
-                -1,
-                16,
-                2
+                -8,
+                19,
+                -8
               ],
               "size": [
-                1,
-                12,
-                1
-              ],
-              "uv": {
-                "north": {
-                  "uv": [
-                    8,
-                    4
-                  ],
-                  "uv_size": [
-                    1,
-                    12
-                  ],
-                  "material_instance": "sparks"
-                },
-                "south": {
-                  "uv": [
-                    8,
-                    4
-                  ],
-                  "uv_size": [
-                    1,
-                    12
-                  ],
-                  "material_instance": "sparks"
-                },
-                "west": {
-                  "uv": [
-                    8,
-                    4
-                  ],
-                  "uv_size": [
-                    1,
-                    12
-                  ],
-                  "material_instance": "sparks"
-                },
-                "east": {
-                  "uv": [
-                    8,
-                    4
-                  ],
-                  "uv_size": [
-                    1,
-                    12
-                  ],
-                  "material_instance": "sparks"
-                }
-              }
-            },
-            {
-              "origin": [
-                -4,
                 16,
-                6
-              ],
-              "size": [
-                1,
-                12,
-                1
+                0,
+                16
               ],
               "uv": {
-                "north": {
+                "up": {
                   "uv": [
-                    9,
-                    4
+                    8.0,
+                    8.0
                   ],
                   "uv_size": [
-                    1,
-                    12
+                    8,
+                    8
                   ],
-                  "material_instance": "sparks"
+                  "material_instance": "ring"
                 },
-                "south": {
+                "down": {
                   "uv": [
-                    9,
-                    4
+                    8.0,
+                    8.0
                   ],
                   "uv_size": [
-                    1,
-                    12
+                    8,
+                    8
                   ],
-                  "material_instance": "sparks"
-                },
-                "west": {
-                  "uv": [
-                    9,
-                    4
-                  ],
-                  "uv_size": [
-                    1,
-                    12
-                  ],
-                  "material_instance": "sparks"
-                },
-                "east": {
-                  "uv": [
-                    9,
-                    4
-                  ],
-                  "uv_size": [
-                    1,
-                    12
-                  ],
-                  "material_instance": "sparks"
-                }
-              }
-            },
-            {
-              "origin": [
-                2,
-                16,
-                5
-              ],
-              "size": [
-                1,
-                12,
-                1
-              ],
-              "uv": {
-                "north": {
-                  "uv": [
-                    10,
-                    4
-                  ],
-                  "uv_size": [
-                    1,
-                    12
-                  ],
-                  "material_instance": "sparks"
-                },
-                "south": {
-                  "uv": [
-                    10,
-                    4
-                  ],
-                  "uv_size": [
-                    1,
-                    12
-                  ],
-                  "material_instance": "sparks"
-                },
-                "west": {
-                  "uv": [
-                    10,
-                    4
-                  ],
-                  "uv_size": [
-                    1,
-                    12
-                  ],
-                  "material_instance": "sparks"
-                },
-                "east": {
-                  "uv": [
-                    10,
-                    4
-                  ],
-                  "uv_size": [
-                    1,
-                    12
-                  ],
-                  "material_instance": "sparks"
-                }
-              }
-            },
-            {
-              "origin": [
-                6,
-                16,
-                6
-              ],
-              "size": [
-                1,
-                12,
-                1
-              ],
-              "uv": {
-                "north": {
-                  "uv": [
-                    11,
-                    4
-                  ],
-                  "uv_size": [
-                    1,
-                    12
-                  ],
-                  "material_instance": "sparks"
-                },
-                "south": {
-                  "uv": [
-                    11,
-                    4
-                  ],
-                  "uv_size": [
-                    1,
-                    12
-                  ],
-                  "material_instance": "sparks"
-                },
-                "west": {
-                  "uv": [
-                    11,
-                    4
-                  ],
-                  "uv_size": [
-                    1,
-                    12
-                  ],
-                  "material_instance": "sparks"
-                },
-                "east": {
-                  "uv": [
-                    11,
-                    4
-                  ],
-                  "uv_size": [
-                    1,
-                    12
-                  ],
-                  "material_instance": "sparks"
+                  "material_instance": "ring"
                 }
               }
             }

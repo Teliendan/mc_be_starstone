@@ -3106,7 +3106,7 @@
     }
    ]
   },
-  "tel/starstone/blocks/landing_pad_sparks": {
+  "tel/starstone/blocks/landing_pad_ring": {
    "light": 6,
    "regions": [
     {
