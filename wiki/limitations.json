@@ -154,7 +154,7 @@
       },
       {
         "path": "starstone_bp/recipes/ore_smelting.json",
-        "sha256": "b1867682688f9995726aefea9b56cc1758668524bb23a6c9b0bf391ad2b7e945"
+        "sha256": "9143c8a1e19e4fcad2dd88456720a29da797af2a5d1bdefd53726ab6ca3cc2f4"
       },
       {
         "path": "starstone_bp/scripts/harvestGate.js",

@@ -2,6 +2,7 @@
   "format_version": "1.20.10",
   "minecraft:recipe_furnace": {
     "description": { "identifier": "tel_starstone:crystal_recipe" },
+    "unlock": [{ "item": "tel_starstone:compressed_dust" }],
     "tags": ["furnace"],
     "input": "tel_starstone:compressed_dust",
     "output": "tel_starstone:crystal"

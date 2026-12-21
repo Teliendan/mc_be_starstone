@@ -2,6 +2,7 @@
   "format_version": "1.20.10",
   "minecraft:recipe_furnace": {
     "description": { "identifier": "tel_starstone:ore_smelting" },
+    "unlock": [{ "item": "tel_starstone:ore" }],
     "tags": ["furnace", "blast_furnace"],
     "input": "tel_starstone:ore",
     "output": "tel_starstone:dust"
