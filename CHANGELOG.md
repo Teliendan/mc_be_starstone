@@ -2,6 +2,12 @@
 
 Player-facing changes of each published release, newest first.
 
+## 0.10.1 (2027-01-01)
+
+### Fixed
+
+- The furnace recipes for Starstone Dust and Starstone Crystals no longer show in the recipe book from the start. Each unlocks when you first get the item you put in, like vanilla smelting recipes.
+
 ## 0.10.0 (2026-12-20)
 
 ### New
