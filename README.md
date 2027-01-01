@@ -4,7 +4,7 @@ A glowing power network that works beside redstone, with cables for floors, wall
 
 > **Status: Stable, in development.** Safe to play in your worlds, and new features are still on the way. Download: [Releases page](https://github.com/Teliendan/mc_be_starstone/releases).
 
-**Project page:** [teliendan.com](https://teliendan.com/mods/starstone/?utm_source=github&utm_medium=referral&utm_campaign=profile&utm_content=readme) · **Wiki:** [blocks, recipes and how the network works](https://teliendan.com/wiki/starstone/?utm_source=github&utm_medium=referral&utm_campaign=profile&utm_content=readme)
+**Project page:** [teliendan.com](https://teliendan.com/mods/starstone/?utm_source=github&utm_medium=referral&utm_campaign=starstone&utm_content=readme) · **Wiki:** [blocks, recipes and how the network works](https://teliendan.com/wiki/starstone/?utm_source=github&utm_medium=referral&utm_campaign=starstone&utm_content=readme)
 
 ## Features
 
@@ -38,7 +38,7 @@ A glowing power network that works beside redstone, with cables for floors, wall
 3. In the world settings, turn on the Starstone **behavior pack** (its resource pack comes with it).
 4. Optional: also turn on **Starstone — Neon Letters** for the neon letters. A world without it skips their many block variants.
 
-**Updating a world from before the December 2026 update?** The add-on's internal names changed then, so convert the world with the [world converter](https://teliendan.com/world-converter/?utm_source=github&utm_medium=referral&utm_campaign=profile&utm_content=readme) before you update; otherwise what the add-on added to it disappears.
+**Updating a world from before the December 2026 update?** The add-on's internal names changed then, so convert the world with the [world converter](https://teliendan.com/world-converter/?utm_source=github&utm_medium=referral&utm_campaign=starstone&utm_content=readme) before you update; otherwise what the add-on added to it disappears.
 
 Starstone Ore generates only in newly generated chunks: start a new world, or explore areas you have not visited yet.
 
@@ -53,16 +53,16 @@ Requirements: needs Minecraft Bedrock 1.26.70 or newer (tested on 1.26.71). No e
 
 ## Feedback
 
-Found a bug or have an idea? Tell me through the [report form](https://teliendan.com/contact/?project=starstone&utm_source=github&utm_medium=referral&utm_campaign=profile&utm_content=readme#report).
+Found a bug or have an idea? Tell me through the [report form](https://teliendan.com/contact/?project=starstone&utm_source=github&utm_medium=referral&utm_campaign=starstone&utm_content=readme#report).
 
 ## Credits
 
-Made by [Teliendan](https://teliendan.com/?utm_source=github&utm_medium=referral&utm_campaign=profile&utm_content=readme).
+Made by [Teliendan](https://teliendan.com/?utm_source=github&utm_medium=referral&utm_campaign=starstone&utm_content=readme).
 
 - Code written with AI coding agents, directed and tested by Teliendan.
 - Every texture, icon and block model is drawn by scripts written for this mod.
 - Block sounds are Minecraft's own, except the two Force Field switch sounds, which are synthesized by a script.
-- **Translations** into Czech, German, French, Polish, Spanish and Portuguese are made with AI and are not word for word. Anything Minecraft already names keeps the game's own word in your language, and new names follow vanilla patterns: the Starstone Redstone Input is *Starstonový ruditový vstup* in Czech, with the game's own word for redstone, as in *Ruditová lampa*. The rest is written to read naturally. Corrections from native speakers are welcome through the [report form](https://teliendan.com/contact/?project=starstone&type=translation&utm_source=github&utm_medium=referral&utm_campaign=profile&utm_content=readme#report).
+- **Translations** into Czech, German, French, Polish, Spanish and Portuguese are made with AI and are not word for word. Anything Minecraft already names keeps the game's own word in your language, and new names follow vanilla patterns: the Starstone Redstone Input is *Starstonový ruditový vstup* in Czech, with the game's own word for redstone, as in *Ruditová lampa*. The rest is written to read naturally. Corrections from native speakers are welcome through the [report form](https://teliendan.com/contact/?project=starstone&type=translation&utm_source=github&utm_medium=referral&utm_campaign=starstone&utm_content=readme#report).
 
 ## Disclaimer
 
